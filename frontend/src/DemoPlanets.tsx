@@ -1,4 +1,5 @@
-import { lazy, Suspense } from 'react'
+import { createPortal } from 'react-dom'
+import { useState, useEffect, lazy, Suspense } from 'react'
 import './planets.css'
 
 const Scene = lazy(() => import('./PlanetScene'))
@@ -11,22 +12,67 @@ export const planets = [
 
 const webgl = typeof WebGL2RenderingContext !== 'undefined' && !!document.createElement('canvas').getContext('webgl2')
 
+const notes = {
+  光的折射: ['光穿过不同介质时，传播方向可能改变。', '空气与水的光路图', '入射角与折射角测量表'],
+  三棱镜: ['三棱镜通过色散分离白光中的不同颜色。', '白光分解实验步骤', '色带观察记录'],
+  可见光谱: ['人眼能感知的光按波长排列形成连续色带。', '波长对照表', '光谱标注练习'],
+}
+type Planet = typeof planets[number]
+const neighbors = (p: Planet) => planets.filter(other => other !== p && [p.label, other.label].includes('三棱镜'))
+
 export function DemoPlanets() {
+  const [selection, select] = useState<{ planet: Planet, trigger: HTMLButtonElement }>()
+  const [preview, show] = useState<Planet>()
+  const current = selection?.planet
+  function close() {
+    select(undefined)
+    selection?.trigger.focus()
+  }
+  useEffect(() => {
+    if (!selection) return
+    function escape(event: KeyboardEvent) {
+      if (event.key === 'Escape' && !event.defaultPrevented) close()
+    }
+    window.addEventListener('keydown', escape)
+    return () => window.removeEventListener('keydown', escape)
+  }, [selection])
   return (
     <div className="planets">
+      {preview && <svg className="routes" role="img"
+        aria-label={preview.label + '关联' + neighbors(preview).map(p => p.label).join('、')}>
+        {neighbors(preview).map(p => <line key={p.label}
+          x1={preview.x * 100 + '%'} y1={preview.y * 100 + '%'}
+          x2={p.x * 100 + '%'} y2={p.y * 100 + '%'} />)}
+      </svg>}
       <ul aria-label="示例知识节点">
         {planets.map(p => (
           <li key={p.label} style={{ left: p.x * 100 + '%', top: p.y * 100 + '%' }}>
-            <div role="img" aria-label={p.label + ' · ' + p.type}
+            <button data-dim={preview && preview !== p && !neighbors(preview).includes(p)}
+              onMouseEnter={() => show(p)} onMouseLeave={() => show(undefined)}
+              onFocus={() => show(p)} onBlur={() => show(undefined)}
+              aria-label={p.label} aria-pressed={current === p}
+              onClick={event => select({ planet: p, trigger: event.currentTarget })}>
+              <i role="img" aria-label={p.label + ' · ' + p.type}
               style={{ marginTop: 'calc(var(--diameter) * ' + (-p.scale / 2) + ')', width: 'calc(var(--diameter) * ' + p.scale + ')', color: p.color }} />
-            {p.label}
+              {p.label}
+            </button>
           </li>
         ))}
       </ul>
+      {current && createPortal(
+        <aside className="details" aria-label="天体详情" aria-live="polite">
+          <button aria-label="关闭详情" onClick={close}>×</button>
+          <h2>{current.label}</h2>
+          ◇ 未核验 · 演示数据
+          <dl>
+            <dt>概览</dt><dd>{notes[current.label][0]}</dd>
+            <dt>关联</dt><dd>{neighbors(current).map(p => p.label).join('、')}</dd>
+            <dt>资源</dt><dd>{notes[current.label][1]}</dd>
+            <dt>证据</dt><dd>{notes[current.label][2]}</dd>
+          </dl>
+        </aside>, selection.trigger.closest('main')!)}
       {webgl &&
         <Suspense fallback={null}><Scene /></Suspense>}
     </div>
   )
 }
-
-
