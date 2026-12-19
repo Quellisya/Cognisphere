@@ -1,3 +1,4 @@
+import { useRef } from 'react'
 import { Notes } from './Notes'
 import { Chat } from './Chat'
 import { BodyEditor, type Body } from './BodyEditor'
@@ -32,6 +33,7 @@ export function App({ session }: { session?: Session }) {
     setBodies(await response.json())
     fail('')
   }
+  const related = useRef<(id:string) => string[]>(() => [])
   const [sky, setSky] = useState<HTMLDivElement | null>(null)
   const [pure, setPure] = useState(false)
   useEffect(() => {
@@ -72,7 +74,7 @@ export function App({ session }: { session?: Session }) {
       <section aria-live="polite">
         <h1>{welcome ? '开启你的知识宇宙' : demo ? '演示宇宙' : workspace?.name ?? '我的知识宇宙'}</h1>
         {!demo && workspace && <div>{workspace.path}</div>}
-        <>{workspace && session && !demo ? <Notes sky={sky} bodies={bodies} key={workspace.path} token={session.token}/> : <p>{welcome ? '本机使用，无需登录' : demo ? '示例节点不会写入你的宇宙' : '尚无知识节点'}</p>}</>
+        <>{workspace && session && !demo ? <Notes related={related} sky={sky} bodies={bodies} key={workspace.path} token={session.token}/> : <p>{welcome ? '本机使用，无需登录' : demo ? '示例节点不会写入你的宇宙' : '尚无知识节点'}</p>}</>
         {!demo && workspace && session && <>
           {(['星系', '天体'] as const).map(kind => <button key={kind} onClick={() =>
             setSelected({kind, name:'', id:'', parent:'', x:kind === '星系' ? 25 : 75, y:50, color:'#88ccff'})
@@ -107,9 +109,9 @@ export function App({ session }: { session?: Session }) {
         <button onClick={() => setMode(demo ? session && !workspace ? 'welcome' : 'personal' : 'demo')}>
           {demo ? '退出演示' : '体验演示宇宙'}
         </button>
-        {!demo && session && <Chat key={workspace?.path} token={session.token} path={workspace?.path} commit={changeGalaxy} />}
+        {!demo && session && <Chat bodies={bodies} key={workspace?.path} token={session.token} path={workspace?.path} commit={changeGalaxy} />}
       </section>
-      {!welcome && <Controls token={!demo && workspace ? session?.token : undefined} key={mode} />}
+      {!welcome && <Controls token={!demo && workspace ? session?.token : undefined} bodies={demo ? [] : bodies} related={id => related.current(id)} key={workspace?.path + mode} />}
     </main>
   )
 }
