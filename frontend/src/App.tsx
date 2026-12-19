@@ -1,3 +1,4 @@
+import { DemoPlanets } from './DemoPlanets'
 import { Controls } from './Controls'
 import { Space } from './Space'
 import { useState } from 'react'
@@ -19,11 +20,7 @@ export function App({ session }: { session?: Session }) {
       <div className="sky">
         <div className="core" aria-hidden="true" />
         {!welcome && <span>认知核心</span>}
-        {demo && (
-          <ul aria-label="示例知识节点">
-            {['光的折射', '三棱镜', '可见光谱'].map(label => <li key={label}>{label}</li>)}
-          </ul>
-        )}
+        {demo && <DemoPlanets />}
       </div>
       <section aria-live="polite">
         <h1>{welcome ? '开启你的知识宇宙' : demo ? '演示宇宙' : workspace?.name ?? '我的知识宇宙'}</h1>

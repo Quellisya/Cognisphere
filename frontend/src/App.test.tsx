@@ -19,3 +19,11 @@ test('退出演示后，个人宇宙中没有示例节点', () => {
   expect(screen.getByRole('heading', { name: '我的知识宇宙' })).toBeTruthy()
   expect(screen.queryAllByRole('listitem')).toHaveLength(0)
 })
+
+test('演示星图中每个节点都有可辨识的天体类型', () => {
+  render(<App />)
+  fireEvent.click(screen.getByRole('button', { name: '体验演示宇宙' }))
+  for (const name of ['光的折射 · 海洋行星', '三棱镜 · 环状气态行星', '可见光谱 · 岩石行星']) {
+    expect(screen.getByRole('img', { name })).toBeTruthy()
+  }
+})

@@ -1,0 +1,10 @@
+.planets { position: absolute; inset: 0; container-type: size; pointer-events: none }
+.planets ul { --diameter: min(16cqw, 24cqh, 168px); margin: 0; padding: 0; list-style: none }
+.planets li { position: absolute; transform: translate(-50%, -50%); height: 0; font-size: 14px; white-space: nowrap }
+.planets li div {
+  aspect-ratio: 1;
+  margin: 0 auto 10px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 28% 25%, white, currentColor 28%, #091222 74%);
+  box-shadow: 0 0 22px color-mix(in srgb, currentColor 38%, transparent);
+}

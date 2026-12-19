@@ -38,7 +38,7 @@ body { margin: 0 }
 .universe header span { font-size: 12px; letter-spacing: .14em; color: #a8bfdb }
 .sky { position: relative; min-height: 300px; display: grid; place-items: center }
 .sky span { position: absolute; top: calc(50% + 65px); font-size: 14px }
-.core, .sky li::before {
+.core {
   display: block;
   border-radius: 50%;
   width: 112px;
@@ -55,17 +55,6 @@ body { margin: 0 }
   border: 1px solid #ffda9280;
   border-radius: 50%;
   transform: rotate(-24deg) scaleY(.32);
-}
-.sky ul { position: absolute; inset: 0; margin: 0; list-style: none }
-.sky li { position: absolute; left: 16%; top: 24%; transform: translateX(-50%); font-size: 14px }
-.sky li:nth-child(2) { left: 81%; top: 12%; filter: hue-rotate(70deg) }
-.sky li:last-child { left: 76%; top: 72%; filter: hue-rotate(150deg) }
-.sky li::before {
-  content: "";
-  width: 44px;
-  margin: 0 auto 8px;
-  background: radial-gradient(circle at 32% 24%, #defaff, #529bd1 40%, #142b55 72%);
-  box-shadow: inset 0 0 4px #bfeaff, 0 0 26px #529bd155;
 }
 .universe section { padding: 16px 6px 8vh }
 .universe h1 { font-size: clamp(24px, 4vw, 40px); margin: 0 }
