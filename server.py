@@ -3,6 +3,7 @@ import echoes
 from budget import usage
 from ai import Message, complete
 from typing import Literal
+from datetime import date
 import json
 import notes
 import os
@@ -319,6 +320,43 @@ def task_database():
     with database(root).begin() as db:
         db.execute(text("CREATE TABLE IF NOT EXISTS cognitive_tasks (id TEXT PRIMARY KEY, snapshot TEXT NOT NULL)"))
         yield db
+
+
+class Goal(BaseModel):
+    model_config = ConfigDict(str_strip_whitespace=True, extra="forbid")
+    types: list[Literal["考试", "实践", "知识", "能力", "探索"]] = Field(min_length=1, max_length=5)
+    scope: str = Field(min_length=1, max_length=500)
+    deadline: date
+    budget: str = Field(min_length=1, max_length=500)
+    outcome: str = Field(min_length=1, max_length=2000)
+
+
+def goal_database(db=Depends(task_database)):
+    db.execute(text("CREATE TABLE IF NOT EXISTS long_goals (id TEXT PRIMARY KEY, snapshot TEXT NOT NULL)"))
+    return db
+
+
+@app.get("/api/v1/goals")
+def goals(db=Depends(goal_database)):
+    return [dict(id=uid, **json.loads(snapshot)) for uid, snapshot in db.execute(
+        text("SELECT id, snapshot FROM long_goals ORDER BY rowid DESC"))]
+
+
+@app.post("/api/v1/goals", dependencies=[Depends(authorize)])
+def create_goal(goal: Goal, db=Depends(goal_database)):
+    uid = str(uuid4())
+    db.execute(text("INSERT INTO long_goals VALUES (:id, :snapshot)"),
+               dict(id=uid, snapshot=goal.model_dump_json()))
+    return dict(id=uid, **goal.model_dump())
+
+
+@app.put("/api/v1/goals/{uid}", dependencies=[Depends(authorize)])
+def update_goal(uid: str, goal: Goal, db=Depends(goal_database)):
+    result = db.execute(text("UPDATE long_goals SET snapshot=:snapshot WHERE id=:id"),
+                        dict(id=uid, snapshot=goal.model_dump_json()))
+    if not result.rowcount:
+        raise HTTPException(404, "目标不存在")
+    return dict(id=uid, **goal.model_dump())
 
 
 @app.get("/api/v1/tasks")

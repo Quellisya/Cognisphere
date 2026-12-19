@@ -1,3 +1,4 @@
+import { Goals, extractGoal, type Goal } from './Goals'
 import { StructurePreview, parseStructure, type Structure } from './Structure'
 import { Proposal, parsePlan, type Plan } from './Proposal'
 import type { Body } from './BodyEditor'
@@ -8,6 +9,7 @@ export function Chat({token,path,commit,bodies=[]}: {bodies?:Body[],token:string
   const recordKey = 'galaxy-discussions:' + path
   const [records, save] = useState<Pick<Plan,'name'|'discussion'>[]>(() =>
     JSON.parse(localStorage.getItem(recordKey) || '[]'))
+  const [goal, interview] = useState<Goal>()
   const [tree, setTree] = useState<Structure>()
   const [plan, preview] = useState<Plan>()
   const [mode, choose] = useState(() => localStorage.getItem('ai-mode') ? 'skip' : '')
@@ -32,7 +34,7 @@ export function Chat({token,path,commit,bodies=[]}: {bodies?:Body[],token:string
     if (!busy && mode) fetch("/api/usage").then(r => r.ok ? r.json() : "用量不可用").then(report).catch(() => report("用量不可用"))
   }, [busy, mode])
 
-  async function send(test: boolean, galaxy=false, structure=false) {
+  async function send(test: boolean, galaxy=false, structure=false, longTerm=false) {
     wait(true)
     show('正在连接…')
     try {
@@ -41,7 +43,8 @@ export function Chat({token,path,commit,bodies=[]}: {bodies?:Body[],token:string
         headers: {'Content-Type':'application/json', 'X-Session': token},
         body: JSON.stringify({mode, endpoint, model,
           grant: !test && allowed && item ? {id, version:item.version, region:item.region, service} : undefined,
-          prompt: test ? 'Reply OK' : structure ?
+          prompt: test ? 'Reply OK' : longTerm ?
+            '从用户消息提取长期目标，仅返回 JSON。types 为考试、实践、知识、能力、探索的多选数组，scope 范围，deadline 期限 YYYY-MM-DD，budget 时间预算，outcome 可验证成果。未知字段省略，禁止推测。消息：' + prompt : structure ?
             '为知识补齐从最上层到输入概念的归属路径及直属下游，名称唯一，合计最多16项。仅输出 JSON，示例 {"path":["人工智能","机器学习","深度学习","注意力机制"],"children":["Query","Key","Value"]}。输入：'+prompt : galaxy ?
             '与用户规划一个星系。discussion 讨论定义、相关性、范围、发展路径和连接。分支按重要性排序，1至8个，每个名称不超过80字。只输出 JSON {"name":"名称","discussion":"讨论","branches":["重点分支"]}。用户需求：' + prompt : prompt})
       })
@@ -51,6 +54,13 @@ export function Chat({token,path,commit,bodies=[]}: {bodies?:Body[],token:string
       localStorage.setItem('ai-mode', mode)
       localStorage.setItem('ai-model', model)
       if (mode === 'local') localStorage.setItem('ai-address', endpoint)
+      if (longTerm) {
+        try { interview(extractGoal(reply)) }
+        catch { return show('目标格式无效，请重试') }
+        show('')
+        draft('')
+        return
+      }
       if (structure) {
         try { setTree(parseStructure(reply)) }
         catch { return show('结构格式无效，请重试') }
@@ -79,6 +89,7 @@ export function Chat({token,path,commit,bodies=[]}: {bodies?:Body[],token:string
       {records.map(({name,discussion},i) => <article key={i}><strong>{name}</strong><p>{discussion}</p></article>)}
     </details>}
     <fieldset className="chat" disabled={busy}>
+    {path && <Goals token={token} draft={goal} interview={interview}/>}
     {['local','online'].includes(mode) ? <>
       <button onClick={() => {choose(''); show('')}}>切换服务</button>
       {mode === 'local'
@@ -126,9 +137,11 @@ export function Chat({token,path,commit,bodies=[]}: {bodies?:Body[],token:string
         finally { wait(false) }
       }}/>}
       <label>消息<textarea value={prompt} onChange={e => draft(e.target.value)} /></label>
-      {path && !plan && !tree && <button disabled={!model.trim() || !prompt.trim() || (!!item && !allowed)}
+      {path && !plan && !tree && !goal && <button disabled={!model.trim() || !prompt.trim() || (!!item && !allowed)}
+        onClick={() => send(false,false,false,true)}>讨论长期目标</button>}
+      {path && !plan && !tree && !goal && <button disabled={!model.trim() || !prompt.trim() || (!!item && !allowed)}
         onClick={() => send(false,false,true)}>补齐结构</button>}
-      {path && !plan && !tree && <button disabled={!model.trim() || !prompt.trim() || (!!item && !allowed)}
+      {path && !plan && !tree && !goal && <button disabled={!model.trim() || !prompt.trim() || (!!item && !allowed)}
         onClick={() => send(false,true)}>讨论星系</button>}
       <button disabled={!model.trim() || !prompt.trim() || (!!item && !allowed)} onClick={() => send(false)}>发送</button>
     </> : mode === 'skip'
