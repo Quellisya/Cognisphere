@@ -63,15 +63,45 @@ export function Notes({token, bodies}: {token: string, bodies: Body[]}) {
   const projected = (node: string | undefined, target: string) =>
     links.some(link => link.node === node && link.kind === '投影' && link.target === target)
   const [query, search] = useState('')
+  const [natural, enable] = useState(false)
+  const [concepts, index] = useState<string[][] | null>([])
+  useEffect(() => {
+    if (!natural) return
+    fetch('/concepts.json').then(r => r.json()).then(data => {
+      if (!Array.isArray(data) || !data.every(group => Array.isArray(group) &&
+        group.every(word => typeof word === 'string' && word.trim()))) throw Error()
+      index(data)
+    }).catch(() => index(null))
+  }, [natural])
   const keyword = query.trim().toLowerCase()
   const [state, setState] = useState('')
   const [relation, setRelation] = useState('')
   const hasProjection = (note: Note) => galaxies.some(g => projected(note.id, g.id))
+  const terms = natural ? (concepts ?? []).filter(group =>
+    group.some(term => keyword.includes(term))).flat() : []
+  const direct = new Set<string>()
+  if (keyword) {
+    for (const note of records) {
+      const text = note.body.toLowerCase()
+      const fuzzy = natural && concepts && keyword.length > 3 &&
+        [...keyword].some((_, i) => i + 3 <= keyword.length && text.includes(keyword.slice(i, i + 3)))
+      if (text.includes(keyword) || terms.some(term => text.includes(term)) || fuzzy)
+        direct.add(aliases[note.id!] ?? note.id!)
+    }
+  }
+  const related = new Set<string>()
+  if (natural && keyword) {
+    for (const {node, target} of links) {
+      if (direct.has(node)) related.add(target)
+      if (direct.has(target)) related.add(node)
+    }
+  }
   const visible = notes.filter(note => (!active || projected(note.id, active.id))
     && (!state || hasProjection(note) === (state === '已投影'))
     && (!relation || links.some(link => link.kind === relation &&
       (link.node === note.id || link.target === note.id)))
-    && note.body.toLowerCase().includes(keyword))
+    && (!keyword || direct.has(note.id!) || related.has(note.id!)))
+    .sort((a,b) => Number(direct.has(b.id!)) - Number(direct.has(a.id!)))
   const matches = keyword && !state && !relation ? bodies.filter(item =>
     (!active || item.parent === active.id || item.id === active.id)
     && item.name.toLowerCase().includes(keyword)) : []
@@ -137,6 +167,8 @@ export function Notes({token, bodies}: {token: string, bodies: Body[]}) {
   return <>
     <p>{notes.length ? notes.length + ' 条笔记' : '尚无知识节点'}</p>
     <input type="search" aria-label="搜索知识" placeholder="关键词或别名" value={query} onChange={e => search(e.target.value)}/>
+    <label><input type="checkbox" checked={natural} onChange={e => enable(e.target.checked)}/>自然语言检索</label>
+    {natural && !concepts && <p>概念索引不可用，仍可关键词检索</p>}
     {!!galaxies.length && <select aria-label="按星系筛选" value={active?.id ?? ''}
       onChange={e => setFilter(e.target.value)}>
       <option value="">全部星系</option>{options}
@@ -154,6 +186,7 @@ export function Notes({token, bodies}: {token: string, bodies: Body[]}) {
     {matches.map(item => <button data-locate key={item.id} onClick={() =>
       document.getElementById('body-' + item.id)?.focus({preventScroll:true})}>定位 · {item.name}</button>)}
     {visible.map(note => <button key={note.id} onClick={() => open(note)}>
+      {natural && keyword && <small aria-hidden="true">{direct.has(note.id!) ? '匹配' : '关联'} · {note.source || '本地笔记'}<br/></small>}
       {note.body.trim().split('\n')[0].slice(0,36)}
     </button>)}
     <button onClick={() => open(blank)}>捕获想法</button>
