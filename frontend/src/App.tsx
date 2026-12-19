@@ -1,3 +1,4 @@
+import { Notes } from './Notes'
 import { Camera } from './Camera'
 import { DemoPlanets } from './DemoPlanets'
 import { Controls } from './Controls'
@@ -26,7 +27,7 @@ export function App({ session }: { session?: Session }) {
       <section aria-live="polite">
         <h1>{welcome ? '开启你的知识宇宙' : demo ? '演示宇宙' : workspace?.name ?? '我的知识宇宙'}</h1>
         {!demo && workspace && <div>{workspace.path}</div>}
-        <p>{welcome ? '本机使用，无需登录' : demo ? '示例节点不会写入你的宇宙' : '尚无知识节点'}</p>
+        <>{workspace && session && !demo ? <Notes key={workspace.path} token={session.token}/> : <p>{welcome ? '本机使用，无需登录' : demo ? '示例节点不会写入你的宇宙' : '尚无知识节点'}</p>}</>
         {!demo && session && (editing
           ? <CreateWorkspace token={session.token} cancel={() => setEditing(false)} enter={next => {
               setWorkspace(next)
@@ -75,4 +76,5 @@ function CreateWorkspace({token, enter, cancel}: {
     {failed && <p role="alert">无法创建工作区，请检查名称、本机服务及目录是否为空且可写。</p>}
   </form>
 }
+
 

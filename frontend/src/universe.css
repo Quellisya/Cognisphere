@@ -80,3 +80,6 @@ body { margin: 0 }
 @media (prefers-reduced-motion: no-preference) {
   .sky[data-animate="true"] { transition: transform .42s ease-in-out }
 }
+.notes { width:min(80vw,500px); color:#eef5ff; background:#10192b; border:1px solid #667d9a; border-radius:16px }
+.notes::backdrop { background:#030714bb }
+.notes textarea { box-sizing:border-box; width:100%; padding:12px; font:inherit; color:inherit; background:#111c30; border-radius:8px }
