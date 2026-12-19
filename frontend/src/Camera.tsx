@@ -29,6 +29,8 @@ export function Camera({ enabled, children }: { enabled: boolean, children: Reac
   useEffect(() => {
     if (!enabled) return
     const map = viewport.current!
+    function overview() { setAnimate(false); setView(home) }
+    map.addEventListener('overview', overview)
     function zoom(event: WheelEvent) {
       event.preventDefault()
       if (drag.current) return
@@ -54,6 +56,7 @@ export function Camera({ enabled, children }: { enabled: boolean, children: Reac
     map.addEventListener('wheel', zoom, { passive: false })
     window.addEventListener('keydown', reset)
     return () => {
+      map.removeEventListener('overview', overview)
       map.removeEventListener('wheel', zoom)
       window.removeEventListener('keydown', reset)
     }

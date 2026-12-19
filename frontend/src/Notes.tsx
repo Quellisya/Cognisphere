@@ -1,3 +1,6 @@
+import { createPortal } from 'react-dom'
+import { ReactFlow, MarkerType, Controls } from '@xyflow/react'
+import '@xyflow/react/dist/style.css'
 import { useEffect, useRef, useState } from 'react'
 
 import type { Body } from './BodyEditor'
@@ -7,7 +10,7 @@ type Structure = {links: Link[], aliases: Record<string,string>, revision:number
 type Note = { id?: string, expected_version?: string, source: string, body: string }
 const blank = { source: '', body: '' }
 
-export function Notes({token, bodies}: {token: string, bodies: Body[]}) {
+export function Notes({token, bodies, sky}: {sky: HTMLDivElement | null, token: string, bodies: Body[]}) {
   const galaxies = bodies.filter(body => body.kind === '星系')
   const [structure, update] = useState<Structure>({links:[], aliases:{}, revision:0, history:[]})
   const {links, aliases} = structure
@@ -18,6 +21,9 @@ export function Notes({token, bodies}: {token: string, bodies: Body[]}) {
   const [filter, setFilter] = useState('')
   const active = galaxies.find(g => g.id === filter)
 
+  const [view, switchTo] = useState('列表')
+  const [selected, select] = useState<string>()
+  const [page, paginate] = useState(0)
   const dialog = useRef<HTMLDialogElement>(null)
 
   const [draft, edit] = useState<Note>(blank)
@@ -128,6 +134,7 @@ export function Notes({token, bodies}: {token: string, bodies: Body[]}) {
   function open(note: Note) {
     show('')
     compare(undefined)
+    select(note.id)
     edit(note)
     report('')
     dialog.current?.showModal()
@@ -155,6 +162,8 @@ export function Notes({token, bodies}: {token: string, bodies: Body[]}) {
       compare(undefined)
       const saved: Note = await response.json()
       list([saved, ...records.filter(n => n.id !== saved.id)])
+      select(saved.id)
+      paginate(0)
       edit(saved)
       report('已保存')
     } catch {
@@ -164,13 +173,41 @@ export function Notes({token, bodies}: {token: string, bodies: Body[]}) {
     }
   }
 
+  const [destination, choose] = useState('')
+  const [batch, reveal] = useState(false)
+  const galaxy = galaxies.find(g => g.id === destination)
+  const [sort, order] = useState('默认顺序')
+  if (sort !== '默认顺序') {
+    visible.sort((a,b) => title(a.id!).localeCompare(title(b.id!), 'zh-CN'))
+    if (sort === '标题降序') visible.reverse()
+  }
+  useEffect(() => paginate(0), [query, relation, state, filter])
+  const start = Math.min(page, Math.max(0, Math.ceil(visible.length/30)-1)) * 30
+  const local = visible.slice(start, start + 30)
+  const button = (note: Note) => <button key={note.id} aria-pressed={selected === note.id}
+    onClick={() => open(note)}>      {natural && keyword && <small aria-hidden="true">{direct.has(note.id!) ? '匹配' : '关联'} · {note.source || '本地笔记'}<br/></small>}{note.body.trim().split('\n')[0].slice(0,36)}</button>
+  const tree = view === '知识树'
+  const ids = new Set(local.map(n => n.id))
+  const relations = tree ? local.flatMap(note => {
+    const parents = galaxies.filter(g => (!active || active === g) && projected(note.id, g.id))
+    return (parents.length ? parents.map(g => g.id) : ['未归属']).map(source =>
+      ({source, target: note.id!, label:'投影'}))
+  }) : links.filter(l => l.kind !== '投影' && ids.has(l.node) && ids.has(l.target))
+    .map(l => ({source:l.node, target:l.target, label:l.kind}))
+  const roots = tree ? Array.from(new Set(relations.map(r => r.source))) : []
+  const nodes = [
+    ...roots.map((id, i) => ({id, type:'input', data:{label:galaxies.find(g => g.id === id)?.name ?? id},
+      position:{x:i*190, y:0}})),
+    ...local.map((note,i) => ({id:note.id!, type:tree ? 'output' : 'default',
+      data:{label:button(note)}, position:{x:(i%5)*190, y:160*(1+Math.floor(i/5))}}))
+  ]
   return <>
     <p>{notes.length ? notes.length + ' 条笔记' : '尚无知识节点'}</p>
     <input type="search" aria-label="搜索知识" placeholder="关键词或别名" value={query} onChange={e => search(e.target.value)}/>
     <label><input type="checkbox" checked={natural} onChange={e => enable(e.target.checked)}/>自然语言检索</label>
     {natural && !concepts && <p>概念索引不可用，仍可关键词检索</p>}
     {!!galaxies.length && <select aria-label="按星系筛选" value={active?.id ?? ''}
-      onChange={e => setFilter(e.target.value)}>
+      onChange={e => {paginate(0); setFilter(e.target.value)}}>
       <option value="">全部星系</option>{options}
     </select>}
     <select aria-label="整理状态" value={state} onChange={e => setState(e.target.value)}>
@@ -185,10 +222,49 @@ export function Notes({token, bodies}: {token: string, bodies: Body[]}) {
     </>}
     {matches.map(item => <button data-locate key={item.id} onClick={() =>
       document.getElementById('body-' + item.id)?.focus({preventScroll:true})}>定位 · {item.name}</button>)}
-    {visible.map(note => <button key={note.id} onClick={() => open(note)}>
-      {natural && keyword && <small aria-hidden="true">{direct.has(note.id!) ? '匹配' : '关联'} · {note.source || '本地笔记'}<br/></small>}
-      {note.body.trim().split('\n')[0].slice(0,36)}
-    </button>)}
+    <nav aria-label="知识视图">
+      {['星图','知识树','关系网络','列表'].map(name =>
+        <button key={name} aria-pressed={view === name} onClick={() => {
+          if (name === '星图') sky?.dispatchEvent(new Event('overview', {bubbles:true}))
+          switchTo(name)
+        }}>{name}</button>)}
+    </nav>
+    {visible.length > 30 && <div>
+      <button disabled={!page} onClick={() => paginate(page-1)}>上一页</button>
+      {start+1}–{start+local.length} / {visible.length}
+      <button disabled={start+30 >= visible.length} onClick={() => paginate(page+1)}>下一页</button>
+    </div>}
+    {view === '列表' && <>
+      <select aria-label="列表排序" value={sort} onChange={e => {order(e.target.value); paginate(0)}}>
+        <option>默认顺序</option><option>标题升序</option><option>标题降序</option>
+      </select>
+      {!!local.length && !!galaxies.length && <>
+        <select aria-label="批量投影目标" value={destination} onChange={e => {choose(e.target.value); reveal(false)}}>
+          <option value="">选择目标星系</option>{options}
+        </select>
+        <button disabled={!galaxy} onClick={() => reveal(!batch)}>{batch ? '关闭预览' : '预览本页投影'}</button>
+        {batch && galaxy && <details open>
+          <summary>本页 → {galaxy.name}（仅预览，未写入）</summary>
+          <ul>{local.map(n => <li key={n.id}>{title(n.id!)} · {projected(n.id, destination) ? '已有投影' : '新增投影'}</li>)}</ul>
+        </details>}
+      </>}
+      <div role="group" aria-label="笔记列表">{local.map(button)}</div>
+    </>}
+    {view === '星图' && sky && createPortal(local.map((note,i) => {
+      const angle = i * 2*Math.PI / Math.min(local.length, 15)
+      const radius = i < 15 ? 33 : 49
+      return <div className="note-star" key={note.id}
+        style={{left:50+radius*Math.cos(angle)+'%',top:50+radius*Math.sin(angle)+'%'}}>
+        {button(note)}
+      </div>
+    }), sky)}
+    {(tree || view === '关系网络') && !!local.length && <div className="note-network">
+      <ReactFlow key={view+start+filter} nodes={nodes} fitView minZoom={0.1}
+        nodesConnectable={false} nodesDraggable={false} elementsSelectable={false}
+        edges={relations.map((edge,i) => ({...edge,id:String(i),markerEnd:{type:MarkerType.ArrowClosed}}))}>
+        <Controls showInteractive={false}/>
+      </ReactFlow>
+    </div>}
     <button onClick={() => open(blank)}>捕获想法</button>
     {!!structure.history.length && <details>
       <summary>变更历史</summary>

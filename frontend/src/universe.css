@@ -133,3 +133,10 @@ body { margin: 0 }
 }
 .universe[data-pure=true] .sky::before { visibility: hidden }
 .planets li button { text-shadow: 0 1px 5px #000; letter-spacing: .08em }
+.universe section button[aria-pressed=true], .note-star button[aria-pressed=true] { border-color: #89dbff; background: #215179 }
+.note-star { position: absolute; transform: translate(-50%, -50%); z-index: 2 }
+.note-star button::before { content: ""; display:block; margin:auto; width:12px; height:12px; background:#aff; border-radius:50%; box-shadow:0 0 15px cyan }
+.note-network { height: 54dvh; background:#0c172880 }
+.note-network .react-flow__node { background:#16233a; color:white; border-color:#6188af; pointer-events:auto }
+.note-network .react-flow__node button { pointer-events:auto; max-width:100%; margin:0 }
+.viewport:has(.celestial) { min-height: 55dvh }
