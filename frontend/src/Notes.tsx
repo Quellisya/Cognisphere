@@ -9,8 +9,8 @@ const blank = { source: '', body: '' }
 
 export function Notes({token, bodies}: {token: string, bodies: Body[]}) {
   const galaxies = bodies.filter(body => body.kind === '星系')
-  const [state, update] = useState<Structure>({links:[], aliases:{}, revision:0, history:[]})
-  const {links, aliases} = state
+  const [structure, update] = useState<Structure>({links:[], aliases:{}, revision:0, history:[]})
+  const {links, aliases} = structure
   const [preview, show] = useState('')
   const [records, list] = useState<Note[]>([])
   const notes = records.filter(n => !aliases[n.id!])
@@ -47,7 +47,7 @@ export function Notes({token, bodies}: {token: string, bodies: Body[]}) {
     try {
       const response = await fetch('/api/v1/links?remove=' + remove, {
         method: 'PUT', body: JSON.stringify({node:draft.id, target, kind}),
-        headers: {'Content-Type':'application/json', 'X-Session':token,'X-Revision':String(state.revision)}
+        headers: {'Content-Type':'application/json', 'X-Session':token,'X-Revision':String(structure.revision)}
       })
       if (await conflict(response)) return
       if (!response.ok) throw Error()
@@ -82,7 +82,7 @@ export function Notes({token, bodies}: {token: string, bodies: Body[]}) {
     try {
       const response = await fetch('/api/v1/' + action, {
         method:'POST', body:JSON.stringify({node:draft.id,target:preview}),
-        headers:{'Content-Type':'application/json','X-Session':token,'X-Revision':String(state.revision)}
+        headers:{'Content-Type':'application/json','X-Session':token,'X-Revision':String(structure.revision)}
       })
       if (await conflict(response)) return
       if (!response.ok) throw Error()
@@ -108,7 +108,7 @@ export function Notes({token, bodies}: {token: string, bodies: Body[]}) {
     try {
       const response = await fetch('/api/v1/capture', {
         method: 'POST', body: JSON.stringify(draft),
-        headers: {'Content-Type':'application/json', 'X-Session':token, 'Idempotency-Key':crypto.randomUUID(),'X-Revision':String(state.revision)}
+        headers: {'Content-Type':'application/json', 'X-Session':token, 'Idempotency-Key':crypto.randomUUID(),'X-Revision':String(structure.revision)}
       })
       if (response.status === 409) {
         const {current, changes} = (await response.json()).detail
@@ -157,10 +157,10 @@ export function Notes({token, bodies}: {token: string, bodies: Body[]}) {
       {note.body.trim().split('\n')[0].slice(0,36)}
     </button>)}
     <button onClick={() => open(blank)}>捕获想法</button>
-    {!!state.history.length && <details>
+    {!!structure.history.length && <details>
       <summary>变更历史</summary>
       <button disabled={busy} onClick={() => commit('undo')}>撤销上次变更</button>
-      <ol reversed>{state.history.map((item,i) => <li key={state.revision-i}>{item.label}</li>)}</ol>
+      <ol reversed>{structure.history.map((item,i) => <li key={structure.revision-i}>{item.label}</li>)}</ol>
     </details>}
     {status.startsWith('无法') && <p role="alert">{status}</p>}
     <dialog ref={dialog} className="notes">
