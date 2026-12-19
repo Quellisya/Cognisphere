@@ -1,4 +1,5 @@
 import { Controls } from './Controls'
+import { Space } from './Space'
 import { useState } from 'react'
 
 export function App() {
@@ -8,6 +9,7 @@ export function App() {
 
   return (
     <main className="universe">
+      <Space />
       <header>知穹 <span>COGNISPHERE</span></header>
       <div className="sky">
         <div className="core" aria-hidden="true" />
