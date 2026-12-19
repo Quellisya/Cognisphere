@@ -1,3 +1,4 @@
+import { Papers } from './Papers'
 import { Verification } from './Verification'
 import { useRef, useState } from 'react'
 
@@ -39,6 +40,7 @@ export function Tasks({token, logs}:{token:string, logs:{id?:string,body:string}
     finally { saving(false) }
   }
   return <>
+    <Papers token={token}/>
     <button onClick={open}>提交成果</button>
     <dialog className="notes" ref={dialog}>
       <button disabled={busy} onClick={()=>dialog.current?.close()}>返回工作区</button>

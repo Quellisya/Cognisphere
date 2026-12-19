@@ -20,13 +20,13 @@ class Clock(datetime):
         return cls(2030, 1, 1, tzinfo=timezone.utc) + timedelta(days=day)
 verification.datetime = echoes.datetime = Clock
 """
-    script.write_text(Path("server.py").read_text("utf8").replace("8765","8740").replace("Path(__file__).parent", "Path.cwd()").replace("app.mount(", clock + "app.mount("), encoding="utf8")
+    script.write_text(Path("server.py").read_text("utf8").replace("8765","8836").replace("Path(__file__).parent", "Path.cwd()").replace("app.mount(", clock + "app.mount("), encoding="utf8")
     process = subprocess.Popen([sys.executable, str(script)], env=dict(os.environ, PYTHONPATH=str(Path.cwd()) + os.pathsep + os.getenv("PYTHONPATH",""), COGNISPHERE_HOME=str(root)))
     try:
         for _ in range(60):
             assert process.poll() is None, "Local server failed"
             try:
-                page.goto("http://127.0.0.1:8740", wait_until="networkidle")
+                page.goto("http://127.0.0.1:8836", wait_until="networkidle")
                 break
             except Exception:
                 time.sleep(.1)
@@ -42,14 +42,21 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 
 class Provider(BaseHTTPRequestHandler):
+    score = 4
     def do_POST(self):
         payload = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
         prompt = payload["messages"][-1]["content"]
         reply = "连接成功"
-        if "question" in prompt:
+        if "试卷" in prompt:
+            assert "Shell Lab" in str(payload)
+            if "模拟卷" in str(payload):
+                reply = json.dumps(dict(questions=["甲", "乙"], answer="禁止泄露"))
+            else:
+                reply = json.dumps(dict(questions=["描述信号屏蔽过程", "设计退出测试"]))
+        elif "question" in prompt:
             reply = json.dumps(dict(question="如何处理退出信号？"))
         elif "score" in prompt:
-            reply = json.dumps(dict(score=4, confidence="high", critical_error=False,
+            reply = json.dumps(dict(score=self.score, confidence="high", critical_error=False,
                                     sufficient=True, reason="正确说明信号处理"))
         self.send_response(200)
         self.end_headers()
@@ -133,3 +140,49 @@ with TemporaryDirectory(dir=Path.cwd()) as tmp, sync_playwright() as driver:
         page.get_by_label("每日预算").select_option("12")
         page.get_by_text("预计到期日（按时独立通过）").first.click()
         expect(page.get_by_text("2030-01-02 → 2030-01-05 → 2030-01-12 → 2030-01-26 → 2030-02-25 → 2030-04-26 → 2030-08-24 → 2031-02-20").first).to_be_visible()
+
+        stale = browser.new_page()
+        stale.goto(page.url)
+        stale.get_by_role("button", name="记忆回响").click()
+        for tab in [page, stale]:
+            tab.get_by_label("复习回答").first.fill("循环 waitpid 回收所有已退出子进程")
+        page.get_by_text("确认复习评分").first.click()
+        expect(page.get_by_text("独立正确 · 阶段 1 · 3 天")).to_be_visible()
+        expect(page.get_by_text("今日安排 · 1 项 · 2 分钟")).to_be_visible()
+        stale.get_by_text("确认复习评分").first.click()
+        expect(stale.get_by_text("此周期已结束")).to_be_visible()
+
+        stale.close()
+        for offset, score, hinted, expected in [
+            (4, 2, False, "部分正确 · 阶段 1 · 2 天"),
+            (6, 4, True, "提示后正确 · 阶段 0 · 1 天"),
+            (7, 4, False, "独立正确 · 阶段 1 · 3 天"),
+            (10, 1, False, "关键失败 · 阶段 0 · 1 天"),
+        ]:
+            day.write_text(str(offset))
+            page.reload()
+            page.get_by_role("button", name="记忆回响").click()
+            expect(page.get_by_label("复习回答")).to_have_count(2)
+            unit = page.locator("article").filter(has=page.get_by_label("复习回答")).last
+            expect(unit.get_by_text("等价变题", exact=False)).to_be_visible()
+            Provider.score = score
+            unit.get_by_label("复习回答").fill("在多个进程同时退出时循环回收")
+            if hinted:
+                unit.get_by_label("使用过提示").check()
+            unit.get_by_text("确认复习评分").click()
+            expect(page.get_by_text(expected)).to_be_visible()
+
+        page.get_by_role("button", name="关闭", exact=True).click()
+        page.get_by_text("配置试卷").click()
+        page.get_by_label("试卷模式").select_option("摸底卷")
+        page.get_by_label("已核验范围").select_option("Shell Lab")
+        page.get_by_label("每题分值").fill("50")
+        page.get_by_text("生成试卷").click()
+        expect(page.get_by_text("摸底卷 · 120 分钟 · 100 分")).to_be_visible()
+        expect(page.get_by_text("设计退出测试", exact=False)).to_be_visible()
+        page.get_by_text("重新组卷").click()
+        page.get_by_label("试卷模式").select_option("模拟卷")
+        page.get_by_label("考试范围").fill("Shell Lab")
+        page.get_by_text("生成试卷").click()
+        expect(page.get_by_text("组卷失败", exact=False)).to_be_visible()
+        expect(page.get_by_text("禁止泄露")).to_have_count(0)
