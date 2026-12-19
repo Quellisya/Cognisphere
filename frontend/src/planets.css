@@ -35,3 +35,38 @@
 @media (max-width: 1100px) {
   .details { top: auto; bottom: 8px; width: auto; left: 16px; max-height: 26dvh; background: #111929ee }
 }
+
+.universe .beacon.beacon {
+  position: fixed; bottom: 4vh; right: 3vw; z-index: 9;
+  background: radial-gradient(circle at 26% 50%, #75caf580, transparent 38%), #102239;
+  color: white; border: 1px solid #7bcfff; border-radius: 36px;
+}
+.assistant {
+  position: fixed; right: 16px; top: 16%; z-index: 8;
+  width: clamp(220px, 20vw, 320px); box-sizing: border-box;
+  max-height: 64dvh; overflow: auto; padding: 18px; text-align: left; font-size: 14px;
+}
+.universe .assistant button, .universe .panel-tabs button { padding: 6px 10px }
+.assistant > button { float: right; margin: 0 }
+.universe .assistant p { margin: 8px 0; color: #c1d5ef }
+.assistant [role=status] { display: flex; gap: 10px; align-items: center; color: #ffda92 }
+.assistant [role=status]::before {
+  content: ""; width: 30px; height: 30px; border-radius: 50%;
+  background: repeating-conic-gradient(currentColor 0deg 5deg, transparent 5deg 15deg);
+  mask: radial-gradient(transparent 42%, black 45%);
+}
+.panel-tabs { display: none }
+@media (min-width: 1101px) {
+  .universe:has(.assistant) .details { left: 16px; right: auto }
+}
+@media (max-width: 1100px) {
+  .universe .beacon.beacon { bottom: 12vh; right: 8px; padding: 6px 10px }
+  .universe:has(.assistant) .details, .assistant {
+    top: 136px; bottom: auto; left: 16px; width: auto; max-height: 48dvh;
+  }
+  .panel-tabs { display: flex; position: fixed; right: 16px; top: 136px; z-index: 9 }
+  .universe:has(.panel-tabs) :is(.details, .assistant) { top: 190px; max-height: calc(84dvh - 190px) }
+  .universe .panel-tabs [aria-selected=false] { background: transparent; color: white }
+  .universe .panel-tabs [aria-selected=true] { background: #ffda92; color: #060a13 }
+  [data-inactive=true] { display: none }
+}
