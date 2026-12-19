@@ -172,7 +172,10 @@ with TemporaryDirectory(dir=Path.cwd()) as tmp, sync_playwright() as driver:
             unit.get_by_text("确认复习评分").click()
             expect(page.get_by_text(expected)).to_be_visible()
         expect(page.get_by_text("Shell Lab · 记忆衰退")).to_be_visible()
-        for offset, score, status in [(11, 1, "需重新学习"), (12, 4, "待复习")]:
+        for offset, score, status in [
+            (11, 2, "记忆衰退"), (12, 1, "记忆衰退"),
+            (13, 1, "需重新学习"), (14, 4, "待复习"),
+        ]:
             day.write_text(str(offset))
             page.reload()
             page.get_by_role("button", name="记忆回响").click()
@@ -180,6 +183,7 @@ with TemporaryDirectory(dir=Path.cwd()) as tmp, sync_playwright() as driver:
             Provider.score = score
             unit.get_by_label("复习回答").fill("再次尝试")
             unit.get_by_text("确认复习评分").click()
+            expect(unit).to_have_count(0)
             expect(page.get_by_text(f"Shell Lab · {status}", exact=True)).to_be_visible()
             expect(page.get_by_text("优先重新核验", exact=False)).to_be_visible()
 

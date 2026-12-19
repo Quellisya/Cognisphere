@@ -45,7 +45,7 @@ def units(db):
     for unit in result.values():
         relation = unit["dimension"] == "关联"
         unit["target"] = f'航线 · {unit["scope"]} · {unit["standard"]}' if relation else unit["scope"]
-        unit["failure_days"] = failures.setdefault((unit["target"], unit["dimension"]), set())
+        unit["memory"] = failures.setdefault((unit["target"], unit["dimension"]), dict(days=set(), declined=False))
     for uid, raw in db.execute(text("SELECT unit, evidence FROM echo_history ORDER BY seq")):
         if uid not in result:
             continue
@@ -53,15 +53,18 @@ def units(db):
         unit = result[uid]
         unit.update(stage=event["stage"], due=datetime.fromisoformat(event["due"]),
                     cycle=event["next"], last=event)
+        memory = unit["memory"]
         if event["result"] == "独立正确":
             unit["passed"] = datetime.fromisoformat(event["at"])
             unit["success_stage"] = event["stage"]
-            unit["failure_days"].clear()
+            memory["days"].clear()
+            memory["declined"] = False
         elif event["result"] == "关键失败" and not event["hinted"]:
             day = event.get("local_day") or datetime.fromisoformat(event["at"]).astimezone().date().isoformat()
-            unit["failure_days"].add(day)
-        elif event["result"] == "部分正确" and not event["hinted"] and len(unit["failure_days"]) == 1:
-            unit["failure_days"].clear()
+            memory["declined"] = True
+            memory["days"].add(day)
+        elif event["result"] == "部分正确" and not event["hinted"] and len(memory["days"]) == 1:
+            memory["days"].clear()
     for unit in result.values():
         topic = unit["standard"] + unit["question"]
         if re.search(r"代码|函数|进程|算法|编程|程序", topic):
@@ -84,8 +87,10 @@ def queue(db):
         days = (now - unit["passed"]).total_seconds() / 86400
         retention = 0.85 ** (days / INTERVALS[unit.get("success_stage", 0)])
         risk = 0 if retention >= .85 else 1 if retention >= .65 else 2 if retention >= .40 else 3
-        failed = len(unit.pop("failure_days"))
-        level = min(3, failed + 1) if failed else int(unit["due"] <= now)
+        memory = unit.pop("memory")
+        level = int(unit["due"] <= now)
+        if memory["declined"]:
+            level = 3 if len(memory["days"]) >= 2 else 2
         state = states.setdefault(unit["target"], dict(level=0, items=[]))
         state["level"] = max(state["level"], level)
         state["items"].append(dict(id=unit["id"], dimension=unit["dimension"], risk=risk,

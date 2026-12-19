@@ -82,7 +82,7 @@ export function Echoes({token}:{token:string}) {
     <p>未来复习 · {data.future} 项</p>
     {data.upcoming && <p>下次到期 · {data.upcoming.slice(0,16).replace('T',' ')} UTC</p>}
     <p>独立通过后的间隔（天）{data.intervals.join('、')}</p>
-    {Object.entries(data.states).map(([scope,{level,items}])=><section key={scope}>
+    {Object.entries(data.states).map(([scope,{level,items}])=><div key={scope}>
       <strong>{scope} · {levels[level]}</strong>
       {items.map(item=><div key={item.id}>
         <svg width="42" height="32" aria-hidden="true" style={{verticalAlign:'middle'}}>
@@ -94,6 +94,6 @@ export function Echoes({token}:{token:string}) {
         {item.dimension} · {levels[item.level]} · {['低风险','候选','高风险','优先重新核验'][item.risk]}
         {item.due && item.level>1 && ' · 已到期'}
       </div>)}
-    </section>)}
+    </div>)}
   </>
 }
