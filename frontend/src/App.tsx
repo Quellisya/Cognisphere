@@ -36,7 +36,7 @@ export function App({ session }: { session?: Session }) {
       <section aria-live="polite">
         <h1>{welcome ? '开启你的知识宇宙' : demo ? '演示宇宙' : workspace?.name ?? '我的知识宇宙'}</h1>
         {!demo && workspace && <div>{workspace.path}</div>}
-        <>{workspace && session && !demo ? <Notes key={workspace.path} token={session.token}/> : <p>{welcome ? '本机使用，无需登录' : demo ? '示例节点不会写入你的宇宙' : '尚无知识节点'}</p>}</>
+        <>{workspace && session && !demo ? <Notes bodies={bodies} key={workspace.path} token={session.token}/> : <p>{welcome ? '本机使用，无需登录' : demo ? '示例节点不会写入你的宇宙' : '尚无知识节点'}</p>}</>
         {!demo && workspace && session && <>
           {(['星系', '天体'] as const).map(kind => <button key={kind} onClick={() =>
             setSelected({kind, name:'', id:'', parent:'', x:kind === '星系' ? 25 : 75, y:50, color:'#88ccff'})
