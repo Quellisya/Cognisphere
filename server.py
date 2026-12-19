@@ -1,3 +1,4 @@
+import papers
 import verification
 import echoes
 from budget import usage
@@ -437,6 +438,17 @@ app.include_router(notes.routes(lambda: Path(json.loads(current.read_text("utf8"
 @app.get("/api/v1/echoes")
 def daily_echoes(db=Depends(task_database)):
     return echoes.queue(db)
+
+
+@app.get("/api/v1/papers")
+def paper_options(db=Depends(goal_database)):
+    return dict(scopes=sorted({u["scope"] for u in echoes.units(db).values()}),
+                materials=papers.resources(db), goals=goals(db))
+
+
+@app.post("/api/v1/papers", dependencies=[Depends(authorize)])
+def create_paper(plan: papers.Plan, db=Depends(goal_database)):
+    return papers.generate(db, plan)
 
 
 app.mount("/", StaticFiles(directory=Path(__file__).parent / "frontend/dist", html=True))

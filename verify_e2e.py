@@ -20,13 +20,13 @@ class Clock(datetime):
         return cls(2030, 1, 1, tzinfo=timezone.utc) + timedelta(days=day)
 verification.datetime = echoes.datetime = Clock
 """
-    script.write_text(Path("server.py").read_text("utf8").replace("8765","8740").replace("Path(__file__).parent", "Path.cwd()").replace("app.mount(", clock + "app.mount("), encoding="utf8")
+    script.write_text(Path("server.py").read_text("utf8").replace("8765","8836").replace("Path(__file__).parent", "Path.cwd()").replace("app.mount(", clock + "app.mount("), encoding="utf8")
     process = subprocess.Popen([sys.executable, str(script)], env=dict(os.environ, PYTHONPATH=str(Path.cwd()) + os.pathsep + os.getenv("PYTHONPATH",""), COGNISPHERE_HOME=str(root)))
     try:
         for _ in range(60):
             assert process.poll() is None, "Local server failed"
             try:
-                page.goto("http://127.0.0.1:8740", wait_until="networkidle")
+                page.goto("http://127.0.0.1:8836", wait_until="networkidle")
                 break
             except Exception:
                 time.sleep(.1)
@@ -46,7 +46,10 @@ class Provider(BaseHTTPRequestHandler):
         payload = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
         prompt = payload["messages"][-1]["content"]
         reply = "连接成功"
-        if "question" in prompt:
+        if "试卷" in prompt:
+            assert "Shell Lab" in str(payload)
+            reply = json.dumps(dict(questions=["描述信号屏蔽过程", "设计退出测试"]))
+        elif "question" in prompt:
             reply = json.dumps(dict(question="如何处理退出信号？"))
         elif "score" in prompt:
             reply = json.dumps(dict(score=4, confidence="high", critical_error=False,
@@ -133,3 +136,14 @@ with TemporaryDirectory(dir=Path.cwd()) as tmp, sync_playwright() as driver:
         page.get_by_label("每日预算").select_option("12")
         page.get_by_text("预计到期日（按时独立通过）").first.click()
         expect(page.get_by_text("2030-01-02 → 2030-01-05 → 2030-01-12 → 2030-01-26 → 2030-02-25 → 2030-04-26 → 2030-08-24 → 2031-02-20").first).to_be_visible()
+
+        page.get_by_role("button", name="关闭", exact=True).click()
+        page.get_by_text("配置试卷").click()
+        page.get_by_label("试卷模式").select_option("摸底卷")
+        page.get_by_label("已核验范围").select_option("Shell Lab")
+        page.get_by_label("每题分值").fill("50")
+        page.get_by_text("生成试卷").click()
+        expect(page.get_by_text("摸底卷 · 120 分钟 · 100 分")).to_be_visible()
+        expect(page.get_by_text("设计退出测试", exact=False)).to_be_visible()
+
+
