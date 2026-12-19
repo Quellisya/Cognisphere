@@ -47,7 +47,7 @@ export function App({ session }: { session?: Session }) {
         <div className="core" aria-hidden="true" />
         {!welcome && <span>认知核心</span>}
         {demo && <DemoPlanets low={low} pure={pure} />}
-        {!demo && !welcome && bodies.map(body => <button className="celestial" key={body.id}
+        {!demo && !welcome && bodies.map(body => <button className="celestial" id={'body-' + body.id} key={body.id}
           style={{left: body.x + '%', top: body.y + '%', color: body.color}}
           title={body.kind} onClick={() => setSelected(body)}>
           <i aria-hidden>{body.kind === '星系' ? '✧' : '●'}</i>{body.name}

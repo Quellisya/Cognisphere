@@ -29,6 +29,8 @@ export function Camera({ enabled, children }: { enabled: boolean, children: Reac
   useEffect(() => {
     if (!enabled) return
     const map = viewport.current!
+    function overview() { setAnimate(false); setView(home) }
+    map.addEventListener('overview', overview)
     function zoom(event: WheelEvent) {
       event.preventDefault()
       if (drag.current) return
@@ -54,12 +56,20 @@ export function Camera({ enabled, children }: { enabled: boolean, children: Reac
     map.addEventListener('wheel', zoom, { passive: false })
     window.addEventListener('keydown', reset)
     return () => {
+      map.removeEventListener('overview', overview)
       map.removeEventListener('wheel', zoom)
       window.removeEventListener('keydown', reset)
     }
   }, [enabled])
 
   return <div ref={viewport} className="viewport" aria-keyshortcuts="Home Shift+Enter" role="region" aria-label="知识星图"
+    onFocus={event => {
+      const item = event.target
+      if (!item.matches('.celestial') || !(event.relatedTarget instanceof Element && event.relatedTarget.hasAttribute('data-locate'))) return
+      setAnimate(true)
+      setView({x: event.currentTarget.clientWidth / 2 - item.offsetLeft,
+        y: event.currentTarget.clientHeight / 2 - item.offsetTop, scale: 1})
+    }}
     onDoubleClick={event => enter(event.target)}
     onKeyDown={event => {
       if (event.shiftKey && event.key === 'Enter') {

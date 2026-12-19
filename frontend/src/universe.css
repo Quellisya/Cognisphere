@@ -139,3 +139,4 @@ body { margin: 0 }
 .note-network { height: 54dvh; background:#0c172880 }
 .note-network .react-flow__node { background:#16233a; color:white; border-color:#6188af; pointer-events:auto }
 .note-network .react-flow__node button { pointer-events:auto; max-width:100%; margin:0 }
+.viewport:has(.celestial) { min-height: 55dvh }
