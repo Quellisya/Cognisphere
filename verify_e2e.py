@@ -20,7 +20,7 @@ class Clock(datetime):
         return cls(2030, 1, 1, tzinfo=timezone.utc) + timedelta(days=day)
 verification.datetime = echoes.datetime = Clock
 """
-    script.write_text(clock.join(Path("server.py").read_text("utf8").replace("8765","8740").replace("Path(__file__).parent", "Path.cwd()").replace("app.mount(", "@CLOCK@app.mount(").split("@CLOCK@")), encoding="utf8")
+    script.write_text(Path("server.py").read_text("utf8").replace("8765","8740").replace("Path(__file__).parent", "Path.cwd()").replace("app.mount(", clock + "app.mount("), encoding="utf8")
     process = subprocess.Popen([sys.executable, str(script)], env=dict(os.environ, PYTHONPATH=str(Path.cwd()) + os.pathsep + os.getenv("PYTHONPATH",""), COGNISPHERE_HOME=str(root)))
     try:
         for _ in range(60):

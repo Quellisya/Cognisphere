@@ -49,6 +49,11 @@ def queue(db):
         retention = 0.85 ** (days / INTERVALS[unit["stage"]])
         # Importance and prerequisite value default to neutral before annotation.
         unit["priority"] = .45 * (1 - retention) + .25 * .5 + .20 * .5
+        date = unit["due"]
+        unit["dates"] = [date.date()]
+        for interval in INTERVALS[unit["stage"] + 1:]:
+            date += timedelta(days=interval)
+            unit["dates"].append(date.date())
         due.append(unit)
     due.sort(key=lambda u: (-u["priority"], u["due"], u["id"]))
     return dict(future=len(future), upcoming=min(future, default=None), due=due, intervals=INTERVALS)
