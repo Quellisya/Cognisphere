@@ -1,3 +1,4 @@
+import { Controls } from './Controls'
 import { useState } from 'react'
 
 export function App() {
@@ -25,6 +26,8 @@ export function App() {
           {demo ? '退出演示' : '体验演示宇宙'}
         </button>
       </section>
+      {!welcome && <Controls key={mode} />}
     </main>
   )
 }
+
