@@ -333,6 +333,58 @@ def freeze(task: Task, db=Depends(task_database)):
     return dict(id=uid, **task.model_dump())
 
 
+from fastapi import Body as Payload
+from hashlib import sha256
+
+
+@app.post("/api/v1/resources/{node}", dependencies=[Depends(authorize)])
+def resources(node: str, x_source: str = Header(""), save: bool = False,
+              raw: bytes = Payload(b"", media_type="application/octet-stream")):
+    root = Path(json.loads(current.read_text("utf8"))["path"])
+    with notes.lock, database(root).begin() as db:
+        if node not in notes.scan(root / "knowledge"):
+            raise HTTPException(404)
+        db.execute(text("""CREATE TABLE IF NOT EXISTS resources (
+            node TEXT, digest TEXT, source TEXT, body TEXT, original BLOB,
+            PRIMARY KEY(node,digest,source))"""))
+        from urllib.parse import unquote
+        source = unquote(x_source)
+        preview = None
+        if source:
+            try:
+                body = extract(source, raw).strip()
+                if not body or len(body) > 2000000:
+                    raise ValueError
+            except Exception:
+                raise HTTPException(422, "无法提取文本")
+            digest = sha256(body.encode()).hexdigest()
+            duplicate = db.scalar(text("SELECT source FROM resources WHERE digest=:digest LIMIT 1"),
+                                  dict(digest=digest))
+            if save:
+                db.execute(text("INSERT OR IGNORE INTO resources VALUES (:node,:digest,:source,:body,:raw)"),
+                           dict(node=node, digest=digest, source=source, body=body, raw=raw))
+            else:
+                preview = dict(source=source, body=body, duplicate=duplicate)
+        rows = db.execute(text("SELECT source,body FROM resources WHERE node=:node ORDER BY rowid DESC"),
+                          dict(node=node))
+        return dict(items=[dict(row) for row in rows.mappings()], preview=preview)
+
+
+def extract(source, raw):
+    if len(raw) > 10000000:
+        raise ValueError
+    if source.startswith(("https://", "http://")) or source.lower().endswith((".html", ".htm")):
+        return raw.decode("utf-8-sig")
+    if source.lower().endswith(".pdf"):
+        from io import BytesIO
+        from pypdf import PdfReader
+        return "\n".join(page.extract_text() for page in PdfReader(BytesIO(raw)).pages)
+    if source.lower().endswith((".md", ".markdown", ".txt")):
+        return raw.decode("utf-8-sig")
+    raise ValueError
+
+
+
 app.include_router(notes.routes(lambda: Path(json.loads(current.read_text("utf8"))["path"]), database, token, checked_structure))
 app.mount("/", StaticFiles(directory=Path(__file__).parent / "frontend/dist", html=True))
 
