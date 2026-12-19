@@ -1,6 +1,7 @@
 import { createPortal } from 'react-dom'
 import { ReactFlow, MarkerType, Controls } from '@xyflow/react'
 import '@xyflow/react/dist/style.css'
+import { Tasks } from './Tasks'
 import { useEffect, useRef, useState } from 'react'
 
 import type { Body } from './BodyEditor'
@@ -266,6 +267,7 @@ export function Notes({token, bodies, sky}: {sky: HTMLDivElement | null, token: 
       </ReactFlow>
     </div>}
     <button onClick={() => open(blank)}>捕获想法</button>
+    <Tasks token={token} logs={notes}/>
     {!!structure.history.length && <details>
       <summary>变更历史</summary>
       <button disabled={busy} onClick={() => commit('undo')}>撤销上次变更</button>
