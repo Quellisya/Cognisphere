@@ -102,3 +102,32 @@ def advance(db, uid, turn):
     if not result.rowcount:
         raise HTTPException(409)
     return state
+class Explanation(BaseModel):
+    model_config = ConfigDict(str_strip_whitespace=True)
+    mechanism: str = Field(min_length=1, max_length=4000)
+    boundary: str = Field(min_length=1, max_length=4000)
+    endpoint: str
+    model: str
+
+
+class ComparisonGrade(Assessment):
+    mechanism: bool
+    boundary: bool
+
+
+def assess_route(route, answer):
+    prompt = (
+        "分别核验学习者是否独立解释共同机制(mechanism)及差异和失效边界(boundary)。"
+        "仅照抄、无关或证据不足时 sufficient=false。score 为0至4整数，3为充分，4为深入。"
+        '只返回 JSON {"mechanism":false,"boundary":false,"score":0,"confidence":"high",'
+        '"critical_error":false,"sufficient":false,"reason":"具体依据"}'
+    )
+    try:
+        data = Message(mode="local", endpoint=answer.endpoint, model=answer.model, prompt=prompt)
+        evidence = dict(reference=route, mechanism=answer.mechanism, boundary=answer.boundary)
+        grade = ComparisonGrade.model_validate_json(complete(data, evidence)["reply"])
+    except ValueError:
+        raise HTTPException(502, "Invalid model response") from None
+    passed = (grade.mechanism and grade.boundary and grade.sufficient and grade.score >= 3
+              and grade.confidence == "high" and not grade.critical_error)
+    return dict(passed=passed, reason=grade.reason, mechanism=answer.mechanism, boundary=answer.boundary)

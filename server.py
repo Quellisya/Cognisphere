@@ -481,13 +481,14 @@ def analogy_database(x_workspace: str = Header()):
     with database(root).begin() as db:
         db.execute(text("""CREATE TABLE IF NOT EXISTS analogies (
             id TEXT PRIMARY KEY, pair TEXT UNIQUE, comparison TEXT NOT NULL)"""))
+        db.execute(text("CREATE TABLE IF NOT EXISTS analogy_reviews (id TEXT PRIMARY KEY, review TEXT)"))
         yield db
 
 
 @app.get("/api/v1/analogies")
 def analogies(db=Depends(analogy_database)):
-    return [dict(id=uid, **json.loads(comparison)) for uid, comparison in
-            db.execute(text("SELECT id, comparison FROM analogies ORDER BY rowid DESC"))]
+    return [dict(id=uid, review=json.loads(review) if review else None, **json.loads(comparison)) for uid, comparison, review in
+            db.execute(text("SELECT id, comparison, review FROM analogies LEFT JOIN analogy_reviews USING(id) ORDER BY analogies.rowid DESC"))]
 
 
 @app.post("/api/v1/analogies", dependencies=[Depends(authorize)])
@@ -500,6 +501,15 @@ def confirm_analogy(route: Analogy, db=Depends(analogy_database)):
     return analogies(db)
 
 
+@app.post("/api/v1/analogies/{uid}/verify", dependencies=[Depends(authorize)])
+def verify_route(uid: str, answer: verification.Explanation, db=Depends(analogy_database)):
+    row = db.scalar(text("SELECT comparison FROM analogies WHERE id=:id"), dict(id=uid))
+    if not row:
+        raise HTTPException(404)
+    review = verification.assess_route(json.loads(row), answer)
+    db.execute(text("INSERT OR REPLACE INTO analogy_reviews VALUES (:id,:review)"),
+               dict(id=uid, review=json.dumps(review)))
+    return analogies(db)
 @app.post("/api/v1/echoes/{uid}", dependencies=[Depends(authorize)])
 def submit_review(uid: str, turn: echoes.Review, db=Depends(task_database)):
     return echoes.review(db, uid, turn)

@@ -41,6 +41,11 @@ def units(db):
         seq INTEGER PRIMARY KEY, unit TEXT, cycle TEXT UNIQUE, evidence TEXT)"""))
     for unit in result.values():
         unit["cycle"] = identity(unit["id"], "cycle", unit["due"].isoformat())
+    failures = {}
+    for unit in result.values():
+        relation = unit["dimension"] == "关联"
+        unit["target"] = f'航线 · {unit["scope"]} · {unit["standard"]}' if relation else unit["scope"]
+        unit["memory"] = failures.setdefault((unit["target"], unit["dimension"]), dict(days=set(), declined=False))
     for uid, raw in db.execute(text("SELECT unit, evidence FROM echo_history ORDER BY seq")):
         if uid not in result:
             continue
@@ -48,8 +53,18 @@ def units(db):
         unit = result[uid]
         unit.update(stage=event["stage"], due=datetime.fromisoformat(event["due"]),
                     cycle=event["next"], last=event)
+        memory = unit["memory"]
         if event["result"] == "独立正确":
             unit["passed"] = datetime.fromisoformat(event["at"])
+            unit["success_stage"] = event["stage"]
+            memory["days"].clear()
+            memory["declined"] = False
+        elif event["result"] == "关键失败" and not event["hinted"]:
+            day = event.get("local_day") or datetime.fromisoformat(event["at"]).astimezone().date().isoformat()
+            memory["declined"] = True
+            memory["days"].add(day)
+        elif event["result"] == "部分正确" and not event["hinted"] and len(memory["days"]) == 1:
+            memory["days"].clear()
     for unit in result.values():
         topic = unit["standard"] + unit["question"]
         if re.search(r"代码|函数|进程|算法|编程|程序", topic):
@@ -67,12 +82,22 @@ def units(db):
 def queue(db):
     now = datetime.now(timezone.utc)
     due, future = [], []
+    states = {}
     for unit in units(db).values():
+        days = (now - unit["passed"]).total_seconds() / 86400
+        retention = 0.85 ** (days / INTERVALS[unit.get("success_stage", 0)])
+        risk = 0 if retention >= .85 else 1 if retention >= .65 else 2 if retention >= .40 else 3
+        memory = unit.pop("memory")
+        level = int(unit["due"] <= now)
+        if memory["declined"]:
+            level = 3 if len(memory["days"]) >= 2 else 2
+        state = states.setdefault(unit["target"], dict(level=0, items=[]))
+        state["level"] = max(state["level"], level)
+        state["items"].append(dict(id=unit["id"], dimension=unit["dimension"], risk=risk,
+                                   due=unit["due"] <= now, level=level))
         if unit["due"] > now:
             future.append(unit["due"])
             continue
-        days = (now - unit["passed"]).total_seconds() / 86400
-        retention = 0.85 ** (days / INTERVALS[unit["stage"]])
         # Importance and prerequisite value default to neutral before annotation.
         unit["priority"] = .45 * (1 - retention) + .25 * .5 + .20 * .5
         date = unit["due"]
@@ -82,7 +107,7 @@ def queue(db):
             unit["dates"].append(date.date())
         due.append(unit)
     due.sort(key=lambda u: (-u["priority"], u["due"], u["id"]))
-    return dict(future=len(future), upcoming=min(future, default=None), due=due, intervals=INTERVALS)
+    return dict(states=states, future=len(future), upcoming=min(future, default=None), due=due, intervals=INTERVALS)
 
 
 class Review(BaseModel):
@@ -125,6 +150,7 @@ def review(db, uid, turn):
         days = (days + 1) // 2
     now = datetime.now(timezone.utc)
     event = dict(**evidence, **grade.model_dump(), result=result, stage=stage, days=days,
+                 local_day=now.astimezone().date().isoformat(),
                  at=now.isoformat(), due=(now + timedelta(days=days)).isoformat(), next=str(uuid4()))
     saved = db.execute(text("""INSERT INTO echo_history(unit,cycle,evidence)
         VALUES (:uid,:cycle,:raw) ON CONFLICT(cycle) DO NOTHING"""),
