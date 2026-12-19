@@ -88,3 +88,48 @@ body { margin: 0 }
 .universe select { margin: 6px; padding: 8px; background: #111c30; color: inherit; border-radius: 8px }
 .universe .sky button.celestial { position: absolute; transform: translate(-50%, -50%); background: transparent; border: none; margin: 0; padding: 4px }
 .celestial i { display: block; font: 36px/1.2 sans-serif; text-shadow: 0 0 18px currentColor }
+
+.universe .display-options { position: absolute; top: 18px; right: 2vw; z-index: 10 }
+.universe .display-options button { background: #101c30dd; color: #e6eefb; padding: 8px 14px; font-size: 14px }
+.universe[data-pure=true] > :not(.viewport, .space, .display-options),
+[data-pure=true] :is(.breadcrumb, .sky span, .routes) { visibility: hidden }
+[data-pure=true] .planets li button { font-size: 0; pointer-events: none }
+[data-pure=true] .planets li i { outline: none }
+@media(max-width:960px) {
+  .universe .display-options { top: 2px }
+  .universe .display-options button { padding: 6px; margin: 4px 2px }
+  .universe:has(.display-options) header span { display: none }
+}
+.universe .display-options button[aria-pressed=true] { color: #ffda92; border-color: currentColor }
+.universe:has(.display-options) .core {
+  width: clamp(90px, 14vmin, 172px);
+  background: radial-gradient(circle, white 2%, #fff8cd 12%, #ffc36788 36%, #d7762422 65%, #ffe6a2 72%),
+    repeating-conic-gradient(#ffedb544 0deg, transparent 2deg 6deg);
+  box-shadow: inset 0 0 20px #fff1ba, 0 0 44px #ffb24999, 0 0 160px #ffae4077;
+  position: relative;
+}
+.universe:has(.display-options) .core::before {
+  content: "";
+  position: absolute;
+  inset: -20%;
+  background: repeating-conic-gradient(#ffe7ab88 0deg .45deg, transparent .6deg 15deg);
+  mask: radial-gradient(transparent 46%, black 47% 49%, transparent 50% 55%, black 56% 60%, transparent 61%);
+}
+.universe:has(.display-options) .sky span {
+  top: calc(50% + clamp(68px, 11vmin, 122px));
+  color: #ffe4a4;
+  letter-spacing: .18em;
+}
+.universe:has(.display-options) .sky::before {
+  content: "";
+  position: absolute;
+  width: 64%;
+  height: 56%;
+  border-radius: 50%;
+  border: 1px solid #aecfff25;
+  transform: rotate(-14deg);
+  outline: 1px dashed #aecfff19;
+  outline-offset: 14px;
+}
+.universe[data-pure=true] .sky::before { visibility: hidden }
+.planets li button { text-shadow: 0 1px 5px #000; letter-spacing: .08em }

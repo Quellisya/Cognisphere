@@ -27,3 +27,25 @@ test('演示星图中每个节点都有可辨识的天体类型', () => {
     expect(screen.getByRole('img', { name })).toBeTruthy()
   }
 })
+
+test('纯净模式下按 Escape 恢复选中的天体详情', () => {
+  render(<App />)
+  const click = (name: string) => fireEvent.click(screen.getByRole('button', { name }))
+  click('体验演示宇宙')
+  click('三棱镜')
+  click('纯净模式')
+  expect(screen.getByRole('button', { name: '退出纯净模式' })).toBeTruthy()
+  fireEvent.keyDown(window, {key:'Escape'})
+  expect(screen.getByRole('heading', { name: '三棱镜' })).toBeTruthy()
+  expect(screen.getByRole('button', { name: '纯净模式' })).toBeTruthy()
+})
+
+test('低性能模式保留节点定位和详情', () => {
+  const page = render(<App />)
+  const click = (name: string) => fireEvent.click(screen.getByRole('button', { name }))
+  click('体验演示宇宙')
+  click('低性能模式')
+  expect(page.container.querySelector('canvas')).toBeNull()
+  click('可见光谱')
+  expect(screen.getByRole('heading', { name: '可见光谱' })).toBeTruthy()
+})

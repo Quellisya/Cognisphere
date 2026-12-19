@@ -6,8 +6,8 @@ import './planets.css'
 const Scene = lazy(() => import('./PlanetScene'))
 
 export const planets = [
-  { label: '光的折射', type: '海洋行星', x: .21, y: .37, scale: 1, color: '#62c7ff', seed: 17 },
-  { label: '三棱镜', type: '环状气态行星', x: .78, y: .27, scale: .82, color: '#e9ae78', seed: 32 },
+  { label: '光的折射', type: '海洋行星', x: .25, y: .37, scale: 1, color: '#62c7ff', seed: 17 },
+  { label: '三棱镜', type: '环状气态行星', x: .69, y: .27, scale: .82, color: '#e9ae78', seed: 32 },
   { label: '可见光谱', type: '岩石行星', x: .72, y: .73, scale: .61, color: '#ec7962', seed: 58 },
 ] as const
 
@@ -21,7 +21,7 @@ const notes = {
 type Planet = typeof planets[number]
 const neighbors = (p: Planet) => planets.filter(other => other !== p && [p.label, other.label].includes('三棱镜'))
 
-export function DemoPlanets() {
+export function DemoPlanets({low, pure}: {low?: boolean, pure?: boolean}) {
   const [selection, select] = useState<{ planet: Planet, trigger: HTMLButtonElement }>()
   const [preview, show] = useState<Planet>()
   const [host, setHost] = useState<HTMLElement | null>(null)
@@ -89,7 +89,7 @@ export function DemoPlanets() {
           x1={preview.x * 100 + '%'} y1={preview.y * 100 + '%'}
           x2={p.x * 100 + '%'} y2={p.y * 100 + '%'} />)}
       </svg>}
-      <ul aria-label="示例知识节点">
+      <ul inert={pure} aria-label="示例知识节点">
         {planets.map(p => (
           <li key={p.label} style={{ left: p.x * 100 + '%', top: p.y * 100 + '%' }}>
             <button ref={el => { if (el) triggers.current.set(p.label, el) }} data-dim={preview && preview !== p && !neighbors(preview).includes(p)}
@@ -120,7 +120,7 @@ export function DemoPlanets() {
             <dt>证据</dt><dd>{notes[current.label][2]}</dd>
           </dl>
         </aside>, selection.trigger.closest('main')!)}
-      {webgl &&
+      {webgl && !low &&
         <Suspense fallback={null}><Scene /></Suspense>}
     </div>
   )

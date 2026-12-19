@@ -5,7 +5,7 @@ import { Camera } from './Camera'
 import { DemoPlanets } from './DemoPlanets'
 import { Controls } from './Controls'
 import { Space } from './Space'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 
 type Workspace = { name: string, path: string }
 type Session = { bodies?: Body[], token: string, workspace: Workspace | null }
@@ -16,17 +16,35 @@ export function App({ session }: { session?: Session }) {
   const [mode, setMode] = useState<'welcome' | 'personal' | 'demo'>(workspace ? 'personal' : 'welcome')
   const [selected, setSelected] = useState<Body>()
   const [bodies, setBodies] = useState(session?.bodies ?? [])
+  const [pure, setPure] = useState(false)
+  useEffect(() => {
+    if (!pure) return
+    function exit(event: KeyboardEvent) {
+      if (event.key === 'Escape') {
+        event.preventDefault()
+        event.stopImmediatePropagation()
+        setPure(false)
+      }
+    }
+    window.addEventListener('keydown', exit, true)
+    return () => window.removeEventListener('keydown', exit, true)
+  }, [pure])
+  const [low, setLow] = useState(false)
   const demo = mode === 'demo'
   const welcome = mode === 'welcome'
 
   return (
-    <main className="universe">
-      <Space />
+    <main className="universe" data-pure={pure}>
+      {!(demo && low) && <Space />}
       <header>知穹 <span>COGNISPHERE</span></header>
+      {demo && <div className="display-options">
+        <button onClick={() => setPure(!pure)}>{pure ? '退出纯净模式' : '纯净模式'}</button>
+        {!pure && <button aria-pressed={low} onClick={() => setLow(!low)}>低性能模式</button>}
+      </div>}
       <Camera key={'camera-' + mode} enabled={!welcome}>
         <div className="core" aria-hidden="true" />
         {!welcome && <span>认知核心</span>}
-        {demo && <DemoPlanets />}
+        {demo && <DemoPlanets low={low} pure={pure} />}
         {!demo && !welcome && bodies.map(body => <button className="celestial" key={body.id}
           style={{left: body.x + '%', top: body.y + '%', color: body.color}}
           title={body.kind} onClick={() => setSelected(body)}>
@@ -36,7 +54,7 @@ export function App({ session }: { session?: Session }) {
       <section aria-live="polite">
         <h1>{welcome ? '开启你的知识宇宙' : demo ? '演示宇宙' : workspace?.name ?? '我的知识宇宙'}</h1>
         {!demo && workspace && <div>{workspace.path}</div>}
-        <>{workspace && session && !demo ? <Notes key={workspace.path} token={session.token}/> : <p>{welcome ? '本机使用，无需登录' : demo ? '示例节点不会写入你的宇宙' : '尚无知识节点'}</p>}</>
+        <>{workspace && session && !demo ? <Notes bodies={bodies} key={workspace.path} token={session.token}/> : <p>{welcome ? '本机使用，无需登录' : demo ? '示例节点不会写入你的宇宙' : '尚无知识节点'}</p>}</>
         {!demo && workspace && session && <>
           {(['星系', '天体'] as const).map(kind => <button key={kind} onClick={() =>
             setSelected({kind, name:'', id:'', parent:'', x:kind === '星系' ? 25 : 75, y:50, color:'#88ccff'})

@@ -168,6 +168,54 @@ def save_bodies(path: str, bodies: list[Body], origin: str = Header(), x_session
 
 
 
+
+class Link(BaseModel):
+    node: str
+    target: str
+    kind: Literal["投影", "依赖", "应用", "对比"]
+
+
+def link_table(db):
+    db.execute(text("""CREATE TABLE IF NOT EXISTS knowledge_links (
+        id TEXT PRIMARY KEY, node TEXT NOT NULL, target TEXT NOT NULL,
+        kind TEXT NOT NULL, UNIQUE(node, target, kind))"""))
+
+
+def links(db):
+    return db.execute(text("SELECT * FROM knowledge_links")).mappings().all()
+
+
+@app.get("/api/v1/links")
+def read_links():
+    root = Path(json.loads(current.read_text("utf8"))["path"])
+    with database(root).begin() as db:
+        link_table(db)
+        return links(db)
+
+
+@app.put("/api/v1/links", dependencies=[Depends(authorize)])
+def change_link(link: Link, remove: bool = False):
+    root = Path(json.loads(current.read_text("utf8"))["path"])
+    with notes.lock, database(root).begin() as db:
+        link_table(db)
+        if remove:
+            db.execute(text("""DELETE FROM knowledge_links
+                WHERE node=:node AND target=:target AND kind=:kind"""), link.model_dump())
+        else:
+            nodes = notes.scan(root / "knowledge")
+            targets = nodes.keys() - {link.node}
+            if link.kind == "投影":
+                if not db.dialect.has_table(db, "sky"):
+                    raise HTTPException(422)
+                sky = db.scalar(text("SELECT data FROM sky WHERE id=1"))
+                targets = {b["id"] for b in json.loads(sky) if b["kind"] == "星系"}
+            if link.node not in nodes or link.target not in targets:
+                raise HTTPException(422)
+            db.execute(text("""INSERT OR IGNORE INTO knowledge_links VALUES
+                (:id,:node,:target,:kind)"""), dict(id=str(uuid4()), **link.model_dump()))
+        return links(db)
+
+
 app.mount("/", StaticFiles(directory=Path(__file__).parent / "frontend/dist", html=True))
 
 if __name__ == "__main__":
