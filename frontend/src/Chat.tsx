@@ -1,3 +1,4 @@
+import { Comparison, parseAnalogy, type Analogy } from './Analogy'
 import { Goals, extractGoal, type Goal } from './Goals'
 import { StructurePreview, parseStructure, type Structure } from './Structure'
 import { Proposal, parsePlan, type Plan } from './Proposal'
@@ -34,7 +35,18 @@ export function Chat({token,path,commit,bodies=[]}: {bodies?:Body[],token:string
     if (!busy && mode) fetch("/api/usage").then(r => r.ok ? r.json() : "用量不可用").then(report).catch(() => report("用量不可用"))
   }, [busy, mode])
 
-  async function send(test: boolean, galaxy=false, structure=false, longTerm=false) {
+  const routeUrl = '/api/v1/analogies'
+  const [routes, listRoutes] = useState<(Analogy & {id:string})[]>()
+  useEffect(() => {
+    if (!path) return
+    const controller = new AbortController()
+    fetch(routeUrl, {signal:controller.signal, headers:{'X-Workspace':encodeURIComponent(path)}}).then(async response => {
+      if (response.ok) listRoutes(await response.json())
+    }).catch(()=>show('航线加载失败'))
+    return ()=>controller.abort()
+  }, [path,routeUrl])
+  const [candidate, suggest] = useState<Analogy>()
+  async function send(test: boolean, galaxy=false, structure=false, longTerm=false, analogy=false) {
     wait(true)
     show('正在连接…')
     try {
@@ -43,7 +55,8 @@ export function Chat({token,path,commit,bodies=[]}: {bodies?:Body[],token:string
         headers: {'Content-Type':'application/json', 'X-Session': token},
         body: JSON.stringify({mode, endpoint, model,
           grant: !test && allowed && item ? {id, version:item.version, region:item.region, service} : undefined,
-          prompt: test ? 'Reply OK' : longTerm ?
+          prompt: test ? 'Reply OK' : analogy ?
+            '发现输入概念的一条跨领域类比，不可视为等价。只输出 JSON {"target":"另一领域的概念，最多80字","shared":"共同机制","difference":"具体差异","limit":"类比失效条件"}。输入：'+prompt : longTerm ?
             '从用户消息提取长期目标，仅返回 JSON。types 为考试、实践、知识、能力、探索的多选数组，scope 范围，deadline 期限 YYYY-MM-DD，budget 时间预算，outcome 可验证成果。未知字段省略，禁止推测。消息：' + prompt : structure ?
             '为知识补齐从最上层到输入概念的归属路径及直属下游，名称唯一，合计最多16项。仅输出 JSON，示例 {"path":["人工智能","机器学习","深度学习","注意力机制"],"children":["Query","Key","Value"]}。输入：'+prompt : galaxy ?
             '与用户规划一个星系。discussion 讨论定义、相关性、范围、发展路径和连接。分支按重要性排序，1至8个，每个名称不超过80字。只输出 JSON {"name":"名称","discussion":"讨论","branches":["重点分支"]}。用户需求：' + prompt : prompt})
@@ -54,6 +67,11 @@ export function Chat({token,path,commit,bodies=[]}: {bodies?:Body[],token:string
       localStorage.setItem('ai-mode', mode)
       localStorage.setItem('ai-model', model)
       if (mode === 'local') localStorage.setItem('ai-address', endpoint)
+      if (analogy) {
+        try { suggest(parseAnalogy(prompt.trim(),reply)) }
+        catch { return show('类比格式无效，请重试') }
+        return show('')
+      }
       if (longTerm) {
         try { interview(extractGoal(reply)) }
         catch { return show('目标格式无效，请重试') }
@@ -85,6 +103,11 @@ export function Chat({token,path,commit,bodies=[]}: {bodies?:Body[],token:string
   }
 
   return <>
+    {routes?.length === 0 && <p>暂无类比航线</p>}
+    {routes?.map(route => <section key={route.id}>
+      <h3>类比航线 · 待核验</h3>
+      <Comparison route={route}/>
+    </section>)}
     {!!records.length && <details><summary>星系讨论记录</summary>
       {records.map(({name,discussion},i) => <article key={i}><strong>{name}</strong><p>{discussion}</p></article>)}
     </details>}
@@ -136,6 +159,25 @@ export function Chat({token,path,commit,bodies=[]}: {bodies?:Body[],token:string
         } catch { show('导入失败，请重试') }
         finally { wait(false) }
       }}/>}
+      {candidate && <>
+        <Comparison route={candidate}/>
+        <button onClick={async ()=>{
+          wait(true)
+          try {
+            const response = await fetch(routeUrl, {
+              method:'POST', headers:{'X-Workspace':encodeURIComponent(path || ''),'Content-Type':'application/json','X-Session':token},
+              body:JSON.stringify(candidate)
+            })
+            if (!response.ok) throw Error()
+            listRoutes(await response.json())
+            suggest(undefined)
+          } catch { show('航线保存失败，请重试') }
+          finally { wait(false) }
+        }}>确认航线</button>
+        <button onClick={()=>suggest(undefined)}>拒绝类比</button>
+      </>}
+      {path && !plan && !tree && !candidate && <button disabled={!model.trim() || !prompt.trim() || prompt.trim().length > 80 || (!!item && !allowed)}
+        onClick={() => send(false,false,false,false,true)}>发现类比</button>}
       <label>消息<textarea value={prompt} onChange={e => draft(e.target.value)} /></label>
       {path && !plan && !tree && !goal && <button disabled={!model.trim() || !prompt.trim() || (!!item && !allowed)}
         onClick={() => send(false,false,false,true)}>讨论长期目标</button>}

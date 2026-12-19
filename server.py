@@ -451,6 +451,47 @@ def create_paper(plan: papers.Plan, db=Depends(goal_database)):
     return papers.generate(db, plan)
 
 
+class Analogy(BaseModel):
+    model_config = ConfigDict(str_strip_whitespace=True, extra="forbid")
+    source: str = Field(min_length=1, max_length=80)
+    target: str = Field(min_length=1, max_length=80)
+    shared: str = Field(min_length=1, max_length=500)
+    difference: str = Field(min_length=1, max_length=500)
+    limit: str = Field(min_length=1, max_length=500)
+
+
+def analogy_database(x_workspace: str = Header()):
+    root = Path(json.loads(current.read_text("utf8"))["path"])
+    from urllib.parse import unquote
+    if str(root) != unquote(x_workspace):
+        raise HTTPException(409)
+    with database(root).begin() as db:
+        db.execute(text("""CREATE TABLE IF NOT EXISTS analogies (
+            id TEXT PRIMARY KEY, pair TEXT UNIQUE, comparison TEXT NOT NULL)"""))
+        yield db
+
+
+@app.get("/api/v1/analogies")
+def analogies(db=Depends(analogy_database)):
+    return [dict(id=uid, **json.loads(comparison)) for uid, comparison in
+            db.execute(text("SELECT id, comparison FROM analogies ORDER BY rowid DESC"))]
+
+
+@app.post("/api/v1/analogies", dependencies=[Depends(authorize)])
+def confirm_analogy(route: Analogy, db=Depends(analogy_database)):
+    pair = sorted([route.source.casefold(), route.target.casefold()])
+    if pair[0] == pair[1]:
+        raise HTTPException(422)
+    db.execute(text("INSERT INTO analogies VALUES (:id,:pair,:comparison) ON CONFLICT(pair) DO NOTHING"),
+               dict(id=str(uuid4()), pair=json.dumps(pair), comparison=route.model_dump_json()))
+    return analogies(db)
+
+
+@app.post("/api/v1/echoes/{uid}", dependencies=[Depends(authorize)])
+def submit_review(uid: str, turn: echoes.Review, db=Depends(task_database)):
+    return echoes.review(db, uid, turn)
+
+
 app.mount("/", StaticFiles(directory=Path(__file__).parent / "frontend/dist", html=True))
 
 if __name__ == "__main__":
