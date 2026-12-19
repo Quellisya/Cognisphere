@@ -1,3 +1,4 @@
+from budget import usage
 from ai import Message, complete
 from typing import Literal
 import json
@@ -56,9 +57,45 @@ def authorize(origin: str = Header(), x_session: str = Header()):
         raise HTTPException(403)
 
 
+def materials():
+    if not current.exists():
+        return []
+    folder = Path(json.loads(current.read_text("utf8"))["path"]) / "knowledge"
+    if folder.resolve() != folder:
+        raise HTTPException(409)
+    with notes.lock:
+        return sorted([dict(id=uid, version=note["expected_version"],
+                            region=str(path.parent.relative_to(folder)), source=note["source"],
+                            strict="严格本地" in path.relative_to(folder).parts,
+                            excerpt=note["body"][:400])
+                       for uid, (path, note) in notes.scan(folder).items()],
+                      key=lambda item: item["source"])
+
+
+@app.get("/api/materials")
+def choices():
+    return materials()
+
+
 @app.post("/api/chat", dependencies=[Depends(authorize)])
 def chat(data: Message):
-    return complete(data)
+    evidence = ""
+    if grant := data.grant:
+        service = data.endpoint if data.mode == "local" else "online"
+        for item in materials():
+            if (not item["strict"] and service == grant.service and grant.id == item["id"]
+                    and grant.version == item["version"] and grant.region == item["region"]):
+                evidence = item["excerpt"]
+                break
+        if not evidence:
+            raise HTTPException(403)
+    usage(home, data)
+    return complete(data, evidence)
+
+
+@app.get("/api/usage")
+def report():
+    return usage(home)
 
 
 @app.post("/api/workspace", dependencies=[Depends(authorize)])
@@ -264,4 +301,3 @@ app.mount("/", StaticFiles(directory=Path(__file__).parent / "frontend/dist", ht
 
 if __name__ == "__main__":
     uvicorn.run(app, host="127.0.0.1", port=8765, proxy_headers=False)
-
