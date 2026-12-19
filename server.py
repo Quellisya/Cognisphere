@@ -475,6 +475,11 @@ def confirm_analogy(route: Analogy, db=Depends(analogy_database)):
     return analogies(db)
 
 
+@app.post("/api/v1/echoes/{uid}", dependencies=[Depends(authorize)])
+def submit_review(uid: str, turn: echoes.Review, db=Depends(task_database)):
+    return echoes.review(db, uid, turn)
+
+
 app.mount("/", StaticFiles(directory=Path(__file__).parent / "frontend/dist", html=True))
 
 if __name__ == "__main__":
