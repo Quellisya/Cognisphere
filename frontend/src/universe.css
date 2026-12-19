@@ -80,3 +80,8 @@ body { margin: 0 }
 @media (prefers-reduced-motion: no-preference) {
   .sky[data-animate="true"] { transition: transform .42s ease-in-out }
 }
+.universe dialog { background: #101b2d; color: inherit; border: 1px solid #ffffff33; border-radius: 18px }
+.universe dialog::backdrop { background: #050a15aa }
+.universe select { margin: 6px; padding: 8px; background: #111c30; color: inherit; border-radius: 8px }
+.universe .sky button.celestial { position: absolute; transform: translate(-50%, -50%); background: transparent; border: none; margin: 0; padding: 4px }
+.celestial i { display: block; font: 36px/1.2 sans-serif; text-shadow: 0 0 18px currentColor }

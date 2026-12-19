@@ -70,3 +70,32 @@
   .universe .panel-tabs [aria-selected=true] { background: #ffda92; color: #060a13 }
   [data-inactive=true] { display: none }
 }
+.local-graph {
+  width: min(920px, 88vw);
+  color: #eef5ff;
+  background: radial-gradient(ellipse at center, #16233a, #060a13);
+  border: 1px solid #33517a;
+  border-radius: 20px;
+  text-align: center;
+}
+.local-graph::backdrop { background: #060a13cc }
+.universe .local-graph button, .local-graph select {
+  float: none;
+  margin: 4px;
+  color: #eef5ff;
+  background: #16233a;
+  border-radius: 10px;
+  padding: 8px 12px;
+  font: inherit;
+}
+.local-graph .react-flow__node {
+  background: transparent;
+  border: none;
+  color: #eef5ff;
+  font-size: 16px;
+}
+.universe .local-graph button:is(:hover,[aria-pressed=true]) {
+  color: #060a13;
+  background: #e4b863;
+}
+.local-graph .react-flow__node button { pointer-events: auto }
