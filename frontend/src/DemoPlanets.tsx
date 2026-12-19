@@ -1,5 +1,5 @@
 import { createPortal } from 'react-dom'
-import { useState, useEffect, lazy, Suspense } from 'react'
+import { useCallback, useState, useEffect, lazy, Suspense } from 'react'
 import './planets.css'
 
 const Scene = lazy(() => import('./PlanetScene'))
@@ -23,6 +23,17 @@ const neighbors = (p: Planet) => planets.filter(other => other !== p && [p.label
 export function DemoPlanets() {
   const [selection, select] = useState<{ planet: Planet, trigger: HTMLButtonElement }>()
   const [preview, show] = useState<Planet>()
+  const [host, setHost] = useState<HTMLElement | null>(null)
+  const [chat, setChat] = useState(true)
+  const [open, setOpen] = useState(false)
+  const [request, ask] = useState<Planet>()
+  const [phase, setPhase] = useState('待机')
+  useEffect(() => {
+    if (phase !== '处理中') return
+    const timer = setTimeout(() => setPhase('等待确认'), 350)
+    return () => clearTimeout(timer)
+  }, [phase])
+  const attach = useCallback((node: HTMLDivElement | null) => setHost(node?.closest('main') ?? null), [])
   const current = selection?.planet
   function close() {
     select(undefined)
@@ -37,7 +48,38 @@ export function DemoPlanets() {
     return () => window.removeEventListener('keydown', escape)
   }, [selection])
   return (
-    <div className="planets">
+    <div className="planets" ref={attach}>
+      {host && createPortal(<>
+        <button className="beacon" aria-label="宇宙管理系统" aria-expanded={open}
+          onClick={() => { setChat(true); setOpen(!open) }}>◇ 助手</button>
+        {open && current && <div className="panel-tabs glass" role="tablist" aria-label="切换面板">
+          <button role="tab" aria-selected={!chat} onClick={() => setChat(false)}>详情</button>
+          <button role="tab" aria-selected={chat} onClick={() => setChat(true)}>助手</button>
+        </div>}
+        {open && <div className="assistant glass" data-inactive={current && !chat} role="region" aria-label="模拟对话">
+          <button aria-label="关闭助手" onClick={() => setOpen(false)}>×</button>
+          <strong>宇宙管理系统</strong>
+          <p>模拟对话 · 仅使用本地示例</p>
+          <div role="status">{phase}</div>
+          {request && <p>你说：查看{request.label}的联系</p>}
+          {phase === '等待确认' && request ? <>
+            选择{request.label}并打开详情？
+            <div>
+              <button onClick={() => {
+                select({ planet: request, trigger: host.querySelector<HTMLButtonElement>('.beacon')! })
+                setPhase('完成')
+              }}>确认选择</button>
+              <button onClick={() => { ask(undefined); setPhase('待机') }}>取消</button>
+            </div>
+          </> : phase !== '处理中' && <>
+            {request && <p>{request.label}关联了{neighbors(request).map(p => p.label).join('、')}。</p>}
+            {planets.map(p => <div key={p.label}><button onClick={() => {
+              ask(p)
+              setPhase('处理中')
+            }}>查看{p.label}的联系</button></div>)}
+          </>}
+        </div>}
+      </>, host)}
       {preview && <svg className="routes" role="img"
         aria-label={preview.label + '关联' + neighbors(preview).map(p => p.label).join('、')}>
         {neighbors(preview).map(p => <line key={p.label}
@@ -51,7 +93,7 @@ export function DemoPlanets() {
               onMouseEnter={() => show(p)} onMouseLeave={() => show(undefined)}
               onFocus={() => show(p)} onBlur={() => show(undefined)}
               aria-label={p.label} aria-pressed={current === p}
-              onClick={event => select({ planet: p, trigger: event.currentTarget })}>
+              onClick={event => { setChat(false); select({ planet: p, trigger: event.currentTarget }) }}>
               <i role="img" aria-label={p.label + ' · ' + p.type}
               style={{ marginTop: 'calc(var(--diameter) * ' + (-p.scale / 2) + ')', width: 'calc(var(--diameter) * ' + p.scale + ')', color: p.color }} />
               {p.label}
@@ -60,7 +102,7 @@ export function DemoPlanets() {
         ))}
       </ul>
       {current && createPortal(
-        <aside className="details" aria-label="天体详情" aria-live="polite">
+        <aside className="details" data-inactive={open && chat} aria-label="天体详情" aria-live="polite">
           <button aria-label="关闭详情" onClick={close}>×</button>
           <h2>{current.label}</h2>
           ◇ 未核验 · 演示数据
