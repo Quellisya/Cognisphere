@@ -3,7 +3,9 @@ import { useEffect, useState } from 'react'
 type Unit = {
   prediction:{independent:boolean}|null, cycle:string, dates:string[], id:string, scope:string, dimension:string, question:string, standard:string, minutes:number
 }
-type Queue = {trust:{scope:string,dimension:string,hits:number,total:number,level:number,misses:number}[],future:number, upcoming:string|null, intervals:number[], due:Unit[]}
+type Queue = {states:Record<string,Memory>, trust:{scope:string,dimension:string,hits:number,total:number,level:number,misses:number}[],future:number, upcoming:string|null, intervals:number[], due:Unit[]}
+type Memory = {level:number, items:{id:string, dimension:string, risk:number, due:boolean, level:number}[]}
+const levels = ['稳定','待复习','记忆衰退','需重新学习']
 
 type Event = {result:string, stage:number, days:number, reason:string}
 
@@ -100,5 +102,18 @@ export function Echoes({token}:{token:string}) {
     <p>未来复习 · {data.future} 项</p>
     {data.upcoming && <p>下次到期 · {data.upcoming.slice(0,16).replace('T',' ')} UTC</p>}
     <p>独立通过后的间隔（天）{data.intervals.join('、')}</p>
+    {Object.entries(data.states).map(([scope,{level,items}])=><div key={scope}>
+      <strong>{scope} · {levels[level]}</strong>
+      {items.map(item=><div key={item.id}>
+        <svg width="42" height="32" aria-hidden="true" style={{verticalAlign:'middle'}}>
+          <circle cx="21" cy="16" r="10" fill="#82edff" opacity={item.level>1 ? .32 : 1}/>
+          <ellipse cx="21" cy="16" rx="19" ry="6" transform="rotate(-22 21 16)"
+            stroke={item.due?'#ffc86e':'none'} fill="none"/>
+          <circle cx="21" cy="16" r="14" fill="#b7c6df" opacity={item.risk*.2} style={{filter:'blur(3px)'}}/>
+        </svg>
+        {item.dimension} · {levels[item.level]} · {['低风险','候选','高风险','优先重新核验'][item.risk]}
+        {item.due && item.level>1 && ' · 已到期'}
+      </div>)}
+    </div>)}
   </>
 }
