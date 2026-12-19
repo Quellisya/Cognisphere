@@ -12,7 +12,7 @@ type Structure = {links: Link[], aliases: Record<string,string>, revision:number
 type Note = { id?: string, expected_version?: string, source: string, body: string }
 const blank = { source: '', body: '' }
 
-export function Notes({token, bodies, sky}: {sky: HTMLDivElement | null, token: string, bodies: Body[]}) {
+export function Notes({token, bodies, sky, related: lookup}: {related: React.RefObject<(id:string) => string[]>, sky: HTMLDivElement | null, token: string, bodies: Body[]}) {
   const galaxies = bodies.filter(body => body.kind === '星系')
   const [structure, update] = useState<Structure>({links:[], aliases:{}, revision:0, history:[]})
   const {links, aliases} = structure
@@ -84,6 +84,9 @@ export function Notes({token, bodies, sky}: {sky: HTMLDivElement | null, token: 
   const keyword = query.trim().toLowerCase()
   const [state, setState] = useState('')
   const [relation, setRelation] = useState('')
+  useEffect(() => {
+    lookup.current = id => notes.filter(n => projected(n.id,id)).map(n => title(n.id!))
+  }, [records, structure, lookup])
   const hasProjection = (note: Note) => galaxies.some(g => projected(note.id, g.id))
   const terms = natural ? (concepts ?? []).filter(group =>
     group.some(term => keyword.includes(term))).flat() : []
