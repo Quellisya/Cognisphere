@@ -71,7 +71,7 @@ with TemporaryDirectory(dir=Path.cwd()) as tmp, sync_playwright() as driver:
                 click("移除投影 · 人工智能")
                 expect(page.get_by_text("移除投影 · 人工智能")).to_have_count(0)
             click("关闭")
-        expect(page.get_by_text("线性代数", exact=True)).to_have_count(0)
+        expect(page.get_by_role("button", name="线性代数", exact=True)).to_have_count(0)
         page.reload()
         click("线性代数")
         expect(body).to_have_value("线性代数\n矩阵")

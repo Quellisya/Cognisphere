@@ -296,6 +296,43 @@ def change_link(link: Link, x_revision: int = Header(), remove: bool = False):
         return record(db, before, ("移除" if remove else "添加") + link.kind, before["aliases"])
 
 
+class Criterion(BaseModel):
+    model_config = ConfigDict(str_strip_whitespace=True)
+    dimension: Literal["识别", "回忆", "理解", "关联", "应用", "迁移"]
+    standard: str = Field(min_length=1, max_length=2000)
+
+
+class Task(BaseModel):
+    model_config = ConfigDict(str_strip_whitespace=True, extra="forbid")
+    source: Literal["外部成果", "学习日志"]
+    evidence: str = Field(min_length=1, max_length=32000)
+    scope: str = Field(min_length=1, max_length=500)
+    difficulty: Literal["简单概念核验", "普通知识学习", "核心原理理解", "综合实践任务", "高难度综合项目"]
+    output: str = Field(min_length=1, max_length=2000)
+    criteria: list[Criterion] = Field(min_length=1, max_length=32)
+
+
+def task_database():
+    root = Path(json.loads(current.read_text("utf8"))["path"])
+    with database(root).begin() as db:
+        db.execute(text("CREATE TABLE IF NOT EXISTS cognitive_tasks (id TEXT PRIMARY KEY, snapshot TEXT NOT NULL)"))
+        yield db
+
+
+@app.get("/api/v1/tasks")
+def tasks(db=Depends(task_database)):
+    return [dict(id=uid, **json.loads(snapshot)) for uid, snapshot in db.execute(
+        text("SELECT id, snapshot FROM cognitive_tasks ORDER BY rowid DESC"))]
+
+
+@app.post("/api/v1/tasks", dependencies=[Depends(authorize)])
+def freeze(task: Task, db=Depends(task_database)):
+    uid = str(uuid4())
+    db.execute(text("INSERT INTO cognitive_tasks VALUES (:id, :snapshot)"),
+               dict(id=uid, snapshot=task.model_dump_json()))
+    return dict(id=uid, **task.model_dump())
+
+
 app.include_router(notes.routes(lambda: Path(json.loads(current.read_text("utf8"))["path"]), database, token, checked_structure))
 app.mount("/", StaticFiles(directory=Path(__file__).parent / "frontend/dist", html=True))
 
