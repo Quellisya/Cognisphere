@@ -1,3 +1,4 @@
+import verification
 from budget import usage
 from ai import Message, complete
 from typing import Literal
@@ -383,6 +384,14 @@ def extract(source, raw):
         return raw.decode("utf-8-sig")
     raise ValueError
 
+@app.get("/api/v1/tasks/{uid}/verification")
+def verification_state(uid: str, db=Depends(task_database)):
+    return verification.load(db, uid)
+
+
+@app.post("/api/v1/tasks/{uid}/verification", dependencies=[Depends(authorize)])
+def verify(uid: str, turn: verification.Turn, db=Depends(task_database)):
+    return verification.advance(db, uid, turn)
 
 
 app.include_router(notes.routes(lambda: Path(json.loads(current.read_text("utf8"))["path"]), database, token, checked_structure))
