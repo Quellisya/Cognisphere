@@ -5,8 +5,44 @@ import './controls.css'
 const spaces = ['知识星图', '探索计划', '认知核验', '记忆回响', '认知核心']
 
 import { Echoes } from './Echoes'
+import type { Body } from './BodyEditor'
 
-export function Controls({token}:{token?:string}) {
+export function Controls({token, bodies = [], related}: {token?:string, bodies?: Body[], related?: (id:string) => string[]} = {}) {
+  const [current, select] = useState('')
+  const [choices, suggest] = useState<Body[]>([])
+  const [result, describe] = useState('')
+
+  function locate(body: Body) {
+    select(body.id)
+    setPanel('')
+    document.getElementById('body-' + body.id)?.focus({preventScroll:true})
+  }
+
+  function navigate(text: string) {
+    const expand = /^(?:展开|查看|显示)(?:它|该星系)?的?(?:关联|联系|航线)$/.test(text)
+    const target = text.match(/^(?:请)?(?:不对[，, ]*)?(?:带我去|定位到?|前往|打开|切换到|我指的是|我是说|改成)(.+?)(星系)?$/)
+    if (!expand && !target) return false
+    const body = bodies.find(b => b.id === current)
+    if (expand) {
+      const names = body && [...bodies.filter(b => b.parent === body.id).map(b => b.name), ...related?.(body.id) ?? []]
+      describe(body ? body.name + '的关联 · ' + (names?.join('、') || '暂无关联') : '请先定位星系')
+      suggest([])
+    } else if (target) {
+      const name = target[1].trim()
+      const pool = bodies.filter(b => !target[2] || b.kind === '星系')
+      const exact = pool.filter(b => b.name === name)
+      const found = exact.length ? exact : pool.filter(b => b.name.includes(name))
+      if (found.length === 1) {
+        locate(found[0])
+        return true
+      }
+      describe(found.length ? '请选择目标' : '未找到天体')
+      suggest(found)
+    }
+    open('星图导航', input.current!)
+    return true
+  }
+
   const [panel, setPanel] = useState('')
   const input = useRef<HTMLInputElement>(null)
   const [query, setQuery] = useState('')
@@ -68,19 +104,23 @@ export function Controls({token}:{token?:string}) {
     </nav>
     <form className="command glass" role="search" onSubmit={event => {
       event.preventDefault()
+      if (navigate(input.current!.value.trim())) return
       setQuery(input.current!.value.trim())
       open('搜索空间', input.current!)
     }}>
       <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75">
         <circle cx="10" cy="10" r="7" /><path d="M15 15l6 6" />
       </svg>
-      <input ref={input} aria-label="统一输入" placeholder="搜索空间，或输入空间名称…" />
+      <input ref={input} aria-label="统一输入" placeholder="搜索空间，或输入“带我去数学星系”" />
       <kbd>Ctrl K</kbd>
       <button>搜索</button>
     </form>
     {panel && <aside className="space-panel glass" role="dialog" aria-labelledby="space-title">
       <h2 id="space-title">{panel}</h2>
-      {panel === '搜索空间' ? (
+      {panel === '星图导航' ? <>
+        <p>{result}</p>
+        {choices.map(b => <button key={b.id} onClick={() => locate(b)}>选择 · {b.name}</button>)}
+      </> : panel === '搜索空间' ? (
         matches.length ? matches.map(space => (
           <button key={space} onClick={() => setPanel(space)}>{space}</button>
         )) : <p>没有匹配的空间，请尝试其他关键词。</p>
