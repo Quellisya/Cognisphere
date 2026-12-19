@@ -26,7 +26,7 @@ with TemporaryDirectory() as home, sync_playwright() as driver:
     server = subprocess.Popen([sys.executable, "server.py"], env=dict(os.environ, COGNISPHERE_HOME=home))
     try:
         browser = driver.chromium.launch(channel="chrome")
-        page = browser.new_page(viewport={"width":1600, "height":1050})
+        page = browser.new_page()
         page.set_default_timeout(4000)
         for _ in range(50):
             assert server.poll() is None
@@ -35,7 +35,7 @@ with TemporaryDirectory() as home, sync_playwright() as driver:
                 break
             except Exception:
                 sleep(.1)
-        click = lambda name: page.get_by_text(name, exact=True).press("Enter")
+        click = lambda name: page.get_by_text(name, exact=True).click()
         click("创建工作区")
         page.get_by_label("主宇宙名称").fill("春分")
         page.get_by_label("本地目录").fill(os.path.join(home, "sky"))
@@ -81,5 +81,3 @@ with TemporaryDirectory() as home, sync_playwright() as driver:
         provider.server_close()
         server.terminate()
         server.wait()
-
-
