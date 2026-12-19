@@ -1,3 +1,4 @@
+import { Resources } from './Resources'
 import { createPortal } from 'react-dom'
 import { ReactFlow, MarkerType, Controls } from '@xyflow/react'
 import '@xyflow/react/dist/style.css'
@@ -295,6 +296,7 @@ export function Notes({token, bodies, sky}: {sky: HTMLDivElement | null, token: 
         <button disabled={busy || !draft.body.trim()}>保存笔记</button>
         <button disabled={busy} type="button" onClick={() => dialog.current?.close()}>关闭</button>
       </form>
+      {draft.id && <Resources key={draft.id} node={draft.id} token={token}/>}
       {records.filter(n => draft.id && aliases[n.id!] === draft.id).map(n =>
         <details key={n.id}><summary>合并来源 · {n.source || title(n.id!)}</summary><pre>{n.body}</pre></details>)}
       {draft.id && !!galaxies.length && <form onSubmit={e => {

@@ -1,3 +1,4 @@
+import { Verification } from './Verification'
 import { useRef, useState } from 'react'
 
 const criterion = { dimension: '理解', standard: '' }
@@ -43,7 +44,7 @@ export function Tasks({token, logs}:{token:string, logs:{id?:string,body:string}
       <button disabled={busy} onClick={()=>dialog.current?.close()}>返回工作区</button>
       <button disabled={busy} onClick={()=>edit(blank)}>新建任务</button>
       {tasks.map(t=><button disabled={busy} key={t.id} onClick={()=>edit(t)}>{t.scope}</button>)}
-      <h3>{task.id ? '待核验 · 尚未点亮' : '待确认核验范围'}</h3>
+      {task.id ? <Verification key={task.id} id={task.id} criteria={task.criteria} token={token}/> : <h3>待确认核验范围</h3>}
       <p>仅阅读不点亮。确认后无法修改，每项标准均需独立通过。</p>
       {error && <p role="alert">{error}</p>}
       <form onSubmit={e=>{e.preventDefault(); freeze()}}>
