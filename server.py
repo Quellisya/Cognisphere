@@ -1,3 +1,4 @@
+from ai import Message, complete
 import json
 import os
 import secrets
@@ -5,7 +6,7 @@ from pathlib import Path
 from uuid import uuid4
 
 import uvicorn
-from fastapi import FastAPI, Header, HTTPException
+from fastapi import Depends, FastAPI, Header, HTTPException
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, ConfigDict, Field
 from sqlalchemy import URL, create_engine, text
@@ -45,10 +46,18 @@ def session():
     return {"token": token, "workspace": workspace}
 
 
-@app.post("/api/workspace")
-def create(data: Workspace, origin: str = Header(), x_session: str = Header()):
+def authorize(origin: str = Header(), x_session: str = Header()):
     if origin != "http://127.0.0.1:8765" or not secrets.compare_digest(x_session, token):
         raise HTTPException(403)
+
+
+@app.post("/api/chat", dependencies=[Depends(authorize)])
+def chat(data: Message):
+    return complete(data)
+
+
+@app.post("/api/workspace", dependencies=[Depends(authorize)])
+def create(data: Workspace):
     try:
         return initialize(data)
     except (OSError, SQLAlchemyError, ValueError) as error:

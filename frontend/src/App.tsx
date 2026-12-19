@@ -1,3 +1,4 @@
+import { Chat } from './Chat'
 import { Camera } from './Camera'
 import { DemoPlanets } from './DemoPlanets'
 import { Controls } from './Controls'
@@ -38,6 +39,7 @@ export function App({ session }: { session?: Session }) {
         <button onClick={() => setMode(demo ? session && !workspace ? 'welcome' : 'personal' : 'demo')}>
           {demo ? '退出演示' : '体验演示宇宙'}
         </button>
+        {!demo && session && <Chat token={session.token} />}
       </section>
       {!welcome && <Controls key={mode} />}
     </main>
