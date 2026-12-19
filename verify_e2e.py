@@ -165,12 +165,15 @@ with TemporaryDirectory(dir=Path.cwd()) as tmp, sync_playwright() as driver:
             expect(page.get_by_label("复习回答")).to_have_count(2)
             unit = page.locator("article").filter(has=page.get_by_label("复习回答")).last
             expect(unit.get_by_text("等价变题", exact=False)).to_be_visible()
+            unit.get_by_text('自评能独立完成').click()
+            expect(unit.get_by_text('抽查变题', exact=False)).to_be_visible()
             Provider.score = score
             unit.get_by_label("复习回答").fill("在多个进程同时退出时循环回收")
             if hinted:
                 unit.get_by_label("使用过提示").check()
             unit.get_by_text("确认复习评分").click()
             expect(page.get_by_text(expected)).to_be_visible()
+            expect(page.get_by_text({4:'吻合 0/1',6:'吻合 0/1',7:'吻合 1/2',10:'吻合 1/3'}[offset], exact=False)).to_be_visible()
 
         page.get_by_role("button", name="关闭", exact=True).click()
         page.get_by_text("配置试卷").click()
