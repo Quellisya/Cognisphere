@@ -1,4 +1,16 @@
 body { margin: 0 }
+.universe section { overflow-wrap: anywhere; min-width: 0 }
+.universe form label { display: block; margin: 10px auto; width: min(90%, 420px); text-align: left }
+.universe form input {
+  width: 100%;
+  box-sizing: border-box;
+  background: #111c30;
+  border: 1px solid #667d9a;
+  border-radius: 8px;
+  padding: 8px 12px;
+  font: inherit;
+  color: inherit;
+}
 .universe {
   min-height: 100dvh;
   display: grid;

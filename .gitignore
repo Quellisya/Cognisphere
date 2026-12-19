@@ -1,0 +1,4 @@
+.deps/
+node-compile-cache/
+__pycache__/
+.venv/
