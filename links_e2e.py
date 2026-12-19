@@ -87,5 +87,16 @@ with TemporaryDirectory(dir=Path.cwd()) as tmp, sync_playwright() as driver:
         click("机器学习")
         expect(page.get_by_text("依赖 · 线性代数", exact=True)).to_have_count(1)
         expect(page.get_by_text("2 条笔记")).to_be_visible()
+        click("关闭")
+        for view, title in zip(["星图","知识树","关系网络","列表"], ["A","B","C","D"]):
+            click(view)
+            current = page.get_by_role("button", pressed=True, name="机器学习", exact=True)
+            current.click()
+            body.fill("机器学习\n" + title)
+            click("保存笔记")
+            expect(page.get_by_text("已保存")).to_be_visible()
+            click("关闭")
+        click("星图")
+        current.click()
+        expect(body).to_have_value("机器学习\nD")
     browser.close()
-
