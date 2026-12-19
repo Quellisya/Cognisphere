@@ -1,5 +1,6 @@
+import { Graph } from './Graph'
 import { createPortal } from 'react-dom'
-import { useState, useEffect, lazy, Suspense } from 'react'
+import { useState, useRef, useEffect, lazy, Suspense } from 'react'
 import './planets.css'
 
 const Scene = lazy(() => import('./PlanetScene'))
@@ -23,19 +24,21 @@ const neighbors = (p: Planet) => planets.filter(other => other !== p && [p.label
 export function DemoPlanets() {
   const [selection, select] = useState<{ planet: Planet, trigger: HTMLButtonElement }>()
   const [preview, show] = useState<Planet>()
+  const triggers = useRef(new Map<string, HTMLButtonElement>())
+  const [graph, openGraph] = useState(false)
   const current = selection?.planet
   function close() {
     select(undefined)
     selection?.trigger.focus()
   }
   useEffect(() => {
-    if (!selection) return
+    if (!selection || graph) return
     function escape(event: KeyboardEvent) {
       if (event.key === 'Escape' && !event.defaultPrevented) close()
     }
     window.addEventListener('keydown', escape)
     return () => window.removeEventListener('keydown', escape)
-  }, [selection])
+  }, [selection, graph])
   return (
     <div className="planets">
       {preview && <svg className="routes" role="img"
@@ -47,7 +50,7 @@ export function DemoPlanets() {
       <ul aria-label="示例知识节点">
         {planets.map(p => (
           <li key={p.label} style={{ left: p.x * 100 + '%', top: p.y * 100 + '%' }}>
-            <button data-dim={preview && preview !== p && !neighbors(preview).includes(p)}
+            <button ref={el => { if (el) triggers.current.set(p.label, el) }} data-dim={preview && preview !== p && !neighbors(preview).includes(p)}
               onMouseEnter={() => show(p)} onMouseLeave={() => show(undefined)}
               onFocus={() => show(p)} onBlur={() => show(undefined)}
               aria-label={p.label} aria-pressed={current === p}
@@ -64,6 +67,10 @@ export function DemoPlanets() {
           <button aria-label="关闭详情" onClick={close}>×</button>
           <h2>{current.label}</h2>
           ◇ 未核验 · 演示数据
+          <button onClick={() => openGraph(true)}>进入光学星系</button>
+          {graph && <Graph labels={planets.map(p => p.label)} selected={current.label}
+            choose={label => select({ planet: planets.find(p => p.label === label)!, trigger: triggers.current.get(label)! })}
+            back={() => openGraph(false)} />}
           <dl>
             <dt>概览</dt><dd>{notes[current.label][0]}</dd>
             <dt>关联</dt><dd>{neighbors(current).map(p => p.label).join('、')}</dd>
