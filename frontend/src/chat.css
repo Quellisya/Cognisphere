@@ -1,0 +1,4 @@
+.chat { border: none; margin: auto; max-width: 28rem; min-width: 0 }
+.chat:has(input) { position: fixed; top: 10%; inset-inline: 5%; background: #101d32; z-index: 20; border: 1px solid #ffffff33; border-radius: 16px; max-height: 75vh; overflow: auto }
+.chat input, .chat textarea { display: block; box-sizing: border-box; width: 100%; padding: 10px; background: #060a13; color: inherit; border: 1px solid #ffffff33; border-radius: 8px }
+.chat output { display: block; white-space: pre-wrap; overflow-wrap: anywhere }
