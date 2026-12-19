@@ -2,7 +2,9 @@ import json
 import re
 import unicodedata
 from datetime import datetime, timedelta, timezone
-from uuid import NAMESPACE_URL, uuid5
+from fastapi import HTTPException
+from pydantic import BaseModel, Field
+from uuid import uuid4, NAMESPACE_URL, uuid5
 
 from sqlalchemy import text
 
@@ -35,6 +37,30 @@ def units(db):
                 result[uid] = dict(id=uid, scope=task["scope"], **criterion,
                                    question=item["question"], passed=passed, stage=0,
                                    due=passed + timedelta(days=INTERVALS[0]), minutes=2)
+    db.execute(text("""CREATE TABLE IF NOT EXISTS echo_history (
+        seq INTEGER PRIMARY KEY, unit TEXT, cycle TEXT UNIQUE, evidence TEXT)"""))
+    for unit in result.values():
+        unit["cycle"] = identity(unit["id"], "cycle", unit["due"].isoformat())
+    for uid, raw in db.execute(text("SELECT unit, evidence FROM echo_history ORDER BY seq")):
+        if uid not in result:
+            continue
+        event = json.loads(raw)
+        unit = result[uid]
+        unit.update(stage=event["stage"], due=datetime.fromisoformat(event["due"]),
+                    cycle=event["next"], last=event)
+        if event["result"] == "独立正确":
+            unit["passed"] = datetime.fromisoformat(event["at"])
+    for unit in result.values():
+        topic = unit["standard"] + unit["question"]
+        if re.search(r"代码|函数|进程|算法|编程|程序", topic):
+            form = "代码题 · 请用伪代码作答并解释关键步骤。"
+        elif re.search(r"公式|计算|方程|推导|定理", topic):
+            form = "公式题 · 请写出公式并说明适用条件。"
+        else:
+            form = "回忆卡 · 请用自己的话回答。"
+        if "last" in unit:
+            form += "等价变题 · 换一个具体例子说明同一原理。"
+        unit["question"] = form + unit["question"]
     return result
 
 
@@ -57,3 +83,52 @@ def queue(db):
         due.append(unit)
     due.sort(key=lambda u: (-u["priority"], u["due"], u["id"]))
     return dict(future=len(future), upcoming=min(future, default=None), due=due, intervals=INTERVALS)
+
+
+class Review(BaseModel):
+    cycle: str
+    answer: str = Field(min_length=1, max_length=16000)
+    hinted: bool = False
+    endpoint: str
+    model: str
+
+
+def review(db, uid, turn):
+    unit = units(db).get(uid)
+    if not unit or unit["cycle"] != turn.cycle or unit["due"] > datetime.now(timezone.utc):
+        raise HTTPException(409)
+    if not turn.answer.strip():
+        raise HTTPException(422)
+    prompt = ('根据标准评估本题回答，0无法回忆，1关键错误，2部分正确，3正确，4深入。'
+              'reason 给出纠错与再学习建议。仅返回 JSON '
+              '{"score":0,"confidence":"high","critical_error":false,"sufficient":true,"reason":"依据"}')
+    data = verification.Message(mode="local", endpoint=turn.endpoint, model=turn.model, prompt=prompt)
+    evidence = {k: unit[k] for k in ("scope", "dimension", "standard", "question")}
+    evidence.update(answer=turn.answer, hinted=turn.hinted)
+    try:
+        grade = verification.Assessment.model_validate_json(verification.complete(data, evidence)["reply"])
+    except ValueError:
+        raise HTTPException(502) from None
+    if not grade.sufficient or grade.confidence != "high":
+        raise HTTPException(422)
+    stage = unit["stage"]
+    if grade.critical_error or grade.score < 2:
+        result, stage = "关键失败", 0
+    elif grade.score == 2:
+        result = "部分正确"
+    elif turn.hinted:
+        result, stage = "提示后正确", max(0, stage - 1)
+    else:
+        result, stage = "独立正确", min(stage + 1, len(INTERVALS) - 1)
+    days = INTERVALS[stage]
+    if result == "部分正确":
+        days = (days + 1) // 2
+    now = datetime.now(timezone.utc)
+    event = dict(**evidence, **grade.model_dump(), result=result, stage=stage, days=days,
+                 at=now.isoformat(), due=(now + timedelta(days=days)).isoformat(), next=str(uuid4()))
+    saved = db.execute(text("""INSERT INTO echo_history(unit,cycle,evidence)
+        VALUES (:uid,:cycle,:raw) ON CONFLICT(cycle) DO NOTHING"""),
+        dict(uid=uid, cycle=turn.cycle, raw=json.dumps(event)))
+    if not saved.rowcount:
+        raise HTTPException(409)
+    return dict(event=event, queue=queue(db))

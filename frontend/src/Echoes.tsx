@@ -1,11 +1,42 @@
 import { useEffect, useState } from 'react'
 
 type Unit = {
-  dates:string[], id:string, scope:string, dimension:string, question:string, standard:string, minutes:number
+  cycle:string, dates:string[], id:string, scope:string, dimension:string, question:string, standard:string, minutes:number
 }
 type Queue = {future:number, upcoming:string|null, intervals:number[], due:Unit[]}
 
-export function Echoes() {
+type Event = {result:string, stage:number, days:number, reason:string}
+
+function Answer({unit,token,done}:{unit:Unit,token:string,done:(event:Event,queue:Queue)=>void}) {
+  const [answer, write] = useState('')
+  const [hinted, hint] = useState(false)
+  const [busy, wait] = useState(false)
+  const [error, report] = useState('')
+  async function submit() {
+    wait(true)
+    try {
+      const response = await fetch('/api/v1/echoes/'+unit.id,{
+        method:'POST', headers:{'X-Session':token,'Content-Type':'application/json'},
+        body:JSON.stringify({cycle:unit.cycle, answer, hinted,
+          endpoint:localStorage.getItem('ai-address') || '', model:localStorage.getItem('ai-model') || ''})
+      })
+      if (response.status===409) return report('此周期已结束')
+      if (!response.ok) throw Error()
+      const data = await response.json()
+      done(data.event,data.queue)
+    } catch { report('未能确认评分，请检查本地模型或补充回答') }
+    finally { wait(false) }
+  }
+  return <>
+    <label>复习回答<textarea value={answer} onChange={e=>write(e.target.value)}/></label>
+    <label><input type="checkbox" checked={hinted} onChange={e=>hint(e.target.checked)}/>使用过提示</label>
+    <button disabled={busy || !answer.trim()} onClick={submit}>确认复习评分</button>
+    {error && <p role="alert">{error}</p>}
+  </>
+}
+
+export function Echoes({token}:{token:string}) {
+  const [event, record] = useState<Event>()
   const [data, setData] = useState<Queue>()
   const [failed, setFailed] = useState(false)
   const [budget, setBudget] = useState(()=>Number(localStorage.getItem('echo-budget') ?? 12))
@@ -33,10 +64,12 @@ export function Echoes() {
       {[0,10,12,15].map(n=><option key={n} value={n}>{n?n+' 分钟':'暂停'}</option>)}
     </select></label>
     <p>今日安排 · {selected.length} 项 · {minutes} 分钟</p>
+    {event && <><p>{event.result} · 阶段 {event.stage} · {event.days} 天</p><p>{event.reason}</p></>}
     {selected.map(unit=><article key={unit.id}>
       <strong>{unit.scope} · {unit.dimension}</strong>
       <p>{unit.standard}</p>
       <p>{unit.question}</p>
+      <Answer unit={unit} token={token} done={(event,queue)=>{record(event);setData(queue)}}/>
       <details>
         <summary>预计到期日（按时独立通过）</summary>
         <p>{unit.dates.join(' → ')}</p>
