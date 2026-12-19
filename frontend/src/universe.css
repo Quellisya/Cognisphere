@@ -1,0 +1,73 @@
+body { margin: 0 }
+.universe {
+  min-height: 100dvh;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  color: #eef5ff;
+  text-align: center;
+  font: 16px/1.6 Inter, "Noto Sans SC", "Microsoft YaHei", sans-serif;
+  background:
+    radial-gradient(ellipse at 20% 30%, #25456c70, transparent 48%),
+    radial-gradient(ellipse at 85% 65%, #59427345, transparent 42%), #060a13;
+  position: relative;
+  isolation: isolate;
+}
+.universe::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(circle, #fff9 .7px, transparent 1px) 0 0 / 151px 123px,
+    radial-gradient(circle, #bedaff70 .5px, transparent 1px) 0 0 / 67px 87px,
+    radial-gradient(circle, #fff6 1px, transparent 1.5px) 0 0 / 229px 197px;
+}
+.universe header { padding: 24px; text-align: left; font-size: 24px }
+.universe header span { font-size: 12px; letter-spacing: .14em; color: #a8bfdb }
+.sky { position: relative; min-height: 300px; display: grid; place-items: center }
+.sky span { position: absolute; top: calc(50% + 65px); font-size: 14px }
+.core, .sky li::before {
+  display: block;
+  border-radius: 50%;
+  width: 112px;
+  aspect-ratio: 1;
+  background: radial-gradient(circle at 30% 25%, #fff, #ffda92 18%, #ba641e 49%, #401e19 77%);
+  box-shadow: inset 0 0 7px #ffe9b0, 0 0 35px #ffb24975, 0 0 120px #ffae4077;
+}
+.core::after {
+  content: "";
+  display: block;
+  margin: -40%;
+  width: 180%;
+  height: 180%;
+  border: 1px solid #ffda9280;
+  border-radius: 50%;
+  transform: rotate(-24deg) scaleY(.32);
+}
+.sky ul { position: absolute; inset: 0; margin: 0; list-style: none }
+.sky li { position: absolute; left: 16%; top: 24%; transform: translateX(-50%); font-size: 14px }
+.sky li:nth-child(2) { left: 81%; top: 12%; filter: hue-rotate(70deg) }
+.sky li:last-child { left: 76%; top: 72%; filter: hue-rotate(150deg) }
+.sky li::before {
+  content: "";
+  width: 44px;
+  margin: 0 auto 8px;
+  background: radial-gradient(circle at 32% 24%, #defaff, #529bd1 40%, #142b55 72%);
+  box-shadow: inset 0 0 4px #bfeaff, 0 0 26px #529bd155;
+}
+.universe section { padding: 16px 6px 8vh }
+.universe h1 { font-size: clamp(24px, 4vw, 40px); margin: 0 }
+.universe p { margin: 6px 0 24px; color: #acc2df }
+.universe button {
+  border: 1px solid #ffffff33;
+  border-radius: 12px;
+  background: #ffffff14;
+  color: inherit;
+  margin: 5px;
+  padding: 12px 18px;
+  font: inherit;
+  cursor: pointer;
+  transition: background .15s;
+}
+.universe button:first-of-type { background: #e4b863; color: #060a13 }
+.universe button:hover { background: #ffe2a4; color: #060a13 }
