@@ -92,7 +92,7 @@ def initialize(data):
     return data
 
 
-app.include_router(notes.routes(lambda: Path(json.loads(current.read_text("utf8"))["path"]), database, token))
+
 class Body(BaseModel):
     model_config = ConfigDict(str_strip_whitespace=True)
     id: str = Field(default_factory=lambda: str(uuid4()))
@@ -148,6 +148,82 @@ def links(db):
     return db.execute(text("SELECT * FROM knowledge_links")).mappings().all()
 
 
+def structure(db):
+    link_table(db)
+    db.execute(text("""CREATE TABLE IF NOT EXISTS structure_history (
+        revision INTEGER PRIMARY KEY, label TEXT, aliases TEXT, previous TEXT)"""))
+    history = db.execute(text("SELECT revision,label FROM structure_history ORDER BY revision DESC")).mappings().all()
+    aliases = db.scalar(text("SELECT aliases FROM structure_history ORDER BY revision DESC LIMIT 1"))
+    return dict(links=[dict(row) for row in links(db)], aliases=json.loads(aliases or "{}"),
+                history=history, revision=len(history))
+
+
+def checked_structure(db, revision):
+    current_state = structure(db)
+    if revision != current_state["revision"]:
+        changes = [item["label"] for item in current_state["history"] if item["revision"] > revision]
+        raise HTTPException(409, dict(revision=current_state["revision"], changes=changes))
+    return current_state
+
+
+def record(db, before, label, aliases):
+    previous = json.dumps({key: before[key] for key in ("links", "aliases")})
+    db.execute(text("INSERT INTO structure_history(label,aliases,previous) VALUES (:label,:aliases,:previous)"),
+               dict(label=label, aliases=json.dumps(aliases), previous=previous))
+    return structure(db)
+
+
+@app.get("/api/v1/structure")
+def read_structure():
+    root = Path(json.loads(current.read_text("utf8"))["path"])
+    with notes.lock, database(root).begin() as db:
+        return structure(db)
+
+
+@app.post("/api/v1/undo", dependencies=[Depends(authorize)])
+def undo(x_revision: int = Header()):
+    root = Path(json.loads(current.read_text("utf8"))["path"])
+    with notes.lock, database(root).begin() as db:
+        before = checked_structure(db, x_revision)
+        if not before["history"]:
+            raise HTTPException(409)
+        previous = json.loads(db.scalar(text("SELECT previous FROM structure_history ORDER BY revision DESC LIMIT 1")))
+        db.execute(text("DELETE FROM knowledge_links"))
+        if previous["links"]:
+            db.execute(text("INSERT INTO knowledge_links VALUES (:id,:node,:target,:kind)"), previous["links"])
+        return record(db, before, "撤销 · " + before["history"][0]["label"], previous["aliases"])
+
+
+class Merge(BaseModel):
+    node: str
+    target: str
+
+
+@app.post("/api/v1/merge", dependencies=[Depends(authorize)])
+def merge(data: Merge, x_revision: int = Header()):
+    root = Path(json.loads(current.read_text("utf8"))["path"])
+    with notes.lock, database(root).begin() as db:
+        before = checked_structure(db, x_revision)
+        nodes = notes.scan(root / "knowledge")
+        active = nodes.keys() - before["aliases"].keys()
+        if data.node == data.target or not {data.node, data.target} <= active:
+            raise HTTPException(409)
+        for link in before["links"]:
+            if link["node"] != data.node and (link["kind"] == "投影" or link["target"] != data.node):
+                continue
+            db.execute(text("DELETE FROM knowledge_links WHERE id=:id"), link)
+            updated = dict(link)
+            for key in ("node", "target"):
+                if updated[key] == data.node:
+                    updated[key] = data.target
+            if updated["node"] != updated["target"]:
+                db.execute(text("INSERT OR IGNORE INTO knowledge_links VALUES (:id,:node,:target,:kind)"), updated)
+        aliases = {k: data.target if v == data.node else v for k,v in before["aliases"].items()}
+        aliases[data.node] = data.target
+        titles = [nodes[k][1]["body"].splitlines()[0][:36] for k in (data.node, data.target)]
+        return record(db, before, "合并 · " + " → ".join(titles), aliases)
+
+
 @app.get("/api/v1/links")
 def read_links():
     root = Path(json.loads(current.read_text("utf8"))["path"])
@@ -157,10 +233,12 @@ def read_links():
 
 
 @app.put("/api/v1/links", dependencies=[Depends(authorize)])
-def change_link(link: Link, remove: bool = False):
+def change_link(link: Link, x_revision: int = Header(), remove: bool = False):
     root = Path(json.loads(current.read_text("utf8"))["path"])
     with notes.lock, database(root).begin() as db:
-        link_table(db)
+        before = checked_structure(db, x_revision)
+        if link.node in before["aliases"] or link.target in before["aliases"]:
+            raise HTTPException(409)
         if remove:
             db.execute(text("""DELETE FROM knowledge_links
                 WHERE node=:node AND target=:target AND kind=:kind"""), link.model_dump())
@@ -176,9 +254,12 @@ def change_link(link: Link, remove: bool = False):
                 raise HTTPException(422)
             db.execute(text("""INSERT OR IGNORE INTO knowledge_links VALUES
                 (:id,:node,:target,:kind)"""), dict(id=str(uuid4()), **link.model_dump()))
-        return links(db)
+        if before["links"] == links(db):
+            return before
+        return record(db, before, ("移除" if remove else "添加") + link.kind, before["aliases"])
 
 
+app.include_router(notes.routes(lambda: Path(json.loads(current.read_text("utf8"))["path"]), database, token, checked_structure))
 app.mount("/", StaticFiles(directory=Path(__file__).parent / "frontend/dist", html=True))
 
 if __name__ == "__main__":
