@@ -20,13 +20,13 @@ class Clock(datetime):
         return cls(2030, 1, 1, tzinfo=timezone.utc) + timedelta(days=day)
 verification.datetime = echoes.datetime = Clock
 """
-    script.write_text(Path("server.py").read_text("utf8").replace("8765","8741").replace("Path(__file__).parent", "Path.cwd()").replace("app.mount(", clock + "app.mount("), encoding="utf8")
+    script.write_text(Path("server.py").read_text("utf8").replace("8765","8743").replace("Path(__file__).parent", "Path.cwd()").replace("app.mount(", clock + "app.mount("), encoding="utf8")
     process = subprocess.Popen([sys.executable, str(script)], env=dict(os.environ, PYTHONPATH=str(Path.cwd()) + os.pathsep + os.getenv("PYTHONPATH",""), COGNISPHERE_HOME=str(root)))
     try:
         for _ in range(60):
             assert process.poll() is None, "Local server failed"
             try:
-                page.goto("http://127.0.0.1:8741", wait_until="networkidle")
+                page.goto("http://127.0.0.1:8743", wait_until="networkidle")
                 break
             except Exception:
                 time.sleep(.1)
@@ -165,3 +165,14 @@ with TemporaryDirectory(dir=Path.cwd()) as tmp, sync_playwright() as driver:
                 unit.get_by_label("使用过提示").check()
             unit.get_by_text("确认复习评分").click()
             expect(page.get_by_text(expected)).to_be_visible()
+        expect(page.get_by_text("Shell Lab · 记忆衰退")).to_be_visible()
+        for offset, score, status in [(11, 1, "需重新学习"), (12, 4, "待复习")]:
+            day.write_text(str(offset))
+            page.reload()
+            page.get_by_role("button", name="记忆回响").click()
+            unit = page.locator("article").filter(has_text="等价变题")
+            Provider.score = score
+            unit.get_by_label("复习回答").fill("再次尝试")
+            unit.get_by_text("确认复习评分").click()
+            expect(page.get_by_text(f"Shell Lab · {status}", exact=True)).to_be_visible()
+            expect(page.get_by_text("优先重新核验", exact=False)).to_be_visible()
