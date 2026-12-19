@@ -54,7 +54,7 @@ def recover(folder, engine):
             db.execute(text("UPDATE note_operations SET done=1 WHERE request_id=:request_id"), dict(row))
 
 
-def routes(current, database, token):
+def routes(current, database, token, checked_structure):
     router = APIRouter(prefix="/api/v1")
 
     def workspace():
@@ -74,7 +74,7 @@ def routes(current, database, token):
 
     @router.post("/capture")
     def capture(data: Draft, origin: str = Header(), x_session: str = Header(),
-                idempotency_key: UUID = Header()):
+                idempotency_key: UUID = Header(), x_revision: int | None = Header(None)):
         if origin != "http://127.0.0.1:8765" or not secrets.compare_digest(x_session, token):
             raise HTTPException(403)
         with lock:
@@ -87,6 +87,10 @@ def routes(current, database, token):
                                      {"key": request})
                 if previous:
                     return records[previous][1]
+                if data.id:
+                    state = checked_structure(db, x_revision or 0)
+                    if uid in state["aliases"]:
+                        raise HTTPException(409, {"changes": ["此笔记已合并"]})
                 if data.id and uid not in records:
                     raise HTTPException(409, "找不到原笔记")
                 existing = records[uid][1] if data.id else {}

@@ -3,25 +3,31 @@ import { useEffect, useRef, useState } from 'react'
 import type { Body } from './BodyEditor'
 
 type Link = { id: string, node: string, target: string, kind: string }
+type Structure = {links: Link[], aliases: Record<string,string>, revision:number, history:{label:string}[]}
 type Note = { id?: string, expected_version?: string, source: string, body: string }
 const blank = { source: '', body: '' }
 
 export function Notes({token, bodies}: {token: string, bodies: Body[]}) {
   const galaxies = bodies.filter(body => body.kind === '星系')
-  const [links, setLinks] = useState<Link[]>([])
+  const [state, update] = useState<Structure>({links:[], aliases:{}, revision:0, history:[]})
+  const {links, aliases} = state
+  const [preview, show] = useState('')
+  const [records, list] = useState<Note[]>([])
+  const notes = records.filter(n => !aliases[n.id!])
+  const title = (id:string) => records.find(n => n.id === id)?.body.split('\n')[0] ?? galaxies.find(g => g.id === id)?.name ?? id
   const [filter, setFilter] = useState('')
   const active = galaxies.find(g => g.id === filter)
 
   const dialog = useRef<HTMLDialogElement>(null)
-  const [notes, list] = useState<Note[]>([])
+
   const [draft, edit] = useState<Note>(blank)
   const [status, report] = useState('')
   const [disk, compare] = useState<Note>()
   const [busy, saving] = useState(false)
   useEffect(() => {
-    fetch('/api/v1/links').then(async response => {
+    fetch('/api/v1/structure').then(async response => {
       if (!response.ok) throw Error()
-      setLinks(await response.json())
+      update(await response.json())
     }).catch(() => report('无法读取关联'))
     fetch('/api/v1/notes').then(async response => {
       if (!response.ok) throw Error()
@@ -29,15 +35,23 @@ export function Notes({token, bodies}: {token: string, bodies: Body[]}) {
     }).catch(() => report('无法读取笔记，请检查文件'))
   }, [])
 
+  async function conflict(response: Response) {
+    if (response.status !== 409) return false
+    const {detail} = await response.json()
+    report('无法提交，结构已变化，请刷新。' + (detail?.changes?.join('、') ?? ''))
+    return true
+  }
+
   async function change(target: string, kind: string, remove = false) {
     saving(true)
     try {
       const response = await fetch('/api/v1/links?remove=' + remove, {
         method: 'PUT', body: JSON.stringify({node:draft.id, target, kind}),
-        headers: {'Content-Type':'application/json', 'X-Session':token}
+        headers: {'Content-Type':'application/json', 'X-Session':token,'X-Revision':String(state.revision)}
       })
+      if (await conflict(response)) return
       if (!response.ok) throw Error()
-      setLinks(await response.json())
+      update(await response.json())
       report('关联已更新')
     } catch {
       report('无法更新关联，请刷新重试')
@@ -63,7 +77,26 @@ export function Notes({token, bodies}: {token: string, bodies: Body[]}) {
     && item.name.toLowerCase().includes(keyword)) : []
   const options = galaxies.map(g => <option key={g.id} value={g.id}>{g.name}</option>)
 
+  async function commit(action: "merge" | "undo") {
+    saving(true)
+    try {
+      const response = await fetch('/api/v1/' + action, {
+        method:'POST', body:JSON.stringify({node:draft.id,target:preview}),
+        headers:{'Content-Type':'application/json','X-Session':token,'X-Revision':String(state.revision)}
+      })
+      if (await conflict(response)) return
+      if (!response.ok) throw Error()
+      update(await response.json())
+      dialog.current?.close()
+    } catch {
+      report('无法变更结构，请刷新重试')
+    } finally {
+      saving(false)
+    }
+  }
+
   function open(note: Note) {
+    show('')
     compare(undefined)
     edit(note)
     report('')
@@ -75,10 +108,14 @@ export function Notes({token, bodies}: {token: string, bodies: Body[]}) {
     try {
       const response = await fetch('/api/v1/capture', {
         method: 'POST', body: JSON.stringify(draft),
-        headers: {'Content-Type':'application/json', 'X-Session':token, 'Idempotency-Key':crypto.randomUUID()}
+        headers: {'Content-Type':'application/json', 'X-Session':token, 'Idempotency-Key':crypto.randomUUID(),'X-Revision':String(state.revision)}
       })
       if (response.status === 409) {
-        const current = (await response.json()).detail.current
+        const {current, changes} = (await response.json()).detail
+        if (changes) {
+          report('结构已变化，草稿尚未保存。' + changes.join('、'))
+          return
+        }
         if (current) {
           compare(current)
           return
@@ -87,7 +124,7 @@ export function Notes({token, bodies}: {token: string, bodies: Body[]}) {
       if (!response.ok) throw Error()
       compare(undefined)
       const saved: Note = await response.json()
-      list([saved, ...notes.filter(n => n.id !== saved.id)])
+      list([saved, ...records.filter(n => n.id !== saved.id)])
       edit(saved)
       report('已保存')
     } catch {
@@ -120,9 +157,14 @@ export function Notes({token, bodies}: {token: string, bodies: Body[]}) {
       {note.body.trim().split('\n')[0].slice(0,36)}
     </button>)}
     <button onClick={() => open(blank)}>捕获想法</button>
-    {status.startsWith('无法读取') && <p role="alert">{status}</p>}
+    {!!state.history.length && <details>
+      <summary>变更历史</summary>
+      <button disabled={busy} onClick={() => commit('undo')}>撤销上次变更</button>
+      <ol reversed>{state.history.map((item,i) => <li key={state.revision-i}>{item.label}</li>)}</ol>
+    </details>}
+    {status.startsWith('无法') && <p role="alert">{status}</p>}
     <dialog ref={dialog} className="notes">
-      <form onSubmit={e => { e.preventDefault(); save() }} onChange={() => report('')}>
+      <form onSubmit={e => { e.preventDefault(); save() }} onChange={() => {show(''); report('')}}>
         <label>Markdown 原文<textarea rows={8} required disabled={busy} value={draft.body}
           onChange={e => edit({...draft, body:e.target.value})}/></label>
         <label>来源<input disabled={busy} value={draft.source}
@@ -142,6 +184,8 @@ export function Notes({token, bodies}: {token: string, bodies: Body[]}) {
         <button disabled={busy || !draft.body.trim()}>保存笔记</button>
         <button disabled={busy} type="button" onClick={() => dialog.current?.close()}>关闭</button>
       </form>
+      {records.filter(n => draft.id && aliases[n.id!] === draft.id).map(n =>
+        <details key={n.id}><summary>合并来源 · {n.source || title(n.id!)}</summary><pre>{n.body}</pre></details>)}
       {draft.id && !!galaxies.length && <form onSubmit={e => {
         e.preventDefault()
         change(String(new FormData(e.currentTarget).get('galaxy')), '投影')
@@ -160,11 +204,20 @@ export function Notes({token, bodies}: {token: string, bodies: Body[]}) {
         <label>联系类型<select name="kind">
           <option>依赖</option><option>应用</option><option>对比</option>
         </select></label>
-        <label>目标笔记<select name="target">
+        <label>目标笔记<select name="target" onChange={() => show('')}>
           {notes.filter(n => n.id !== draft.id).map(n =>
             <option key={n.id} value={n.id}>{n.body.trim().split('\n')[0]}</option>)}
         </select></label>
         <button disabled={busy}>建立联系</button>
+        <button type="button" disabled={busy || records.find(n => n.id === draft.id) !== draft}
+          onClick={e => show(String(new FormData(e.currentTarget.form!).get('target')))}>预览合并</button>
+        {preview && <section>
+          <p>将 {title(draft.id)} 合并至 {title(preview)}，保留原文与来源，去除重复联系和自引用。</p>
+          {links.filter(l => l.node === draft.id || l.target === draft.id).map(l =>
+            <div key={l.id}>{title(l.node === draft.id ? preview : l.node)} → {l.kind} → {title(l.target === draft.id ? preview : l.target)}</div>)}
+          <button type="button" disabled={busy} onClick={() => commit('merge')}>确认合并</button>
+          <button type="button" onClick={() => show('')}>取消合并</button>
+        </section>}
         {links.filter(link => link.node === draft.id && link.kind !== '投影').map(link =>
           <div key={link.id}>
             <span>{link.kind} · {notes.find(n => n.id === link.target)?.body.trim().split('\n')[0] ?? '笔记缺失'}</span>
