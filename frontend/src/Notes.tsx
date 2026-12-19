@@ -1,3 +1,4 @@
+import { Tasks } from './Tasks'
 import { useEffect, useRef, useState } from 'react'
 
 import type { Body } from './BodyEditor'
@@ -157,6 +158,7 @@ export function Notes({token, bodies}: {token: string, bodies: Body[]}) {
       {note.body.trim().split('\n')[0].slice(0,36)}
     </button>)}
     <button onClick={() => open(blank)}>捕获想法</button>
+    <Tasks token={token} logs={notes}/>
     {!!structure.history.length && <details>
       <summary>变更历史</summary>
       <button disabled={busy} onClick={() => commit('undo')}>撤销上次变更</button>
