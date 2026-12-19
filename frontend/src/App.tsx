@@ -16,6 +16,22 @@ export function App({ session }: { session?: Session }) {
   const [mode, setMode] = useState<'welcome' | 'personal' | 'demo'>(workspace ? 'personal' : 'welcome')
   const [selected, setSelected] = useState<Body>()
   const [bodies, setBodies] = useState(session?.bodies ?? [])
+  const importKey = 'galaxy-import:' + workspace?.path
+  const lastImport = localStorage.getItem(importKey)
+  const [error, fail] = useState('')
+  async function changeGalaxy(added:Body[]) {
+    if (!workspace || !session) return
+    const next = added.length ? [...bodies,...added] : bodies.slice(0,-JSON.parse(lastImport!).length)
+    const response = await fetch('/api/bodies?path=' + encodeURIComponent(workspace.path), {
+      method:'PUT', headers:{'Content-Type':'application/json','X-Session':session.token},
+      body:JSON.stringify(next)
+    })
+    if (!response.ok) throw Error()
+    if (added.length) localStorage.setItem(importKey, JSON.stringify(added))
+    else localStorage.removeItem(importKey)
+    setBodies(await response.json())
+    fail('')
+  }
   const [sky, setSky] = useState<HTMLDivElement | null>(null)
   const [pure, setPure] = useState(false)
   useEffect(() => {
@@ -66,6 +82,9 @@ export function App({ session }: { session?: Session }) {
             <option value="">编辑星图</option>
             {bodies.map(item => <option key={item.id} value={item.id}>{item.kind} · {item.name}</option>)}
           </select>}
+          {lastImport && JSON.stringify(bodies.slice(-JSON.parse(lastImport).length)) === lastImport &&
+            <button onClick={() => changeGalaxy([]).catch(() => fail('撤销失败'))}>撤销星系导入</button>}
+          {error}
           {selected && <BodyEditor body={selected} bodies={bodies} close={() => setSelected(undefined)}
             save={async next => {
               const result = await fetch('/api/bodies?path=' + encodeURIComponent(workspace.path), {
@@ -88,7 +107,7 @@ export function App({ session }: { session?: Session }) {
         <button onClick={() => setMode(demo ? session && !workspace ? 'welcome' : 'personal' : 'demo')}>
           {demo ? '退出演示' : '体验演示宇宙'}
         </button>
-        {!demo && session && <Chat token={session.token} />}
+        {!demo && session && <Chat key={workspace?.path} token={session.token} path={workspace?.path} commit={changeGalaxy} />}
       </section>
       {!welcome && <Controls key={mode} />}
     </main>

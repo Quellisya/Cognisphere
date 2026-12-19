@@ -1,7 +1,13 @@
+import { Proposal, parsePlan, type Plan } from './Proposal'
+import type { Body } from './BodyEditor'
 import { useEffect, useState } from 'react'
 import './chat.css'
 
-export function Chat({token}: {token: string}) {
+export function Chat({token,path,commit}: {token:string,path?:string,commit?:(added:Body[])=>Promise<void>}) {
+  const recordKey = 'galaxy-discussions:' + path
+  const [records, save] = useState<Pick<Plan,'name'|'discussion'>[]>(() =>
+    JSON.parse(localStorage.getItem(recordKey) || '[]'))
+  const [plan, preview] = useState<Plan>()
   const [mode, choose] = useState(() => localStorage.getItem('ai-mode') ? 'skip' : '')
   const [endpoint, address] = useState(() => localStorage.getItem('ai-address') || 'http://127.0.0.1:11434/v1')
   const [model, select] = useState(() => localStorage.getItem('ai-model') || '')
@@ -24,7 +30,7 @@ export function Chat({token}: {token: string}) {
     if (!busy && mode) fetch("/api/usage").then(r => r.ok ? r.json() : "用量不可用").then(report).catch(() => report("用量不可用"))
   }, [busy, mode])
 
-  async function send(test: boolean) {
+  async function send(test: boolean, galaxy=false) {
     wait(true)
     show('正在连接…')
     try {
@@ -33,7 +39,8 @@ export function Chat({token}: {token: string}) {
         headers: {'Content-Type':'application/json', 'X-Session': token},
         body: JSON.stringify({mode, endpoint, model,
           grant: !test && allowed && item ? {id, version:item.version, region:item.region, service} : undefined,
-          prompt: test ? 'Reply OK' : prompt})
+          prompt: test ? 'Reply OK' : galaxy ?
+            '与用户规划一个星系。discussion 讨论定义、相关性、范围、发展路径和连接。分支按重要性排序，1至8个，每个名称不超过80字。只输出 JSON {"name":"名称","discussion":"讨论","branches":["重点分支"]}。用户需求：' + prompt : prompt})
       })
       if (response.status === 429) return show("预算不足或费用未知，已停止调用")
       if (!response.ok) throw Error()
@@ -41,6 +48,13 @@ export function Chat({token}: {token: string}) {
       localStorage.setItem('ai-mode', mode)
       localStorage.setItem('ai-model', model)
       if (mode === 'local') localStorage.setItem('ai-address', endpoint)
+      if (galaxy) {
+        try { preview(parsePlan(reply)) }
+        catch { return show('方案格式无效，请重试') }
+        show('')
+        draft('')
+        return
+      }
       show(test ? '连接成功' : reply)
       if (!test) draft('')
     } catch {
@@ -51,7 +65,11 @@ export function Chat({token}: {token: string}) {
     }
   }
 
-  return <fieldset className="chat" disabled={busy}>
+  return <>
+    {!!records.length && <details><summary>星系讨论记录</summary>
+      {records.map(({name,discussion},i) => <article key={i}><strong>{name}</strong><p>{discussion}</p></article>)}
+    </details>}
+    <fieldset className="chat" disabled={busy}>
     {['local','online'].includes(mode) ? <>
       <button onClick={() => {choose(''); show('')}}>切换服务</button>
       {mode === 'local'
@@ -70,7 +88,28 @@ export function Chat({token}: {token: string}) {
         <label><input type="checkbox" checked={allowed} onChange={e => allow(e.target.checked)}/>
           本次授权将 {item.region} 中的上述片段发送到 {service}</label>
       </>)}
+      {plan && <Proposal plan={plan} revise={() => {
+        draft(JSON.stringify(plan) + '\n补充要求：')
+        preview(undefined)
+      }} commit={async added => {
+        wait(true)
+        try {
+          await commit!(added)
+          preview(undefined)
+          show('已导入星系')
+        } catch { show('导入失败，请重试') }
+        finally { wait(false) }
+      }}/>}
+      {plan && <button onClick={() => {
+        const next = [{name:plan.name, discussion:plan.discussion}, ...records]
+        localStorage.setItem(recordKey, JSON.stringify(next))
+        save(next)
+        preview(undefined)
+        show('已记录在本浏览器')
+      }}>仅记录</button>}
       <label>消息<textarea value={prompt} onChange={e => draft(e.target.value)} /></label>
+      {path && !plan && <button disabled={!model.trim() || !prompt.trim() || (!!item && !allowed)}
+        onClick={() => send(false,true)}>讨论星系</button>}
       <button disabled={!model.trim() || !prompt.trim() || (!!item && !allowed)} onClick={() => send(false)}>发送</button>
     </> : mode === 'skip'
       ? <button onClick={() => choose('')}>配置 AI</button>
@@ -79,5 +118,5 @@ export function Chat({token}: {token: string}) {
         <button onClick={() => choose('local')}>本地兼容服务</button>
         <button onClick={() => {localStorage.setItem('ai-mode', 'skip'); choose('skip')}}>跳过</button>
       </>}
-  </fieldset>
+  </fieldset></>
 }
