@@ -36,7 +36,7 @@ export function Chat({token,path,commit,bodies=[]}: {bodies?:Body[],token:string
   }, [busy, mode])
 
   const routeUrl = '/api/v1/analogies'
-  const [routes, listRoutes] = useState<(Analogy & {id:string})[]>()
+  const [routes, listRoutes] = useState<(Analogy & {id:string, review?:{passed:boolean, reason:string, mechanism:string, boundary:string}})[]>()
   useEffect(() => {
     if (!path) return
     const controller = new AbortController()
@@ -45,6 +45,8 @@ export function Chat({token,path,commit,bodies=[]}: {bodies?:Body[],token:string
     }).catch(()=>show('航线加载失败'))
     return ()=>controller.abort()
   }, [path,routeUrl])
+  const [drafts, edit] = useState<Record<string,string>>({})
+  const [failure, failed] = useState("")
   const [candidate, suggest] = useState<Analogy>()
   async function send(test: boolean, galaxy=false, structure=false, longTerm=false, analogy=false) {
     wait(true)
@@ -105,8 +107,31 @@ export function Chat({token,path,commit,bodies=[]}: {bodies?:Body[],token:string
   return <>
     {routes?.length === 0 && <p>暂无类比航线</p>}
     {routes?.map(route => <section key={route.id}>
-      <h3>类比航线 · 待核验</h3>
+      <h3>类比航线 · {route.review?.passed?"已点亮":"待核验"}</h3>
       <Comparison route={route}/>
+      {route.review && <p>{route.review.reason}</p>}
+      {!route.review?.passed && <fieldset disabled={busy}>
+        <legend>独立解释后提交至本地模型核验</legend>
+        {(["mechanism","boundary"] as const).map(key=><label key={key}>
+          {key==="mechanism"?"解释共同机制":"解释类比边界"}
+          <textarea value={drafts[route.id+key]??""}
+            onChange={e=>edit({...drafts,[route.id+key]:e.target.value})}/>
+        </label>)}
+        <button disabled={!drafts[route.id+"mechanism"]?.trim() || !drafts[route.id+"boundary"]?.trim()} onClick={async ()=>{
+          wait(true)
+          failed("")
+          try {
+            const response = await fetch(routeUrl+"/"+route.id+"/verify",{
+              method:"POST",headers:{"X-Workspace":encodeURIComponent(path||""),"Content-Type":"application/json","X-Session":token},
+              body:JSON.stringify({endpoint,model,mechanism:drafts[route.id+"mechanism"],boundary:drafts[route.id+"boundary"]})
+            })
+            if (!response.ok) throw Error()
+            listRoutes(await response.json())
+          } catch {failed(route.id)}
+          finally {wait(false)}
+        }}>核验航线</button>
+        {failure===route.id && <p role="alert">请检查本地模型配置后重试</p>}
+      </fieldset>}
     </section>)}
     {!!records.length && <details><summary>星系讨论记录</summary>
       {records.map(({name,discussion},i) => <article key={i}><strong>{name}</strong><p>{discussion}</p></article>)}

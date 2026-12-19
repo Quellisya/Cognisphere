@@ -47,7 +47,13 @@ class Provider(BaseHTTPRequestHandler):
         payload = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
         prompt = payload["messages"][-1]["content"]
         reply = "连接成功"
-        if "question" in prompt:
+        if "试卷" in prompt:
+            assert "Shell Lab" in str(payload)
+            if "模拟卷" in str(payload):
+                reply = json.dumps(dict(questions=["甲", "乙"], answer="禁止泄露"))
+            else:
+                reply = json.dumps(dict(questions=["描述信号屏蔽过程", "设计退出测试"]))
+        elif "question" in prompt:
             reply = json.dumps(dict(question="如何处理退出信号？"))
         elif "score" in prompt:
             reply = json.dumps(dict(score=self.score, confidence="high", critical_error=False,
@@ -176,3 +182,18 @@ with TemporaryDirectory(dir=Path.cwd()) as tmp, sync_playwright() as driver:
             unit.get_by_text("确认复习评分").click()
             expect(page.get_by_text(f"Shell Lab · {status}", exact=True)).to_be_visible()
             expect(page.get_by_text("优先重新核验", exact=False)).to_be_visible()
+
+        page.get_by_role("button", name="关闭", exact=True).click()
+        page.get_by_text("配置试卷").click()
+        page.get_by_label("试卷模式").select_option("摸底卷")
+        page.get_by_label("已核验范围").select_option("Shell Lab")
+        page.get_by_label("每题分值").fill("50")
+        page.get_by_text("生成试卷").click()
+        expect(page.get_by_text("摸底卷 · 120 分钟 · 100 分")).to_be_visible()
+        expect(page.get_by_text("设计退出测试", exact=False)).to_be_visible()
+        page.get_by_text("重新组卷").click()
+        page.get_by_label("试卷模式").select_option("模拟卷")
+        page.get_by_label("考试范围").fill("Shell Lab")
+        page.get_by_text("生成试卷").click()
+        expect(page.get_by_text("组卷失败", exact=False)).to_be_visible()
+        expect(page.get_by_text("禁止泄露")).to_have_count(0)
