@@ -18,7 +18,7 @@ export function Camera({ enabled, children }: { enabled: boolean, children: Reac
     const trigger = item.querySelector('button') ?? item
     setAnimate(true)
     setOrigin({ label, view: origin?.view ?? view, trigger })
-    const scale = 2.5
+    const scale = 2
     setView({
       x: (map.clientWidth / 2 - item.offsetLeft) * scale,
       y: (map.clientHeight / 2 - item.offsetTop) * scale,
