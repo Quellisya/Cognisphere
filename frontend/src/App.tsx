@@ -1,4 +1,6 @@
 import { DemoPlanets } from './DemoPlanets'
+import { Controls } from './Controls'
+import { Space } from './Space'
 import { useState } from 'react'
 
 export function App() {
@@ -8,6 +10,7 @@ export function App() {
 
   return (
     <main className="universe">
+      <Space />
       <header>知穹 <span>COGNISPHERE</span></header>
       <div className="sky">
         <div className="core" aria-hidden="true" />
@@ -22,6 +25,8 @@ export function App() {
           {demo ? '退出演示' : '体验演示宇宙'}
         </button>
       </section>
+      {!welcome && <Controls key={mode} />}
     </main>
   )
 }
+

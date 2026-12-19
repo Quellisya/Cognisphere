@@ -1,0 +1,90 @@
+import { useEffect, useRef, useState } from 'react'
+
+import './controls.css'
+
+const spaces = ['知识星图', '探索计划', '认知核验', '记忆回响', '认知核心']
+
+export function Controls() {
+  const [panel, setPanel] = useState('')
+  const input = useRef<HTMLInputElement>(null)
+  const [query, setQuery] = useState('')
+  const matches = spaces.filter(space => space.includes(query))
+  const descriptions: Record<string, string> = {
+    知识星图: '回到星图，查看知识节点之间的联系。',
+    探索计划: '暂无计划。可从一个想探索的主题开始。',
+    认知核验: '暂无待核验的知识节点。',
+    记忆回响: '今天没有到期的复习任务。',
+    认知核心: '完成首次核验后，在这里回顾认知变化。',
+  }
+  const origin = useRef<HTMLElement | null>(null)
+  const closeButton = useRef<HTMLButtonElement>(null)
+
+  useEffect(() => {
+    closeButton.current?.focus()
+  }, [panel])
+
+  useEffect(() => {
+    function shortcut(event: KeyboardEvent) {
+      if (event.isComposing || event.defaultPrevented) return
+      if (event.ctrlKey && event.key.toLowerCase() === 'k') {
+        event.preventDefault()
+        setPanel('')
+        input.current?.focus()
+      } else if (event.key === 'Escape' && panel) {
+        close()
+      }
+    }
+    window.addEventListener('keydown', shortcut)
+    return () => window.removeEventListener('keydown', shortcut)
+  }, [panel])
+
+  function open(title: string, trigger: HTMLElement) {
+    origin.current = trigger
+    setPanel(title)
+  }
+
+  function close() {
+    setPanel('')
+    origin.current?.focus()
+  }
+
+  return <>
+    <nav aria-label="五空间" className="spaces glass">
+      {spaces.map((space, index) => (
+        <button key={space} aria-expanded={panel === space}
+          onClick={event => open(space, event.currentTarget)}
+          onKeyDown={event => {
+            const delta = event.key === 'ArrowRight' ? 1 : event.key === 'ArrowLeft' ? -1 : 0
+            if (!delta) return
+            event.preventDefault()
+            const buttons = event.currentTarget.parentElement!.querySelectorAll('button')
+            buttons[(index + delta + spaces.length) % spaces.length].focus()
+          }}>
+          {space}
+        </button>
+      ))}
+    </nav>
+    <form className="command glass" role="search" onSubmit={event => {
+      event.preventDefault()
+      setQuery(input.current!.value.trim())
+      open('搜索空间', input.current!)
+    }}>
+      <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75">
+        <circle cx="10" cy="10" r="7" /><path d="M15 15l6 6" />
+      </svg>
+      <input ref={input} aria-label="统一输入" placeholder="搜索空间，或输入空间名称…" />
+      <kbd>Ctrl K</kbd>
+      <button>搜索</button>
+    </form>
+    {panel && <aside className="space-panel glass" role="dialog" aria-labelledby="space-title">
+      <h2 id="space-title">{panel}</h2>
+      {panel === '搜索空间' ? (
+        matches.length ? matches.map(space => (
+          <button key={space} onClick={() => setPanel(space)}>{space}</button>
+        )) : <p>没有匹配的空间，请尝试其他关键词。</p>
+      ) : <p>{descriptions[panel]}</p>}
+      <button ref={closeButton} onClick={close}>关闭</button>
+    </aside>}
+  </>
+}
+
