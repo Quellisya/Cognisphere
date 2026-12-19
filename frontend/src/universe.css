@@ -60,3 +60,11 @@ body { margin: 0 }
 }
 .universe button:first-of-type { background: #e4b863; color: #060a13 }
 .universe button:hover { background: #ffe2a4; color: #060a13 }
+
+.viewport { position: relative; display: grid; overflow: clip; touch-action: none; user-select: none }
+.viewport .planets li { pointer-events: auto }
+
+.breadcrumb { position: absolute; bottom: 0; justify-self: center; background: #060a13db; padding-right: 16px; border-radius: 16px }
+@media (prefers-reduced-motion: no-preference) {
+  .sky[data-animate="true"] { transition: transform .42s ease-in-out }
+}

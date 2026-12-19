@@ -1,3 +1,4 @@
+import { Camera } from './Camera'
 import { DemoPlanets } from './DemoPlanets'
 import { Controls } from './Controls'
 import { Space } from './Space'
@@ -12,11 +13,11 @@ export function App() {
     <main className="universe">
       <Space />
       <header>知穹 <span>COGNISPHERE</span></header>
-      <div className="sky">
+      <Camera key={'camera-' + mode} enabled={!welcome}>
         <div className="core" aria-hidden="true" />
         {!welcome && <span>认知核心</span>}
         {demo && <DemoPlanets />}
-      </div>
+      </Camera>
       <section aria-live="polite">
         <h1>{welcome ? '开启你的知识宇宙' : demo ? '演示宇宙' : '我的知识宇宙'}</h1>
         <p>{welcome ? '本机使用，无需登录' : demo ? '示例节点不会写入你的宇宙' : '尚无知识节点'}</p>
