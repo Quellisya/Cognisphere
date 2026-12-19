@@ -90,7 +90,7 @@ export function App({ session }: { session?: Session }) {
         </button>
         {!demo && session && <Chat token={session.token} />}
       </section>
-      {!welcome && <Controls key={mode} />}
+      {!welcome && <Controls token={!demo && workspace ? session?.token : undefined} key={mode} />}
     </main>
   )
 }

@@ -11,13 +11,22 @@ from playwright.sync_api import sync_playwright, expect
 @contextmanager
 def service(root):
     script = root / "server.py"
-    script.write_text(Path("server.py").read_text("utf8").replace("8765","8734").replace("Path(__file__).parent", "Path.cwd()"), encoding="utf8")
+    clock = """
+from datetime import datetime, timezone, timedelta
+class Clock(datetime):
+    @classmethod
+    def now(cls, tz=None):
+        day = int((Path(__file__).parent / "day").read_text())
+        return cls(2030, 1, 1, tzinfo=timezone.utc) + timedelta(days=day)
+verification.datetime = echoes.datetime = Clock
+"""
+    script.write_text(clock.join(Path("server.py").read_text("utf8").replace("8765","8740").replace("Path(__file__).parent", "Path.cwd()").replace("app.mount(", "@CLOCK@app.mount(").split("@CLOCK@")), encoding="utf8")
     process = subprocess.Popen([sys.executable, str(script)], env=dict(os.environ, PYTHONPATH=str(Path.cwd()) + os.pathsep + os.getenv("PYTHONPATH",""), COGNISPHERE_HOME=str(root)))
     try:
         for _ in range(60):
             assert process.poll() is None, "Local server failed"
             try:
-                page.goto("http://127.0.0.1:8734", wait_until="networkidle")
+                page.goto("http://127.0.0.1:8740", wait_until="networkidle")
                 break
             except Exception:
                 time.sleep(.1)
@@ -53,6 +62,8 @@ with TemporaryDirectory(dir=Path.cwd()) as tmp, sync_playwright() as driver:
 
     path = str(root / "知识库")
     page = browser.new_page()
+    day = root / "day"
+    day.write_text("0")
     with service(root):
         provider = ThreadingHTTPServer(("127.0.0.1", 0), Provider)
         Thread(target=provider.serve_forever, daemon=True).start()
@@ -100,3 +111,25 @@ with TemporaryDirectory(dir=Path.cwd()) as tmp, sync_playwright() as driver:
         page.get_by_label("本题回答").fill("循环 waitpid(-1, &status, WNOHANG) 直到没有退出的子进程")
         page.get_by_text("提交回答").click()
         expect(page.get_by_role("heading", name="通过", exact=True)).to_be_visible()
+        page.get_by_text("返回工作区").click()
+        page.get_by_role("button", name="记忆回响").click()
+        expect(page.get_by_text("未来复习 · 2 项")).to_be_visible()
+
+        expect(page.get_by_text("下次到期 · 2030-01-02 00:00 UTC")).to_be_visible()
+        expect(page.get_by_text("独立通过后的间隔（天）1、3、7、14、30、60、120、180")).to_be_visible()
+        day.write_text("1")
+        page.reload()
+        page.get_by_role("button", name="记忆回响").click()
+        expect(page.get_by_text("今日安排 · 2 项 · 4 分钟")).to_be_visible()
+        page.get_by_text("暂时跳过").first.click()
+        expect(page.get_by_text("今日安排 · 1 项 · 2 分钟")).to_be_visible()
+        page.reload()
+        page.get_by_role("button", name="记忆回响").click()
+        expect(page.get_by_text("今日安排 · 2 项 · 4 分钟")).to_be_visible()
+        page.get_by_label("每日预算").select_option("0")
+        page.reload()
+        page.get_by_role("button", name="记忆回响").click()
+        expect(page.get_by_text("今日安排 · 0 项 · 0 分钟")).to_be_visible()
+        page.get_by_label("每日预算").select_option("12")
+        page.get_by_text("预计到期日（按时独立通过）").first.click()
+        expect(page.get_by_text("2030-01-02 → 2030-01-05 → 2030-01-12 → 2030-01-26 → 2030-02-25 → 2030-04-26 → 2030-08-24 → 2031-02-20").first).to_be_visible()

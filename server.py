@@ -1,4 +1,5 @@
 import verification
+import echoes
 from budget import usage
 from ai import Message, complete
 from typing import Literal
@@ -395,6 +396,11 @@ def verify(uid: str, turn: verification.Turn, db=Depends(task_database)):
 
 
 app.include_router(notes.routes(lambda: Path(json.loads(current.read_text("utf8"))["path"]), database, token, checked_structure))
+@app.get("/api/v1/echoes")
+def daily_echoes(db=Depends(task_database)):
+    return echoes.queue(db)
+
+
 app.mount("/", StaticFiles(directory=Path(__file__).parent / "frontend/dist", html=True))
 
 if __name__ == "__main__":

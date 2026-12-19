@@ -4,7 +4,9 @@ import './controls.css'
 
 const spaces = ['知识星图', '探索计划', '认知核验', '记忆回响', '认知核心']
 
-export function Controls() {
+import { Echoes } from './Echoes'
+
+export function Controls({token}:{token?:string}) {
   const [panel, setPanel] = useState('')
   const input = useRef<HTMLInputElement>(null)
   const [query, setQuery] = useState('')
@@ -82,7 +84,7 @@ export function Controls() {
         matches.length ? matches.map(space => (
           <button key={space} onClick={() => setPanel(space)}>{space}</button>
         )) : <p>没有匹配的空间，请尝试其他关键词。</p>
-      ) : <p>{descriptions[panel]}</p>}
+      ) : panel === '记忆回响' && token ? <Echoes/> : <p>{descriptions[panel]}</p>}
       <button ref={closeButton} onClick={close}>关闭</button>
     </aside>}
   </>
