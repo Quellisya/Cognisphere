@@ -48,7 +48,19 @@ export function Notes({token, bodies}: {token: string, bodies: Body[]}) {
 
   const projected = (node: string | undefined, target: string) =>
     links.some(link => link.node === node && link.kind === '投影' && link.target === target)
-  const visible = active ? notes.filter(note => projected(note.id, active.id)) : notes
+  const [query, search] = useState('')
+  const keyword = query.trim().toLowerCase()
+  const [state, setState] = useState('')
+  const [relation, setRelation] = useState('')
+  const hasProjection = (note: Note) => galaxies.some(g => projected(note.id, g.id))
+  const visible = notes.filter(note => (!active || projected(note.id, active.id))
+    && (!state || hasProjection(note) === (state === '已投影'))
+    && (!relation || links.some(link => link.kind === relation &&
+      (link.node === note.id || link.target === note.id)))
+    && note.body.toLowerCase().includes(keyword))
+  const matches = keyword && !state && !relation ? bodies.filter(item =>
+    (!active || item.parent === active.id || item.id === active.id)
+    && item.name.toLowerCase().includes(keyword)) : []
   const options = galaxies.map(g => <option key={g.id} value={g.id}>{g.name}</option>)
 
   function open(note: Note) {
@@ -87,10 +99,23 @@ export function Notes({token, bodies}: {token: string, bodies: Body[]}) {
 
   return <>
     <p>{notes.length ? notes.length + ' 条笔记' : '尚无知识节点'}</p>
+    <input type="search" aria-label="搜索知识" placeholder="关键词或别名" value={query} onChange={e => search(e.target.value)}/>
     {!!galaxies.length && <select aria-label="按星系筛选" value={active?.id ?? ''}
       onChange={e => setFilter(e.target.value)}>
       <option value="">全部星系</option>{options}
     </select>}
+    <select aria-label="整理状态" value={state} onChange={e => setState(e.target.value)}>
+      <option value="">全部状态</option><option>已投影</option><option>未投影</option>
+    </select>
+    <select aria-label="按关系筛选" value={relation} onChange={e => setRelation(e.target.value)}>
+      <option value="">全部关系</option><option>依赖</option><option>应用</option><option>对比</option>
+    </select>
+    {(query || state || relation || active) && <>
+      {!visible.length && !matches.length && <p>没有匹配结果</p>}
+      <button onClick={() => { search(''); setState(''); setRelation(''); setFilter('') }}>清除筛选</button>
+    </>}
+    {matches.map(item => <button data-locate key={item.id} onClick={() =>
+      document.getElementById('body-' + item.id)?.focus({preventScroll:true})}>定位 · {item.name}</button>)}
     {visible.map(note => <button key={note.id} onClick={() => open(note)}>
       {note.body.trim().split('\n')[0].slice(0,36)}
     </button>)}

@@ -77,7 +77,7 @@ with TemporaryDirectory(dir=Path.cwd()) as tmp, sync_playwright() as driver:
         expect(body).to_have_value("线性代数\n矩阵")
         click("关闭")
         click("捕获想法")
-        body.fill("机器学习")
+        body.fill("机器学习\n别名：ML")
         click("保存笔记")
         page.get_by_label("联系类型").select_option(label="依赖")
         for _ in range(2):
@@ -87,5 +87,40 @@ with TemporaryDirectory(dir=Path.cwd()) as tmp, sync_playwright() as driver:
         click("机器学习")
         expect(page.get_by_text("依赖 · 线性代数", exact=True)).to_have_count(1)
         expect(page.get_by_text("2 条笔记")).to_be_visible()
+        click("关闭")
+        folder = Path(path) / "knowledge"
+        def originals():
+            return {f.name: f.read_bytes() for f in folder.glob("*.md")}
+        before = originals()
+        assert len(before) == 2
+        search = page.get_by_label("搜索知识")
+        search.fill("矩阵")
+        expect(page.get_by_role("button", name="机器学习")).to_have_count(0)
+        click("线性代数")
+        expect(body).to_have_value("线性代数\n矩阵")
+        click("关闭")
+        search.fill("")
+        page.get_by_label("按星系筛选").select_option(label="数学")
+        page.get_by_label("整理状态").select_option(label="已投影")
+        relation = page.get_by_label("按关系筛选")
+        relation.select_option(label="依赖")
+        click("线性代数")
+        click("关闭")
+        relation.select_option(label="应用")
+        expect(page.get_by_text("没有匹配结果")).to_be_visible()
+        click("清除筛选")
+        click("机器学习")
+        click("关闭")
+        search.fill("ml")
+        click("机器学习")
+        click("关闭")
+        search.fill("数学")
+        click("定位 · 数学")
+        expect(page.get_by_role("button", name="数学", exact=True)).to_be_focused()
+        page.wait_for_function("""() => {
+          const rect = document.activeElement.getBoundingClientRect()
+          return Math.abs(rect.left + rect.width / 2 - innerWidth / 2) < 3
+        }""", timeout=3000)
+        assert originals() == before
     browser.close()
 
