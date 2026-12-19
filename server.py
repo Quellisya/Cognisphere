@@ -1,3 +1,4 @@
+from typing import Literal
 import json
 import notes
 import os
@@ -35,15 +36,18 @@ def database(root):
 @app.get("/api/session")
 def session():
     workspace = None
+    bodies = []
     if current.exists():
         root = Path(json.loads(current.read_text("utf8"))["path"])
         manifest = json.loads((root / "universe.json").read_text("utf8"))
         with database(root).connect() as db:
+            if db.dialect.has_table(db, 'sky'):
+                bodies = json.loads(db.scalar(text('SELECT data FROM sky WHERE id=1')))
             name = db.scalar(text("SELECT name FROM workspaces WHERE id=:id"), manifest)
             if name is None:
                 raise HTTPException(409)
             workspace = Workspace(name=name, path=str(root))
-    return {"token": token, "workspace": workspace}
+    return {"token": token, "workspace": workspace, "bodies": bodies}
 
 
 @app.post("/api/workspace")
@@ -80,6 +84,43 @@ def initialize(data):
 
 
 app.include_router(notes.routes(lambda: Path(json.loads(current.read_text("utf8"))["path"]), database, token))
+class Body(BaseModel):
+    model_config = ConfigDict(str_strip_whitespace=True)
+    id: str = Field(default_factory=lambda: str(uuid4()))
+    name: str = Field(min_length=1, max_length=80)
+    kind: Literal["星系", "天体"]
+    parent: str
+    x: int = Field(ge=0, le=100)
+    y: int = Field(ge=0, le=100)
+    color: Literal["#88ccff", "#ffbb55", "#de99ff"]
+
+
+@app.put("/api/bodies")
+def save_bodies(path: str, bodies: list[Body], origin: str = Header(), x_session: str = Header()):
+    if origin != "http://127.0.0.1:8765" or not secrets.compare_digest(x_session, token):
+        raise HTTPException(403)
+    root = Path(json.loads(current.read_text("utf8"))["path"])
+    if str(root) != path:
+        raise HTTPException(409)
+    parents = {body.id: body.parent for body in bodies}
+    if "" in parents or len(parents) != len(bodies):
+        raise HTTPException(422)
+    checked = set()
+    for node in parents:
+        chain = set()
+        while node and node not in checked:
+            if node in chain or node not in parents:
+                raise HTTPException(422, "Invalid hierarchy")
+            chain.add(node)
+            node = parents[node]
+        checked.update(chain)
+    with database(root).begin() as db:
+        db.execute(text("CREATE TABLE IF NOT EXISTS sky (id INTEGER PRIMARY KEY, data TEXT NOT NULL)"))
+        db.execute(text("INSERT OR REPLACE INTO sky VALUES (1,:data)"),
+                   {"data": json.dumps([body.model_dump() for body in bodies])})
+    return bodies
+
+
 
 app.mount("/", StaticFiles(directory=Path(__file__).parent / "frontend/dist", html=True))
 

@@ -83,3 +83,8 @@ body { margin: 0 }
 .notes { width:min(80vw,500px); color:#eef5ff; background:#10192b; border:1px solid #667d9a; border-radius:16px }
 .notes::backdrop { background:#030714bb }
 .notes textarea { box-sizing:border-box; width:100%; padding:12px; font:inherit; color:inherit; background:#111c30; border-radius:8px }
+.universe dialog { background: #101b2d; color: inherit; border: 1px solid #ffffff33; border-radius: 18px }
+.universe dialog::backdrop { background: #050a15aa }
+.universe select { margin: 6px; padding: 8px; background: #111c30; color: inherit; border-radius: 8px }
+.universe .sky button.celestial { position: absolute; transform: translate(-50%, -50%); background: transparent; border: none; margin: 0; padding: 4px }
+.celestial i { display: block; font: 36px/1.2 sans-serif; text-shadow: 0 0 18px currentColor }

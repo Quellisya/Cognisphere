@@ -1,4 +1,5 @@
 import { Notes } from './Notes'
+import { BodyEditor, type Body } from './BodyEditor'
 import { Camera } from './Camera'
 import { DemoPlanets } from './DemoPlanets'
 import { Controls } from './Controls'
@@ -6,12 +7,14 @@ import { Space } from './Space'
 import { useState } from 'react'
 
 type Workspace = { name: string, path: string }
-type Session = { token: string, workspace: Workspace | null }
+type Session = { bodies?: Body[], token: string, workspace: Workspace | null }
 
 export function App({ session }: { session?: Session }) {
   const [workspace, setWorkspace] = useState(session?.workspace)
   const [editing, setEditing] = useState(false)
   const [mode, setMode] = useState<'welcome' | 'personal' | 'demo'>(workspace ? 'personal' : 'welcome')
+  const [selected, setSelected] = useState<Body>()
+  const [bodies, setBodies] = useState(session?.bodies ?? [])
   const demo = mode === 'demo'
   const welcome = mode === 'welcome'
 
@@ -23,13 +26,38 @@ export function App({ session }: { session?: Session }) {
         <div className="core" aria-hidden="true" />
         {!welcome && <span>认知核心</span>}
         {demo && <DemoPlanets />}
+        {!demo && !welcome && bodies.map(body => <button className="celestial" key={body.id}
+          style={{left: body.x + '%', top: body.y + '%', color: body.color}}
+          title={body.kind} onClick={() => setSelected(body)}>
+          <i aria-hidden>{body.kind === '星系' ? '✧' : '●'}</i>{body.name}
+        </button>)}
       </Camera>
       <section aria-live="polite">
         <h1>{welcome ? '开启你的知识宇宙' : demo ? '演示宇宙' : workspace?.name ?? '我的知识宇宙'}</h1>
         {!demo && workspace && <div>{workspace.path}</div>}
         <>{workspace && session && !demo ? <Notes key={workspace.path} token={session.token}/> : <p>{welcome ? '本机使用，无需登录' : demo ? '示例节点不会写入你的宇宙' : '尚无知识节点'}</p>}</>
+        {!demo && workspace && session && <>
+          {(['星系', '天体'] as const).map(kind => <button key={kind} onClick={() =>
+            setSelected({kind, name:'', id:'', parent:'', x:kind === '星系' ? 25 : 75, y:50, color:'#88ccff'})
+          }>新建{kind}</button>)}
+          {!!bodies.length && <select aria-label="编辑星图" value="" onChange={event =>
+            setSelected(bodies.find(item => item.id === event.target.value))}>
+            <option value="">编辑星图</option>
+            {bodies.map(item => <option key={item.id} value={item.id}>{item.kind} · {item.name}</option>)}
+          </select>}
+          {selected && <BodyEditor body={selected} bodies={bodies} close={() => setSelected(undefined)}
+            save={async next => {
+              const result = await fetch('/api/bodies?path=' + encodeURIComponent(workspace.path), {
+                method: 'PUT', headers: {'Content-Type':'application/json', 'X-Session':session.token},
+                body: JSON.stringify(next)
+              })
+              if (!result.ok) throw Error(result.status === 422 ? '请检查归属环和输入内容' : '保存失败，请刷新')
+              setBodies(await result.json())
+            }}/>}
+        </>}
         {!demo && session && (editing
           ? <CreateWorkspace token={session.token} cancel={() => setEditing(false)} enter={next => {
+              setBodies([])
               setWorkspace(next)
               setMode('personal')
               setEditing(false)
