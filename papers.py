@@ -60,4 +60,54 @@ def generate(db, plan):
             raise ValueError
     except ValueError:
         raise HTTPException(502, "Invalid paper") from None
-    return dict(**settings, questions=questions, total=plan.count * plan.points)
+    db.execute(text("CREATE TABLE IF NOT EXISTS generated_papers (id TEXT PRIMARY KEY, data TEXT)"))
+    paper = dict(id=uuid.uuid4().hex, **settings, questions=questions, total=plan.count * plan.points)
+    db.execute(text("INSERT INTO generated_papers VALUES(:id,:data)"), dict(id=paper["id"], data=json.dumps(paper)))
+    return paper
+
+import time
+import uuid
+
+
+class Draft(BaseModel):
+    answers: list[str]
+    marked: list[bool]
+    submit: bool = False
+    revision: int
+
+
+def attempts(db):
+    db.execute(text("""CREATE TABLE IF NOT EXISTS exams (
+        id TEXT PRIMARY KEY, snapshot TEXT NOT NULL, deadline REAL NOT NULL,
+        submitted INTEGER DEFAULT 0, revision INTEGER DEFAULT 0)"""))
+    db.execute(text("UPDATE exams SET submitted=1 WHERE submitted=0 AND deadline<=:now"), dict(now=time.time()))
+    return [dict(**json.loads(row.snapshot), id=row.id, deadline=row.deadline,
+                 submitted=bool(row.submitted), revision=row.revision)
+            for row in db.execute(text("SELECT * FROM exams ORDER BY rowid DESC"))]
+
+
+def start(db, paper):
+    attempts(db)
+    size = len(paper["questions"])
+    snapshot = dict(paper=paper, answers=[""]*size, marked=[False]*size)
+    db.execute(text("INSERT OR IGNORE INTO exams(id,snapshot,deadline) VALUES(:id,:data,:end)"),
+               dict(id=paper["id"], data=json.dumps(snapshot), end=time.time()+60*paper["minutes"]))
+    return next(a for a in attempts(db) if a["id"] == paper["id"])
+
+
+def save(db, key, draft):
+    exam = next((a for a in attempts(db) if a["id"] == key), None)
+    if not exam:
+        raise HTTPException(404)
+    if exam["submitted"]:
+        return exam
+    if draft.revision != exam["revision"]:
+        raise HTTPException(409)
+    if not len(draft.answers) == len(draft.marked) == len(exam["answers"]):
+        raise HTTPException(422)
+    snapshot = dict(paper=exam["paper"], answers=draft.answers, marked=draft.marked)
+    db.execute(text("""UPDATE exams SET snapshot=:data, submitted=:done,
+        revision=revision+1 WHERE id=:id AND submitted=0 AND deadline>:now"""),
+        dict(data=json.dumps(snapshot), done=draft.submit, id=key, now=time.time()))
+    return next(a for a in attempts(db) if a["id"] == key)
+
