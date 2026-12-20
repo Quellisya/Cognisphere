@@ -190,6 +190,30 @@ with TemporaryDirectory(dir=Path.cwd()) as tmp, sync_playwright() as driver:
             expect(page.get_by_text(f"Shell Lab · {status}", exact=True)).to_be_visible()
             expect(page.get_by_text("优先重新核验", exact=False)).to_be_visible()
 
+        if os.getenv("CHECK_TRUST"):
+            dimension = page.get_by_text("自评吻合", exact=False).inner_text().split(" · ")[1]
+            for n in range(4, 61):
+                day.write_text(str(n * 181))
+                page.reload()
+                page.get_by_role("button", name="记忆回响").click()
+                unit = page.locator("article").filter(has_text="等价变题").filter(has_text=f"Shell Lab · {dimension}")
+                unit.get_by_text("自评能独立完成").click()
+                expect(unit.get_by_text("抽查变题", exact=False)).to_be_visible()
+                Provider.score = 1 if n == 11 else 4
+                unit.get_by_label("复习回答").fill(f"第 {n} 次循环回收子进程")
+                unit.get_by_text("确认复习评分").click()
+                expect(unit).to_have_count(0)
+                if n == 30:
+                    other = page.locator("article").filter(has=page.get_by_label("复习回答"))
+                    other.get_by_text("自评需要帮助").click()
+                    expect(other.get_by_text("抽查变题", exact=False)).to_be_visible()
+                    other.get_by_label("复习回答").fill("换一组输入设计退出测试")
+                    other.get_by_text("确认复习评分").click()
+                    expect(page.get_by_text("0/1 · 默认独立核验", exact=False)).to_be_visible()
+                if n in (10, 30, 60):
+                    label = {10:"8/10 · 部分可信",30:"27/30 · 高度可信",60:"57/60 · 减少抽查"}[n]
+                    expect(page.get_by_text(label, exact=False)).to_be_visible()
+
         page.get_by_role("button", name="关闭", exact=True).click()
         page.get_by_text("配置试卷").click()
         page.get_by_label("试卷模式").select_option("摸底卷")
