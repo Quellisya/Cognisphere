@@ -1,3 +1,4 @@
+import chronicle
 import weekly
 import papers
 import verification
@@ -170,6 +171,8 @@ def save_bodies(path: str, bodies: list[Body], origin: str = Header(), x_session
         checked.update(chain)
     with database(root).begin() as db:
         db.execute(text("CREATE TABLE IF NOT EXISTS sky (id INTEGER PRIMARY KEY, data TEXT NOT NULL)"))
+        old = json.loads(db.scalar(text("SELECT data FROM sky WHERE id=1")) or "[]")
+        chronicle.capture(db,"sky",old,[body.model_dump() for body in bodies])
         contributions.remember(db, bodies)
         db.execute(text("INSERT OR REPLACE INTO sky VALUES (1,:data)"),
                    {"data": json.dumps([body.model_dump() for body in bodies])})
@@ -213,6 +216,9 @@ def checked_structure(db, revision):
 
 
 def record(db, before, label, aliases):
+    chronicle.capture(db, "link", before["links"], links(db))
+    chronicle.capture(db, "alias", [dict(id=k,target=v) for k,v in before["aliases"].items()],
+                      [dict(id=k,target=v) for k,v in aliases.items()])
     previous = json.dumps({key: before[key] for key in ("links", "aliases")})
     db.execute(text("INSERT INTO structure_history(label,aliases,previous) VALUES (:label,:aliases,:previous)"),
                dict(label=label, aliases=json.dumps(aliases), previous=previous))
@@ -515,6 +521,26 @@ def confirm_connection(data: contributions.Connection, db=Depends(task_database)
     link_table(db)
     return contributions.connect(db, data, notes.scan(root / "knowledge"))
 
+
+@app.get("/api/v1/chronicle")
+def timeline(db=Depends(task_database)):
+    return chronicle.changes(db)
+
+@app.get("/api/v1/weekly/{week}/{revision}/{fmt}")
+def export_report(week: date, revision: int, fmt: Literal["json","csv","md"], preview: bool=False, db=Depends(task_database)):
+    from fastapi.responses import Response
+    snapshot = None
+    if db.dialect.has_table(db, "weekly_reports"):
+        snapshot = db.scalar(text("SELECT snapshot FROM weekly_reports WHERE week=:week AND revision=:revision"),
+                             dict(week=week.isoformat(),revision=revision))
+    if not snapshot:
+        raise HTTPException(404, "Settled revision not found")
+    content = chronicle.export_revision(json.loads(snapshot),fmt)
+    if preview:
+        return {"content":content}
+    return Response(content,
+                    media_type={"json":"application/json","csv":"text/csv","md":"text/markdown"}[fmt],
+                    headers={"Content-Disposition": f'attachment; filename="weekly-{week}-r{revision}.{fmt}"'})
 
 @app.get("/api/v1/weekly")
 def reports(zone: str, db=Depends(task_database)):
