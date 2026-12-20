@@ -528,7 +528,7 @@ def contribution_history(db=Depends(task_database)):
     return contributions.events(db)
 
 
-app.include_router(notes.routes(lambda: Path(json.loads(current.read_text("utf8"))["path"]), database, token, checked_structure))
+app.include_router(notes.routes(lambda: Path(json.loads(current.read_text("utf8"))["path"]), database, authorize, checked_structure))
 @app.post("/api/v1/echoes/{uid}/prediction", dependencies=[Depends(authorize)])
 def predict_review(uid: str, turn: echoes.Prediction, db=Depends(task_database)):
     return echoes.predict(db, uid, turn)
