@@ -112,7 +112,7 @@ def import_plan(sky,p,chosen):
     return out,refs,routes,duplicates
 
 
-def router(current,database,authorize):
+def router(current,database,authorize,persist_sky):
     from fastapi import APIRouter, Depends, Header, HTTPException
     from sqlalchemy import text
     from pathlib import Path
@@ -143,8 +143,7 @@ def router(current,database,authorize):
                 require(action in ("preview","import"))
                 out,refs,paths,duplicates=import_plan(sky,data["template"],data["selected"])
                 if action=="import":
-                    db.exec_driver_sql("CREATE TABLE IF NOT EXISTS sky (id INTEGER PRIMARY KEY,data TEXT NOT NULL)")
-                    db.exec_driver_sql("INSERT OR REPLACE INTO sky VALUES (1,?)",(json.dumps(out),))
+                    persist_sky(db, out)
                     for r in refs: db.exec_driver_sql("INSERT OR IGNORE INTO public_refs VALUES (?,?)",r)
                     for r in paths: db.exec_driver_sql("INSERT OR IGNORE INTO public_routes VALUES (?,?)",r)
                 return dict(added=len(out)-len(sky),duplicates=duplicates,resources=len(refs),routes=len(paths))

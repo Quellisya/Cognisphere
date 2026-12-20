@@ -46,6 +46,10 @@ def smoke():
                 db.execute("CREATE TABLE synthetic_private(api_key, chat, score, growth)")
                 db.execute("INSERT INTO synthetic_private VALUES ('KEY_MARKER','CHAT_MARKER','SCORE_MARKER','GROWTH_MARKER')")
                 db.commit()
+            def sky_history():
+                changes=page.evaluate("async()=> (await(await fetch('/api/v1/chronicle')).json())")
+                return sorted(row["object_id"] for row in changes if row["kind"]=="sky")
+            assert sky_history()==sorted(body["id"] for body in sky)
             page.reload()
             trigger=btn("公开模板")
             expect(trigger).to_be_visible()
@@ -80,6 +84,7 @@ def smoke():
             btn("确认导入分支").click();expect(page.get_by_role("dialog",name="公开模板")).not_to_be_visible()
             bodies=page.evaluate("async()=> (await(await fetch('/api/session')).json()).bodies")
             assert [b["name"] for b in bodies]==["Alpha","Beta"] and bodies[1]["parent"]==bodies[0]["id"]
+            assert sky_history()==sorted(body["id"] for body in bodies)
             assert bodies[0]["color"]=="#de99ff" and credits()==before
             prepare();expect(page.get_by_text("重复 2",exact=False)).to_be_visible()
             btn("制作模板").click();page.get_by_text("选择公开资源和路线",exact=True).click() if not page.get_by_label("公开资源编号").is_visible() else None
