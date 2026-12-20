@@ -445,10 +445,23 @@ def daily_echoes(db=Depends(task_database)):
     return echoes.queue(db)
 
 
+@app.post("/api/v1/exams/{key}", dependencies=[Depends(authorize)])
+def start_exam(key: str, db=Depends(goal_database)):
+    data = db.scalar(text("SELECT data FROM generated_papers WHERE id=:key"), dict(key=key))
+    if not data:
+        raise HTTPException(404)
+    return papers.start(db, json.loads(data))
+
+
+@app.put("/api/v1/exams/{key}", dependencies=[Depends(authorize)])
+def save_exam(key: str, draft: papers.Draft, db=Depends(goal_database)):
+    return papers.save(db, key, draft)
+
+
 @app.get("/api/v1/papers")
 def paper_options(db=Depends(goal_database)):
     return dict(scopes=sorted({u["scope"] for u in echoes.units(db).values()}),
-                materials=papers.resources(db), goals=goals(db))
+                attempts=papers.attempts(db), materials=papers.resources(db), goals=goals(db))
 
 
 @app.post("/api/v1/papers", dependencies=[Depends(authorize)])
@@ -511,3 +524,4 @@ app.mount("/", StaticFiles(directory=Path(__file__).parent / "frontend/dist", ht
 
 if __name__ == "__main__":
     uvicorn.run(app, host="127.0.0.1", port=8765, proxy_headers=False)
+

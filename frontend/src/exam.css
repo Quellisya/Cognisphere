@@ -1,0 +1,16 @@
+.notes.examination {width:min(85vw,740px)}
+.examination::backdrop {background:#050914}
+.exam-text, .exam-text pre {white-space:pre-wrap; overflow-wrap:anywhere; margin:1em 0}
+.examination .exam-controls {background:#10192b;z-index:1;padding:8px}
+.examination textarea {scroll-margin-top:160px}
+@media print {
+  body:has(.examination[open]) *:not(:has(.examination[open]),.examination,.examination *) {display:none!important}
+  html,body,body *:has(.examination[open]),dialog.examination[open] {
+    position:static!important;overflow:visible!important;width:auto!important;height:auto!important;
+    max-height:none!important;max-width:none!important;background:white!important;color:black!important;
+    border:none!important;display:block!important;transform:none!important
+  }
+  .examination::backdrop,.examination :is(button,label,textarea,.exam-controls) {display:none!important}
+  .examination article {break-inside:avoid}
+}
+
