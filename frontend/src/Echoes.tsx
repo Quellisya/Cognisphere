@@ -82,6 +82,7 @@ export function Echoes({token}:{token:string}) {
     }}>
       {[0,10,12,15].map(n=><option key={n} value={n}>{n?n+' 分钟':'暂停'}</option>)}
     </select></label>
+    <p>到期共 {data.due.length} 项 · 备考可用模拟卷加练，提前练习保留原到期日。</p>
     <p>今日安排 · {selected.length} 项 · {minutes} 分钟</p>
     {event && <><p>{event.result} · 阶段 {event.stage} · {event.days} 天</p><p>{event.reason}</p></>}
     {data.trust.map(t=><p key={JSON.stringify([t.scope,t.dimension])}>

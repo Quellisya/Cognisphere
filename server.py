@@ -438,7 +438,14 @@ def verify(uid: str, turn: verification.Turn, db=Depends(task_database)):
     state = verification.advance(db, uid, turn)
     if turn.action == "answer" and state["history"][-1]["passed"]:
         task = db.scalar(text("SELECT snapshot FROM cognitive_tasks WHERE id=:id"), dict(id=uid))
-        contributions.mastery(db, uid, json.loads(task), state["history"])
+        task = json.loads(task)
+        contributions.mastery(db, uid, task, state["history"])
+        item = state["history"][-1]
+        target = "body:" + task["body_id"] if task.get("body_id") else task["scope"]
+        unit = echoes.identity(target, **task["criteria"][item["index"]])
+        state["credited"] = echoes.credit(
+            db, [(unit, item["question"], item["answer"])],
+            echoes.datetime.fromisoformat(item["at"]).timestamp(), "实践", uid)
     return state
 
 

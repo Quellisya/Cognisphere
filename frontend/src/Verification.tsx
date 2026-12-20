@@ -1,7 +1,7 @@
 import {useEffect, useState} from 'react'
 
 type Question = {index:number, question:string}
-type Review = {count:number, limit:number, revision:number, current:Question|null, history:(Question & {
+type Review = {credited?:number,count:number, limit:number, revision:number, current:Question|null, history:(Question & {
   mode:string, answer:string, reason:string, passed:boolean, score:number
 })[]}
 
@@ -37,7 +37,7 @@ export function Verification({id, criteria, token}:{
     finally { wait(false) }
   }
   return <fieldset disabled={busy}>
-    <h3>{complete?'通过':passed.size?'部分通过':history.length?'待补证据':'待核验 · 尚未点亮'}</h3>
+    {!!review.credited && <p>本次实践抵扣 {review.credited} 项到期复习</p>}<h3>{complete?'通过':passed.size?'部分通过':history.length?'待补证据':'待核验 · 尚未点亮'}</h3>
     {criteria.map((c,i)=><p key={i}><strong>{c.dimension} · {passed.has(i)?'已点亮':'待补证'}</strong> {c.standard}</p>)}
     {history.map((h,i)=><details key={i}>
       <summary>{h.mode} · {h.question} · {h.passed?'通过':'未点亮'}</summary>
