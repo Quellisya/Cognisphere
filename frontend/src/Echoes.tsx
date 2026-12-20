@@ -38,6 +38,7 @@ function Answer({unit,token,update,done}:{unit:Unit,token:string,update:(q:Queue
       if (!response.ok) throw Error()
       const data = await response.json()
       done(data.event,data.queue)
+      window.dispatchEvent(new Event('memory-change'))
     } catch { report('未能确认评分，请检查本地模型或补充回答') }
     finally { wait(false) }
   }
