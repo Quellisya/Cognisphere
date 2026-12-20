@@ -1,3 +1,4 @@
+import { Planner } from './Planner'
 import { useRef } from 'react'
 import { Notes } from './Notes'
 import { Chat } from './Chat'
@@ -72,6 +73,7 @@ export function App({ session }: { session?: Session }) {
       <section className={workspace && !demo ? "workspace-tools" : undefined} aria-live="polite">
         <h1>{welcome ? '开启你的知识宇宙' : demo ? '演示宇宙' : workspace?.name ?? '我的知识宇宙'}</h1>
         {!demo && workspace && <div>{workspace.path}</div>}
+        {workspace && session && !demo && <Planner key={workspace.path} token={session.token}/>}
         <>{workspace && session && !demo ? <Notes renderGrowth={setGrowth} choose={setSelected} related={related} sky={sky} bodies={bodies} key={workspace.path} token={session.token}/> : <p>{welcome ? '本机使用，无需登录' : demo ? '示例节点不会写入你的宇宙' : '尚无知识节点'}</p>}</>
         {!demo && workspace && session && <>
           {(['星系', '天体'] as const).map(kind => <button key={kind} onClick={() =>
