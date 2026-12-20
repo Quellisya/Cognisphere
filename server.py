@@ -42,14 +42,14 @@ def database(root):
 
 
 @app.get("/api/session")
-def session():
+def session(zone: str | None = None):
     workspace = None
     bodies = []
     if current.exists():
         root = Path(json.loads(current.read_text("utf8"))["path"])
         manifest = json.loads((root / "universe.json").read_text("utf8"))
         with database(root).begin() as db:
-            weekly.settle(db)
+            weekly.settle(db, zone)
             if db.dialect.has_table(db, 'sky'):
                 bodies = json.loads(db.scalar(text('SELECT data FROM sky WHERE id=1')))
             name = db.scalar(text("SELECT name FROM workspaces WHERE id=:id"), manifest)

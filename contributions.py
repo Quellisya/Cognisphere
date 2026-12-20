@@ -68,10 +68,11 @@ def mastery(db, uid, task, history, at, objection=""):
         growth = original["growth"]
         quality = quality if len(scores) == len(task["criteria"]) else 0
         if original["quality"] != quality:
-            record(db, str(uuid4()), **{**{k:v for k,v in original.items() if k != "id"}, "task": uid,
-                "quality": quality, "raw": base * quality * growth,
-                "correction": dict(original=original["id"], reason=objection or "补证通过",
-                                   approver="工作区用户", at=at)})
+            correction = dict(original=original.pop("id"), reason=objection or "补证通过",
+                              approver="工作区用户", at=at)
+            original.update(task=uid, quality=quality, raw=base * quality * growth,
+                            correction=correction)
+            record(db, str(uuid4()), **original)
         return
     record(db, uid, kind="M", name=task["scope"], detail=task["difficulty"],
            base=base, quality=quality, growth=growth, dimensions=new,

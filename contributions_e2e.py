@@ -1,4 +1,5 @@
 import os
+import socket
 import subprocess
 import sys
 import time
@@ -28,6 +29,8 @@ if 'weekly' in globals(): weekly.datetime = Clock
         for _ in range(60):
             assert process.poll() is None, "Local server failed"
             try:
+                with socket.create_connection(("127.0.0.1", 8948), timeout=.2):
+                    pass
                 page.goto("http://127.0.0.1:8948", wait_until="networkidle")
                 break
             except Exception:
@@ -219,7 +222,7 @@ with TemporaryDirectory(dir=Path.cwd()) as tmp, sync_playwright() as driver:
         expect(dialog).to_contain_text("静默期")
         page.reload()
         page.get_by_text("提交成果").click()
-        page.get_by_role("button", name="Shell Lab", exact=True).first.click()
+        dialog.get_by_role("button", name="Shell Lab", exact=True).click()
         page.locator("summary").filter(has_text="独立").last.click()
         Provider.score = 1
         page.get_by_label("申诉理由").last.fill("漏判错误")
@@ -229,7 +232,27 @@ with TemporaryDirectory(dir=Path.cwd()) as tmp, sync_playwright() as driver:
         page.reload()
         page.get_by_role("button", name="认知核心").click()
         expect(dialog).to_contain_text("有效周报 · 2")
+        expect(dialog).to_contain_text("累计拓知值 1.79")
         expect(dialog).to_contain_text("修订 2")
         expect(dialog).to_contain_text("旧版 1")
         expect(dialog).to_contain_text("掌握 M · 0.00")
         provider.shutdown()
+
+    # Synthetic confirmed events spread over five local dates, so H = 1.
+    import sqlite3
+    from datetime import date, timedelta
+    with sqlite3.connect(Path(path) / "database" / "cognisphere.db") as db:
+        for week in (1, 2):
+            for offset in range(5):
+                day_at = date(2030, 1, 21) + timedelta(days=7*(week-1)+offset)
+                for kind, raw in zip("EMRC", [3,4,3,1]):
+                    event = dict(kind=kind, raw=raw*week/5, name="样例", at=f"{day_at}T10:00:00+00:00",
+                                 dimensions=[], base=raw, detail="样例")
+                    db.execute("INSERT INTO contributions VALUES (?,?)", (f"{day_at}{kind}", json.dumps(event)))
+    db.close()
+    day.write_text("35")
+    with service(root):
+        page.get_by_role("button", name="认知核心").click()
+        expect(dialog).to_contain_text("5.00 · 拓界")
+        expect(dialog).to_contain_text("7.92 · 深耕")
+        expect(dialog).to_contain_text("0.00 · 静默期")
