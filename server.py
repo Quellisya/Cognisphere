@@ -436,10 +436,13 @@ def verification_state(uid: str, db=Depends(task_database)):
 @app.post("/api/v1/tasks/{uid}/verification", dependencies=[Depends(authorize)])
 def verify(uid: str, turn: verification.Turn, db=Depends(task_database)):
     state = verification.advance(db, uid, turn)
-    if turn.action == "answer" and state["history"][-1]["passed"]:
+    target = turn.target if turn.action == "appeal" else -1
+    if turn.action in ("answer", "appeal") and state["history"][target]["passed"]:
         task = db.scalar(text("SELECT snapshot FROM cognitive_tasks WHERE id=:id"), dict(id=uid))
         task = json.loads(task)
-        contributions.mastery(db, uid, task, state["history"])
+        contributions.mastery(db, uid, task, state["history"], state["history"][target]["at"])
+        if turn.action == "appeal":
+            return state
         item = state["history"][-1]
         target = "body:" + task["body_id"] if task.get("body_id") else task["scope"]
         unit = echoes.identity(target, **task["criteria"][item["index"]])
