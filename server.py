@@ -1,5 +1,6 @@
 import papers
 import verification
+import contributions
 import echoes
 from budget import usage
 from ai import Message, complete
@@ -431,7 +432,16 @@ def verification_state(uid: str, db=Depends(task_database)):
 
 @app.post("/api/v1/tasks/{uid}/verification", dependencies=[Depends(authorize)])
 def verify(uid: str, turn: verification.Turn, db=Depends(task_database)):
-    return verification.advance(db, uid, turn)
+    state = verification.advance(db, uid, turn)
+    if turn.action == "answer" and state["history"][-1]["passed"]:
+        task = db.scalar(text("SELECT snapshot FROM cognitive_tasks WHERE id=:id"), dict(id=uid))
+        contributions.mastery(db, uid, json.loads(task), state["history"])
+    return state
+
+
+@app.get("/api/v1/contributions")
+def contribution_history(db=Depends(task_database)):
+    return contributions.events(db)
 
 
 app.include_router(notes.routes(lambda: Path(json.loads(current.read_text("utf8"))["path"]), database, token, checked_structure))
