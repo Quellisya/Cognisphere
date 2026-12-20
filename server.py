@@ -573,7 +573,11 @@ def submit_review(uid: str, turn: echoes.Review, db=Depends(task_database)):
     return echoes.review(db, uid, turn)
 
 
+import maintenance
+app.include_router(maintenance.routes(current, database, authorize))
+
 app.mount("/", StaticFiles(directory=Path(__file__).parent / "frontend/dist", html=True))
 
 if __name__ == "__main__":
     uvicorn.run(app, host="127.0.0.1", port=8765, proxy_headers=False)
+
