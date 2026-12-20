@@ -7,7 +7,7 @@ type Entry = ProfileEntry & {base:number, quality:number, growth:number}
 
 import type { Body } from './BodyEditor'
 
-export function Contributions({bodies,token,workspacePath}:{bodies:Body[], token:string, workspacePath:string}) {
+export function Contributions({bodies,token,locate,workspacePath}:{bodies:Body[], token:string, locate:(b:Body)=>void, workspacePath:string}) {
   const [links, setLinks] = useState<{id:string,label:string}[]>([])
   const [pending, setPending] = useState<string[]>([])
   const [busy, setBusy] = useState(false)
@@ -31,7 +31,7 @@ export function Contributions({bodies,token,workspacePath}:{bodies:Body[], token
   }, [])
   return <>
     <Profile entries={entries} workspacePath={workspacePath}/>
-    <Weekly entries={entries}/>
+    <Weekly bodies={bodies} locate={locate} entries={entries}/>
     <p>累计原始单位 · 未折算拓知值</p>
     {pending.map(item=><p key={item}>高可信自评 · 待核，预估比例未定，未入账 · {item}</p>)}
     {(['E','M','R','C'] as const).map(kind => {
