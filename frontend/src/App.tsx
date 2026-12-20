@@ -65,16 +65,11 @@ export function App({ session }: { session?: Session }) {
         <div className="core" aria-hidden="true" />
         {!welcome && <span>认知核心</span>}
         {demo && <DemoPlanets low={low} pure={pure} />}
-        {!demo && !welcome && bodies.map(body => <button className="celestial" id={'body-' + body.id} key={body.id}
-          style={{left: body.x + '%', top: body.y + '%', color: body.color}}
-          title={body.kind} onClick={() => setSelected(body)}>
-          <i aria-hidden>{body.kind === '星系' ? '✧' : '●'}</i>{body.name}
-        </button>)}
       </Camera>
       <section aria-live="polite">
         <h1>{welcome ? '开启你的知识宇宙' : demo ? '演示宇宙' : workspace?.name ?? '我的知识宇宙'}</h1>
         {!demo && workspace && <div>{workspace.path}</div>}
-        <>{workspace && session && !demo ? <Notes related={related} sky={sky} bodies={bodies} key={workspace.path} token={session.token}/> : <p>{welcome ? '本机使用，无需登录' : demo ? '示例节点不会写入你的宇宙' : '尚无知识节点'}</p>}</>
+        <>{workspace && session && !demo ? <Notes choose={setSelected} related={related} sky={sky} bodies={bodies} key={workspace.path} token={session.token}/> : <p>{welcome ? '本机使用，无需登录' : demo ? '示例节点不会写入你的宇宙' : '尚无知识节点'}</p>}</>
         {!demo && workspace && session && <>
           {(['星系', '天体'] as const).map(kind => <button key={kind} onClick={() =>
             setSelected({kind, name:'', id:'', parent:'', x:kind === '星系' ? 25 : 75, y:50, color:'#88ccff'})

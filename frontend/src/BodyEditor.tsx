@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 
 export type Body = {
-  id: string, name: string, kind: '星系' | '天体', parent: string,
+  form?: string, id: string, name: string, kind: '星系' | '天体', parent: string,
   x: number, y: number, color: string
 }
 
@@ -42,7 +42,7 @@ export function BodyEditor({ body, bodies, save, close }: {
     <form onSubmit={event => {
       event.preventDefault()
       const data = new FormData(event.currentTarget)
-      const changed = {...body, name: String(data.get('name')), parent: String(data.get('parent')),
+      const changed = {...body, form:String(data.get("form") ?? "自动"), name: String(data.get('name')), parent: String(data.get('parent')),
         color: String(data.get('color')), x: Number(data.get('x')), y: Number(data.get('y'))}
       void submit(body.id ? bodies.map(item => item.id === body.id ? changed : item) :
         [...bodies, {...changed, id: crypto.randomUUID()}])
@@ -55,7 +55,10 @@ export function BodyEditor({ body, bodies, save, close }: {
       </select></label>
       <label>横坐标 (%)<input name="x" type="number" min="0" max="100" required defaultValue={body.x}/></label>
       <label>纵坐标 (%)<input name="y" type="number" min="0" max="100" required defaultValue={body.y}/></label>
-      <label>颜色<select name="color" defaultValue={body.color}>
+      {body.kind === '星系' && <label>形态<select name="form" defaultValue={body.form ?? '自动'}>
+        {['自动','星云','星团','双星'].map(f=><option key={f}>{f}</option>)}
+      </select></label>}
+      <label>主题颜色<select name="color" defaultValue={body.color}>
         <option value="#88ccff">冰蓝</option><option value="#ffbb55">琥珀</option><option value="#de99ff">紫晶</option>
       </select></label>
       {error && <p role="alert">{error}</p>}

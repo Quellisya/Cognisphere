@@ -3,10 +3,10 @@ import { Verification } from './Verification'
 import { useRef, useState } from 'react'
 
 const criterion = { dimension: '理解', standard: '' }
-const blank = { source:'外部成果', evidence:'', scope:'', output:'', difficulty:'普通知识学习', criteria:[criterion] }
+const blank = { body_id:"", source:'外部成果', evidence:'', scope:'', output:'', difficulty:'普通知识学习', criteria:[criterion] }
 type Task = typeof blank & {id?:string}
 
-export function Tasks({token, logs}:{token:string, logs:{id?:string,body:string}[]}) {
+export function Tasks({token, logs, bodies}:{bodies:{id:string,name:string}[], token:string, logs:{id?:string,body:string}[]}) {
   const dialog = useRef<HTMLDialogElement>(null)
   const [tasks, list] = useState<Task[]>([])
   const [task, edit] = useState<Task>(blank)
@@ -60,6 +60,10 @@ export function Tasks({token, logs}:{token:string, logs:{id?:string,body:string}
             {logs.map(n=><option key={n.id} value={n.id}>{n.body.trim().split('\n')[0]}</option>)}
           </select></label>}
           <label>成果原文<textarea required maxLength={32000} value={task.evidence} onChange={e=>change({evidence:e.target.value})}/></label>
+          {!!bodies.length && <label>关联天体<select value={task.body_id ?? ''} onChange={e=>change({body_id:e.target.value})}>
+            <option value="">不关联</option>
+            {bodies.map(b=><option key={b.id} value={b.id}>{b.name}</option>)}
+          </select></label>}
           <label>核验范围<input required maxLength={500} value={task.scope} onChange={e=>change({scope:e.target.value})}/></label>
           <label>难度<select value={task.difficulty} onChange={e=>change({difficulty:e.target.value})}>
             {['简单概念核验','普通知识学习','核心原理理解','综合实践任务','高难度综合项目'].map(d=><option key={d}>{d}</option>)}

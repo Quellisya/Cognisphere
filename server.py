@@ -142,6 +142,7 @@ class Body(BaseModel):
     parent: str
     x: int = Field(ge=0, le=100)
     y: int = Field(ge=0, le=100)
+    form: Literal["自动", "星云", "星团", "双星"] = "自动"
     color: Literal["#88ccff", "#ffbb55", "#de99ff"]
 
 
@@ -307,6 +308,7 @@ class Criterion(BaseModel):
 
 
 class Task(BaseModel):
+    body_id: str = Field(default="", max_length=128)
     model_config = ConfigDict(str_strip_whitespace=True, extra="forbid")
     source: Literal["外部成果", "学习日志"]
     evidence: str = Field(min_length=1, max_length=32000)

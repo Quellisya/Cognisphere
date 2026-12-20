@@ -1,3 +1,4 @@
+import { Growth } from './Growth'
 import { Resources } from './Resources'
 import { createPortal } from 'react-dom'
 import { ReactFlow, MarkerType, Controls } from '@xyflow/react'
@@ -12,7 +13,7 @@ type Structure = {links: Link[], aliases: Record<string,string>, revision:number
 type Note = { id?: string, expected_version?: string, source: string, body: string }
 const blank = { source: '', body: '' }
 
-export function Notes({token, bodies, sky, related: lookup}: {related: React.RefObject<(id:string) => string[]>, sky: HTMLDivElement | null, token: string, bodies: Body[]}) {
+export function Notes({token, bodies, sky, choose: chooseBody, related: lookup}: {choose:(b:Body)=>void, related: React.RefObject<(id:string) => string[]>, sky: HTMLDivElement | null, token: string, bodies: Body[]}) {
   const galaxies = bodies.filter(body => body.kind === '星系')
   const [structure, update] = useState<Structure>({links:[], aliases:{}, revision:0, history:[]})
   const {links, aliases} = structure
@@ -271,7 +272,8 @@ export function Notes({token, bodies, sky, related: lookup}: {related: React.Ref
       </ReactFlow>
     </div>}
     <button onClick={() => open(blank)}>捕获想法</button>
-    <Tasks token={token} logs={notes}/>
+    {sky && createPortal(<Growth bodies={bodies} choose={chooseBody} notes={notes} projected={projected}/>, sky)}
+    <Tasks bodies={bodies} token={token} logs={notes}/>
     {!!structure.history.length && <details>
       <summary>变更历史</summary>
       <button disabled={busy} onClick={() => commit('undo')}>撤销上次变更</button>

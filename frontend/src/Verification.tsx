@@ -30,6 +30,7 @@ export function Verification({id, criteria, token}:{
           endpoint:localStorage.getItem('ai-address') || '',model:localStorage.getItem('ai-model') || ''})})
       if (!response.ok) throw Error()
       update(await response.json())
+      window.dispatchEvent(new Event('memory-change'))
       write('')
       choose('独立')
     } catch { report('核验未完成，请检查本地 AI 配置与回复格式，或重新打开任务') }
