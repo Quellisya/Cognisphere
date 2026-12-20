@@ -1,3 +1,10 @@
+from datetime import datetime, timezone
+from uuid import uuid4
+from fastapi import HTTPException
+from pydantic import BaseModel, Field, ConfigDict
+from ai import Message, complete
+
+
 import json
 import unicodedata
 from sqlalchemy import text
@@ -36,8 +43,18 @@ def mastery(db, uid, task, history):
     subject = entity(db, task["scope"])
     scores = {h["index"]: h["score"] for h in history if h["passed"]}
     dimensions = list(dict.fromkeys(c["dimension"] for c in task["criteria"]))
-    new = [d for d in dimensions if all(i in scores for i,c in enumerate(task["criteria"]) if c["dimension"] == d)
-           and claim(db, subject, d, uid)]
+    new = []
+    for dimension in dimensions:
+        required = [i for i,c in enumerate(task["criteria"]) if c["dimension"] == dimension]
+        if not all(i in scores for i in required):
+            continue
+        fresh = claim(db, subject, dimension, uid)
+        # Keep each requirement tied to the frozen artifact even if a later task splits its scope.
+        outcomes = [claim(db, json.dumps([key(task["evidence"]), key(task["output"]),
+                                          key(task["criteria"][i]["standard"])]),
+                          "成果:" + dimension, uid) for i in required]
+        if fresh and any(outcomes):
+            new.append(dimension)
     if len(scores) != len(task["criteria"]):
         return
     base = BASE[task["difficulty"]]
@@ -62,13 +79,6 @@ def remember(db, bodies):
                    dict(id=body.id, entity=entity(db, body.name)))
         db.execute(text("INSERT OR IGNORE INTO entity_names SELECT :name,entity FROM sky_identity WHERE id=:id"),
                    dict(name=key(body.name), id=body.id))
-
-
-from datetime import datetime, timezone
-from uuid import uuid4
-from fastapi import HTTPException
-from pydantic import BaseModel, Field, ConfigDict
-from ai import Message, complete
 
 
 class Discovery(BaseModel):
@@ -97,10 +107,6 @@ def discover(db, request):
     if members and (len(members) < 3 or not node["parent"]):
         raise HTTPException(422, "模块需有上级与至少三个不同成员")
     uid = str(uuid4())
-    if not claim(db, subject, "探索", uid):
-        raise HTTPException(409, "该对象已计入首次发现")
-    if members and sum(claim(db,m,"探索",uid) for m in members) < 3:
-        raise HTTPException(409, "首次发现的独立成员不足三个")
     parent = sky.get(node["parent"], {}).get("name", "")
     detail = ("知识模块 · " + parent + " → " + "、".join(members.values())) if members else "普通概念"
     try:
@@ -114,6 +120,10 @@ def discover(db, request):
         raise HTTPException(502, "请检查本地模型与核验结果") from None
     if not review.valid:
         raise HTTPException(422, "待核验，请补充独立说明或检查重复")
+    if not claim(db, subject, "探索", uid):
+        raise HTTPException(409, "该对象已计入首次发现")
+    if members and sum(claim(db,m,"探索",uid) for m in members) < 3:
+        raise HTTPException(409, "首次发现的独立成员不足三个")
     base = 2 if members else .15
     quality = 1 if review.supported else .5
     record(db, uid, kind="E", name=node["name"], detail=detail + " · " + request.explanation,
