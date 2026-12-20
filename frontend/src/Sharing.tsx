@@ -1,3 +1,4 @@
+import {saveError,saveFile} from './saveFile'
 import {flushSync} from 'react-dom'
 import {useRef,useState} from 'react'
 import type {Body} from './BodyEditor'
@@ -31,9 +32,13 @@ export function Sharing({path,token,bodies}:{path:string,token:string,bodies:Bod
   const large=bodies.length>1000
   const renderContents=!large||expanded
   const options=renderContents&&<><option value="">请选择</option>{bodies.map(b=><option value={b.id} key={b.id}>{b.name}</option>)}</>
-  function download(){
-    const url=URL.createObjectURL(new Blob([JSON.stringify(pkg,null,2)],{type:'application/json'}))
-    const a=document.createElement('a');a.href=url;a.download='cognisphere-public.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)
+  async function download(){
+    wait(true)
+    warn('')
+    try {
+      await saveFile('cognisphere-public.json',()=>new Blob([JSON.stringify(pkg,null,2)],{type:'application/json'}))
+    } catch {warn(saveError)}
+    finally {wait(false)}
   }
   const [available,setAvailable]=useState<{resources:Pair[],routes:Pair[]}>({resources:[],routes:[]})
   const title=(id:string)=>bodies.find(b=>b.id===id)?.name??'已移除节点'

@@ -69,8 +69,11 @@ def smoke():
             page.get_by_label("公开资源编号").fill("ISBN:9780262033848");btn("加入公开书目").click()
             page.get_by_label("路线终点").select_option("SENDER_B");btn("加入路线").click()
             btn("预览公开内容").click()
+            from picker_browser import pick_file
+            native = pick_file(page, btn("下载公开模板"), "cognisphere-public.json")
             with page.expect_download() as dl:btn("下载公开模板").click()
             out=Path(tmp)/"template.json";dl.value.save_as(out);raw=out.read_text("utf8");p=json.loads(raw)
+            assert native == out.read_bytes()
             assert all(s not in raw for s in ("MARKER","SENDER_","SyntheticSender","private.md","private.txt"))
             assert len(p["nodes"])==3 and len(p["resources"])==len(p["routes"])==1
             btn("关闭模板").click();create("SyntheticReceiver")

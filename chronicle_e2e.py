@@ -59,13 +59,18 @@ with TemporaryDirectory(dir=Path.cwd()) as tmp, sync_playwright() as driver:
         summary=page.locator("summary").filter(has_text="修订 1").filter(has_text="1.75")
         summary.click()
         downloads={}
-        for label in ["JSON","CSV","Markdown"]:
-            link=summary.locator("..").get_by_role("link",name=label,exact=True)
+        from picker_browser import pick_file
+        week=summary.inner_text().split(" 起")[0].split()[-1]
+        for label,fmt in [("JSON","json"),("CSV","csv"),("Markdown","md")]:
+            action=summary.locator("..").get_by_role("button",name=label,exact=True)
+            name=f"weekly-{week}-r1.{fmt}"
+            native=pick_file(page,action,name)
             with page.expect_download() as saved:
-                link.click()
-            url=link.get_attribute("href")
-            response=page.request.get("http://127.0.0.1:"+port+url)
-            assert response.ok and url.split("/")[-1]+chr(34) in response.headers["content-disposition"]
+                action.click()
+            response=page.request.get(f"http://127.0.0.1:{port}/api/v1/weekly/{week}/1/{fmt}")
+            assert response.ok and name in response.headers["content-disposition"]
+            assert saved.value.suggested_filename == name
+            assert native == response.body() == saved.value.path().read_bytes()
             downloads[label]=response.text()
         summary.locator("..").get_by_text("查看或复制导出原文",exact=True).click()
         button("CSV 原文").click()

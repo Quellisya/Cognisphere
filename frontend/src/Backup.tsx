@@ -1,3 +1,4 @@
+import {saveError,saveFile} from './saveFile'
 import { useText } from './Display'
 import { useState } from 'react'
 
@@ -11,9 +12,24 @@ export function Backup({token,active}:{token:string,active:boolean}) {
     setBusy(true)
     setStatus('')
     try {
-      const response=await fetch(restore ? '/api/v1/restore?destination='+encodeURIComponent(path) : '/api/v1/backup',
-        {method:'POST',headers:{'X-Session':token},body:restore?file:undefined})
-      if (restore && response.status===409) {
+      if (!restore) {
+        const saved=await saveFile('cognisphere.zip',async()=>{
+          const response=await fetch('/api/v1/backup?preview=true',{method:'POST',headers:{'X-Session':token}})
+          if (!response.ok) throw Error()
+          const {data}=await response.json()
+          const chunks:BlobPart[]=[]
+          for(let offset=0;offset<data.length;offset+=65536){
+            const binary=atob(data.slice(offset,offset+65536))
+            chunks.push(Uint8Array.from(binary,c=>c.charCodeAt(0)))
+          }
+          return new Blob(chunks,{type:'application/zip'})
+        })
+        if(saved) setStatus(t('备份已生成'))
+        return
+      }
+      const response=await fetch('/api/v1/restore?destination='+encodeURIComponent(path),
+        {method:'POST',headers:{'X-Session':token},body:file})
+      if (response.status===409) {
         const detail=(await response.json()).detail
         if (detail?.code==='restored_not_activated') {
           setStatus(t('备份已恢复到 ')+detail.restored_path+t('，但未切换工作区。请从“打开工作区”选择该目录，无需再次导入。'))
@@ -21,13 +37,8 @@ export function Backup({token,active}:{token:string,active:boolean}) {
         }
       }
       if (!response.ok) throw Error()
-      if (restore) { window.location.reload();return }
-      const url=URL.createObjectURL(await response.blob())
-      const link=document.createElement('a')
-      link.href=url;link.download='cognisphere.zip';link.click()
-      setTimeout(()=>URL.revokeObjectURL(url),30000)
-      setStatus(t('备份已生成'))
-    } catch { setStatus(t('操作失败。请检查备份文件和新目录；原工作区未被替换。')) }
+      window.location.reload()
+    } catch { setStatus(t(restore?'操作失败。请检查备份文件和新目录；原工作区未被替换。':saveError)) }
     finally { setBusy(false) }
   }
   return <details><summary>{t('备份与迁移')}</summary>

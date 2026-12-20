@@ -1,3 +1,4 @@
+import {saveError,saveFile} from './saveFile'
 import { useEffect, useState } from 'react'
 
 import { Chronicle, type Award } from './Chronicle'
@@ -13,23 +14,32 @@ type Reports = {current:Snapshot, history:Snapshot[][], lifetime:number}
 function Summary({week,label}:{week:Snapshot,label:string}) {
   const [preview,setPreview]=useState('')
   const [exportError,setExportError]=useState('')
+  async function content(fmt:string):Promise<string>{
+    const response=await fetch('/api/v1/weekly/'+week.start+'/'+week.revision+'/'+fmt+'?preview=true')
+    if(!response.ok) throw Error()
+    return (await response.json()).content
+  }
+  async function download(fmt:string){
+    setExportError('')
+    try {
+      await saveFile(`weekly-${week.start}-r${week.revision}.${fmt}`,async()=>new Blob([await content(fmt)]))
+    } catch {setExportError(saveError)}
+  }
   return <details>
     <summary>{label} · {week.start} 起 · {week.dp.toFixed(2)} · {week.level}</summary>
     <p>持续性 H {week.h.toFixed(2)} · {week.timezone} · dp-v1</p>
     {Object.entries(week.components).map(([key,value])=>
       <p key={key}>{key} {value.raw.toFixed(3)} → {value.points.toFixed(2)} DP</p>)}
-    {week.revision && <p>{['json','csv','md'].map(fmt=><a key={fmt} download href={'/api/v1/weekly/'+week.start+'/'+week.revision+'/'+fmt}>{fmt==='md'?'Markdown':fmt.toUpperCase()} </a>)}</p>}
+    {week.revision && <p>{['json','csv','md'].map(fmt=><button key={fmt} onClick={()=>download(fmt)}>{fmt==='md'?'Markdown':fmt.toUpperCase()}</button>)}</p>}
     {week.revision && <details><summary>查看或复制导出原文</summary>
       {['json','csv','md'].map(fmt=><button key={fmt} onClick={async()=>{
         try {
-          const response=await fetch('/api/v1/weekly/'+week.start+'/'+week.revision+'/'+fmt+'?preview=true')
-          if(!response.ok) throw Error()
-          setPreview((await response.json()).content); setExportError('')
+          setPreview(await content(fmt)); setExportError('')
         } catch {setExportError('导出原文读取失败')}
       }}>{fmt==='md'?'Markdown':fmt.toUpperCase()} 原文</button>)}
       {preview&&<textarea aria-label="可复制的报告原文" readOnly value={preview}/>}
-      {exportError&&<p role="alert">{exportError}</p>}
     </details>}
+    {exportError&&<p role="alert">{exportError}</p>}
     {week.corrections.map(c=><p key={c.original}>纠错 · {c.reason} · {c.original}</p>)}
   </details>
 }

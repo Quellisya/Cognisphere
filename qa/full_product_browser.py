@@ -131,6 +131,7 @@ def run(out, channel, quick):
                                       headers=headers | {"X-Session": "wrong-fixture-token"}, data=[])
             assert denied.status == 403
             page.get_by_text("备份与迁移", exact=True).click()
+            page.evaluate("window.showSaveFilePicker = undefined")
             with page.expect_download(timeout=90000) as saved:
                 page.get_by_role("button", name="导出工作区备份").click()
             package = root / "download.zip"

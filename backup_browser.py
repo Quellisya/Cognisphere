@@ -42,6 +42,14 @@ with tempfile.TemporaryDirectory() as tmp, sync_playwright() as pw:
         assert result==200,result
         page.reload()
         page.get_by_text("备份与迁移",exact=True).click()
+        from picker_browser import pick_file
+        previews = []
+        page.on("response", lambda r: previews.append(r) if "/api/v1/backup?" in r.url else None)
+        native = pick_file(page, page.get_by_role("button", name="导出工作区备份"), "cognisphere.zip")
+        import base64
+        assert len(previews) == 2
+        assert "content-disposition" not in previews[-1].headers
+        assert native == base64.b64decode(previews[-1].json()["data"])
         with page.expect_download() as saved:
             page.get_by_role("button",name="导出工作区备份").click()
         saved.value.save_as(package)

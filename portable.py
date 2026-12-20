@@ -1,4 +1,5 @@
 """Portable, verified snapshots. Restoring always creates a new workspace."""
+import base64
 import hashlib
 import io
 import json
@@ -151,9 +152,11 @@ def restore(raw,destination,current):
 def routes(current,authorize):
     router=APIRouter(prefix="/api/v1",dependencies=[Depends(authorize)])
     @router.post("/backup")
-    def backup():
+    def backup(preview: bool=False):
         try:
             data=pack(Path(json.loads(current.read_text("utf8"))["path"]))
+            if preview:
+                return {"data":base64.b64encode(data).decode("ascii")}
             return Response(data,media_type="application/zip",headers={"Content-Disposition":"attachment; filename=cognisphere.zip"})
         except (OSError, ValueError, sqlite3.Error) as exc:
             raise HTTPException(409,"Backup unavailable") from exc
