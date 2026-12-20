@@ -38,7 +38,7 @@ def record(db, uid, **event):
                dict(id=uid, event=json.dumps(event)))
 
 
-def mastery(db, uid, task, history):
+def mastery(db, uid, task, history, at):
     setup(db)
     subject = entity(db, task["scope"])
     scores = {h["index"]: h["score"] for h in history if h["passed"]}
@@ -62,7 +62,7 @@ def mastery(db, uid, task, history):
     growth = len(new) / len(dimensions)
     record(db, uid, kind="M", name=task["scope"], detail=task["difficulty"],
            base=base, quality=quality, growth=growth, dimensions=new,
-           raw=base * quality * growth, at=history[-1]["at"])
+           raw=base * quality * growth, at=at)
 
 
 def events(db):

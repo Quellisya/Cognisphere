@@ -125,12 +125,13 @@ with TemporaryDirectory(dir=Path.cwd()) as tmp, sync_playwright() as driver:
         page.get_by_label("本题回答").fill("循环 waitpid(-1, &status, WNOHANG) 直到没有退出的子进程")
         page.get_by_text("提交回答").click()
         expect(page.get_by_text("回忆 · 待补证")).to_be_visible()
+        expect(page.locator("summary").filter(has_text="独立")).to_have_count(2)
         Provider.score = 4
         page.locator("summary").filter(has_text="独立").last.click()
         for version in (2, 3):
-            page.get_by_label("申诉理由").fill("原回答包含终止条件")
-            page.get_by_label("补充证据").fill("无退出进程时 waitpid 返回零")
-            page.get_by_text("提交复评").click()
+            page.get_by_label("申诉理由").last.fill("原回答包含终止条件")
+            page.get_by_label("补充证据").last.fill("无退出进程时 waitpid 返回零")
+            page.get_by_text("提交复评").last.click()
             expect(page.get_by_text(f"复评 v{version} · 4/4", exact=False)).to_be_visible()
         page.reload()
         page.get_by_text("提交成果").click()
