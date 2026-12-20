@@ -1,4 +1,5 @@
 import os
+import socket
 import subprocess
 import sys
 import time
@@ -10,7 +11,7 @@ from playwright.sync_api import sync_playwright, expect
 
 @contextmanager
 def service(root):
-    (root / "notes.py").write_text(Path("notes.py").read_text("utf8").replace("8765","8847"), encoding="utf8")
+    (root / "notes.py").write_text(Path("notes.py").read_text("utf8").replace("8765","8948"), encoding="utf8")
     script = root / "server.py"
     clock = """
 from datetime import datetime, timezone, timedelta
@@ -19,15 +20,18 @@ class Clock(datetime):
     def now(cls, tz=None):
         day = int((Path(__file__).parent / "day").read_text())
         return cls(2030, 1, 1, tzinfo=timezone.utc) + timedelta(days=day)
-verification.datetime = echoes.datetime = Clock
+verification.datetime = echoes.datetime = contributions.datetime = Clock
+if 'weekly' in globals(): weekly.datetime = Clock
 """
-    script.write_text(Path("server.py").read_text("utf8").replace("8765","8847").replace("Path(__file__).parent", "Path.cwd()").replace("app.mount(", clock + "app.mount("), encoding="utf8")
+    script.write_text(Path("server.py").read_text("utf8").replace("8765","8948").replace("Path(__file__).parent", "Path.cwd()").replace("app.mount(", clock + "app.mount("), encoding="utf8")
     process = subprocess.Popen([sys.executable, str(script)], env=dict(os.environ, PYTHONPATH=str(Path.cwd()) + os.pathsep + os.getenv("PYTHONPATH",""), COGNISPHERE_HOME=str(root)))
     try:
         for _ in range(60):
             assert process.poll() is None, "Local server failed"
             try:
-                page.goto("http://127.0.0.1:8847", wait_until="networkidle")
+                with socket.create_connection(("127.0.0.1", 8948), timeout=.2):
+                    pass
+                page.goto("http://127.0.0.1:8948", wait_until="networkidle")
                 break
             except Exception:
                 time.sleep(.1)
@@ -208,4 +212,47 @@ with TemporaryDirectory(dir=Path.cwd()) as tmp, sync_playwright() as driver:
         page.reload()
         page.get_by_role("button", name="认知核心").click()
         expect(page.get_by_role("dialog")).to_contain_text("复习 R · 0.50")
+        dialog = page.get_by_role("dialog")
+        expect(dialog).to_contain_text("累计拓知值 0.00")
+        expect(dialog).to_contain_text("H 0.88")
+        day.write_text("15")
+    with service(root):
+        page.get_by_role("button", name="认知核心").click()
+        expect(dialog).to_contain_text("有效周报 · 2")
+        expect(dialog).to_contain_text("静默期")
+        page.reload()
+        page.get_by_text("提交成果").click()
+        dialog.get_by_role("button", name="Shell Lab", exact=True).click()
+        page.locator("summary").filter(has_text="独立").last.click()
+        Provider.score = 1
+        page.get_by_label("申诉理由").last.fill("漏判错误")
+        page.get_by_label("补充证据").last.fill("没有给出终止条件")
+        page.get_by_text("提交复评").last.click()
+        expect(page.get_by_text("复评 v2", exact=False)).to_be_visible()
+        page.reload()
+        page.get_by_role("button", name="认知核心").click()
+        expect(dialog).to_contain_text("有效周报 · 2")
+        expect(dialog).to_contain_text("累计拓知值 1.79")
+        expect(dialog).to_contain_text("修订 2")
+        expect(dialog).to_contain_text("旧版 1")
+        expect(dialog).to_contain_text("掌握 M · 0.00")
         provider.shutdown()
+
+    # Synthetic confirmed events spread over five local dates, so H = 1.
+    import sqlite3
+    from datetime import date, timedelta
+    with sqlite3.connect(Path(path) / "database" / "cognisphere.db") as db:
+        for week in (1, 2):
+            for offset in range(5):
+                day_at = date(2030, 1, 21) + timedelta(days=7*(week-1)+offset)
+                for kind, raw in zip("EMRC", [3,4,3,1]):
+                    event = dict(kind=kind, raw=raw*week/5, name="样例", at=f"{day_at}T10:00:00+00:00",
+                                 dimensions=[], base=raw, detail="样例")
+                    db.execute("INSERT INTO contributions VALUES (?,?)", (f"{day_at}{kind}", json.dumps(event)))
+    db.close()
+    day.write_text("35")
+    with service(root):
+        page.get_by_role("button", name="认知核心").click()
+        expect(dialog).to_contain_text("5.00 · 拓界")
+        expect(dialog).to_contain_text("7.92 · 深耕")
+        expect(dialog).to_contain_text("0.00 · 静默期")

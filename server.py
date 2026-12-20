@@ -1,3 +1,4 @@
+import weekly
 import papers
 import verification
 import contributions
@@ -41,13 +42,14 @@ def database(root):
 
 
 @app.get("/api/session")
-def session():
+def session(zone: str | None = None):
     workspace = None
     bodies = []
     if current.exists():
         root = Path(json.loads(current.read_text("utf8"))["path"])
         manifest = json.loads((root / "universe.json").read_text("utf8"))
-        with database(root).connect() as db:
+        with database(root).begin() as db:
+            weekly.settle(db, zone)
             if db.dialect.has_table(db, 'sky'):
                 bodies = json.loads(db.scalar(text('SELECT data FROM sky WHERE id=1')))
             name = db.scalar(text("SELECT name FROM workspaces WHERE id=:id"), manifest)
@@ -443,12 +445,14 @@ def verification_state(uid: str, db=Depends(task_database)):
 
 @app.post("/api/v1/tasks/{uid}/verification", dependencies=[Depends(authorize)])
 def verify(uid: str, turn: verification.Turn, db=Depends(task_database)):
+    if turn.action == "appeal":
+        weekly.settle(db)
     state = verification.advance(db, uid, turn)
     target = turn.target if turn.action == "appeal" else -1
-    if turn.action in ("answer", "appeal") and state["history"][target]["passed"]:
+    if turn.action == "appeal" or turn.action == "answer" and state["history"][target]["passed"]:
         task = db.scalar(text("SELECT snapshot FROM cognitive_tasks WHERE id=:id"), dict(id=uid))
         task = json.loads(task)
-        contributions.mastery(db, uid, task, state["history"], state["history"][target]["at"])
+        contributions.mastery(db, uid, task, state["history"], state["history"][target]["at"], turn.objection)
         if turn.action == "appeal":
             return state
         item = state["history"][-1]
@@ -470,6 +474,14 @@ def confirm_connection(data: contributions.Connection, db=Depends(task_database)
     root = Path(json.loads(current.read_text("utf8"))["path"])
     link_table(db)
     return contributions.connect(db, data, notes.scan(root / "knowledge"))
+
+
+@app.get("/api/v1/weekly")
+def reports(zone: str, db=Depends(task_database)):
+    try:
+        return weekly.settle(db, zone)
+    except (KeyError, ValueError):
+        raise HTTPException(422, "工作区时区无效")
 
 
 @app.get("/api/v1/contributions")
