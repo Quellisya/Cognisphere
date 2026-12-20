@@ -1,0 +1,180 @@
+import os
+import subprocess
+import sys
+import time
+from contextlib import contextmanager
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from playwright.sync_api import sync_playwright, expect
+
+
+@contextmanager
+def service(root):
+    script = root / "server.py"
+    clock = """
+from datetime import datetime, timezone, timedelta
+class Clock(datetime):
+    @classmethod
+    def now(cls, tz=None):
+        day = int((Path(__file__).parent / "day").read_text())
+        return cls(2030, 1, 1, tzinfo=timezone.utc) + timedelta(days=day)
+verification.datetime = echoes.datetime = Clock
+"""
+    script.write_text(Path("server.py").read_text("utf8").replace("8765","8846").replace("Path(__file__).parent", "Path.cwd()").replace("app.mount(", clock + "app.mount("), encoding="utf8")
+    process = subprocess.Popen([sys.executable, str(script)], env=dict(os.environ, PYTHONPATH=str(Path.cwd()) + os.pathsep + os.getenv("PYTHONPATH",""), COGNISPHERE_HOME=str(root)))
+    try:
+        for _ in range(60):
+            assert process.poll() is None, "Local server failed"
+            try:
+                page.goto("http://127.0.0.1:8846", wait_until="networkidle")
+                break
+            except Exception:
+                time.sleep(.1)
+        yield
+    finally:
+        process.terminate()
+        process.wait()
+
+
+import json
+from threading import Thread
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+
+
+class Provider(BaseHTTPRequestHandler):
+    score = 4
+    def do_POST(self):
+        payload = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
+        prompt = payload["messages"][-1]["content"]
+        reply = "连接成功"
+        if "发现核验" in prompt:
+            reply = json.dumps(dict(valid=True, supported=True))
+        elif "补齐" in prompt:
+            reply = json.dumps(dict(path=["系统", "Shell Lab"], children=["信号","进程","作业"]))
+        elif "试卷" in prompt:
+            assert "Shell Lab" in str(payload)
+            if "模拟卷" in str(payload):
+                reply = json.dumps(dict(questions=["甲", "乙"], answer="禁止泄露"))
+            else:
+                reply = json.dumps(dict(questions=["描述信号屏蔽过程", "设计退出测试"]))
+        elif "question" in prompt:
+            reply = json.dumps(dict(question="如何处理退出信号？"))
+        elif "score" in prompt:
+            reply = json.dumps(dict(score=self.score, confidence="high", critical_error=False,
+                                    sufficient=True, reason="正确说明信号处理"))
+        self.send_response(200)
+        self.end_headers()
+        self.wfile.write(json.dumps({"choices": [{"message": {"content": reply}}]}).encode())
+
+
+with TemporaryDirectory(dir=Path.cwd()) as tmp, sync_playwright() as driver:
+    root = Path(tmp)
+    browser = driver.chromium.launch(channel="chrome")
+
+    path = str(root / "知识库")
+    page = browser.new_page()
+    day = root / "day"
+    day.write_text("0")
+    with service(root):
+        provider = ThreadingHTTPServer(("127.0.0.1", 0), Provider)
+        Thread(target=provider.serve_forever, daemon=True).start()
+        page.get_by_text("本地兼容服务", exact=True).click()
+        page.get_by_label("服务地址").fill(f"http://127.0.0.1:{provider.server_port}/v1")
+        page.get_by_label("模型名称").fill("alpha")
+        page.get_by_text("测试连接").click()
+        expect(page.get_by_text("连接成功")).to_be_visible()
+        page.get_by_text("创建工作区").click()
+        page.get_by_label("主宇宙名称").fill("春分")
+        page.get_by_label("本地目录").fill(path)
+        page.get_by_text("创建并进入").click()
+        expect(page.get_by_role("heading", name="春分")).to_be_visible()
+        page.set_default_timeout(3000)
+        page.get_by_text("提交成果").click()
+        page.get_by_label("成果原文").fill("已实现信号处理")
+        page.get_by_label("核验范围").fill("Shell Lab")
+        page.get_by_label("难度").select_option("综合实践任务")
+        page.get_by_label("独立产出").fill("代码与复现实验")
+        page.get_by_label("验收标准").fill("说明信号处理")
+        page.get_by_text("增加标准").click()
+        page.get_by_label("必需维度").last.select_option("回忆")
+        page.get_by_label("验收标准").last.fill("演示子进程回收")
+        page.get_by_text("确认并冻结").click()
+        page.get_by_text("开始核验").click()
+        expect(page.get_by_text("如何处理退出信号？")).to_be_visible()
+        page.get_by_label("本题回答").fill("注册 SIGCHLD 处理函数，循环回收子进程")
+        page.get_by_text("提交回答").click()
+        expect(page.get_by_text("部分通过", exact=True)).to_be_visible()
+        expect(page.get_by_text("理解 · 已点亮")).to_be_visible()
+        expect(page.get_by_text("回忆 · 待补证")).to_be_visible()
+        page.get_by_text("下一题").click()
+        page.get_by_role("button", name="跳过本题").click()
+        for mode in ["提示后", "自评"]:
+            page.get_by_text("补证核验").click()
+            page.get_by_label("作答方式").select_option(mode)
+            page.get_by_label("本题回答").fill("waitpid 循环")
+            page.get_by_text("提交回答").click()
+            expect(page.get_by_text("回忆 · 待补证")).to_be_visible()
+            page.get_by_text("提前结束").click()
+        page.reload()
+        page.get_by_text("提交成果").click()
+        page.get_by_role("button", name="Shell Lab").click()
+        page.get_by_text("补证核验").click()
+        page.get_by_label("本题回答").fill("循环 waitpid(-1, &status, WNOHANG) 直到没有退出的子进程")
+        page.get_by_text("提交回答").click()
+        expect(page.get_by_role("heading", name="通过", exact=True)).to_be_visible()
+        page.get_by_text("返回工作区").click()
+        page.get_by_role("button", name="认知核心").click()
+        expect(page.get_by_role("dialog")).to_contain_text("掌握 M · 2.00")
+        page.locator("summary").filter(has_text="Shell Lab").click()
+        expect(page.get_by_role("dialog")).to_contain_text("理解、回忆")
+        page.get_by_role("button", name="关闭", exact=True).click()
+        page.get_by_text("配置 AI").click()
+        page.get_by_text("本地兼容服务", exact=True).click()
+        page.get_by_label("消息").fill("Shell Lab")
+        page.get_by_text("补齐结构").click()
+        page.get_by_text("确认补齐").click()
+        expect(page.get_by_label("编辑星图")).to_contain_text("信号")
+        page.reload()
+        page.get_by_role("button", name="认知核心").click()
+        expect(page.get_by_role("dialog")).to_contain_text("探索 E · 0.00")
+        page.get_by_label("发现对象").select_option(label="Shell Lab")
+        page.get_by_label("范围与关联").fill("Shell Lab 关注作业控制，进程通过信号通知 shell 更新作业状态，与系统调度有关")
+        page.get_by_text("确认并核验发现").click()
+        expect(page.get_by_role("dialog")).to_contain_text("探索 E · 2.00")
+        page.get_by_label("发现对象").select_option(label="信号")
+        page.get_by_text("确认并核验发现").click()
+        expect(page.get_by_text("该对象已计入首次发现")).to_be_visible()
+        page.get_by_role("button", name="关闭", exact=True).click()
+        page.get_by_label("编辑星图").select_option(label="天体 · 信号")
+        page.get_by_role("dialog").get_by_label("名称").fill("Signals")
+        page.get_by_role("button", name="保存", exact=True).click()
+        expect(page.get_by_label("编辑星图")).to_contain_text("Signals")
+        page.get_by_label("编辑星图").select_option(label="天体 · Signals")
+        page.get_by_role("button", name="删除", exact=True).click()
+        page.get_by_text("确认删除").click()
+        page.get_by_text("新建天体", exact=True).click()
+        page.get_by_role("dialog").get_by_label("名称").fill("Signals")
+        page.get_by_role("button", name="保存", exact=True).click()
+        expect(page.get_by_label("编辑星图")).to_contain_text("Signals")
+        page.get_by_role("button", name="认知核心").click()
+        page.get_by_label("发现对象").select_option(label="Signals")
+        page.get_by_label("范围与关联").fill("Signals 关联到进程")
+        page.get_by_text("确认并核验发现").click()
+        expect(page.get_by_text("该对象已计入首次发现")).to_be_visible()
+        expect(page.get_by_role("dialog")).to_contain_text("探索 E · 2.00")
+        page.get_by_role("button", name="关闭", exact=True).click()
+        page.get_by_text("提交成果").click()
+        page.get_by_label("成果原文").fill("已实现信号处理")
+        page.get_by_label("核验范围").fill("Shell 作业管理")
+        page.get_by_label("难度").select_option("高难度综合项目")
+        page.get_by_label("独立产出").fill("代码与复现实验")
+        page.get_by_label("验收标准").fill("说明信号处理")
+        page.get_by_text("确认并冻结").click()
+        page.get_by_text("开始核验").click()
+        page.get_by_label("本题回答").fill("注册 SIGCHLD 处理函数，循环回收子进程")
+        page.get_by_text("提交回答").click()
+        expect(page.get_by_role("heading", name="通过", exact=True)).to_be_visible()
+        page.get_by_text("返回工作区").click()
+        page.get_by_role("button", name="认知核心").click()
+        expect(page.get_by_role("dialog")).to_contain_text("Shell 作业管理 · 0.00")
+        provider.shutdown()
