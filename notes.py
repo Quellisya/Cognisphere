@@ -1,10 +1,9 @@
 import json
-import secrets
 from hashlib import sha256
 from threading import Lock
 from uuid import UUID, uuid4
 
-from fastapi import APIRouter, Header, HTTPException
+from fastapi import APIRouter, Depends, Header, HTTPException
 from pydantic import BaseModel, Field
 from sqlalchemy import text
 
@@ -54,7 +53,7 @@ def recover(folder, engine):
             db.execute(text("UPDATE note_operations SET done=1 WHERE request_id=:request_id"), dict(row))
 
 
-def routes(current, database, token, checked_structure):
+def routes(current, database, authorize, checked_structure):
     router = APIRouter(prefix="/api/v1")
 
     def workspace():
@@ -72,11 +71,9 @@ def routes(current, database, token, checked_structure):
             folder, _ = workspace()
             return [note for _, note in scan(folder).values()]
 
-    @router.post("/capture")
-    def capture(data: Draft, origin: str = Header(), x_session: str = Header(),
+    @router.post("/capture", dependencies=[Depends(authorize)])
+    def capture(data: Draft,
                 idempotency_key: UUID = Header(), x_revision: int | None = Header(None)):
-        if origin != "http://127.0.0.1:8765" or not secrets.compare_digest(x_session, token):
-            raise HTTPException(403)
         with lock:
             folder, engine = workspace()
             records = scan(folder)
@@ -105,4 +102,3 @@ def routes(current, database, token, checked_structure):
             return scan(folder)[uid][1]
 
     return router
-
