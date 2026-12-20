@@ -1,8 +1,9 @@
 import {useEffect, useState} from 'react'
 
 type Question = {index:number, question:string}
-type Review = {count:number, limit:number, revision:number, current:Question|null, history:(Question & {
-  mode:string, answer:string, reason:string, passed:boolean, score:number
+type Grade = {score:number, reason:string, passed:boolean, at:string, objection?:string, supplement?:string}
+type Review = {count:number, limit:number, revision:number, current:Question|null, history:(Question & Grade & {
+  mode:string, answer:string, versions?:Grade[]
 })[]}
 
 export function Verification({id, criteria, token}:{
@@ -21,16 +22,18 @@ export function Verification({id, criteria, token}:{
   const {count,limit,revision, current, history} = review
   const passed = new Set(history.filter(h=>h.passed).map(h=>h.index))
   const complete = passed.size===criteria.length
-  async function send(action:string) {
+  async function send(action:string, target?:number, form?:HTMLFormElement) {
+    const fields = form && new FormData(form)
     wait(true)
     report('')
     try {
       const response = await fetch(url,{method:'POST',headers:{'X-Session':token,'Content-Type':'application/json'},
-        body:JSON.stringify({action, revision, mode, answer,
+        body:JSON.stringify({action, revision, mode, target, objection:fields?.get("objection"), answer:fields?.get("supplement") ?? answer,
           endpoint:localStorage.getItem('ai-address') || '',model:localStorage.getItem('ai-model') || ''})})
       if (!response.ok) throw Error()
       update(await response.json())
       window.dispatchEvent(new Event('memory-change'))
+      form?.reset()
       write('')
       choose('独立')
     } catch { report('核验未完成，请检查本地 AI 配置与回复格式，或重新打开任务') }
@@ -41,7 +44,21 @@ export function Verification({id, criteria, token}:{
     {criteria.map((c,i)=><p key={i}><strong>{c.dimension} · {passed.has(i)?'已点亮':'待补证'}</strong> {c.standard}</p>)}
     {history.map((h,i)=><details key={i}>
       <summary>{h.mode} · {h.question} · {h.passed?'通过':'未点亮'}</summary>
-      <p>{h.answer}</p>{h.reason && <p>{h.score}/4 · {h.reason}</p>}
+      <p>{criteria[h.index].dimension} · {h.answer}</p>
+      {h.reason && <>
+        {[...(h.versions || []), h].map((v,n)=><article key={n}>
+          <strong>{n?'复评':'原判'} v{n+1} · {v.score}/4 · {v.passed?'通过':'未点亮'}</strong>
+          <small> {new Date(v.at).toLocaleString()}</small>
+          {v.objection && <p>异议 · {v.objection}<br/>补证 · {v.supplement}</p>}
+          <p>{v.reason}</p>
+        </article>)}
+        {!current && <form onSubmit={e=>{e.preventDefault(); send('appeal',i,e.currentTarget)}}>
+          <label>申诉理由<textarea name="objection" required maxLength={2000}/></label>
+          <label>补充证据<textarea name="supplement" required maxLength={16000}/></label>
+          <p>发送至本地模型，仅复评此项，沿用原作答方式。</p>
+          <button>提交复评</button>
+        </form>}
+      </>}
     </details>)}
     {!complete && <>
       <p>请先测试本地兼容服务。核验会将本任务及作答发送到本地模型。</p>
