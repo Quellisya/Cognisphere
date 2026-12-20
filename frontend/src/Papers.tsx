@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react'
 
-type Options = {scopes:string[], materials:Record<string,string>, goals:{id:string,scope:string,outcome:string}[]}
-type Paper = {mode:string,minutes:number,total:number,kind:string,points:number,questions:string[]}
+type Options = {attempts:Attempt[],scopes:string[], materials:Record<string,string>, goals:{id:string,scope:string,outcome:string}[]}
+import { Exam, Content, type Attempt, type Paper } from './Exam'
 
 export function Papers({token}:{token:string}) {
   const dialog = useRef<HTMLDialogElement>(null)
@@ -10,7 +10,20 @@ export function Papers({token}:{token:string}) {
   const [paper, show] = useState<Paper>()
   const [busy, wait] = useState(false)
   const [error, report] = useState('')
+  const [exam, enter] = useState<Attempt>()
+  async function start(id:string) {
+    wait(true)
+    try {
+      const response = await fetch("/api/v1/exams/"+id,{method:"POST",headers:{"X-Session":token}})
+      if(!response.ok) throw Error()
+      enter(await response.json())
+    } catch { report("无法启动考试") }
+    finally { wait(false) }
+  }
   async function open() {
+    enter(undefined)
+    show(undefined)
+    setOptions(undefined)
     dialog.current?.showModal()
     report('')
     try {
@@ -36,14 +49,18 @@ export function Papers({token}:{token:string}) {
   }
   return <>
     <button onClick={open}>配置试卷</button>
-    <dialog className="notes" ref={dialog}>
+    <dialog className="notes examination" ref={dialog}>
       <button onClick={()=>dialog.current?.close()}>关闭试卷</button>
       {error && <p role="alert">{error}</p>}
-      {paper ? <>
+      {(exam || paper) && <button onClick={()=>window.print()}>打印 / 保存 PDF</button>}
+      {exam ? <Exam initial={exam} token={token}/> : paper ? <>
         <h3>{paper.mode} · {paper.minutes} 分钟 · {paper.total} 分</h3>
-        {paper.questions.map((q,i)=><p key={i}>{i+1}. {paper.kind}（{paper.points} 分）{q}</p>)}
+        {paper.questions.map((q,i)=><div key={i}>{i+1}. {paper.kind}（{paper.points} 分）<Content value={q}/></div>)}
+        <button disabled={busy} onClick={()=>start(paper.id)}>开始独立考试</button>
         <button onClick={()=>show(undefined)}>重新组卷</button>
       </> : options && <form onSubmit={e=>{e.preventDefault(); generate(e.currentTarget)}}>
+        {options.attempts.map(a=><p key={a.id}>{a.paper.scope} · {new Date(a.deadline*1000).toLocaleString()}
+          <button type="button" onClick={()=>enter(a)}>{a.submitted?"查看答卷":"继续考试"}</button></p>)}
         <label>试卷模式<select value={mode} onChange={e=>setMode(e.target.value)}>
           <option>模拟卷</option><option>摸底卷</option></select></label>
         <label>关联目标<select name="goal"><option value="">自定范围</option>
@@ -68,3 +85,4 @@ export function Papers({token}:{token:string}) {
     </dialog>
   </>
 }
+
