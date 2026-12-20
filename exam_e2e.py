@@ -11,14 +11,14 @@ from playwright.sync_api import sync_playwright, expect
 @contextmanager
 def service(root):
     script = root / "server.py"
-    script.write_text(Path("server.py").read_text("utf8").replace("8765","8937").replace("Path(__file__).parent", "Path.cwd()"), encoding="utf8")
+    script.write_text(Path("server.py").read_text("utf8").replace("8765","8938").replace("Path(__file__).parent", "Path.cwd()"), encoding="utf8")
     process = subprocess.Popen([sys.executable, str(script)], env=dict(os.environ, PYTHONPATH=str(Path.cwd()) + os.pathsep + os.getenv("PYTHONPATH",""), COGNISPHERE_HOME=str(root)))
     try:
         for _ in range(60):
             assert process.poll() is None, "Local server failed"
             try:
-                page.request.get("http://127.0.0.1:8937/api/session")
-                page.goto("http://127.0.0.1:8937", wait_until="networkidle")
+                page.request.get("http://127.0.0.1:8938/api/session")
+                page.goto("http://127.0.0.1:8938", wait_until="networkidle")
                 break
             except Exception:
                 time.sleep(.1)
@@ -42,6 +42,10 @@ class Provider(BaseHTTPRequestHandler):
         reply = "连接成功"
         if "试卷" in prompt:
             reply = json.dumps(dict(questions=["计算 $x^2$", "编写代码"]))
+        if "单选" in prompt:
+            reply = json.dumps(dict(questions=["1+1 A.2 B.3 C.4 D.5","1+2 A.2 B.3 C.4 D.5"], keys=["A","B"], modules=["整数","加法"]))
+        if "批改" in prompt and self.score:
+            reply = json.dumps(dict(grades=[dict(score=4,basis="推导缺失",cause="遗漏步骤",advice="补写推导"),dict(score=0,basis="未作答",cause="漏答",advice="补写答案")]))
         self.send_response(200)
         self.end_headers()
         self.wfile.write(json.dumps({"choices": [{"message": {"content": reply}}]}).encode())
@@ -100,7 +104,31 @@ with TemporaryDirectory(dir=Path.cwd()) as tmp, sync_playwright() as driver:
         page.get_by_text("关闭试卷").click()
         page.get_by_text("配置试卷").click()
         expect(page.get_by_text("查看答卷")).to_have_count(1)
+        page.get_by_text("查看答卷").click()
+        Provider.score = 0
+        page.get_by_text("本地模型批改").click()
+        expect(page.get_by_text("模型不可用，保留待核验状态")).to_be_visible()
+        expect(page.get_by_text("待核验", exact=True)).to_have_count(2)
+        Provider.score = 4
+        page.get_by_text("本地模型批改").click()
+        expect(page.get_by_text("数学 · 已评 2/2 · 4/20 分")).to_be_visible()
 
-
-
-
+        page.get_by_text("关闭试卷").click()
+        page.get_by_text("配置试卷").click()
+        page.get_by_label("考试范围").fill("数学")
+        page.get_by_label("题型").select_option("单选")
+        page.get_by_text("生成试卷").click()
+        page.get_by_text("开始独立考试").click()
+        page.get_by_label("第 1 题回答").fill(" a ")
+        page.get_by_label("第 2 题回答").fill("C")
+        page.get_by_text("确认交卷").click()
+        expect(page.get_by_text("整数 · 已评 1/1 · 10/10 分")).to_be_visible()
+        expect(page.get_by_text("加法 · 已评 1/1 · 0/10 分")).to_be_visible()
+        expect(page.get_by_text("标准选项 B", exact=False)).to_be_visible()
+        page.get_by_label("第 2 题错因").fill("进位失误")
+        page.get_by_text("确认专项计划").click()
+        expect(page.get_by_text("专项计划已加入目标")).to_be_visible()
+        page.get_by_text("关闭试卷").click()
+        page.get_by_text("配置试卷").click()
+        page.get_by_text("查看答卷").first.click()
+        expect(page.get_by_label("第 2 题错因")).to_have_value("进位失误")

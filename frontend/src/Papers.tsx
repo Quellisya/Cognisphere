@@ -75,7 +75,7 @@ export function Papers({token}:{token:string}) {
             <input type="checkbox" name="materials" value={id}/>{name}</label>)}
           {!Object.keys(options.materials).length && '可从知识节点导入资料'}
         </fieldset>
-        <label>题型<select name="kind"><option>简答</option><option>论述</option><option>计算</option><option>案例分析</option></select></label>
+        <label>题型<select name="kind"><option>简答</option><option>单选</option><option>论述</option><option>计算</option><option>案例分析</option></select></label>
         <label>试题难度<select name="difficulty"><option>基础</option><option>中等</option><option>困难</option></select></label>
         <label>题数<input required type="number" name="count" min="1" max="50" defaultValue="2"/></label>
         <label>每题分值<input required type="number" name="points" min="1" max="100" defaultValue="10"/></label>
@@ -85,4 +85,3 @@ export function Papers({token}:{token:string}) {
     </dialog>
   </>
 }
-
