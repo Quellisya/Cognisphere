@@ -86,8 +86,7 @@ with TemporaryDirectory() as home, sync_playwright() as driver:
         # An unreadable local profile must not crash the assistant or expose old data.
         page.evaluate("""localStorage.setItem('assistant-preferences:null', '{invalid')""")
         page.reload()
-        page.get_by_role("button", name="配置 AI").click()
-        page.get_by_text("本地兼容服务", exact=True).click()
+        expect(page.get_by_label("服务地址")).to_have_value(f"http://127.0.0.1:{provider.server_port}/v1")
         page.get_by_text("个性化", exact=True).click()
         expect(page.get_by_label("对话模型")).to_have_value("")
         expect(page.get_by_label("记忆内容")).to_have_count(0)

@@ -1,5 +1,5 @@
+import { chromium } from './checks/browser.mjs'
 import assert from 'node:assert/strict'
-import { chromium } from 'playwright-core'
 import { preview } from 'vite'
 
 const server = await preview({ preview: { host: '127.0.0.1', port: 5390 } })
@@ -9,7 +9,7 @@ try {
   for (const [width, height] of [[1920,1080],[1366,768],[2560,1440],[3840,2160]]) {
     const viewport = { width, height }
     const page = await browser.newPage({ viewport,
-      recordVideo: width === 1920 ? {dir, size: viewport} : undefined })
+      recordVideo: process.env.COGNISPHERE_QA_VIDEO === "1" && width === 1920 ? {dir, size: viewport} : undefined })
     page.setDefaultTimeout(10000)
     const button = name => page.getByRole('button', { name, exact: true })
     async function capture(state) {
