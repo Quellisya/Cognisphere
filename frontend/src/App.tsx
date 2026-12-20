@@ -16,6 +16,7 @@ export function App({ session }: { session?: Session }) {
   const [workspace, setWorkspace] = useState(session?.workspace)
   const [editing, setEditing] = useState(false)
   const [mode, setMode] = useState<'welcome' | 'personal' | 'demo'>(workspace ? 'personal' : 'welcome')
+  const [core, setCore] = useState<HTMLDivElement | null>(null)
   const [growth,setGrowth] = useState<React.ReactNode>()
   const [selected, setSelected] = useState<Body>()
   const [bodies, setBodies] = useState(session?.bodies ?? [])
@@ -65,7 +66,7 @@ export function App({ session }: { session?: Session }) {
       </div>}
       <Camera key={'camera-' + mode} enabled={!welcome}>
         {!demo && !welcome && <div ref={setSky} />}
-        <div className="core" aria-hidden="true" />
+        {!demo && workspace ? <div ref={setCore} className="core personal-core" /> : <div className="core" aria-hidden="true" />}
         {!welcome && <span>认知核心</span>}
         {demo && <DemoPlanets low={low} pure={pure} />}
         {!demo && !welcome && growth}
@@ -111,7 +112,7 @@ export function App({ session }: { session?: Session }) {
         </button>
         {!demo && session && <Chat locate={setSelected} bodies={bodies} key={workspace?.path} token={session.token} path={workspace?.path} commit={changeGalaxy} />}
       </section>
-      {!welcome && <Controls token={!demo && workspace ? session?.token : undefined} bodies={demo ? [] : bodies} related={id => related.current(id)} key={workspace?.path + mode} />}
+      {!welcome && <Controls core={core} workspacePath={workspace?.path} token={!demo && workspace ? session?.token : undefined} bodies={demo ? [] : bodies} related={id => related.current(id)} key={workspace?.path + mode} />}
     </main>
   )
 }

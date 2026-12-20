@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 
+import { createPortal } from 'react-dom'
 import './controls.css'
 
 const spaces = ['知识星图', '探索计划', '认知核验', '记忆回响', '认知核心']
@@ -8,7 +9,7 @@ import { Contributions } from './Contributions'
 import { Echoes } from './Echoes'
 import type { Body } from './BodyEditor'
 
-export function Controls({token, bodies = [], related}: {token?:string, bodies?: Body[], related?: (id:string) => string[]} = {}) {
+export function Controls({token, bodies = [], related, core, workspacePath}: {core?:HTMLElement|null, workspacePath?:string, token?:string, bodies?: Body[], related?: (id:string) => string[]} = {}) {
   const [current, select] = useState('')
   const [choices, suggest] = useState<Body[]>([])
   const [result, describe] = useState('')
@@ -88,6 +89,7 @@ export function Controls({token, bodies = [], related}: {token?:string, bodies?:
   }
 
   return <>
+    {core && token && createPortal(<button className="core-trigger" aria-label="打开中心天体画像" aria-expanded={panel === '认知核心'} onClick={e=>open('认知核心', e.currentTarget)}/>,core)}
     <nav aria-label="五空间" className="spaces glass">
       {spaces.map((space, index) => (
         <button key={space} aria-expanded={panel === space}
@@ -125,7 +127,7 @@ export function Controls({token, bodies = [], related}: {token?:string, bodies?:
         matches.length ? matches.map(space => (
           <button key={space} onClick={() => setPanel(space)}>{space}</button>
         )) : <p>没有匹配的空间，请尝试其他关键词。</p>
-      ) : panel === '记忆回响' && token ? <Echoes token={token}/> : panel === '认知核心' && token ? <Contributions bodies={bodies} token={token}/> : <p>{descriptions[panel]}</p>}
+      ) : panel === '记忆回响' && token ? <Echoes token={token}/> : panel === '认知核心' && token ? <Contributions workspacePath={workspacePath ?? ''} bodies={bodies} token={token}/> : <p>{descriptions[panel]}</p>}
       <button ref={closeButton} onClick={close}>关闭</button>
     </aside>}
   </>

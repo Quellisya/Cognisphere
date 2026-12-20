@@ -1,13 +1,13 @@
+import { Profile, type ProfileEntry } from './Profile'
 import { Weekly } from './Weekly'
 import { useEffect, useState } from 'react'
 
 type Due = {scope:string, dimension:string, cycle:string, prediction?:{trusted:boolean, independent:boolean}}
-type Entry = {id:string, kind:string, name:string, detail:string, base:number, quality:number,
-  growth:number, dimensions:string[], raw:number, at:string}
+type Entry = ProfileEntry & {base:number, quality:number, growth:number}
 
 import type { Body } from './BodyEditor'
 
-export function Contributions({bodies,token}:{bodies:Body[], token:string}) {
+export function Contributions({bodies,token,workspacePath}:{bodies:Body[], token:string, workspacePath:string}) {
   const [links, setLinks] = useState<{id:string,label:string}[]>([])
   const [pending, setPending] = useState<string[]>([])
   const [busy, setBusy] = useState(false)
@@ -30,6 +30,7 @@ export function Contributions({bodies,token}:{bodies:Body[], token:string}) {
       .catch(() => report('贡献记录读取失败'))
   }, [])
   return <>
+    <Profile entries={entries} workspacePath={workspacePath}/>
     <Weekly entries={entries}/>
     <p>累计原始单位 · 未折算拓知值</p>
     {pending.map(item=><p key={item}>高可信自评 · 待核，预估比例未定，未入账 · {item}</p>)}
