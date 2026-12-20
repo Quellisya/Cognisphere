@@ -310,6 +310,7 @@ class Criterion(BaseModel):
 
 
 class Task(BaseModel):
+    core: bool = False
     body_id: str = Field(default="", max_length=128)
     model_config = ConfigDict(str_strip_whitespace=True, extra="forbid")
     source: Literal["外部成果", "学习日志"]
@@ -445,6 +446,13 @@ def verify(uid: str, turn: verification.Turn, db=Depends(task_database)):
 @app.post("/api/v1/contributions", dependencies=[Depends(authorize)])
 def confirm_discovery(data: contributions.Discovery, db=Depends(task_database)):
     return contributions.discover(db, data)
+
+
+@app.post("/api/v1/contributions/connection", dependencies=[Depends(authorize)])
+def confirm_connection(data: contributions.Connection, db=Depends(task_database)):
+    root = Path(json.loads(current.read_text("utf8"))["path"])
+    link_table(db)
+    return contributions.connect(db, data, notes.scan(root / "knowledge"))
 
 
 @app.get("/api/v1/contributions")

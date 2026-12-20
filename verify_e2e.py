@@ -20,13 +20,13 @@ class Clock(datetime):
         return cls(2030, 1, 1, tzinfo=timezone.utc) + timedelta(days=day)
 verification.datetime = echoes.datetime = Clock
 """
-    script.write_text(Path("server.py").read_text("utf8").replace("8765","8743").replace("Path(__file__).parent", "Path.cwd()").replace("app.mount(", clock + "app.mount("), encoding="utf8")
+    script.write_text(Path("server.py").read_text("utf8").replace("8765","8947").replace("Path(__file__).parent", "Path.cwd()").replace("app.mount(", clock + "app.mount("), encoding="utf8")
     process = subprocess.Popen([sys.executable, str(script)], env=dict(os.environ, PYTHONPATH=str(Path.cwd()) + os.pathsep + os.getenv("PYTHONPATH",""), COGNISPHERE_HOME=str(root)))
     try:
         for _ in range(60):
             assert process.poll() is None, "Local server failed"
             try:
-                page.goto("http://127.0.0.1:8743", wait_until="networkidle")
+                page.goto("http://127.0.0.1:8947", wait_until="networkidle")
                 break
             except Exception:
                 time.sleep(.1)
@@ -166,6 +166,11 @@ with TemporaryDirectory(dir=Path.cwd()) as tmp, sync_playwright() as driver:
         expect(stale.get_by_text("此周期已结束")).to_be_visible()
 
         stale.close()
+        page.reload()
+        page.get_by_role("button", name="认知核心").click()
+        expect(page.get_by_role("dialog")).to_contain_text("复习 R · 0.25")
+        expect(page.get_by_role("dialog")).to_contain_text("周期编号")
+
         for offset, score, hinted, expected in [
             (4, 2, False, "部分正确 · 阶段 1 · 2 天"),
             (6, 4, True, "提示后正确 · 阶段 0 · 1 天"),
@@ -212,6 +217,12 @@ with TemporaryDirectory(dir=Path.cwd()) as tmp, sync_playwright() as driver:
                 unit = page.locator("article").filter(has_text="等价变题").filter(has_text=f"Shell Lab · {dimension}")
                 unit.get_by_text("自评能独立完成").click()
                 expect(unit.get_by_text("抽查变题", exact=False)).to_be_visible()
+                if n == 31:
+                    page.get_by_role("button", name="关闭", exact=True).click()
+                    page.get_by_role("button", name="认知核心").click()
+                    expect(page.get_by_role("dialog")).to_contain_text("高可信自评 · 待核")
+                    page.get_by_role("button", name="关闭", exact=True).click()
+                    page.get_by_role("button", name="记忆回响").click()
                 Provider.score = 1 if n == 11 else 4
                 unit.get_by_label("复习回答").fill(f"第 {n} 次循环回收子进程")
                 unit.get_by_text("确认复习评分").click()
