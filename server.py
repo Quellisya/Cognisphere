@@ -167,6 +167,7 @@ def save_bodies(path: str, bodies: list[Body], origin: str = Header(), x_session
         checked.update(chain)
     with database(root).begin() as db:
         db.execute(text("CREATE TABLE IF NOT EXISTS sky (id INTEGER PRIMARY KEY, data TEXT NOT NULL)"))
+        contributions.remember(db, bodies)
         db.execute(text("INSERT OR REPLACE INTO sky VALUES (1,:data)"),
                    {"data": json.dumps([body.model_dump() for body in bodies])})
     return bodies
@@ -437,6 +438,11 @@ def verify(uid: str, turn: verification.Turn, db=Depends(task_database)):
         task = db.scalar(text("SELECT snapshot FROM cognitive_tasks WHERE id=:id"), dict(id=uid))
         contributions.mastery(db, uid, json.loads(task), state["history"])
     return state
+
+
+@app.post("/api/v1/contributions", dependencies=[Depends(authorize)])
+def confirm_discovery(data: contributions.Discovery, db=Depends(task_database)):
+    return contributions.discover(db, data)
 
 
 @app.get("/api/v1/contributions")
