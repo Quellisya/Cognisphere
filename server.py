@@ -348,6 +348,45 @@ def goals(db=Depends(goal_database)):
         text("SELECT id, snapshot FROM long_goals ORDER BY rowid DESC"))]
 
 
+class PlannedTask(BaseModel):
+    title: str = Field(min_length=1, max_length=200)
+    goal: str
+    day: date
+    minutes: int = Field(ge=1, le=1440)
+    done: bool = False
+
+
+class Planner(BaseModel):
+    budget: int = Field(default=60, ge=1, le=1440)
+    rest: set[Literal[0, 1, 2, 3, 4, 5, 6]] = Field(default_factory=set, max_length=6)
+    startup: bool = False
+    version: int = 0
+    tasks: list[PlannedTask] = []
+
+
+def planner_database(db=Depends(goal_database)):
+    db.execute(text("CREATE TABLE IF NOT EXISTS planner (id INTEGER PRIMARY KEY, snapshot TEXT NOT NULL)"))
+    return db
+
+
+@app.get("/api/v1/planner")
+def read_plan(db=Depends(planner_database)):
+    row = db.scalar(text("SELECT snapshot FROM planner WHERE id=1"))
+    return Planner.model_validate_json(row) if row else Planner()
+
+
+@app.put("/api/v1/planner", dependencies=[Depends(authorize)])
+def write_plan(plan: Planner, db=Depends(planner_database)):
+    if read_plan(db).version != plan.version:
+        raise HTTPException(409)
+    if {task.goal for task in plan.tasks} - {goal["id"] for goal in goals(db)}:
+        raise HTTPException(422)
+    plan.version += 1
+    db.execute(text("INSERT OR REPLACE INTO planner VALUES (1,:snapshot)"),
+               dict(snapshot=plan.model_dump_json()))
+    return plan
+
+
 @app.post("/api/v1/goals", dependencies=[Depends(authorize)])
 def create_goal(goal: Goal, db=Depends(goal_database)):
     uid = str(uuid4())
