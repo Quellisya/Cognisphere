@@ -1,5 +1,6 @@
 import json
 import re
+import secrets
 import unicodedata
 from datetime import datetime, timedelta, timezone
 from fastapi import HTTPException
@@ -41,6 +42,8 @@ def units(db):
         seq INTEGER PRIMARY KEY, unit TEXT, cycle TEXT UNIQUE, evidence TEXT)"""))
     for unit in result.values():
         unit["cycle"] = identity(unit["id"], "cycle", unit["due"].isoformat())
+    db.execute(text("""CREATE TABLE IF NOT EXISTS predictions (
+        cycle TEXT PRIMARY KEY, prediction TEXT NOT NULL)"""))
     failures = {}
     for unit in result.values():
         relation = unit["dimension"] == "关联"
@@ -66,6 +69,8 @@ def units(db):
         elif event["result"] == "部分正确" and not event["hinted"] and len(memory["days"]) == 1:
             memory["days"].clear()
     for unit in result.values():
+        raw = db.scalar(text("SELECT prediction FROM predictions WHERE cycle=:cycle"), dict(cycle=unit["cycle"]))
+        unit["prediction"] = json.loads(raw) if raw else None
         topic = unit["standard"] + unit["question"]
         if re.search(r"代码|函数|进程|算法|编程|程序", topic):
             form = "代码题 · 请用伪代码作答并解释关键步骤。"
@@ -75,8 +80,51 @@ def units(db):
             form = "回忆卡 · 请用自己的话回答。"
         if "last" in unit:
             form += "等价变题 · 换一个具体例子说明同一原理。"
+        if unit["prediction"]:
+            form += unit["prediction"]["variant"]
         unit["question"] = form + unit["question"]
     return result
+
+
+def credibility(db):
+    groups = {}
+    for raw, in db.execute(text("SELECT evidence FROM echo_history ORDER BY seq")):
+        event = json.loads(raw)
+        if "match" not in event:
+            continue
+        key = event["scope"], event["dimension"]
+        stats = groups.setdefault(key, dict(scope=key[0], dimension=key[1], hits=0, total=0, misses=0))
+        stats["total"] += 1
+        stats["hits"] += int(event["match"])
+        stats["misses"] = 0 if event["match"] else stats["misses"] + 1
+    for stats in groups.values():
+        n = stats["total"]
+        level = sum(n >= minimum and stats["hits"] * 100 >= percent * n
+                    for minimum, percent in [(10, 80), (30, 90), (60, 95)])
+        stats["level"] = max(0, level - stats["misses"] // 2)
+    return groups
+
+
+class Prediction(BaseModel):
+    cycle: str
+    independent: bool
+
+
+def predict(db, uid, turn):
+    unit = units(db).get(uid)
+    if not unit or unit["cycle"] != turn.cycle or unit["due"] > datetime.now(timezone.utc):
+        raise HTTPException(409)
+    stats = credibility(db).get((unit["scope"], unit["dimension"]))
+    sampled = not stats or stats["level"] < 3 or secrets.randbelow(2) == 0
+    variant = secrets.choice(["从一个常见误区出发，纠正后回答：", "用新的应用场景举例回答：",
+                              "先给出结论，再用具体步骤验证："])
+    prediction = dict(independent=turn.independent, sampled=sampled,
+                      variant=("抽查变题 · " if sampled else "常规核验 · ") + variant)
+    saved = db.execute(text("""INSERT INTO predictions VALUES (:cycle,:raw)
+        ON CONFLICT(cycle) DO NOTHING"""), dict(cycle=turn.cycle, raw=json.dumps(prediction)))
+    if not saved.rowcount:
+        raise HTTPException(409)
+    return queue(db)
 
 
 def queue(db):
@@ -107,7 +155,7 @@ def queue(db):
             unit["dates"].append(date.date())
         due.append(unit)
     due.sort(key=lambda u: (-u["priority"], u["due"], u["id"]))
-    return dict(states=states, future=len(future), upcoming=min(future, default=None), due=due, intervals=INTERVALS)
+    return dict(states=states, trust=list(credibility(db).values()), future=len(future), upcoming=min(future, default=None), due=due, intervals=INTERVALS)
 
 
 class Review(BaseModel):
@@ -152,6 +200,9 @@ def review(db, uid, turn):
     event = dict(**evidence, **grade.model_dump(), result=result, stage=stage, days=days,
                  local_day=now.astimezone().date().isoformat(),
                  at=now.isoformat(), due=(now + timedelta(days=days)).isoformat(), next=str(uuid4()))
+    prediction = unit["prediction"]
+    if prediction and prediction["sampled"] and not turn.hinted:
+        event["match"] = prediction["independent"] == (result == "独立正确")
     saved = db.execute(text("""INSERT INTO echo_history(unit,cycle,evidence)
         VALUES (:uid,:cycle,:raw) ON CONFLICT(cycle) DO NOTHING"""),
         dict(uid=uid, cycle=turn.cycle, raw=json.dumps(event)))

@@ -1,19 +1,31 @@
 import { useEffect, useState } from 'react'
 
 type Unit = {
-  cycle:string, dates:string[], id:string, scope:string, dimension:string, question:string, standard:string, minutes:number
+  prediction:{independent:boolean}|null, cycle:string, dates:string[], id:string, scope:string, dimension:string, question:string, standard:string, minutes:number
 }
+type Queue = {states:Record<string,Memory>, trust:{scope:string,dimension:string,hits:number,total:number,level:number,misses:number}[],future:number, upcoming:string|null, intervals:number[], due:Unit[]}
 type Memory = {level:number, items:{id:string, dimension:string, risk:number, due:boolean, level:number}[]}
-type Queue = {states:Record<string,Memory>, future:number, upcoming:string|null, intervals:number[], due:Unit[]}
 const levels = ['稳定','待复习','记忆衰退','需重新学习']
 
 type Event = {result:string, stage:number, days:number, reason:string}
 
-function Answer({unit,token,done}:{unit:Unit,token:string,done:(event:Event,queue:Queue)=>void}) {
+function Answer({unit,token,update,done}:{unit:Unit,token:string,update:(q:Queue)=>void,done:(event:Event,queue:Queue)=>void}) {
   const [answer, write] = useState('')
   const [hinted, hint] = useState(false)
   const [busy, wait] = useState(false)
   const [error, report] = useState('')
+  async function predict(independent:boolean) {
+    wait(true)
+    try {
+      const r = await fetch('/api/v1/echoes/'+unit.id+'/prediction',{
+        method:'POST', headers:{'X-Session':token,'Content-Type':'application/json'},
+        body:JSON.stringify({cycle:unit.cycle, independent})
+      })
+      if (!r.ok) throw Error()
+      update(await r.json())
+    } catch { report('无法保存自评，请重新打开记忆回响') }
+    finally { wait(false) }
+  }
   async function submit() {
     wait(true)
     try {
@@ -30,6 +42,10 @@ function Answer({unit,token,done}:{unit:Unit,token:string,done:(event:Event,queu
     finally { wait(false) }
   }
   return <>
+    {unit.prediction ? <p>已保存自评 · {unit.prediction.independent?'能独立完成':'需要帮助'} · 待核</p> : <>
+      <button disabled={busy || hinted || !!answer} onClick={()=>predict(true)}>自评能独立完成</button>
+      <button disabled={busy || hinted || !!answer} onClick={()=>predict(false)}>自评需要帮助</button>
+    </>}
     <label>复习回答<textarea value={answer} onChange={e=>write(e.target.value)}/></label>
     <label><input type="checkbox" checked={hinted} onChange={e=>hint(e.target.checked)}/>使用过提示</label>
     <button disabled={busy || !answer.trim()} onClick={submit}>确认复习评分</button>
@@ -67,11 +83,15 @@ export function Echoes({token}:{token:string}) {
     </select></label>
     <p>今日安排 · {selected.length} 项 · {minutes} 分钟</p>
     {event && <><p>{event.result} · 阶段 {event.stage} · {event.days} 天</p><p>{event.reason}</p></>}
+    {data.trust.map(t=><p key={JSON.stringify([t.scope,t.dimension])}>
+      {t.scope} · {t.dimension} · 自评吻合 {t.hits}/{t.total} · {['默认独立核验','部分可信','高度可信','减少抽查'][t.level]}
+      {t.misses>=2 && ' · 连续偏差'}
+    </p>)}
     {selected.map(unit=><article key={unit.id}>
       <strong>{unit.scope} · {unit.dimension}</strong>
       <p>{unit.standard}</p>
       <p>{unit.question}</p>
-      <Answer unit={unit} token={token} done={(event,queue)=>{record(event);setData(queue)}}/>
+      <Answer update={setData} unit={unit} token={token} done={(event,queue)=>{record(event);setData(queue)}}/>
       <details>
         <summary>预计到期日（按时独立通过）</summary>
         <p>{unit.dates.join(' → ')}</p>
