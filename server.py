@@ -631,6 +631,9 @@ app.include_router(public_sharing.router(current, database, authorize))
 import maintenance
 app.include_router(maintenance.routes(current, database, authorize))
 
+import portable
+app.include_router(portable.routes(current, authorize))
+
 app.mount("/", StaticFiles(directory=Path(__file__).parent / "frontend/dist", html=True))
 
 if __name__ == "__main__":
