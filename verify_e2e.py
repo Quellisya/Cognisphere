@@ -20,13 +20,13 @@ class Clock(datetime):
         return cls(2030, 1, 1, tzinfo=timezone.utc) + timedelta(days=day)
 verification.datetime = echoes.datetime = Clock
 """
-    script.write_text(Path("server.py").read_text("utf8").replace("8765","8743").replace("Path(__file__).parent", "Path.cwd()").replace("app.mount(", clock + "app.mount("), encoding="utf8")
+    script.write_text(Path("server.py").read_text("utf8").replace("8765","8839").replace("Path(__file__).parent", "Path.cwd()").replace("app.mount(", clock + "app.mount("), encoding="utf8")
     process = subprocess.Popen([sys.executable, str(script)], env=dict(os.environ, PYTHONPATH=str(Path.cwd()) + os.pathsep + os.getenv("PYTHONPATH",""), COGNISPHERE_HOME=str(root)))
     try:
         for _ in range(60):
             assert process.poll() is None, "Local server failed"
             try:
-                page.goto("http://127.0.0.1:8743", wait_until="networkidle")
+                page.goto("http://127.0.0.1:8839", wait_until="networkidle")
                 break
             except Exception:
                 time.sleep(.1)
@@ -115,10 +115,30 @@ with TemporaryDirectory(dir=Path.cwd()) as tmp, sync_playwright() as driver:
         page.get_by_text("提交成果").click()
         page.get_by_role("button", name="Shell Lab").click()
         page.get_by_text("补证核验").click()
+        Provider.score = 2
         page.get_by_label("本题回答").fill("循环 waitpid(-1, &status, WNOHANG) 直到没有退出的子进程")
         page.get_by_text("提交回答").click()
+        expect(page.get_by_text("回忆 · 待补证")).to_be_visible()
+        Provider.score = 4
+        page.locator("summary").filter(has_text="独立").last.click()
+        for version in (2, 3):
+            page.get_by_label("申诉理由").fill("原回答包含终止条件")
+            page.get_by_label("补充证据").fill("无退出进程时 waitpid 返回零")
+            page.get_by_text("提交复评").click()
+            expect(page.get_by_text(f"复评 v{version} · 4/4", exact=False)).to_be_visible()
+        page.reload()
+        page.get_by_text("提交成果").click()
+        page.get_by_role("button", name="Shell Lab").click()
+        page.locator("summary").filter(has_text="独立").last.click()
+        expect(page.get_by_text("原判 v1 · 2/4", exact=False)).to_be_visible()
+        expect(page.get_by_text("原回答包含终止条件", exact=False)).to_have_count(2)
+        expect(page.get_by_text("理解 · 已点亮")).to_be_visible()
         expect(page.get_by_role("heading", name="通过", exact=True)).to_be_visible()
         page.get_by_text("返回工作区").click()
+        page.get_by_role("button", name="认知核心").click()
+        expect(page.get_by_text("掌握 M · 2.00")).to_be_visible()
+        expect(page.get_by_text("Shell Lab · 2.00")).to_have_count(1)
+        page.get_by_role("button", name="关闭", exact=True).click()
         page.get_by_role("button", name="记忆回响").click()
         expect(page.get_by_text("未来复习 · 2 项")).to_be_visible()
 
