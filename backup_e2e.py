@@ -43,7 +43,25 @@ class Migration(TestCase):
             (source/"api-key.txt").write_text("SECRET-52")
             urls=["/api/v1/notes","/api/v1/links","/api/v1/contributions","/api/v1/weekly?zone=UTC"]
             expected=[ok(client.get(url)) for url in urls]
+            report=next(rows[0] for rows in expected[-1]["history"] if "fixture-award" in rows[0]["event_ids"])
+            report_url=f"/api/v1/weekly/{report['start']}/{report['revision']}/"
+            def exports():
+                results={}
+                for fmt in ("json","csv","md"):
+                    response=client.get(report_url+fmt)
+                    self.assertEqual(response.status_code,200)
+                    self.assertIn("fixture-award",response.text)
+                    results[fmt]=response.content
+                self.assertEqual(json.loads(results["json"]),report)
+                return results
+            original_exports=exports()
             self.assertGreater(expected[-1]["lifetime"],0)
+            with sqlite3.connect(source/"database/cognisphere.db") as db:
+                db.execute("UPDATE note_operations SET done=0")
+                db.commit()
+                self.assertEqual(post("/api/v1/backup").status_code,409)
+                db.execute("UPDATE note_operations SET done=1")
+            db.close()
             package=post("/api/v1/backup")
             self.assertEqual(package.status_code,200)
             with zipfile.ZipFile(io.BytesIO(package.content)) as z:
@@ -59,6 +77,14 @@ class Migration(TestCase):
                 return post("/api/v1/restore",content=content,params={"destination":str(dest)})
             import portable
             from unittest.mock import patch
+            self.assertEqual(portable.FILE_LIMIT,10000)
+            # Only the two Markdown files count, excluding DB and both metadata files.
+            with patch.object(portable,"FILE_LIMIT",1):
+                self.assertEqual(post("/api/v1/backup").status_code,409)
+                self.assertEqual(load(package.content,root/"too-many").status_code,422)
+            with patch.object(portable,"FILE_LIMIT",2):
+                self.assertEqual(post("/api/v1/backup").status_code,200)
+                ok(load(package.content,root/"two"))
             # Exactly the unpacked size fits; one fewer byte may not be exported.
             with zipfile.ZipFile(io.BytesIO(package.content)) as reference:
                 unpacked=sum(item.file_size for item in reference.infolist())
@@ -73,6 +99,8 @@ class Migration(TestCase):
                 ok(load(package.content,dest))
                 self.assertEqual(ok(client.get("/api/session"))["workspace"]["path"],str(dest))
                 self.assertEqual([ok(client.get(url)) for url in urls],expected)
+                self.assertEqual(exports(),original_exports)
+                self.assertEqual(ok(client.get(urls[-1])),expected[-1])
                 self.assertEqual(ok(post(resource))["items"],[{"source":"sample.txt","body":"attached sample"}])
                 self.assertEqual(load(package.content,dest).status_code,422)
             # A locked settings pointer must not disguise a fully restored copy as invalid.

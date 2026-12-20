@@ -1,6 +1,16 @@
 import { createContext, useContext, useRef, useState, useEffect } from 'react'
 import './display.css'
 const english:Record<string,string> = {
+  "备份与迁移": "Backup and migration",
+  "导出工作区备份": "Export workspace backup",
+  "只恢复到尚不存在的新目录。不会替换已有工作区，不含服务密钥。": "Choose a new folder that does not yet exist. Existing workspaces are preserved. Service keys are excluded.",
+  "备份文件": "Backup file",
+  "新工作区绝对路径": "New workspace absolute path",
+  "恢复并打开新工作区": "Restore and open workspace",
+  "备份已生成": "Backup created",
+  "操作失败。请检查备份文件和新目录；原工作区未被替换。": "Check the backup and the new folder. Your workspace is unchanged.",
+  "备份已恢复到 ": "Backup restored to ",
+  "，但未切换工作区。请从“打开工作区”选择该目录，无需再次导入。": ". Open that folder using Open workspace. You do not need to import it again.",
   "称号": "Title",
   "隐藏称号": "Hide title",
   "星图开拓者": "Star map pioneer",

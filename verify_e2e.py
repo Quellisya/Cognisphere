@@ -227,7 +227,7 @@ with TemporaryDirectory(dir=Path.cwd()) as tmp, sync_playwright() as driver:
             unit.get_by_text("确认复习评分").click()
             expect(unit).to_have_count(0)
             expect(page.get_by_text(f"Shell Lab · {status}", exact=True)).to_be_visible()
-            expect(page.get_by_text("优先重新核验", exact=False)).to_be_visible()
+            expect(page.get_by_text(" · 优先重新核验", exact=False)).to_be_visible()
 
         if os.getenv("CHECK_TRUST"):
             dimension = page.get_by_text("自评吻合", exact=False).inner_text().split(" · ")[1]

@@ -121,7 +121,7 @@ def initialize(data):
     root.mkdir(parents=True, exist_ok=True)
     if any(root.iterdir()):
         raise HTTPException(409)
-    folders = ["database", "knowledge", "attachments", "assets", "indexes", "backups"]
+    folders = list(portable.FOLDERS)
     for folder in folders:
         (root / folder).mkdir()
     uid = str(uuid4())

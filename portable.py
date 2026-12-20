@@ -15,6 +15,8 @@ import notes
 
 DB = "database/cognisphere.db"
 META = "universe.json"
+FILE_LIMIT = 10000
+PACKAGE_FILES = {META, DB, "manifest.json"}
 LIMIT = 128 * 1024 * 1024
 FOLDERS = ("database", "knowledge", "attachments", "assets", "indexes", "backups")
 
@@ -32,7 +34,9 @@ def allowed(name):
             not PureWindowsPath(p).is_reserved() and not any(ord(c)<32 or c in '<>:"\\|?*' for c in p)
             for p in parts))
 
-def attachment_inventory(db):
+def checked_inventory(db):
+    if db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='note_operations'").fetchone():
+        check(not db.execute("SELECT 1 FROM note_operations WHERE done=0 LIMIT 1").fetchone())
     if not db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='resources'").fetchone():
         return []
     return [{"node":node,"source":source,"text_sha256":expected,"original_sha256":digest(raw)}
@@ -50,9 +54,8 @@ def verify(root,attachments):
         check(not db.execute("PRAGMA foreign_key_check").fetchall())
         check(db.execute("SELECT id FROM workspaces").fetchall()==[(manifest["id"],)])
         tables={r[0] for r in db.execute("SELECT name FROM sqlite_master WHERE type='table'")}
-        check(attachments==attachment_inventory(db))
+        check(attachments==checked_inventory(db))
         if "note_operations" in tables:
-            check(not db.execute("SELECT 1 FROM note_operations WHERE done=0 LIMIT 1").fetchone())
             check(all(uid in nodes for uid, in db.execute("SELECT DISTINCT node_id FROM note_operations")))
         if "resources" in tables:
             for node, expected, body in db.execute("SELECT node,digest,body FROM resources"):
@@ -86,9 +89,9 @@ def pack(root):
         snapshot=Path(scratch)/"snapshot.db"
         with closing(sqlite3.connect(dbfile.as_uri()+"?mode=ro", uri=True)) as original, closing(sqlite3.connect(snapshot)) as dest:
             original.backup(dest)
-            attachments=attachment_inventory(dest)
+            attachments=checked_inventory(dest)
         files[DB]=snapshot
-        check(len(files)<=10000 and sum(p.stat().st_size for p in files.values())<=LIMIT)
+        check(len(files.keys()-PACKAGE_FILES)<=FILE_LIMIT and sum(p.stat().st_size for p in files.values())<=LIMIT)
         with zipfile.ZipFile(output,"w",zipfile.ZIP_DEFLATED) as archive:
             sums={}
             for name,path in files.items():
@@ -111,7 +114,7 @@ def restore(raw,destination,current):
             (root/folder).mkdir(parents=True)
         entries=archive.infolist()
         names=[i.filename for i in entries]
-        check(len(entries)<=10001 and len({n.casefold() for n in names})==len(names) and
+        check(len(set(names)-PACKAGE_FILES)<=FILE_LIMIT and len({n.casefold() for n in names})==len(names) and
               sum(i.file_size for i in entries)<=LIMIT and all(n=="manifest.json" or allowed(n) for n in names))
         meta=json.loads(archive.read("manifest.json"))
         check(meta["format"]=="cognisphere.backup.v1" and set(meta["sha256"])==set(names)-{"manifest.json"} and {DB,META}<=set(names))
