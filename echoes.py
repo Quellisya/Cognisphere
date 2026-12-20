@@ -32,10 +32,11 @@ def units(db):
             if not item["passed"]:
                 continue
             criterion = task["criteria"][item["index"]]
-            uid = identity(task["scope"], **criterion)
+            body = task.get("body_id", "")
+            uid = identity(("body:"+body) if body else task["scope"], **criterion)
             passed = datetime.fromisoformat(item["at"])
             if uid not in result or passed < result[uid]["passed"]:
-                result[uid] = dict(id=uid, scope=task["scope"], **criterion,
+                result[uid] = dict(id=uid, body_id=body, scope=task["scope"], **criterion,
                                    question=item["question"], passed=passed, stage=0,
                                    due=passed + timedelta(days=INTERVALS[0]), minutes=2)
     db.execute(text("""CREATE TABLE IF NOT EXISTS echo_history (
@@ -48,7 +49,8 @@ def units(db):
     for unit in result.values():
         relation = unit["dimension"] == "关联"
         unit["target"] = f'航线 · {unit["scope"]} · {unit["standard"]}' if relation else unit["scope"]
-        unit["memory"] = failures.setdefault((unit["target"], unit["dimension"]), dict(days=set(), declined=False))
+        target = unit["target"] if relation else unit["body_id"] or unit["target"]
+        unit["memory"] = failures.setdefault((target, unit["dimension"]), dict(days=set(), declined=False))
     for uid, raw in db.execute(text("SELECT unit, evidence FROM echo_history ORDER BY seq")):
         if uid not in result:
             continue
@@ -141,7 +143,7 @@ def queue(db):
             level = 3 if len(memory["days"]) >= 2 else 2
         state = states.setdefault(unit["target"], dict(level=0, items=[]))
         state["level"] = max(state["level"], level)
-        state["items"].append(dict(id=unit["id"], dimension=unit["dimension"], risk=risk,
+        state["items"].append(dict(id=unit["id"], body_id=unit["body_id"], content=len(unit["standard"]), dimension=unit["dimension"], risk=risk,
                                    due=unit["due"] <= now, level=level))
         if unit["due"] > now:
             future.append(unit["due"])

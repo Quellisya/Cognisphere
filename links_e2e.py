@@ -46,6 +46,9 @@ with TemporaryDirectory(dir=Path.cwd()) as tmp, sync_playwright() as driver:
         for galaxy in galaxies:
             click("新建星系")
             page.get_by_role("dialog").get_by_label("名称").fill(galaxy)
+            if galaxy == "人工智能":
+                page.get_by_label("上级").select_option(label="数学")
+                page.get_by_label("形态").select_option(label="星团")
             click("保存")
         click("捕获想法")
         body = page.get_by_label("Markdown 原文")
@@ -58,6 +61,9 @@ with TemporaryDirectory(dir=Path.cwd()) as tmp, sync_playwright() as driver:
             expect(page.get_by_text("移除投影 · " + galaxy)).to_be_visible()
         click("关闭")
         page.reload()
+        # One child and one canonical note, even when projected into both galaxies.
+        expect(page.get_by_role("button", name="数学", exact=True)).to_have_attribute("title", "双星 · 结构 2 · 未核验")
+        expect(page.get_by_role("button", name="人工智能", exact=True)).to_have_attribute("title", "星团 · 结构 1 · 未核验")
         for galaxy in galaxies:
             page.get_by_label("按星系筛选").select_option(label=galaxy)
             click("线性代数")
@@ -126,7 +132,11 @@ with TemporaryDirectory(dir=Path.cwd()) as tmp, sync_playwright() as driver:
         for view, title in zip(["星图","知识树","关系网络","列表"], ["A","B","C","D"]):
             click(view)
             current = page.get_by_role("button", pressed=True, name="机器学习", exact=True)
-            current.click()
+            # A map note can sit behind the floating workspace panel.
+            if view == "星图":
+                current.press("Enter")
+            else:
+                current.click()
             body.fill("机器学习\n" + title)
             click("保存笔记")
             expect(page.get_by_text("已保存")).to_be_visible()

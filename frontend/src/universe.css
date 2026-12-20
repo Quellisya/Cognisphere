@@ -140,3 +140,8 @@ body { margin: 0 }
 .note-network .react-flow__node { background:#16233a; color:white; border-color:#6188af; pointer-events:auto }
 .note-network .react-flow__node button { pointer-events:auto; max-width:100%; margin:0 }
 .viewport:has(.celestial) { min-height: 55dvh }
+.celestial i { position:relative; border-radius:50%; margin:6px auto 9px }
+.celestial i b { position:absolute; inset:28% -30%; border:2px solid #ffe5ad; border-radius:50%; transform:rotate(-22deg) }
+.celestial .星云 { transform:rotate(-25deg) scale(1.65,.7); opacity:.85; outline:7px solid color-mix(in srgb,currentColor 20%,transparent) }
+.celestial .星团::after { content:""; position:absolute; inset:42%; border-radius:50%; background:white; box-shadow:-18px 9px,14px -16px,22px 7px,-9px -19px,5px 22px }
+.celestial .双星::after { content:""; position:absolute; inset:-5% -35% 45% 75%; border-radius:50%; background:radial-gradient(circle at 30% 30%,white,#ffc684,#733e28) }
