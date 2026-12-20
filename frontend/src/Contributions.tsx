@@ -1,3 +1,4 @@
+import { Weekly } from './Weekly'
 import { useEffect, useState } from 'react'
 
 type Due = {scope:string, dimension:string, cycle:string, prediction?:{trusted:boolean, independent:boolean}}
@@ -29,6 +30,7 @@ export function Contributions({bodies,token}:{bodies:Body[], token:string}) {
       .catch(() => report('贡献记录读取失败'))
   }, [])
   return <>
+    <Weekly entries={entries}/>
     <p>累计原始单位 · 未折算拓知值</p>
     {pending.map(item=><p key={item}>高可信自评 · 待核，预估比例未定，未入账 · {item}</p>)}
     {(['E','M','R','C'] as const).map(kind => {

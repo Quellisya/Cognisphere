@@ -39,7 +39,7 @@ def record(db, uid, **event):
                dict(id=uid, event=json.dumps(event)))
 
 
-def mastery(db, uid, task, history, at):
+def mastery(db, uid, task, history, at, objection=""):
     setup(db)
     subject = entity(db, task["scope"])
     scores = {h["index"]: h["score"] for h in history if h["passed"]}
@@ -56,13 +56,23 @@ def mastery(db, uid, task, history, at):
                           "成果:" + dimension, uid) for i in required]
         if fresh and any(outcomes):
             new.append(dimension)
-    if len(scores) != len(task["criteria"]):
+    original = next((e for e in events(db) if e.get("task", e["id"]) == uid), None)
+    if not original and len(scores) != len(task["criteria"]):
         return
     base = BASE[task["difficulty"]]
     quality = sum(scores.values()) / (4 * len(scores))
     if "迁移" in new and not claim(db, key(task["evidence"]), "迁移成果", uid):
         new.remove("迁移")
     growth = len(new) / len(dimensions)
+    if original:
+        growth = original["growth"]
+        quality = quality if len(scores) == len(task["criteria"]) else 0
+        if original["quality"] != quality:
+            record(db, str(uuid4()), **{**{k:v for k,v in original.items() if k != "id"}, "task": uid,
+                "quality": quality, "raw": base * quality * growth,
+                "correction": dict(original=original["id"], reason=objection or "补证通过",
+                                   approver="工作区用户", at=at)})
+        return
     record(db, uid, kind="M", name=task["scope"], detail=task["difficulty"],
            base=base, quality=quality, growth=growth, dimensions=new,
            raw=base * quality * growth, at=at)
@@ -70,8 +80,10 @@ def mastery(db, uid, task, history, at):
 
 def events(db):
     setup(db)
-    return [dict(id=uid, **json.loads(event)) for uid,event in db.execute(
+    rows = [dict(id=uid, **json.loads(event)) for uid,event in db.execute(
         text("SELECT id,event FROM contributions ORDER BY rowid DESC"))]
+    replaced = {e["correction"]["original"] for e in rows if "correction" in e}
+    return [e for e in rows if e["id"] not in replaced]
 
 
 def remember(db, bodies):

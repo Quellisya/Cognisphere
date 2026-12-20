@@ -10,7 +10,7 @@ from playwright.sync_api import sync_playwright, expect
 
 @contextmanager
 def service(root):
-    (root / "notes.py").write_text(Path("notes.py").read_text("utf8").replace("8765","8847"), encoding="utf8")
+    (root / "notes.py").write_text(Path("notes.py").read_text("utf8").replace("8765","8948"), encoding="utf8")
     script = root / "server.py"
     clock = """
 from datetime import datetime, timezone, timedelta
@@ -19,15 +19,16 @@ class Clock(datetime):
     def now(cls, tz=None):
         day = int((Path(__file__).parent / "day").read_text())
         return cls(2030, 1, 1, tzinfo=timezone.utc) + timedelta(days=day)
-verification.datetime = echoes.datetime = Clock
+verification.datetime = echoes.datetime = contributions.datetime = Clock
+if 'weekly' in globals(): weekly.datetime = Clock
 """
-    script.write_text(Path("server.py").read_text("utf8").replace("8765","8847").replace("Path(__file__).parent", "Path.cwd()").replace("app.mount(", clock + "app.mount("), encoding="utf8")
+    script.write_text(Path("server.py").read_text("utf8").replace("8765","8948").replace("Path(__file__).parent", "Path.cwd()").replace("app.mount(", clock + "app.mount("), encoding="utf8")
     process = subprocess.Popen([sys.executable, str(script)], env=dict(os.environ, PYTHONPATH=str(Path.cwd()) + os.pathsep + os.getenv("PYTHONPATH",""), COGNISPHERE_HOME=str(root)))
     try:
         for _ in range(60):
             assert process.poll() is None, "Local server failed"
             try:
-                page.goto("http://127.0.0.1:8847", wait_until="networkidle")
+                page.goto("http://127.0.0.1:8948", wait_until="networkidle")
                 break
             except Exception:
                 time.sleep(.1)
@@ -208,4 +209,27 @@ with TemporaryDirectory(dir=Path.cwd()) as tmp, sync_playwright() as driver:
         page.reload()
         page.get_by_role("button", name="认知核心").click()
         expect(page.get_by_role("dialog")).to_contain_text("复习 R · 0.50")
+        dialog = page.get_by_role("dialog")
+        expect(dialog).to_contain_text("累计拓知值 0.00")
+        expect(dialog).to_contain_text("H 0.88")
+        day.write_text("15")
+    with service(root):
+        page.get_by_role("button", name="认知核心").click()
+        expect(dialog).to_contain_text("有效周报 · 2")
+        expect(dialog).to_contain_text("静默期")
+        page.reload()
+        page.get_by_text("提交成果").click()
+        page.get_by_role("button", name="Shell Lab", exact=True).first.click()
+        page.locator("summary").filter(has_text="独立").last.click()
+        Provider.score = 1
+        page.get_by_label("申诉理由").last.fill("漏判错误")
+        page.get_by_label("补充证据").last.fill("没有给出终止条件")
+        page.get_by_text("提交复评").last.click()
+        expect(page.get_by_text("复评 v2", exact=False)).to_be_visible()
+        page.reload()
+        page.get_by_role("button", name="认知核心").click()
+        expect(dialog).to_contain_text("有效周报 · 2")
+        expect(dialog).to_contain_text("修订 2")
+        expect(dialog).to_contain_text("旧版 1")
+        expect(dialog).to_contain_text("掌握 M · 0.00")
         provider.shutdown()
