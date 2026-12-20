@@ -144,7 +144,7 @@ def queue(db):
             level = 3 if len(memory["days"]) >= 2 else 2
         state = states.setdefault(unit["target"], dict(level=0, items=[]))
         state["level"] = max(state["level"], level)
-        state["items"].append(dict(id=unit["id"], body_id=unit["body_id"], content=len(unit["standard"]), dimension=unit["dimension"], risk=risk,
+        state["items"].append(dict(id=unit["id"], body_id=unit["body_id"], scope=unit["scope"], content=len(unit["standard"]), dimension=unit["dimension"], risk=risk, result=unit.get("last", {}).get("result"),
                                    due=unit["due"] <= now, level=level))
         if unit["due"] > now:
             future.append(unit["due"])

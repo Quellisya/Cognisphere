@@ -127,7 +127,7 @@ export function Controls({token, bodies = [], related, core, workspacePath}: {co
         matches.length ? matches.map(space => (
           <button key={space} onClick={() => setPanel(space)}>{space}</button>
         )) : <p>没有匹配的空间，请尝试其他关键词。</p>
-      ) : panel === '记忆回响' && token ? <Echoes token={token}/> : panel === '认知核心' && token ? <Contributions workspacePath={workspacePath ?? ''} bodies={bodies} token={token}/> : <p>{descriptions[panel]}</p>}
+      ) : panel === '记忆回响' && token ? <Echoes token={token} bodies={bodies}/> : panel === '认知核心' && token ? <Contributions workspacePath={workspacePath ?? ''} bodies={bodies} token={token}/> : <p>{descriptions[panel]}</p>}
       <button ref={closeButton} onClick={close}>关闭</button>
     </aside>}
   </>
