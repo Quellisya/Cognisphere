@@ -13,7 +13,7 @@ type Structure = {links: Link[], aliases: Record<string,string>, revision:number
 type Note = { id?: string, expected_version?: string, source: string, body: string }
 const blank = { source: '', body: '' }
 
-export function Notes({token, bodies, sky, choose: chooseBody, related: lookup}: {choose:(b:Body)=>void, related: React.RefObject<(id:string) => string[]>, sky: HTMLDivElement | null, token: string, bodies: Body[]}) {
+export function Notes({token, bodies, sky, renderGrowth, choose: chooseBody, related: lookup}: {renderGrowth:(node:React.ReactNode)=>void, choose:(b:Body)=>void, related: React.RefObject<(id:string) => string[]>, sky: HTMLDivElement | null, token: string, bodies: Body[]}) {
   const galaxies = bodies.filter(body => body.kind === '星系')
   const [structure, update] = useState<Structure>({links:[], aliases:{}, revision:0, history:[]})
   const {links, aliases} = structure
@@ -86,8 +86,9 @@ export function Notes({token, bodies, sky, choose: chooseBody, related: lookup}:
   const [state, setState] = useState('')
   const [relation, setRelation] = useState('')
   useEffect(() => {
+    renderGrowth(<Growth bodies={bodies} choose={chooseBody} notes={notes} projected={projected}/>)
     lookup.current = id => notes.filter(n => projected(n.id,id)).map(n => title(n.id!))
-  }, [records, structure, lookup])
+  }, [records, structure, lookup, bodies, renderGrowth, chooseBody])
   const hasProjection = (note: Note) => galaxies.some(g => projected(note.id, g.id))
   const terms = natural ? (concepts ?? []).filter(group =>
     group.some(term => keyword.includes(term))).flat() : []
@@ -272,7 +273,6 @@ export function Notes({token, bodies, sky, choose: chooseBody, related: lookup}:
       </ReactFlow>
     </div>}
     <button onClick={() => open(blank)}>捕获想法</button>
-    {sky && createPortal(<Growth bodies={bodies} choose={chooseBody} notes={notes} projected={projected}/>, sky)}
     <Tasks bodies={bodies} token={token} logs={notes}/>
     {!!structure.history.length && <details>
       <summary>变更历史</summary>

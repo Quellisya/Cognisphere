@@ -15,6 +15,7 @@ export function App({ session }: { session?: Session }) {
   const [workspace, setWorkspace] = useState(session?.workspace)
   const [editing, setEditing] = useState(false)
   const [mode, setMode] = useState<'welcome' | 'personal' | 'demo'>(workspace ? 'personal' : 'welcome')
+  const [growth,setGrowth] = useState<React.ReactNode>()
   const [selected, setSelected] = useState<Body>()
   const [bodies, setBodies] = useState(session?.bodies ?? [])
   const importKey = 'galaxy-import:' + workspace?.path
@@ -65,11 +66,12 @@ export function App({ session }: { session?: Session }) {
         <div className="core" aria-hidden="true" />
         {!welcome && <span>认知核心</span>}
         {demo && <DemoPlanets low={low} pure={pure} />}
+        {!demo && !welcome && growth}
       </Camera>
       <section aria-live="polite">
         <h1>{welcome ? '开启你的知识宇宙' : demo ? '演示宇宙' : workspace?.name ?? '我的知识宇宙'}</h1>
         {!demo && workspace && <div>{workspace.path}</div>}
-        <>{workspace && session && !demo ? <Notes choose={setSelected} related={related} sky={sky} bodies={bodies} key={workspace.path} token={session.token}/> : <p>{welcome ? '本机使用，无需登录' : demo ? '示例节点不会写入你的宇宙' : '尚无知识节点'}</p>}</>
+        <>{workspace && session && !demo ? <Notes renderGrowth={setGrowth} choose={setSelected} related={related} sky={sky} bodies={bodies} key={workspace.path} token={session.token}/> : <p>{welcome ? '本机使用，无需登录' : demo ? '示例节点不会写入你的宇宙' : '尚无知识节点'}</p>}</>
         {!demo && workspace && session && <>
           {(['星系', '天体'] as const).map(kind => <button key={kind} onClick={() =>
             setSelected({kind, name:'', id:'', parent:'', x:kind === '星系' ? 25 : 75, y:50, color:'#88ccff'})

@@ -33,7 +33,7 @@ def units(db):
                 continue
             criterion = task["criteria"][item["index"]]
             body = task.get("body_id", "")
-            uid = identity(body or task["scope"], **criterion)
+            uid = identity(("body:"+body) if body else task["scope"], **criterion)
             passed = datetime.fromisoformat(item["at"])
             if uid not in result or passed < result[uid]["passed"]:
                 result[uid] = dict(id=uid, body_id=body, scope=task["scope"], **criterion,
@@ -49,7 +49,8 @@ def units(db):
     for unit in result.values():
         relation = unit["dimension"] == "关联"
         unit["target"] = f'航线 · {unit["scope"]} · {unit["standard"]}' if relation else unit["scope"]
-        unit["memory"] = failures.setdefault((unit["body_id"] or unit["target"], unit["dimension"]), dict(days=set(), declined=False))
+        target = unit["target"] if relation else unit["body_id"] or unit["target"]
+        unit["memory"] = failures.setdefault((target, unit["dimension"]), dict(days=set(), declined=False))
     for uid, raw in db.execute(text("SELECT unit, evidence FROM echo_history ORDER BY seq")):
         if uid not in result:
             continue
