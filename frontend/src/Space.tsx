@@ -46,7 +46,7 @@ function draw(layer: HTMLCanvasElement, near: boolean) {
   }
 }
 
-export function Space({reducedMotion}: {reducedMotion?:boolean}={}) {
+export function Space() {
   const far = useRef<HTMLCanvasElement>(null)
   const near = useRef<HTMLCanvasElement>(null)
   useEffect(() => {
@@ -54,7 +54,7 @@ export function Space({reducedMotion}: {reducedMotion?:boolean}={}) {
     const paint = () => layers.forEach((layer, i) => draw(layer, i === 1))
     const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)')
     function move(event: PointerEvent) {
-      if (reducedMotion ?? reduced?.matches) return
+      if (reduced?.matches) return
       layers.forEach((layer, i) => {
         const depth = i ? 36 : 10
         const x = (.5 - event.clientX / innerWidth) * depth
@@ -63,7 +63,6 @@ export function Space({reducedMotion}: {reducedMotion?:boolean}={}) {
       })
     }
     const reset = () => layers.forEach(layer => layer.style.transform = '')
-    reset()
     paint()
     window.addEventListener('resize', paint)
     window.addEventListener('pointermove', move)
@@ -73,7 +72,7 @@ export function Space({reducedMotion}: {reducedMotion?:boolean}={}) {
       window.removeEventListener('pointermove', move)
       reduced?.removeEventListener('change', reset)
     }
-  }, [reducedMotion])
+  }, [])
   return (
     <div className="space">
       <canvas ref={far} aria-hidden="true" />

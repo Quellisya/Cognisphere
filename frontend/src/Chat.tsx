@@ -1,5 +1,3 @@
-import { useText } from './Display'
-import { usePersonalization } from './Personalization'
 import { Maintenance } from "./Maintenance"
 import { Comparison, parseAnalogy, type Analogy } from './Analogy'
 import { Goals, extractGoal, type Goal } from './Goals'
@@ -10,17 +8,13 @@ import { useEffect, useState } from 'react'
 import './chat.css'
 
 export function Chat({token,path,commit,bodies=[],locate}: {locate:(body:Body)=>void,bodies?:Body[],token:string,path?:string,commit?:(added:Body[])=>Promise<void>}) {
-  const t=useText()
   const recordKey = 'galaxy-discussions:' + path
   const [records, save] = useState<Pick<Plan,'name'|'discussion'>[]>(() =>
     JSON.parse(localStorage.getItem(recordKey) || '[]'))
   const [goal, interview] = useState<Goal>()
   const [tree, setTree] = useState<Structure>()
   const [plan, preview] = useState<Plan>()
-  const [mode, choose] = useState(() => {
-    const saved = localStorage.getItem('ai-mode')
-    return saved && ['local','online','skip'].includes(saved) ? saved : ''
-  })
+  const [mode, choose] = useState(() => localStorage.getItem('ai-mode') ? 'skip' : '')
   const [endpoint, address] = useState(() => localStorage.getItem('ai-address') || 'http://127.0.0.1:11434/v1')
   const [model, select] = useState(() => localStorage.getItem('ai-model') || '')
   const [prompt, draft] = useState('')
@@ -30,7 +24,6 @@ export function Chat({token,path,commit,bodies=[],locate}: {locate:(body:Body)=>
   const [allowed, allow] = useState(false)
   const item = items.find(i => i.id === id)
   const service = mode === "local" ? endpoint : "online"
-  const personal = usePersonalization(path,service,model,prompt)
   useEffect(() => {
     allow(false)
     pick("")
@@ -63,9 +56,7 @@ export function Chat({token,path,commit,bodies=[],locate}: {locate:(body:Body)=>
       const response = await fetch('/api/chat', {
         method: 'POST',
         headers: {'Content-Type':'application/json', 'X-Session': token},
-        body: JSON.stringify({mode, endpoint,
-          model: test ? model : personal.resolve(analogy?'类比发现':longTerm?'目标提取':structure?'知识结构':galaxy?'星系规划':'对话'),
-          ...(!test && personal.context),
+        body: JSON.stringify({mode, endpoint, model,
           grant: !test && allowed && item ? {id, version:item.version, region:item.region, service} : undefined,
           prompt: test ? 'Reply OK' : analogy ?
             '发现输入概念的一条跨领域类比，不可视为等价。只输出 JSON {"target":"另一领域的概念，最多80字","shared":"共同机制","difference":"具体差异","limit":"类比失效条件"}。输入：'+prompt : longTerm ?
@@ -109,14 +100,13 @@ export function Chat({token,path,commit,bodies=[],locate}: {locate:(body:Body)=>
     } catch {
       show('连接失败，请检查服务和模型后重试')
     } finally {
-      personal.reset()
       allow(false)
       wait(false)
     }
   }
 
   return <>
-    {routes?.length === 0 && <p>{t('暂无类比航线')}</p>}
+    {routes?.length === 0 && <p>暂无类比航线</p>}
     {routes?.map(route => <section key={route.id}>
       <h3>类比航线 · {route.review?.passed?"已点亮":"待核验"}</h3>
       <Comparison route={route}/>
@@ -134,7 +124,7 @@ export function Chat({token,path,commit,bodies=[],locate}: {locate:(body:Body)=>
           try {
             const response = await fetch(routeUrl+"/"+route.id+"/verify",{
               method:"POST",headers:{"X-Workspace":encodeURIComponent(path||""),"Content-Type":"application/json","X-Session":token},
-              body:JSON.stringify({endpoint,model:personal.resolve("航线核验"),mechanism:drafts[route.id+"mechanism"],boundary:drafts[route.id+"boundary"]})
+              body:JSON.stringify({endpoint,model,mechanism:drafts[route.id+"mechanism"],boundary:drafts[route.id+"boundary"]})
             })
             if (!response.ok) throw Error()
             listRoutes(await response.json())
@@ -150,20 +140,19 @@ export function Chat({token,path,commit,bodies=[],locate}: {locate:(body:Body)=>
     <fieldset className="chat" disabled={busy}>
     {path && <Goals bodies={bodies} locate={locate} token={token} draft={goal} interview={interview}/>}
     {['local','online'].includes(mode) ? <>
-      <button onClick={() => {personal.reset(); choose(''); show('')}}>{t('切换服务')}</button>
+      <button onClick={() => {choose(''); show('')}}>切换服务</button>
       {mode === 'local'
-        ? <label>{t('服务地址')}<input value={endpoint} onChange={e => {personal.reset(); address(e.target.value); allow(false)}} /></label>
-        : <p>在线 API · 发送本次消息、回复偏好、所选记忆和授权片段。测试与对话可能产生费用，未配置单价时费用未知。</p>}
-      <label>{t('模型名称')}<input value={model} onChange={e => {select(e.target.value); show('')}} /></label>
-      <button disabled={!model.trim()} onClick={() => send(true)}>{t('测试连接')}</button>
-      {personal.panel}
+        ? <label>服务地址<input value={endpoint} onChange={e => {address(e.target.value); allow(false)}} /></label>
+        : <p>在线 API · 仅发送本次消息和授权片段。测试与对话可能产生费用，未配置单价时费用未知。</p>}
+      <label>模型名称<input value={model} onChange={e => {select(e.target.value); show('')}} /></label>
+      <button disabled={!model.trim()} onClick={() => send(true)}>测试连接</button>
       <div style={{whiteSpace:"pre-wrap"}}>{usage}</div>
       <output>{result}</output>
-      {!!items.length && <label>{t('附加资料')}<select value={id} onChange={e => {pick(e.target.value); allow(false)}}>
-        <option value="">{t('不附加')}</option>
+      {!!items.length && <label>附加资料<select value={id} onChange={e => {pick(e.target.value); allow(false)}}>
+        <option value="">不附加</option>
         {items.map(i => <option key={i.id} value={i.id}>{i.region} · {i.source || i.id}</option>)}
       </select></label>}
-      {item && (item.strict ? <p>{t('严格本地，禁止发送')}</p> : <>
+      {item && (item.strict ? <p>严格本地，禁止发送</p> : <>
         <p>{item.excerpt}</p>
         <label><input type="checkbox" checked={allowed} onChange={e => allow(e.target.checked)}/>
           本次授权将 {item.region} 中的上述片段发送到 {service}</label>
@@ -214,22 +203,22 @@ export function Chat({token,path,commit,bodies=[],locate}: {locate:(body:Body)=>
         <button onClick={()=>suggest(undefined)}>拒绝类比</button>
       </>}
       {path && !plan && !tree && !candidate && <button disabled={!model.trim() || !prompt.trim() || prompt.trim().length > 80 || (!!item && !allowed)}
-        onClick={() => send(false,false,false,false,true)}>{t('发现类比')}</button>}
-      {path && <Maintenance {...{path,token,mode,endpoint,model:personal.resolve("维护")}}/>}
-      <label>{t('消息')}<textarea value={prompt} onChange={e => draft(e.target.value)} /></label>
+        onClick={() => send(false,false,false,false,true)}>发现类比</button>}
+      {path && <Maintenance {...{path,token,mode,endpoint,model}}/>}
+      <label>消息<textarea value={prompt} onChange={e => draft(e.target.value)} /></label>
       {path && !plan && !tree && !goal && <button disabled={!model.trim() || !prompt.trim() || (!!item && !allowed)}
-        onClick={() => send(false,false,false,true)}>{t('讨论长期目标')}</button>}
+        onClick={() => send(false,false,false,true)}>讨论长期目标</button>}
       {path && !plan && !tree && !goal && <button disabled={!model.trim() || !prompt.trim() || (!!item && !allowed)}
-        onClick={() => send(false,false,true)}>{t('补齐结构')}</button>}
+        onClick={() => send(false,false,true)}>补齐结构</button>}
       {path && !plan && !tree && !goal && <button disabled={!model.trim() || !prompt.trim() || (!!item && !allowed)}
-        onClick={() => send(false,true)}>{t('讨论星系')}</button>}
-      <button disabled={!model.trim() || !prompt.trim() || (!!item && !allowed)} onClick={() => send(false)}>{t('发送')}</button>
+        onClick={() => send(false,true)}>讨论星系</button>}
+      <button disabled={!model.trim() || !prompt.trim() || (!!item && !allowed)} onClick={() => send(false)}>发送</button>
     </> : mode === 'skip'
-      ? <button onClick={() => choose('')}>{t('配置 AI')}</button>
-      : <>{t('AI 助手')}
-        <button onClick={() => choose('online')}>{t('在线 API')}</button>
-        <button onClick={() => choose('local')}>{t('本地兼容服务')}</button>
-        <button onClick={() => {localStorage.setItem('ai-mode', 'skip'); choose('skip')}}>{t('跳过')}</button>
+      ? <button onClick={() => choose('')}>配置 AI</button>
+      : <>AI 助手
+        <button onClick={() => choose('online')}>在线 API</button>
+        <button onClick={() => choose('local')}>本地兼容服务</button>
+        <button onClick={() => {localStorage.setItem('ai-mode', 'skip'); choose('skip')}}>跳过</button>
       </>}
   </fieldset></>
 }

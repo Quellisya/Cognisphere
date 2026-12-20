@@ -1,5 +1,5 @@
-import { chromium } from './checks/browser.mjs'
 import assert from 'node:assert/strict'
+import { chromium } from 'playwright-core'
 import { preview } from 'vite'
 const server = await preview({ preview: { host: '127.0.0.1', port: 5377 } })
 const browser = await chromium.launch({ channel: 'chrome' })

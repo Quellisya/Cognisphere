@@ -1,6 +1,3 @@
-import { DisplayContext, useDisplay, useText } from './Display'
-import { Sharing } from './Sharing'
-import { Backup } from './Backup'
 import { Planner } from './Planner'
 import { useRef } from 'react'
 import { Notes } from './Notes'
@@ -16,11 +13,9 @@ type Workspace = { name: string, path: string }
 type Session = { bodies?: Body[], token: string, workspace: Workspace | null }
 
 export function App({ session }: { session?: Session }) {
-  const {t,panel,reduced,parallaxOverride}=useDisplay()
   const [workspace, setWorkspace] = useState(session?.workspace)
   const [editing, setEditing] = useState(false)
   const [mode, setMode] = useState<'welcome' | 'personal' | 'demo'>(workspace ? 'personal' : 'welcome')
-  const [core, setCore] = useState<HTMLDivElement | null>(null)
   const [growth,setGrowth] = useState<React.ReactNode>()
   const [selected, setSelected] = useState<Body>()
   const [bodies, setBodies] = useState(session?.bodies ?? [])
@@ -61,38 +56,36 @@ export function App({ session }: { session?: Session }) {
   const welcome = mode === 'welcome'
 
   return (
-    <DisplayContext.Provider value={t}><main className="universe" data-pure={pure} data-reduced={reduced}>
-      {!(demo && low) && <Space reducedMotion={parallaxOverride}/>}
-      <header>知穹 <span>COGNISPHERE</span>{!pure && panel}</header>
+    <main className="universe" data-pure={pure}>
+      {!(demo && low) && <Space />}
+      <header>知穹 <span>COGNISPHERE</span></header>
       {demo && <div className="display-options">
-        <button onClick={() => setPure(!pure)}>{pure ? t('退出纯净模式') : t('纯净模式')}</button>
-        {!pure && <button aria-pressed={low} onClick={() => setLow(!low)}>{t('低性能模式')}</button>}
+        <button onClick={() => setPure(!pure)}>{pure ? '退出纯净模式' : '纯净模式'}</button>
+        {!pure && <button aria-pressed={low} onClick={() => setLow(!low)}>低性能模式</button>}
       </div>}
       <Camera key={'camera-' + mode} enabled={!welcome}>
         {!demo && !welcome && <div ref={setSky} />}
-        {!demo && workspace ? <div ref={setCore} className="core personal-core" /> : <div className="core" aria-hidden="true" />}
-        {!welcome && <span>{t('认知核心')}</span>}
-        {demo && <DemoPlanets low={low || reduced} pure={pure} />}
+        <div className="core" aria-hidden="true" />
+        {!welcome && <span>认知核心</span>}
+        {demo && <DemoPlanets low={low} pure={pure} />}
         {!demo && !welcome && growth}
       </Camera>
       <section className={workspace && !demo ? "workspace-tools" : undefined} aria-live="polite">
-        <h1>{welcome ? t('开启你的知识宇宙') : demo ? t('演示宇宙') : workspace?.name ?? t('我的知识宇宙')}</h1>
-        {!demo && session && <Backup token={session.token} active={!!workspace}/>}
+        <h1>{welcome ? '开启你的知识宇宙' : demo ? '演示宇宙' : workspace?.name ?? '我的知识宇宙'}</h1>
         {!demo && workspace && <div>{workspace.path}</div>}
         {workspace && session && !demo && <Planner key={workspace.path} token={session.token}/>}
-        <>{workspace && session && !demo ? <Notes renderGrowth={setGrowth} choose={setSelected} related={related} sky={sky} bodies={bodies} key={workspace.path} token={session.token}/> : <p>{welcome ? t('本机使用，无需登录') : demo ? t('示例节点不会写入你的宇宙') : t('尚无知识节点')}</p>}</>
+        <>{workspace && session && !demo ? <Notes renderGrowth={setGrowth} choose={setSelected} related={related} sky={sky} bodies={bodies} key={workspace.path} token={session.token}/> : <p>{welcome ? '本机使用，无需登录' : demo ? '示例节点不会写入你的宇宙' : '尚无知识节点'}</p>}</>
         {!demo && workspace && session && <>
           {(['星系', '天体'] as const).map(kind => <button key={kind} onClick={() =>
             setSelected({kind, name:'', id:'', parent:'', x:kind === '星系' ? 25 : 75, y:50, color:'#88ccff'})
-          }>{t('新建'+kind)}</button>)}
-          {!!bodies.length && <select aria-label={t('编辑星图')} value="" onChange={event =>
+          }>新建{kind}</button>)}
+          {!!bodies.length && <select aria-label="编辑星图" value="" onChange={event =>
             setSelected(bodies.find(item => item.id === event.target.value))}>
-            <option value="">{t('编辑星图')}</option>
+            <option value="">编辑星图</option>
             {bodies.map(item => <option key={item.id} value={item.id}>{item.kind} · {item.name}</option>)}
           </select>}
-          <Sharing key={workspace.path} path={workspace.path} token={session.token} bodies={bodies}/>
           {lastImport && JSON.stringify(bodies.slice(-JSON.parse(lastImport).length)) === lastImport &&
-            <button onClick={() => changeGalaxy([]).catch(() => fail('撤销失败'))}>{t('撤销星系导入')}</button>}
+            <button onClick={() => changeGalaxy([]).catch(() => fail('撤销失败'))}>撤销星系导入</button>}
           {error}
           {selected && <BodyEditor body={selected} bodies={bodies} close={() => setSelected(undefined)}
             save={async next => {
@@ -111,22 +104,21 @@ export function App({ session }: { session?: Session }) {
               setMode('personal')
               setEditing(false)
             }} />
-          : <button onClick={() => setEditing(true)}>{t('创建工作区')}</button>)}
-        {welcome && !session && <button onClick={() => setMode('personal')}>{t('进入空白宇宙')}</button>}
+          : <button onClick={() => setEditing(true)}>创建工作区</button>)}
+        {welcome && !session && <button onClick={() => setMode('personal')}>进入空白宇宙</button>}
         <button onClick={() => setMode(demo ? session && !workspace ? 'welcome' : 'personal' : 'demo')}>
-          {demo ? t('退出演示') : t('体验演示宇宙')}
+          {demo ? '退出演示' : '体验演示宇宙'}
         </button>
         {!demo && session && <Chat locate={setSelected} bodies={bodies} key={workspace?.path} token={session.token} path={workspace?.path} commit={changeGalaxy} />}
       </section>
-      {!welcome && <Controls core={core} workspacePath={workspace?.path} token={!demo && workspace ? session?.token : undefined} bodies={demo ? [] : bodies} related={id => related.current(id)} key={workspace?.path + mode} />}
-    </main></DisplayContext.Provider>
+      {!welcome && <Controls token={!demo && workspace ? session?.token : undefined} bodies={demo ? [] : bodies} related={id => related.current(id)} key={workspace?.path + mode} />}
+    </main>
   )
 }
 
 function CreateWorkspace({token, enter, cancel}: {
   token: string, enter: (workspace: Workspace) => void, cancel: () => void
 }) {
-  const t=useText()
   const [busy, setBusy] = useState(false)
   const [failed, setFailed] = useState(false)
   return <form onSubmit={async event => {
@@ -148,11 +140,11 @@ function CreateWorkspace({token, enter, cancel}: {
       setBusy(false)
     }
   }}>
-    <label>{t('主宇宙名称')}<input required name="name" maxLength={80} /></label>
-    <label>{t('本地目录')}<input required name="path" placeholder={t('新目录或空目录的绝对路径')} /></label>
-    <button disabled={busy}>{t('创建并进入')}</button>
-    <button disabled={busy} type="button" onClick={cancel}>{t('取消')}</button>
-    {failed && <p role="alert">{t('无法创建工作区，请检查名称、本机服务及目录是否为空且可写。')}</p>}
+    <label>主宇宙名称<input required name="name" maxLength={80} /></label>
+    <label>本地目录<input required name="path" placeholder="新目录或空目录的绝对路径" /></label>
+    <button disabled={busy}>创建并进入</button>
+    <button disabled={busy} type="button" onClick={cancel}>取消</button>
+    {failed && <p role="alert">无法创建工作区，请检查名称、本机服务及目录是否为空且可写。</p>}
   </form>
 }
 

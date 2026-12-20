@@ -1,10 +1,8 @@
 import { useEffect, useState } from 'react'
 
-import { ExternalResources } from './ExternalResources'
-
 type Resource = {source:string, body:string, duplicate?:string}
 
-export function Resources({node,token,context}:{node:string,token:string,context:string}) {
+export function Resources({node,token}:{node:string,token:string}) {
   const [items,list] = useState<Resource[]>([])
   const [preview,show] = useState<Resource>()
   const [file,choose] = useState<File>()
@@ -76,7 +74,6 @@ export function Resources({node,token,context}:{node:string,token:string,context
       <pre style={{maxHeight:200,overflow:"auto",whiteSpace:"pre-wrap"}}>{preview.body}</pre>
       <button onClick={()=>load(file,true)}>关联资料</button>
     </>}
-    <ExternalResources context={context} save={file=>load(file,true)}/> 
     {items.map((item,index)=><details key={index}><summary>{item.source}</summary><pre style={{maxHeight:200,overflow:"auto",whiteSpace:"pre-wrap"}}>{item.body}</pre></details>)}
   </fieldset>
 }

@@ -1,6 +1,7 @@
-import { chromium } from './browser.mjs'
 // Run npm run build, install playwright-core and run node checks/planets.mjs.
 import assert from 'node:assert/strict'
+import { createRequire } from 'node:module'
+const { chromium } = createRequire(import.meta.url)('playwright-core')
 import { preview } from 'vite'
 
 const server = await preview({ preview: { host: '127.0.0.1' } })
@@ -9,12 +10,10 @@ try {
   try {
     const page = await browser.newPage({ viewport: { width: 960, height: 620 }, reducedMotion: 'reduce' })
     const sky = page.locator('.planets')
-    async function openDemo(expectCanvas = false) {
+    async function openDemo() {
       await page.goto(server.resolvedUrls.local[0])
       await page.getByText('体验演示宇宙').click()
-      await sky.waitFor()
-      if (expectCanvas) await sky.locator('canvas').waitFor()
-      else assert.equal(await sky.locator('canvas').count(), 0, 'reduced motion uses the static scene')
+      await sky.locator('canvas').waitFor()
       await page.waitForTimeout(1000)
     }
     await openDemo()

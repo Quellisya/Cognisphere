@@ -74,7 +74,7 @@ def mastery(db, uid, task, history, at, objection=""):
                             correction=correction)
             record(db, str(uuid4()), **original)
         return
-    record(db, uid, kind="M", body_id=task.get("body_id"), name=task["scope"], detail=task["difficulty"],
+    record(db, uid, kind="M", name=task["scope"], detail=task["difficulty"],
            base=base, quality=quality, growth=growth, dimensions=new,
            raw=base * quality * growth, at=at)
 
@@ -142,7 +142,7 @@ def discover(db, request):
         raise HTTPException(409, "首次发现的独立成员不足三个")
     base = 2 if members else .15
     quality = 1 if review.supported else .5
-    record(db, uid, kind="E", body_id=node["id"], name=node["name"], detail=detail + " · " + request.explanation,
+    record(db, uid, kind="E", name=node["name"], detail=detail + " · " + request.explanation,
            base=base, quality=quality, raw=base*quality, at=datetime.now(timezone.utc).isoformat())
     return events(db)
 
@@ -164,7 +164,7 @@ def retention(db, unit, event):
         reason += " · 衰退恢复"
     detail = (f'{unit["dimension"]} · {unit["standard"]} · {reason} · 计划 {interval} 天'
               f' · 周期编号 {cycle} · {event["answer"]} · {event["reason"]}')
-    record(db, cycle, kind="R", body_id=unit.get("body_id"), name=unit["scope"], detail=detail, base=base,
+    record(db, cycle, kind="R", name=unit["scope"], detail=detail, base=base,
            raw=base, at=event["at"], cycle=cycle, unit=unit["id"])
 
 

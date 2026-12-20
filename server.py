@@ -1,4 +1,3 @@
-import chronicle
 import weekly
 import papers
 import verification
@@ -150,15 +149,6 @@ class Body(BaseModel):
     color: Literal["#88ccff", "#ffbb55", "#de99ff"]
 
 
-def persist_sky(db, bodies):
-    db.execute(text("CREATE TABLE IF NOT EXISTS sky (id INTEGER PRIMARY KEY, data TEXT NOT NULL)"))
-    old = json.loads(db.scalar(text("SELECT data FROM sky WHERE id=1")) or "[]")
-    chronicle.capture(db,"sky",old,[body.model_dump() for body in bodies])
-    contributions.remember(db, bodies)
-    db.execute(text("INSERT OR REPLACE INTO sky VALUES (1,:data)"),
-               {"data": json.dumps([body.model_dump() for body in bodies])})
-
-
 @app.put("/api/bodies")
 def save_bodies(path: str, bodies: list[Body], origin: str = Header(), x_session: str = Header()):
     if origin != "http://127.0.0.1:8765" or not secrets.compare_digest(x_session, token):
@@ -179,7 +169,10 @@ def save_bodies(path: str, bodies: list[Body], origin: str = Header(), x_session
             node = parents[node]
         checked.update(chain)
     with database(root).begin() as db:
-        persist_sky(db, bodies)
+        db.execute(text("CREATE TABLE IF NOT EXISTS sky (id INTEGER PRIMARY KEY, data TEXT NOT NULL)"))
+        contributions.remember(db, bodies)
+        db.execute(text("INSERT OR REPLACE INTO sky VALUES (1,:data)"),
+                   {"data": json.dumps([body.model_dump() for body in bodies])})
     return bodies
 
 
@@ -220,9 +213,6 @@ def checked_structure(db, revision):
 
 
 def record(db, before, label, aliases):
-    chronicle.capture(db, "link", before["links"], links(db))
-    chronicle.capture(db, "alias", [dict(id=k,target=v) for k,v in before["aliases"].items()],
-                      [dict(id=k,target=v) for k,v in aliases.items()])
     previous = json.dumps({key: before[key] for key in ("links", "aliases")})
     db.execute(text("INSERT INTO structure_history(label,aliases,previous) VALUES (:label,:aliases,:previous)"),
                dict(label=label, aliases=json.dumps(aliases), previous=previous))
@@ -370,7 +360,6 @@ def goals(db=Depends(goal_database)):
 class PlannedTask(BaseModel):
     title: str = Field(min_length=1, max_length=200)
     goal: str
-    shared: list[str] = Field(default_factory=list, max_length=128)
     day: date
     minutes: int = Field(ge=1, le=1440)
     done: bool = False
@@ -399,7 +388,7 @@ def read_plan(db=Depends(planner_database)):
 def write_plan(plan: Planner, db=Depends(planner_database)):
     if read_plan(db).version != plan.version:
         raise HTTPException(409)
-    if {gid for task in plan.tasks for gid in [task.goal, *task.shared]} - {goal["id"] for goal in goals(db)}:
+    if {task.goal for task in plan.tasks} - {goal["id"] for goal in goals(db)}:
         raise HTTPException(422)
     plan.version += 1
     db.execute(text("INSERT OR REPLACE INTO planner VALUES (1,:snapshot)"),
@@ -526,26 +515,6 @@ def confirm_connection(data: contributions.Connection, db=Depends(task_database)
     return contributions.connect(db, data, notes.scan(root / "knowledge"))
 
 
-@app.get("/api/v1/chronicle")
-def timeline(db=Depends(task_database)):
-    return chronicle.changes(db)
-
-@app.get("/api/v1/weekly/{week}/{revision}/{fmt}")
-def export_report(week: date, revision: int, fmt: Literal["json","csv","md"], preview: bool=False, db=Depends(task_database)):
-    from fastapi.responses import Response
-    snapshot = None
-    if db.dialect.has_table(db, "weekly_reports"):
-        snapshot = db.scalar(text("SELECT snapshot FROM weekly_reports WHERE week=:week AND revision=:revision"),
-                             dict(week=week.isoformat(),revision=revision))
-    if not snapshot:
-        raise HTTPException(404, "Settled revision not found")
-    content = chronicle.export_revision(json.loads(snapshot),fmt)
-    if preview:
-        return {"content":content}
-    return Response(content,
-                    media_type={"json":"application/json","csv":"text/csv","md":"text/markdown"}[fmt],
-                    headers={"Content-Disposition": f'attachment; filename="weekly-{week}-r{revision}.{fmt}"'})
-
 @app.get("/api/v1/weekly")
 def reports(zone: str, db=Depends(task_database)):
     try:
@@ -559,7 +528,7 @@ def contribution_history(db=Depends(task_database)):
     return contributions.events(db)
 
 
-app.include_router(notes.routes(lambda: Path(json.loads(current.read_text("utf8"))["path"]), database, authorize, checked_structure))
+app.include_router(notes.routes(lambda: Path(json.loads(current.read_text("utf8"))["path"]), database, token, checked_structure))
 @app.post("/api/v1/echoes/{uid}/prediction", dependencies=[Depends(authorize)])
 def predict_review(uid: str, turn: echoes.Prediction, db=Depends(task_database)):
     return echoes.predict(db, uid, turn)
@@ -655,14 +624,8 @@ def submit_review(uid: str, turn: echoes.Review, db=Depends(task_database)):
     return echoes.review(db, uid, turn)
 
 
-import public_sharing
-app.include_router(public_sharing.router(current, database, authorize, lambda db, rows: persist_sky(db, [Body.model_validate(row) for row in rows])))
-
 import maintenance
 app.include_router(maintenance.routes(current, database, authorize))
-
-import portable
-app.include_router(portable.routes(current, authorize))
 
 app.mount("/", StaticFiles(directory=Path(__file__).parent / "frontend/dist", html=True))
 
