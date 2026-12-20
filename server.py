@@ -150,6 +150,15 @@ class Body(BaseModel):
     color: Literal["#88ccff", "#ffbb55", "#de99ff"]
 
 
+def persist_sky(db, bodies):
+    db.execute(text("CREATE TABLE IF NOT EXISTS sky (id INTEGER PRIMARY KEY, data TEXT NOT NULL)"))
+    old = json.loads(db.scalar(text("SELECT data FROM sky WHERE id=1")) or "[]")
+    chronicle.capture(db,"sky",old,[body.model_dump() for body in bodies])
+    contributions.remember(db, bodies)
+    db.execute(text("INSERT OR REPLACE INTO sky VALUES (1,:data)"),
+               {"data": json.dumps([body.model_dump() for body in bodies])})
+
+
 @app.put("/api/bodies")
 def save_bodies(path: str, bodies: list[Body], origin: str = Header(), x_session: str = Header()):
     if origin != "http://127.0.0.1:8765" or not secrets.compare_digest(x_session, token):
@@ -170,12 +179,7 @@ def save_bodies(path: str, bodies: list[Body], origin: str = Header(), x_session
             node = parents[node]
         checked.update(chain)
     with database(root).begin() as db:
-        db.execute(text("CREATE TABLE IF NOT EXISTS sky (id INTEGER PRIMARY KEY, data TEXT NOT NULL)"))
-        old = json.loads(db.scalar(text("SELECT data FROM sky WHERE id=1")) or "[]")
-        chronicle.capture(db,"sky",old,[body.model_dump() for body in bodies])
-        contributions.remember(db, bodies)
-        db.execute(text("INSERT OR REPLACE INTO sky VALUES (1,:data)"),
-                   {"data": json.dumps([body.model_dump() for body in bodies])})
+        persist_sky(db, bodies)
     return bodies
 
 
@@ -650,6 +654,9 @@ def verify_route(uid: str, answer: verification.Explanation, db=Depends(analogy_
 def submit_review(uid: str, turn: echoes.Review, db=Depends(task_database)):
     return echoes.review(db, uid, turn)
 
+
+import public_sharing
+app.include_router(public_sharing.router(current, database, authorize, lambda db, rows: persist_sky(db, [Body.model_validate(row) for row in rows])))
 
 import maintenance
 app.include_router(maintenance.routes(current, database, authorize))

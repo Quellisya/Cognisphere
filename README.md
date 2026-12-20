@@ -17,3 +17,5 @@
 在 frontend 运行 npm run build，回到仓库根目录运行 python credit_e2e.py（需本机 Chrome 与 Playwright）。测试使用临时工作区和本地模拟模型，端口 8944。已验证两页重复交卷后，15 项到期中 8 项独立满分匹配，另有一道重复题和一道提前练习，剩余 7 项到期、9 项未来复习。随后独立通过同一范围、维度和标准的实践，再抵扣 1 项。
 
 模拟卷按出题时模型标注的标准匹配。缺少标注或未获满分的答题不抵扣。提前加练保留原定日期，抵扣后沿用常规间隔。
+
+[本地启动、离线部署及素材声明 / Local installation and notices](docs/development/local-release.md)

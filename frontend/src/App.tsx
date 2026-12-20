@@ -1,3 +1,4 @@
+import { Sharing } from './Sharing'
 import { Backup } from './Backup'
 import { DisplayContext, useDisplay, useText } from './Display'
 import { Planner } from './Planner'
@@ -89,6 +90,7 @@ export function App({ session }: { session?: Session }) {
             <option value="">{t('编辑星图')}</option>
             {bodies.map(item => <option key={item.id} value={item.id}>{item.kind} · {item.name}</option>)}
           </select>}
+          <Sharing key={workspace.path} path={workspace.path} token={session.token} bodies={bodies}/>
           {lastImport && JSON.stringify(bodies.slice(-JSON.parse(lastImport).length)) === lastImport &&
             <button onClick={() => changeGalaxy([]).catch(() => fail('撤销失败'))}>{t('撤销星系导入')}</button>}
           {error}
