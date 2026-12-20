@@ -1,0 +1,348 @@
+import { Growth } from './Growth'
+import { Resources } from './Resources'
+import { createPortal } from 'react-dom'
+import { ReactFlow, MarkerType, Controls } from '@xyflow/react'
+import '@xyflow/react/dist/style.css'
+import { Tasks } from './Tasks'
+import { useEffect, useRef, useState } from 'react'
+
+import type { Body } from './BodyEditor'
+
+type Link = { id: string, node: string, target: string, kind: string }
+type Structure = {links: Link[], aliases: Record<string,string>, revision:number, history:{label:string}[]}
+type Note = { id?: string, expected_version?: string, source: string, body: string }
+const blank = { source: '', body: '' }
+
+export function Notes({token, bodies, sky, renderGrowth, choose: chooseBody, related: lookup}: {renderGrowth:(node:React.ReactNode)=>void, choose:(b:Body)=>void, related: React.RefObject<(id:string) => string[]>, sky: HTMLDivElement | null, token: string, bodies: Body[]}) {
+  const galaxies = bodies.filter(body => body.kind === '星系')
+  const [structure, update] = useState<Structure>({links:[], aliases:{}, revision:0, history:[]})
+  const {links, aliases} = structure
+  const [preview, show] = useState('')
+  const [records, list] = useState<Note[]>([])
+  const notes = records.filter(n => !aliases[n.id!])
+  const title = (id:string) => records.find(n => n.id === id)?.body.split('\n')[0] ?? galaxies.find(g => g.id === id)?.name ?? id
+  const [filter, setFilter] = useState('')
+  const active = galaxies.find(g => g.id === filter)
+
+  const [view, switchTo] = useState('列表')
+  const [selected, select] = useState<string>()
+  const [page, paginate] = useState(0)
+  const dialog = useRef<HTMLDialogElement>(null)
+
+  const [draft, edit] = useState<Note>(blank)
+  const [status, report] = useState('')
+  const [disk, compare] = useState<Note>()
+  const [busy, saving] = useState(false)
+  useEffect(() => {
+    fetch('/api/v1/structure').then(async response => {
+      if (!response.ok) throw Error()
+      update(await response.json())
+    }).catch(() => report('无法读取关联'))
+    fetch('/api/v1/notes').then(async response => {
+      if (!response.ok) throw Error()
+      list(await response.json())
+    }).catch(() => report('无法读取笔记，请检查文件'))
+  }, [])
+
+  async function conflict(response: Response) {
+    if (response.status !== 409) return false
+    const {detail} = await response.json()
+    report('无法提交，结构已变化，请刷新。' + (detail?.changes?.join('、') ?? ''))
+    return true
+  }
+
+  async function change(target: string, kind: string, remove = false) {
+    saving(true)
+    try {
+      const response = await fetch('/api/v1/links?remove=' + remove, {
+        method: 'PUT', body: JSON.stringify({node:draft.id, target, kind}),
+        headers: {'Content-Type':'application/json', 'X-Session':token,'X-Revision':String(structure.revision)}
+      })
+      if (await conflict(response)) return
+      if (!response.ok) throw Error()
+      update(await response.json())
+      report('关联已更新')
+    } catch {
+      report('无法更新关联，请刷新重试')
+    } finally {
+      saving(false)
+    }
+  }
+
+  const projected = (node: string | undefined, target: string) =>
+    links.some(link => link.node === node && link.kind === '投影' && link.target === target)
+  const [query, search] = useState('')
+  const [natural, enable] = useState(false)
+  const [concepts, index] = useState<string[][] | null>([])
+  useEffect(() => {
+    if (!natural) return
+    fetch('/concepts.json').then(r => r.json()).then(data => {
+      if (!Array.isArray(data) || !data.every(group => Array.isArray(group) &&
+        group.every(word => typeof word === 'string' && word.trim()))) throw Error()
+      index(data)
+    }).catch(() => index(null))
+  }, [natural])
+  const keyword = query.trim().toLowerCase()
+  const [state, setState] = useState('')
+  const [relation, setRelation] = useState('')
+  useEffect(() => {
+    renderGrowth(<Growth bodies={bodies} choose={chooseBody} notes={notes} projected={projected}/>)
+    lookup.current = id => notes.filter(n => projected(n.id,id)).map(n => title(n.id!))
+  }, [records, structure, lookup, bodies, renderGrowth, chooseBody])
+  const hasProjection = (note: Note) => galaxies.some(g => projected(note.id, g.id))
+  const terms = natural ? (concepts ?? []).filter(group =>
+    group.some(term => keyword.includes(term))).flat() : []
+  const direct = new Set<string>()
+  if (keyword) {
+    for (const note of records) {
+      const text = note.body.toLowerCase()
+      const fuzzy = natural && concepts && keyword.length > 3 &&
+        [...keyword].some((_, i) => i + 3 <= keyword.length && text.includes(keyword.slice(i, i + 3)))
+      if (text.includes(keyword) || terms.some(term => text.includes(term)) || fuzzy)
+        direct.add(aliases[note.id!] ?? note.id!)
+    }
+  }
+  const related = new Set<string>()
+  if (natural && keyword) {
+    for (const {node, target} of links) {
+      if (direct.has(node)) related.add(target)
+      if (direct.has(target)) related.add(node)
+    }
+  }
+  const visible = notes.filter(note => (!active || projected(note.id, active.id))
+    && (!state || hasProjection(note) === (state === '已投影'))
+    && (!relation || links.some(link => link.kind === relation &&
+      (link.node === note.id || link.target === note.id)))
+    && (!keyword || direct.has(note.id!) || related.has(note.id!)))
+    .sort((a,b) => Number(direct.has(b.id!)) - Number(direct.has(a.id!)))
+  const matches = keyword && !state && !relation ? bodies.filter(item =>
+    (!active || item.parent === active.id || item.id === active.id)
+    && item.name.toLowerCase().includes(keyword)) : []
+  const options = galaxies.map(g => <option key={g.id} value={g.id}>{g.name}</option>)
+
+  async function commit(action: "merge" | "undo") {
+    saving(true)
+    try {
+      const response = await fetch('/api/v1/' + action, {
+        method:'POST', body:JSON.stringify({node:draft.id,target:preview}),
+        headers:{'Content-Type':'application/json','X-Session':token,'X-Revision':String(structure.revision)}
+      })
+      if (await conflict(response)) return
+      if (!response.ok) throw Error()
+      update(await response.json())
+      dialog.current?.close()
+    } catch {
+      report('无法变更结构，请刷新重试')
+    } finally {
+      saving(false)
+    }
+  }
+
+  function open(note: Note) {
+    show('')
+    compare(undefined)
+    select(note.id)
+    edit(note)
+    report('')
+    dialog.current?.showModal()
+  }
+
+  async function save() {
+    saving(true)
+    try {
+      const response = await fetch('/api/v1/capture', {
+        method: 'POST', body: JSON.stringify(draft),
+        headers: {'Content-Type':'application/json', 'X-Session':token, 'Idempotency-Key':crypto.randomUUID(),'X-Revision':String(structure.revision)}
+      })
+      if (response.status === 409) {
+        const {current, changes} = (await response.json()).detail
+        if (changes) {
+          report('结构已变化，草稿尚未保存。' + changes.join('、'))
+          return
+        }
+        if (current) {
+          compare(current)
+          return
+        }
+      }
+      if (!response.ok) throw Error()
+      compare(undefined)
+      const saved: Note = await response.json()
+      list([saved, ...records.filter(n => n.id !== saved.id)])
+      select(saved.id)
+      paginate(0)
+      edit(saved)
+      report('已保存')
+    } catch {
+      report('无法保存，请检查笔记文件')
+    } finally {
+      saving(false)
+    }
+  }
+
+  const [destination, choose] = useState('')
+  const [batch, reveal] = useState(false)
+  const galaxy = galaxies.find(g => g.id === destination)
+  const [sort, order] = useState('默认顺序')
+  if (sort !== '默认顺序') {
+    visible.sort((a,b) => title(a.id!).localeCompare(title(b.id!), 'zh-CN'))
+    if (sort === '标题降序') visible.reverse()
+  }
+  useEffect(() => paginate(0), [query, relation, state, filter])
+  const start = Math.min(page, Math.max(0, Math.ceil(visible.length/30)-1)) * 30
+  const local = visible.slice(start, start + 30)
+  const button = (note: Note) => <button key={note.id} aria-pressed={selected === note.id}
+    onClick={() => open(note)}>      {natural && keyword && <small aria-hidden="true">{direct.has(note.id!) ? '匹配' : '关联'} · {note.source || '本地笔记'}<br/></small>}{note.body.trim().split('\n')[0].slice(0,36)}</button>
+  const tree = view === '知识树'
+  const ids = new Set(local.map(n => n.id))
+  const relations = tree ? local.flatMap(note => {
+    const parents = galaxies.filter(g => (!active || active === g) && projected(note.id, g.id))
+    return (parents.length ? parents.map(g => g.id) : ['未归属']).map(source =>
+      ({source, target: note.id!, label:'投影'}))
+  }) : links.filter(l => l.kind !== '投影' && ids.has(l.node) && ids.has(l.target))
+    .map(l => ({source:l.node, target:l.target, label:l.kind}))
+  const roots = tree ? Array.from(new Set(relations.map(r => r.source))) : []
+  const nodes = [
+    ...roots.map((id, i) => ({id, type:'input', data:{label:galaxies.find(g => g.id === id)?.name ?? id},
+      position:{x:i*190, y:0}})),
+    ...local.map((note,i) => ({id:note.id!, type:tree ? 'output' : 'default',
+      data:{label:button(note)}, position:{x:(i%5)*190, y:160*(1+Math.floor(i/5))}}))
+  ]
+  return <>
+    <p>{notes.length ? notes.length + ' 条笔记' : '尚无知识节点'}</p>
+    <input type="search" aria-label="搜索知识" placeholder="关键词或别名" value={query} onChange={e => search(e.target.value)}/>
+    <label><input type="checkbox" checked={natural} onChange={e => enable(e.target.checked)}/>自然语言检索</label>
+    {natural && !concepts && <p>概念索引不可用，仍可关键词检索</p>}
+    {!!galaxies.length && <select aria-label="按星系筛选" value={active?.id ?? ''}
+      onChange={e => {paginate(0); setFilter(e.target.value)}}>
+      <option value="">全部星系</option>{options}
+    </select>}
+    <select aria-label="整理状态" value={state} onChange={e => setState(e.target.value)}>
+      <option value="">全部状态</option><option>已投影</option><option>未投影</option>
+    </select>
+    <select aria-label="按关系筛选" value={relation} onChange={e => setRelation(e.target.value)}>
+      <option value="">全部关系</option><option>依赖</option><option>应用</option><option>对比</option>
+    </select>
+    {(query || state || relation || active) && <>
+      {!visible.length && !matches.length && <p>没有匹配结果</p>}
+      <button onClick={() => { search(''); setState(''); setRelation(''); setFilter('') }}>清除筛选</button>
+    </>}
+    {matches.map(item => <button data-locate key={item.id} onClick={() =>
+      document.getElementById('body-' + item.id)?.focus({preventScroll:true})}>定位 · {item.name}</button>)}
+    <nav aria-label="知识视图">
+      {['星图','知识树','关系网络','列表'].map(name =>
+        <button key={name} aria-pressed={view === name} onClick={() => {
+          if (name === '星图') sky?.dispatchEvent(new Event('overview', {bubbles:true}))
+          switchTo(name)
+        }}>{name}</button>)}
+    </nav>
+    {visible.length > 30 && <div>
+      <button disabled={!page} onClick={() => paginate(page-1)}>上一页</button>
+      {start+1}–{start+local.length} / {visible.length}
+      <button disabled={start+30 >= visible.length} onClick={() => paginate(page+1)}>下一页</button>
+    </div>}
+    {view === '列表' && <>
+      <select aria-label="列表排序" value={sort} onChange={e => {order(e.target.value); paginate(0)}}>
+        <option>默认顺序</option><option>标题升序</option><option>标题降序</option>
+      </select>
+      {!!local.length && !!galaxies.length && <>
+        <select aria-label="批量投影目标" value={destination} onChange={e => {choose(e.target.value); reveal(false)}}>
+          <option value="">选择目标星系</option>{options}
+        </select>
+        <button disabled={!galaxy} onClick={() => reveal(!batch)}>{batch ? '关闭预览' : '预览本页投影'}</button>
+        {batch && galaxy && <details open>
+          <summary>本页 → {galaxy.name}（仅预览，未写入）</summary>
+          <ul>{local.map(n => <li key={n.id}>{title(n.id!)} · {projected(n.id, destination) ? '已有投影' : '新增投影'}</li>)}</ul>
+        </details>}
+      </>}
+      <div role="group" aria-label="笔记列表">{local.map(button)}</div>
+    </>}
+    {view === '星图' && sky && createPortal(local.map((note,i) => {
+      const angle = i * 2*Math.PI / Math.min(local.length, 15)
+      const radius = i < 15 ? 33 : 49
+      return <div className="note-star" key={note.id}
+        style={{left:50+radius*Math.cos(angle)+'%',top:50+radius*Math.sin(angle)+'%'}}>
+        {button(note)}
+      </div>
+    }), sky)}
+    {(tree || view === '关系网络') && !!local.length && <div className="note-network">
+      <ReactFlow key={view+start+filter} nodes={nodes} fitView minZoom={0.1}
+        nodesConnectable={false} nodesDraggable={false} elementsSelectable={false}
+        edges={relations.map((edge,i) => ({...edge,id:String(i),markerEnd:{type:MarkerType.ArrowClosed}}))}>
+        <Controls showInteractive={false}/>
+      </ReactFlow>
+    </div>}
+    <button onClick={() => open(blank)}>捕获想法</button>
+    <Tasks bodies={bodies} token={token} logs={notes}/>
+    {!!structure.history.length && <details>
+      <summary>变更历史</summary>
+      <button disabled={busy} onClick={() => commit('undo')}>撤销上次变更</button>
+      <ol reversed>{structure.history.map((item,i) => <li key={structure.revision-i}>{item.label}</li>)}</ol>
+    </details>}
+    {status.startsWith('无法') && <p role="alert">{status}</p>}
+    <dialog ref={dialog} className="notes">
+      <form onSubmit={e => { e.preventDefault(); save() }} onChange={() => {show(''); report('')}}>
+        <label>Markdown 原文<textarea rows={8} required disabled={busy} value={draft.body}
+          onChange={e => edit({...draft, body:e.target.value})}/></label>
+        <label>来源<input disabled={busy} value={draft.source}
+          onChange={e => edit({...draft, source:e.target.value})}/></label>
+        {disk && <div role="alert">
+          文件已被外部修改，草稿尚未保存。磁盘版本如下
+          <pre style={{whiteSpace:"pre-wrap"}}>{disk.body}</pre>
+          来源 · {disk.source}
+          <div><button type="button" onClick={() => {
+            edit({...draft, expected_version: disk.expected_version})
+            compare(undefined)
+            report("已确认差异，再次保存将替换磁盘版本")
+          }}>保留草稿并确认差异</button>
+          <button type="button" onClick={() => {edit(disk); compare(undefined)}}>采用磁盘版本</button></div>
+        </div>}
+        <p role="status">{status}</p>
+        <button disabled={busy || !draft.body.trim()}>保存笔记</button>
+        <button disabled={busy} type="button" onClick={() => dialog.current?.close()}>关闭</button>
+      </form>
+      {draft.id && <Resources key={draft.id} node={draft.id} token={token} context={draft.body}/>}
+      {records.filter(n => draft.id && aliases[n.id!] === draft.id).map(n =>
+        <details key={n.id}><summary>合并来源 · {n.source || title(n.id!)}</summary><pre>{n.body}</pre></details>)}
+      {draft.id && !!galaxies.length && <form onSubmit={e => {
+        e.preventDefault()
+        change(String(new FormData(e.currentTarget).get('galaxy')), '投影')
+      }}>
+        <label>投影至<select name="galaxy">{options}</select></label>
+        <button disabled={busy}>添加投影</button>
+        {galaxies.filter(g => projected(draft.id, g.id)).map(g =>
+          <button key={g.id} type="button" disabled={busy}
+            onClick={() => change(g.id, '投影', true)}>移除投影 · {g.name}</button>)}
+      </form>}
+      {draft.id && notes.length > 1 && <form onSubmit={e => {
+        e.preventDefault()
+        const data = new FormData(e.currentTarget)
+        change(String(data.get('target')), String(data.get('kind')))
+      }}>
+        <label>联系类型<select name="kind">
+          <option>依赖</option><option>应用</option><option>对比</option>
+        </select></label>
+        <label>目标笔记<select name="target" onChange={() => show('')}>
+          {notes.filter(n => n.id !== draft.id).map(n =>
+            <option key={n.id} value={n.id}>{n.body.trim().split('\n')[0]}</option>)}
+        </select></label>
+        <button disabled={busy}>建立联系</button>
+        <button type="button" disabled={busy || records.find(n => n.id === draft.id) !== draft}
+          onClick={e => show(String(new FormData(e.currentTarget.form!).get('target')))}>预览合并</button>
+        {preview && <section>
+          <p>将 {title(draft.id)} 合并至 {title(preview)}，保留原文与来源，去除重复联系和自引用。</p>
+          {links.filter(l => l.node === draft.id || l.target === draft.id).map(l =>
+            <div key={l.id}>{title(l.node === draft.id ? preview : l.node)} → {l.kind} → {title(l.target === draft.id ? preview : l.target)}</div>)}
+          <button type="button" disabled={busy} onClick={() => commit('merge')}>确认合并</button>
+          <button type="button" onClick={() => show('')}>取消合并</button>
+        </section>}
+        {links.filter(link => link.node === draft.id && link.kind !== '投影').map(link =>
+          <div key={link.id}>
+            <span>{link.kind} · {notes.find(n => n.id === link.target)?.body.trim().split('\n')[0] ?? '笔记缺失'}</span>
+            <button type="button" disabled={busy} onClick={() => change(link.target, link.kind, true)}>移除联系</button>
+          </div>)}
+      </form>}
+    </dialog>
+  </>
+}
+

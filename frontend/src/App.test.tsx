@@ -1,0 +1,51 @@
+import { afterEach, expect, test } from 'vitest'
+import { cleanup, fireEvent, render, screen } from '@testing-library/react'
+import { App } from './App'
+
+afterEach(cleanup)
+
+test('创造者无需登录即可进入空白宇宙', () => {
+  render(<App />)
+  fireEvent.click(screen.getByRole('button', { name: '进入空白宇宙' }))
+  expect(screen.getByRole('heading', { name: '我的知识宇宙' })).toBeTruthy()
+  expect(screen.queryAllByRole('listitem')).toHaveLength(0)
+})
+
+test('退出演示后，个人宇宙中没有示例节点', () => {
+  render(<App />)
+  fireEvent.click(screen.getByRole('button', { name: '体验演示宇宙' }))
+  expect(screen.getAllByRole('listitem').length).toBeGreaterThan(0)
+  fireEvent.click(screen.getByRole('button', { name: '退出演示' }))
+  expect(screen.getByRole('heading', { name: '我的知识宇宙' })).toBeTruthy()
+  expect(screen.queryAllByRole('listitem')).toHaveLength(0)
+})
+
+test('演示星图中每个节点都有可辨识的天体类型', () => {
+  render(<App />)
+  fireEvent.click(screen.getByRole('button', { name: '体验演示宇宙' }))
+  for (const name of ['光的折射 · 海洋行星', '三棱镜 · 环状气态行星', '可见光谱 · 岩石行星']) {
+    expect(screen.getByRole('img', { name })).toBeTruthy()
+  }
+})
+
+test('纯净模式下按 Escape 恢复选中的天体详情', () => {
+  render(<App />)
+  const click = (name: string) => fireEvent.click(screen.getByRole('button', { name }))
+  click('体验演示宇宙')
+  click('三棱镜')
+  click('纯净模式')
+  expect(screen.getByRole('button', { name: '退出纯净模式' })).toBeTruthy()
+  fireEvent.keyDown(window, {key:'Escape'})
+  expect(screen.getByRole('heading', { name: '三棱镜' })).toBeTruthy()
+  expect(screen.getByRole('button', { name: '纯净模式' })).toBeTruthy()
+})
+
+test('低性能模式保留节点定位和详情', () => {
+  const page = render(<App />)
+  const click = (name: string) => fireEvent.click(screen.getByRole('button', { name }))
+  click('体验演示宇宙')
+  click('低性能模式')
+  expect(page.container.querySelector('canvas')).toBeNull()
+  click('可见光谱')
+  expect(screen.getByRole('heading', { name: '可见光谱' })).toBeTruthy()
+})

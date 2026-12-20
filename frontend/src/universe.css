@@ -1,0 +1,156 @@
+body { margin: 0 }
+.universe section { overflow-wrap: anywhere; min-width: 0 }
+.universe form label { display: block; margin: 10px auto; width: min(90%, 420px); text-align: left }
+.universe form input {
+  width: 100%;
+  box-sizing: border-box;
+  background: #111c30;
+  border: 1px solid #667d9a;
+  border-radius: 8px;
+  padding: 8px 12px;
+  font: inherit;
+  color: inherit;
+}
+.universe {
+  min-height: 100dvh;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  color: #eef5ff;
+  text-align: center;
+  font: 16px/1.6 Inter, "Noto Sans SC", "Microsoft YaHei", sans-serif;
+  background:
+    radial-gradient(ellipse at 20% 30%, #25456c70, transparent 48%),
+    radial-gradient(ellipse at 85% 65%, #59427345, transparent 42%), #060a13;
+  position: relative;
+  isolation: isolate;
+}
+.universe::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(circle, #fff9 .7px, transparent 1px) 0 0 / 151px 123px,
+    radial-gradient(circle, #bedaff70 .5px, transparent 1px) 0 0 / 67px 87px,
+    radial-gradient(circle, #fff6 1px, transparent 1.5px) 0 0 / 229px 197px;
+}
+.universe header { padding: 24px; text-align: left; font-size: 24px }
+.universe header span { font-size: 12px; letter-spacing: .14em; color: #a8bfdb }
+.sky { position: relative; min-height: 300px; display: grid; place-items: center }
+.sky span { position: absolute; top: calc(50% + 65px); font-size: 14px }
+.core {
+  display: block;
+  border-radius: 50%;
+  width: 112px;
+  aspect-ratio: 1;
+  background: radial-gradient(circle at 30% 25%, #fff, #ffda92 18%, #ba641e 49%, #401e19 77%);
+  box-shadow: inset 0 0 7px #ffe9b0, 0 0 35px #ffb24975, 0 0 120px #ffae4077;
+}
+.core::after {
+  content: "";
+  display: block;
+  margin: -40%;
+  width: 180%;
+  height: 180%;
+  border: 1px solid #ffda9280;
+  border-radius: 50%;
+  transform: rotate(-24deg) scaleY(.32);
+}
+.universe section { padding: 16px 6px 8vh }
+.universe h1 { font-size: clamp(24px, 4vw, 40px); margin: 0 }
+.universe p { margin: 6px 0 24px; color: #acc2df }
+.universe button {
+  border: 1px solid #ffffff33;
+  border-radius: 12px;
+  background: #ffffff14;
+  color: inherit;
+  margin: 5px;
+  padding: 12px 18px;
+  font: inherit;
+  cursor: pointer;
+  transition: background .15s;
+}
+.universe button:first-of-type { background: #e4b863; color: #060a13 }
+.universe button:hover { background: #ffe2a4; color: #060a13 }
+
+.viewport { position: relative; display: grid; overflow: clip; touch-action: none; user-select: none }
+.viewport .planets li { pointer-events: auto }
+
+.breadcrumb { position: absolute; bottom: 0; justify-self: center; background: #060a13db; padding-right: 16px; border-radius: 16px }
+@media (prefers-reduced-motion: no-preference) {
+  .sky[data-animate="true"] { transition: transform .42s ease-in-out }
+}
+.notes { width:min(80vw,500px); color:#eef5ff; background:#10192b; border:1px solid #667d9a; border-radius:16px }
+.notes::backdrop { background:#030714bb }
+.notes textarea { box-sizing:border-box; width:100%; padding:12px; font:inherit; color:inherit; background:#111c30; border-radius:8px }
+.universe dialog { background: #101b2d; color: inherit; border: 1px solid #ffffff33; border-radius: 18px }
+.universe dialog::backdrop { background: #050a15aa }
+.universe select { margin: 6px; padding: 8px; background: #111c30; color: inherit; border-radius: 8px }
+.universe .sky button.celestial { position: absolute; transform: translate(-50%, -50%); background: transparent; border: none; margin: 0; padding: 4px }
+.celestial i { display: block; font: 36px/1.2 sans-serif; text-shadow: 0 0 18px currentColor }
+
+.universe .display-options { position: absolute; top: 18px; right: 2vw; z-index: 10 }
+.universe .display-options button { background: #101c30dd; color: #e6eefb; padding: 8px 14px; font-size: 14px }
+.universe[data-pure=true] > :not(.viewport, .space, .display-options),
+[data-pure=true] :is(.breadcrumb, .sky span, .routes) { visibility: hidden }
+[data-pure=true] .planets li button { font-size: 0; pointer-events: none }
+[data-pure=true] .planets li i { outline: none }
+@media(max-width:960px) {
+  .universe .display-options { top: 2px }
+  .universe .display-options button { padding: 6px; margin: 4px 2px }
+  .universe:has(.display-options) header span { display: none }
+}
+.universe .display-options button[aria-pressed=true] { color: #ffda92; border-color: currentColor }
+.universe:has(.display-options) .core {
+  width: clamp(90px, 14vmin, 172px);
+  background: radial-gradient(circle, white 2%, #fff8cd 12%, #ffc36788 36%, #d7762422 65%, #ffe6a2 72%),
+    repeating-conic-gradient(#ffedb544 0deg, transparent 2deg 6deg);
+  box-shadow: inset 0 0 20px #fff1ba, 0 0 44px #ffb24999, 0 0 160px #ffae4077;
+  position: relative;
+}
+.universe:has(.display-options) .core::before {
+  content: "";
+  position: absolute;
+  inset: -20%;
+  background: repeating-conic-gradient(#ffe7ab88 0deg .45deg, transparent .6deg 15deg);
+  mask: radial-gradient(transparent 46%, black 47% 49%, transparent 50% 55%, black 56% 60%, transparent 61%);
+}
+.universe:has(.display-options) .sky span {
+  top: calc(50% + clamp(68px, 11vmin, 122px));
+  color: #ffe4a4;
+  letter-spacing: .18em;
+}
+.universe:has(.display-options) .sky::before {
+  content: "";
+  position: absolute;
+  width: 64%;
+  height: 56%;
+  border-radius: 50%;
+  border: 1px solid #aecfff25;
+  transform: rotate(-14deg);
+  outline: 1px dashed #aecfff19;
+  outline-offset: 14px;
+}
+.universe[data-pure=true] .sky::before { visibility: hidden }
+.planets li button { text-shadow: 0 1px 5px #000; letter-spacing: .08em }
+.universe section button[aria-pressed=true], .note-star button[aria-pressed=true] { border-color: #89dbff; background: #215179 }
+.note-star { position: absolute; transform: translate(-50%, -50%); z-index: 2 }
+.note-star button::before { content: ""; display:block; margin:auto; width:12px; height:12px; background:#aff; border-radius:50%; box-shadow:0 0 15px cyan }
+.note-network { height: 54dvh; background:#0c172880 }
+.note-network .react-flow__node { background:#16233a; color:white; border-color:#6188af; pointer-events:auto }
+.note-network .react-flow__node button { pointer-events:auto; max-width:100%; margin:0 }
+.viewport:has(.celestial) { min-height: 55dvh }
+.celestial i { position:relative; border-radius:50%; margin:6px auto 9px }
+.celestial i b { position:absolute; inset:28% -30%; border:2px solid #ffe5ad; border-radius:50%; transform:rotate(-22deg) }
+.celestial .星云 { transform:rotate(-25deg) scale(1.65,.7); opacity:.85; outline:7px solid color-mix(in srgb,currentColor 20%,transparent) }
+.celestial .星团::after { content:""; position:absolute; inset:42%; border-radius:50%; background:white; box-shadow:-18px 9px,14px -16px,22px 7px,-9px -19px,5px 22px }
+.celestial .双星::after { content:""; position:absolute; inset:-5% -35% 45% 75%; border-radius:50%; background:radial-gradient(circle at 30% 30%,white,#ffc684,#733e28) }
+.notes.planner { width:min(88vw,850px); overflow-wrap:anywhere }
+.planner fieldset { min-width:0; border:0; padding:0 }
+.planner label { display:inline-block; margin:5px }
+.planner input[type=number] { width:5em }
+.planner button[aria-pressed=true] { background:#235478; color:white }
+.planGrid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(245px,100%),1fr)); gap:10px }
+.planGroup { background:#17283f; border-radius:10px; padding:12px; margin-top:8px }
+.planGroup article { border-top:1px solid #455e7e; margin-top:12px; padding-top:8px }
+.planGroup small { color:#91d4ff }

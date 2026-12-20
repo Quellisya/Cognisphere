@@ -1,0 +1,671 @@
+import chronicle
+import weekly
+import papers
+import verification
+import contributions
+import echoes
+from budget import usage
+from ai import Message, complete
+from typing import Literal
+from datetime import date
+import json
+import notes
+import os
+import secrets
+from pathlib import Path
+from uuid import uuid4
+
+import uvicorn
+from fastapi import Depends, FastAPI, Header, HTTPException
+from fastapi.staticfiles import StaticFiles
+from pydantic import BaseModel, ConfigDict, Field
+from sqlalchemy import URL, create_engine, text
+from sqlalchemy.pool import NullPool
+from sqlalchemy.exc import SQLAlchemyError
+from starlette.middleware.trustedhost import TrustedHostMiddleware
+
+app = FastAPI(docs_url=None, redoc_url=None, openapi_url=None)
+app.add_middleware(TrustedHostMiddleware, allowed_hosts=["127.0.0.1"])
+token = secrets.token_urlsafe()
+home = Path(os.getenv("COGNISPHERE_HOME", Path.home() / ".cognisphere"))
+current = home / "current.json"
+
+
+class Workspace(BaseModel):
+    model_config = ConfigDict(str_strip_whitespace=True)
+    name: str = Field(min_length=1, max_length=80)
+    path: str = Field(min_length=1)
+
+
+def database(root):
+    url = URL.create("sqlite", database=str(root / "database" / "cognisphere.db"))
+    return create_engine(url, poolclass=NullPool)
+
+
+@app.get("/api/session")
+def session(zone: str | None = None):
+    workspace = None
+    bodies = []
+    if current.exists():
+        root = Path(json.loads(current.read_text("utf8"))["path"])
+        manifest = json.loads((root / "universe.json").read_text("utf8"))
+        with database(root).begin() as db:
+            weekly.settle(db, zone)
+            if db.dialect.has_table(db, 'sky'):
+                bodies = json.loads(db.scalar(text('SELECT data FROM sky WHERE id=1')))
+            name = db.scalar(text("SELECT name FROM workspaces WHERE id=:id"), manifest)
+            if name is None:
+                raise HTTPException(409)
+            workspace = Workspace(name=name, path=str(root))
+    return {"token": token, "workspace": workspace, "bodies": bodies}
+
+
+def authorize(origin: str = Header(), x_session: str = Header()):
+    if origin != "http://127.0.0.1:8765" or not secrets.compare_digest(x_session, token):
+        raise HTTPException(403)
+
+
+def materials():
+    if not current.exists():
+        return []
+    folder = Path(json.loads(current.read_text("utf8"))["path"]) / "knowledge"
+    if folder.resolve() != folder:
+        raise HTTPException(409)
+    with notes.lock:
+        return sorted([dict(id=uid, version=note["expected_version"],
+                            region=str(path.parent.relative_to(folder)), source=note["source"],
+                            strict="严格本地" in path.relative_to(folder).parts,
+                            excerpt=note["body"][:400])
+                       for uid, (path, note) in notes.scan(folder).items()],
+                      key=lambda item: item["source"])
+
+
+@app.get("/api/materials")
+def choices():
+    return materials()
+
+
+@app.post("/api/chat", dependencies=[Depends(authorize)])
+def chat(data: Message):
+    evidence = ""
+    if grant := data.grant:
+        service = data.endpoint if data.mode == "local" else "online"
+        for item in materials():
+            if (not item["strict"] and service == grant.service and grant.id == item["id"]
+                    and grant.version == item["version"] and grant.region == item["region"]):
+                evidence = item["excerpt"]
+                break
+        if not evidence:
+            raise HTTPException(403)
+    usage(home, data)
+    return complete(data, evidence)
+
+
+@app.get("/api/usage")
+def report():
+    return usage(home)
+
+
+@app.post("/api/workspace", dependencies=[Depends(authorize)])
+def create(data: Workspace):
+    try:
+        return initialize(data)
+    except (OSError, SQLAlchemyError, ValueError) as error:
+        raise HTTPException(409, "Cannot initialize workspace") from error
+
+
+def initialize(data):
+    root = Path(data.path)
+    if not root.is_absolute() or root.drive.startswith("\\"):
+        raise HTTPException(422)
+    root.mkdir(parents=True, exist_ok=True)
+    if any(root.iterdir()):
+        raise HTTPException(409)
+    folders = ["database", "knowledge", "attachments", "assets", "indexes", "backups"]
+    for folder in folders:
+        (root / folder).mkdir()
+    uid = str(uuid4())
+    with database(root).begin() as db:
+        db.execute(text("CREATE TABLE workspaces (id TEXT PRIMARY KEY, name TEXT NOT NULL)"))
+        db.execute(text("INSERT INTO workspaces VALUES (:id, :name)"), {"id": uid, "name": data.name})
+    manifest = {"id": uid, "version": 1, "paths": folders}
+    (root / "universe.json").write_text(json.dumps(manifest), "utf8")
+    home.mkdir(parents=True, exist_ok=True)
+    pending = home / f"{uid}.tmp"
+    pending.write_text(json.dumps({"path": str(root)}), "utf8")
+    pending.replace(current)
+    return data
+
+
+
+class Body(BaseModel):
+    model_config = ConfigDict(str_strip_whitespace=True)
+    id: str = Field(default_factory=lambda: str(uuid4()))
+    name: str = Field(min_length=1, max_length=80)
+    kind: Literal["星系", "天体"]
+    parent: str
+    x: int = Field(ge=0, le=100)
+    y: int = Field(ge=0, le=100)
+    form: Literal["自动", "星云", "星团", "双星"] = "自动"
+    color: Literal["#88ccff", "#ffbb55", "#de99ff"]
+
+
+def persist_sky(db, bodies):
+    db.execute(text("CREATE TABLE IF NOT EXISTS sky (id INTEGER PRIMARY KEY, data TEXT NOT NULL)"))
+    old = json.loads(db.scalar(text("SELECT data FROM sky WHERE id=1")) or "[]")
+    chronicle.capture(db,"sky",old,[body.model_dump() for body in bodies])
+    contributions.remember(db, bodies)
+    db.execute(text("INSERT OR REPLACE INTO sky VALUES (1,:data)"),
+               {"data": json.dumps([body.model_dump() for body in bodies])})
+
+
+@app.put("/api/bodies")
+def save_bodies(path: str, bodies: list[Body], origin: str = Header(), x_session: str = Header()):
+    if origin != "http://127.0.0.1:8765" or not secrets.compare_digest(x_session, token):
+        raise HTTPException(403)
+    root = Path(json.loads(current.read_text("utf8"))["path"])
+    if str(root) != path:
+        raise HTTPException(409)
+    parents = {body.id: body.parent for body in bodies}
+    if "" in parents or len(parents) != len(bodies):
+        raise HTTPException(422)
+    checked = set()
+    for node in parents:
+        chain = set()
+        while node and node not in checked:
+            if node in chain or node not in parents:
+                raise HTTPException(422, "Invalid hierarchy")
+            chain.add(node)
+            node = parents[node]
+        checked.update(chain)
+    with database(root).begin() as db:
+        persist_sky(db, bodies)
+    return bodies
+
+
+
+
+class Link(BaseModel):
+    node: str
+    target: str
+    kind: Literal["投影", "依赖", "应用", "对比"]
+
+
+def link_table(db):
+    db.execute(text("""CREATE TABLE IF NOT EXISTS knowledge_links (
+        id TEXT PRIMARY KEY, node TEXT NOT NULL, target TEXT NOT NULL,
+        kind TEXT NOT NULL, UNIQUE(node, target, kind))"""))
+
+
+def links(db):
+    return db.execute(text("SELECT * FROM knowledge_links")).mappings().all()
+
+
+def structure(db):
+    link_table(db)
+    db.execute(text("""CREATE TABLE IF NOT EXISTS structure_history (
+        revision INTEGER PRIMARY KEY, label TEXT, aliases TEXT, previous TEXT)"""))
+    history = db.execute(text("SELECT revision,label FROM structure_history ORDER BY revision DESC")).mappings().all()
+    aliases = db.scalar(text("SELECT aliases FROM structure_history ORDER BY revision DESC LIMIT 1"))
+    return dict(links=[dict(row) for row in links(db)], aliases=json.loads(aliases or "{}"),
+                history=history, revision=len(history))
+
+
+def checked_structure(db, revision):
+    current_state = structure(db)
+    if revision != current_state["revision"]:
+        changes = [item["label"] for item in current_state["history"] if item["revision"] > revision]
+        raise HTTPException(409, dict(revision=current_state["revision"], changes=changes))
+    return current_state
+
+
+def record(db, before, label, aliases):
+    chronicle.capture(db, "link", before["links"], links(db))
+    chronicle.capture(db, "alias", [dict(id=k,target=v) for k,v in before["aliases"].items()],
+                      [dict(id=k,target=v) for k,v in aliases.items()])
+    previous = json.dumps({key: before[key] for key in ("links", "aliases")})
+    db.execute(text("INSERT INTO structure_history(label,aliases,previous) VALUES (:label,:aliases,:previous)"),
+               dict(label=label, aliases=json.dumps(aliases), previous=previous))
+    return structure(db)
+
+
+@app.get("/api/v1/structure")
+def read_structure():
+    root = Path(json.loads(current.read_text("utf8"))["path"])
+    with notes.lock, database(root).begin() as db:
+        return structure(db)
+
+
+@app.post("/api/v1/undo", dependencies=[Depends(authorize)])
+def undo(x_revision: int = Header()):
+    root = Path(json.loads(current.read_text("utf8"))["path"])
+    with notes.lock, database(root).begin() as db:
+        before = checked_structure(db, x_revision)
+        if not before["history"]:
+            raise HTTPException(409)
+        previous = json.loads(db.scalar(text("SELECT previous FROM structure_history ORDER BY revision DESC LIMIT 1")))
+        db.execute(text("DELETE FROM knowledge_links"))
+        if previous["links"]:
+            db.execute(text("INSERT INTO knowledge_links VALUES (:id,:node,:target,:kind)"), previous["links"])
+        return record(db, before, "撤销 · " + before["history"][0]["label"], previous["aliases"])
+
+
+class Merge(BaseModel):
+    node: str
+    target: str
+
+
+@app.post("/api/v1/merge", dependencies=[Depends(authorize)])
+def merge(data: Merge, x_revision: int = Header()):
+    root = Path(json.loads(current.read_text("utf8"))["path"])
+    with notes.lock, database(root).begin() as db:
+        before = checked_structure(db, x_revision)
+        nodes = notes.scan(root / "knowledge")
+        active = nodes.keys() - before["aliases"].keys()
+        if data.node == data.target or not {data.node, data.target} <= active:
+            raise HTTPException(409)
+        for link in before["links"]:
+            if link["node"] != data.node and (link["kind"] == "投影" or link["target"] != data.node):
+                continue
+            db.execute(text("DELETE FROM knowledge_links WHERE id=:id"), link)
+            updated = dict(link)
+            for key in ("node", "target"):
+                if updated[key] == data.node:
+                    updated[key] = data.target
+            if updated["node"] != updated["target"]:
+                db.execute(text("INSERT OR IGNORE INTO knowledge_links VALUES (:id,:node,:target,:kind)"), updated)
+        aliases = {k: data.target if v == data.node else v for k,v in before["aliases"].items()}
+        aliases[data.node] = data.target
+        titles = [nodes[k][1]["body"].splitlines()[0][:36] for k in (data.node, data.target)]
+        return record(db, before, "合并 · " + " → ".join(titles), aliases)
+
+
+@app.get("/api/v1/links")
+def read_links():
+    root = Path(json.loads(current.read_text("utf8"))["path"])
+    with database(root).begin() as db:
+        link_table(db)
+        return links(db)
+
+
+@app.put("/api/v1/links", dependencies=[Depends(authorize)])
+def change_link(link: Link, x_revision: int = Header(), remove: bool = False):
+    root = Path(json.loads(current.read_text("utf8"))["path"])
+    with notes.lock, database(root).begin() as db:
+        before = checked_structure(db, x_revision)
+        if link.node in before["aliases"] or link.target in before["aliases"]:
+            raise HTTPException(409)
+        if remove:
+            db.execute(text("""DELETE FROM knowledge_links
+                WHERE node=:node AND target=:target AND kind=:kind"""), link.model_dump())
+        else:
+            nodes = notes.scan(root / "knowledge")
+            targets = nodes.keys() - {link.node}
+            if link.kind == "投影":
+                if not db.dialect.has_table(db, "sky"):
+                    raise HTTPException(422)
+                sky = db.scalar(text("SELECT data FROM sky WHERE id=1"))
+                targets = {b["id"] for b in json.loads(sky) if b["kind"] == "星系"}
+            if link.node not in nodes or link.target not in targets:
+                raise HTTPException(422)
+            db.execute(text("""INSERT OR IGNORE INTO knowledge_links VALUES
+                (:id,:node,:target,:kind)"""), dict(id=str(uuid4()), **link.model_dump()))
+        if before["links"] == links(db):
+            return before
+        return record(db, before, ("移除" if remove else "添加") + link.kind, before["aliases"])
+
+
+class Criterion(BaseModel):
+    model_config = ConfigDict(str_strip_whitespace=True)
+    dimension: Literal["识别", "回忆", "理解", "关联", "应用", "迁移"]
+    standard: str = Field(min_length=1, max_length=2000)
+
+
+class Task(BaseModel):
+    core: bool = False
+    body_id: str = Field(default="", max_length=128)
+    model_config = ConfigDict(str_strip_whitespace=True, extra="forbid")
+    source: Literal["外部成果", "学习日志"]
+    evidence: str = Field(min_length=1, max_length=32000)
+    scope: str = Field(min_length=1, max_length=500)
+    difficulty: Literal["简单概念核验", "普通知识学习", "核心原理理解", "综合实践任务", "高难度综合项目"]
+    output: str = Field(min_length=1, max_length=2000)
+    criteria: list[Criterion] = Field(min_length=1, max_length=32)
+
+
+def task_database():
+    root = Path(json.loads(current.read_text("utf8"))["path"])
+    with database(root).begin() as db:
+        db.execute(text("CREATE TABLE IF NOT EXISTS cognitive_tasks (id TEXT PRIMARY KEY, snapshot TEXT NOT NULL)"))
+        yield db
+
+
+class GoalStage(BaseModel):
+    node: str = Field(min_length=1, max_length=128)
+    done: bool = False
+    skipped: str = Field(default="", max_length=128)
+
+
+class Goal(BaseModel):
+    stages: list[GoalStage] = Field(default_factory=list, max_length=500)
+    model_config = ConfigDict(str_strip_whitespace=True, extra="forbid")
+    types: list[Literal["考试", "实践", "知识", "能力", "探索"]] = Field(min_length=1, max_length=5)
+    scope: str = Field(min_length=1, max_length=500)
+    deadline: date
+    budget: str = Field(min_length=1, max_length=500)
+    outcome: str = Field(min_length=1, max_length=2000)
+
+
+def goal_database(db=Depends(task_database)):
+    db.execute(text("CREATE TABLE IF NOT EXISTS long_goals (id TEXT PRIMARY KEY, snapshot TEXT NOT NULL)"))
+    return db
+
+
+@app.get("/api/v1/goals")
+def goals(db=Depends(goal_database)):
+    return [dict(id=uid, **json.loads(snapshot)) for uid, snapshot in db.execute(
+        text("SELECT id, snapshot FROM long_goals ORDER BY rowid DESC"))]
+
+
+class PlannedTask(BaseModel):
+    title: str = Field(min_length=1, max_length=200)
+    goal: str
+    shared: list[str] = Field(default_factory=list, max_length=128)
+    day: date
+    minutes: int = Field(ge=1, le=1440)
+    done: bool = False
+
+
+class Planner(BaseModel):
+    budget: int = Field(default=60, ge=1, le=1440)
+    rest: set[Literal[0, 1, 2, 3, 4, 5, 6]] = Field(default_factory=set, max_length=6)
+    startup: bool = False
+    version: int = 0
+    tasks: list[PlannedTask] = []
+
+
+def planner_database(db=Depends(goal_database)):
+    db.execute(text("CREATE TABLE IF NOT EXISTS planner (id INTEGER PRIMARY KEY, snapshot TEXT NOT NULL)"))
+    return db
+
+
+@app.get("/api/v1/planner")
+def read_plan(db=Depends(planner_database)):
+    row = db.scalar(text("SELECT snapshot FROM planner WHERE id=1"))
+    return Planner.model_validate_json(row) if row else Planner()
+
+
+@app.put("/api/v1/planner", dependencies=[Depends(authorize)])
+def write_plan(plan: Planner, db=Depends(planner_database)):
+    if read_plan(db).version != plan.version:
+        raise HTTPException(409)
+    if {gid for task in plan.tasks for gid in [task.goal, *task.shared]} - {goal["id"] for goal in goals(db)}:
+        raise HTTPException(422)
+    plan.version += 1
+    db.execute(text("INSERT OR REPLACE INTO planner VALUES (1,:snapshot)"),
+               dict(snapshot=plan.model_dump_json()))
+    return plan
+
+
+@app.post("/api/v1/goals", dependencies=[Depends(authorize)])
+def create_goal(goal: Goal, db=Depends(goal_database)):
+    uid = str(uuid4())
+    db.execute(text("INSERT INTO long_goals VALUES (:id, :snapshot)"),
+               dict(id=uid, snapshot=goal.model_dump_json()))
+    return dict(id=uid, **goal.model_dump())
+
+
+@app.put("/api/v1/goals/{uid}", dependencies=[Depends(authorize)])
+def update_goal(uid: str, goal: Goal, db=Depends(goal_database)):
+    result = db.execute(text("UPDATE long_goals SET snapshot=:snapshot WHERE id=:id"),
+                        dict(id=uid, snapshot=goal.model_dump_json()))
+    if not result.rowcount:
+        raise HTTPException(404, "目标不存在")
+    return dict(id=uid, **goal.model_dump())
+
+
+@app.get("/api/v1/tasks")
+def tasks(db=Depends(task_database)):
+    return [dict(id=uid, **json.loads(snapshot)) for uid, snapshot in db.execute(
+        text("SELECT id, snapshot FROM cognitive_tasks ORDER BY rowid DESC"))]
+
+
+@app.post("/api/v1/tasks", dependencies=[Depends(authorize)])
+def freeze(task: Task, db=Depends(task_database)):
+    uid = str(uuid4())
+    db.execute(text("INSERT INTO cognitive_tasks VALUES (:id, :snapshot)"),
+               dict(id=uid, snapshot=task.model_dump_json()))
+    return dict(id=uid, **task.model_dump())
+
+
+from fastapi import Body as Payload
+from hashlib import sha256
+
+
+@app.post("/api/v1/resources/{node}", dependencies=[Depends(authorize)])
+def resources(node: str, x_source: str = Header(""), save: bool = False,
+              raw: bytes = Payload(b"", media_type="application/octet-stream")):
+    root = Path(json.loads(current.read_text("utf8"))["path"])
+    with notes.lock, database(root).begin() as db:
+        if node not in notes.scan(root / "knowledge"):
+            raise HTTPException(404)
+        db.execute(text("""CREATE TABLE IF NOT EXISTS resources (
+            node TEXT, digest TEXT, source TEXT, body TEXT, original BLOB,
+            PRIMARY KEY(node,digest,source))"""))
+        from urllib.parse import unquote
+        source = unquote(x_source)
+        preview = None
+        if source:
+            try:
+                body = extract(source, raw).strip()
+                if not body or len(body) > 2000000:
+                    raise ValueError
+            except Exception:
+                raise HTTPException(422, "无法提取文本")
+            digest = sha256(body.encode()).hexdigest()
+            duplicate = db.scalar(text("SELECT source FROM resources WHERE digest=:digest LIMIT 1"),
+                                  dict(digest=digest))
+            if save:
+                db.execute(text("INSERT OR IGNORE INTO resources VALUES (:node,:digest,:source,:body,:raw)"),
+                           dict(node=node, digest=digest, source=source, body=body, raw=raw))
+            else:
+                preview = dict(source=source, body=body, duplicate=duplicate)
+        rows = db.execute(text("SELECT source,body FROM resources WHERE node=:node ORDER BY rowid DESC"),
+                          dict(node=node))
+        return dict(items=[dict(row) for row in rows.mappings()], preview=preview)
+
+
+def extract(source, raw):
+    if len(raw) > 10000000:
+        raise ValueError
+    if source.startswith(("https://", "http://")) or source.lower().endswith((".html", ".htm")):
+        return raw.decode("utf-8-sig")
+    if source.lower().endswith(".pdf"):
+        from io import BytesIO
+        from pypdf import PdfReader
+        return "\n".join(page.extract_text() for page in PdfReader(BytesIO(raw)).pages)
+    if source.lower().endswith((".md", ".markdown", ".txt")):
+        return raw.decode("utf-8-sig")
+    raise ValueError
+
+@app.get("/api/v1/tasks/{uid}/verification")
+def verification_state(uid: str, db=Depends(task_database)):
+    return verification.load(db, uid)
+
+
+@app.post("/api/v1/tasks/{uid}/verification", dependencies=[Depends(authorize)])
+def verify(uid: str, turn: verification.Turn, db=Depends(task_database)):
+    if turn.action == "appeal":
+        weekly.settle(db)
+    state = verification.advance(db, uid, turn)
+    target = turn.target if turn.action == "appeal" else -1
+    if turn.action == "appeal" or turn.action == "answer" and state["history"][target]["passed"]:
+        task = db.scalar(text("SELECT snapshot FROM cognitive_tasks WHERE id=:id"), dict(id=uid))
+        task = json.loads(task)
+        contributions.mastery(db, uid, task, state["history"], state["history"][target]["at"], turn.objection)
+        if turn.action == "appeal":
+            return state
+        item = state["history"][-1]
+        target = "body:" + task["body_id"] if task.get("body_id") else task["scope"]
+        unit = echoes.identity(target, **task["criteria"][item["index"]])
+        state["credited"] = echoes.credit(
+            db, [(unit, item["question"], item["answer"])],
+            echoes.datetime.fromisoformat(item["at"]).timestamp(), "实践", uid)
+    return state
+
+
+@app.post("/api/v1/contributions", dependencies=[Depends(authorize)])
+def confirm_discovery(data: contributions.Discovery, db=Depends(task_database)):
+    return contributions.discover(db, data)
+
+
+@app.post("/api/v1/contributions/connection", dependencies=[Depends(authorize)])
+def confirm_connection(data: contributions.Connection, db=Depends(task_database)):
+    root = Path(json.loads(current.read_text("utf8"))["path"])
+    link_table(db)
+    return contributions.connect(db, data, notes.scan(root / "knowledge"))
+
+
+@app.get("/api/v1/chronicle")
+def timeline(db=Depends(task_database)):
+    return chronicle.changes(db)
+
+@app.get("/api/v1/weekly/{week}/{revision}/{fmt}")
+def export_report(week: date, revision: int, fmt: Literal["json","csv","md"], preview: bool=False, db=Depends(task_database)):
+    from fastapi.responses import Response
+    snapshot = None
+    if db.dialect.has_table(db, "weekly_reports"):
+        snapshot = db.scalar(text("SELECT snapshot FROM weekly_reports WHERE week=:week AND revision=:revision"),
+                             dict(week=week.isoformat(),revision=revision))
+    if not snapshot:
+        raise HTTPException(404, "Settled revision not found")
+    content = chronicle.export_revision(json.loads(snapshot),fmt)
+    if preview:
+        return {"content":content}
+    return Response(content,
+                    media_type={"json":"application/json","csv":"text/csv","md":"text/markdown"}[fmt],
+                    headers={"Content-Disposition": f'attachment; filename="weekly-{week}-r{revision}.{fmt}"'})
+
+@app.get("/api/v1/weekly")
+def reports(zone: str, db=Depends(task_database)):
+    try:
+        return weekly.settle(db, zone)
+    except (KeyError, ValueError):
+        raise HTTPException(422, "工作区时区无效")
+
+
+@app.get("/api/v1/contributions")
+def contribution_history(db=Depends(task_database)):
+    return contributions.events(db)
+
+
+app.include_router(notes.routes(lambda: Path(json.loads(current.read_text("utf8"))["path"]), database, authorize, checked_structure))
+@app.post("/api/v1/echoes/{uid}/prediction", dependencies=[Depends(authorize)])
+def predict_review(uid: str, turn: echoes.Prediction, db=Depends(task_database)):
+    return echoes.predict(db, uid, turn)
+
+
+@app.get("/api/v1/echoes")
+def daily_echoes(db=Depends(task_database)):
+    return echoes.queue(db)
+
+
+@app.post("/api/v1/exams/{key}", dependencies=[Depends(authorize)])
+def start_exam(key: str, db=Depends(goal_database)):
+    data = db.scalar(text("SELECT data FROM generated_papers WHERE id=:key"), dict(key=key))
+    if not data:
+        raise HTTPException(404)
+    return papers.start(db, json.loads(data))
+
+
+@app.put("/api/v1/exams/{key}", dependencies=[Depends(authorize)])
+def save_exam(key: str, draft: papers.Draft, db=Depends(goal_database)):
+    return papers.save(db, key, draft)
+
+
+@app.post("/api/v1/exams/{key}/diagnosis", dependencies=[Depends(authorize)])
+def diagnose_exam(key: str, data: papers.Diagnosis, db=Depends(goal_database)):
+    return papers.diagnose(db, key, data)
+
+
+@app.post("/api/v1/exams/{key}/mark", dependencies=[Depends(authorize)])
+def mark_exam(key: str, data: papers.ModelRequest, db=Depends(goal_database)):
+    return papers.mark(db, key, data)
+
+
+@app.get("/api/v1/papers")
+def paper_options(db=Depends(goal_database)):
+    return dict(scopes=sorted({u["scope"] for u in echoes.units(db).values()}),
+                attempts=papers.attempts(db), materials=papers.resources(db), goals=goals(db))
+
+
+@app.post("/api/v1/papers", dependencies=[Depends(authorize)])
+def create_paper(plan: papers.Plan, db=Depends(goal_database)):
+    return papers.generate(db, plan)
+
+
+class Analogy(BaseModel):
+    model_config = ConfigDict(str_strip_whitespace=True, extra="forbid")
+    source: str = Field(min_length=1, max_length=80)
+    target: str = Field(min_length=1, max_length=80)
+    shared: str = Field(min_length=1, max_length=500)
+    difference: str = Field(min_length=1, max_length=500)
+    limit: str = Field(min_length=1, max_length=500)
+
+
+def analogy_database(x_workspace: str = Header()):
+    root = Path(json.loads(current.read_text("utf8"))["path"])
+    from urllib.parse import unquote
+    if str(root) != unquote(x_workspace):
+        raise HTTPException(409)
+    with database(root).begin() as db:
+        db.execute(text("""CREATE TABLE IF NOT EXISTS analogies (
+            id TEXT PRIMARY KEY, pair TEXT UNIQUE, comparison TEXT NOT NULL)"""))
+        db.execute(text("CREATE TABLE IF NOT EXISTS analogy_reviews (id TEXT PRIMARY KEY, review TEXT)"))
+        yield db
+
+
+@app.get("/api/v1/analogies")
+def analogies(db=Depends(analogy_database)):
+    return [dict(id=uid, review=json.loads(review) if review else None, **json.loads(comparison)) for uid, comparison, review in
+            db.execute(text("SELECT id, comparison, review FROM analogies LEFT JOIN analogy_reviews USING(id) ORDER BY analogies.rowid DESC"))]
+
+
+@app.post("/api/v1/analogies", dependencies=[Depends(authorize)])
+def confirm_analogy(route: Analogy, db=Depends(analogy_database)):
+    pair = sorted([route.source.casefold(), route.target.casefold()])
+    if pair[0] == pair[1]:
+        raise HTTPException(422)
+    db.execute(text("INSERT INTO analogies VALUES (:id,:pair,:comparison) ON CONFLICT(pair) DO NOTHING"),
+               dict(id=str(uuid4()), pair=json.dumps(pair), comparison=route.model_dump_json()))
+    return analogies(db)
+
+
+@app.post("/api/v1/analogies/{uid}/verify", dependencies=[Depends(authorize)])
+def verify_route(uid: str, answer: verification.Explanation, db=Depends(analogy_database)):
+    row = db.scalar(text("SELECT comparison FROM analogies WHERE id=:id"), dict(id=uid))
+    if not row:
+        raise HTTPException(404)
+    review = verification.assess_route(json.loads(row), answer)
+    db.execute(text("INSERT OR REPLACE INTO analogy_reviews VALUES (:id,:review)"),
+               dict(id=uid, review=json.dumps(review)))
+    return analogies(db)
+@app.post("/api/v1/echoes/{uid}", dependencies=[Depends(authorize)])
+def submit_review(uid: str, turn: echoes.Review, db=Depends(task_database)):
+    return echoes.review(db, uid, turn)
+
+
+import public_sharing
+app.include_router(public_sharing.router(current, database, authorize, lambda db, rows: persist_sky(db, [Body.model_validate(row) for row in rows])))
+
+import maintenance
+app.include_router(maintenance.routes(current, database, authorize))
+
+import portable
+app.include_router(portable.routes(current, authorize))
+
+app.mount("/", StaticFiles(directory=Path(__file__).parent / "frontend/dist", html=True))
+
+if __name__ == "__main__":
+    uvicorn.run(app, host="127.0.0.1", port=8765, proxy_headers=False)
+
