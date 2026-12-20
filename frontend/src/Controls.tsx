@@ -1,3 +1,4 @@
+import { useText } from './Display'
 import { useEffect, useRef, useState } from 'react'
 
 import { createPortal } from 'react-dom'
@@ -10,6 +11,7 @@ import { Echoes } from './Echoes'
 import type { Body } from './BodyEditor'
 
 export function Controls({token, bodies = [], related, core, workspacePath}: {core?:HTMLElement|null, workspacePath?:string, token?:string, bodies?: Body[], related?: (id:string) => string[]} = {}) {
+  const t=useText()
   const [current, select] = useState('')
   const [choices, suggest] = useState<Body[]>([])
   const [result, describe] = useState('')
@@ -48,7 +50,7 @@ export function Controls({token, bodies = [], related, core, workspacePath}: {co
   const [panel, setPanel] = useState('')
   const input = useRef<HTMLInputElement>(null)
   const [query, setQuery] = useState('')
-  const matches = spaces.filter(space => space.includes(query))
+  const matches = spaces.filter(space => space.includes(query) || t(space).toLowerCase().includes(query.toLowerCase()))
   const descriptions: Record<string, string> = {
     知识星图: '回到星图，查看知识节点之间的联系。',
     探索计划: '暂无计划。可从一个想探索的主题开始。',
@@ -89,8 +91,8 @@ export function Controls({token, bodies = [], related, core, workspacePath}: {co
   }
 
   return <>
-    {core && token && createPortal(<button className="core-trigger" aria-label="打开中心天体画像" aria-expanded={panel === '认知核心'} onClick={e=>open('认知核心', e.currentTarget)}/>,core)}
-    <nav aria-label="五空间" className="spaces glass">
+    {core && token && createPortal(<button className="core-trigger" aria-label={t('打开中心天体画像')} aria-expanded={panel === '认知核心'} onClick={e=>open('认知核心', e.currentTarget)}/>,core)}
+    <nav aria-label={t('五空间')} className="spaces glass">
       {spaces.map((space, index) => (
         <button key={space} aria-expanded={panel === space}
           onClick={event => open(space, event.currentTarget)}
@@ -101,7 +103,7 @@ export function Controls({token, bodies = [], related, core, workspacePath}: {co
             const buttons = event.currentTarget.parentElement!.querySelectorAll('button')
             buttons[(index + delta + spaces.length) % spaces.length].focus()
           }}>
-          {space}
+          {t(space)}
         </button>
       ))}
     </nav>
@@ -114,21 +116,21 @@ export function Controls({token, bodies = [], related, core, workspacePath}: {co
       <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75">
         <circle cx="10" cy="10" r="7" /><path d="M15 15l6 6" />
       </svg>
-      <input ref={input} aria-label="统一输入" placeholder="搜索空间，或输入“带我去数学星系”" />
+      <input ref={input} aria-label={t('统一输入')} placeholder={t('搜索空间，或输入“带我去数学星系”')} />
       <kbd>Ctrl K</kbd>
-      <button>搜索</button>
+      <button>{t('搜索')}</button>
     </form>
     {panel && <aside className="space-panel glass" role="dialog" aria-labelledby="space-title">
-      <h2 id="space-title">{panel}</h2>
+      <h2 id="space-title">{t(panel)}</h2>
       {panel === '星图导航' ? <>
         <p>{result}</p>
         {choices.map(b => <button key={b.id} onClick={() => locate(b)}>选择 · {b.name}</button>)}
       </> : panel === '搜索空间' ? (
         matches.length ? matches.map(space => (
-          <button key={space} onClick={() => setPanel(space)}>{space}</button>
-        )) : <p>没有匹配的空间，请尝试其他关键词。</p>
-      ) : panel === '记忆回响' && token ? <Echoes token={token} bodies={bodies}/> : panel === '认知核心' && token ? <Contributions locate={locate} workspacePath={workspacePath ?? ''} bodies={bodies} token={token}/> : <p>{descriptions[panel]}</p>}
-      <button ref={closeButton} onClick={close}>关闭</button>
+          <button key={space} onClick={() => setPanel(space)}>{t(space)}</button>
+        )) : <p>{t('没有匹配的空间，请尝试其他关键词。')}</p>
+      ) : panel === '记忆回响' && token ? <Echoes token={token} bodies={bodies}/> : panel === '认知核心' && token ? <Contributions locate={locate} workspacePath={workspacePath ?? ''} bodies={bodies} token={token}/> : <p>{t(descriptions[panel])}</p>}
+      <button ref={closeButton} onClick={close}>{t('关闭')}</button>
     </aside>}
   </>
 }
