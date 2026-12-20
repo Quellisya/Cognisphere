@@ -68,7 +68,7 @@
 .universe:has(.spaces) section p { margin: 0; font-size: 14px }
 .universe:has(.spaces) section button { font-size: 14px; padding: 6px 12px }
 @media (min-width: 1160px) {
-  .universe:has(.spaces) section { position: absolute; bottom: calc(4vh + 70px); left: 2vw; max-width: 94vw; max-height: calc(96dvh - 165px); overflow: auto; text-align: left }
+  .universe:has(.spaces) > section:not(.workspace-tools) { position: absolute; bottom: calc(4vh + 70px); left: 2vw; max-width: 94vw; max-height: calc(96dvh - 165px); overflow: auto; text-align: left }
   .command { grid-row: 4 }
 }
 @media (max-width: 960px) {
