@@ -1,3 +1,4 @@
+import { Sharing } from './Sharing'
 import { Planner } from './Planner'
 import { useRef } from 'react'
 import { Notes } from './Notes'
@@ -85,6 +86,7 @@ export function App({ session }: { session?: Session }) {
             <option value="">编辑星图</option>
             {bodies.map(item => <option key={item.id} value={item.id}>{item.kind} · {item.name}</option>)}
           </select>}
+          <Sharing key={workspace.path} path={workspace.path} token={session.token} bodies={bodies}/>
           {lastImport && JSON.stringify(bodies.slice(-JSON.parse(lastImport).length)) === lastImport &&
             <button onClick={() => changeGalaxy([]).catch(() => fail('撤销失败'))}>撤销星系导入</button>}
           {error}

@@ -625,6 +625,9 @@ def submit_review(uid: str, turn: echoes.Review, db=Depends(task_database)):
     return echoes.review(db, uid, turn)
 
 
+import public_sharing
+app.include_router(public_sharing.router(current, database, authorize))
+
 import maintenance
 app.include_router(maintenance.routes(current, database, authorize))
 
