@@ -1,3 +1,4 @@
+import { Maintenance } from "./Maintenance"
 import { Comparison, parseAnalogy, type Analogy } from './Analogy'
 import { Goals, extractGoal, type Goal } from './Goals'
 import { StructurePreview, parseStructure, type Structure } from './Structure'
@@ -203,6 +204,7 @@ export function Chat({token,path,commit,bodies=[],locate}: {locate:(body:Body)=>
       </>}
       {path && !plan && !tree && !candidate && <button disabled={!model.trim() || !prompt.trim() || prompt.trim().length > 80 || (!!item && !allowed)}
         onClick={() => send(false,false,false,false,true)}>发现类比</button>}
+      {path && <Maintenance {...{path,token,mode,endpoint,model}}/>}
       <label>消息<textarea value={prompt} onChange={e => draft(e.target.value)} /></label>
       {path && !plan && !tree && !goal && <button disabled={!model.trim() || !prompt.trim() || (!!item && !allowed)}
         onClick={() => send(false,false,false,true)}>讨论长期目标</button>}
