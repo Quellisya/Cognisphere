@@ -10,6 +10,7 @@ from uuid import uuid4, NAMESPACE_URL, uuid5
 from sqlalchemy import text
 
 import verification
+import contributions
 
 INTERVALS = (1, 3, 7, 14, 30, 60, 120, 180)
 
@@ -37,7 +38,7 @@ def units(db):
             passed = datetime.fromisoformat(item["at"])
             if uid not in result or passed < result[uid]["passed"]:
                 result[uid] = dict(id=uid, body_id=body, scope=task["scope"], **criterion,
-                                   question=item["question"], passed=passed, stage=0,
+                                   question=item["question"], core=task.get("core", False), passed=passed, stage=0,
                                    due=passed + timedelta(days=INTERVALS[0]), minutes=2)
     db.execute(text("""CREATE TABLE IF NOT EXISTS echo_history (
         seq INTEGER PRIMARY KEY, unit TEXT, cycle TEXT UNIQUE, evidence TEXT)"""))
@@ -120,7 +121,7 @@ def predict(db, uid, turn):
     sampled = not stats or stats["level"] < 3 or secrets.randbelow(2) == 0
     variant = secrets.choice(["从一个常见误区出发，纠正后回答：", "用新的应用场景举例回答：",
                               "先给出结论，再用具体步骤验证："])
-    prediction = dict(independent=turn.independent, sampled=sampled,
+    prediction = dict(trusted=bool(stats and stats["level"] >= 2), independent=turn.independent, sampled=sampled,
                       variant=("抽查变题 · " if sampled else "常规核验 · ") + variant)
     saved = db.execute(text("""INSERT INTO predictions VALUES (:cycle,:raw)
         ON CONFLICT(cycle) DO NOTHING"""), dict(cycle=turn.cycle, raw=json.dumps(prediction)))
@@ -210,6 +211,8 @@ def review(db, uid, turn):
         dict(uid=uid, cycle=turn.cycle, raw=json.dumps(event)))
     if not saved.rowcount:
         raise HTTPException(409)
+    if result == "独立正确":
+        contributions.retention(db, unit, event)
     return dict(event=event, queue=queue(db))
 
 

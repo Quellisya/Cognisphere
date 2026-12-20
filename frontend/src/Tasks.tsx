@@ -3,7 +3,7 @@ import { Verification } from './Verification'
 import { useRef, useState } from 'react'
 
 const criterion = { dimension: '理解', standard: '' }
-const blank = { body_id:"", source:'外部成果', evidence:'', scope:'', output:'', difficulty:'普通知识学习', criteria:[criterion] }
+const blank = { core:false, body_id:"", source:'外部成果', evidence:'', scope:'', output:'', difficulty:'普通知识学习', criteria:[criterion] }
 type Task = typeof blank & {id?:string}
 
 export function Tasks({token, logs, bodies}:{bodies:{id:string,name:string}[], token:string, logs:{id?:string,body:string}[]}) {
@@ -65,6 +65,7 @@ export function Tasks({token, logs, bodies}:{bodies:{id:string,name:string}[], t
             {bodies.map(b=><option key={b.id} value={b.id}>{b.name}</option>)}
           </select></label>}
           <label>核验范围<input required maxLength={500} value={task.scope} onChange={e=>change({scope:e.target.value})}/></label>
+          <label><input type="checkbox" checked={task.core ?? false} onChange={e=>change({core:e.target.checked})}/>核心知识</label>
           <label>难度<select value={task.difficulty} onChange={e=>change({difficulty:e.target.value})}>
             {['简单概念核验','普通知识学习','核心原理理解','综合实践任务','高难度综合项目'].map(d=><option key={d}>{d}</option>)}
           </select></label>
