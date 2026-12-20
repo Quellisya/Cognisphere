@@ -214,3 +214,24 @@ def review(db, uid, turn):
     if result == "独立正确":
         contributions.retention(db, unit, event)
     return dict(event=event, queue=queue(db))
+
+
+def credit(db, items, timestamp, source, key):
+    """Only independently passed evidence can advance an already due cycle."""
+    at = datetime.fromtimestamp(timestamp, timezone.utc)
+    current = units(db)
+    count = 0
+    for uid, question, answer in items:
+        unit = current.get(uid)
+        if not unit or unit["due"] > at:
+            continue
+        stage = min(unit["stage"] + 1, len(INTERVALS) - 1)
+        days = INTERVALS[stage]
+        event = dict(scope=unit["scope"], dimension=unit["dimension"], standard=unit["standard"],
+                     source=source, source_id=key, question=question, answer=answer,
+                     hinted=False, result="独立正确", stage=stage, days=days, at=at.isoformat(),
+                     due=(at + timedelta(days=days)).isoformat(), next=str(uuid4()))
+        count += db.execute(text("""INSERT INTO echo_history(unit,cycle,evidence)
+            VALUES (:uid,:cycle,:raw) ON CONFLICT(cycle) DO NOTHING"""),
+            dict(uid=uid, cycle=unit["cycle"], raw=json.dumps(event))).rowcount
+    return count

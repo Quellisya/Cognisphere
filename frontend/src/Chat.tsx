@@ -6,7 +6,7 @@ import type { Body } from './BodyEditor'
 import { useEffect, useState } from 'react'
 import './chat.css'
 
-export function Chat({token,path,commit,bodies=[]}: {bodies?:Body[],token:string,path?:string,commit?:(added:Body[])=>Promise<void>}) {
+export function Chat({token,path,commit,bodies=[],locate}: {locate:(body:Body)=>void,bodies?:Body[],token:string,path?:string,commit?:(added:Body[])=>Promise<void>}) {
   const recordKey = 'galaxy-discussions:' + path
   const [records, save] = useState<Pick<Plan,'name'|'discussion'>[]>(() =>
     JSON.parse(localStorage.getItem(recordKey) || '[]'))
@@ -137,7 +137,7 @@ export function Chat({token,path,commit,bodies=[]}: {bodies?:Body[],token:string
       {records.map(({name,discussion},i) => <article key={i}><strong>{name}</strong><p>{discussion}</p></article>)}
     </details>}
     <fieldset className="chat" disabled={busy}>
-    {path && <Goals token={token} draft={goal} interview={interview}/>}
+    {path && <Goals bodies={bodies} locate={locate} token={token} draft={goal} interview={interview}/>}
     {['local','online'].includes(mode) ? <>
       <button onClick={() => {choose(''); show('')}}>切换服务</button>
       {mode === 'local'

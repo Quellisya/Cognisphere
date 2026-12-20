@@ -29,6 +29,7 @@ class Paper(BaseModel):
     questions: list[str]
     keys: list[Literal["A","B","C","D"]] = []
     modules: list[str] = []
+    objectives: list[int | None] = []
 
 
 def resources(db):
@@ -38,7 +39,10 @@ def resources(db):
 
 
 def generate(db, plan):
-    verified = [u["standard"] for u in echoes.units(db).values() if u["scope"] == plan.scope]
+    candidates = [u for u in echoes.units(db).values() if u["scope"] == plan.scope]
+    verified = [u["standard"] for u in candidates]
+    objectives = [dict(index=i, dimension=u["dimension"], standard=u["standard"])
+                  for i, u in enumerate(candidates)]
     if plan.mode == "摸底卷" and not verified:
         raise HTTPException(422)
     sources = []
@@ -55,7 +59,8 @@ def generate(db, plan):
     try:
         message = Message(mode="local", model=plan.model, endpoint=plan.endpoint,
                           prompt=('生成单选试卷，依据配置、目标和资料出 count 道不同题，摸底避开已通过标准。只返回 JSON {"questions":["题干含 A-D 四选项"],"keys":["A"],"modules":["所属模块"]}，题干不得提示正确项。' if plan.kind == "单选" else '依据配置、目标和资料生成试卷，严格按 count 出不同题。摸底避开已通过标准，考查剩余能力。只返回 JSON {"questions":["题干"]}，禁止答案、提示或解析。'))
-        reply = complete(message, dict(settings=settings, goal=goal, materials=sources, verified=verified))
+        message.prompt += " JSON 增加 objectives 数组，按题序填写该题直接考查的 objectives 索引，维度或标准不符填 null。"
+        reply = complete(message, dict(objectives=objectives, settings=settings, goal=goal, materials=sources, verified=verified))
         result = Paper.model_validate_json(reply["reply"])
         questions = result.questions
         if plan.kind == "单选" and len(result.keys) != plan.count:
@@ -69,6 +74,9 @@ def generate(db, plan):
         raise HTTPException(502, "Invalid paper") from None
     db.execute(text("CREATE TABLE IF NOT EXISTS generated_papers (id TEXT PRIMARY KEY, data TEXT)"))
     paper = dict(id=uuid.uuid4().hex, **settings, modules=result.modules or [plan.scope]*plan.count, questions=questions, total=plan.count * plan.points)
+    if len(result.objectives) == plan.count:
+        paper["targets"] = [candidates[i]["id"] if i is not None and 0 <= i < len(candidates) else None
+                            for i in result.objectives]
     db.execute(text("INSERT INTO generated_papers VALUES(:id,:data)"), dict(id=paper["id"], data=json.dumps(dict(**paper, keys=result.keys))))
     return paper
 
@@ -88,9 +96,23 @@ def attempts(db):
         id TEXT PRIMARY KEY, snapshot TEXT NOT NULL, deadline REAL NOT NULL,
         submitted INTEGER DEFAULT 0, revision INTEGER DEFAULT 0)"""))
     db.execute(text("UPDATE exams SET submitted=1 WHERE submitted=0 AND deadline<=:now"), dict(now=time.time()))
-    return [graded(dict(**json.loads(row.snapshot), id=row.id, deadline=row.deadline,
+    results = [graded(dict(**json.loads(row.snapshot), id=row.id, deadline=row.deadline,
                  submitted=bool(row.submitted), revision=row.revision))
             for row in db.execute(text("SELECT * FROM exams ORDER BY rowid DESC"))]
+
+
+    for exam in results:
+        targets = exam["paper"].get("targets")
+        if not targets or not exam.get("grades") or "credited" in exam:
+            continue
+        at = exam.get("submitted_at", exam["deadline"])
+        items = [(uid, question, answer) for uid, question, answer, grade in zip(
+            targets, exam["paper"]["questions"], exam["answers"], exam["grades"])
+            if uid and answer.strip() and grade["score"] == exam["paper"]["points"]]
+        exam["credited"] = echoes.credit(db, items, at, "考试", exam["id"])
+        db.execute(text("UPDATE exams SET snapshot=json_set(snapshot,'$.credited',:n) WHERE id=:id"),
+                   dict(n=exam["credited"], id=exam["id"]))
+    return results
 
 
 def start(db, paper):
@@ -113,6 +135,8 @@ def save(db, key, draft):
     if not len(draft.answers) == len(draft.marked) == len(exam["answers"]):
         raise HTTPException(422)
     snapshot = json.loads(db.scalar(text("SELECT snapshot FROM exams WHERE id=:id"), dict(id=key)))
+    if draft.submit:
+        snapshot["submitted_at"] = echoes.datetime.now(echoes.timezone.utc).timestamp()
     snapshot.update(answers=draft.answers, marked=draft.marked)
     db.execute(text("""UPDATE exams SET snapshot=:data, submitted=:done,
         revision=revision+1 WHERE id=:id AND submitted=0 AND deadline>:now"""),

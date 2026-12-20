@@ -330,7 +330,14 @@ def task_database():
         yield db
 
 
+class GoalStage(BaseModel):
+    node: str = Field(min_length=1, max_length=128)
+    done: bool = False
+    skipped: str = Field(default="", max_length=128)
+
+
 class Goal(BaseModel):
+    stages: list[GoalStage] = Field(default_factory=list, max_length=500)
     model_config = ConfigDict(str_strip_whitespace=True, extra="forbid")
     types: list[Literal["考试", "实践", "知识", "能力", "探索"]] = Field(min_length=1, max_length=5)
     scope: str = Field(min_length=1, max_length=500)
@@ -444,7 +451,16 @@ def verify(uid: str, turn: verification.Turn, db=Depends(task_database)):
     target = turn.target if turn.action == "appeal" else -1
     if turn.action == "appeal" or turn.action == "answer" and state["history"][target]["passed"]:
         task = db.scalar(text("SELECT snapshot FROM cognitive_tasks WHERE id=:id"), dict(id=uid))
-        contributions.mastery(db, uid, json.loads(task), state["history"], state["history"][target]["at"], turn.objection)
+        task = json.loads(task)
+        contributions.mastery(db, uid, task, state["history"], state["history"][target]["at"], turn.objection)
+        if turn.action == "appeal":
+            return state
+        item = state["history"][-1]
+        target = "body:" + task["body_id"] if task.get("body_id") else task["scope"]
+        unit = echoes.identity(target, **task["criteria"][item["index"]])
+        state["credited"] = echoes.credit(
+            db, [(unit, item["question"], item["answer"])],
+            echoes.datetime.fromisoformat(item["at"]).timestamp(), "实践", uid)
     return state
 
 

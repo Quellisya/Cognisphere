@@ -1,5 +1,8 @@
 import { useEffect, useState } from 'react'
 
+import type { Body } from './BodyEditor'
+import { StagePath, type Stage } from './StagePath'
+
 const types = ['考试','实践','知识','能力','探索']
 const questions = {
   scope:'想覆盖哪些内容？', deadline:'计划何时完成？',
@@ -7,7 +10,7 @@ const questions = {
 }
 type Field = keyof typeof questions
 const fields = Object.keys(questions) as Field[]
-export type Goal = {id?:string, types:string[]} & Record<Field,string>
+export type Goal = {id?:string, stages?:Stage[], types:string[]} & Record<Field,string>
 
 export function extractGoal(reply:string): Goal {
   const data = JSON.parse(reply.trim().replace(/^```(?:json)?|```$/g,''))
@@ -55,7 +58,8 @@ function Interview({initial, cancel, saved, token}:{
   </fieldset>
 }
 
-export function Goals({token,draft,interview}:{
+export function Goals({token,draft,interview,bodies,locate}:{
+  bodies:Body[],locate:(body:Body)=>void,
   token:string,draft?:Goal,interview:(g?:Goal)=>void
 }) {
   const [goals,list] = useState<Goal[]>([])
@@ -67,6 +71,8 @@ export function Goals({token,draft,interview}:{
   return <>{goals.map(g=><article key={g.id}>
     <strong>{g.scope} · {g.deadline}</strong>
     <p>{g.types.join('、')} · {g.budget}</p><p>{g.outcome}</p>
+    <StagePath goal={g} token={token} bodies={bodies} locate={locate}
+      saved={updated=>list(old=>old.map(item=>item.id===updated.id?updated:item))}/>
     <button onClick={()=>interview(g)}>修改目标</button>
   </article>)}</>
 }
