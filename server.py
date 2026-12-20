@@ -327,7 +327,14 @@ def task_database():
         yield db
 
 
+class GoalStage(BaseModel):
+    node: str = Field(min_length=1, max_length=128)
+    done: bool = False
+    skipped: str = Field(default="", max_length=128)
+
+
 class Goal(BaseModel):
+    stages: list[GoalStage] = Field(default_factory=list, max_length=500)
     model_config = ConfigDict(str_strip_whitespace=True, extra="forbid")
     types: list[Literal["考试", "实践", "知识", "能力", "探索"]] = Field(min_length=1, max_length=5)
     scope: str = Field(min_length=1, max_length=500)

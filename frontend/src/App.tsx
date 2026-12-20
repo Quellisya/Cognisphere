@@ -106,7 +106,7 @@ export function App({ session }: { session?: Session }) {
         <button onClick={() => setMode(demo ? session && !workspace ? 'welcome' : 'personal' : 'demo')}>
           {demo ? '退出演示' : '体验演示宇宙'}
         </button>
-        {!demo && session && <Chat bodies={bodies} key={workspace?.path} token={session.token} path={workspace?.path} commit={changeGalaxy} />}
+        {!demo && session && <Chat locate={setSelected} bodies={bodies} key={workspace?.path} token={session.token} path={workspace?.path} commit={changeGalaxy} />}
       </section>
       {!welcome && <Controls token={!demo && workspace ? session?.token : undefined} bodies={demo ? [] : bodies} related={id => related.current(id)} key={workspace?.path + mode} />}
     </main>
