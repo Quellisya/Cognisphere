@@ -1,3 +1,4 @@
+import { Backup } from './Backup'
 import { Planner } from './Planner'
 import { useRef } from 'react'
 import { Notes } from './Notes'
@@ -72,6 +73,7 @@ export function App({ session }: { session?: Session }) {
       </Camera>
       <section className={workspace && !demo ? "workspace-tools" : undefined} aria-live="polite">
         <h1>{welcome ? '开启你的知识宇宙' : demo ? '演示宇宙' : workspace?.name ?? '我的知识宇宙'}</h1>
+        {!demo && session && <Backup token={session.token} active={!!workspace}/>}
         {!demo && workspace && <div>{workspace.path}</div>}
         {workspace && session && !demo && <Planner key={workspace.path} token={session.token}/>}
         <>{workspace && session && !demo ? <Notes renderGrowth={setGrowth} choose={setSelected} related={related} sky={sky} bodies={bodies} key={workspace.path} token={session.token}/> : <p>{welcome ? '本机使用，无需登录' : demo ? '示例节点不会写入你的宇宙' : '尚无知识节点'}</p>}</>
