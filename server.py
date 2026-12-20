@@ -360,6 +360,7 @@ def goals(db=Depends(goal_database)):
 class PlannedTask(BaseModel):
     title: str = Field(min_length=1, max_length=200)
     goal: str
+    shared: list[str] = Field(default_factory=list, max_length=128)
     day: date
     minutes: int = Field(ge=1, le=1440)
     done: bool = False
@@ -388,7 +389,7 @@ def read_plan(db=Depends(planner_database)):
 def write_plan(plan: Planner, db=Depends(planner_database)):
     if read_plan(db).version != plan.version:
         raise HTTPException(409)
-    if {task.goal for task in plan.tasks} - {goal["id"] for goal in goals(db)}:
+    if {gid for task in plan.tasks for gid in [task.goal, *task.shared]} - {goal["id"] for goal in goals(db)}:
         raise HTTPException(422)
     plan.version += 1
     db.execute(text("INSERT OR REPLACE INTO planner VALUES (1,:snapshot)"),
