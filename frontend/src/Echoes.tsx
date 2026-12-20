@@ -4,7 +4,7 @@ type Unit = {
   prediction:{independent:boolean}|null, cycle:string, dates:string[], id:string, scope:string, dimension:string, question:string, standard:string, minutes:number
 }
 type Queue = {states:Record<string,Memory>, trust:{scope:string,dimension:string,hits:number,total:number,level:number,misses:number}[],future:number, upcoming:string|null, intervals:number[], due:Unit[]}
-type Memory = {level:number, items:{id:string, dimension:string, risk:number, due:boolean, level:number}[]}
+type Memory = {level:number, items:{id:string, body_id:string, scope:string, dimension:string, result?:string, risk:number, due:boolean, level:number}[]}
 const levels = ['稳定','待复习','记忆衰退','需重新学习']
 
 type Event = {result:string, stage:number, days:number, reason:string}
@@ -54,35 +54,131 @@ function Answer({unit,token,update,done}:{unit:Unit,token:string,update:(q:Queue
   </>
 }
 
-export function Echoes({token}:{token:string}) {
+import type { Body } from './BodyEditor'
+type Goal = {id:string, scope:string, outcome:string, stages:{node:string}[]}
+type Policy = {intent:string, frequency:string}
+const intents = ['仅收录','了解','短期','长期','核心']
+const normal = {intent:'长期',frequency:'活跃'}
+
+export function Echoes({token,bodies}:{token:string,bodies:Body[]}) {
+  const [region, choose] = useState('')
+  const [goalId, focus] = useState('')
+  const [goals, setGoals] = useState<Goal[]>([])
+  const [storage, setStorage] = useState('')
+  const [policies, configure] = useState<Record<string,Policy>>({})
+  const policy = policies[region] ?? normal
+  function change(next:Policy) {
+    const values = {...policies,[region]:next}
+    localStorage.setItem(storage,JSON.stringify(values))
+    configure(values)
+    setBatch(undefined)
+  }
+
   const [event, record] = useState<Event>()
   const [data, setData] = useState<Queue>()
   const [failed, setFailed] = useState(false)
   const [budget, setBudget] = useState(()=>Number(localStorage.getItem('echo-budget') ?? 12))
+  const [batch, setBatch] = useState<string[]>()
   const [skipped, skip] = useState<string[]>([])
   useEffect(() => {
     fetch('/api/v1/echoes').then(r=>{
       if (!r.ok) throw Error()
       return r.json()
-    }).then(setData).catch(()=>setFailed(true))
+    }).then(async queue=>{
+      const session = await fetch("/api/session").then(r=>r.json())
+      const key = "echo-policy:"+session.workspace.path
+      setStorage(key)
+      configure(JSON.parse(localStorage.getItem(key) ?? "{}"))
+      setGoals(await fetch("/api/v1/goals").then(r=>r.json()))
+      setData(queue)
+    }).catch(()=>setFailed(true))
   }, [])
   if (!data) return <p>{failed?'无法读取复习记录':'正在读取…'}</p>
+  const byId = new Map(bodies.map(b=>[b.id,b]))
+  const regions = new Map<string,string>()
+  const goal = goals.find(g=>g.id===goalId)
+  const nodes = new Set(goal?.stages?.map(s=>s.node))
+  const groups = new Map<string,string>()
+  const items = Object.values(data.states).flatMap(s=>s.items).filter(i=>{
+    let body = byId.get(i.body_id)
+    let matches = !goal || goal.scope===i.scope
+    const seen = new Set<string>()
+    while (body && !seen.has(body.id)) {
+      seen.add(body.id)
+      if (nodes.has(body.id) || goal?.scope===body.name) matches=true
+      if (body.kind==='星系') break
+      body = byId.get(body.parent)
+    }
+    const key = body ? 'body:'+body.id : 'scope:'+i.scope
+    regions.set(key,body?.name ?? i.scope)
+    groups.set(i.id,key)
+    return (!region || region===key) && matches
+  })
+  const allowed = new Set(items.map(i=>i.id))
+  const slow = new Set<string>()
+  const plan = (u:Unit)=>policies[groups.get(u.id)!] ?? normal
+  const candidates = data.due.filter(u=>{
+    if (!allowed.has(u.id) || skipped.includes(u.id)) return false
+    const {frequency,intent} = plan(u)
+    if (frequency==='暂停' || intent==='仅收录') return false
+    if (frequency==='低频' || intent==='了解') {
+      const key = groups.get(u.id)!
+      if (slow.has(key)) return false
+      slow.add(key)
+    }
+    return true
+  }).sort((a,b)=>intents.indexOf(plan(b).intent)-intents.indexOf(plan(a).intent))
+
+  const tested = items.filter(i=>i.result)
   const selected:Unit[] = []
   let minutes = 0
-  for (const unit of data.due) {
-    if (!skipped.includes(unit.id) && minutes + unit.minutes <= budget) {
+  for (const unit of candidates) {
+    if ((!batch || batch.includes(unit.id)) && !skipped.includes(unit.id) && minutes + unit.minutes <= budget) {
       selected.push(unit)
       minutes += unit.minutes
     }
   }
   return <>
+    <label>恢复星系<select value={region} onChange={e=>{choose(e.target.value);setBatch(undefined)}}>
+      <option value="">全部星系</option>
+      {[...regions].map(([id,name])=><option key={id} value={id}>{name}</option>)}
+    </select></label>
+    <small>未关联天体时按知识范围分组。低频或了解每组安排一项，仅收录和暂停保留历史。常规优先级为核心、长期、短期、了解。</small>
+    {region && <>
+      <label>记忆意图<select value={policy.intent} onChange={e=>change({...policy,intent:e.target.value})}>
+        {intents.map(i=><option key={i}>{i}</option>)}
+      </select></label>
+      <label>复习频率<select value={policy.frequency} onChange={e=>change({...policy,frequency:e.target.value})}>
+        {['活跃','低频','暂停'].map(i=><option key={i}>{i}</option>)}
+      </select></label>
+    </>}
+    <label>恢复目标<select value={goalId} onChange={e=>{focus(e.target.value);setBatch(undefined)}}>
+      <option value="">全部目标</option>
+      {goals.map(g=><option key={g.id} value={g.id}>{g.outcome}</option>)}
+    </select></label>
     <label>每日预算 <select value={budget} onChange={e=>{
       localStorage.setItem('echo-budget', e.target.value)
       setBudget(Number(e.target.value))
     }}>
       {[0,10,12,15].map(n=><option key={n} value={n}>{n?n+' 分钟':'暂停'}</option>)}
     </select></label>
+    <p>预计高风险 {items.filter(i=>i.risk>=2).length} 项（含优先重新核验）</p>
+    <p>实测 {tested.length} 项 · 独立正确 {tested.filter(i=>i.result==="独立正确").length} 项 · 未测 {items.length-tested.length} 项</p>
+    <small>按每项最近一次复习统计，风险估计不代表遗忘。</small>
     <p>到期共 {data.due.length} 项 · 备考可用模拟卷加练，提前练习保留原到期日。</p>
+    <button disabled={!budget} onClick={()=>{
+      const pool = [...candidates]
+      const ids:string[] = []
+      let remaining = budget
+      while (pool.length && remaining > 0) {
+        const [unit] = pool.splice(Math.floor(Math.random()*pool.length),1)
+        if (unit.minutes > remaining) continue
+        ids.push(unit.id)
+        remaining -= unit.minutes
+      }
+      setBatch(ids)
+    }}>{batch ? "下一批抽测" : "开始抽测"}</button>
+    {batch && <button onClick={()=>setBatch(undefined)}>结束抽测</button>}
     <p>今日安排 · {selected.length} 项 · {minutes} 分钟</p>
     {event && <><p>{event.result} · 阶段 {event.stage} · {event.days} 天</p><p>{event.reason}</p></>}
     {data.trust.map(t=><p key={JSON.stringify([t.scope,t.dimension])}>
