@@ -310,6 +310,7 @@ class Criterion(BaseModel):
 
 
 class Task(BaseModel):
+    core: bool = False
     body_id: str = Field(default="", max_length=128)
     model_config = ConfigDict(str_strip_whitespace=True, extra="forbid")
     source: Literal["外部成果", "学习日志"]
@@ -446,13 +447,29 @@ def verify(uid: str, turn: verification.Turn, db=Depends(task_database)):
     target = turn.target if turn.action == "appeal" else -1
     if turn.action in ("answer", "appeal") and state["history"][target]["passed"]:
         task = db.scalar(text("SELECT snapshot FROM cognitive_tasks WHERE id=:id"), dict(id=uid))
-        contributions.mastery(db, uid, json.loads(task), state["history"], state["history"][target]["at"])
+        task = json.loads(task)
+        contributions.mastery(db, uid, task, state["history"], state["history"][target]["at"])
+        if turn.action == "appeal":
+            return state
+        item = state["history"][-1]
+        target = "body:" + task["body_id"] if task.get("body_id") else task["scope"]
+        unit = echoes.identity(target, **task["criteria"][item["index"]])
+        state["credited"] = echoes.credit(
+            db, [(unit, item["question"], item["answer"])],
+            echoes.datetime.fromisoformat(item["at"]).timestamp(), "实践", uid)
     return state
 
 
 @app.post("/api/v1/contributions", dependencies=[Depends(authorize)])
 def confirm_discovery(data: contributions.Discovery, db=Depends(task_database)):
     return contributions.discover(db, data)
+
+
+@app.post("/api/v1/contributions/connection", dependencies=[Depends(authorize)])
+def confirm_connection(data: contributions.Connection, db=Depends(task_database)):
+    root = Path(json.loads(current.read_text("utf8"))["path"])
+    link_table(db)
+    return contributions.connect(db, data, notes.scan(root / "knowledge"))
 
 
 @app.get("/api/v1/contributions")

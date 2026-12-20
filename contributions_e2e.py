@@ -10,6 +10,7 @@ from playwright.sync_api import sync_playwright, expect
 
 @contextmanager
 def service(root):
+    (root / "notes.py").write_text(Path("notes.py").read_text("utf8").replace("8765","8847"), encoding="utf8")
     script = root / "server.py"
     clock = """
 from datetime import datetime, timezone, timedelta
@@ -20,13 +21,13 @@ class Clock(datetime):
         return cls(2030, 1, 1, tzinfo=timezone.utc) + timedelta(days=day)
 verification.datetime = echoes.datetime = Clock
 """
-    script.write_text(Path("server.py").read_text("utf8").replace("8765","8846").replace("Path(__file__).parent", "Path.cwd()").replace("app.mount(", clock + "app.mount("), encoding="utf8")
+    script.write_text(Path("server.py").read_text("utf8").replace("8765","8847").replace("Path(__file__).parent", "Path.cwd()").replace("app.mount(", clock + "app.mount("), encoding="utf8")
     process = subprocess.Popen([sys.executable, str(script)], env=dict(os.environ, PYTHONPATH=str(Path.cwd()) + os.pathsep + os.getenv("PYTHONPATH",""), COGNISPHERE_HOME=str(root)))
     try:
         for _ in range(60):
             assert process.poll() is None, "Local server failed"
             try:
-                page.goto("http://127.0.0.1:8846", wait_until="networkidle")
+                page.goto("http://127.0.0.1:8847", wait_until="networkidle")
                 break
             except Exception:
                 time.sleep(.1)
@@ -47,7 +48,9 @@ class Provider(BaseHTTPRequestHandler):
         payload = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
         prompt = payload["messages"][-1]["content"]
         reply = "连接成功"
-        if "发现核验" in prompt:
+        if "跨域审核" in prompt:
+            reply = json.dumps(dict(valid=True, level=2, independent=True, supported=True))
+        elif "发现核验" in prompt:
             reply = json.dumps(dict(valid=True, supported=True))
         elif "补齐" in prompt:
             reply = json.dumps(dict(path=["系统", "Shell Lab"], children=["信号","进程","作业"]))
@@ -93,6 +96,7 @@ with TemporaryDirectory(dir=Path.cwd()) as tmp, sync_playwright() as driver:
         page.get_by_label("成果原文").fill("已实现信号处理")
         page.get_by_label("核验范围").fill("Shell Lab")
         page.get_by_label("难度").select_option("综合实践任务")
+        page.get_by_label("核心知识").check()
         page.get_by_label("独立产出").fill("代码与复现实验")
         page.get_by_label("验收标准").fill("说明信号处理")
         page.get_by_text("增加标准").click()
@@ -177,4 +181,31 @@ with TemporaryDirectory(dir=Path.cwd()) as tmp, sync_playwright() as driver:
         page.get_by_text("返回工作区").click()
         page.get_by_role("button", name="认知核心").click()
         expect(page.get_by_role("dialog")).to_contain_text("Shell 作业管理 · 0.00")
+        page.reload()
+        for title in ["线性代数", "机器学习"]:
+            page.get_by_text("捕获想法").click()
+            page.get_by_label("Markdown 原文").fill(title)
+            page.get_by_text("保存笔记").click()
+            if title == "机器学习":
+                page.get_by_label("联系类型").select_option(label="依赖")
+                page.get_by_text("建立联系").click()
+                expect(page.get_by_text("依赖 · 线性代数", exact=True)).to_be_visible()
+            page.get_by_role("button", name="关闭", exact=True).click()
+        page.get_by_role("button", name="认知核心").click()
+        page.get_by_label("跨域证据").fill("线性神经网络的多层计算可以通过矩阵乘法结合律合并")
+        page.get_by_text("核验跨域成果").click()
+        expect(page.get_by_role("dialog")).to_contain_text("连接 C · 1.00")
+        page.get_by_label("贡献类别").select_option("E")
+        page.get_by_text("核验跨域成果").click()
+        expect(page.get_by_text("同一关系已计入贡献")).to_be_visible()
+        day.write_text("1")
+        page.reload()
+        page.get_by_role("button", name="记忆回响").click()
+        unit = page.locator("article").filter(has_text="Shell Lab").first
+        unit.get_by_label("复习回答").fill("循环回收退出的子进程")
+        unit.get_by_text("确认复习评分").click()
+        expect(page.get_by_text("独立正确 · 阶段 1 · 3 天")).to_be_visible()
+        page.reload()
+        page.get_by_role("button", name="认知核心").click()
+        expect(page.get_by_role("dialog")).to_contain_text("复习 R · 0.50")
         provider.shutdown()

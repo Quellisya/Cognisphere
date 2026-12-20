@@ -5,7 +5,7 @@ import './exam.css'
 
 export type Paper = {modules?:string[],id:string,scope:string,mode:string,minutes:number,total:number,kind:string,points:number,questions:string[]}
 type Grade = {score:number,basis:string,cause:string,advice:string}
-export type Attempt = {grades?:Grade[],causes?:string[],planned?:boolean,id:string,paper:Paper,answers:string[],marked:boolean[],deadline:number,submitted:boolean,revision:number}
+export type Attempt = {credited?:number,grades?:Grade[],causes?:string[],planned?:boolean,id:string,paper:Paper,answers:string[],marked:boolean[],deadline:number,submitted:boolean,revision:number}
 
 export function Content({value}:{value:string}) {
   return <div className="exam-text">{value.split(/(```[\s\S]*?```|\$\$[\s\S]*?\$\$|\$[^$]+\$)/).map((s,i)=>{
@@ -91,7 +91,7 @@ export function Exam({initial,token}:{initial:Attempt,token:string}) {
       <strong>{submitted?'已交卷':`剩余 ${Math.floor(left/60)}:${String(left%60).padStart(2,'0')}`}</strong> · <span>{status}</span>
       <div>答题卡 {answers.map((a,i)=><button key={i} onClick={()=>document.getElementById('answer'+i)?.focus()}>
         {i+1}{a.trim()?' ✓':' ○'}{marked[i]?' ★':''}</button>)}</div>
-      <small>用 $ 包裹公式，三反引号包裹代码。关闭后继续计时，到时自动交卷。</small>
+      {exam.credited !== undefined && <p>独立满分抵扣 {exam.credited} 项到期复习 · 其余按原周期安排</p>}<small>用 $ 包裹公式，三反引号包裹代码。关闭后继续计时，到时自动交卷。</small>
     </section>
     {submitted && !exam.grades && <button disabled={busy} onClick={mark}>本地模型批改</button>}
     {submitted && [...new Set(modules)].map(name=>{
