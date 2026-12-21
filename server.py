@@ -160,7 +160,14 @@ class Body(BaseModel):
     color: Literal["#88ccff", "#ffbb55", "#de99ff"]
 
 
+def validate_projections(edges, galaxies):
+    if any(e["kind"] == "投影" and e["target"] not in galaxies for e in edges):
+        raise HTTPException(409, "投影目标不存在，请先移除对应投影")
+
+
 def persist_sky(db, bodies):
+    if db.dialect.has_table(db, "knowledge_links"):
+        validate_projections(links(db), {b.id for b in bodies if b.kind == "星系"})
     db.execute(text("CREATE TABLE IF NOT EXISTS sky (id INTEGER PRIMARY KEY, data TEXT NOT NULL)"))
     old = json.loads(db.scalar(text("SELECT data FROM sky WHERE id=1")) or "[]")
     chronicle.capture(db,"sky",old,[body.model_dump() for body in bodies])
@@ -187,7 +194,9 @@ def save_bodies(path: str, bodies: list[Body], origin: str = Header(), x_session
             chain.add(node)
             node = parents[node]
         checked.update(chain)
-    with database(root).begin() as db:
+    with notes.lock, database(root).begin() as db:
+        if parents.keys() & notes.scan(root / "knowledge").keys():
+            raise HTTPException(409, "实体 ID 冲突")
         persist_sky(db, bodies)
     return bodies
 
@@ -238,6 +247,53 @@ def record(db, before, label, aliases):
     return structure(db)
 
 
+@app.get("/api/v2/neighborhood")
+def neighborhood(path: str, entityId: str, projectionId: str | None = None):
+    if not current.exists() or json.loads(current.read_text("utf8"))["path"] != path:
+        raise HTTPException(409)
+    root = Path(path)
+    with notes.lock, database(root).begin() as db:
+        state = structure(db)
+        nodes = notes.scan(root / "knowledge")
+        sky = db.scalar(text("SELECT data FROM sky WHERE id=1")) if db.dialect.has_table(db, "sky") else None
+        bodies = {b["id"]: b for b in json.loads(sky or "[]")}
+        uid = state["aliases"].get(entityId, entityId)
+        if uid not in nodes and uid not in bodies:
+            raise HTTPException(404)
+        if uid in nodes and uid in bodies:
+            raise HTTPException(409, "实体 ID 冲突")
+        edges = [edge for edge in state["links"] if uid in (edge["node"], edge["target"])]
+        if projectionId is not None and not any(
+                edge["kind"] == "投影" and edge["id"] == projectionId and edge["node"] == uid
+                for edge in edges):
+            raise HTTPException(404)
+        nearby = {uid}
+        for edge in edges:
+            nearby.update((edge["node"], edge["target"]))
+        nearby.update(b["id"] for b in bodies.values() if b["parent"] == uid)
+        # Include ancestor paths for every visible projection.
+        pending = list(nearby)
+        while pending:
+            parent = bodies.get(pending.pop(), {}).get("parent")
+            if parent and parent not in nearby:
+                nearby.add(parent)
+                pending.append(parent)
+        aliases = {k: v for k, v in state["aliases"].items() if v in nearby}
+        identities = {uid} | {k for k, v in aliases.items() if v == uid}
+        evidence, reviews = [], []
+        if db.dialect.has_table(db, "cognitive_tasks"):
+            for task_id, raw in db.execute(text("SELECT id,snapshot FROM cognitive_tasks ORDER BY id")):
+                task = json.loads(raw)
+                if task.get("body_id") in identities:
+                    evidence.append(dict(id=task_id, **task, verification=verification.load(db, task_id)))
+            if evidence:
+                reviews = [unit for unit in echoes.units(db).values() if unit["body_id"] in identities]
+        return dict(entityId=uid, projectionId=projectionId, revision=state["revision"],
+                    bodies=[b for key, b in bodies.items() if key in nearby],
+                    notes=[note for key, (_, note) in nodes.items() if key in nearby],
+                    links=edges, aliases=aliases, evidence=evidence, reviews=reviews)
+
+
 @app.get("/api/v1/structure")
 def read_structure():
     root = Path(json.loads(current.read_text("utf8"))["path"])
@@ -253,6 +309,8 @@ def undo(x_revision: int = Header()):
         if not before["history"]:
             raise HTTPException(409)
         previous = json.loads(db.scalar(text("SELECT previous FROM structure_history ORDER BY revision DESC LIMIT 1")))
+        sky = db.scalar(text("SELECT data FROM sky WHERE id=1")) if db.dialect.has_table(db, "sky") else None
+        validate_projections(previous["links"], {b["id"] for b in json.loads(sky or "[]") if b["kind"] == "星系"})
         db.execute(text("DELETE FROM knowledge_links"))
         if previous["links"]:
             db.execute(text("INSERT INTO knowledge_links VALUES (:id,:node,:target,:kind)"), previous["links"])
