@@ -84,6 +84,33 @@ def check_exports(dialog, label, snapshot):
     assert dict(line[2:].split(": ", 1) for line in markdown[2:]) == fields
 
 
+def check_restore(page, destination, reports):
+    def get(route):
+        response = page.request.get(urljoin(page.url, "/api/" + route))
+        assert response.ok, response.status
+        return response.json()
+
+    session = get("session")
+    routes = ["notes", "links", "tasks", "echoes", "contributions", "weekly?zone=UTC"]
+    routes += [f"tasks/{task['id']}/verification" for task in get("v1/tasks")]
+    expected = {route: get("v1/" + route) for route in routes}
+    assert expected["weekly?zone=UTC"] == reports
+    assert any(unit.get("last", {}).get("answer") == "循环回收退出的子进程"
+               for unit in expected["echoes"]["due"])
+    headers = {"Origin": urljoin(page.url, "/").rstrip("/"), "X-Session": session["token"]}
+    backup = page.request.post(urljoin(page.url, "/api/v1/backup"), headers=headers)
+    assert backup.ok, backup.status
+    for status in (200, 422):
+        result = page.request.post(urljoin(page.url, "/api/v1/restore"), headers=headers,
+                                   params={"destination": str(destination)}, data=backup.body())
+        assert result.status == status, result.text()
+        restored = get("session")
+        assert restored["workspace"]["path"] == str(destination)
+        assert restored["bodies"] == session["bodies"]
+        for route in routes:
+            assert get("v1/" + route) == expected[route], route
+
+
 class Provider(BaseHTTPRequestHandler):
     score = 4
     def do_POST(self):
@@ -93,7 +120,10 @@ class Provider(BaseHTTPRequestHandler):
         if "跨域审核" in prompt:
             reply = json.dumps(dict(valid=True, level=2, independent=True, supported=True))
         elif "发现核验" in prompt:
-            reply = json.dumps(dict(valid=True, supported=True))
+            evidence = json.loads(payload["messages"][-2]["content"])["资料"]
+            synonym = evidence["name"] == "命令行实验室" and any(
+                name == "Shell Lab" for name, detail in evidence["previous"])
+            reply = json.dumps(dict(valid=not synonym, supported=True))
         elif "补齐" in prompt:
             reply = json.dumps(dict(path=["系统", "Shell Lab"], children=["信号","进程","作业"]))
         elif "试卷" in prompt:
@@ -212,6 +242,17 @@ with TemporaryDirectory(dir=Path.cwd()) as tmp, sync_playwright() as driver:
         expect(page.get_by_text("该对象已计入首次发现")).to_be_visible()
         expect(page.get_by_role("dialog")).to_contain_text("探索 E · 2.00")
         page.get_by_role("button", name="关闭", exact=True).click()
+        page.get_by_text("新建天体", exact=True).click()
+        page.get_by_role("dialog").get_by_label("名称").fill("命令行实验室")
+        page.get_by_role("button", name="保存", exact=True).click()
+        expect(page.get_by_label("编辑星图")).to_contain_text("命令行实验室")
+        page.get_by_role("button", name="认知核心").click()
+        page.get_by_label("发现对象").select_option(label="命令行实验室")
+        page.get_by_label("范围与关联").fill("通过信号管理进程和作业状态")
+        page.get_by_text("确认并核验发现").click()
+        expect(page.get_by_text("待核验，请补充独立说明或检查重复")).to_be_visible()
+        expect(page.get_by_role("dialog")).to_contain_text("探索 E · 2.00")
+        page.get_by_role("button", name="关闭", exact=True).click()
         page.get_by_text("提交成果").click()
         page.get_by_label("成果原文").fill("已实现信号处理")
         page.get_by_label("核验范围").fill("Shell 作业管理")
@@ -284,6 +325,9 @@ with TemporaryDirectory(dir=Path.cwd()) as tmp, sync_playwright() as driver:
         assert any(c["original"] in original["event_ids"] for c in revised["corrections"])
         for label, snapshot in [("修订 2", revised), ("旧版 1", original)]:
             check_exports(dialog, label, snapshot)
+        restored_path = root / "恢复副本"
+        check_restore(page, restored_path, reports)
+        path = str(restored_path)
         provider.shutdown()
 
     # Synthetic confirmed events spread over five local dates, so H = 1.
