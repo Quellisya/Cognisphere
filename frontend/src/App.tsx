@@ -1,3 +1,4 @@
+import {PlanetGraph} from './PlanetGraph'
 import { StaticScene } from './Celestials'
 import { ActiveBody, VisibleBodies, skyPageSize } from './Growth'
 import { Sharing } from './Sharing'
@@ -154,6 +155,7 @@ export function App({ session }: { session?: Session }) {
     function escape(event:KeyboardEvent) {
       if (event.key!=='Escape' || event.defaultPrevented || document.querySelector('dialog[open], .space-panel')) return
       if (more) setMore(false)
+      else if (planet) setPlanet(undefined)
       else if (trail.length) back(trail.length-1)
       else setPlanet(undefined)
       event.preventDefault()
@@ -190,10 +192,18 @@ export function App({ session }: { session?: Session }) {
             : <button key={id} onClick={()=>back(i+1)}>{bodies.find(b=>b.id===id)?.name}</button>)}
           {!scope.length && <span>空星系</span>}
         </>}
-        {planet && <strong>{active.name}</strong>}
+        {planet && planet!==current?.id && <strong>{active.name}</strong>}
+        {!planet && <button onClick={()=>setPlanet(active.id)}>知识关系图</button>}
         <button aria-expanded={more} onClick={()=>setMore(!more)}>更多</button>
         {more && <button onClick={()=>{setMore(false); setSelected(active)}}>编辑外观</button>}
       </nav>}
+      {personal && planet && active && workspace && !drawer && !selected &&
+        <PlanetGraph key={workspace.path+':'+planet} path={workspace.path} root={planet}
+          onClose={()=>{setPlanet(undefined); focus(active)}}
+          onTarget={id=>{
+            const destination = bodies.find(body=>body.id===id)
+            if (destination) {locate(destination); setPlanet(id)}
+          }}/>}
       <section hidden={personal && !drawer} className={personal ? "workspace-tools glass" : undefined} aria-live="polite">
         {personal && drawer && <div className="drawer-heading">
             <strong>{t(drawer==='manage'?'管理':'AI 向导')}</strong>

@@ -41,15 +41,14 @@ function NoteEvidence({query}:{query:string}) {
 
 export function Notes({workspacePath, locate, token, bodies, sky, renderGrowth, choose: chooseBody, related: lookup}: {workspacePath:string, locate:(body:Body)=>void, renderGrowth:(node:React.ReactNode)=>void, choose:(b:Body)=>void, related: React.RefObject<(id:string) => string[]>, sky: HTMLDivElement | null, token: string, bodies: Body[]}) {
   const tr=useText()
-  const galaxies = bodies.filter(body => body.kind === '星系')
   const [structure, update] = useState<Structure>({links:[], aliases:{}, revision:0, history:[]})
   const {links, aliases} = structure
   const [preview, show] = useState('')
   const [records, list] = useState<Note[]>([])
   const notes = records.filter(n => !aliases[n.id!])
-  const title = (id:string) => records.find(n => n.id === id)?.body.split('\n')[0] ?? galaxies.find(g => g.id === id)?.name ?? id
+  const title = (id:string) => records.find(n => n.id === id)?.body.split('\n')[0] ?? bodies.find(g => g.id === id)?.name ?? id
   const [filter, setFilter] = useState('')
-  const active = galaxies.find(g => g.id === filter)
+  const active = bodies.find(g => g.id === filter)
 
   const [view, switchTo] = useState('列表')
   const [selected, select] = useState<string>()
@@ -119,7 +118,7 @@ export function Notes({workspacePath, locate, token, bodies, sky, renderGrowth, 
     renderGrowth(<Growth bodies={bodies} choose={chooseBody} notes={notes} projected={projected}/>)
     lookup.current = id => notes.filter(n => projected(n.id,id)).map(n => title(n.id!))
   }, [records, structure, lookup, bodies, renderGrowth, chooseBody])
-  const hasProjection = (note: Note) => galaxies.some(g => projected(note.id, g.id))
+  const hasProjection = (note: Note) => bodies.some(g => projected(note.id, g.id))
   const terms = natural ? (concepts ?? []).filter(group =>
     group.some(term => keyword.includes(term))).flat() : []
   const direct = new Set<string>()
@@ -148,7 +147,7 @@ export function Notes({workspacePath, locate, token, bodies, sky, renderGrowth, 
   const matches = keyword && !state && !relation ? bodies.filter(item =>
     (!active || item.parent === active.id || item.id === active.id)
     && item.name.toLowerCase().includes(keyword)) : []
-  const options = galaxies.map(g => <option key={g.id} value={g.id}>{g.name}</option>)
+  const options = bodies.map(g => <option key={g.id} value={g.id}>{g.name}</option>)
 
   async function commit(action: "merge" | "undo") {
     saving(true)
@@ -212,7 +211,7 @@ export function Notes({workspacePath, locate, token, bodies, sky, renderGrowth, 
 
   const [destination, choose] = useState('')
   const [batch, reveal] = useState(false)
-  const galaxy = galaxies.find(g => g.id === destination)
+  const galaxy = bodies.find(g => g.id === destination)
   const [sort, order] = useState('默认顺序')
   if (sort !== '默认顺序') {
     visible.sort((a,b) => title(a.id!).localeCompare(title(b.id!), 'zh-CN'))
@@ -226,14 +225,14 @@ export function Notes({workspacePath, locate, token, bodies, sky, renderGrowth, 
   const tree = view === '知识树'
   const ids = new Set(local.map(n => n.id))
   const relations = tree ? local.flatMap(note => {
-    const parents = galaxies.filter(g => (!active || active === g) && projected(note.id, g.id))
+    const parents = bodies.filter(g => (!active || active === g) && projected(note.id, g.id))
     return (parents.length ? parents.map(g => g.id) : ['未归属']).map(source =>
       ({source, target: note.id!, label:'投影'}))
   }) : links.filter(l => l.kind !== '投影' && ids.has(l.node) && ids.has(l.target))
     .map(l => ({source:l.node, target:l.target, label:l.kind}))
   const roots = tree ? Array.from(new Set(relations.map(r => r.source))) : []
   const nodes = [
-    ...roots.map((id, i) => ({id, type:'input', data:{label:galaxies.find(g => g.id === id)?.name ?? id},
+    ...roots.map((id, i) => ({id, type:'input', data:{label:bodies.find(g => g.id === id)?.name ?? id},
       position:{x:i*190, y:0}})),
     ...local.map((note,i) => ({id:note.id!, type:tree ? 'output' : 'default',
       data:{label:button(note)}, position:{x:(i%5)*190, y:160*(1+Math.floor(i/5))}}))
@@ -243,7 +242,7 @@ export function Notes({workspacePath, locate, token, bodies, sky, renderGrowth, 
     <input type="search" aria-label={tr("搜索知识")} placeholder={tr("关键词或别名")} value={query} onChange={e => search(e.target.value)}/>
     <label><input type="checkbox" checked={natural} onChange={e => enable(e.target.checked)}/>{tr("自然语言检索")}</label>
     {natural && !concepts && <p>{tr("概念索引不可用，仍可关键词检索")}</p>}
-    {!!galaxies.length && <select aria-label={tr("按星系筛选")} value={active?.id ?? ''}
+    {!!bodies.length && <select aria-label={tr("按星系筛选")} value={active?.id ?? ''}
       onChange={e => {paginate(0); setFilter(e.target.value)}}>
       <option value="">{tr("全部星系")}</option>{options}
     </select>}
@@ -275,7 +274,7 @@ export function Notes({workspacePath, locate, token, bodies, sky, renderGrowth, 
       <select aria-label={tr("列表排序")} value={sort} onChange={e => {order(e.target.value); paginate(0)}}>
         <option value="默认顺序">{tr("默认顺序")}</option><option value="标题升序">{tr("标题升序")}</option><option value="标题降序">{tr("标题降序")}</option>
       </select>
-      {!!local.length && !!galaxies.length && <>
+      {!!local.length && !!bodies.length && <>
         <select aria-label={tr("批量投影目标")} value={destination} onChange={e => {choose(e.target.value); reveal(false)}}>
           <option value="">{tr("选择目标星系")}</option>{options}
         </select>
@@ -335,13 +334,13 @@ export function Notes({workspacePath, locate, token, bodies, sky, renderGrowth, 
       {draft.id && <Resources key={draft.id} node={draft.id} token={token} context={draft.body}/>}
       {records.filter(n => draft.id && aliases[n.id!] === draft.id).map(n =>
         <details key={n.id}><summary>{tr("合并来源 ·")} {n.source || title(n.id!)}</summary><pre>{n.body}</pre></details>)}
-      {draft.id && !!galaxies.length && <form onSubmit={e => {
+      {draft.id && !!bodies.length && <form onSubmit={e => {
         e.preventDefault()
         change(String(new FormData(e.currentTarget).get('galaxy')), '投影')
       }}>
         <label>{tr("投影至")}<select name="galaxy">{options}</select></label>
         <button disabled={busy}>{tr("添加投影")}</button>
-        {galaxies.filter(g => projected(draft.id, g.id)).map(g =>
+        {bodies.filter(g => projected(draft.id, g.id)).map(g =>
           <button key={g.id} type="button" disabled={busy}
             onClick={() => change(g.id, '投影', true)}>{tr("移除投影 ·")} {g.name}</button>)}
       </form>}

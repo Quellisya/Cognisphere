@@ -46,7 +46,7 @@ export function PlanetGraph({path,root,onTarget,onClose}:Props) {
   return <aside className="planet-graph" aria-label="知识关系图" onKeyDown={event=>{
     if (event.key==='Escape') {event.preventDefault(); back()}
   }}>
-    <header><strong>知识关系图</strong><button onClick={back}>{trail.length>1?'返回上一节点':'返回星图'}</button></header>
+    <div className="graph-heading"><strong>知识关系图</strong><button onClick={back}>{trail.length>1?'返回上一节点':'返回星图'}</button></div>
     {data===null ? <button onClick={()=>navigate([...trail.slice(0,-1),{...entry}])}>读取失败，重试</button>
       : !data ? <p role="status">正在读取相邻知识…</p> : <>
       <h3 aria-live="polite">{title(data.entityId)}</h3>
@@ -62,7 +62,7 @@ export function PlanetGraph({path,root,onTarget,onClose}:Props) {
         const other = outgoing ? link.target : link.node
         const selected = edge===link.id
         const source = data.notes.find(n=>n.id===link.node)?.source
-        return <section key={link.id}>
+        return <article key={link.id}>
           <div>
             <button aria-pressed={selected} onClick={()=>highlight('')}>{title(data.entityId)}</button>
             <button aria-pressed={selected} onClick={()=>highlight(selected?'':link.id)}
@@ -77,7 +77,7 @@ export function PlanetGraph({path,root,onTarget,onClose}:Props) {
             }}>{title(other)}</button>
           </div>
           <small>来源笔记 · {source || '未知'}</small>
-        </section>
+        </article>
       })}
       {data.links.length>limit && <button onClick={()=>expand(limit+8)}>展开更多（剩余 {data.links.length-limit} 条）</button>}
     </>}
