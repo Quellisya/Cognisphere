@@ -1,15 +1,15 @@
 import { StaticScene } from './Celestials'
-import { VisibleBodies, skyPageSize } from './Growth'
+import { ActiveBody, VisibleBodies, skyPageSize } from './Growth'
 import { Sharing } from './Sharing'
 import { Backup } from './Backup'
 import { OpenWorkspace, useLocation } from './WorkspacePicker'
 import { DisplayContext, useDisplay, useText } from './Display'
 import { Planner } from './Planner'
-import { useRef } from 'react'
+import { useRef, useCallback } from 'react'
 import { Notes } from './Notes'
 import { Chat } from './Chat'
 import { BodyEditor, type Body } from './BodyEditor'
-import { Camera } from './Camera'
+import { Camera, type Lens } from './Camera'
 import { DemoPlanets } from './DemoPlanets'
 import { Controls } from './Controls'
 import { Space } from './Space'
@@ -30,14 +30,53 @@ export function App({ session }: { session?: Session }) {
   const [selected, setSelected] = useState<Body>()
   const [bodies, setBodies] = useState(session?.bodies ?? [])
   const [skyPage, setSkyPage] = useState(0)
-  const pages = Math.ceil(bodies.length / skyPageSize)
+  const lens = useRef<Lens>(null)
+  const [trail, setTrail] = useState<{id:string, page:number, view:ReturnType<Lens['read']>}[]>([])
+  const [planet, setPlanet] = useState<string>()
+  const [more, setMore] = useState(false)
+  const current = bodies.find(b=>b.id===trail.at(-1)?.id)
+  const active = bodies.find(b=>b.id===planet) ?? current
+  const scope = bodies.filter(b=>b.parent===(current?.id ?? ''))
+  const pages = Math.ceil(scope.length / skyPageSize)
   const page = Math.max(0, Math.min(skyPage, pages - 1))
   const start = page * skyPageSize
-  const visible = bodies.slice(start,start+skyPageSize)
+  const visible = scope.slice(start,start+skyPageSize)
   const [target, focus] = useState<Body>()
+  const explore = useCallback((body:Body) => {
+    setMore(false)
+    if (body.kind==='星系' || bodies.some(b=>b.parent===body.id)) {
+      setTrail([...trail,{id:body.id, page, view:lens.current!.read()}])
+      setSkyPage(0)
+      setPlanet(undefined)
+      lens.current?.move()
+      requestAnimationFrame(()=>document.getElementById('explore-back')?.focus({preventScroll:true}))
+    } else setPlanet(body.id)
+  },[bodies,page,trail])
+  function back(index:number) {
+    const frame = trail[index]
+    setMore(false)
+    setPlanet(undefined)
+    setTrail(trail.slice(0,index))
+    setSkyPage(frame.page)
+    lens.current?.move(frame.view)
+    focus(bodies.find(b=>b.id===frame.id))
+  }
   function locate(body: Body) {
+    const path:typeof trail = []
+    let cursor = body
+    while(cursor.parent) {
+      const parent = bodies.find(b=>b.id===cursor.parent)
+      if (!parent || path.some(frame=>frame.id===parent.id)) break
+      path.unshift({id:parent.id,page:Math.floor(bodies.filter(b=>b.parent===parent.parent).indexOf(parent)/skyPageSize),
+        view:{x:0,y:0,scale:1}})
+      cursor = parent
+    }
+    setTrail(path)
+    setPlanet(undefined)
+    setMore(false)
+    lens.current?.move()
     setDrawer(null)
-    setSkyPage(Math.floor(bodies.indexOf(body) / skyPageSize))
+    setSkyPage(Math.floor(bodies.filter(b=>b.parent===body.parent).indexOf(body) / skyPageSize))
     focus(body)
   }
   useEffect(() => {
@@ -109,6 +148,18 @@ export function App({ session }: { session?: Session }) {
     return () => window.removeEventListener('keydown',escape)
   },[drawer])
 
+  useEffect(()=>{
+    if (!personal || drawer || selected || !active) return
+    function escape(event:KeyboardEvent) {
+      if (event.key!=='Escape' || event.defaultPrevented || document.querySelector('dialog[open], .space-panel')) return
+      if (more) setMore(false)
+      else if (trail.length) back(trail.length-1)
+      else setPlanet(undefined)
+      event.preventDefault()
+    }
+    window.addEventListener('keydown',escape)
+    return ()=>window.removeEventListener('keydown',escape)
+  })
   return (
     <DisplayContext.Provider value={t}><main ref={setShell} className="universe" data-personal={personal} data-pure={pure} data-reduced={reduced}>
       {!low && <Space reducedMotion={parallaxOverride}/>}
@@ -122,13 +173,26 @@ export function App({ session }: { session?: Session }) {
         <button onClick={() => setPure(!pure)}>{pure ? t('退出纯净模式') : t('纯净模式')}</button>
         {!pure && <button aria-pressed={low} onClick={() => setLow(!low)}>{t('低性能模式')}</button>}
       </div>}
-      <Camera key={'camera-' + mode} enabled={!welcome}>
+      <Camera lens={personal ? lens : undefined} key={'camera-' + mode} enabled={!welcome}>
         {!demo && !welcome && <div ref={setSky} />}
         {!demo && workspace ? <div ref={setCore} className="core personal-core" /> : <div className="core" aria-hidden="true" />}
         {!welcome && <span>{t('认知核心')}</span>}
         {demo && <DemoPlanets low={low || reduced} pure={pure} />}
-        {!demo && !welcome && <VisibleBodies.Provider value={visible}><StaticScene.Provider value={low || reduced}>{growth}</StaticScene.Provider></VisibleBodies.Provider>}
+        {!demo && !welcome && <ActiveBody.Provider value={planet ?? null}><VisibleBodies.Provider value={visible}><StaticScene.Provider value={low || reduced}>{growth}</StaticScene.Provider></VisibleBodies.Provider></ActiveBody.Provider>}
       </Camera>
+      {personal && active && <nav className="explore" aria-label="探索路径">
+        {!!trail.length && <>
+          <button id="explore-back" onClick={()=>back(trail.length-1)}>返回上一级</button>
+          <button onClick={()=>back(0)}>返回全景</button>
+          {trail.map(({id},i)=>i===trail.length-1
+            ? <strong key={id}>{current?.name}</strong>
+            : <button key={id} onClick={()=>back(i+1)}>{bodies.find(b=>b.id===id)?.name}</button>)}
+          {!scope.length && <span>空星系</span>}
+        </>}
+        {planet && <strong>{active.name}</strong>}
+        <button aria-expanded={more} onClick={()=>setMore(!more)}>更多</button>
+        {more && <button onClick={()=>{setMore(false); setSelected(active)}}>编辑外观</button>}
+      </nav>}
       <section hidden={personal && !drawer} className={personal ? "workspace-tools glass" : undefined} aria-live="polite">
         {personal && drawer && <div className="drawer-heading">
             <strong>{t(drawer==='manage'?'管理':'AI 向导')}</strong>
@@ -143,14 +207,14 @@ export function App({ session }: { session?: Session }) {
         </> : <h1>{welcome ? t('开启你的知识宇宙') : demo ? t('演示宇宙') : workspace?.name ?? t('我的知识宇宙')}</h1>}
         {workspace && session && !demo && <Planner shell={shell} key={"planner-"+workspace.path} token={session.token}/>}
         {personal && <h2>{t('列表与笔记')}</h2>}
-        <>{workspace && session && !demo ? <Notes workspacePath={workspace.path} locate={locate} renderGrowth={setGrowth} choose={setSelected} related={related} sky={sky} bodies={bodies} key={workspace.path} token={session.token}/> : <p>{welcome ? t('本机使用，无需登录') : demo ? t('示例节点不会写入你的宇宙') : t('尚无知识节点')}</p>}</>
+        <>{workspace && session && !demo ? <Notes workspacePath={workspace.path} locate={locate} renderGrowth={setGrowth} choose={explore} related={related} sky={sky} bodies={bodies} key={workspace.path} token={session.token}/> : <p>{welcome ? t('本机使用，无需登录') : demo ? t('示例节点不会写入你的宇宙') : t('尚无知识节点')}</p>}</>
         {!demo && workspace && session && <>
           {(['星系', '天体'] as const).map(kind => <button key={kind} onClick={() =>
-            setSelected({kind, name:'', id:'', parent:'', x:kind === '星系' ? 25 : 75, y:50, color:'#88ccff'})
+            setSelected({kind, name:'', id:'', parent:current?.id ?? '', x:kind === '星系' ? 25 : 75, y:50, color:'#88ccff'})
           }>{t('新建'+kind)}</button>)}
           {pages > 1 && <>
             <button disabled={!page} onClick={() => setSkyPage(page-1)}>{t('上一页星图')}</button>
-            <span>{start+1}–{Math.min(start+skyPageSize,bodies.length)} / {bodies.length}</span>
+            <span>{start+1}–{Math.min(start+skyPageSize,scope.length)} / {scope.length}</span>
             <button disabled={page+1 >= pages} onClick={() => setSkyPage(page+1)}>{t('下一页星图')}</button>
           </>}
           {!!bodies.length && <select aria-label={t('编辑星图')} value="" onChange={event =>
@@ -169,6 +233,8 @@ export function App({ session }: { session?: Session }) {
         {!demo && session && (editing
           ? <CreateWorkspace token={session.token} cancel={() => setEditing(false)} enter={next => {
               setDrawer(null)
+              setTrail([])
+              setPlanet(undefined)
               setBodies([])
               setWorkspace(next)
               setMode('personal')
@@ -182,11 +248,15 @@ export function App({ session }: { session?: Session }) {
         </button>
         </div>
         <div hidden={personal && drawer!=='guide'}>
-        {!demo && session && <Chat locate={setSelected} bodies={bodies} key={workspace?.path} token={session.token} path={workspace?.path} commit={changeGalaxy} />}
+        {!demo && session && <Chat locate={locate} bodies={bodies} key={workspace?.path} token={session.token} path={workspace?.path} commit={changeGalaxy} />}
         </div>
       </section>
       {personal && session && <>
-          {selected && <BodyEditor body={selected} bodies={bodies} close={() => setSelected(undefined)}
+          {selected && <BodyEditor body={selected} bodies={bodies} close={() => {
+              setSelected(undefined)
+              if (!drawer && active) requestAnimationFrame(()=>
+                (document.getElementById('body-'+active.id) ?? document.getElementById('explore-back'))?.focus({preventScroll:true}))
+            }}
             save={async next => {
               const result = await fetch('/api/bodies?path=' + encodeURIComponent(workspace.path), {
                 method: 'PUT', headers: {'Content-Type':'application/json', 'X-Session':session.token},
