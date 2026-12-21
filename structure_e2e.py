@@ -50,6 +50,9 @@ with TemporaryDirectory() as home, sync_playwright() as driver:
         expect(sky).to_have_count(0)
         page.get_by_label("接受 Value").uncheck()
         page.get_by_label("注意力机制归属").select_option(label="机器学习")
+        assert page.evaluate("async () => (await fetch('/api/v1/contributions')).json()") == []
+        current = page.evaluate("async () => (await fetch('/api/v1/weekly?zone=UTC')).json()")["current"]
+        assert current["dp"] == 0 and current["event_ids"] == []
         click("确认补齐")
         for name in ["人工智能", "机器学习", "深度学习", "注意力机制", "Query", "Key"]:
             expect(sky).to_contain_text(name)
