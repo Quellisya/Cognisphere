@@ -1,5 +1,6 @@
 """Portable, verified snapshots. Restoring always creates a new workspace."""
 import base64
+import errno
 import hashlib
 import io
 import json
@@ -170,6 +171,9 @@ def routes(current,authorize):
             with notes.lock:
                 restore(data,destination,current)
         except (ValueError, TypeError, KeyError, RuntimeError, EOFError, OSError, sqlite3.Error, zipfile.BadZipFile) as exc:
+            if (getattr(exc, "errno", None) == errno.ENOSPC or
+                    getattr(exc, "sqlite_errorcode", None) == sqlite3.SQLITE_FULL):
+                raise HTTPException(507, "Insufficient space; current workspace unchanged") from exc
             raise HTTPException(422,"Invalid backup or destination; current workspace unchanged") from exc
         return {"path":destination}
     return router
