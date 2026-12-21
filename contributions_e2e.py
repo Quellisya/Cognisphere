@@ -1,3 +1,7 @@
+import csv
+import io
+import re
+from urllib.parse import urljoin
 import os
 import socket
 import subprocess
@@ -46,6 +50,30 @@ from threading import Thread
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 
+def check_exports(dialog, label, snapshot):
+    summary = dialog.locator("summary").filter(has_text=label + " · " + snapshot["start"])
+    summary.click()
+    panel = summary.locator("..")
+    panel.get_by_text("查看或复制导出原文").click()
+    preview = panel.get_by_label("可复制的报告原文")
+    def read(fmt, prefix):
+        panel.get_by_text(fmt + " 原文", exact=True).click()
+        expect(preview).to_have_value(re.compile(prefix))
+        return preview.input_value()
+
+    assert json.loads(read("JSON", "[{]")) == snapshot
+    rows = list(csv.DictReader(io.StringIO(read("CSV", "start,"))))
+    markdown = read("Markdown", "# 周报").splitlines()
+    assert markdown[0] == "# 周报 " + snapshot["start"]
+    fields = {k: json.dumps(v, ensure_ascii=False) if isinstance(v, list) else str(v)
+              for k, v in snapshot.items() if k != "components"}
+    for kind in "EMRC":
+        for metric in ("raw", "points"):
+            fields[f"{kind}.{metric}"] = str(snapshot["components"][kind][metric])
+    assert rows == [fields]
+    assert dict(line[2:].split(": ", 1) for line in markdown[2:]) == fields
+
+
 class Provider(BaseHTTPRequestHandler):
     score = 4
     def do_POST(self):
@@ -79,7 +107,7 @@ with TemporaryDirectory(dir=Path.cwd()) as tmp, sync_playwright() as driver:
     browser = driver.chromium.launch(channel="chrome")
 
     path = str(root / "知识库")
-    page = browser.new_page()
+    page = browser.new_page(timezone_id="UTC")
     day = root / "day"
     day.write_text("0")
     with service(root):
@@ -235,6 +263,12 @@ with TemporaryDirectory(dir=Path.cwd()) as tmp, sync_playwright() as driver:
         expect(dialog).to_contain_text("修订 2")
         expect(dialog).to_contain_text("旧版 1")
         expect(dialog).to_contain_text("掌握 M · 0.00")
+        reports = page.request.get(urljoin(page.url, "/api/v1/weekly?zone=UTC")).json()
+        revised, original = reports["history"][-1]
+        assert revised["corrections"] and revised["dp"] < original["dp"]
+        assert any(c["original"] in original["event_ids"] for c in revised["corrections"])
+        for label, snapshot in [("修订 2", revised), ("旧版 1", original)]:
+            check_exports(dialog, label, snapshot)
         provider.shutdown()
 
     # Synthetic confirmed events spread over five local dates, so H = 1.
@@ -248,10 +282,16 @@ with TemporaryDirectory(dir=Path.cwd()) as tmp, sync_playwright() as driver:
                     event = dict(kind=kind, raw=raw*week/5, name="样例", at=f"{day_at}T10:00:00+00:00",
                                  dimensions=[], base=raw, detail="样例")
                     db.execute("INSERT INTO contributions VALUES (?,?)", (f"{day_at}{kind}", json.dumps(event)))
+        for uid, at in [("before", "2030-02-10T23:59:59+00:00"), ("after", "2030-02-11T00:00:01+00:00")]:
+            event = dict(kind="E", raw=1, name=uid, at=at, dimensions=[], base=1, detail=uid)
+            db.execute("INSERT INTO contributions VALUES (?,?)", (uid, json.dumps(event)))
     db.close()
-    day.write_text("35")
+    day.write_text("49")
     with service(root):
         page.get_by_role("button", name="认知核心").click()
         expect(dialog).to_contain_text("5.00 · 拓界")
         expect(dialog).to_contain_text("7.92 · 深耕")
         expect(dialog).to_contain_text("0.00 · 静默期")
+        reports = page.request.get(urljoin(page.url, "/api/v1/weekly?zone=UTC")).json()
+        assert [rows[0]["start"] for rows in reports["history"] if "before" in rows[0]["event_ids"]] == ["2030-02-04"]
+        assert [rows[0]["start"] for rows in reports["history"] if "after" in rows[0]["event_ids"]] == ["2030-02-11"]
