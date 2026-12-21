@@ -1,5 +1,8 @@
-import { useEffect, useState } from 'react'
+import { createContext, useContext, useEffect, useState } from 'react'
 import type { Body } from './BodyEditor'
+
+export const skyPageSize = 200
+export const SkyStart = createContext(0)
 
 type Evidence = {body_id:string, content:number, level:number, risk:number}
 type State = {items:Evidence[]}
@@ -28,7 +31,8 @@ export function Growth({bodies,choose,notes,projected}:{
     if (!children.has(b.parent)) children.set(b.parent,[])
     children.get(b.parent)!.push(b.id)
   }
-  return bodies.map(body=>{
+  const start = useContext(SkyStart)
+  return bodies.slice(start,start+skyPageSize).map(body=>{
     const ids = new Set([body.id])
     for (const id of ids) children.get(id)?.forEach(child=>ids.add(child))
     const records = notes.filter(n=>Array.from(ids).some(id=>projected(n.id,id)))

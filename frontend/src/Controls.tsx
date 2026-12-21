@@ -10,7 +10,7 @@ import { Contributions } from './Contributions'
 import { Echoes } from './Echoes'
 import type { Body } from './BodyEditor'
 
-export function Controls({token, bodies = [], related, core, workspacePath}: {core?:HTMLElement|null, workspacePath?:string, token?:string, bodies?: Body[], related?: (id:string) => string[]} = {}) {
+export function Controls({focusBody, token, bodies = [], related, core, workspacePath}: {focusBody?:(body:Body)=>void, core?:HTMLElement|null, workspacePath?:string, token?:string, bodies?: Body[], related?: (id:string) => string[]} = {}) {
   const t=useText()
   const [current, select] = useState('')
   const [choices, suggest] = useState<Body[]>([])
@@ -19,7 +19,8 @@ export function Controls({token, bodies = [], related, core, workspacePath}: {co
   function locate(body: Body) {
     select(body.id)
     setPanel('')
-    document.getElementById('body-' + body.id)?.focus({preventScroll:true})
+    if (focusBody) focusBody(body)
+    else document.getElementById('body-' + body.id)?.focus({preventScroll:true})
   }
 
   function navigate(text: string) {

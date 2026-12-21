@@ -106,7 +106,7 @@ def run(out, channel, quick):
                 for _ in range(3):
                     start = perf_counter()
                     page.reload(wait_until="domcontentloaded", timeout=90000)
-                    expect(page.get_by_label("编辑星图").locator(f'option[value="fixture-{count-1}"]')).to_have_count(1, timeout=90000)
+                    expect(page.locator(".celestial")).to_have_count(min(count, 200), timeout=90000)
                     samples.append(round((perf_counter()-start)*1000, 1))
                     timing = page.evaluate("""() => {
                         const api = performance.getEntriesByType("resource").find(
@@ -116,8 +116,14 @@ def run(out, channel, quick):
                     assert timing and all(value >= 0 for value in timing), (count, timing)
                     api_samples.append(round(timing[0], 1))
                     post_api_samples.append(round(timing[1], 1))
+                if count > 200:
+                    page.get_by_label("搜索知识").fill(f"Fixture {count-1}")
+                    page.get_by_text(f"定位 · Fixture {count-1}", exact=True).click()
+                    expect(page.locator(f"#body-fixture-{count-1}")).to_be_focused()
+                    expect(page.get_by_label("编辑星图").locator(f'option[value="fixture-{count-1}"]')).to_have_count(1)
+                    page.get_by_label("搜索知识").fill("")
                 measurements.append({"nodes": count, "save_and_decode_ms": save_ms,
-                                     "reload_to_selector_ms": samples,
+                                     "reload_to_sky_ms": samples,
                                      "api_session_response_ms": api_samples,
                                      "session_response_to_probe_ms": post_api_samples,
                                      "reload_median_ms": statistics.median(samples)})
@@ -125,6 +131,11 @@ def run(out, channel, quick):
             for width, height in ((960, 620), (1366, 768), (1920, 1080)):
                 page.set_viewport_size({"width": width, "height": height})
                 page.screenshot(path=out / f"fixture-{width}x{height}.png", timeout=90000)
+            page.get_by_text("体验演示宇宙", exact=True).click()
+            expect(page.get_by_role("heading", name="演示宇宙")).to_be_visible()
+            expect(page.locator(".celestial")).to_have_count(0)
+            page.get_by_text("退出演示", exact=True).click()
+            expect(page.locator(f"#body-fixture-{count-1}")).to_have_count(1)
             # Reject the same mutation without a legitimate session token.
             denied = page.request.put(url + "/api/bodies",
                                       params={"path": str(root / "source")},

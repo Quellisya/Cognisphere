@@ -49,3 +49,14 @@ test('低性能模式保留节点定位和详情', () => {
   click('可见光谱')
   expect(screen.getByRole('heading', { name: '可见光谱' })).toBeTruthy()
 })
+
+test('大型星图限制同时显示的天体数量', () => {
+  const bodies = Array.from({length: 1000}, (_, i) => ({
+    id:String(i), name:'Fixture '+i, kind:'天体' as const, parent:'', x:0, y:0, color:'#ffffff'
+  }))
+  const {container} = render(<App session={{workspace:{name:'Test',path:'test'}, token:'t', bodies}}/>)
+  expect(container.querySelectorAll('.celestial').length).toBe(200)
+  fireEvent.change(container.querySelector('input[aria-label="搜索知识"]')!, {target:{value:"Fixture 999"}})
+  fireEvent.click(screen.getByText("定位 · Fixture 999"))
+  expect(document.activeElement?.id).toBe("body-999")
+})

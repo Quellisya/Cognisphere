@@ -1,3 +1,4 @@
+import { SkyStart, skyPageSize } from './Growth'
 import { Sharing } from './Sharing'
 import { Backup } from './Backup'
 import { DisplayContext, useDisplay, useText } from './Display'
@@ -24,6 +25,21 @@ export function App({ session }: { session?: Session }) {
   const [growth,setGrowth] = useState<React.ReactNode>()
   const [selected, setSelected] = useState<Body>()
   const [bodies, setBodies] = useState(session?.bodies ?? [])
+  const [skyPage, setSkyPage] = useState(0)
+  const pages = Math.ceil(bodies.length / skyPageSize)
+  const page = Math.max(0, Math.min(skyPage, pages - 1))
+  const start = page * skyPageSize
+  const [target, focus] = useState<Body>()
+  function locate(body: Body) {
+    setSkyPage(Math.floor(bodies.indexOf(body) / skyPageSize))
+    focus(body)
+  }
+  useEffect(() => {
+    if (target) {
+      document.getElementById('body-' + target.id)?.focus({preventScroll:true})
+      focus(undefined)
+    }
+  }, [target])
   const importKey = 'galaxy-import:' + workspace?.path
   const lastImport = localStorage.getItem(importKey)
   const [error, fail] = useState('')
@@ -73,22 +89,27 @@ export function App({ session }: { session?: Session }) {
         {!demo && workspace ? <div ref={setCore} className="core personal-core" /> : <div className="core" aria-hidden="true" />}
         {!welcome && <span>{t('认知核心')}</span>}
         {demo && <DemoPlanets low={low || reduced} pure={pure} />}
-        {!demo && !welcome && growth}
+        {!demo && !welcome && <SkyStart.Provider value={start}>{growth}</SkyStart.Provider>}
       </Camera>
       <section className={workspace && !demo ? "workspace-tools" : undefined} aria-live="polite">
         <h1>{welcome ? t('开启你的知识宇宙') : demo ? t('演示宇宙') : workspace?.name ?? t('我的知识宇宙')}</h1>
         {!demo && session && <Backup token={session.token} active={!!workspace}/>}
         {!demo && workspace && <div>{workspace.path}</div>}
-        {workspace && session && !demo && <Planner key={workspace.path} token={session.token}/>}
-        <>{workspace && session && !demo ? <Notes renderGrowth={setGrowth} choose={setSelected} related={related} sky={sky} bodies={bodies} key={workspace.path} token={session.token}/> : <p>{welcome ? t('本机使用，无需登录') : demo ? t('示例节点不会写入你的宇宙') : t('尚无知识节点')}</p>}</>
+        {workspace && session && !demo && <Planner key={"planner-"+workspace.path} token={session.token}/>}
+        <>{workspace && session && !demo ? <Notes locate={locate} renderGrowth={setGrowth} choose={setSelected} related={related} sky={sky} bodies={bodies} key={workspace.path} token={session.token}/> : <p>{welcome ? t('本机使用，无需登录') : demo ? t('示例节点不会写入你的宇宙') : t('尚无知识节点')}</p>}</>
         {!demo && workspace && session && <>
           {(['星系', '天体'] as const).map(kind => <button key={kind} onClick={() =>
             setSelected({kind, name:'', id:'', parent:'', x:kind === '星系' ? 25 : 75, y:50, color:'#88ccff'})
           }>{t('新建'+kind)}</button>)}
+          {pages > 1 && <>
+            <button disabled={!page} onClick={() => setSkyPage(page-1)}>上一页星图</button>
+            <span>{start+1}–{Math.min(start+skyPageSize,bodies.length)} / {bodies.length}</span>
+            <button disabled={page+1 >= pages} onClick={() => setSkyPage(page+1)}>下一页星图</button>
+          </>}
           {!!bodies.length && <select aria-label={t('编辑星图')} value="" onChange={event =>
             setSelected(bodies.find(item => item.id === event.target.value))}>
             <option value="">{t('编辑星图')}</option>
-            {bodies.map(item => <option key={item.id} value={item.id}>{item.kind} · {item.name}</option>)}
+            {bodies.slice(start,start+skyPageSize).map(item => <option key={item.id} value={item.id}>{item.kind} · {item.name}</option>)}
           </select>}
           <Sharing key={workspace.path} path={workspace.path} token={session.token} bodies={bodies}/>
           {lastImport && JSON.stringify(bodies.slice(-JSON.parse(lastImport).length)) === lastImport &&
@@ -118,7 +139,7 @@ export function App({ session }: { session?: Session }) {
         </button>
         {!demo && session && <Chat locate={setSelected} bodies={bodies} key={workspace?.path} token={session.token} path={workspace?.path} commit={changeGalaxy} />}
       </section>
-      {!welcome && <Controls core={core} workspacePath={workspace?.path} token={!demo && workspace ? session?.token : undefined} bodies={demo ? [] : bodies} related={id => related.current(id)} key={workspace?.path + mode} />}
+      {!welcome && <Controls focusBody={locate} core={core} workspacePath={workspace?.path} token={!demo && workspace ? session?.token : undefined} bodies={demo ? [] : bodies} related={id => related.current(id)} key={workspace?.path + mode} />}
     </main></DisplayContext.Provider>
   )
 }
@@ -155,5 +176,3 @@ function CreateWorkspace({token, enter, cancel}: {
     {failed && <p role="alert">{t('无法创建工作区，请检查名称、本机服务及目录是否为空且可写。')}</p>}
   </form>
 }
-
-
