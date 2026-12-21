@@ -1,3 +1,4 @@
+import {createPortal} from 'react-dom'
 import {useText} from './Display'
 import { useEffect, useRef, useState } from 'react'
 
@@ -8,7 +9,7 @@ function localDay(d = new Date()) {
   return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,10)
 }
 
-export function Planner({token}:{token:string}) {
+export function Planner({token,shell}:{token:string,shell?:HTMLElement|null}) {
   const tr=useText()
   const dialog = useRef<HTMLDialogElement>(null)
   const [plan,set] = useState<Plan>()
@@ -87,7 +88,7 @@ export function Planner({token}:{token:string}) {
   }
   return <>
     <button onClick={open}>{tr("今日工作台")}</button>
-    <dialog className="notes planner" ref={dialog}>
+    {createPortal(<dialog className="notes planner" ref={dialog}>
       <button onClick={()=>dialog.current?.close()}>{tr("返回宇宙")}</button>
       {error && <p role="alert">{error}</p>}
       {plan && <fieldset disabled={busy}>
@@ -166,6 +167,6 @@ export function Planner({token}:{token:string}) {
         </>}
         {view==='看板' && <div className="planGrid">{group('待办',t=>!t.done)}{group('已完成',t=>t.done)}</div>}
       </fieldset>}
-    </dialog>
+    </dialog>,shell ?? document.body)}
   </>
 }

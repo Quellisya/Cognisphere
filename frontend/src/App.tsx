@@ -14,6 +14,8 @@ import { Controls } from './Controls'
 import { Space } from './Space'
 import { useEffect, useState } from 'react'
 
+import './sky-shell.css'
+
 type Workspace = { name: string, path: string }
 type Session = { bodies?: Body[], token: string, workspace: Workspace | null }
 
@@ -33,6 +35,7 @@ export function App({ session }: { session?: Session }) {
   const visible = bodies.slice(start,start+skyPageSize)
   const [target, focus] = useState<Body>()
   function locate(body: Body) {
+    setDrawer(null)
     setSkyPage(Math.floor(bodies.indexOf(body) / skyPageSize))
     focus(body)
   }
@@ -78,10 +81,42 @@ export function App({ session }: { session?: Session }) {
   const demo = mode === 'demo'
   const welcome = mode === 'welcome'
 
+  const personal = !!workspace && !demo
+  const [drawer,setDrawer] = useState<'manage'|'guide'|null>(null)
+  const [shell,setShell] = useState<HTMLElement|null>(null)
+  const [navigation,setNavigation] = useState<HTMLDivElement|null>(null)
+  const opener = useRef<HTMLElement|null>(null)
+  const dismiss = useRef<HTMLButtonElement>(null)
+  function openDrawer(next:'manage'|'guide', trigger:HTMLElement) {
+    if (!drawer) opener.current = trigger
+    setDrawer(next)
+  }
+  function closeDrawer() {
+    setDrawer(null)
+    requestAnimationFrame(()=>opener.current?.focus({preventScroll:true}))
+  }
+  useEffect(() => {
+    if (!drawer) return
+    dismiss.current?.focus()
+    function escape(event:KeyboardEvent) {
+      if (event.key === 'Escape' && !event.defaultPrevented && !document.querySelector('dialog[open], .space-panel')) {
+        event.preventDefault()
+        closeDrawer()
+      }
+    }
+    window.addEventListener('keydown',escape)
+    return () => window.removeEventListener('keydown',escape)
+  },[drawer])
+
   return (
-    <DisplayContext.Provider value={t}><main className="universe" data-pure={pure} data-reduced={reduced}>
+    <DisplayContext.Provider value={t}><main ref={setShell} className="universe" data-personal={personal} data-pure={pure} data-reduced={reduced}>
       {!(demo && low) && <Space reducedMotion={parallaxOverride}/>}
-      <header>知穹 <span>COGNISPHERE</span>{!pure && panel}</header>
+      {personal ? <header>
+        <h1>知穹 <span> / </span>{workspace.name}</h1>
+        {panel}
+        <button aria-expanded={drawer==='manage'} onClick={e=>openDrawer('manage',e.currentTarget)}>{t('管理')}</button>
+        <button aria-expanded={drawer==='guide'} onClick={e=>openDrawer('guide',e.currentTarget)}>{t('AI 向导')}</button>
+      </header> : <header>知穹 <span>COGNISPHERE</span>{!pure && panel}</header>}
       {demo && <div className="display-options">
         <button onClick={() => setPure(!pure)}>{pure ? t('退出纯净模式') : t('纯净模式')}</button>
         {!pure && <button aria-pressed={low} onClick={() => setLow(!low)}>{t('低性能模式')}</button>}
@@ -93,11 +128,19 @@ export function App({ session }: { session?: Session }) {
         {demo && <DemoPlanets low={low || reduced} pure={pure} />}
         {!demo && !welcome && <VisibleBodies.Provider value={visible}>{growth}</VisibleBodies.Provider>}
       </Camera>
-      <section className={workspace && !demo ? "workspace-tools" : undefined} aria-live="polite">
-        <h1>{welcome ? t('开启你的知识宇宙') : demo ? t('演示宇宙') : workspace?.name ?? t('我的知识宇宙')}</h1>
-        {!demo && session && <Backup token={session.token} active={!!workspace}/>}
-        {!demo && workspace && <div>{workspace.path}</div>}
-        {workspace && session && !demo && <Planner key={"planner-"+workspace.path} token={session.token}/>}
+      <section hidden={personal && !drawer} className={personal ? "workspace-tools glass" : undefined} aria-live="polite">
+        {personal && drawer && <div className="drawer-heading">
+            <strong>{t(drawer==='manage'?'管理':'AI 向导')}</strong>
+            <button ref={dismiss} onClick={closeDrawer}>{t(drawer==='manage'?'返回星图':'收起向导')}</button>
+          </div>}
+        <div hidden={personal && drawer!=='manage'}>
+        {personal ? <>
+          <button onClick={()=>setDrawer('guide')}>{t('API 配置')}</button>
+          <div ref={setNavigation}/>
+          <h2>{t('任务与计划')}</h2>
+        </> : <h1>{welcome ? t('开启你的知识宇宙') : demo ? t('演示宇宙') : workspace?.name ?? t('我的知识宇宙')}</h1>}
+        {workspace && session && !demo && <Planner shell={shell} key={"planner-"+workspace.path} token={session.token}/>}
+        {personal && <h2>{t('列表与笔记')}</h2>}
         <>{workspace && session && !demo ? <Notes workspacePath={workspace.path} locate={locate} renderGrowth={setGrowth} choose={setSelected} related={related} sky={sky} bodies={bodies} key={workspace.path} token={session.token}/> : <p>{welcome ? t('本机使用，无需登录') : demo ? t('示例节点不会写入你的宇宙') : t('尚无知识节点')}</p>}</>
         {!demo && workspace && session && <>
           {(['星系', '天体'] as const).map(kind => <button key={kind} onClick={() =>
@@ -117,6 +160,30 @@ export function App({ session }: { session?: Session }) {
           {lastImport && JSON.stringify(bodies.slice(-JSON.parse(lastImport).length)) === lastImport &&
             <button onClick={() => changeGalaxy([]).catch(() => fail('撤销失败'))}>{t('撤销星系导入')}</button>}
           {error}
+        </>}
+        {personal && <h2>{t('备份与工作区')}</h2>}
+        {!demo && session && <Backup token={session.token} active={!!workspace}/>}
+        {!demo && workspace && <div>{workspace.path}</div>}
+        {!demo && session && (editing
+          ? <CreateWorkspace token={session.token} cancel={() => setEditing(false)} enter={next => {
+              setDrawer(null)
+              setBodies([])
+              setWorkspace(next)
+              setMode('personal')
+              setEditing(false)
+            }} />
+          : <><button onClick={() => setEditing(true)}>{t('创建工作区')}</button>
+            <OpenWorkspace token={session.token}/></>)}
+        {welcome && !session && <button onClick={() => setMode('personal')}>{t('进入空白宇宙')}</button>}
+        <button onClick={() => {setDrawer(null); setMode(demo ? session && !workspace ? 'welcome' : 'personal' : 'demo')}}>
+          {demo ? t('退出演示') : t('体验演示宇宙')}
+        </button>
+        </div>
+        <div hidden={personal && drawer!=='guide'}>
+        {!demo && session && <Chat locate={setSelected} bodies={bodies} key={workspace?.path} token={session.token} path={workspace?.path} commit={changeGalaxy} />}
+        </div>
+      </section>
+      {personal && session && <>
           {selected && <BodyEditor body={selected} bodies={bodies} close={() => setSelected(undefined)}
             save={async next => {
               const result = await fetch('/api/bodies?path=' + encodeURIComponent(workspace.path), {
@@ -126,23 +193,13 @@ export function App({ session }: { session?: Session }) {
               if (!result.ok) throw Error(result.status === 422 ? '请检查归属环和输入内容' : '保存失败，请刷新')
               setBodies(await result.json())
             }}/>}
-        </>}
-        {!demo && session && (editing
-          ? <CreateWorkspace token={session.token} cancel={() => setEditing(false)} enter={next => {
-              setBodies([])
-              setWorkspace(next)
-              setMode('personal')
-              setEditing(false)
-            }} />
-          : <><button onClick={() => setEditing(true)}>{t('创建工作区')}</button>
-            <OpenWorkspace token={session.token}/></>)}
-        {welcome && !session && <button onClick={() => setMode('personal')}>{t('进入空白宇宙')}</button>}
-        <button onClick={() => setMode(demo ? session && !workspace ? 'welcome' : 'personal' : 'demo')}>
-          {demo ? t('退出演示') : t('体验演示宇宙')}
-        </button>
-        {!demo && session && <Chat locate={setSelected} bodies={bodies} key={workspace?.path} token={session.token} path={workspace?.path} commit={changeGalaxy} />}
-      </section>
-      {!welcome && <Controls focusBody={locate} core={core} workspacePath={workspace?.path} token={!demo && workspace ? session?.token : undefined} bodies={demo ? [] : bodies} related={id => related.current(id)} key={workspace?.path + mode} />}
+        {!bodies.length && <div hidden={!!drawer} className="first-galaxy">
+          <p>{t('说说你想学什么，让向导帮你规划第一片星空。')}</p>
+          <button onClick={e=>openDrawer('guide',e.currentTarget)}>{t('和向导创建第一个星系')}</button>
+          <button onClick={()=>setSelected({kind:'星系',name:'',id:'',parent:'',x:25,y:50,color:'#88ccff'})}>{t('手动创建')}</button>
+        </div>}
+      </>}
+      {!welcome && <Controls navigation={personal ? navigation : undefined} focusBody={locate} core={core} workspacePath={workspace?.path} token={!demo && workspace ? session?.token : undefined} bodies={demo ? [] : bodies} related={id => related.current(id)} key={workspace?.path + mode} />}
     </main></DisplayContext.Provider>
   )
 }

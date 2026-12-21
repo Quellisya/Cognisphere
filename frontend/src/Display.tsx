@@ -1,6 +1,12 @@
 import { createContext, useContext, useRef, useState, useEffect } from 'react'
 import './display.css'
 const english:Record<string,string> = {
+  "管理":"Manage", "AI 向导":"AI guide", "返回星图":"Back to map", "收起向导":"Close guide",
+  "搜索星系或天体":"Search the sky", "任务与计划":"Tasks and plans", "API 配置":"API settings",
+  "列表与笔记":"Lists and notes", "备份与工作区":"Backup and workspace",
+  "复习":"Review", "周报":"Weekly report", "手动创建":"Create manually",
+  "说说你想学什么，让向导帮你规划第一片星空。":"Tell your guide what you want to learn.",
+  "和向导创建第一个星系":"Create your first galaxy with the guide",
   "分钟": "min",
   "改期": "Reschedule",
   "暂无任务": "No tasks",

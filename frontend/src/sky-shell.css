@@ -1,0 +1,107 @@
+.universe[data-personal=true] {
+  grid-template-rows:auto minmax(0,1fr) auto;
+  grid-template-columns:1fr;
+  height:100dvh;
+  min-height:510px;
+}
+.universe[data-personal=true] header {
+  grid-area:1/1;
+  padding:18px 3vw;
+  display:flex;
+  align-items:center;
+  gap:8px;
+  font-size:14px;
+  background:linear-gradient(#080f1fbb, transparent);
+}
+.universe[data-personal=true] header h1 {
+  font-size:17px;
+  font-weight:500;
+  letter-spacing:.07em;
+  overflow:hidden;
+  white-space:nowrap;
+  text-overflow:ellipsis;
+  flex:1;
+}
+.universe[data-personal=true] header button {
+  background:#11223b99;
+  color:#d7e9ff;
+  margin:0;
+  padding:9px 14px;
+  font-size:14px;
+}
+.universe[data-personal=true] header button:is(:hover,:last-child) {
+  background:#204362;
+  color:#cdfaff;
+  border-color:#80d9ff88;
+}
+.universe[data-personal=true] .command {
+  grid-area:1/1;
+  align-self:center;
+  width:min(35vw,530px);
+  margin:0 auto;
+  gap:8px;
+  font-size:14px;
+}
+.universe[data-personal=true] .command button {background:transparent;color:#b2eaff}
+.universe[data-personal=true] .viewport {grid-area:2/1;min-height:0}
+.universe[data-personal=true] .sky {min-height:0}
+.universe[data-personal=true] .sky > div:first-child {position:absolute;inset:0}
+.universe[data-personal=true] .sky::before {
+  content:"";
+  position:absolute;
+  width:min(68vw,95vh);
+  aspect-ratio:2.25;
+  border-radius:50%;
+  border:1px solid #a8deff30;
+  outline:1px dashed #bddaff26;
+  outline-offset:18px;
+  transform:rotate(-16deg);
+  pointer-events:none;
+}
+.universe .personal-core::before {
+  content:"";
+  position:absolute;
+  inset:-64%;
+  background:repeating-conic-gradient(#ffc67691 0deg .4deg,transparent .6deg 10deg);
+  mask:radial-gradient(transparent 47%,#000 48% 51%,transparent 52%);
+}
+.universe .personal-core + span {top:calc(50% + 100px);letter-spacing:.22em;color:#ffe1a1}
+.universe .first-galaxy {padding:8px 8px clamp(20px,7dvh,84px)}
+.universe .first-galaxy p {margin:0 0 12px;color:#d6e7ff}
+.universe .first-galaxy button:first-child,.universe .first-galaxy button:first-of-type {
+  background:linear-gradient(115deg,#ffe3ad,#edba66);
+  box-shadow:0 5px 36px #efaf452b;
+  font-weight:600;
+}
+.universe[data-personal=true] .workspace-tools {
+  position:absolute;
+  inset:82px 14px 14px auto;
+  width:min(450px,95vw);
+  overflow:auto;
+  box-sizing:border-box;
+  padding:0 16px 24px;
+  background:#0b172bef;
+  z-index:4;
+  font-size:14px;
+}
+.workspace-tools h2 {font-size:15px;color:#b2dcff;border-top:1px solid #ffffff24;padding-top:16px}
+.workspace-tools :is(input,select,textarea) {max-width:95%;box-sizing:border-box}
+.workspace-tools .spaces {position:static;flex-wrap:wrap;justify-content:center;box-shadow:none;background:none;border:none}
+.universe .workspace-tools .drawer-heading {position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;background:#0b172b;padding:6px}
+.universe[data-personal=true] .space-panel {z-index:5;background:#101d32}
+@media(min-width:1101px){
+  .universe[data-personal=true] header h1 {max-width:28vw;margin-right:auto}
+}
+@media(max-width:1100px){
+  .universe[data-personal=true] header {padding:10px 3vw 68px;gap:5px}
+  .universe[data-personal=true] header button {font-size:12px;padding:10px 7px}
+  .universe[data-personal=true] .command {align-self:end;width:min(94vw,560px)}
+  .universe[data-personal=true] .command kbd {display:none}
+}
+@media(max-width:650px){
+  .universe[data-personal=true] .workspace-tools {inset:0;width:100%;border-radius:0}
+  .universe[data-personal=true] header h1 {font-size:14px;letter-spacing:0}
+  .universe .first-galaxy {font-size:14px}
+  .universe .first-galaxy button {padding:12px}
+}
+.universe .first-galaxy[hidden] {display:block;visibility:hidden}
