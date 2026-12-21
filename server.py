@@ -733,6 +733,9 @@ app.include_router(portable.routes(current, authorize))
 import workspace_picker
 app.include_router(workspace_picker.routes(current, authorize))
 
+import approval
+app.include_router(approval.router(current, database, authorize, Body, persist_sky))
+
 app.mount("/", StaticFiles(directory=Path(__file__).parent / "frontend/dist", html=True))
 
 if __name__ == "__main__":

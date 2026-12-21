@@ -7,3 +7,23 @@
 .provider small { color:#bacbe0; line-height:1.55; overflow-wrap:anywhere }
 .provider input { margin-top:5px }
 .provider div { display:flex; gap:8px; flex-wrap:wrap }
+.workspace-tools .chat {
+  display:flex; flex-direction:column; gap:10px; background:none; border:0;
+  line-height:1.6; padding:8px 2px; min-height:calc(100dvh - 220px);
+}
+.chat .guide-row, .guide-compose {display:flex; align-items:center; gap:10px; justify-content:space-between}
+.chat .guide-row span {overflow:hidden; white-space:nowrap; text-overflow:ellipsis; color:#b6d2eb}
+.workspace-tools .chat button {margin:3px 3px 3px 0; flex:none; font-size:14px; padding:9px 12px; color:#d4eaff; background:#172e48; border:1px solid #46627c}
+.workspace-tools .chat button:hover {border-color:#9adfff}
+.workspace-tools .chat button:disabled {opacity:.5}
+.chat [role=log] {flex:1 0 auto; max-height:45dvh; overflow:auto; white-space:pre-wrap; overflow-wrap:anywhere; padding:8px 2px}
+.chat article p {margin:4px 0 18px}
+.chat .guide-question {background:#213e61; padding:10px 14px; border-radius:16px 16px 3px 16px; width:fit-content; max-width:80%; margin-left:auto}
+.chat small, .chat summary {color:#a5dafa}
+.chat summary {cursor:pointer; padding:6px 0}
+.chat output:empty {display:none}
+.chat .guide-compose {position:sticky; bottom:0; background:#0b172b; padding:8px 0}
+.workspace-tools .guide-compose button {background:#efc57b; color:#0a1628; font-weight:600}
+.chat .guide-compose textarea {resize:vertical; font:inherit; flex:1; min-width:0}
+.chat input[type=checkbox] {display:inline; width:auto}
+@media(max-width:650px){.workspace-tools .chat {min-height:calc(100dvh - 118px)}}

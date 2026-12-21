@@ -1,6 +1,14 @@
 import { createContext, useContext, useRef, useState, useEffect } from 'react'
 import './display.css'
 const english:Record<string,string> = {
+  "上下文":"Context", "更多工具":"More tools", "消息历史":"Messages", "当前消息与偏好":"Message and preferences",
+  "请填写模型名称":"Enter a model name", "测试仅发送 Reply OK":"Only Reply OK is sent during testing.",
+  "连接超时，请重试":"Connection timed out. Try again.", "先写下问题，选择服务后即可发送。":"Write a question and choose a service to send it.",
+  "我想学人工智能，从注意力机制开始":"I want to learn AI, starting with attention",
+  "请先配置服务。Docker 重启后请重新配置在线密钥。":"Configure the service. Enter your API key again after restarting Docker.",
+  "密钥仅在本次服务运行期间有效。Docker 重启后请重新配置。":"The key lasts for this session. Enter it again after restarting Docker.",
+  "历史仅在当前窗口显示。勾选的记忆与授权资料随本次消息发送。":"History stays in this window. Selected memories and approved excerpts are sent with this message.",
+  "想从哪个概念开始？可以告诉我你的学习目标，或直接提问。":"Where would you like to begin? Share your goal or ask a question.",
   "管理":"Manage", "AI 向导":"AI guide", "返回星图":"Back to map", "收起向导":"Close guide",
   "搜索星系或天体":"Search the sky", "任务与计划":"Tasks and plans", "API 配置":"API settings",
   "列表与笔记":"Lists and notes", "备份与工作区":"Backup and workspace",
