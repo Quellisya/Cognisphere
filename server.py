@@ -6,7 +6,8 @@ import contributions
 import echoes
 from budget import usage
 from ai import Message, complete
-from provider_settings import configure
+from provider_settings import configure, credentials
+from hashlib import sha256
 from typing import Literal
 from datetime import date
 import json
@@ -73,14 +74,19 @@ def authorize(origin: str = Header(), x_session: str = Header()):
 app.post("/api/v1/provider", dependencies=[Depends(authorize)])(configure)
 
 
-def materials():
+def materials(address=None):
     if not current.exists():
         return []
     folder = Path(json.loads(current.read_text("utf8"))["path"]) / "knowledge"
     if folder.resolve() != folder:
         raise HTTPException(409)
+    if address is None:
+        address = credentials()[0]
+    def version(note):
+        scope = [str(folder), address, note["expected_version"]]
+        return sha256(json.dumps(scope).encode()).hexdigest()
     with notes.lock:
-        return sorted([dict(id=uid, version=note["expected_version"],
+        return sorted([dict(id=uid, version=version(note),
                             region=str(path.parent.relative_to(folder)), source=note["source"],
                             strict="严格本地" in path.relative_to(folder).parts,
                             excerpt=note["body"][:400])
@@ -96,9 +102,14 @@ def choices():
 @app.post("/api/chat", dependencies=[Depends(authorize)])
 def chat(data: Message):
     evidence = ""
+    provider = None
     if grant := data.grant:
+        if grant.model != data.model or grant.purpose != data.prompt:
+            raise HTTPException(403)
+        # Pin the same destination through validation and transport.
+        provider = credentials()
         service = data.endpoint if data.mode == "local" else "online"
-        for item in materials():
+        for item in materials(provider[0]):
             if (not item["strict"] and service == grant.service and grant.id == item["id"]
                     and grant.version == item["version"] and grant.region == item["region"]):
                 evidence = item["excerpt"]
@@ -106,7 +117,7 @@ def chat(data: Message):
         if not evidence:
             raise HTTPException(403)
     usage(home, data)
-    return complete(data, evidence)
+    return complete(data, evidence, provider=provider)
 
 
 @app.get("/api/usage")
@@ -245,6 +256,22 @@ def record(db, before, label, aliases):
     db.execute(text("INSERT INTO structure_history(label,aliases,previous) VALUES (:label,:aliases,:previous)"),
                dict(label=label, aliases=json.dumps(aliases), previous=previous))
     return structure(db)
+
+
+class Lookup(BaseModel):
+    path: str
+    query: str = Field(min_length=1, max_length=32000)
+
+
+@app.post("/api/v2/retrieve", dependencies=[Depends(authorize)])
+def retrieve(data: Lookup):
+    from retrieval import search
+    if not current.exists() or json.loads(current.read_text("utf8"))["path"] != data.path:
+        raise HTTPException(409)
+    root = Path(data.path)
+    with notes.lock, database(root).begin() as db:
+        sky = db.scalar(text("SELECT data FROM sky WHERE id=1")) if db.dialect.has_table(db, "sky") else None
+        return search(data.query, json.loads(sky or "[]"), db, root, structure(db))
 
 
 @app.get("/api/v2/neighborhood")

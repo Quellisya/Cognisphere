@@ -10,6 +10,8 @@ from pydantic import BaseModel, Field
 
 
 class Grant(BaseModel):
+    model: str = ""
+    purpose: str = ""
     id: str
     version: str
     region: str
@@ -32,9 +34,9 @@ class NoRedirect(HTTPRedirectHandler):
         return None
 
 
-def complete(data: Message, evidence=""):
+def complete(data: Message, evidence="", *, provider=None):
     local = data.mode == "local"
-    base, key = (data.endpoint, "") if local else credentials()
+    base, key = (data.endpoint, "") if local else (provider or credentials())
     try:
         url = urlsplit(base)
         if url.username or url.query or url.fragment or not url.hostname:
