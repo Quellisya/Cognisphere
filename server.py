@@ -167,7 +167,7 @@ def validate_projections(edges, galaxies):
 
 def persist_sky(db, bodies):
     if db.dialect.has_table(db, "knowledge_links"):
-        validate_projections(links(db), {b.id for b in bodies if b.kind == "星系"})
+        validate_projections(links(db), {b.id for b in bodies})
     db.execute(text("CREATE TABLE IF NOT EXISTS sky (id INTEGER PRIMARY KEY, data TEXT NOT NULL)"))
     old = json.loads(db.scalar(text("SELECT data FROM sky WHERE id=1")) or "[]")
     chronicle.capture(db,"sky",old,[body.model_dump() for body in bodies])
@@ -310,7 +310,7 @@ def undo(x_revision: int = Header()):
             raise HTTPException(409)
         previous = json.loads(db.scalar(text("SELECT previous FROM structure_history ORDER BY revision DESC LIMIT 1")))
         sky = db.scalar(text("SELECT data FROM sky WHERE id=1")) if db.dialect.has_table(db, "sky") else None
-        validate_projections(previous["links"], {b["id"] for b in json.loads(sky or "[]") if b["kind"] == "星系"})
+        validate_projections(previous["links"], {b["id"] for b in json.loads(sky or "[]")})
         db.execute(text("DELETE FROM knowledge_links"))
         if previous["links"]:
             db.execute(text("INSERT INTO knowledge_links VALUES (:id,:node,:target,:kind)"), previous["links"])
@@ -372,7 +372,7 @@ def change_link(link: Link, x_revision: int = Header(), remove: bool = False):
                 if not db.dialect.has_table(db, "sky"):
                     raise HTTPException(422)
                 sky = db.scalar(text("SELECT data FROM sky WHERE id=1"))
-                targets = {b["id"] for b in json.loads(sky) if b["kind"] == "星系"}
+                targets = {b["id"] for b in json.loads(sky)}
             if link.node not in nodes or link.target not in targets:
                 raise HTTPException(422)
             db.execute(text("""INSERT OR IGNORE INTO knowledge_links VALUES
@@ -740,4 +740,3 @@ app.mount("/", StaticFiles(directory=Path(__file__).parent / "frontend/dist", ht
 
 if __name__ == "__main__":
     uvicorn.run(app, host="127.0.0.1", port=port, proxy_headers=False)
-

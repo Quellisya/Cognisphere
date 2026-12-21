@@ -20,10 +20,10 @@ class Model(BaseHTTPRequestHandler):
 
 
 def check(client, path):
-    origin = "http://127.0.0.1:9060"
+    origin = "http://127.0.0.1:9064"
     client.headers.update({"Origin": origin, "X-Session": client.get("/api/session").json()["token"]})
     assert client.post("/api/workspace", json=dict(name="Fixture", path=path)).is_success
-    bodies = [dict(id=i, name=i, kind="星系", parent="", color="#88ccff", x=1, y=2) for i in ("ai","math")]
+    bodies = [dict(id=i, name=i, kind="天体" if i == "ai" else "星系", parent="", color="#88ccff", x=1, y=2) for i in ("ai","math")]
     def save():
         return client.put("/api/bodies", params=dict(path=path), json=bodies)
     assert save().is_success
@@ -96,9 +96,9 @@ def check(client, path):
 
 def run_isolated():
     with TemporaryDirectory() as home:
-        os.environ.update(COGNISPHERE_HOME=home, COGNISPHERE_PORT="9060")
+        os.environ.update(COGNISPHERE_HOME=home, COGNISPHERE_PORT="9064")
         from server import app
-        with TestClient(app, base_url="http://127.0.0.1:9060") as client:
+        with TestClient(app, base_url="http://127.0.0.1:9064") as client:
             check(client, str(Path(home) / "space"))
 
 
