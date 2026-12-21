@@ -1,14 +1,25 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { useImperativeHandle, type Ref, useEffect, useRef, useState, type ReactNode } from 'react'
 
 const home = { x: 0, y: 0, scale: 1 }
 
-export function Camera({ enabled, children }: { enabled: boolean, children: ReactNode }) {
+export type Lens = { read:()=>typeof home, move:(next?:typeof home)=>void }
+
+export function Camera({ enabled, children, lens }: { lens?:Ref<Lens>, enabled: boolean, children: ReactNode }) {
   const [view, setView] = useState(home)
   const drag = useRef<{ id: number, x: number, y: number } | null>(null)
   const [origin, setOrigin] = useState<{ label: string, view: typeof home, trigger: HTMLElement } | null>(null)
   const [animate, setAnimate] = useState(false)
 
+  useImperativeHandle(lens, () => ({
+    read:()=>view,
+    move:(next=home)=>{
+      drag.current = null
+      setAnimate(true)
+      setView(next)
+    }
+  }))
   function enter(target: EventTarget) {
+    if (lens) return
     if (!(target instanceof Element)) return
     const item = target.closest<HTMLElement>('.planets li')
     if (!item) return

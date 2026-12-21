@@ -3,6 +3,7 @@ import { createContext, useContext, useEffect, useState } from 'react'
 import type { Body } from './BodyEditor'
 
 export const skyPageSize = 200
+export const ActiveBody = createContext<string|null|undefined>(undefined)
 export const VisibleBodies = createContext<Body[]>([])
 
 type Evidence = {body_id:string, content:number, level:number, risk:number}
@@ -33,6 +34,7 @@ export function Growth({bodies,choose,notes,projected}:{
     children.get(b.parent)!.push(b.id)
   }
   const [selected,select] = useState<string>()
+  const active = useContext(ActiveBody)
   const visible = useContext(VisibleBodies)
   const planets = visible.map(body=>{
     const ids = new Set([body.id])
@@ -53,8 +55,8 @@ export function Growth({bodies,choose,notes,projected}:{
       glow:items.length?'0 0 '+(24-risk*6)+'px '+(6-risk*2)+'px currentColor':undefined,
       brightness:items.length ? .58+Math.min(.8,light*.24+Math.log2(content+1)*.02) : undefined}
   })
-  return <div className="planets">
-    <Celestials planets={planets} selected={selected}
+  return <div className="planets" key={visible[0]?.parent}>
+    <Celestials planets={planets} selected={active === undefined ? selected : active ?? undefined}
       activate={p=>{select(p.id); choose(p.body)}}/>
   </div>
 }

@@ -105,3 +105,27 @@
   .universe .first-galaxy button {padding:12px}
 }
 .universe .first-galaxy[hidden] {display:block;visibility:hidden}
+.universe .explore {
+  grid-area:2/1;
+  align-self:end;
+  justify-self:center;
+  position:relative;
+  background:#0c1d33ed;
+  border:1px solid #88ccff45;
+  border-radius:16px;
+  margin:12px;
+  padding:6px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:8px;
+  max-height:32vh;
+  overflow:auto;
+}
+.universe .explore button {margin:0;padding:10px;background:#193552;color:#dbf5ff}
+.universe .explore strong {padding:0 8px;overflow-wrap:anywhere}
+@media(prefers-reduced-motion:no-preference) {
+  .universe[data-reduced=false] .sky:has(.celestial) .planets {animation:approach .32s ease-out}
+  @keyframes approach {from {scale:.78;opacity:.25}}
+}
