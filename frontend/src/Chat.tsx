@@ -8,6 +8,7 @@ import { Proposal, parsePlan, type Plan } from './Proposal'
 import type { Body } from './BodyEditor'
 import { useEffect, useState } from 'react'
 import './chat.css'
+import { OnlineSettings } from './OnlineSettings'
 
 export function Chat({token,path,commit,bodies=[],locate}: {locate:(body:Body)=>void,bodies?:Body[],token:string,path?:string,commit?:(added:Body[])=>Promise<void>}) {
   const t=useText()
@@ -37,6 +38,7 @@ export function Chat({token,path,commit,bodies=[],locate}: {locate:(body:Body)=>
     if (mode === "local" || mode === "online") fetch("/api/materials").then(r => r.ok ? r.json() : []).then(list).catch(() => list([]))
   }, [mode])
   const [busy, wait] = useState(false)
+  const [ready, setReady] = useState(false)
 
   const [usage, report] = useState("")
   useEffect(() => {
@@ -57,6 +59,7 @@ export function Chat({token,path,commit,bodies=[],locate}: {locate:(body:Body)=>
   const [failure, failed] = useState("")
   const [candidate, suggest] = useState<Analogy>()
   async function send(test: boolean, galaxy=false, structure=false, longTerm=false, analogy=false) {
+    if (mode === 'online' && !ready) return show(t('请先保存 API 配置'))
     wait(true)
     show('正在连接…')
     try {
@@ -150,12 +153,14 @@ export function Chat({token,path,commit,bodies=[],locate}: {locate:(body:Body)=>
     <fieldset className="chat" disabled={busy}>
     {path && <Goals bodies={bodies} locate={locate} token={token} draft={goal} interview={interview}/>}
     {['local','online'].includes(mode) ? <>
-      <button onClick={() => {personal.reset(); choose(''); show('')}}>{t('切换服务')}</button>
+      <button onClick={() => {personal.reset(); setReady(false); choose(''); show('')}}>{t('切换服务')}</button>
+      <label>{t('模型名称')}<input value={model} placeholder="gpt-4o-mini" onChange={e => {select(e.target.value); show('')}} /></label>
       {mode === 'local'
         ? <label>{t('服务地址')}<input value={endpoint} onChange={e => {personal.reset(); address(e.target.value); allow(false)}} /></label>
-        : <p>在线 API · 发送本次消息、回复偏好、所选记忆和授权片段。测试与对话可能产生费用，未配置单价时费用未知。</p>}
-      <label>{t('模型名称')}<input value={model} onChange={e => {select(e.target.value); show('')}} /></label>
-      <button disabled={!model.trim()} onClick={() => send(true)}>{t('测试连接')}</button>
+        : <OnlineSettings token={token} model={model} ready={setReady} reset={()=>{
+          personal.reset(); allow(false); show('')
+        }}/> }
+      <button disabled={!model.trim() || (mode==='online' && !ready)} onClick={() => send(true)}>{t('测试连接')}</button>
       {personal.panel}
       <div style={{whiteSpace:"pre-wrap"}}>{usage}</div>
       <output>{result}</output>

@@ -1,5 +1,5 @@
 import json
-import os
+from provider_settings import credentials
 from http.client import HTTPException as TransportError
 from typing import Annotated, Literal
 from urllib.parse import urlsplit
@@ -34,8 +34,7 @@ class NoRedirect(HTTPRedirectHandler):
 
 def complete(data: Message, evidence=""):
     local = data.mode == "local"
-    base = data.endpoint if local else os.getenv("COGNISPHERE_AI_URL", "https://api.openai.com/v1")
-    key = "" if local else os.getenv("COGNISPHERE_AI_KEY", "")
+    base, key = (data.endpoint, "") if local else credentials()
     try:
         url = urlsplit(base)
         if url.username or url.query or url.fragment or not url.hostname:

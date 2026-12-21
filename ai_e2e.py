@@ -6,6 +6,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from tempfile import TemporaryDirectory
 from threading import Thread
 from time import sleep
+from pathlib import Path
 
 from playwright.sync_api import sync_playwright, expect
 
@@ -23,7 +24,24 @@ class Provider(BaseHTTPRequestHandler):
 with TemporaryDirectory() as home, sync_playwright() as driver:
     provider = ThreadingHTTPServer(("127.0.0.1", 0), Provider)
     Thread(target=provider.serve_forever, daemon=True).start()
-    server = subprocess.Popen([sys.executable, "server.py"], env=dict(os.environ, COGNISPHERE_HOME=home))
+    # Intercept HTTPS inside the fixture process. No real provider or key is used.
+    fixture = """
+import io, ai, uvicorn
+fixture_scope = {"__name__":"fixture", "__file__":"server.py"}
+exec(compile(open("server.py", encoding="utf8").read().replace("8765","8968"), "server.py", "exec"), fixture_scope)
+original = ai.build_opener
+class Client:
+    def open(self, request, timeout):
+        if request.full_url.startswith('http://'):
+            return original().open(request, timeout=timeout)
+        assert request.full_url == 'https://provider.invalid/v1/chat/completions'
+        assert request.get_header('Authorization') == 'Bearer fixture-key'
+        return io.BytesIO(b'{"choices":[{"message":{"content":"OK"}}]}')
+ai.build_opener = lambda *args: Client()
+uvicorn.run(fixture_scope["app"], host='127.0.0.1', port=8968, log_level='error')
+"""
+    server = subprocess.Popen([sys.executable, "-c", fixture],
+                              env=dict(os.environ, COGNISPHERE_HOME=home, COGNISPHERE_AI_KEY=""))
     try:
         browser = driver.chromium.launch(channel="chrome")
         page = browser.new_page()
@@ -31,10 +49,38 @@ with TemporaryDirectory() as home, sync_playwright() as driver:
         for _ in range(50):
             assert server.poll() is None
             try:
-                page.goto("http://127.0.0.1:8765")
+                page.goto("http://127.0.0.1:8968")
                 break
             except Exception:
                 sleep(.1)
+        page.get_by_text("在线 API", exact=True).click()
+        page.get_by_label("模型名称").fill("fixture-model")
+        address = page.get_by_label("服务地址")
+        secret = page.get_by_label("API 密钥")
+        address.fill("http://provider.invalid/v1")
+        secret.fill("fixture-key")
+        save = page.get_by_text("保存配置", exact=True)
+        save.click()
+        expect(page.get_by_text("操作失败", exact=False)).to_be_visible()
+        address.fill("https://provider.invalid/v1")
+        expect(secret).to_have_value("")
+        secret.fill("fixture-key")
+        with page.expect_response("**/api/v1/provider") as response:
+            save.click()
+        assert "fixture-key" not in response.value.text()
+        expect(secret).to_have_value("")
+        assert "fixture-key" not in page.evaluate("JSON.stringify([localStorage, sessionStorage])")
+        if os.name == "nt":
+            assert b"fixture-key" not in (Path(home) / "provider.dpapi").read_bytes()
+        page.reload()
+        expect(address).to_have_value("https://provider.invalid/v1")
+        expect(page.get_by_label("模型名称")).to_have_value("fixture-model")
+        page.get_by_text("测试连接", exact=True).click()
+        expect(page.get_by_text("连接成功")).to_be_visible()
+        page.get_by_text("清除配置", exact=True).click()
+        expect(page.get_by_text("已清除界面配置")).to_be_visible()
+        assert not (Path(home) / "provider.dpapi").exists()
+        page.get_by_text("切换服务").click()
         page.get_by_text("本地兼容服务", exact=True).click()
         page.get_by_label("服务地址").fill(f"http://127.0.0.1:{provider.server_port}/v1")
         model = page.get_by_label("模型名称")

@@ -6,6 +6,7 @@ import contributions
 import echoes
 from budget import usage
 from ai import Message, complete
+from provider_settings import configure
 from typing import Literal
 from datetime import date
 import json
@@ -65,6 +66,9 @@ def authorize(origin: str = Header(), x_session: str = Header()):
         raise HTTPException(403)
 
 
+app.post("/api/v1/provider", dependencies=[Depends(authorize)])(configure)
+
+
 def materials():
     if not current.exists():
         return []
@@ -110,6 +114,8 @@ def report():
 def create(data: Workspace):
     try:
         return initialize(data)
+    except PermissionError as error:
+        raise HTTPException(403, "not_writable") from error
     except (OSError, SQLAlchemyError, ValueError) as error:
         raise HTTPException(409, "Cannot initialize workspace") from error
 
@@ -120,7 +126,7 @@ def initialize(data):
         raise HTTPException(422)
     root.mkdir(parents=True, exist_ok=True)
     if any(root.iterdir()):
-        raise HTTPException(409)
+        raise HTTPException(409, "not_empty")
     folders = list(portable.FOLDERS)
     for folder in folders:
         (root / folder).mkdir()
@@ -663,6 +669,8 @@ app.include_router(maintenance.routes(current, database, authorize))
 
 import portable
 app.include_router(portable.routes(current, authorize))
+import workspace_picker
+app.include_router(workspace_picker.routes(current, authorize))
 
 app.mount("/", StaticFiles(directory=Path(__file__).parent / "frontend/dist", html=True))
 

@@ -14,4 +14,5 @@ COPY *.py ./
 COPY --from=web /web/dist ./frontend/dist
 USER cognisphere
 ENV PYTHONDONTWRITEBYTECODE=1
+ENV COGNISPHERE_VOLUME=/data
 CMD ["python","-m","uvicorn","server:app","--host","0.0.0.0","--port","8765","--no-proxy-headers"]

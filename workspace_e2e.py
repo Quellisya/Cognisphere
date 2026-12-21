@@ -10,12 +10,19 @@ from playwright.sync_api import sync_playwright, expect
 
 @contextmanager
 def service(root):
-    process = subprocess.Popen([sys.executable, "server.py"], env=dict(os.environ, COGNISPHERE_HOME=str(root)))
+    fixture = """
+import os, workspace_picker
+workspace_picker.browse = lambda existing: os.environ['PICKED_FOLDER']
+__file__ = 'server.py'
+exec(compile(open('server.py',encoding='utf8').read().replace('8765','8969'),'server.py','exec'))
+"""
+    process = subprocess.Popen([sys.executable, "-c", fixture],
+                               env=dict(os.environ, COGNISPHERE_HOME=str(root), PICKED_FOLDER=path))
     try:
         for _ in range(60):
             assert process.poll() is None, "Local server failed"
             try:
-                page.goto("http://127.0.0.1:8765", wait_until="networkidle")
+                page.goto("http://127.0.0.1:8969", wait_until="networkidle")
                 break
             except Exception:
                 time.sleep(.1)
@@ -34,8 +41,12 @@ with TemporaryDirectory(dir=Path.cwd()) as tmp, sync_playwright() as driver:
     with service(root):
         page.get_by_text("创建工作区").click()
         page.get_by_label("主宇宙名称").fill("春分")
-        page.get_by_label("本地目录").fill(path)
+        page.get_by_text("浏览文件夹", exact=True).click()
+        expect(page.get_by_label("本地目录")).to_have_value(path)
         page.get_by_text("创建并进入").click()
+        expect(page.get_by_role("heading", name="春分")).to_be_visible()
+        with page.expect_navigation():
+            page.get_by_text("打开工作区", exact=True).click()
         expect(page.get_by_role("heading", name="春分")).to_be_visible()
     page = browser.new_page()
     with service(root):

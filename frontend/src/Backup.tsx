@@ -1,11 +1,12 @@
 import {saveError,saveFile} from './saveFile'
 import { useText } from './Display'
 import { useState } from 'react'
+import {useLocation} from './WorkspacePicker'
 
 export function Backup({token,active}:{token:string,active:boolean}) {
   const t=useText()
   const [file,setFile]=useState<File>()
-  const [path,setPath]=useState('')
+  const {path,setPath,managed}=useLocation(token)
   const [status,setStatus]=useState('')
   const [busy,setBusy]=useState(false)
   async function run(restore:boolean) {
@@ -45,7 +46,8 @@ export function Backup({token,active}:{token:string,active:boolean}) {
     {active && <button disabled={busy} onClick={()=>run(false)}>{t('导出工作区备份')}</button>}
     <p>{t('只恢复到尚不存在的新目录。不会替换已有工作区，不含服务密钥。')}</p>
     <label>{t('备份文件')}<input type="file" accept=".zip" onChange={e=>setFile(e.target.files?.[0])}/></label>
-    <label>{t('新工作区绝对路径')}<input value={path} onChange={e=>setPath(e.target.value)}/></label>
+    {managed ? <p>{t('自动保存到 Docker 持久卷，无需填写本机路径。')}</p> :
+      <label>{t('新工作区绝对路径')}<input value={path} onChange={e=>setPath(e.target.value)}/></label>}
     <button disabled={busy||!file||!path} onClick={()=>run(true)}>{t('恢复并打开新工作区')}</button><p role="status">{status}</p>
   </details>
 }
