@@ -1,9 +1,22 @@
 import os
+import json
+from http.server import BaseHTTPRequestHandler, HTTPServer
+from threading import Thread
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from uuid import uuid4
 
 from fastapi.testclient import TestClient
+
+
+class Model(BaseHTTPRequestHandler):
+    def do_POST(self):
+        prompt = json.loads(self.rfile.read(int(self.headers["Content-Length"])))["messages"][-1]["content"]
+        result = (dict(score=4, confidence="high", critical_error=False, sufficient=True, reason="正确")
+                  if "score" in prompt else dict(question="如何分配权重？"))
+        self.send_response(200)
+        self.end_headers()
+        self.wfile.write(json.dumps(dict(choices=[dict(message=dict(content=json.dumps(result)))])).encode())
 
 
 def check(client, path):
@@ -41,11 +54,25 @@ def check(client, path):
     task = dict(source="学习日志", body_id=a, scope="注意", evidence="合成记录",
                 difficulty="普通知识学习", output="摘要", criteria=[dict(dimension="理解", standard="解释")])
     frozen = client.post("/api/v1/tasks", json=task).json()
+    with HTTPServer(("127.0.0.1", 0), Model) as service:
+        Thread(target=service.serve_forever, daemon=True).start()
+        for revision, action in enumerate(("ask", "answer")):
+            result = client.post(f"/api/v1/tasks/{frozen['id']}/verification", json=dict(
+                action=action, revision=revision, answer="按相关度归一化",
+                endpoint=f"http://127.0.0.1:{service.server_port}", model="fixture"))
+            assert result.is_success, result.text
+        service.shutdown()
+    assert result.json()["history"][0]["passed"]
+    awards = client.get("/api/v1/contributions").json()
+    assert awards
+    assert link("math", 3).json()["revision"] == 3
     assert query(b).json()["evidence"] == []
     for entry in (first, second):
         graph = query(a, entry).json()
         assert [row["id"] for row in graph["evidence"]] == [frozen["id"]]
-        assert graph["reviews"] == []
+        assert len(graph["reviews"]) == 1
+        assert graph["reviews"][0]["scope"] == "注意"
+        assert client.get("/api/v1/contributions").json() == awards
         assert graph["entityId"] == a
         assert {n["id"]: n["source"] for n in graph["notes"]} == {a:"model", b:"mind"}
         assert {n["name"] for n in graph["bodies"]} == {"renamed", "math"}

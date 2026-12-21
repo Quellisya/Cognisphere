@@ -14,6 +14,31 @@ type Structure = {links: Link[], aliases: Record<string,string>, revision:number
 type Note = { id?: string, expected_version?: string, source: string, body: string }
 const blank = { source: '', body: '' }
 
+type Learning = {
+  evidence: {id:string, evidence:string, verification:{history:{passed:boolean}[]}}[]
+  reviews: {id:string}[]
+}
+
+function NoteEvidence({query}:{query:string}) {
+  const [data, setData] = useState<Learning | null>()
+  useEffect(() => {
+    const controller = new AbortController()
+    fetch('/api/v2/neighborhood?' + query, {signal:controller.signal}).then(async response => {
+      if (!response.ok) throw Error()
+      setData(await response.json())
+    }).catch(() => {if (!controller.signal.aborted) setData(null)})
+    return () => controller.abort()
+  }, [query])
+  if (data === null) return <p>无法读取学习证据</p>
+  if (!data) return null
+  const passed = data.evidence.flatMap(task => task.verification.history).filter(item => item.passed).length
+  return <section>
+    <h4>学习证据</h4>
+    <p>通过 {passed} 次 · 复习单元 {data.reviews.length} 个</p>
+    {data.evidence.map(task => <p key={task.id}>{task.evidence}</p>)}
+  </section>
+}
+
 export function Notes({workspacePath, locate, token, bodies, sky, renderGrowth, choose: chooseBody, related: lookup}: {workspacePath:string, locate:(body:Body)=>void, renderGrowth:(node:React.ReactNode)=>void, choose:(b:Body)=>void, related: React.RefObject<(id:string) => string[]>, sky: HTMLDivElement | null, token: string, bodies: Body[]}) {
   const tr=useText()
   const galaxies = bodies.filter(body => body.kind === '星系')
@@ -32,6 +57,9 @@ export function Notes({workspacePath, locate, token, bodies, sky, renderGrowth, 
   const dialog = useRef<HTMLDialogElement>(null)
 
   const [draft, edit] = useState<Note>(blank)
+  const projection = links.find(link => link.node === draft.id && link.kind === '投影' && link.target === filter)
+  const evidenceQuery = new URLSearchParams({path:workspacePath, entityId:draft.id ?? ''})
+  if (projection) evidenceQuery.set('projectionId',projection.id)
   const [status, report] = useState('')
   const [disk, compare] = useState<Note>()
   const [busy, saving] = useState(false)
@@ -282,7 +310,7 @@ export function Notes({workspacePath, locate, token, bodies, sky, renderGrowth, 
       <ol reversed>{structure.history.map((item,i) => <li key={structure.revision-i}>{item.label}</li>)}</ol>
     </details>}
     {status.startsWith('无法') && <p role="alert">{status}</p>}
-    <dialog ref={dialog} className="notes">
+    <dialog ref={dialog} className="notes" onClose={() => edit(blank)}>
       <form onSubmit={e => { e.preventDefault(); save() }} onChange={() => {show(''); report('')}}>
         <label>{tr("Markdown 原文")}<textarea rows={8} required disabled={busy} value={draft.body}
           onChange={e => edit({...draft, body:e.target.value})}/></label>
@@ -303,6 +331,7 @@ export function Notes({workspacePath, locate, token, bodies, sky, renderGrowth, 
         <button disabled={busy || !draft.body.trim()}>{tr("保存笔记")}</button>
         <button disabled={busy} type="button" onClick={() => dialog.current?.close()}>{tr("关闭")}</button>
       </form>
+      {draft.id && <NoteEvidence key={evidenceQuery.toString()} query={evidenceQuery.toString()}/>}
       {draft.id && <Resources key={draft.id} node={draft.id} token={token} context={draft.body}/>}
       {records.filter(n => draft.id && aliases[n.id!] === draft.id).map(n =>
         <details key={n.id}><summary>{tr("合并来源 ·")} {n.source || title(n.id!)}</summary><pre>{n.body}</pre></details>)}

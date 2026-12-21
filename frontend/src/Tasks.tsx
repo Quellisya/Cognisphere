@@ -77,14 +77,16 @@ export function Tasks({workspacePath, token, logs, bodies}:{workspacePath:string
           <legend>{t(task.source)}</legend>
           {!task.id && <label>{t('从日志导入')}<select value="" onChange={e=>{
             const log = logs.find(n=>n.id===e.target.value)
-            if (log) edit({...blank, source:'学习日志', evidence:log.body, scope:log.body.trim().split('\n')[0].slice(0,500)})
+            if (log) edit({...blank, source:'学习日志', body_id:log.id ?? '', evidence:log.body, scope:log.body.trim().split('\n')[0].slice(0,500)})
           }}>
             <option value="" disabled>{t('选择一篇笔记替换草稿')}</option>
             {logs.map(n=><option key={n.id} value={n.id}>{n.body.trim().split('\n')[0]}</option>)}
           </select></label>}
           <label>{t('成果原文')}<textarea required maxLength={32000} value={task.evidence} onChange={e=>change({evidence:e.target.value})}/></label>
-          {!!bodies.length && <label>{t('关联天体')}<select value={task.body_id ?? ''} onChange={e=>change({body_id:e.target.value})}>
+          {(!!bodies.length || !!task.body_id) && <label>{t('关联天体')}<select value={task.body_id ?? ''} onChange={e=>change({body_id:e.target.value})}>
             <option value="">{t('不关联')}</option>
+            {task.body_id && !bodies.some(b=>b.id===task.body_id) &&
+              <option value={task.body_id}>{t('学习日志')} · {task.scope}</option>}
             {bodies.map(b=><option key={b.id} value={b.id}>{b.name}</option>)}
           </select></label>}
           <label>{t('核验范围')}<input required maxLength={500} value={task.scope} onChange={e=>change({scope:e.target.value})}/></label>
