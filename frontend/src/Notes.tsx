@@ -1,3 +1,4 @@
+import {useText} from './Display'
 import { Growth } from './Growth'
 import { Resources } from './Resources'
 import { createPortal } from 'react-dom'
@@ -14,6 +15,7 @@ type Note = { id?: string, expected_version?: string, source: string, body: stri
 const blank = { source: '', body: '' }
 
 export function Notes({locate, token, bodies, sky, renderGrowth, choose: chooseBody, related: lookup}: {locate:(body:Body)=>void, renderGrowth:(node:React.ReactNode)=>void, choose:(b:Body)=>void, related: React.RefObject<(id:string) => string[]>, sky: HTMLDivElement | null, token: string, bodies: Body[]}) {
+  const tr=useText()
   const galaxies = bodies.filter(body => body.kind === '星系')
   const [structure, update] = useState<Structure>({links:[], aliases:{}, revision:0, history:[]})
   const {links, aliases} = structure
@@ -209,53 +211,53 @@ export function Notes({locate, token, bodies, sky, renderGrowth, choose: chooseB
       data:{label:button(note)}, position:{x:(i%5)*190, y:160*(1+Math.floor(i/5))}}))
   ]
   return <>
-    <p>{notes.length ? notes.length + ' 条笔记' : '尚无知识节点'}</p>
-    <input type="search" aria-label="搜索知识" placeholder="关键词或别名" value={query} onChange={e => search(e.target.value)}/>
-    <label><input type="checkbox" checked={natural} onChange={e => enable(e.target.checked)}/>自然语言检索</label>
-    {natural && !concepts && <p>概念索引不可用，仍可关键词检索</p>}
-    {!!galaxies.length && <select aria-label="按星系筛选" value={active?.id ?? ''}
+    <p>{notes.length ? notes.length + tr(' 条笔记') : tr('尚无知识节点')}</p>
+    <input type="search" aria-label={tr("搜索知识")} placeholder={tr("关键词或别名")} value={query} onChange={e => search(e.target.value)}/>
+    <label><input type="checkbox" checked={natural} onChange={e => enable(e.target.checked)}/>{tr("自然语言检索")}</label>
+    {natural && !concepts && <p>{tr("概念索引不可用，仍可关键词检索")}</p>}
+    {!!galaxies.length && <select aria-label={tr("按星系筛选")} value={active?.id ?? ''}
       onChange={e => {paginate(0); setFilter(e.target.value)}}>
-      <option value="">全部星系</option>{options}
+      <option value="">{tr("全部星系")}</option>{options}
     </select>}
-    <select aria-label="整理状态" value={state} onChange={e => setState(e.target.value)}>
-      <option value="">全部状态</option><option>已投影</option><option>未投影</option>
+    <select aria-label={tr("整理状态")} value={state} onChange={e => setState(e.target.value)}>
+      <option value="">{tr("全部状态")}</option><option value="已投影">{tr("已投影")}</option><option value="未投影">{tr("未投影")}</option>
     </select>
-    <select aria-label="按关系筛选" value={relation} onChange={e => setRelation(e.target.value)}>
-      <option value="">全部关系</option><option>依赖</option><option>应用</option><option>对比</option>
+    <select aria-label={tr("按关系筛选")} value={relation} onChange={e => setRelation(e.target.value)}>
+      <option value="">{tr("全部关系")}</option><option value="依赖">{tr("依赖")}</option><option value="应用">{tr("应用")}</option><option value="对比">{tr("对比")}</option>
     </select>
     {(query || state || relation || active) && <>
-      {!visible.length && !matches.length && <p>没有匹配结果</p>}
-      <button onClick={() => { search(''); setState(''); setRelation(''); setFilter('') }}>清除筛选</button>
+      {!visible.length && !matches.length && <p>{tr("没有匹配结果")}</p>}
+      <button onClick={() => { search(''); setState(''); setRelation(''); setFilter('') }}>{tr("清除筛选")}</button>
     </>}
     {matches.map(item => <button data-locate key={item.id} onClick={() =>
-      locate(item)}>定位 · {item.name}</button>)}
-    <nav aria-label="知识视图">
+      locate(item)}>{tr("定位 ·")} {item.name}</button>)}
+    <nav aria-label={tr("知识视图")}>
       {['星图','知识树','关系网络','列表'].map(name =>
         <button key={name} aria-pressed={view === name} onClick={() => {
           if (name === '星图') sky?.dispatchEvent(new Event('overview', {bubbles:true}))
           switchTo(name)
-        }}>{name}</button>)}
+        }}>{tr(name)}</button>)}
     </nav>
     {visible.length > 30 && <div>
-      <button disabled={!page} onClick={() => paginate(page-1)}>上一页</button>
+      <button disabled={!page} onClick={() => paginate(page-1)}>{tr("上一页")}</button>
       {start+1}–{start+local.length} / {visible.length}
-      <button disabled={start+30 >= visible.length} onClick={() => paginate(page+1)}>下一页</button>
+      <button disabled={start+30 >= visible.length} onClick={() => paginate(page+1)}>{tr("下一页")}</button>
     </div>}
     {view === '列表' && <>
-      <select aria-label="列表排序" value={sort} onChange={e => {order(e.target.value); paginate(0)}}>
-        <option>默认顺序</option><option>标题升序</option><option>标题降序</option>
+      <select aria-label={tr("列表排序")} value={sort} onChange={e => {order(e.target.value); paginate(0)}}>
+        <option value="默认顺序">{tr("默认顺序")}</option><option value="标题升序">{tr("标题升序")}</option><option value="标题降序">{tr("标题降序")}</option>
       </select>
       {!!local.length && !!galaxies.length && <>
-        <select aria-label="批量投影目标" value={destination} onChange={e => {choose(e.target.value); reveal(false)}}>
-          <option value="">选择目标星系</option>{options}
+        <select aria-label={tr("批量投影目标")} value={destination} onChange={e => {choose(e.target.value); reveal(false)}}>
+          <option value="">{tr("选择目标星系")}</option>{options}
         </select>
-        <button disabled={!galaxy} onClick={() => reveal(!batch)}>{batch ? '关闭预览' : '预览本页投影'}</button>
+        <button disabled={!galaxy} onClick={() => reveal(!batch)}>{tr(batch ? '关闭预览' : '预览本页投影')}</button>
         {batch && galaxy && <details open>
-          <summary>本页 → {galaxy.name}（仅预览，未写入）</summary>
-          <ul>{local.map(n => <li key={n.id}>{title(n.id!)} · {projected(n.id, destination) ? '已有投影' : '新增投影'}</li>)}</ul>
+          <summary>{tr("本页 →")} {galaxy.name}{tr("（仅预览，未写入）")}</summary>
+          <ul>{local.map(n => <li key={n.id}>{title(n.id!)} · {tr(projected(n.id, destination) ? '已有投影' : '新增投影')}</li>)}</ul>
         </details>}
       </>}
-      <div role="group" aria-label="笔记列表">{local.map(button)}</div>
+      <div role="group" aria-label={tr("笔记列表")}>{local.map(button)}</div>
     </>}
     {view === '星图' && sky && createPortal(local.map((note,i) => {
       const angle = i * 2*Math.PI / Math.min(local.length, 15)
@@ -272,74 +274,74 @@ export function Notes({locate, token, bodies, sky, renderGrowth, choose: chooseB
         <Controls showInteractive={false}/>
       </ReactFlow>
     </div>}
-    <button onClick={() => open(blank)}>捕获想法</button>
+    <button onClick={() => open(blank)}>{tr("捕获想法")}</button>
     <Tasks bodies={bodies} token={token} logs={notes}/>
     {!!structure.history.length && <details>
-      <summary>变更历史</summary>
-      <button disabled={busy} onClick={() => commit('undo')}>撤销上次变更</button>
+      <summary>{tr("变更历史")}</summary>
+      <button disabled={busy} onClick={() => commit('undo')}>{tr("撤销上次变更")}</button>
       <ol reversed>{structure.history.map((item,i) => <li key={structure.revision-i}>{item.label}</li>)}</ol>
     </details>}
     {status.startsWith('无法') && <p role="alert">{status}</p>}
     <dialog ref={dialog} className="notes">
       <form onSubmit={e => { e.preventDefault(); save() }} onChange={() => {show(''); report('')}}>
-        <label>Markdown 原文<textarea rows={8} required disabled={busy} value={draft.body}
+        <label>{tr("Markdown 原文")}<textarea rows={8} required disabled={busy} value={draft.body}
           onChange={e => edit({...draft, body:e.target.value})}/></label>
-        <label>来源<input disabled={busy} value={draft.source}
+        <label>{tr("来源")}<input disabled={busy} value={draft.source}
           onChange={e => edit({...draft, source:e.target.value})}/></label>
         {disk && <div role="alert">
-          文件已被外部修改，草稿尚未保存。磁盘版本如下
+          {tr("文件已被外部修改，草稿尚未保存。磁盘版本如下")}
           <pre style={{whiteSpace:"pre-wrap"}}>{disk.body}</pre>
-          来源 · {disk.source}
+          {tr("来源 ·")} {disk.source}
           <div><button type="button" onClick={() => {
             edit({...draft, expected_version: disk.expected_version})
             compare(undefined)
             report("已确认差异，再次保存将替换磁盘版本")
-          }}>保留草稿并确认差异</button>
-          <button type="button" onClick={() => {edit(disk); compare(undefined)}}>采用磁盘版本</button></div>
+          }}>{tr("保留草稿并确认差异")}</button>
+          <button type="button" onClick={() => {edit(disk); compare(undefined)}}>{tr("采用磁盘版本")}</button></div>
         </div>}
         <p role="status">{status}</p>
-        <button disabled={busy || !draft.body.trim()}>保存笔记</button>
-        <button disabled={busy} type="button" onClick={() => dialog.current?.close()}>关闭</button>
+        <button disabled={busy || !draft.body.trim()}>{tr("保存笔记")}</button>
+        <button disabled={busy} type="button" onClick={() => dialog.current?.close()}>{tr("关闭")}</button>
       </form>
       {draft.id && <Resources key={draft.id} node={draft.id} token={token} context={draft.body}/>}
       {records.filter(n => draft.id && aliases[n.id!] === draft.id).map(n =>
-        <details key={n.id}><summary>合并来源 · {n.source || title(n.id!)}</summary><pre>{n.body}</pre></details>)}
+        <details key={n.id}><summary>{tr("合并来源 ·")} {n.source || title(n.id!)}</summary><pre>{n.body}</pre></details>)}
       {draft.id && !!galaxies.length && <form onSubmit={e => {
         e.preventDefault()
         change(String(new FormData(e.currentTarget).get('galaxy')), '投影')
       }}>
-        <label>投影至<select name="galaxy">{options}</select></label>
-        <button disabled={busy}>添加投影</button>
+        <label>{tr("投影至")}<select name="galaxy">{options}</select></label>
+        <button disabled={busy}>{tr("添加投影")}</button>
         {galaxies.filter(g => projected(draft.id, g.id)).map(g =>
           <button key={g.id} type="button" disabled={busy}
-            onClick={() => change(g.id, '投影', true)}>移除投影 · {g.name}</button>)}
+            onClick={() => change(g.id, '投影', true)}>{tr("移除投影 ·")} {g.name}</button>)}
       </form>}
       {draft.id && notes.length > 1 && <form onSubmit={e => {
         e.preventDefault()
         const data = new FormData(e.currentTarget)
         change(String(data.get('target')), String(data.get('kind')))
       }}>
-        <label>联系类型<select name="kind">
-          <option>依赖</option><option>应用</option><option>对比</option>
+        <label>{tr("联系类型")}<select name="kind">
+          <option value="依赖">{tr("依赖")}</option><option value="应用">{tr("应用")}</option><option value="对比">{tr("对比")}</option>
         </select></label>
-        <label>目标笔记<select name="target" onChange={() => show('')}>
+        <label>{tr("目标笔记")}<select name="target" onChange={() => show('')}>
           {notes.filter(n => n.id !== draft.id).map(n =>
             <option key={n.id} value={n.id}>{n.body.trim().split('\n')[0]}</option>)}
         </select></label>
-        <button disabled={busy}>建立联系</button>
+        <button disabled={busy}>{tr("建立联系")}</button>
         <button type="button" disabled={busy || records.find(n => n.id === draft.id) !== draft}
-          onClick={e => show(String(new FormData(e.currentTarget.form!).get('target')))}>预览合并</button>
+          onClick={e => show(String(new FormData(e.currentTarget.form!).get('target')))}>{tr("预览合并")}</button>
         {preview && <section>
-          <p>将 {title(draft.id)} 合并至 {title(preview)}，保留原文与来源，去除重复联系和自引用。</p>
+          <p>{tr("将")} {title(draft.id)} {tr("合并至")} {title(preview)}{tr("，保留原文与来源，去除重复联系和自引用。")}</p>
           {links.filter(l => l.node === draft.id || l.target === draft.id).map(l =>
             <div key={l.id}>{title(l.node === draft.id ? preview : l.node)} → {l.kind} → {title(l.target === draft.id ? preview : l.target)}</div>)}
-          <button type="button" disabled={busy} onClick={() => commit('merge')}>确认合并</button>
-          <button type="button" onClick={() => show('')}>取消合并</button>
+          <button type="button" disabled={busy} onClick={() => commit('merge')}>{tr("确认合并")}</button>
+          <button type="button" onClick={() => show('')}>{tr("取消合并")}</button>
         </section>}
         {links.filter(link => link.node === draft.id && link.kind !== '投影').map(link =>
           <div key={link.id}>
-            <span>{link.kind} · {notes.find(n => n.id === link.target)?.body.trim().split('\n')[0] ?? '笔记缺失'}</span>
-            <button type="button" disabled={busy} onClick={() => change(link.target, link.kind, true)}>移除联系</button>
+            <span>{tr(link.kind)} · {notes.find(n => n.id === link.target)?.body.trim().split('\n')[0] ?? '笔记缺失'}</span>
+            <button type="button" disabled={busy} onClick={() => change(link.target, link.kind, true)}>{tr("移除联系")}</button>
           </div>)}
       </form>}
     </dialog>

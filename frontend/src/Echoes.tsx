@@ -1,3 +1,4 @@
+import {useText} from './Display'
 import { useEffect, useState } from 'react'
 
 type Unit = {
@@ -10,6 +11,7 @@ const levels = ['稳定','待复习','记忆衰退','需重新学习']
 type Event = {result:string, stage:number, days:number, reason:string}
 
 function Answer({unit,token,update,done}:{unit:Unit,token:string,update:(q:Queue)=>void,done:(event:Event,queue:Queue)=>void}) {
+  const tr=useText()
   const [answer, write] = useState('')
   const [hinted, hint] = useState(false)
   const [busy, wait] = useState(false)
@@ -43,13 +45,13 @@ function Answer({unit,token,update,done}:{unit:Unit,token:string,update:(q:Queue
     finally { wait(false) }
   }
   return <>
-    {unit.prediction ? <p>已保存自评 · {unit.prediction.independent?'能独立完成':'需要帮助'} · 待核</p> : <>
-      <button disabled={busy || hinted || !!answer} onClick={()=>predict(true)}>自评能独立完成</button>
-      <button disabled={busy || hinted || !!answer} onClick={()=>predict(false)}>自评需要帮助</button>
+    {unit.prediction ? <p>{tr("已保存自评 ·")} {tr(unit.prediction.independent?'能独立完成':'需要帮助')} {tr("· 待核")}</p> : <>
+      <button disabled={busy || hinted || !!answer} onClick={()=>predict(true)}>{tr("自评能独立完成")}</button>
+      <button disabled={busy || hinted || !!answer} onClick={()=>predict(false)}>{tr("自评需要帮助")}</button>
     </>}
-    <label>复习回答<textarea value={answer} onChange={e=>write(e.target.value)}/></label>
-    <label><input type="checkbox" checked={hinted} onChange={e=>hint(e.target.checked)}/>使用过提示</label>
-    <button disabled={busy || !answer.trim()} onClick={submit}>确认复习评分</button>
+    <label>{tr("复习回答")}<textarea value={answer} onChange={e=>write(e.target.value)}/></label>
+    <label><input type="checkbox" checked={hinted} onChange={e=>hint(e.target.checked)}/>{tr("使用过提示")}</label>
+    <button disabled={busy || !answer.trim()} onClick={submit}>{tr("确认复习评分")}</button>
     {error && <p role="alert">{error}</p>}
   </>
 }
@@ -61,6 +63,7 @@ const intents = ['仅收录','了解','短期','长期','核心']
 const normal = {intent:'长期',frequency:'活跃'}
 
 export function Echoes({token,bodies}:{token:string,bodies:Body[]}) {
+  const tr=useText()
   const [region, choose] = useState('')
   const [goalId, focus] = useState('')
   const [goals, setGoals] = useState<Goal[]>([])
@@ -93,7 +96,7 @@ export function Echoes({token,bodies}:{token:string,bodies:Body[]}) {
       setData(queue)
     }).catch(()=>setFailed(true))
   }, [])
-  if (!data) return <p>{failed?'无法读取复习记录':'正在读取…'}</p>
+  if (!data) return <p>{tr(failed?'无法读取复习记录':'正在读取…')}</p>
   const byId = new Map(bodies.map(b=>[b.id,b]))
   const regions = new Map<string,string>()
   const goal = goals.find(g=>g.id===goalId)
@@ -139,33 +142,33 @@ export function Echoes({token,bodies}:{token:string,bodies:Body[]}) {
     }
   }
   return <>
-    <label>恢复星系<select value={region} onChange={e=>{choose(e.target.value);setBatch(undefined)}}>
-      <option value="">全部星系</option>
+    <label>{tr("恢复星系")}<select value={region} onChange={e=>{choose(e.target.value);setBatch(undefined)}}>
+      <option value="">{tr("全部星系")}</option>
       {[...regions].map(([id,name])=><option key={id} value={id}>{name}</option>)}
     </select></label>
-    <small>未关联天体时按知识范围分组。低频或了解每组安排一项，仅收录和暂停保留历史。常规优先级为核心、长期、短期、了解。</small>
+    <small>{tr("未关联天体时按知识范围分组。低频或了解每组安排一项，仅收录和暂停保留历史。常规优先级为核心、长期、短期、了解。")}</small>
     {region && <>
-      <label>记忆意图<select value={policy.intent} onChange={e=>change({...policy,intent:e.target.value})}>
-        {intents.map(i=><option key={i}>{i}</option>)}
+      <label>{tr("记忆意图")}<select value={policy.intent} onChange={e=>change({...policy,intent:e.target.value})}>
+        {intents.map(i=><option key={i} value={i}>{tr(i)}</option>)}
       </select></label>
-      <label>复习频率<select value={policy.frequency} onChange={e=>change({...policy,frequency:e.target.value})}>
-        {['活跃','低频','暂停'].map(i=><option key={i}>{i}</option>)}
+      <label>{tr("复习频率")}<select value={policy.frequency} onChange={e=>change({...policy,frequency:e.target.value})}>
+        {['活跃','低频','暂停'].map(i=><option key={i} value={i}>{tr(i)}</option>)}
       </select></label>
     </>}
-    <label>恢复目标<select value={goalId} onChange={e=>{focus(e.target.value);setBatch(undefined)}}>
-      <option value="">全部目标</option>
+    <label>{tr("恢复目标")}<select value={goalId} onChange={e=>{focus(e.target.value);setBatch(undefined)}}>
+      <option value="">{tr("全部目标")}</option>
       {goals.map(g=><option key={g.id} value={g.id}>{g.outcome}</option>)}
     </select></label>
-    <label>每日预算 <select value={budget} onChange={e=>{
+    <label>{tr("每日预算")} <select value={budget} onChange={e=>{
       localStorage.setItem('echo-budget', e.target.value)
       setBudget(Number(e.target.value))
     }}>
-      {[0,10,12,15].map(n=><option key={n} value={n}>{n?n+' 分钟':'暂停'}</option>)}
+      {[0,10,12,15].map(n=><option key={n} value={n}>{n?n+' '+tr('分钟'):tr('暂停')}</option>)}
     </select></label>
-    <p>预计高风险 {items.filter(i=>i.risk>=2).length} 项（含优先重新核验）</p>
-    <p>实测 {tested.length} 项 · 独立正确 {tested.filter(i=>i.result==="独立正确").length} 项 · 未测 {items.length-tested.length} 项</p>
-    <small>按每项最近一次复习统计，风险估计不代表遗忘。</small>
-    <p>到期共 {data.due.length} 项 · 备考可用模拟卷加练，提前练习保留原到期日。</p>
+    <p>{tr("预计高风险")} {items.filter(i=>i.risk>=2).length} {tr("项（含优先重新核验）")}</p>
+    <p>{tr("实测")} {tested.length} {tr("项 · 独立正确")} {tested.filter(i=>i.result==="独立正确").length} {tr("项 · 未测")} {items.length-tested.length} {tr("项")}</p>
+    <small>{tr("按每项最近一次复习统计，风险估计不代表遗忘。")}</small>
+    <p>{tr("到期共")} {data.due.length} {tr("项 · 备考可用模拟卷加练，提前练习保留原到期日。")}</p>
     <button disabled={!budget} onClick={()=>{
       const pool = [...candidates]
       const ids:string[] = []
@@ -177,12 +180,12 @@ export function Echoes({token,bodies}:{token:string,bodies:Body[]}) {
         remaining -= unit.minutes
       }
       setBatch(ids)
-    }}>{batch ? "下一批抽测" : "开始抽测"}</button>
-    {batch && <button onClick={()=>setBatch(undefined)}>结束抽测</button>}
-    <p>今日安排 · {selected.length} 项 · {minutes} 分钟</p>
-    {event && <><p>{event.result} · 阶段 {event.stage} · {event.days} 天</p><p>{event.reason}</p></>}
+    }}>{tr(batch ? "下一批抽测" : "开始抽测")}</button>
+    {batch && <button onClick={()=>setBatch(undefined)}>{tr("结束抽测")}</button>}
+    <p>{tr("今日安排 ·")} {selected.length} {tr("项 ·")} {minutes} {tr("分钟")}</p>
+    {event && <><p>{event.result} {tr("· 阶段")} {event.stage} · {event.days} {tr("天")}</p><p>{event.reason}</p></>}
     {data.trust.map(t=><p key={JSON.stringify([t.scope,t.dimension])}>
-      {t.scope} · {t.dimension} · 自评吻合 {t.hits}/{t.total} · {['默认独立核验','部分可信','高度可信','减少抽查'][t.level]}
+      {t.scope} · {t.dimension} {tr("· 自评吻合")} {t.hits}/{t.total} · {['默认独立核验','部分可信','高度可信','减少抽查'][t.level]}
       {t.misses>=2 && ' · 连续偏差'}
     </p>)}
     {selected.map(unit=><article key={unit.id}>
@@ -191,15 +194,15 @@ export function Echoes({token,bodies}:{token:string,bodies:Body[]}) {
       <p>{unit.question}</p>
       <Answer update={setData} unit={unit} token={token} done={(event,queue)=>{record(event);setData(queue)}}/>
       <details>
-        <summary>预计到期日（按时独立通过）</summary>
+        <summary>{tr("预计到期日（按时独立通过）")}</summary>
         <p>{unit.dates.join(' → ')}</p>
       </details>
-      <button onClick={()=>skip([...skipped,unit.id])}>暂时跳过</button>
+      <button onClick={()=>skip([...skipped,unit.id])}>{tr("暂时跳过")}</button>
     </article>)}
-    {skipped.length>0 && <button onClick={()=>skip([])}>恢复已跳过项</button>}
-    <p>未来复习 · {data.future} 项</p>
-    {data.upcoming && <p>下次到期 · {data.upcoming.slice(0,16).replace('T',' ')} UTC</p>}
-    <p>独立通过后的间隔（天）{data.intervals.join('、')}</p>
+    {skipped.length>0 && <button onClick={()=>skip([])}>{tr("恢复已跳过项")}</button>}
+    <p>{tr("未来复习 ·")} {data.future} {tr("项")}</p>
+    {data.upcoming && <p>{tr("下次到期 ·")} {data.upcoming.slice(0,16).replace('T',' ')} UTC</p>}
+    <p>{tr("独立通过后的间隔（天）")}{data.intervals.join('、')}</p>
     {Object.entries(data.states).map(([scope,{level,items}])=><div key={scope}>
       <strong>{scope} · {levels[level]}</strong>
       {items.map(item=><div key={item.id}>

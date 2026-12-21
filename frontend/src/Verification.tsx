@@ -1,3 +1,4 @@
+import {useText} from './Display'
 import {useEffect, useState} from 'react'
 
 type Question = {index:number, question:string}
@@ -9,6 +10,7 @@ type Review = {credited?:number,count:number, limit:number, revision:number, cur
 export function Verification({id, criteria, token}:{
   id:string, criteria:{dimension:string, standard:string}[], token:string
 }) {
+  const tr=useText()
   const url = '/api/v1/tasks/'+id+'/verification'
   const [review, update] = useState<Review>()
   const [answer, write] = useState('')
@@ -40,39 +42,39 @@ export function Verification({id, criteria, token}:{
     finally { wait(false) }
   }
   return <fieldset disabled={busy}>
-    {!!review.credited && <p>本次实践抵扣 {review.credited} 项到期复习</p>}<h3>{complete?'通过':passed.size?'部分通过':history.length?'待补证据':'待核验 · 尚未点亮'}</h3>
-    {criteria.map((c,i)=><p key={i}><strong>{c.dimension} · {passed.has(i)?'已点亮':'待补证'}</strong> {c.standard}</p>)}
+    {!!review.credited && <p>{tr("本次实践抵扣")} {review.credited} {tr("项到期复习")}</p>}<h3>{tr(complete?'通过':passed.size?'部分通过':history.length?'待补证据':'待核验 · 尚未点亮')}</h3>
+    {criteria.map((c,i)=><p key={i}><strong>{c.dimension} · {tr(passed.has(i)?'已点亮':'待补证')}</strong> {c.standard}</p>)}
     {history.map((h,i)=><details key={i}>
-      <summary>{h.mode} · {h.question} · {h.passed?'通过':'未点亮'}</summary>
+      <summary>{tr(h.mode)} · {h.question} · {tr(h.passed?'通过':'未点亮')}</summary>
       <p>{criteria[h.index].dimension} · {h.answer}</p>
       {h.reason && <>
         {[...(h.versions || []), h].map((v,n)=><article key={n}>
-          <strong>{n?'复评':'原判'} v{n+1} · {v.score}/4 · {v.passed?'通过':'未点亮'}</strong>
+          <strong>{tr(n?'复评':'原判')} v{n+1} · {v.score}/4 · {tr(v.passed?'通过':'未点亮')}</strong>
           <small> {new Date(v.at).toLocaleString()}</small>
-          {v.objection && <p>异议 · {v.objection}<br/>补证 · {v.supplement}</p>}
+          {v.objection && <p>{tr("异议 ·")} {v.objection}<br/>{tr("补证 ·")} {v.supplement}</p>}
           <p>{v.reason}</p>
         </article>)}
         {!current && <form onSubmit={e=>{e.preventDefault(); send('appeal',i,e.currentTarget)}}>
-          <label>申诉理由<textarea name="objection" required maxLength={2000}/></label>
-          <label>补充证据<textarea name="supplement" required maxLength={16000}/></label>
-          <p>发送至本地模型，仅复评此项，沿用原作答方式。</p>
-          <button>提交复评</button>
+          <label>{tr("申诉理由")}<textarea name="objection" required maxLength={2000}/></label>
+          <label>{tr("补充证据")}<textarea name="supplement" required maxLength={16000}/></label>
+          <p>{tr("发送至本地模型，仅复评此项，沿用原作答方式。")}</p>
+          <button>{tr("提交复评")}</button>
         </form>}
       </>}
     </details>)}
     {!complete && <>
-      <p>请先测试本地兼容服务。核验会将本任务及作答发送到本地模型。</p>
+      <p>{tr("请先测试本地兼容服务。核验会将本任务及作答发送到本地模型。")}</p>
       {current ? <>
-        <p>第 {count}/{limit} 题 · {criteria[current.index].dimension}</p>
-        <label>作答方式<select value={mode} onChange={e=>choose(e.target.value)}>
-          {['独立','提示后','开卷','自评'].map(m=><option key={m}>{m}</option>)}
+        <p>{tr("第")} {count}/{limit} {tr("题 ·")} {criteria[current.index].dimension}</p>
+        <label>{tr("作答方式")}<select value={mode} onChange={e=>choose(e.target.value)}>
+          {['独立','提示后','开卷','自评'].map(m=><option key={m} value={m}>{tr(m)}</option>)}
         </select></label>
         <p>{current.question}</p>
-        <label>本题回答<textarea value={answer} onChange={e=>write(e.target.value)}/></label>
-        <button disabled={!answer.trim()} onClick={()=>send('answer')}>提交回答</button>
-        <button onClick={()=>send('skip')}>跳过本题</button>
-      </> : <button onClick={()=>send('ask')}>{count?'下一题':history.length?'补证核验':'开始核验'}</button>}
-      {count>0 && <button onClick={()=>send('end')}>提前结束</button>}
+        <label>{tr("本题回答")}<textarea value={answer} onChange={e=>write(e.target.value)}/></label>
+        <button disabled={!answer.trim()} onClick={()=>send('answer')}>{tr("提交回答")}</button>
+        <button onClick={()=>send('skip')}>{tr("跳过本题")}</button>
+      </> : <button onClick={()=>send('ask')}>{tr(count?'下一题':history.length?'补证核验':'开始核验')}</button>}
+      {count>0 && <button onClick={()=>send('end')}>{tr("提前结束")}</button>}
     </>}
     {error && <p role="alert">{error}</p>}
   </fieldset>

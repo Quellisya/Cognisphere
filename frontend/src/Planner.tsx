@@ -1,3 +1,4 @@
+import {useText} from './Display'
 import { useEffect, useRef, useState } from 'react'
 
 type Task = { title:string, goal:string, shared?:string[], day:string, minutes:number, done:boolean }
@@ -8,6 +9,7 @@ function localDay(d = new Date()) {
 }
 
 export function Planner({token}:{token:string}) {
+  const tr=useText()
   const dialog = useRef<HTMLDialogElement>(null)
   const [plan,set] = useState<Plan>()
   const [goals,list] = useState<{id:string,scope:string,deadline:string}[]>([])
@@ -64,7 +66,7 @@ export function Planner({token}:{token:string}) {
     if (!plan) return
     const items=plan.tasks.filter(match)
     return <div className="planGroup" key={name}>
-      <strong>{name} · {items.reduce((sum,t)=>sum+t.minutes,0)} 分钟</strong>
+      <strong>{tr(name)} · {items.reduce((sum,t)=>sum+t.minutes,0)} {tr("分钟")}</strong>
       {name.includes('-') && <div>
         {plan.rest.includes(new Date(name+'T12:00').getDay()) ? (items.length?'休息日 · 已有安排，请改期':'休息日') :
           available(plan,name)<0 ? '超出预算，请改期' : '剩余 '+available(plan,name)+' 分钟'}
@@ -72,21 +74,21 @@ export function Planner({token}:{token:string}) {
       {items.map(t=>{
         const update=(patch:Partial<Task>)=>save({...plan,tasks:plan.tasks.map(item=>item===t ? {...t,...patch} : item)})
         return <article key={plan.tasks.indexOf(t)}>
-          <small>{goals.filter(g=>g.id===t.goal || t.shared?.includes(g.id)).map(g=>g.scope).join('、')} · {t.minutes} 分钟</small>
+          <small>{goals.filter(g=>g.id===t.goal || t.shared?.includes(g.id)).map(g=>g.scope).join('、')} · {t.minutes} {tr("分钟")}</small>
           <div>{t.title}</div>
-          <label>改期<input type="date" value={t.day} onChange={e=>{
+          <label>{tr("改期")}<input type="date" value={t.day} onChange={e=>{
             if (e.target.value) update({day:e.target.value})
           }}/></label>
-          <button onClick={()=>update({done:!t.done})}>{t.done?'恢复待办':'标为完成'}</button>
+          <button onClick={()=>update({done:!t.done})}>{tr(t.done?'恢复待办':'标为完成')}</button>
         </article>
       })}
-      {!items.length && <p>暂无任务</p>}
+      {!items.length && <p>{tr("暂无任务")}</p>}
     </div>
   }
   return <>
-    <button onClick={open}>今日工作台</button>
+    <button onClick={open}>{tr("今日工作台")}</button>
     <dialog className="notes planner" ref={dialog}>
-      <button onClick={()=>dialog.current?.close()}>返回宇宙</button>
+      <button onClick={()=>dialog.current?.close()}>{tr("返回宇宙")}</button>
       {error && <p role="alert">{error}</p>}
       {plan && <fieldset disabled={busy}>
         <form key={plan.version} onSubmit={async e=>{
@@ -96,13 +98,13 @@ export function Planner({token}:{token:string}) {
           if (rest.length===7) return report('请至少留一天安排任务')
           if(await save({...plan,rest,budget:Number(data.get('budget')),startup:data.has('startup')})) report('偏好已保存')
         }}>
-          <label>每日预算（分钟）<input name="budget" type="number" min="1" max="1440" required defaultValue={plan.budget}/></label>
-          <label><input name="startup" type="checkbox" defaultChecked={plan.startup}/>启动时打开今日工作台</label>
-          <p>休息日 · 保留已有安排</p>
-          {Array.from('日一二三四五六',(day,n)=><label key={day}><input type="checkbox" name="rest" value={n} defaultChecked={plan.rest.includes(n)}/>周{day}</label>)}
-          <button>保存偏好</button>
+          <label>{tr("每日预算（分钟）")}<input name="budget" type="number" min="1" max="1440" required defaultValue={plan.budget}/></label>
+          <label><input name="startup" type="checkbox" defaultChecked={plan.startup}/>{tr("启动时打开今日工作台")}</label>
+          <p>{tr("休息日 · 保留已有安排")}</p>
+          {Array.from('日一二三四五六',(day,n)=><label key={day}><input type="checkbox" name="rest" value={n} defaultChecked={plan.rest.includes(n)}/>{tr("周"+day)}</label>)}
+          <button>{tr("保存偏好")}</button>
         </form>
-        <p>从今天开始，自动安排到首个时间充足的学习日。</p>
+        <p>{tr("从今天开始，自动安排到首个时间充足的学习日。")}</p>
         {goals.length ? <form onSubmit={async e=>{
           e.preventDefault()
           const form=e.currentTarget
@@ -119,21 +121,21 @@ export function Planner({token}:{token:string}) {
             report('已安排至 '+task.day)
           }
         }}>
-          <label>目标<select name="goal" value={primary || goals[0]?.id} onChange={e=>selectGoal(e.target.value)}>{goals.map(g=><option key={g.id} value={g.id}>{g.scope}</option>)}</select></label>
-          {goals.filter(g=>g.id!==(primary || goals[0]?.id)).map(g=><label key={g.id}><input type="checkbox" name="shared" value={g.id}/>同时推进{g.scope}</label>)}
-          <label>任务名称<input name="title" required maxLength={200} pattern=".*\S.*"/></label>
-          <label>分钟<input name="minutes" type="number" min="1" max="1440" required defaultValue="25"/></label>
-          <button>安排任务</button>
-        </form> : <p>在对话中先讨论并保存长期目标。</p>}
+          <label>{tr("目标")}<select name="goal" value={primary || goals[0]?.id} onChange={e=>selectGoal(e.target.value)}>{goals.map(g=><option key={g.id} value={g.id}>{g.scope}</option>)}</select></label>
+          {goals.filter(g=>g.id!==(primary || goals[0]?.id)).map(g=><label key={g.id}><input type="checkbox" name="shared" value={g.id}/>{tr("同时推进")}{g.scope}</label>)}
+          <label>{tr("任务名称")}<input name="title" required maxLength={200} pattern=".*\S.*"/></label>
+          <label>{tr("分钟")}<input name="minutes" type="number" min="1" max="1440" required defaultValue="25"/></label>
+          <button>{tr("安排任务")}</button>
+        </form> : <p>{tr("在对话中先讨论并保存长期目标。")}</p>}
         {goals.map(g=>{
           const linked=plan.tasks.filter(t=>t.goal===g.id || t.shared?.includes(g.id))
           const today=localDay()
           const risk=linked.filter(t=>!t.done && (t.day<today || t.day>g.deadline || today>g.deadline))
           const first=risk[0]
           return <article key={g.id}>
-            <strong>{g.scope} · 已完成 {linked.filter(t=>t.done).length}/{linked.length}</strong>
+            <strong>{g.scope} {tr("· 已完成")} {linked.filter(t=>t.done).length}/{linked.length}</strong>
             {first && <div>
-              <p>进度提醒：{risk.length} 项未完成任务已过安排日或无法按期完成。</p>
+              <p>{tr("进度提醒：")}{risk.length} {tr("项未完成任务已过安排日或无法按期完成。")}</p>
               <button onClick={()=>{
                 const next={...plan,budget:Math.min(1440,plan.budget+first.minutes)}
                 const d=new Date()
@@ -141,25 +143,25 @@ export function Planner({token}:{token:string}) {
                 const day=localDay(d)
                 propose({next:{...next,tasks:next.tasks.map(t=>t===first?{...t,day}:t)},effect:
                   '每日预算 '+plan.budget+' → '+next.budget+' 分钟；'+first.title+' 安排至 '+day+(day>g.deadline?'，仍晚于截止日':'，不晚于截止日')})
-              }}>预览增时</button>
+              }}>{tr("预览增时")}</button>
               <button onClick={()=>{
                 const rest=[first.goal,...(first.shared??[])].filter(id=>id!==g.id)
                 const tasks=plan.tasks.flatMap(t=>t!==first?[t]:rest.length?[{...t,goal:rest[0],shared:rest.slice(1)}]:[])
                 propose({next:{...plan,tasks},effect:'从本目标移除「'+first.title+'」；'+(rest.length?'其他目标保留该任务，耗时不变':'释放 '+first.minutes+' 分钟')})
-              }}>预览缩减范围</button>
-              <button onClick={()=>propose({next:plan,effect:'保留原预算、范围和日期；仍有 '+risk.length+' 项存在延期风险'})}>预览保持节奏</button>
+              }}>{tr("预览缩减范围")}</button>
+              <button onClick={()=>propose({next:plan,effect:'保留原预算、范围和日期；仍有 '+risk.length+' 项存在延期风险'})}>{tr("预览保持节奏")}</button>
             </div>}
           </article>
         })}
         {preview && <div><p>{preview.effect}</p>
-          <button onClick={async()=>{if(preview.next===plan || await save(preview.next)) propose(undefined)}}>确认方案</button>
-          <button onClick={()=>propose(undefined)}>取消方案</button></div>}
-        <p>{['今日','日历','看板'].map(v=><button key={v} aria-pressed={view===v} onClick={()=>show(v)}>{v}</button>)}</p>
+          <button onClick={async()=>{if(preview.next===plan || await save(preview.next)) propose(undefined)}}>{tr("确认方案")}</button>
+          <button onClick={()=>propose(undefined)}>{tr("取消方案")}</button></div>}
+        <p>{['今日','日历','看板'].map(v=><button key={v} aria-pressed={view===v} onClick={()=>show(v)}>{tr(v)}</button>)}</p>
         {view==='今日' && group(localDay(),t=>t.day===localDay())}
         {view==='日历' && <>
-          <button onClick={()=>move(offset(-7))}>前七天</button>
-          <input aria-label="起始日" type="date" value={start} onChange={e=>e.target.value && move(e.target.value)}/>
-          <button onClick={()=>move(offset(7))}>后七天</button>
+          <button onClick={()=>move(offset(-7))}>{tr("前七天")}</button>
+          <input aria-label={tr("起始日")} type="date" value={start} onChange={e=>e.target.value && move(e.target.value)}/>
+          <button onClick={()=>move(offset(7))}>{tr("后七天")}</button>
           <div className="planGrid">{Array.from({length:7},(_,n)=>group(offset(n),t=>t.day===offset(n)))}</div>
         </>}
         {view==='看板' && <div className="planGrid">{group('待办',t=>!t.done)}{group('已完成',t=>t.done)}</div>}
