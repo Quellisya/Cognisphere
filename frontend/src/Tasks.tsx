@@ -6,10 +6,29 @@ const criterion = { dimension: '理解', standard: '' }
 const blank = { core:false, body_id:"", source:'外部成果', evidence:'', scope:'', output:'', difficulty:'普通知识学习', criteria:[criterion] }
 type Task = typeof blank & {id?:string}
 
-export function Tasks({token, logs, bodies}:{bodies:{id:string,name:string}[], token:string, logs:{id?:string,body:string}[]}) {
+export function Tasks({workspacePath, token, logs, bodies}:{workspacePath:string, bodies:{id:string,name:string}[], token:string, logs:{id?:string,body:string}[]}) {
   const dialog = useRef<HTMLDialogElement>(null)
   const [tasks, list] = useState<Task[]>([])
-  const [task, edit] = useState<Task>(blank)
+  const draftKey = `task-draft:v1:${workspacePath}`
+  const [draft, setDraft] = useState<Task>(() => {
+    try {
+      const saved = JSON.parse(sessionStorage.getItem(draftKey) ?? "null")
+      if (!saved?.id && Array.isArray(saved?.criteria) && saved.criteria.length &&
+          saved.criteria.every((c:typeof criterion) => typeof c?.dimension === "string" && typeof c.standard === "string") &&
+          Object.keys(blank).every(key => typeof saved[key] === typeof blank[key as keyof typeof blank])) return saved
+    } catch { /* Browser storage may be unavailable. */ }
+    return blank
+  })
+  const [history, view] = useState<Task | null>(null)
+  const task = history ?? draft
+  function edit(next:Task) {
+    view(null)
+    setDraft(next)
+    try {
+      if (next === blank) sessionStorage.removeItem(draftKey)
+      else sessionStorage.setItem(draftKey, JSON.stringify(next))
+    } catch { report("浏览器无法保存草稿，刷新后更改可能丢失") }
+  }
   const [error, report] = useState('')
   const [busy, saving] = useState(false)
   function change(fields: Partial<Task>) {
@@ -34,7 +53,8 @@ export function Tasks({token, logs, bodies}:{bodies:{id:string,name:string}[], t
       })
       if (!response.ok) throw Error()
       const frozen = await response.json()
-      edit(frozen)
+      edit(blank)
+      view(frozen)
       list([frozen,...tasks])
     } catch { report('无法冻结，请检查内容是否完整') }
     finally { saving(false) }
@@ -45,7 +65,8 @@ export function Tasks({token, logs, bodies}:{bodies:{id:string,name:string}[], t
     <dialog className="notes" ref={dialog}>
       <button disabled={busy} onClick={()=>dialog.current?.close()}>返回工作区</button>
       <button disabled={busy} onClick={()=>edit(blank)}>新建任务</button>
-      {tasks.map(t=><button disabled={busy} key={t.id} onClick={()=>edit(t)}>{t.scope}</button>)}
+      {history && draft !== blank && <button onClick={()=>view(null)}>继续编辑草稿</button>}
+      {tasks.map(t=><button disabled={busy} key={t.id} onClick={()=>view(t)}>{t.scope}</button>)}
       {task.id ? <Verification key={task.id} id={task.id} criteria={task.criteria} token={token}/> : <h3>待确认核验范围</h3>}
       <p>仅阅读不点亮。确认后无法修改，每项标准均需独立通过。</p>
       {error && <p role="alert">{error}</p>}

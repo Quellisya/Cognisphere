@@ -80,7 +80,7 @@ export function App({ session }: { session?: Session }) {
         {!demo && session && <Backup token={session.token} active={!!workspace}/>}
         {!demo && workspace && <div>{workspace.path}</div>}
         {workspace && session && !demo && <Planner key={workspace.path} token={session.token}/>}
-        <>{workspace && session && !demo ? <Notes renderGrowth={setGrowth} choose={setSelected} related={related} sky={sky} bodies={bodies} key={workspace.path} token={session.token}/> : <p>{welcome ? t('本机使用，无需登录') : demo ? t('示例节点不会写入你的宇宙') : t('尚无知识节点')}</p>}</>
+        <>{workspace && session && !demo ? <Notes workspacePath={workspace.path} renderGrowth={setGrowth} choose={setSelected} related={related} sky={sky} bodies={bodies} key={workspace.path} token={session.token}/> : <p>{welcome ? t('本机使用，无需登录') : demo ? t('示例节点不会写入你的宇宙') : t('尚无知识节点')}</p>}</>
         {!demo && workspace && session && <>
           {(['星系', '天体'] as const).map(kind => <button key={kind} onClick={() =>
             setSelected({kind, name:'', id:'', parent:'', x:kind === '星系' ? 25 : 75, y:50, color:'#88ccff'})

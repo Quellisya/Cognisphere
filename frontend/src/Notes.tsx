@@ -14,7 +14,7 @@ type Structure = {links: Link[], aliases: Record<string,string>, revision:number
 type Note = { id?: string, expected_version?: string, source: string, body: string }
 const blank = { source: '', body: '' }
 
-export function Notes({token, bodies, sky, renderGrowth, choose: chooseBody, related: lookup}: {renderGrowth:(node:React.ReactNode)=>void, choose:(b:Body)=>void, related: React.RefObject<(id:string) => string[]>, sky: HTMLDivElement | null, token: string, bodies: Body[]}) {
+export function Notes({workspacePath, token, bodies, sky, renderGrowth, choose: chooseBody, related: lookup}: {workspacePath:string, renderGrowth:(node:React.ReactNode)=>void, choose:(b:Body)=>void, related: React.RefObject<(id:string) => string[]>, sky: HTMLDivElement | null, token: string, bodies: Body[]}) {
   const tr=useText()
   const galaxies = bodies.filter(body => body.kind === '星系')
   const [structure, update] = useState<Structure>({links:[], aliases:{}, revision:0, history:[]})
@@ -275,7 +275,7 @@ export function Notes({token, bodies, sky, renderGrowth, choose: chooseBody, rel
       </ReactFlow>
     </div>}
     <button onClick={() => open(blank)}>{tr("捕获想法")}</button>
-    <Tasks bodies={bodies} token={token} logs={notes}/>
+    <Tasks workspacePath={workspacePath} bodies={bodies} token={token} logs={notes}/>
     {!!structure.history.length && <details>
       <summary>{tr("变更历史")}</summary>
       <button disabled={busy} onClick={() => commit('undo')}>{tr("撤销上次变更")}</button>
