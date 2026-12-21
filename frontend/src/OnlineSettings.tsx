@@ -61,7 +61,7 @@ export function OnlineSettings({token,model,ready,reset}:{
     <label>{t('API 密钥')}<input type="password" autoComplete="new-password" value={key}
       disabled={!settings && !status} placeholder={settings?.configured && address===settings.address?t('已配置，输入新密钥可替换'):'sk-…'}
       onChange={e=>{setKey(e.target.value);ready(false);report('');reset()}}/></label>
-    <small>{settings?.persistent?t('Windows 加密保存，不随工作区导出'):t('密钥仅在本次服务运行期间有效')}</small>
+    <small>{settings?.persistent?t('Windows 加密保存，不随工作区导出'):t('密钥仅在本次服务运行期间有效。Docker 重启后请重新配置。')}</small>
     <div>
       <button disabled={!address.trim() || !key.trim() || !model.trim()} onClick={()=>change('save')}>{t('保存配置')}</button>
       {(settings?.custom || (!settings && status)) && <button onClick={()=>change('clear')}>{t('清除配置')}</button>}

@@ -82,6 +82,7 @@ export function App({ session }: { session?: Session }) {
   const welcome = mode === 'welcome'
 
   const personal = !!workspace && !demo
+  const [settingsRequest, openSettings] = useState(0)
   const [drawer,setDrawer] = useState<'manage'|'guide'|null>(null)
   const [shell,setShell] = useState<HTMLElement|null>(null)
   const [navigation,setNavigation] = useState<HTMLDivElement|null>(null)
@@ -135,7 +136,7 @@ export function App({ session }: { session?: Session }) {
           </div>}
         <div hidden={personal && drawer!=='manage'}>
         {personal ? <>
-          <button onClick={()=>setDrawer('guide')}>{t('API 配置')}</button>
+          <button onClick={()=>{openSettings(n=>n+1); setDrawer('guide')}}>{t('API 配置')}</button>
           <div ref={setNavigation}/>
           <h2>{t('任务与计划')}</h2>
         </> : <h1>{welcome ? t('开启你的知识宇宙') : demo ? t('演示宇宙') : workspace?.name ?? t('我的知识宇宙')}</h1>}
@@ -180,7 +181,7 @@ export function App({ session }: { session?: Session }) {
         </button>
         </div>
         <div hidden={personal && drawer!=='guide'}>
-        {!demo && session && <Chat locate={setSelected} bodies={bodies} key={workspace?.path} token={session.token} path={workspace?.path} commit={changeGalaxy} />}
+        {!demo && session && <Chat settingsRequest={settingsRequest} locate={setSelected} bodies={bodies} key={workspace?.path} token={session.token} path={workspace?.path} commit={changeGalaxy} />}
         </div>
       </section>
       {personal && session && <>

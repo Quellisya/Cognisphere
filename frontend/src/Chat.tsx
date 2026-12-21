@@ -6,11 +6,11 @@ import { Goals, extractGoal, type Goal } from './Goals'
 import { StructurePreview, parseStructure, type Structure } from './Structure'
 import { Proposal, parsePlan, type Plan } from './Proposal'
 import type { Body } from './BodyEditor'
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import './chat.css'
 import { OnlineSettings } from './OnlineSettings'
 
-export function Chat({token,path,commit,bodies=[],locate}: {locate:(body:Body)=>void,bodies?:Body[],token:string,path?:string,commit?:(added:Body[])=>Promise<void>}) {
+export function Chat({settingsRequest=0,token,path,commit,bodies=[],locate}: {settingsRequest?:number,locate:(body:Body)=>void,bodies?:Body[],token:string,path?:string,commit?:(added:Body[])=>Promise<void>}) {
   const t=useText()
   const recordKey = 'galaxy-discussions:' + path
   const [records, save] = useState<Pick<Plan,'name'|'discussion'>[]>(() =>
@@ -25,6 +25,20 @@ export function Chat({token,path,commit,bodies=[],locate}: {locate:(body:Body)=>
   const [endpoint, address] = useState(() => localStorage.getItem('ai-address') || 'http://127.0.0.1:11434/v1')
   const [model, select] = useState(() => localStorage.getItem('ai-model') || '')
   const [prompt, draft] = useState('')
+  const [history, setHistory] = useState<{question:string,answer:string}[]>([])
+  const [settings, configure] = useState(false)
+  useEffect(()=>{
+    if (settingsRequest) {
+      configure(true)
+      choose(current=>current==='skip'?'':current)
+    }
+  },[settingsRequest])
+  const log = useRef<HTMLDivElement>(null)
+  const request = useRef<AbortController | null>(null)
+  useEffect(()=>()=>request.current?.abort(),[])
+  useEffect(()=>{
+    if (log.current) log.current.scrollTop = log.current.scrollHeight
+  },[history])
   const [result, show] = useState('')
   const [items, list] = useState<{id:string, source:string, region:string, version:string, strict:boolean, excerpt:string}[]>([])
   const [id, pick] = useState("")
@@ -52,7 +66,7 @@ export function Chat({token,path,commit,bodies=[],locate}: {locate:(body:Body)=>
     const controller = new AbortController()
     fetch(routeUrl, {signal:controller.signal, headers:{'X-Workspace':encodeURIComponent(path)}}).then(async response => {
       if (response.ok) listRoutes(await response.json())
-    }).catch(()=>show('航线加载失败'))
+    }).catch(()=>{if (!controller.signal.aborted) show('航线加载失败')})
     return ()=>controller.abort()
   }, [path,routeUrl])
   const [drafts, edit] = useState<Record<string,string>>({})
@@ -62,9 +76,12 @@ export function Chat({token,path,commit,bodies=[],locate}: {locate:(body:Body)=>
     if (mode === 'online' && !ready) return show(t('请先保存 API 配置'))
     wait(true)
     show('正在连接…')
+    const controller = new AbortController()
+    request.current = controller
+    const timer = window.setTimeout(()=>controller.abort(),35000)
     try {
       const response = await fetch('/api/chat', {
-        method: 'POST',
+        method: 'POST', signal:controller.signal,
         headers: {'Content-Type':'application/json', 'X-Session': token},
         body: JSON.stringify({mode, endpoint,
           model: test ? model : personal.resolve(analogy?'类比发现':longTerm?'目标提取':structure?'知识结构':galaxy?'星系规划':'对话'),
@@ -77,8 +94,10 @@ export function Chat({token,path,commit,bodies=[],locate}: {locate:(body:Body)=>
             '与用户规划一个星系。discussion 讨论定义、相关性、范围、发展路径和连接。分支按重要性排序，1至8个，每个名称不超过80字。只输出 JSON {"name":"名称","discussion":"讨论","branches":["重点分支"]}。用户需求：' + prompt : prompt})
       })
       if (response.status === 429) return show("预算不足或费用未知，已停止调用")
+      if ([408,504].includes(response.status)) return show(t('连接超时，请重试'))
       if (!response.ok) throw Error()
       const {reply} = await response.json()
+      if (controller.signal.aborted) return
       localStorage.setItem('ai-mode', mode)
       localStorage.setItem('ai-model', model)
       if (mode === 'local') localStorage.setItem('ai-address', endpoint)
@@ -107,52 +126,40 @@ export function Chat({token,path,commit,bodies=[],locate}: {locate:(body:Body)=>
         draft('')
         return
       }
-      show(test ? '连接成功' : reply)
-      if (!test) draft('')
-    } catch {
-      show('连接失败，请检查服务和模型后重试')
+      configure(false)
+      if (test) return show(t('连接成功'))
+      setHistory(previous=>[...previous,{question:prompt,answer:reply}])
+      show('')
+      draft('')
+    } catch (error) {
+      show(controller.signal.aborted || (error instanceof DOMException && error.name==='TimeoutError')
+        ? t('连接超时，请重试') : t('连接失败，请检查服务和模型后重试'))
     } finally {
+      window.clearTimeout(timer)
+      request.current = null
       personal.reset()
       allow(false)
       wait(false)
     }
   }
 
-  return <>
-    {routes?.length === 0 && <p>{t('暂无类比航线')}</p>}
-    {routes?.map(route => <section key={route.id}>
-      <h3>类比航线 · {route.review?.passed?"已点亮":"待核验"}</h3>
-      <Comparison route={route}/>
-      {route.review && <p>{route.review.reason}</p>}
-      {!route.review?.passed && <fieldset disabled={busy}>
-        <legend>独立解释后提交至本地模型核验</legend>
-        {(["mechanism","boundary"] as const).map(key=><label key={key}>
-          {key==="mechanism"?"解释共同机制":"解释类比边界"}
-          <textarea value={drafts[route.id+key]??""}
-            onChange={e=>edit({...drafts,[route.id+key]:e.target.value})}/>
-        </label>)}
-        <button disabled={!drafts[route.id+"mechanism"]?.trim() || !drafts[route.id+"boundary"]?.trim()} onClick={async ()=>{
-          wait(true)
-          failed("")
-          try {
-            const response = await fetch(routeUrl+"/"+route.id+"/verify",{
-              method:"POST",headers:{"X-Workspace":encodeURIComponent(path||""),"Content-Type":"application/json","X-Session":token},
-              body:JSON.stringify({endpoint,model:personal.resolve("航线核验"),mechanism:drafts[route.id+"mechanism"],boundary:drafts[route.id+"boundary"]})
-            })
-            if (!response.ok) throw Error()
-            listRoutes(await response.json())
-          } catch {failed(route.id)}
-          finally {wait(false)}
-        }}>核验航线</button>
-        {failure===route.id && <p role="alert">请检查本地模型配置后重试</p>}
-      </fieldset>}
-    </section>)}
-    {!!records.length && <details><summary>星系讨论记录</summary>
-      {records.map(({name,discussion},i) => <article key={i}><strong>{name}</strong><p>{discussion}</p></article>)}
-    </details>}
-    <fieldset className="chat" disabled={busy}>
-    {path && <Goals bodies={bodies} locate={locate} token={token} draft={goal} interview={interview}/>}
-    {['local','online'].includes(mode) ? <>
+  const enabled = mode==='local' || mode==='online'
+  const configured = enabled && !!model.trim() && (mode==='local' || ready)
+  return <fieldset className="chat" disabled={busy}>
+    {!enabled ? mode==='skip'
+      ? <button onClick={() => choose('')}>{t('配置 AI')}</button>
+      : <div className="guide-options">
+        <p>{t('先写下问题，选择服务后即可发送。')}</p>
+        <button onClick={() => {configure(true); choose('online')}}>{t('在线 API')}</button>
+        <button onClick={() => {configure(true); choose('local')}}>{t('本地兼容服务')}</button>
+        <button onClick={() => {localStorage.setItem('ai-mode', 'skip'); choose('skip')}}>{t('跳过')}</button>
+      </div>
+      : <>
+      <div className="guide-row">
+        <span>{t(mode==='local'?'本地兼容服务':'在线 API')} · {model || '—'}</span>
+        <button aria-expanded={settings} onClick={()=>configure(!settings)}>{t('配置 AI')}</button>
+      </div>
+      <div hidden={!settings}>
       <button onClick={() => {personal.reset(); setReady(false); choose(''); show('')}}>{t('切换服务')}</button>
       <label>{t('模型名称')}<input value={model} placeholder="gpt-4o-mini" onChange={e => {select(e.target.value); show('')}} /></label>
       {mode === 'local'
@@ -161,18 +168,21 @@ export function Chat({token,path,commit,bodies=[],locate}: {locate:(body:Body)=>
           personal.reset(); allow(false); show('')
         }}/> }
       <button disabled={!model.trim() || (mode==='online' && !ready)} onClick={() => send(true)}>{t('测试连接')}</button>
-      {personal.panel}
+      <small>{t('测试仅发送 Reply OK')}</small>
       <div style={{whiteSpace:"pre-wrap"}}>{usage}</div>
-      <output>{result}</output>
-      {!!items.length && <label>{t('附加资料')}<select value={id} onChange={e => {pick(e.target.value); allow(false)}}>
-        <option value="">{t('不附加')}</option>
-        {items.map(i => <option key={i.id} value={i.id}>{i.region} · {i.source || i.id}</option>)}
-      </select></label>}
-      {item && (item.strict ? <p>{t('严格本地，禁止发送')}</p> : <>
-        <p>{item.excerpt}</p>
-        <label><input type="checkbox" checked={allowed} onChange={e => allow(e.target.checked)}/>
-          本次授权将 {item.region} 中的上述片段发送到 {service}</label>
-      </>)}
+      </div>
+      {!settings && !configured && <p>{t(mode==='online'?'请先配置服务。Docker 重启后请重新配置在线密钥。':'请填写模型名称')}</p>}
+    </>}
+    <div role="log" aria-label={t('消息历史')} ref={log}>
+      {!history.length && <p>{t('想从哪个概念开始？可以告诉我你的学习目标，或直接提问。')}</p>}
+      {history.map(({question,answer},index)=><article key={index}>
+        <p className="guide-question">{question}</p>
+        <small>{t('AI 向导')}</small>
+        <p>{answer}</p>
+      </article>)}
+    </div>
+    <output>{result}</output>
+    {enabled && <>
       {plan && <Proposal plan={plan} revise={() => {
         draft(JSON.stringify(plan) + '\n补充要求：')
         preview(undefined)
@@ -218,23 +228,69 @@ export function Chat({token,path,commit,bodies=[],locate}: {locate:(body:Body)=>
         }}>确认航线</button>
         <button onClick={()=>suggest(undefined)}>拒绝类比</button>
       </>}
+      <details>
+        <summary>{t('上下文')} · {item ? item.source || item.id : t('当前消息与偏好')}</summary>
+        <small>{t('历史仅在当前窗口显示。勾选的记忆与授权资料随本次消息发送。')}</small>
+        {personal.panel}
+      {!!items.length && <label>{t('附加资料')}<select value={id} onChange={e => {pick(e.target.value); allow(false)}}>
+        <option value="">{t('不附加')}</option>
+        {items.map(i => <option key={i.id} value={i.id}>{i.region} · {i.source || i.id}</option>)}
+      </select></label>}
+      {item && (item.strict ? <p>{t('严格本地，禁止发送')}</p> : <>
+        <p>{item.excerpt}</p>
+        <label><input type="checkbox" checked={allowed} onChange={e => allow(e.target.checked)}/>
+          本次授权将 {item.region} 中的上述片段发送到 {service}</label>
+      </>)}
+      </details>
+      <details>
+        <summary>{t('更多工具')}</summary>
       {path && !plan && !tree && !candidate && <button disabled={!model.trim() || !prompt.trim() || prompt.trim().length > 80 || (!!item && !allowed)}
         onClick={() => send(false,false,false,false,true)}>{t('发现类比')}</button>}
       {path && <Maintenance {...{path,token,mode,endpoint,model:personal.resolve("维护")}}/>}
-      <label>{t('消息')}<textarea value={prompt} onChange={e => draft(e.target.value)} /></label>
       {path && !plan && !tree && !goal && <button disabled={!model.trim() || !prompt.trim() || (!!item && !allowed)}
         onClick={() => send(false,false,false,true)}>{t('讨论长期目标')}</button>}
       {path && !plan && !tree && !goal && <button disabled={!model.trim() || !prompt.trim() || (!!item && !allowed)}
         onClick={() => send(false,false,true)}>{t('补齐结构')}</button>}
       {path && !plan && !tree && !goal && <button disabled={!model.trim() || !prompt.trim() || (!!item && !allowed)}
         onClick={() => send(false,true)}>{t('讨论星系')}</button>}
-      <button disabled={!model.trim() || !prompt.trim() || (!!item && !allowed)} onClick={() => send(false)}>{t('发送')}</button>
-    </> : mode === 'skip'
-      ? <button onClick={() => choose('')}>{t('配置 AI')}</button>
-      : <>{t('AI 助手')}
-        <button onClick={() => choose('online')}>{t('在线 API')}</button>
-        <button onClick={() => choose('local')}>{t('本地兼容服务')}</button>
-        <button onClick={() => {localStorage.setItem('ai-mode', 'skip'); choose('skip')}}>{t('跳过')}</button>
-      </>}
-  </fieldset></>
+    {routes?.length === 0 && <p>{t('暂无类比航线')}</p>}
+    {routes?.map(route => <section key={route.id}>
+      <h3>类比航线 · {route.review?.passed?"已点亮":"待核验"}</h3>
+      <Comparison route={route}/>
+      {route.review && <p>{route.review.reason}</p>}
+      {!route.review?.passed && <fieldset disabled={busy}>
+        <legend>独立解释后提交至本地模型核验</legend>
+        {(["mechanism","boundary"] as const).map(key=><label key={key}>
+          {key==="mechanism"?"解释共同机制":"解释类比边界"}
+          <textarea value={drafts[route.id+key]??""}
+            onChange={e=>edit({...drafts,[route.id+key]:e.target.value})}/>
+        </label>)}
+        <button disabled={!drafts[route.id+"mechanism"]?.trim() || !drafts[route.id+"boundary"]?.trim()} onClick={async ()=>{
+          wait(true)
+          failed("")
+          try {
+            const response = await fetch(routeUrl+"/"+route.id+"/verify",{
+              method:"POST",headers:{"X-Workspace":encodeURIComponent(path||""),"Content-Type":"application/json","X-Session":token},
+              body:JSON.stringify({endpoint,model:personal.resolve("航线核验"),mechanism:drafts[route.id+"mechanism"],boundary:drafts[route.id+"boundary"]})
+            })
+            if (!response.ok) throw Error()
+            listRoutes(await response.json())
+          } catch {failed(route.id)}
+          finally {wait(false)}
+        }}>核验航线</button>
+        {failure===route.id && <p role="alert">请检查本地模型配置后重试</p>}
+      </fieldset>}
+    </section>)}
+    {!!records.length && <details><summary>星系讨论记录</summary>
+      {records.map(({name,discussion},i) => <article key={i}><strong>{name}</strong><p>{discussion}</p></article>)}
+    </details>}
+      </details>
+    {path && <Goals bodies={bodies} locate={locate} token={token} draft={goal} interview={interview}/>}
+    </>}
+    <div className="guide-compose">
+      <textarea aria-label={t('消息')} placeholder={t('我想学人工智能，从注意力机制开始')} rows={3}
+        value={prompt} onChange={e => draft(e.target.value)} />
+      <button disabled={!configured || !prompt.trim() || (!!item && !allowed)} onClick={() => send(false)}>{t('发送')}</button>
+    </div>
+  </fieldset>
 }
