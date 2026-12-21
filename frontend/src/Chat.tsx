@@ -1,3 +1,4 @@
+import { guideIntent } from './guideIntent'
 import { useText } from './Display'
 import { usePersonalization } from './Personalization'
 import { Maintenance } from "./Maintenance"
@@ -10,13 +11,18 @@ import { useEffect, useRef, useState } from 'react'
 import './chat.css'
 import { OnlineSettings } from './OnlineSettings'
 
-export function Chat({settingsRequest=0,token,path,commit,bodies=[],locate}: {settingsRequest?:number,locate:(body:Body)=>void,bodies?:Body[],token:string,path?:string,commit?:(added:Body[])=>Promise<void>}) {
+export function Chat(props:Parameters<typeof Conversation>[0]) {
+  return <Conversation key={props.path} {...props}/>
+}
+
+function Conversation({settingsRequest=0,token,path,commit,bodies=[],locate}: {settingsRequest?:number,locate:(body:Body)=>void,bodies?:Body[],token:string,path?:string,commit?:(added:Body[])=>Promise<void>}) {
   const t=useText()
   const recordKey = 'galaxy-discussions:' + path
   const [records, save] = useState<Pick<Plan,'name'|'discussion'>[]>(() =>
     JSON.parse(localStorage.getItem(recordKey) || '[]'))
   const [goal, interview] = useState<Goal>()
   const [tree, setTree] = useState<Structure>()
+  const [generation, advance] = useState(0)
   const [plan, preview] = useState<Plan>()
   const [mode, choose] = useState(() => {
     const saved = localStorage.getItem('ai-mode')
@@ -44,15 +50,16 @@ export function Chat({settingsRequest=0,token,path,commit,bodies=[],locate}: {se
   const [id, pick] = useState("")
   const [allowed, allow] = useState(false)
   const item = items.find(i => i.id === id)
+  const [ready, setReady] = useState(false)
   const service = mode === "local" ? endpoint : "online"
   const personal = usePersonalization(path,service,model,prompt)
   useEffect(() => {
     allow(false)
     pick("")
     if (mode === "local" || mode === "online") fetch("/api/materials").then(r => r.ok ? r.json() : []).then(list).catch(() => list([]))
-  }, [mode])
+  }, [mode,ready,path])
+  useEffect(()=>allow(false),[model,prompt,service])
   const [busy, wait] = useState(false)
-  const [ready, setReady] = useState(false)
 
   const [usage, report] = useState("")
   useEffect(() => {
@@ -72,32 +79,89 @@ export function Chat({settingsRequest=0,token,path,commit,bodies=[],locate}: {se
   const [drafts, edit] = useState<Record<string,string>>({})
   const [failure, failed] = useState("")
   const [candidate, suggest] = useState<Analogy>()
+  const [requirements, remember] = useState<string[]>([])
+  const [topic, setTopic] = useState('')
+  const [pending, clarify] = useState<{kind:'galaxy'|'structure',message:string}>()
+  useEffect(()=>{
+    setTopic('')
+    clarify(undefined)
+    preview(undefined)
+    setTree(undefined)
+    remember([])
+  },[service,model])
   async function send(test: boolean, galaxy=false, structure=false, longTerm=false, analogy=false) {
-    if (mode === 'online' && !ready) return show(t('请先保存 API 配置'))
+
+    const ordinary = !test && !galaxy && !structure && !longTerm && !analogy
+    const intent = ordinary && path ? guideIntent(prompt) : 'chat'
+    function answer(text:string) {
+      setHistory(previous=>[...previous,{question:prompt,answer:text}])
+      show('')
+      draft('')
+      allow(false)
+    }
+    if (ordinary && intent!=='chat') clarify(undefined)
+    if (intent==='inspect') return answer('自动巡检尚未接入，请在更多工具中查看维护功能。')
+    if (intent==='review') return answer('对话复习尚未接入，请打开复习面板。')
+    if (intent==='clarify') return answer('你想对哪个知识点做什么？')
+    if (intent==='revise' && !plan && !tree) return answer('要修改哪份方案？请先生成预览。')
+    if (intent==='structure' && /注意/.test(prompt) && !/心理学|机器学习|人工智能|Transformer|深度学习/i.test(prompt)) {
+      clarify({kind:'structure',message:prompt})
+      return answer('你说的注意是心理学还是机器学习中的概念？')
+    }
+    if (intent==='galaxy' && /^(我?想学(习)?|创建|新建)(一个)?(星系|人工智能)?[。！!]*$/.test(prompt.trim())) {
+      clarify({kind:'galaxy',message:prompt})
+      return answer('你希望从哪个具体概念或项目开始？')
+    }
+    if (intent!=='lookup' && mode==='online' && !ready) return show(t('请先保存 API 配置'))
+    const continuation = ordinary && intent==='chat' ? pending : undefined
+    const ordinal = intent==='revise' && prompt.match(/第([一二三四五六七八九十\d]+)项/)
+    const index = ordinal ? (/^\d+$/.test(ordinal[1]) ? Number(ordinal[1])-1 : '一二三四五六七八'.split('').indexOf(ordinal[1])) : -1
+    if (ordinal && !plan?.branches[index]) return answer('请指定星系预览中已有的分支序号。')
+    galaxy ||= intent==='galaxy' || continuation?.kind==='galaxy' || (intent==='revise' && !!plan)
+    structure ||= intent==='structure' || continuation?.kind==='structure' || (intent==='revise' && !!tree)
+    const input = intent==='revise' ? JSON.stringify({requirements,plan,tree,message:prompt})
+      : continuation ? continuation.message+'\n补充：'+prompt : prompt
     wait(true)
     show('正在连接…')
     const controller = new AbortController()
     request.current = controller
     const timer = window.setTimeout(()=>controller.abort(),35000)
     try {
+      if (intent==='lookup' && path) {
+        const result = await fetch('/api/v2/retrieve',{
+          method:'POST', signal:controller.signal,
+          headers:{'Content-Type':'application/json','X-Workspace':encodeURIComponent(path),'X-Session':token},
+          body:JSON.stringify({path,query:prompt})
+        })
+        if (!result.ok) return show('本地检索不可用，请重试')
+        const data = await result.json()
+        if (typeof data.answer!=='string') throw Error()
+        if (!controller.signal.aborted) answer(data.answer)
+        return
+      }
+      const resolved = test ? model : personal.resolve(analogy?'类比发现':longTerm?'目标提取':structure?'知识结构':galaxy?'星系规划':'对话')
+      const outgoing = test ? 'Reply OK' : analogy ?
+            '发现输入概念的一条跨领域类比，不可视为等价。只输出 JSON {"target":"另一领域的概念，最多80字","shared":"共同机制","difference":"具体差异","limit":"类比失效条件"}。输入：'+prompt : longTerm ?
+            '从用户消息提取长期目标，仅返回 JSON。types 为考试、实践、知识、能力、探索的多选数组，scope 范围，deadline 期限 YYYY-MM-DD，budget 时间预算，outcome 可验证成果。未知字段省略，禁止推测。消息：' + prompt : structure ?
+            '为知识补齐从最上层到输入概念的归属路径及直属下游，名称唯一，合计最多16项。仅输出 JSON，示例 {"path":["人工智能","机器学习","深度学习","注意力机制"],"children":["Query","Key","Value"]}。输入：'+input : galaxy ?
+            '与用户规划一个星系。discussion 讨论定义、相关性、范围、发展路径和连接。分支按重要性排序，1至8个，每个名称不超过80字。只输出 JSON {"name":"名称","discussion":"讨论","branches":["重点分支"]}。用户需求：' + input :
+            mode==='local' && topic && /它|这个|那个|刚才|上面|继续说/.test(prompt)
+              ? JSON.stringify({previousQuestion:topic,message:prompt}) : prompt
       const response = await fetch('/api/chat', {
         method: 'POST', signal:controller.signal,
         headers: {'Content-Type':'application/json', 'X-Session': token},
         body: JSON.stringify({mode, endpoint,
-          model: test ? model : personal.resolve(analogy?'类比发现':longTerm?'目标提取':structure?'知识结构':galaxy?'星系规划':'对话'),
+          model:resolved, prompt:outgoing,
           ...(!test && personal.context),
-          grant: !test && allowed && item ? {id, version:item.version, region:item.region, service} : undefined,
-          prompt: test ? 'Reply OK' : analogy ?
-            '发现输入概念的一条跨领域类比，不可视为等价。只输出 JSON {"target":"另一领域的概念，最多80字","shared":"共同机制","difference":"具体差异","limit":"类比失效条件"}。输入：'+prompt : longTerm ?
-            '从用户消息提取长期目标，仅返回 JSON。types 为考试、实践、知识、能力、探索的多选数组，scope 范围，deadline 期限 YYYY-MM-DD，budget 时间预算，outcome 可验证成果。未知字段省略，禁止推测。消息：' + prompt : structure ?
-            '为知识补齐从最上层到输入概念的归属路径及直属下游，名称唯一，合计最多16项。仅输出 JSON，示例 {"path":["人工智能","机器学习","深度学习","注意力机制"],"children":["Query","Key","Value"]}。输入：'+prompt : galaxy ?
-            '与用户规划一个星系。discussion 讨论定义、相关性、范围、发展路径和连接。分支按重要性排序，1至8个，每个名称不超过80字。只输出 JSON {"name":"名称","discussion":"讨论","branches":["重点分支"]}。用户需求：' + prompt : prompt})
+          ...(!test && allowed && item ? {purpose:outgoing, grant:{id,version:item.version,region:item.region,service,model:resolved,purpose:outgoing}} : {})})
       })
+      if (controller.signal.aborted) return
       if (response.status === 429) return show("预算不足或费用未知，已停止调用")
       if ([408,504].includes(response.status)) return show(t('连接超时，请重试'))
       if (!response.ok) throw Error()
       const {reply} = await response.json()
       if (controller.signal.aborted) return
+      if (typeof reply!=='string' || !reply.trim()) return show('回复格式无效，请重试')
       localStorage.setItem('ai-mode', mode)
       localStorage.setItem('ai-model', model)
       if (mode === 'local') localStorage.setItem('ai-address', endpoint)
@@ -114,20 +178,32 @@ export function Chat({settingsRequest=0,token,path,commit,bodies=[],locate}: {se
         return
       }
       if (structure) {
-        try { setTree(parseStructure(reply)) }
+        try { setTree(parseStructure(reply)); advance(n=>n+1); preview(undefined) }
         catch { return show('结构格式无效，请重试') }
-        show('')
+        remember(intent==='revise'?[...requirements,prompt]:[input])
+        clarify(undefined)
+        answer('已生成结构预览，尚未导入。')
         return
       }
       if (galaxy) {
-        try { preview(parsePlan(reply)) }
+        try {
+          const next = parsePlan(reply)
+          if (ordinal && plan) {
+            const replacement = next.branches[index]
+            if (!replacement || plan.branches.includes(replacement)) throw Error()
+            preview({...plan, branches:plan.branches.map((name,i)=>i===index?replacement:name)})
+          } else { preview(next); advance(n=>n+1) }
+          remember(intent==='revise'?[...requirements,prompt]:[input])
+          setTree(undefined)
+          clarify(undefined)
+        }
         catch { return show('方案格式无效，请重试') }
-        show('')
-        draft('')
+        answer('已生成星系预览，尚未导入。')
         return
       }
       configure(false)
       if (test) return show(t('连接成功'))
+      if (mode==='local' && outgoing===prompt) setTopic(prompt)
       setHistory(previous=>[...previous,{question:prompt,answer:reply}])
       show('')
       draft('')
@@ -136,6 +212,7 @@ export function Chat({settingsRequest=0,token,path,commit,bodies=[],locate}: {se
         ? t('连接超时，请重试') : t('连接失败，请检查服务和模型后重试'))
     } finally {
       window.clearTimeout(timer)
+      if (controller.signal.aborted) show(controller.signal.reason==='cancel'?'已取消发送':t('连接超时，请重试'))
       request.current = null
       personal.reset()
       allow(false)
@@ -145,7 +222,9 @@ export function Chat({settingsRequest=0,token,path,commit,bodies=[],locate}: {se
 
   const enabled = mode==='local' || mode==='online'
   const configured = enabled && !!model.trim() && (mode==='local' || ready)
+  const localAction = path && ['lookup','inspect','review','clarify'].includes(guideIntent(prompt))
   return <fieldset className="chat" disabled={busy}>
+    {busy && request.current && <legend><button onClick={()=>request.current?.abort('cancel')}>取消发送</button></legend>}
     {!enabled ? mode==='skip'
       ? <button onClick={() => choose('')}>{t('配置 AI')}</button>
       : <div className="guide-options">
@@ -183,9 +262,8 @@ export function Chat({settingsRequest=0,token,path,commit,bodies=[],locate}: {se
     </div>
     <output>{result}</output>
     {enabled && <>
-      {plan && <Proposal plan={plan} revise={() => {
-        draft(JSON.stringify(plan) + '\n补充要求：')
-        preview(undefined)
+      {plan && <Proposal key={generation} plan={plan} revise={() => {
+        draft('修改方案：')
       }} commit={async added => {
         wait(true)
         try {
@@ -195,6 +273,7 @@ export function Chat({settingsRequest=0,token,path,commit,bodies=[],locate}: {se
         } catch { show('导入失败，请重试') }
         finally { wait(false) }
       }}/>}
+      {plan && <button onClick={()=>preview(undefined)}>取消预览</button>}
       {plan && <button onClick={() => {
         const next = [{name:plan.name, discussion:plan.discussion}, ...records]
         localStorage.setItem(recordKey, JSON.stringify(next))
@@ -202,7 +281,7 @@ export function Chat({settingsRequest=0,token,path,commit,bodies=[],locate}: {se
         preview(undefined)
         show('已记录在本浏览器')
       }}>仅记录</button>}
-      {tree && <StructurePreview tree={tree} bodies={bodies} cancel={()=>setTree(undefined)} commit={async added=>{
+      {tree && <StructurePreview key={generation} tree={tree} bodies={bodies} cancel={()=>setTree(undefined)} commit={async added=>{
         wait(true)
         try {
           await commit!(added)
@@ -230,7 +309,7 @@ export function Chat({settingsRequest=0,token,path,commit,bodies=[],locate}: {se
       </>}
       <details>
         <summary>{t('上下文')} · {item ? item.source || item.id : t('当前消息与偏好')}</summary>
-        <small>{t('历史仅在当前窗口显示。勾选的记忆与授权资料随本次消息发送。')}</small>
+        <small>{t('本地指代追问会附上前一问题，修订会附上当前方案与要求。勾选的记忆与授权资料随本次消息发送。')}</small>
         {personal.panel}
       {!!items.length && <label>{t('附加资料')}<select value={id} onChange={e => {pick(e.target.value); allow(false)}}>
         <option value="">{t('不附加')}</option>
@@ -290,7 +369,7 @@ export function Chat({settingsRequest=0,token,path,commit,bodies=[],locate}: {se
     <div className="guide-compose">
       <textarea aria-label={t('消息')} placeholder={t('我想学人工智能，从注意力机制开始')} rows={3}
         value={prompt} onChange={e => draft(e.target.value)} />
-      <button disabled={!configured || !prompt.trim() || (!!item && !allowed)} onClick={() => send(false)}>{t('发送')}</button>
+      <button disabled={!prompt.trim() || (!localAction && (!configured || (!!item && !allowed)))} onClick={() => send(false)}>{t('发送')}</button>
     </div>
   </fieldset>
 }
