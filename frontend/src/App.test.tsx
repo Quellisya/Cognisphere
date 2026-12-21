@@ -56,6 +56,7 @@ test('大型星图限制同时显示的天体数量', () => {
   }))
   const {container} = render(<App session={{workspace:{name:'Test',path:'test'}, token:'t', bodies}}/>)
   expect(container.querySelectorAll('.celestial').length).toBe(200)
+  fireEvent.click(screen.getByRole('button',{name:'管理'}))
   fireEvent.change(container.querySelector('input[aria-label="搜索知识"]')!, {target:{value:"Fixture 999"}})
   fireEvent.click(screen.getByText("定位 · Fixture 999"))
   expect(document.activeElement?.id).toBe("body-999")
@@ -67,6 +68,7 @@ test('English map controls page the sky and editor together', () => {
   }))
   const {container}=render(<App session={{workspace:{name:'Test',path:'test'},token:'t',bodies}}/>)
   try {
+    fireEvent.click(screen.getByRole('button',{name:'管理'}))
     fireEvent.change(screen.getByLabelText(/Interface language/),{target:{value:'en'}})
     fireEvent.click(screen.getByText('Next map page'))
     expect(container.querySelectorAll('.celestial')).toHaveLength(1)
@@ -75,4 +77,16 @@ test('English map controls page the sky and editor together', () => {
     fireEvent.click(screen.getByText('Previous map page'))
     expect(container.querySelector('.celestial')?.id).toBe('body-0')
   } finally {localStorage.removeItem('interface-language')}
+})
+test('空白星图从独立入口打开向导，管理功能按需出现', () => {
+  render(<App session={{workspace:{name:'初见',path:'fixture'},token:'t'}}/>)
+  const button = (name:string) => screen.getByRole('button',{name})
+  expect(screen.queryByRole('button',{name:'今日工作台'})).toBeNull()
+  fireEvent.click(button('和向导创建第一个星系'))
+  expect(button('在线 API')).toBeTruthy()
+  fireEvent.click(button('收起向导'))
+  fireEvent.click(button('管理'))
+  expect(button('今日工作台')).toBeTruthy()
+  expect(button('列表')).toBeTruthy()
+  expect(button('API 配置')).toBeTruthy()
 })
