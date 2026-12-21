@@ -86,7 +86,6 @@ body { margin: 0 }
 .universe dialog { background: #101b2d; color: inherit; border: 1px solid #ffffff33; border-radius: 18px }
 .universe dialog::backdrop { background: #050a15aa }
 .universe select { margin: 6px; padding: 8px; background: #111c30; color: inherit; border-radius: 8px }
-.universe .sky button.celestial { position: absolute; transform: translate(-50%, -50%); background: transparent; border: none; margin: 0; padding: 4px }
 .celestial i { display: block; font: 36px/1.2 sans-serif; text-shadow: 0 0 18px currentColor }
 
 .universe .display-options { position: absolute; top: 18px; right: 2vw; z-index: 10 }
@@ -101,26 +100,26 @@ body { margin: 0 }
   .universe:has(.display-options) header span { display: none }
 }
 .universe .display-options button[aria-pressed=true] { color: #ffda92; border-color: currentColor }
-.universe:has(.display-options) .core {
+.universe:has(.planets) .core {
   width: clamp(90px, 14vmin, 172px);
   background: radial-gradient(circle, white 2%, #fff8cd 12%, #ffc36788 36%, #d7762422 65%, #ffe6a2 72%),
     repeating-conic-gradient(#ffedb544 0deg, transparent 2deg 6deg);
   box-shadow: inset 0 0 20px #fff1ba, 0 0 44px #ffb24999, 0 0 160px #ffae4077;
   position: relative;
 }
-.universe:has(.display-options) .core::before {
+.universe:has(.planets) .core::before {
   content: "";
   position: absolute;
   inset: -20%;
   background: repeating-conic-gradient(#ffe7ab88 0deg .45deg, transparent .6deg 15deg);
   mask: radial-gradient(transparent 46%, black 47% 49%, transparent 50% 55%, black 56% 60%, transparent 61%);
 }
-.universe:has(.display-options) .sky span {
+.universe:has(.planets) .sky span {
   top: calc(50% + clamp(68px, 11vmin, 122px));
   color: #ffe4a4;
   letter-spacing: .18em;
 }
-.universe:has(.display-options) .sky::before {
+.universe:has(.planets) .sky::before {
   content: "";
   position: absolute;
   width: 64%;

@@ -1,25 +1,21 @@
 import { Graph } from './Graph'
 import { createPortal } from 'react-dom'
-import { useCallback, useRef, useState, useEffect, lazy, Suspense } from 'react'
-import './planets.css'
-
-const Scene = lazy(() => import('./PlanetScene'))
+import { useCallback, useRef, useState, useEffect } from 'react'
+import { appearance, Celestials } from './Celestials'
 
 export const planets = [
-  { label: '光的折射', type: '海洋行星', x: .25, y: .37, scale: 1, color: '#62c7ff', seed: 17 },
-  { label: '三棱镜', type: '环状气态行星', x: .69, y: .27, scale: .82, color: '#e9ae78', seed: 32 },
-  { label: '可见光谱', type: '岩石行星', x: .72, y: .73, scale: .61, color: '#ec7962', seed: 58 },
-] as const
+  {id:'3', name:'光的折射', x:25, y:37, color:'#62c7ff'},
+  {id:'4', name:'三棱镜', x:69, y:27, color:'#e9ae78'},
+  {id:'5', name:'可见光谱', x:72, y:73, color:'#ec7962'},
+].map(body => appearance({...body,kind:'天体',parent:''}, 3))
 
-const webgl = typeof WebGL2RenderingContext !== 'undefined' && !!document.createElement('canvas').getContext('webgl2')
-
-const notes = {
+const notes: Record<string,string[]> = {
   光的折射: ['光穿过不同介质时，传播方向可能改变。', '空气与水的光路图', '入射角与折射角测量表'],
   三棱镜: ['三棱镜通过色散分离白光中的不同颜色。', '白光分解实验步骤', '色带观察记录'],
   可见光谱: ['人眼能感知的光按波长排列形成连续色带。', '波长对照表', '光谱标注练习'],
 }
 type Planet = typeof planets[number]
-const neighbors = (p: Planet) => planets.filter(other => other !== p && [p.label, other.label].includes('三棱镜'))
+const neighbors = (p: Planet) => planets.filter(other => other !== p && [p.id, other.id].includes('4'))
 
 export function DemoPlanets({low, pure}: {low?: boolean, pure?: boolean}) {
   const [selection, select] = useState<{ planet: Planet, trigger: HTMLButtonElement }>()
@@ -89,21 +85,10 @@ export function DemoPlanets({low, pure}: {low?: boolean, pure?: boolean}) {
           x1={preview.x * 100 + '%'} y1={preview.y * 100 + '%'}
           x2={p.x * 100 + '%'} y2={p.y * 100 + '%'} />)}
       </svg>}
-      <ul inert={pure} aria-label="示例知识节点">
-        {planets.map(p => (
-          <li key={p.label} style={{ left: p.x * 100 + '%', top: p.y * 100 + '%' }}>
-            <button ref={el => { if (el) triggers.current.set(p.label, el) }} data-dim={preview && preview !== p && !neighbors(preview).includes(p)}
-              onMouseEnter={() => show(p)} onMouseLeave={() => show(undefined)}
-              onFocus={() => show(p)} onBlur={() => show(undefined)}
-              aria-label={p.label} aria-pressed={current === p}
-              onClick={event => { setChat(false); select({ planet: p, trigger: event.currentTarget }) }}>
-              <i role="img" aria-label={p.label + ' · ' + p.type}
-              style={{ marginTop: 'calc(var(--diameter) * ' + (-p.scale / 2) + ')', width: 'calc(var(--diameter) * ' + p.scale + ')', color: p.color }} />
-              {p.label}
-            </button>
-          </li>
-        ))}
-      </ul>
+      <Celestials planets={planets} selected={current?.id} low={low} pure={pure}
+        hover={show} dim={p=>!!preview && preview!==p && !neighbors(preview).includes(p)}
+        register={(p,el)=>triggers.current.set(p.label,el)}
+        activate={(planet,trigger)=>{setChat(false); select({planet,trigger})}}/>
       {current && createPortal(
         <aside className="details" data-inactive={open && chat} aria-label="天体详情" aria-live="polite">
           <button aria-label="关闭详情" onClick={close}>×</button>
@@ -120,8 +105,6 @@ export function DemoPlanets({low, pure}: {low?: boolean, pure?: boolean}) {
             <dt>证据</dt><dd>{notes[current.label][2]}</dd>
           </dl>
         </aside>, selection.trigger.closest('main')!)}
-      {webgl && !low &&
-        <Suspense fallback={null}><Scene /></Suspense>}
     </div>
   )
 }

@@ -1,7 +1,7 @@
 import { Canvas, useFrame, useThree } from '@react-three/fiber'
 import { useMemo, useRef } from 'react'
 import { Color, DoubleSide, Mesh } from 'three'
-import { planets } from './DemoPlanets'
+import type { Planet as Model } from './Celestials'
 
 const vertexShader = `
   varying vec3 point, facing;
@@ -66,7 +66,7 @@ const fragmentShader = `
   }
 `
 
-function Planet({ planet: p, kind }: { planet: typeof planets[number], kind: number }) {
+function Planet({ planet: p, kind }: { planet: Model, kind: number }) {
   const { width, height } = useThree(state => state.size)
   const sphere = useRef<Mesh>(null)
   const uniforms = useMemo(() => ({
@@ -82,7 +82,7 @@ function Planet({ planet: p, kind }: { planet: typeof planets[number], kind: num
         <sphereGeometry args={[1, 80, 56]} />
         <shaderMaterial uniforms={uniforms} vertexShader={vertexShader} fragmentShader={fragmentShader} />
       </mesh>
-      {kind === 1 && [[1.22,1.43,.34],[1.45,1.74,.8],[1.8,1.9,.54],[1.93,2,.26]].map(([a,b,opacity]) =>
+      {(kind === 1 || p.ring) && [[1.22,1.43,.34],[1.45,1.74,.8],[1.8,1.9,.54],[1.93,2,.26]].map(([a,b,opacity]) =>
         <mesh key={a} rotation-x={1.29}>
           <ringGeometry args={[a,b,128]} />
           <meshBasicMaterial side={DoubleSide} transparent opacity={opacity} color="#f3d9b3" />
@@ -92,11 +92,11 @@ function Planet({ planet: p, kind }: { planet: typeof planets[number], kind: num
   )
 }
 
-export default function PlanetScene() {
+export default function PlanetScene({planets}:{planets:readonly Model[]}) {
   return (
     <Canvas orthographic camera={{ position: [0,0,500], far: 1000 }} dpr={[1,2]}
       frameloop={window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'demand' : 'always'}>
-      {planets.map((planet, kind) => <Planet key={planet.label} planet={planet} kind={kind} />)}
+      {planets.map(planet => <Planet key={planet.id} planet={planet} kind={planet.kind} />)}
     </Canvas>
   )
 }

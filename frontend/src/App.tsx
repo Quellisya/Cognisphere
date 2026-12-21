@@ -1,3 +1,4 @@
+import { StaticScene } from './Celestials'
 import { VisibleBodies, skyPageSize } from './Growth'
 import { Sharing } from './Sharing'
 import { Backup } from './Backup'
@@ -82,6 +83,7 @@ export function App({ session }: { session?: Session }) {
   const welcome = mode === 'welcome'
 
   const personal = !!workspace && !demo
+  const [settingsRequest, openSettings] = useState(0)
   const [drawer,setDrawer] = useState<'manage'|'guide'|null>(null)
   const [shell,setShell] = useState<HTMLElement|null>(null)
   const [navigation,setNavigation] = useState<HTMLDivElement|null>(null)
@@ -110,7 +112,7 @@ export function App({ session }: { session?: Session }) {
 
   return (
     <DisplayContext.Provider value={t}><main ref={setShell} className="universe" data-personal={personal} data-pure={pure} data-reduced={reduced}>
-      {!(demo && low) && <Space reducedMotion={parallaxOverride}/>}
+      {!low && <Space reducedMotion={parallaxOverride}/>}
       {personal ? <header>
         <h1>知穹 <span> / </span>{workspace.name}</h1>
         {panel}
@@ -126,7 +128,7 @@ export function App({ session }: { session?: Session }) {
         {!demo && workspace ? <div ref={setCore} className="core personal-core" /> : <div className="core" aria-hidden="true" />}
         {!welcome && <span>{t('认知核心')}</span>}
         {demo && <DemoPlanets low={low || reduced} pure={pure} />}
-        {!demo && !welcome && <VisibleBodies.Provider value={visible}>{growth}</VisibleBodies.Provider>}
+        {!demo && !welcome && <VisibleBodies.Provider value={visible}><StaticScene.Provider value={low || reduced}>{growth}</StaticScene.Provider></VisibleBodies.Provider>}
       </Camera>
       <section hidden={personal && !drawer} className={personal ? "workspace-tools glass" : undefined} aria-live="polite">
         {personal && drawer && <div className="drawer-heading">
@@ -135,7 +137,8 @@ export function App({ session }: { session?: Session }) {
           </div>}
         <div hidden={personal && drawer!=='manage'}>
         {personal ? <>
-          <button onClick={()=>setDrawer('guide')}>{t('API 配置')}</button>
+          <button onClick={()=>{openSettings(n=>n+1); setDrawer('guide')}}>{t('API 配置')}</button>
+          <button aria-pressed={low} onClick={() => setLow(!low)}>{t('低性能模式')}</button>
           <div ref={setNavigation}/>
           <h2>{t('任务与计划')}</h2>
         </> : <h1>{welcome ? t('开启你的知识宇宙') : demo ? t('演示宇宙') : workspace?.name ?? t('我的知识宇宙')}</h1>}
@@ -180,7 +183,7 @@ export function App({ session }: { session?: Session }) {
         </button>
         </div>
         <div hidden={personal && drawer!=='guide'}>
-        {!demo && session && <Chat locate={setSelected} bodies={bodies} key={workspace?.path} token={session.token} path={workspace?.path} commit={changeGalaxy} />}
+        {!demo && session && <Chat settingsRequest={settingsRequest} locate={setSelected} bodies={bodies} key={workspace?.path} token={session.token} path={workspace?.path} commit={changeGalaxy} />}
         </div>
       </section>
       {personal && session && <>

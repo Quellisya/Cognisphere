@@ -99,3 +99,25 @@
   background: #e4b863;
 }
 .local-graph .react-flow__node button { pointer-events: auto }
+/* Static surfaces use the same light direction as the procedural shader. */
+.planets:not(:has(canvas)) .celestial i {
+  background:
+    radial-gradient(circle at 29% 25%, #fff9, transparent 28%, #07112444 49%, #030919f5 75%, currentColor 99%),
+    var(--surface), currentColor;
+  box-shadow: inset 1px 1px 3px #fff9, 0 0 24px color-mix(in srgb,currentColor 36%,transparent);
+}
+.celestial [data-kind="0"] {
+  --surface: radial-gradient(ellipse at 25% 55%, #acd3ac 6%, #386f69 14%, transparent 16%),
+    radial-gradient(ellipse at 62% 24%, #365e56 12%, #9ca879 17%, transparent 19%),
+    repeating-radial-gradient(ellipse at 12% 112%, #fff5, transparent 5%, #09458566 11%);
+}
+.celestial [data-kind="1"] {
+  --surface: repeating-linear-gradient(163deg,#743b304d, #ffe5bc99 6%, #fff4 8%, #76392955 9%,transparent 16%);
+}
+.celestial [data-kind="2"] {
+  --surface: radial-gradient(circle at 25% 44%, #381a1755 8%, #ffe5bf66 9%, transparent 11%),
+    radial-gradient(circle at 53% 29%, #31163066 5%, #fff4 6%, transparent 8%),
+    repeating-radial-gradient(ellipse at 60% 78%, #37152333 1%, transparent 5%);
+}
+.planets:has(canvas) .celestial i b { display:none }
+.planets li .celestial { justify-items:center }
