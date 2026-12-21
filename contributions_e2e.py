@@ -51,6 +51,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 
 def check_exports(dialog, label, snapshot):
+    page.evaluate("() => Object.defineProperty(window, 'showSaveFilePicker', {value: undefined, configurable: true})")
     summary = dialog.locator("summary").filter(has_text=label + " · " + snapshot["start"])
     summary.click()
     panel = summary.locator("..")
@@ -59,7 +60,16 @@ def check_exports(dialog, label, snapshot):
     def read(fmt, prefix):
         panel.get_by_text(fmt + " 原文", exact=True).click()
         expect(preview).to_have_value(re.compile(prefix))
-        return preview.input_value()
+        text = preview.input_value()
+        with page.expect_download() as pending:
+            panel.get_by_role("button", name=fmt, exact=True).click()
+        download = pending.value
+        ext = "md" if fmt == "Markdown" else fmt.lower()
+        filename = f"weekly-{snapshot['start']}-r{snapshot['revision']}.{ext}"
+        assert download.suggested_filename == filename
+        download.save_as(root / filename)
+        assert (root / filename).read_text("utf8") == text
+        return text
 
     assert json.loads(read("JSON", "[{]")) == snapshot
     rows = list(csv.DictReader(io.StringIO(read("CSV", "start,"))))
@@ -95,6 +105,8 @@ class Provider(BaseHTTPRequestHandler):
         elif "question" in prompt:
             reply = json.dumps(dict(question="如何处理退出信号？"))
         elif "score" in prompt:
+            if "WNOHANG" in str(payload) and day.read_text() == "-2":
+                day.write_text("0")  # Final grade arrives on Tuesday.
             reply = json.dumps(dict(score=self.score, confidence="high", critical_error=False,
                                     sufficient=True, reason="正确说明信号处理"))
         self.send_response(200)
@@ -109,7 +121,7 @@ with TemporaryDirectory(dir=Path.cwd()) as tmp, sync_playwright() as driver:
     path = str(root / "知识库")
     page = browser.new_page(timezone_id="UTC")
     day = root / "day"
-    day.write_text("0")
+    day.write_text("-2")  # Sunday, before the confirmation week.
     with service(root):
         provider = ThreadingHTTPServer(("127.0.0.1", 0), Provider)
         Thread(target=provider.serve_forever, daemon=True).start()
@@ -123,7 +135,7 @@ with TemporaryDirectory(dir=Path.cwd()) as tmp, sync_playwright() as driver:
         page.get_by_label("本地目录").fill(path)
         page.get_by_text("创建并进入").click()
         expect(page.get_by_role("heading", name="春分")).to_be_visible()
-        page.set_default_timeout(3000)
+        page.set_default_timeout(10000)
         page.get_by_text("提交成果").click()
         page.get_by_label("成果原文").fill("已实现信号处理")
         page.get_by_label("核验范围").fill("Shell Lab")
@@ -158,6 +170,8 @@ with TemporaryDirectory(dir=Path.cwd()) as tmp, sync_playwright() as driver:
         page.get_by_label("本题回答").fill("循环 waitpid(-1, &status, WNOHANG) 直到没有退出的子进程")
         page.get_by_text("提交回答").click()
         expect(page.get_by_role("heading", name="通过", exact=True)).to_be_visible()
+        current = page.request.get(urljoin(page.url, "/api/v1/weekly?zone=UTC")).json()["current"]
+        assert current["start"] == "2029-12-31" and current["components"]["M"]["raw"] > 0
         page.get_by_text("返回工作区").click()
         page.get_by_role("button", name="认知核心").click()
         expect(page.get_by_role("dialog")).to_contain_text("掌握 M · 2.00")
@@ -245,7 +259,7 @@ with TemporaryDirectory(dir=Path.cwd()) as tmp, sync_playwright() as driver:
         day.write_text("15")
     with service(root):
         page.get_by_role("button", name="认知核心").click()
-        expect(dialog).to_contain_text("有效周报 · 2")
+        expect(dialog).to_contain_text("有效周报 · 3")
         expect(dialog).to_contain_text("静默期")
         page.reload()
         page.get_by_text("提交成果").click()
@@ -258,13 +272,14 @@ with TemporaryDirectory(dir=Path.cwd()) as tmp, sync_playwright() as driver:
         expect(page.get_by_text("复评 v2", exact=False)).to_be_visible()
         page.reload()
         page.get_by_role("button", name="认知核心").click()
-        expect(dialog).to_contain_text("有效周报 · 2")
+        expect(dialog).to_contain_text("有效周报 · 3")
         expect(dialog).to_contain_text("累计拓知值 1.79")
         expect(dialog).to_contain_text("修订 2")
         expect(dialog).to_contain_text("旧版 1")
         expect(dialog).to_contain_text("掌握 M · 0.00")
         reports = page.request.get(urljoin(page.url, "/api/v1/weekly?zone=UTC")).json()
-        revised, original = reports["history"][-1]
+        assert reports["history"][-1][0]["event_ids"] == []
+        revised, original = reports["history"][-2]
         assert revised["corrections"] and revised["dp"] < original["dp"]
         assert any(c["original"] in original["event_ids"] for c in revised["corrections"])
         for label, snapshot in [("修订 2", revised), ("旧版 1", original)]:

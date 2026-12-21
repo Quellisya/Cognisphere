@@ -60,3 +60,19 @@ test('大型星图限制同时显示的天体数量', () => {
   fireEvent.click(screen.getByText("定位 · Fixture 999"))
   expect(document.activeElement?.id).toBe("body-999")
 })
+
+test('English map controls page the sky and editor together', () => {
+  const bodies = Array.from({length:201}, (_,i)=>({
+    id:String(i), name:'Fixture '+i, kind:'天体' as const, parent:'', x:0, y:0, color:'#ffffff'
+  }))
+  const {container}=render(<App session={{workspace:{name:'Test',path:'test'},token:'t',bodies}}/>)
+  try {
+    fireEvent.change(screen.getByLabelText(/Interface language/),{target:{value:'en'}})
+    fireEvent.click(screen.getByText('Next map page'))
+    expect(container.querySelectorAll('.celestial')).toHaveLength(1)
+    expect(container.querySelector('.celestial')?.id).toBe('body-200')
+    expect((screen.getByLabelText('Edit map') as HTMLSelectElement).options[1].value).toBe('200')
+    fireEvent.click(screen.getByText('Previous map page'))
+    expect(container.querySelector('.celestial')?.id).toBe('body-0')
+  } finally {localStorage.removeItem('interface-language')}
+})

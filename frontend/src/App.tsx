@@ -1,4 +1,4 @@
-import { SkyStart, skyPageSize } from './Growth'
+import { VisibleBodies, skyPageSize } from './Growth'
 import { Sharing } from './Sharing'
 import { Backup } from './Backup'
 import { DisplayContext, useDisplay, useText } from './Display'
@@ -29,6 +29,7 @@ export function App({ session }: { session?: Session }) {
   const pages = Math.ceil(bodies.length / skyPageSize)
   const page = Math.max(0, Math.min(skyPage, pages - 1))
   const start = page * skyPageSize
+  const visible = bodies.slice(start,start+skyPageSize)
   const [target, focus] = useState<Body>()
   function locate(body: Body) {
     setSkyPage(Math.floor(bodies.indexOf(body) / skyPageSize))
@@ -89,7 +90,7 @@ export function App({ session }: { session?: Session }) {
         {!demo && workspace ? <div ref={setCore} className="core personal-core" /> : <div className="core" aria-hidden="true" />}
         {!welcome && <span>{t('认知核心')}</span>}
         {demo && <DemoPlanets low={low || reduced} pure={pure} />}
-        {!demo && !welcome && <SkyStart.Provider value={start}>{growth}</SkyStart.Provider>}
+        {!demo && !welcome && <VisibleBodies.Provider value={visible}>{growth}</VisibleBodies.Provider>}
       </Camera>
       <section className={workspace && !demo ? "workspace-tools" : undefined} aria-live="polite">
         <h1>{welcome ? t('开启你的知识宇宙') : demo ? t('演示宇宙') : workspace?.name ?? t('我的知识宇宙')}</h1>
@@ -102,14 +103,14 @@ export function App({ session }: { session?: Session }) {
             setSelected({kind, name:'', id:'', parent:'', x:kind === '星系' ? 25 : 75, y:50, color:'#88ccff'})
           }>{t('新建'+kind)}</button>)}
           {pages > 1 && <>
-            <button disabled={!page} onClick={() => setSkyPage(page-1)}>上一页星图</button>
+            <button disabled={!page} onClick={() => setSkyPage(page-1)}>{t('上一页星图')}</button>
             <span>{start+1}–{Math.min(start+skyPageSize,bodies.length)} / {bodies.length}</span>
-            <button disabled={page+1 >= pages} onClick={() => setSkyPage(page+1)}>下一页星图</button>
+            <button disabled={page+1 >= pages} onClick={() => setSkyPage(page+1)}>{t('下一页星图')}</button>
           </>}
           {!!bodies.length && <select aria-label={t('编辑星图')} value="" onChange={event =>
             setSelected(bodies.find(item => item.id === event.target.value))}>
             <option value="">{t('编辑星图')}</option>
-            {bodies.slice(start,start+skyPageSize).map(item => <option key={item.id} value={item.id}>{item.kind} · {item.name}</option>)}
+            {visible.map(item => <option key={item.id} value={item.id}>{t(item.kind)} · {item.name}</option>)}
           </select>}
           <Sharing key={workspace.path} path={workspace.path} token={session.token} bodies={bodies}/>
           {lastImport && JSON.stringify(bodies.slice(-JSON.parse(lastImport).length)) === lastImport &&

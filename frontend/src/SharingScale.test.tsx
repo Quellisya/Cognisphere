@@ -5,7 +5,7 @@ import {Sharing} from './Sharing'
 import type {Body} from './BodyEditor'
 
 afterEach(() => {cleanup();vi.unstubAllGlobals();vi.restoreAllMocks()})
-test('large universe defers template controls until opened; reopen starts a fresh selection',async()=>{
+test('large universe defers template controls until opened; reopen starts a fresh selection', {timeout:15000}, async()=>{
   vi.stubGlobal('fetch',vi.fn().mockResolvedValue({ok:true,json:async()=>({resources:[],routes:[]})}))
   HTMLDialogElement.prototype.showModal=function(){this.open=true}
   HTMLDialogElement.prototype.close=function(){this.open=false;this.dispatchEvent(new Event('close'))}

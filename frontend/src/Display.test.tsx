@@ -1,3 +1,4 @@
+import {Tasks} from './Tasks'
 import {expect,test,vi} from 'vitest'
 import {render,fireEvent,screen,cleanup} from '@testing-library/react'
 import {DisplayContext,useDisplay} from './Display'
@@ -39,5 +40,25 @@ test('switching language keeps the answer and selected mode', async()=>{
     cleanup()
     localStorage.removeItem('interface-language')
     vi.unstubAllGlobals()
+  }
+})
+
+test('English task draft preserves the source text and difficulty value',()=>{
+  function Draft(){
+    const {panel,t}=useDisplay()
+    return <DisplayContext.Provider value={t}>{panel}<Tasks workspacePath="language" token="test" logs={[]} bodies={[]}/></DisplayContext.Provider>
+  }
+  try {
+    render(<Draft/>)
+    fireEvent.change(screen.getByLabelText('成果原文'),{target:{value:'理解'}})
+    fireEvent.change(screen.getByLabelText(/Interface language/),{target:{value:'en'}})
+    expect((screen.getByLabelText('Original work') as HTMLTextAreaElement).value).toBe('理解')
+    const difficulty=screen.getByLabelText('Difficulty') as HTMLSelectElement
+    expect(difficulty.value).toBe('普通知识学习')
+    expect(difficulty.selectedOptions[0].textContent).toBe('Standard learning')
+  } finally {
+    cleanup()
+    localStorage.removeItem('interface-language')
+    sessionStorage.removeItem('task-draft:v1:language')
   }
 })

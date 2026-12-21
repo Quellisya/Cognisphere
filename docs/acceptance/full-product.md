@@ -7,7 +7,7 @@
 1. 使用待验收提交的干净工作树。依据 README 准备 Node、Python、应用依赖、固定锁文件的前端依赖、本机 Chrome、Python Playwright 和前端脚本需要的 playwright-core。后两者是 QA 依赖，不是应用运行依赖。
 2. 在 frontend 内运行 `npm run build`，回到仓库根目录运行 `python qa/run_acceptance.py --output <新证据目录>`。脚本按顺序执行，运行期间不要启动另一轮旧版固定端口脚本；runner 查到占用时报告 blocked。
 3. 使用 --only clean-workspace 只测 100 节点清洁工作区；完整随机回环端口流程：`python qa/run_acceptance.py --only scale --output <新证据目录>`。用 `git rev-parse HEAD` 和 `report.json` 绑定证据版本。不要将日志、临时数据库、截图或包默认纳入发布。
-4. 打开 `scale.json` 和截图进行人工审查。三次刷新测从开始导航到可定位最后一项星图选项；保存时间含 HTTP 请求和 JSON 解码。这是结构化层级星图测量，不代表全部节点同时可见，不是语义关系密度、帧率、平移、任务或 AI 延迟基准。
+4. 打开 `scale.json` 和截图进行人工审查。当前脚本的 reload_to_sky_ms 记录三次刷新各自从导航开始到首屏出现 min(节点总数, 200) 个星图按钮的耗时，reload_median_ms 取其中位数。超过 200 个节点时，计时结束后另行搜索末项，断言焦点和编辑下拉选项。下方 12f05bd 基线计时至末项可定位，与当前首屏指标不可直接比较；保存时间含 HTTP 请求和 JSON 解码。这是结构化层级星图测量，不代表全部节点同时可见，不是语义关系密度、帧率、平移、任务或 AI 延迟基准。
 
 ## AC01–29 证据索引及缺口
 
@@ -33,14 +33,14 @@
 | AC18 | contributions_e2e、前端单测 | 核对精确数值 0.00、5.00 |
 | AC19 | contributions_e2e、前端单测 | 核对精确数值 10.34、13.70 和等级 |
 | AC20 | contributions_e2e | 核对 7.92 及结算幂等 |
-| AC21 | contributions_e2e | UTC 周一前后各一秒的合成事件分周；延迟核验入确认周待补 |
+| AC21 | contributions_e2e | UTC 周一前后各一秒的合成事件分周；周日提交补证、模拟评分延迟至周二，断言提交周无事件且掌握奖励计入确认周 |
 | AC22 | contributions_e2e、history_e2e | 复评降分后冲销引用旧事件，旧版与修订版均可读取；单独撤回待补 |
 | AC23 | contributions_e2e、history_e2e | 浏览器比对两版 JSON/CSV/Markdown 导出原文与周报全字段；未操作系统保存对话框 |
 | AC24 | backup_e2e、backup_browser、scale | 同包两次恢复到不同空目录，贡献、周报、累计及导出一致，同目录重复恢复拒绝；真实复习证据待补 |
 | AC25 | ai_e2e、exam_e2e | mock 只能证明模拟故障；逐类缺少时补测 |
 | AC26 | privacy_e2e、resources_e2e、scale | 不等同授权真实模型端到端试测 |
 | AC27 | navigation_e2e、visual.e2e、scale | 全键盘、多语言与减少动态等补验依赖 #54 |
-| AC28 | tasks_e2e、verify_e2e、contributions_e2e、scale | contributions_e2e 单工作区贯穿成果、补证、跨域连接、到期复习、周报和复评；同链验证两版三格式导出原文；未验证落盘文件 |
+| AC28 | tasks_e2e、verify_e2e、contributions_e2e、scale | contributions_e2e 单工作区贯穿成果、补证、跨域连接、到期复习、周报和复评；禁用系统文件选择器后，通过浏览器下载两版三格式共六个文件，核对文件名及落盘文本与原文一致 |
 | AC29 | scale、README / Docker Compose | scale 证明临时工作区初始化/迁移，而非全新安装或真实 API 切换 |
 
 新增场景按 issues 依赖分别核对：外部学习、目标、计划、个性化、真实历史、维护、界面国际化与无障碍、源码与 Docker 发布。runner 自发现已提交的 Python *_e2e.py 和前端 *.e2e.mjs；个案严格以对应断言及实际日志为准。正式签收前另安排用户明确授权的真实模型和独立环境测试。浏览器路由阻断外部请求并记录，从 Chrome 端验证应用加载；不是 OS 断网或对旧脚本全局网络拦截。
