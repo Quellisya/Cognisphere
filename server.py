@@ -25,6 +25,10 @@ from sqlalchemy.pool import NullPool
 from sqlalchemy.exc import SQLAlchemyError
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
+port = int(os.getenv("COGNISPHERE_PORT", "8765"))
+if not 1 <= port <= 65535:
+    raise ValueError("COGNISPHERE_PORT must be between 1 and 65535")
+
 app = FastAPI(docs_url=None, redoc_url=None, openapi_url=None)
 app.add_middleware(TrustedHostMiddleware, allowed_hosts=["127.0.0.1"])
 token = secrets.token_urlsafe()
@@ -62,7 +66,7 @@ def session(zone: str | None = None):
 
 
 def authorize(origin: str = Header(), x_session: str = Header()):
-    if origin != "http://127.0.0.1:8765" or not secrets.compare_digest(x_session, token):
+    if origin != f"http://127.0.0.1:{port}" or not secrets.compare_digest(x_session, token):
         raise HTTPException(403)
 
 
@@ -167,8 +171,7 @@ def persist_sky(db, bodies):
 
 @app.put("/api/bodies")
 def save_bodies(path: str, bodies: list[Body], origin: str = Header(), x_session: str = Header()):
-    if origin != "http://127.0.0.1:8765" or not secrets.compare_digest(x_session, token):
-        raise HTTPException(403)
+    authorize(origin, x_session)
     root = Path(json.loads(current.read_text("utf8"))["path"])
     if str(root) != path:
         raise HTTPException(409)
@@ -675,5 +678,5 @@ app.include_router(workspace_picker.routes(current, authorize))
 app.mount("/", StaticFiles(directory=Path(__file__).parent / "frontend/dist", html=True))
 
 if __name__ == "__main__":
-    uvicorn.run(app, host="127.0.0.1", port=8765, proxy_headers=False)
+    uvicorn.run(app, host="127.0.0.1", port=port, proxy_headers=False)
 
