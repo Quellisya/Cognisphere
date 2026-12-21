@@ -14,7 +14,7 @@ type Structure = {links: Link[], aliases: Record<string,string>, revision:number
 type Note = { id?: string, expected_version?: string, source: string, body: string }
 const blank = { source: '', body: '' }
 
-export function Notes({workspacePath, token, bodies, sky, renderGrowth, choose: chooseBody, related: lookup}: {workspacePath:string, renderGrowth:(node:React.ReactNode)=>void, choose:(b:Body)=>void, related: React.RefObject<(id:string) => string[]>, sky: HTMLDivElement | null, token: string, bodies: Body[]}) {
+export function Notes({workspacePath, locate, token, bodies, sky, renderGrowth, choose: chooseBody, related: lookup}: {workspacePath:string, locate:(body:Body)=>void, renderGrowth:(node:React.ReactNode)=>void, choose:(b:Body)=>void, related: React.RefObject<(id:string) => string[]>, sky: HTMLDivElement | null, token: string, bodies: Body[]}) {
   const tr=useText()
   const galaxies = bodies.filter(body => body.kind === '星系')
   const [structure, update] = useState<Structure>({links:[], aliases:{}, revision:0, history:[]})
@@ -230,7 +230,7 @@ export function Notes({workspacePath, token, bodies, sky, renderGrowth, choose: 
       <button onClick={() => { search(''); setState(''); setRelation(''); setFilter('') }}>{tr("清除筛选")}</button>
     </>}
     {matches.map(item => <button data-locate key={item.id} onClick={() =>
-      document.getElementById('body-' + item.id)?.focus({preventScroll:true})}>{tr("定位 ·")} {item.name}</button>)}
+      locate(item)}>{tr("定位 ·")} {item.name}</button>)}
     <nav aria-label={tr("知识视图")}>
       {['星图','知识树','关系网络','列表'].map(name =>
         <button key={name} aria-pressed={view === name} onClick={() => {
@@ -347,4 +347,3 @@ export function Notes({workspacePath, token, bodies, sky, renderGrowth, choose: 
     </dialog>
   </>
 }
-
