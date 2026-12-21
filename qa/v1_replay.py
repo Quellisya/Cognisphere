@@ -233,5 +233,3 @@ def run(out):
 
 if __name__ == "__main__":
     raise SystemExit(run(Path(sys.argv[1]).resolve()))
-
-
