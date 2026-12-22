@@ -11,3 +11,9 @@ This repository uses the five default triage labels. See `docs/agents/triage-lab
 ### Domain docs
 
 This is a single-context repository with a root `GLOSSARY.md` and ADRs under `docs/adr/`. See `docs/agents/domain.md`.
+
+## V2 重建执行约束
+
+执行入口为 [新版总规格](docs/v2r/PRODUCT_SPEC.md) 与 GitHub #82。旧 #57–81 停止派工，保留历史。先读 docs/v2r/ 的 PRODUCT_VISION、PROGRESS、REQUIREMENTS_MATRIX、ACCEPTANCE、相关领域规格和原始 Q/R，再查 GitHub 原生阻塞关系。前置须已关闭且本地证据通过。旧排期和 2.5D 限制按新版修订。禁止以演示代替个人宇宙。
+
+在隔离工作树、端口和卷中复现，禁止动冻结 V1 或覆盖他人改动。提交时更新进度、证据和未完成项，运行 python docs/v2r/check.py。由独立审查人反查需求与实测。G0/G1/G3/G5 须创造者明确确认，G5 另需三名非开发者无提示通过。按 DECISIONS 的 R58–60 管理变更。不得自行降低标准、改测试掩盖失败或擅自发布。
