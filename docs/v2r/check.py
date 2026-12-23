@@ -84,6 +84,36 @@ for i, label, keys in art:
     require(targets and all(k in rows and rows[k][0]=="0" for k in targets), "M"+i)
     matrix.append(f"M{i} {label}|{'、'.join(map(link,targets))}|"+ "、".join("evidence/"+k for k in targets))
 require({"A1", "A4"} <= ancestors("A5") and "A10" in ancestors("A2"), "G0 prerequisites")
+# JR is the joint interview, not the earlier Q namespace. The reviewed table is
+# the single source of ticket groups, issue numbers and acceptance counterexamples.
+joint_doc = read("JOURNEY_REVIEW.md")
+joint = re.findall(r"^## 已确认 · 联合访谈 Q(\d+)[ \t]*\n\s*([^\n]+)", joint_doc, re.M)
+require([int(n) for n, _ in joint] == list(range(31, 93)), "JR31–92 source headings")
+trace = {}
+for span, group, observable in re.findall(
+        r"^\| (\d+(?:[–-]\d+)?) \| ([^|]+) \| ([^|]+) \|$", read("JOINT_REVIEW_SYNC.md"), re.M):
+    targets = []
+    for lane, first, end_lane, last, issue, end_issue in re.findall(
+            r"([A-G])(\d+)(?:[–-]([A-G])(\d+))? #(\d+)(?:[–-](\d+))?", group):
+        first, last = int(first), int(last or first)
+        require(last >= first and (not end_lane or end_lane == lane), "JR ticket range: " + group)
+        require(int(end_issue or issue) - int(issue) == last - first, "JR issue range: " + group)
+        for off, k in enumerate(range(first, last+1)):
+            key = lane + str(k)
+            require(key in rows and ids[key] == int(issue)+off and key not in targets, "JR issue link: " + key)
+            targets.append(key)
+    require(targets and observable.strip(), "JR empty mapping: " + span)
+    for n in expand(span.replace("–", "-")):
+        require(n not in trace, "duplicate JR" + str(n))
+        trace[n] = (targets, observable.strip())
+require(set(trace) == set(range(31, 93)), "JR31–92 ticket coverage")
+matrix += ["", "## 联合旅程决策 JR31–JR92", "",
+           "JR 与原始 Q 独立编号；设计确认不等于运行验收。映射来源：[联合对照](JOINT_REVIEW_SYNC.md)。", "",
+           "联合决策与原文|执行工单与关口|可观察结果或反例", "---|---|---"]
+for n, decision in joint:
+    keys, observable = trace[int(n)]
+    matrix.append(f"[JR{n}](JOURNEY_REVIEW.md#已确认--联合访谈-q{n}) {decision.split('。')[0]}|"
+                  + "、".join(f"{link(k)} G{rows[k][0]}" for k in keys) + "|" + observable)
 expected = "\n".join(matrix)+"\n"
 if "--render" in sys.argv:
     (root/"REQUIREMENTS_MATRIX.md").write_text(expected, encoding="utf8")
@@ -117,4 +147,4 @@ for k, status in states:
 for doc in root.glob("*.md"):
     for path in re.findall(r"\]\(([^)#]+)\)", read(doc)):
         require("://" in path or (root/path).exists(), str(doc)+" missing "+path)
-print(f"{len(qs)} decisions, {len(rs)} revisions, {len(art)} art decisions, {len(rows)} tickets, {sum(len(r[1]) for r in rows.values())} edges, {sum(s=='通过' for _,s in states)} passed")
+print(f"{len(qs)} decisions, {len(rs)} revisions, {len(joint)} joint decisions, {len(art)} art decisions, {len(rows)} tickets, {sum(len(r[1]) for r in rows.values())} edges, {sum(s=='通过' for _,s in states)} passed")
