@@ -1,0 +1,87 @@
+{
+  "units": "meters, +X east +Y north +Z up",
+  "mode": "original editable A4 concept, not runtime",
+  "inputs": {
+    "landmark/meridian-loom.blend": "03d929e6982245416472bebb862b4c98a5746539430a88eb190f5792401e0f2a",
+    "generic/model/foldleaf-v01.blend": "abef3947d9e3e5e7a226b56d92965583ed8126f1749e203bf9569f2e97481c67",
+    "growth/build_growth.py": "9eaf220622a3df08c5cc9827300e475918c869b280e3e762c29c0dc347ba4143"
+  },
+  "instances": {
+    "AI0 | Meridian Loom / original geometry": {
+      "relative_file": "landmark/meridian-loom.blend",
+      "collections": "04 | Fixed saddles and bearings | 03 | Floating instrument | 02 | Three independent rotors | 01 | Site & public foyer",
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "GEN1 | generic.foldleaf.library / original geometry": {
+      "relative_file": "generic/model/foldleaf-v01.blend",
+      "collections": "EXT_06_vent_and_identifiers | EXT_05_portal_and_windows | EXT_04_envelope_and_rear | EXT_03_Leaf3_folded_roof | EXT_03_Leaf2_folded_roof | EXT_03_Leaf1_folded_roof | EXT_02_structural_shell | EXT_01_foundation",
+      "location": [
+        100.0,
+        -50.0,
+        0.0
+      ]
+    }
+  },
+  "landmark": {
+    "center_m": [
+      0,
+      0,
+      0
+    ],
+    "sphere_center_m": [
+      0,
+      0,
+      55
+    ],
+    "sphere_diameter_m": 32,
+    "podium_m": 120,
+    "ring_outer_m": [
+      96,
+      73,
+      50
+    ],
+    "radial_band_m": [
+      3.8,
+      2.65,
+      2.05
+    ],
+    "axial_width_m": [
+      5.8,
+      3.25,
+      2.5
+    ]
+  },
+  "east_terrace": {
+    "id": "E17.K-ATTN",
+    "site_m": [
+      225,
+      75,
+      0
+    ],
+    "primary_center_xy": [
+      225,
+      76.4
+    ],
+    "primary_body_wdh_m": [
+      7.6,
+      4.8,
+      3.86
+    ],
+    "state": 3,
+    "method": "remodel from original shared dimensions, not same mesh"
+  },
+  "foldleaf": {
+    "id": "generic.foldleaf.library",
+    "origin_m": [
+      100,
+      -50,
+      0
+    ],
+    "entry": "-Y"
+  },
+  "external_libraries": []
+}

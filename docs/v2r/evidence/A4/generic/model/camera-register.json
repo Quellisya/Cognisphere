@@ -1,0 +1,187 @@
+{
+  "unit": "m",
+  "axis": "+Z up, -Y entrance",
+  "plot": [
+    24,
+    20
+  ],
+  "height_m": 18,
+  "shots": {
+    "hero": {
+      "scene": "01_EXTERIOR_verified",
+      "camera": "CAM_hero",
+      "position_m": [
+        31.0,
+        -44.0,
+        23.0
+      ],
+      "projection": "PERSP",
+      "lens_mm": 45.0,
+      "ortho_width_m": null,
+      "pixels": [
+        1040,
+        680
+      ]
+    },
+    "front": {
+      "scene": "01_EXTERIOR_verified",
+      "camera": "CAM_front",
+      "position_m": [
+        0.0,
+        -65.0,
+        8.899999618530273
+      ],
+      "projection": "ORTHO",
+      "lens_mm": null,
+      "ortho_width_m": 36.0,
+      "pixels": [
+        800,
+        530
+      ]
+    },
+    "right": {
+      "scene": "01_EXTERIOR_verified",
+      "camera": "CAM_right",
+      "position_m": [
+        65.0,
+        0.0,
+        8.899999618530273
+      ],
+      "projection": "ORTHO",
+      "lens_mm": null,
+      "ortho_width_m": 36.0,
+      "pixels": [
+        800,
+        530
+      ]
+    },
+    "rear": {
+      "scene": "01_EXTERIOR_verified",
+      "camera": "CAM_rear",
+      "position_m": [
+        0.0,
+        65.0,
+        8.899999618530273
+      ],
+      "projection": "ORTHO",
+      "lens_mm": null,
+      "ortho_width_m": 36.0,
+      "pixels": [
+        800,
+        530
+      ]
+    },
+    "top": {
+      "scene": "01_EXTERIOR_verified",
+      "camera": "CAM_top",
+      "position_m": [
+        0.0,
+        0.0,
+        64.0
+      ],
+      "projection": "ORTHO",
+      "lens_mm": null,
+      "ortho_width_m": 36.0,
+      "pixels": [
+        800,
+        530
+      ]
+    },
+    "portal_near": {
+      "scene": "01_EXTERIOR_verified",
+      "camera": "CAM_portal_near",
+      "position_m": [
+        -2.2200000286102295,
+        -11.75,
+        3.059999942779541
+      ],
+      "projection": "PERSP",
+      "lens_mm": 27.0,
+      "ortho_width_m": null,
+      "pixels": [
+        940,
+        620
+      ]
+    },
+    "window_near": {
+      "scene": "01_EXTERIOR_verified",
+      "camera": "CAM_window_near",
+      "position_m": [
+        8.449999809265137,
+        -11.579999923706055,
+        3.7799999713897705
+      ],
+      "projection": "PERSP",
+      "lens_mm": 27.0,
+      "ortho_width_m": null,
+      "pixels": [
+        940,
+        620
+      ]
+    },
+    "parts": {
+      "scene": "02_SECTION_exploded_parts",
+      "camera": "CAM_parts",
+      "position_m": [
+        12.0,
+        -25.0,
+        11.0
+      ],
+      "projection": "ORTHO",
+      "lens_mm": null,
+      "ortho_width_m": 19.700000762939453,
+      "pixels": [
+        940,
+        620
+      ]
+    },
+    "knowledge": {
+      "scene": "03_KNOWLEDGE_STUDIO_independent",
+      "camera": "CAM_knowledge",
+      "position_m": [
+        4.050000190734863,
+        -7.75,
+        3.6500000953674316
+      ],
+      "projection": "PERSP",
+      "lens_mm": 32.0,
+      "ortho_width_m": null,
+      "pixels": [
+        960,
+        620
+      ]
+    },
+    "pending": {
+      "scene": "04_PLOT_collected_unverified",
+      "camera": "CAM_pending",
+      "position_m": [
+        31.0,
+        -44.0,
+        23.0
+      ],
+      "projection": "PERSP",
+      "lens_mm": 45.0,
+      "ortho_width_m": null,
+      "pixels": [
+        1040,
+        680
+      ]
+    }
+  },
+  "concept_only": true,
+  "blender": "5.3.1",
+  "palettes": [
+    "M01_Mineral",
+    "M02_BoneCeramic",
+    "M03_BlueBasalt",
+    "M04_PatinatedAlloy",
+    "M05_SmokeGlass",
+    "M06_Steel",
+    "M07_Seals",
+    "M08_AmberGuide",
+    "M09_SoftCyan",
+    "M10_Earth",
+    "M11_Reeds",
+    "M12_WallLining"
+  ]
+}

@@ -1,0 +1,371 @@
+{
+  "basis": "+X east +Y north +Z up; meter",
+  "not_product_camera": true,
+  "perspective": {
+    "v04-arrival": {
+      "position_m": [
+        285,
+        -2410,
+        1440
+      ],
+      "target_m": [
+        0,
+        -5,
+        28
+      ],
+      "lens_mm": 42,
+      "sensor_mm": 36,
+      "render_px": [
+        1440,
+        810
+      ],
+      "anchor_xy_px": {
+        "A podium": [
+          720.35,
+          417.91
+        ],
+        "B west cape": [
+          150.83,
+          699.69
+        ],
+        "C east hook": [
+          1078.89,
+          667.39
+        ],
+        "D tide islet": [
+          897.11,
+          592.05
+        ],
+        "E fork saddle": [
+          468.12,
+          170.29
+        ],
+        "F east terrace": [
+          856.62,
+          403.54
+        ],
+        "G Foldleaf": [
+          777.04,
+          436.93
+        ]
+      }
+    },
+    "v05-hero": {
+      "position_m": [
+        -390,
+        -805,
+        240
+      ],
+      "target_m": [
+        22,
+        70,
+        47
+      ],
+      "lens_mm": 38,
+      "sensor_mm": 36,
+      "render_px": [
+        1440,
+        810
+      ],
+      "anchor_xy_px": {
+        "A podium": [
+          736.31,
+          504.21
+        ],
+        "B west cape": [
+          6437.46,
+          -5734.54
+        ],
+        "C east hook": [
+          2572.61,
+          693.95
+        ],
+        "D tide islet": [
+          1875.27,
+          666.19
+        ],
+        "E fork saddle": [
+          -186.32,
+          -13.99
+        ],
+        "F east terrace": [
+          974.39,
+          444.63
+        ],
+        "G Foldleaf": [
+          920.72,
+          505.34
+        ]
+      }
+    },
+    "v05-ai": {
+      "position_m": [
+        -235,
+        -1230,
+        555
+      ],
+      "target_m": [
+        0,
+        38,
+        26
+      ],
+      "lens_mm": 40,
+      "sensor_mm": 36,
+      "render_px": [
+        1440,
+        810
+      ],
+      "anchor_xy_px": {
+        "A podium": [
+          728.09,
+          449.68
+        ],
+        "B west cape": [
+          -770.5,
+          1571.87
+        ],
+        "C east hook": [
+          1867.82,
+          790.27
+        ],
+        "D tide islet": [
+          1353.23,
+          699.85
+        ],
+        "E fork saddle": [
+          140.99,
+          48.16
+        ],
+        "F east terrace": [
+          952.61,
+          399.24
+        ],
+        "G Foldleaf": [
+          856.5,
+          464.65
+        ]
+      }
+    },
+    "v06-ai": {
+      "position_m": [
+        -115,
+        -365,
+        66
+      ],
+      "target_m": [
+        0,
+        16,
+        43
+      ],
+      "lens_mm": 48,
+      "sensor_mm": 36,
+      "render_px": [
+        1440,
+        810
+      ],
+      "anchor_xy_px": {
+        "A podium": [
+          743.01,
+          623.02
+        ],
+        "B west cape": [
+          2027.35,
+          72.32
+        ],
+        "C east hook": [
+          -59068.67,
+          -5289.73
+        ],
+        "D tide islet": [
+          27736.6,
+          3976.65
+        ],
+        "E fork saddle": [
+          -1349.11,
+          -642.18
+        ],
+        "F east terrace": [
+          1448.99,
+          537.01
+        ],
+        "G Foldleaf": [
+          1320.8,
+          640.0
+        ]
+      }
+    },
+    "e17-detail": {
+      "position_m": [
+        237,
+        54,
+        10.3
+      ],
+      "target_m": [
+        225,
+        76.2,
+        2.0
+      ],
+      "lens_mm": 45,
+      "sensor_mm": 36,
+      "render_px": [
+        1440,
+        810
+      ],
+      "anchor_xy_px": {
+        "A podium": [
+          -5749.95,
+          112.56
+        ],
+        "B west cape": [
+          7610.43,
+          -249.63
+        ],
+        "C east hook": [
+          796.09,
+          -215.6
+        ],
+        "D tide islet": [
+          1433.37,
+          -200.5
+        ],
+        "E fork saddle": [
+          -1524.16,
+          -1531.18
+        ],
+        "F east terrace": [
+          680.78,
+          558.26
+        ],
+        "G Foldleaf": [
+          14750.14,
+          -1082.02
+        ]
+      }
+    },
+    "generic-detail": {
+      "position_m": [
+        106,
+        -88,
+        16
+      ],
+      "target_m": [
+        100,
+        -50,
+        7.5
+      ],
+      "lens_mm": 40,
+      "sensor_mm": 36,
+      "render_px": [
+        1440,
+        810
+      ],
+      "anchor_xy_px": {
+        "A podium": [
+          -673.36,
+          302.44
+        ],
+        "B west cape": [
+          3134.56,
+          5.67
+        ],
+        "C east hook": [
+          -332.65,
+          4.15
+        ],
+        "D tide islet": [
+          144.18,
+          13.81
+        ],
+        "E fork saddle": [
+          -1468.76,
+          -1203.92
+        ],
+        "F east terrace": [
+          2324.74,
+          235.41
+        ],
+        "G Foldleaf": [
+          720.0,
+          690.67
+        ]
+      }
+    },
+    "v05-generic": {
+      "position_m": [
+        -235,
+        -1230,
+        555
+      ],
+      "target_m": [
+        0,
+        38,
+        26
+      ],
+      "lens_mm": 40,
+      "sensor_mm": 36,
+      "render_px": [
+        1440,
+        810
+      ],
+      "anchor_xy_px": {
+        "A podium": [
+          728.09,
+          449.68
+        ],
+        "B west cape": [
+          -770.5,
+          1571.87
+        ],
+        "C east hook": [
+          1867.82,
+          790.27
+        ],
+        "D tide islet": [
+          1353.23,
+          699.85
+        ],
+        "E fork saddle": [
+          140.99,
+          48.16
+        ],
+        "F east terrace": [
+          952.61,
+          399.24
+        ],
+        "G Foldleaf": [
+          856.5,
+          464.65
+        ]
+      }
+    }
+  },
+  "plan-north": {
+    "camera_m": [
+      -60,
+      -140,
+      3200
+    ],
+    "width_m": 2100,
+    "height_m": 1540,
+    "x_range": [
+      -1110,
+      990
+    ],
+    "y_range": [
+      -910,
+      630
+    ],
+    "resolution_px": [
+      1365,
+      1001
+    ]
+  },
+  "planet_locator": {
+    "longitude_east": 24,
+    "latitude_north": 17,
+    "illustrative_radius_km": 1400,
+    "globe_px": 510,
+    "nominal_outer_ring_projection_px": 0.01749,
+    "native_orbit_render": false
+  }
+}

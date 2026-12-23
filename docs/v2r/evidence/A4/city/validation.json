@@ -1,0 +1,45 @@
+{
+  "metric_reference_m": {
+    "center": [
+      0,
+      0,
+      0
+    ],
+    "center_ground": 0.0,
+    "east_plot_ground": 0.0,
+    "ring_diameter": 96
+  },
+  "registered_anchors": [
+    "A podium",
+    "B west cape",
+    "C east hook",
+    "D tide islet",
+    "E fork saddle",
+    "F east terrace",
+    "G Foldleaf"
+  ],
+  "source_sha256": {
+    "landmark/meridian-loom.blend": "03d929e6982245416472bebb862b4c98a5746539430a88eb190f5792401e0f2a",
+    "generic/model/foldleaf-v01.blend": "abef3947d9e3e5e7a226b56d92965583ed8126f1749e203bf9569f2e97481c67",
+    "growth/build_growth.py": "9eaf220622a3df08c5cc9827300e475918c869b280e3e762c29c0dc347ba4143"
+  },
+  "output_sha256": {
+    "v04-arrival.png": "4df07eb32a46d1158bfed86cbd7ab05cc2e3f46ec20b53cfcb16f0469e67d63c",
+    "v05-hero.png": "20f4ded0298827226e8630ed3dff6489f9c934c462c61a191bc9aea64687a328",
+    "v05-ai.png": "47437b6d0ece032a04b277a6f484efceafd5529d39eec8775d2c588114ac221e",
+    "v06-ai.png": "f053c7674c3715dbb0d9e27743b47b468bcd15b465dead29a482e7789a4d1410",
+    "v05-generic.png": "fe8db5b82706d0d18647595bc2d442f0ffb8250e2ee213fd36cc6356487a2d78",
+    "e17-detail.png": "b1016ff2c7ddebacad3baf1e6facbac6e4a18849d517889b5b15d73be5b4182f",
+    "generic-detail.png": "45a0f7a4e38051ecb6a885636f6fcfbf51a1164f083b88d0ab34a2b29548b562",
+    "plan-north.png": "19a8825684a86ed9018828023a7bb1a55682153391f30e46d9f9e366a4dab23d",
+    "01-orbit-bay-atlas.jpg": "ce0e199af6df3af5a2671b759db6f507d98066b2c7cc00f3f235ab7547482617",
+    "02-coast-approach.jpg": "1036e41313a58aa9d4ec26ae9a4467f9d03426ef7698ad2881697b7bec950a45",
+    "03-ai-generic-comparison.jpg": "7f0c0afdf6aa680bc4699ab1bb9588a16468302e84162477c754da6ba9cbea66",
+    "04-relief-elevation.jpg": "dda1447f18070c650bee47cc8a468a042fe8ca6c4bcc1da3dac90a6cfa38e922"
+  },
+  "native_scene_sha256": "0b904da364c4e01f8a3fb3ab388fe6c44dfcda5c2a79e879843113a4ee2734f3",
+  "input_hashes_check": "equal",
+  "closed_libraries": [],
+  "image_headers_verified": 12,
+  "right_to_approve": "creator only; no runtime/flight/G0 acceptance"
+}

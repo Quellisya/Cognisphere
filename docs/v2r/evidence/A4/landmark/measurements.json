@@ -1,0 +1,308 @@
+{
+  "phase": "A4 concept; not production/G0",
+  "blender": "5.3.1",
+  "device": "OPTIX: NVIDIA GeForce RTX 5070 Laptop GPU",
+  "unit": "metre",
+  "baseline": "19ecac4b9e483ab8c50f75f3bd3d48384e8e4f76",
+  "anchor": [
+    0,
+    0,
+    0
+  ],
+  "sphere_center": [
+    0,
+    0,
+    55
+  ],
+  "assembly_object_bounds_m": [
+    [
+      -60.0,
+      -60.0,
+      0.0
+    ],
+    [
+      60.0,
+      60.0,
+      103.0
+    ]
+  ],
+  "rings": {
+    "R01": {
+      "measured": {
+        "rmin_m": 44.2,
+        "rmax_m": 48.0,
+        "full_axial_width_m": 5.8,
+        "num_parts": 4
+      },
+      "sectors": 24,
+      "tilt_X_deg": 0,
+      "then_azimuth_Z_deg": 0
+    },
+    "R02": {
+      "measured": {
+        "rmin_m": 33.85,
+        "rmax_m": 36.5,
+        "full_axial_width_m": 3.25,
+        "num_parts": 3
+      },
+      "sectors": 18,
+      "tilt_X_deg": 25,
+      "then_azimuth_Z_deg": 48
+    },
+    "R03": {
+      "measured": {
+        "rmin_m": 22.95,
+        "rmax_m": 25.0,
+        "full_axial_width_m": 2.5,
+        "num_parts": 3
+      },
+      "sectors": 14,
+      "tilt_X_deg": -58,
+      "then_azimuth_Z_deg": -35
+    }
+  },
+  "outer_wheel_centers": [
+    [
+      -30.808,
+      0.0,
+      15.568
+    ],
+    [
+      -17.933,
+      0.0,
+      8.284
+    ],
+    [
+      30.808,
+      0.0,
+      15.568
+    ],
+    [
+      17.933,
+      0.0,
+      8.284
+    ]
+  ],
+  "rear_fork_screen": [
+    {
+      "leg": "R02-0",
+      "against": "R01",
+      "centreline_min_m": 30.152
+    },
+    {
+      "leg": "R02-0",
+      "against": "R02",
+      "centreline_min_m": 3.449
+    },
+    {
+      "leg": "R02-0",
+      "against": "R03",
+      "centreline_min_m": 36.906
+    },
+    {
+      "leg": "R02-1",
+      "against": "R01",
+      "centreline_min_m": 33.272
+    },
+    {
+      "leg": "R02-1",
+      "against": "R02",
+      "centreline_min_m": 3.449
+    },
+    {
+      "leg": "R02-1",
+      "against": "R03",
+      "centreline_min_m": 34.801
+    },
+    {
+      "leg": "R03-0",
+      "against": "R01",
+      "centreline_min_m": 19.932
+    },
+    {
+      "leg": "R03-0",
+      "against": "R02",
+      "centreline_min_m": 26.835
+    },
+    {
+      "leg": "R03-0",
+      "against": "R03",
+      "centreline_min_m": 2.68
+    },
+    {
+      "leg": "R03-1",
+      "against": "R01",
+      "centreline_min_m": 21.614
+    },
+    {
+      "leg": "R03-1",
+      "against": "R02",
+      "centreline_min_m": 24.547
+    },
+    {
+      "leg": "R03-1",
+      "against": "R03",
+      "centreline_min_m": 2.68
+    }
+  ],
+  "source_mesh_objects": 83,
+  "exploded_linked_parts": 8,
+  "views": {
+    "hero": {
+      "w": 1440,
+      "h": 960,
+      "projection": "PERSP",
+      "orthoscale_m": null,
+      "lens_mm": 39.79999923706055,
+      "camera_m": [
+        -75.0,
+        -232.0,
+        82.0
+      ]
+    },
+    "front": {
+      "w": 840,
+      "h": 840,
+      "projection": "ORTHO",
+      "orthoscale_m": 138.0,
+      "lens_mm": null,
+      "camera_m": [
+        0.0,
+        -250.0,
+        49.0
+      ]
+    },
+    "side": {
+      "w": 840,
+      "h": 840,
+      "projection": "ORTHO",
+      "orthoscale_m": 138.0,
+      "lens_mm": null,
+      "camera_m": [
+        250.0,
+        0.0,
+        49.0
+      ]
+    },
+    "top": {
+      "w": 840,
+      "h": 840,
+      "projection": "ORTHO",
+      "orthoscale_m": 138.0,
+      "lens_mm": null,
+      "camera_m": [
+        0.0,
+        0.0,
+        300.0
+      ]
+    },
+    "back": {
+      "w": 840,
+      "h": 840,
+      "projection": "ORTHO",
+      "orthoscale_m": 138.0,
+      "lens_mm": null,
+      "camera_m": [
+        0.0,
+        250.0,
+        49.0
+      ]
+    },
+    "joint": {
+      "w": 1000,
+      "h": 690,
+      "projection": "PERSP",
+      "orthoscale_m": null,
+      "lens_mm": 55.0,
+      "camera_m": [
+        38.2077,
+        -15.5,
+        21.6679
+      ]
+    },
+    "entry": {
+      "w": 1000,
+      "h": 690,
+      "projection": "PERSP",
+      "orthoscale_m": null,
+      "lens_mm": 52.0,
+      "camera_m": [
+        10.3,
+        -47.0,
+        7.7
+      ]
+    },
+    "exploded": {
+      "w": 1080,
+      "h": 750,
+      "projection": "ORTHO",
+      "orthoscale_m": 24.5,
+      "lens_mm": null,
+      "camera_m": [
+        15.5,
+        -10.7,
+        10.2
+      ]
+    },
+    "contact": {
+      "w": 880,
+      "h": 600,
+      "projection": "PERSP",
+      "orthoscale_m": null,
+      "lens_mm": 25.5,
+      "camera_m": [
+        31.1285,
+        -5.6526,
+        16.4659
+      ]
+    }
+  },
+  "contact_probe": {
+    "target_mesh": "B.E1 | front bearing cover",
+    "view": "contact.png",
+    "physical_central_ray_to_surface_m": 1.0,
+    "world_hit_m": [
+      31.018417,
+      -4.71,
+      16.150805
+    ]
+  },
+  "plate_anchors_uv": {
+    "wheel": [
+      0.5,
+      0.397558
+    ],
+    "axle": [
+      0.588613,
+      0.425387
+    ],
+    "front cheek": [
+      0.249603,
+      0.663354
+    ],
+    "front bearing cover": [
+      0.200041,
+      0.588364
+    ],
+    "front fasteners": [
+      0.150999,
+      0.598445
+    ],
+    "rear cheek": [
+      0.691788,
+      0.422687
+    ],
+    "rear cover": [
+      0.798951,
+      0.292783
+    ],
+    "rear fasteners": [
+      0.846313,
+      0.256374
+    ]
+  },
+  "ring_shell_pair_clearance_lower_bounds_m": {
+    "R01_vs_R02": 7.664,
+    "R02_vs_R03": 8.819
+  }
+}

@@ -1,0 +1,95 @@
+{
+  "scope": "A4 original design evidence, not runtime/approval",
+  "check": "PASS",
+  "blender": "5.3.1",
+  "projection": "Camera positions/width, identical hero/plot pose and resolution, source family presence, preverification no building, 10 PNG signatures and dimensions, 5 boards and SVG XML, external data paths checked from reopened file. Numeric checks alone do not certify appearance.",
+  "scene_objects": {
+    "01_EXTERIOR_verified": 458,
+    "02_SECTION_exploded_parts": 43,
+    "03_KNOWLEDGE_STUDIO_independent": 72,
+    "04_PLOT_collected_unverified": 73
+  },
+  "registered_material_count": 12,
+  "linked_libraries": 0,
+  "file_image_dependencies": 0,
+  "dimensions": {
+    "hero": [
+      1040,
+      680
+    ],
+    "front": [
+      800,
+      530
+    ],
+    "right": [
+      800,
+      530
+    ],
+    "rear": [
+      800,
+      530
+    ],
+    "top": [
+      800,
+      530
+    ],
+    "portal_near": [
+      940,
+      620
+    ],
+    "window_near": [
+      940,
+      620
+    ],
+    "parts": [
+      940,
+      620
+    ],
+    "knowledge": [
+      960,
+      620
+    ],
+    "pending": [
+      1040,
+      680
+    ]
+  },
+  "section_to_model_solids_checked": 13,
+  "bevelled_jamb_raycast_confirmed": true,
+  "camera_to_jamb_m": {
+    "portal_near": 4.007,
+    "window_near": 4.198
+  },
+  "jamb_surface_sample_m": {
+    "portal_near": [
+      -2.45,
+      -7.75,
+      3.06
+    ],
+    "window_near": [
+      9.48,
+      -7.51,
+      3.78
+    ]
+  },
+  "relative_file_sha256": {
+    "model/foldleaf-v01.blend": "abef3947d9e3e5e7a226b56d92965583ed8126f1749e203bf9569f2e97481c67",
+    "model/camera-register.json": "bc708a146aa7f5be74dbc4ceefada33a56a083d3857ef93f9fbdbedf80bcca2b",
+    "renders/front.png": "842bb547bccc1038a3bb186e621e533b5e22abc6aa083c00bf094686c5ed9f1c",
+    "renders/hero.png": "a54917ae0113973c04cca17ee77ef84522138038b7a5fce917bac6ae97b71215",
+    "renders/knowledge.png": "052384ae1cff561509897f2f7e13f359a44097520f0ecf4f6d11d903b26c0f48",
+    "renders/parts.png": "9d82d62e9604c54e8ebb2acb46d7d9bf36ddcbb273de3c62b8eff1468a314ec3",
+    "renders/pending.png": "9b3c46a09b27d09c085b22e54dc8c8d1f2986f4aff695fe710aee708b83de072",
+    "renders/portal_near.png": "eece7e697b390ee8848c077b500a6857e03726159b2c41b8db6dc871ca42eec2",
+    "renders/rear.png": "ee488c963058643826e03cb55c17a560eb322c64ef2a3794d55c597731d3b9b6",
+    "renders/right.png": "3c84b18c5514eecd9a61faa93ebb17a6cb29e5a2197fdc00c0d4741ed7cecec0",
+    "renders/top.png": "861b641f7dbb8e582ef4caf1f2aebec603c4e89c0672c233e18402a817f93d31",
+    "renders/window_near.png": "07a3c0059d47c2303915c541573ab54373e0a982e3633bd1c37059c911443eab",
+    "plates/01-form.png": "b70f24ec6b714fc26be7816e3613ac3e32ee46e7e998da369db00f730a906224",
+    "plates/02-orthographic.png": "833b2b04526369f5f7aac5f10ada1cc099fb0aae9c816c32c695b6d051a7491a",
+    "plates/03-assemblies.png": "e13bfa333230fd9f5f4acb62904463bc06dda24be325113978ef0af7bb91cf81",
+    "plates/04-sections.png": "cfa029a06ee64bff531d63b0e4d5e880343ee69a4b21d83d0d20c2e7709bb04f",
+    "plates/04-sections.svg": "50b63f5564498db382297f1e80194e6c9d85a75fb3f62b032c1a939a4c01b569",
+    "plates/05-spaces.png": "e0caec9dc8b7d844285d8f276d907716cbd4f65fba4d72da7375255778098040"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "S01-system": {
+    "labels": 39,
+    "canvas": [
+      1800,
+      1160
+    ],
+    "out_of_view": [],
+    "mode": "static SVG concept",
+    "network_dependencies": 0
+  },
+  "S02-site": {
+    "labels": 58,
+    "canvas": [
+      1920,
+      1360
+    ],
+    "out_of_view": [],
+    "mode": "static SVG concept",
+    "network_dependencies": 0
+  },
+  "browser": "159.0.8154.108"
+}
