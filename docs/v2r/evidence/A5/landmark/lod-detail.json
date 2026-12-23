@@ -1,0 +1,118 @@
+{
+  "scope": "only E1 front inspection geometry revised; photos, camera coordinates and the far authoring option kept",
+  "oldDistanceIdentity": "5196c56d7155d0a26eaf82b45eac03037d4c123c1ff02b9b219c64ea1c9d03ff",
+  "distanceOptionActualRebuiltGLB": "5196c56d7155d0a26eaf82b45eac03037d4c123c1ff02b9b219c64ea1c9d03ff",
+  "inspectionIdentity": "9ef4b25d42c9d16a037ae932186da6c0ccb2c5b0d172551aeb464862056b8ea3",
+  "allUnchangedMeshRecords": 38,
+  "unchangedDefinition": "material assignments, whole index buffers and every emitted mesh attribute byte are unchanged",
+  "changedMeshes": {
+    "LM.RT.E1.Front.Fasteners": {
+      "distanceTriangles": 3168,
+      "inspectionTriangles": 11600,
+      "added": 8432
+    },
+    "LM.RT.E1.Front.PerforatedFlange": {
+      "distanceTriangles": 1920,
+      "inspectionTriangles": 4800,
+      "added": 2880
+    },
+    "LM.RT.E1.Front.Seal": {
+      "distanceTriangles": 1296,
+      "inspectionTriangles": 5552,
+      "added": 4256
+    },
+    "LM.RT.E1.Front.SightGlass": {
+      "distanceTriangles": 172,
+      "inspectionTriangles": 508,
+      "added": 336
+    },
+    "LM.RT.E1.Front.SteelLabyrinth": {
+      "distanceTriangles": 4988,
+      "inspectionTriangles": 24956,
+      "added": 19968
+    },
+    "LM.RT.E1.Front.Washers": {
+      "distanceTriangles": 3840,
+      "inspectionTriangles": 11520,
+      "added": 7680
+    }
+  },
+  "totalAdditionalTriangles": 43552,
+  "roundEdges": {
+    "circularBoltHead": {
+      "outerRadiusM": 0.088,
+      "distanceSides": 18,
+      "inspectSides": 72,
+      "oldMaxChordSagMM": 1.33692,
+      "newMaxChordSagMM": 0.08376,
+      "oldApproxCenterSagPixelsAt1m": 1.121,
+      "newApproxCenterSagPixelsAt1m": 0.07
+    },
+    "washer": {
+      "outerRadiusM": 0.118,
+      "distanceSides": 32,
+      "inspectSides": 96,
+      "oldMaxChordSagMM": 0.5682,
+      "newMaxChordSagMM": 0.06318,
+      "oldApproxCenterSagPixelsAt1m": 0.477,
+      "newApproxCenterSagPixelsAt1m": 0.053
+    },
+    "mainSteelCover": {
+      "outerRadiusM": 0.837,
+      "distanceSides": 64,
+      "inspectSides": 192,
+      "oldMaxChordSagMM": 1.0082,
+      "newMaxChordSagMM": 0.11204,
+      "oldApproxCenterSagPixelsAt1m": 0.845,
+      "newApproxCenterSagPixelsAt1m": 0.094
+    },
+    "steelCoverSubProfile": {
+      "outerRadiusM": 0.764,
+      "distanceSides": 44,
+      "inspectSides": 128,
+      "oldMaxChordSagMM": 1.94658,
+      "newMaxChordSagMM": 0.2301,
+      "oldApproxCenterSagPixelsAt1m": 1.632,
+      "newApproxCenterSagPixelsAt1m": 0.193
+    }
+  },
+  "socketDrive": "six actual internal flat walls, not a circular indentation",
+  "quadrantUChannel": {
+    "centerDegreesXZ": [
+      15,
+      105,
+      195,
+      285
+    ],
+    "angularWidthRadians": 0.0056,
+    "axialTopLipSetbackMM": 0.85,
+    "axialRecessBedMM": 15.8,
+    "axialDeepestBodyMM": 27,
+    "radialBoundsM": [
+      0.776,
+      1.344
+    ],
+    "geometry": "four solid extruded U profiles placed only inside real quadrant openings, EPDM; never rendered as decals or a line on top of the bronze"
+  },
+  "coldProgramRebuild": {
+    "byteIdentical": false,
+    "deliveredGLB": "9ef4b25d42c9d16a037ae932186da6c0ccb2c5b0d172551aeb464862056b8ea3",
+    "independentProgramGLB": "e0bb59b7da80d54232ab72691d85a08e0404aeb0eca2896f27781abe739e3775",
+    "meshAttributeScalarsChecked": 1648428,
+    "geometryNormalsUVIndicesMaterialTexturesHierarchyCamerasIdentical": true,
+    "differingTangentScalars": [
+      {
+        "mesh": "LM.RT.E1.Front.Fasteners",
+        "primitive": 0,
+        "attribute": "TANGENT",
+        "vertexIndex": 4763,
+        "component": 1,
+        "published": -0.6546000242233276,
+        "rebuilt": -0.6545000076293945,
+        "maxAbsoluteDelta": 0.00010001659393310547,
+        "indexReferences": 6
+      }
+    ],
+    "maxTangentComponentDifference": 0.00010001659393310547
+  }
+}

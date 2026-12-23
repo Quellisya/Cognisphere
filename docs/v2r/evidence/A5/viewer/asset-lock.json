@@ -1,0 +1,14 @@
+{
+  "landmark.ai.core.ring-bay": {
+    "glbSHA256": "9ef4b25d42c9d16a037ae932186da6c0ccb2c5b0d172551aeb464862056b8ea3",
+    "cameraSHA256": "f9c7ab4b90bb84c4177b6d634677b1c2fde06baddaa31bc11d2a26a1285b4e60"
+  },
+  "generic.foldleaf.library.entry": {
+    "glbSHA256": "eeb43663b474580341a59b642ce5759cd02bc3e2e87b754c566379de453982a6",
+    "cameraSHA256": "a9f09a0339dc85149e3296f6320374338517f00d7bc6af826657338e243e9f01"
+  },
+  "matrix-research.identity": {
+    "glbSHA256": "f28d6058346454f9ce572e6e4b6678e5d814edbab5d96381f5f6a7ae6ee1834a",
+    "presetSHA256": "603806257670fe7e77d9d099bd0c933670e3de52112b75a7e57975ac37b9f513"
+  }
+}

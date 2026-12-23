@@ -1,0 +1,2969 @@
+{
+  "schema": "cognisphere.a5.source-runtime/1",
+  "sourceBranchBaseline": "974bdc1d03133f17378ab19717e7edb1be18a091",
+  "assetRevision": "0.1.0",
+  "interchangeTrial": "glTF 2.0 binary (GLB), embedded buffers/images; this trial is not an A6 engine choice",
+  "units": "metres; right handed Blender +Z, glTF +Y, (x,y,z) to (x,z,-y)",
+  "provenance": {
+    "rootLicense": "LICENSE",
+    "rootLicenseSHA256": "3ddf9be5c28fe27dad143a5dc76eea25222ad1dd68934a047064e56ed2fa40c5",
+    "ownership": "Project-created high/real-time meshes, original pixel generators, output textures, native Blender and derived A5 proofs. Third-party imagery: none. Three.js code has a separate MIT notice.",
+    "externalPublication": "F3 distribution review and G0 creative owner review not implied."
+  },
+  "samples": [
+    {
+      "id": "landmark.ai.core.ring-bay",
+      "semanticVersion": "0.1.0",
+      "parentId": "landmark.ai.core",
+      "source": {
+        "file": "landmark/meridian-junction-high.blend",
+        "sha256": "7414e533b0b1dc1a301f92662883aefbf0535bac4cf5d969341f2d86f36b8b08",
+        "bytes": 10238977,
+        "exporter": "landmark/export_runtime.py",
+        "exporterSha256": "05480fd51f26c522465f46045d90a68bd5d59c61dd70d86990b8d6e1a87d5803",
+        "selection": "/A5_LANDMARK_HIGH$",
+        "blender": "5.3.1",
+        "units": {
+          "system": "METRIC",
+          "scaleLength": 1.0
+        },
+        "meshInstancesInSelection": 44,
+        "distinctRawMeshDatablocks": 44,
+        "rawTriangleCount": 293320,
+        "evaluatedTriangleCount": 353640,
+        "rawVertexCount": 147982,
+        "evaluatedVertexCount": 178142,
+        "nonDestructiveModifiers": {
+          "BEVEL": 5
+        },
+        "meshBoundsBlenderM": {
+          "min": [
+            -60.0,
+            -60.0,
+            0.0
+          ],
+          "max": [
+            60.0,
+            60.0,
+            103.0
+          ]
+        },
+        "images": [
+          {
+            "name": "CSK_0_1_M02_basecolor",
+            "source": "FILE",
+            "declared": "//maps\\M02_basecolor.png",
+            "declaresAbsolutePath": false,
+            "packed": true,
+            "packedBytesSHA256": "1b88bec42412aeccb9dde1a1e74d1d1737b96250048dfadf2510298bd562a9d4",
+            "accessibleAtSource": false,
+            "colorspace": "sRGB",
+            "size": [
+              512,
+              512
+            ]
+          },
+          {
+            "name": "CSK_0_1_M02_normal",
+            "source": "FILE",
+            "declared": "//maps\\M02_normal.png",
+            "declaresAbsolutePath": false,
+            "packed": true,
+            "packedBytesSHA256": "a1ba4d5a2889018c8f2061ea0cfa4fb3bcd4683a6296ba646aabaa6ba897091f",
+            "accessibleAtSource": false,
+            "colorspace": "Non-Color",
+            "size": [
+              512,
+              512
+            ]
+          },
+          {
+            "name": "CSK_0_1_M02_orm",
+            "source": "FILE",
+            "declared": "//maps\\M02_orm.png",
+            "declaresAbsolutePath": false,
+            "packed": true,
+            "packedBytesSHA256": "b1a4fb65391a166e587420d335af3d03c3be77926b0c92a8c659375c951d5177",
+            "accessibleAtSource": false,
+            "colorspace": "Non-Color",
+            "size": [
+              512,
+              512
+            ]
+          },
+          {
+            "name": "CSK_0_1_M03_basecolor",
+            "source": "FILE",
+            "declared": "//maps\\M03_basecolor.png",
+            "declaresAbsolutePath": false,
+            "packed": true,
+            "packedBytesSHA256": "cd1823b3578f0922157b4ec13115a0c057510ee9b4716020ff37dc8f4cb2cd55",
+            "accessibleAtSource": false,
+            "colorspace": "sRGB",
+            "size": [
+              512,
+              512
+            ]
+          },
+          {
+            "name": "CSK_0_1_M03_normal",
+            "source": "FILE",
+            "declared": "//maps\\M03_normal.png",
+            "declaresAbsolutePath": false,
+            "packed": true,
+            "packedBytesSHA256": "558a725bf01d192964d819cc21fa32593a0d2a354cb2f94a719049f3a6edc9aa",
+            "accessibleAtSource": false,
+            "colorspace": "Non-Color",
+            "size": [
+              512,
+              512
+            ]
+          },
+          {
+            "name": "CSK_0_1_M03_orm",
+            "source": "FILE",
+            "declared": "//maps\\M03_orm.png",
+            "declaresAbsolutePath": false,
+            "packed": true,
+            "packedBytesSHA256": "4e42e4e94dbe79bdaf998a9b1e9e8b145e77792143027a18398b86760c6980fa",
+            "accessibleAtSource": false,
+            "colorspace": "Non-Color",
+            "size": [
+              512,
+              512
+            ]
+          },
+          {
+            "name": "CSK_0_1_M05_basecolor",
+            "source": "FILE",
+            "declared": "//maps\\M05_basecolor.png",
+            "declaresAbsolutePath": false,
+            "packed": true,
+            "packedBytesSHA256": "7823597395d4ca4a672be05dd8aaadd758c6120256fcca4d07f47c222b79e374",
+            "accessibleAtSource": false,
+            "colorspace": "sRGB",
+            "size": [
+              512,
+              512
+            ]
+          },
+          {
+            "name": "CSK_0_1_M05_normal",
+            "source": "FILE",
+            "declared": "//maps\\M05_normal.png",
+            "declaresAbsolutePath": false,
+            "packed": true,
+            "packedBytesSHA256": "0b3412c7f47f47ad71aa16c8c0a9e4a5600bd326b0021154d6edb24e0476fecf",
+            "accessibleAtSource": false,
+            "colorspace": "Non-Color",
+            "size": [
+              512,
+              512
+            ]
+          },
+          {
+            "name": "CSK_0_1_M05_orm",
+            "source": "FILE",
+            "declared": "//maps\\M05_orm.png",
+            "declaresAbsolutePath": false,
+            "packed": true,
+            "packedBytesSHA256": "133367056899c2ac1bf2ad0069321e9e4e9035c5099bcbfb95493378f43b9255",
+            "accessibleAtSource": false,
+            "colorspace": "Non-Color",
+            "size": [
+              512,
+              512
+            ]
+          },
+          {
+            "name": "CSK_0_1_M06_basecolor",
+            "source": "FILE",
+            "declared": "//maps\\M06_basecolor.png",
+            "declaresAbsolutePath": false,
+            "packed": true,
+            "packedBytesSHA256": "771d5fd4ebbf85677c36b558528b63b0862fc254f5994f00480370efc5c7a8f0",
+            "accessibleAtSource": false,
+            "colorspace": "sRGB",
+            "size": [
+              512,
+              512
+            ]
+          },
+          {
+            "name": "CSK_0_1_M06_contact_basecolor",
+            "source": "FILE",
+            "declared": "//variants\\M06_contact_basecolor.png",
+            "declaresAbsolutePath": false,
+            "packed": true,
+            "packedBytesSHA256": "b4aa4b3408db85d3d00c78313af083d1f2fbd7921119c4328ed67f1bd462eee1",
+            "accessibleAtSource": false,
+            "colorspace": "sRGB",
+            "size": [
+              512,
+              512
+            ]
+          },
+          {
+            "name": "CSK_0_1_M06_contact_normal",
+            "source": "FILE",
+            "declared": "//variants\\M06_contact_normal.png",
+            "declaresAbsolutePath": false,
+            "packed": true,
+            "packedBytesSHA256": "15790f267fae92abe3594ad366f3eb2c73a89e295086ca851c87f4790ecbdb6a",
+            "accessibleAtSource": false,
+            "colorspace": "Non-Color",
+            "size": [
+              512,
+              512
+            ]
+          },
+          {
+            "name": "CSK_0_1_M06_contact_orm",
+            "source": "FILE",
+            "declared": "//variants\\M06_contact_orm.png",
+            "declaresAbsolutePath": false,
+            "packed": true,
+            "packedBytesSHA256": "afe8418520da575e064a3d299acc8d9c25b4b8e37348f54037cd21b1c0dbecd6",
+            "accessibleAtSource": false,
+            "colorspace": "Non-Color",
+            "size": [
+              512,
+              512
+            ]
+          },
+          {
+            "name": "CSK_0_1_M06_normal",
+            "source": "FILE",
+            "declared": "//maps\\M06_normal.png",
+            "declaresAbsolutePath": false,
+            "packed": true,
+            "packedBytesSHA256": "8a61464031a4e2e511d4fffe5dbb9780860469fa0e9e50bfe6b3b19b6d9ed1cf",
+            "accessibleAtSource": false,
+            "colorspace": "Non-Color",
+            "size": [
+              512,
+              512
+            ]
+          },
+          {
+            "name": "CSK_0_1_M06_orm",
+            "source": "FILE",
+            "declared": "//maps\\M06_orm.png",
+            "declaresAbsolutePath": false,
+            "packed": true,
+            "packedBytesSHA256": "7679789faf8702e38d7182fc03213f02e8a066d2fefbbaac13e560ca44c7383d",
+            "accessibleAtSource": false,
+            "colorspace": "Non-Color",
+            "size": [
+              512,
+              512
+            ]
+          },
+          {
+            "name": "CSK_0_1_M07_basecolor",
+            "source": "FILE",
+            "declared": "//maps\\M07_basecolor.png",
+            "declaresAbsolutePath": false,
+            "packed": true,
+            "packedBytesSHA256": "b05a33fdf617548b298165eb91e69b67ebbde47da528c89d4798e43489bfd298",
+            "accessibleAtSource": false,
+            "colorspace": "sRGB",
+            "size": [
+              512,
+              512
+            ]
+          },
+          {
+            "name": "CSK_0_1_M07_normal",
+            "source": "FILE",
+            "declared": "//maps\\M07_normal.png",
+            "declaresAbsolutePath": false,
+            "packed": true,
+            "packedBytesSHA256": "19de2128a5c564a789566e1ce62f3dc47c0d163f454fa079d39d0501a7da4338",
+            "accessibleAtSource": false,
+            "colorspace": "Non-Color",
+            "size": [
+              512,
+              512
+            ]
+          },
+          {
+            "name": "CSK_0_1_M07_orm",
+            "source": "FILE",
+            "declared": "//maps\\M07_orm.png",
+            "declaresAbsolutePath": false,
+            "packed": true,
+            "packedBytesSHA256": "4bf54f2380b1571390784d792c633ef14b29ad6c3099d3a8a22dde1f0b65a6a9",
+            "accessibleAtSource": false,
+            "colorspace": "Non-Color",
+            "size": [
+              512,
+              512
+            ]
+          },
+          {
+            "name": "CSK_0_1_M08_basecolor",
+            "source": "FILE",
+            "declared": "//maps\\M08_basecolor.png",
+            "declaresAbsolutePath": false,
+            "packed": true,
+            "packedBytesSHA256": "4ac28b3aac45f9bb4aaa0fffaea486d099b20605a8b1c37ad9c78f511f4464f8",
+            "accessibleAtSource": false,
+            "colorspace": "sRGB",
+            "size": [
+              512,
+              512
+            ]
+          },
+          {
+            "name": "CSK_0_1_M08_normal",
+            "source": "FILE",
+            "declared": "//maps\\M08_normal.png",
+            "declaresAbsolutePath": false,
+            "packed": true,
+            "packedBytesSHA256": "bf6fd77e4cdd9ccfeed1e78f73851f5a7d61c9035571d8d056d878aa4c2dc29d",
+            "accessibleAtSource": false,
+            "colorspace": "Non-Color",
+            "size": [
+              512,
+              512
+            ]
+          },
+          {
+            "name": "CSK_0_1_M08_orm",
+            "source": "FILE",
+            "declared": "//maps\\M08_orm.png",
+            "declaresAbsolutePath": false,
+            "packed": true,
+            "packedBytesSHA256": "0b07c916b347ef493fc0839643a97e74fb6c9db38e19f279b27437777e39f4f6",
+            "accessibleAtSource": false,
+            "colorspace": "Non-Color",
+            "size": [
+              512,
+              512
+            ]
+          },
+          {
+            "name": "CSK_0_1_M09_basecolor",
+            "source": "FILE",
+            "declared": "//maps\\M09_basecolor.png",
+            "declaresAbsolutePath": false,
+            "packed": true,
+            "packedBytesSHA256": "190199c488411dbc933845f190adc4b7595ab4c45538de9bc0121492ba08cc2b",
+            "accessibleAtSource": false,
+            "colorspace": "sRGB",
+            "size": [
+              512,
+              512
+            ]
+          },
+          {
+            "name": "CSK_0_1_M09_normal",
+            "source": "FILE",
+            "declared": "//maps\\M09_normal.png",
+            "declaresAbsolutePath": false,
+            "packed": true,
+            "packedBytesSHA256": "9992a7a7b2176f1a676f4744486c8891d784a16e487052c8ec986f18a2529525",
+            "accessibleAtSource": false,
+            "colorspace": "Non-Color",
+            "size": [
+              512,
+              512
+            ]
+          },
+          {
+            "name": "CSK_0_1_M09_orm",
+            "source": "FILE",
+            "declared": "//maps\\M09_orm.png",
+            "declaresAbsolutePath": false,
+            "packed": true,
+            "packedBytesSHA256": "f8d14a151591ec25ab40b2dc07f7044e339a8481a783b9c38978b669a70c75a4",
+            "accessibleAtSource": false,
+            "colorspace": "Non-Color",
+            "size": [
+              512,
+              512
+            ]
+          },
+          {
+            "name": "CSK_0_1_M10_basecolor",
+            "source": "FILE",
+            "declared": "//maps\\M10_basecolor.png",
+            "declaresAbsolutePath": false,
+            "packed": true,
+            "packedBytesSHA256": "f01608b4638c10ca749807a491bfc883758b858fc641212b262a19f8e6f2985b",
+            "accessibleAtSource": false,
+            "colorspace": "sRGB",
+            "size": [
+              512,
+              512
+            ]
+          },
+          {
+            "name": "CSK_0_1_M10_normal",
+            "source": "FILE",
+            "declared": "//maps\\M10_normal.png",
+            "declaresAbsolutePath": false,
+            "packed": true,
+            "packedBytesSHA256": "6fe4490917b197b7b5833e90829fb7e8b642dc97d78efd38b246e060c8831d52",
+            "accessibleAtSource": false,
+            "colorspace": "Non-Color",
+            "size": [
+              512,
+              512
+            ]
+          },
+          {
+            "name": "CSK_0_1_M10_orm",
+            "source": "FILE",
+            "declared": "//maps\\M10_orm.png",
+            "declaresAbsolutePath": false,
+            "packed": true,
+            "packedBytesSHA256": "6ebac2dedb5bdd0a2f0bf06a25677fd068fe70d530fe7ad32765bfb713b93b1d",
+            "accessibleAtSource": false,
+            "colorspace": "Non-Color",
+            "size": [
+              512,
+              512
+            ]
+          }
+        ],
+        "linkedLibraries": []
+      },
+      "runtime": {
+        "file": "landmark/landmark-junction.glb",
+        "bytes": 10112236,
+        "sha256": "9ef4b25d42c9d16a037ae932186da6c0ccb2c5b0d172551aeb464862056b8ea3",
+        "decodedSceneSha256": "ea1e31543fbb055b2d76629eb3552ecbde01eb2c50d56c1bb2996275348acf2a",
+        "generator": "Khronos glTF Blender I/O v5.3.43",
+        "glTFVersion": "2.0",
+        "extensionsUsed": [
+          "KHR_materials_transmission",
+          "KHR_materials_ior"
+        ],
+        "activeNodes": 70,
+        "meshInstances": 44,
+        "uniqueMeshCount": 44,
+        "primitivesUniqueMeshSum": 109,
+        "uniqueMeshTriangles": 139608,
+        "drawnInstanceTriangles": 139608,
+        "drawnVertexAttributeRows": 137369,
+        "activeMeshBoundsGLTFm": {
+          "min": [
+            -60.0,
+            0.0,
+            -60.0
+          ],
+          "max": [
+            60.0,
+            103.0,
+            60.0
+          ]
+        },
+        "materialsDefined": 14,
+        "materialsBoundByGeometry": 14,
+        "materials": [
+          {
+            "name": "LM_M04_BeadBlastedPearl",
+            "baseColorFactor": [
+              0.423267662525177,
+              0.5028864741325378,
+              0.48514994978904724,
+              1
+            ],
+            "metallicFactor": 0.6299999952316284,
+            "roughnessFactor": 0.3400000035762787,
+            "emissiveFactor": [
+              0,
+              0,
+              0
+            ],
+            "alphaMode": "OPAQUE",
+            "doubleSided": true,
+            "textureImages": {},
+            "extensions": []
+          },
+          {
+            "name": "CSK_M06",
+            "baseColorFactor": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "metallicFactor": 1,
+            "roughnessFactor": 1,
+            "emissiveFactor": [
+              0,
+              0,
+              0
+            ],
+            "alphaMode": "OPAQUE",
+            "doubleSided": true,
+            "textureImages": {
+              "baseColor": "CSK_0_1_M06_basecolor",
+              "metallicRoughness": "CSK_0_1_M06_orm",
+              "occlusion": "CSK_0_1_M06_orm",
+              "normal": "CSK_0_1_M06_normal"
+            },
+            "extensions": []
+          },
+          {
+            "name": "CSK_M07",
+            "baseColorFactor": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "metallicFactor": 1,
+            "roughnessFactor": 1,
+            "emissiveFactor": [
+              0,
+              0,
+              0
+            ],
+            "alphaMode": "OPAQUE",
+            "doubleSided": true,
+            "textureImages": {
+              "baseColor": "CSK_0_1_M07_basecolor",
+              "metallicRoughness": "CSK_0_1_M07_orm",
+              "occlusion": "CSK_0_1_M07_orm",
+              "normal": "CSK_0_1_M07_normal"
+            },
+            "extensions": []
+          },
+          {
+            "name": "CSK_M05",
+            "baseColorFactor": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "metallicFactor": 1,
+            "roughnessFactor": 1,
+            "emissiveFactor": [
+              0,
+              0,
+              0
+            ],
+            "alphaMode": "OPAQUE",
+            "doubleSided": true,
+            "textureImages": {
+              "baseColor": "CSK_0_1_M05_basecolor",
+              "metallicRoughness": "CSK_0_1_M05_orm",
+              "occlusion": "CSK_0_1_M05_orm",
+              "normal": "CSK_0_1_M05_normal"
+            },
+            "extensions": []
+          },
+          {
+            "name": "LM_SplitLabyrinth_EPDM",
+            "baseColorFactor": [
+              0.017641954123973846,
+              0.02955683507025242,
+              0.03433980792760849,
+              1
+            ],
+            "metallicFactor": 0.019999999552965164,
+            "roughnessFactor": 0.6100000143051147,
+            "emissiveFactor": [
+              0,
+              0,
+              0
+            ],
+            "alphaMode": "OPAQUE",
+            "doubleSided": true,
+            "textureImages": {},
+            "extensions": []
+          },
+          {
+            "name": "LM_PaleEnamel_Inlay",
+            "baseColorFactor": [
+              0.672443151473999,
+              0.7083757519721985,
+              0.5972017645835876,
+              1
+            ],
+            "metallicFactor": 0.11999999731779099,
+            "roughnessFactor": 0.33000001311302185,
+            "emissiveFactor": [
+              0,
+              0,
+              0
+            ],
+            "alphaMode": "OPAQUE",
+            "doubleSided": true,
+            "textureImages": {},
+            "extensions": []
+          },
+          {
+            "name": "LM_MutedInspectionWitness",
+            "baseColorFactor": [
+              0.4507857859134674,
+              0.20863686501979828,
+              0.06847816705703735,
+              1
+            ],
+            "metallicFactor": 0.029999999329447746,
+            "roughnessFactor": 0.41999998688697815,
+            "emissiveFactor": [
+              0,
+              0,
+              0
+            ],
+            "alphaMode": "OPAQUE",
+            "doubleSided": true,
+            "textureImages": {},
+            "extensions": []
+          },
+          {
+            "name": "CSK_M10_marker",
+            "baseColorFactor": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "metallicFactor": 1,
+            "roughnessFactor": 1,
+            "emissiveFactor": [
+              0.25649779862156663,
+              0.13523574114782555,
+              0.04152948425330649
+            ],
+            "alphaMode": "OPAQUE",
+            "doubleSided": true,
+            "textureImages": {
+              "baseColor": "CSK_0_1_M10_basecolor",
+              "metallicRoughness": "CSK_0_1_M10_orm",
+              "occlusion": "CSK_0_1_M10_orm",
+              "normal": "CSK_0_1_M10_normal"
+            },
+            "extensions": []
+          },
+          {
+            "name": "LM_A5_SingleContactCoupon",
+            "baseColorFactor": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "metallicFactor": 1,
+            "roughnessFactor": 1,
+            "emissiveFactor": [
+              0,
+              0,
+              0
+            ],
+            "alphaMode": "OPAQUE",
+            "doubleSided": true,
+            "textureImages": {
+              "baseColor": "CSK_0_1_M06_contact_basecolor",
+              "metallicRoughness": "CSK_0_1_M06_contact_orm",
+              "occlusion": "CSK_0_1_M06_contact_orm",
+              "normal": "CSK_0_1_M06_contact_normal"
+            },
+            "extensions": []
+          },
+          {
+            "name": "LM_M08_DiagnosticLens",
+            "baseColorFactor": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "metallicFactor": 1,
+            "roughnessFactor": 1,
+            "emissiveFactor": [
+              0,
+              0,
+              0
+            ],
+            "alphaMode": "OPAQUE",
+            "doubleSided": true,
+            "textureImages": {
+              "baseColor": "CSK_0_1_M08_basecolor",
+              "metallicRoughness": "CSK_0_1_M08_orm",
+              "occlusion": "CSK_0_1_M08_orm",
+              "normal": "CSK_0_1_M08_normal"
+            },
+            "extensions": [
+              "KHR_materials_ior",
+              "KHR_materials_transmission"
+            ]
+          },
+          {
+            "name": "CSK_M02",
+            "baseColorFactor": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "metallicFactor": 1,
+            "roughnessFactor": 1,
+            "emissiveFactor": [
+              0,
+              0,
+              0
+            ],
+            "alphaMode": "OPAQUE",
+            "doubleSided": true,
+            "textureImages": {
+              "baseColor": "CSK_0_1_M02_basecolor",
+              "metallicRoughness": "CSK_0_1_M02_orm",
+              "occlusion": "CSK_0_1_M02_orm",
+              "normal": "CSK_0_1_M02_normal"
+            },
+            "extensions": []
+          },
+          {
+            "name": "CSK_M03",
+            "baseColorFactor": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "metallicFactor": 1,
+            "roughnessFactor": 1,
+            "emissiveFactor": [
+              0,
+              0,
+              0
+            ],
+            "alphaMode": "OPAQUE",
+            "doubleSided": true,
+            "textureImages": {
+              "baseColor": "CSK_0_1_M03_basecolor",
+              "metallicRoughness": "CSK_0_1_M03_orm",
+              "occlusion": "CSK_0_1_M03_orm",
+              "normal": "CSK_0_1_M03_normal"
+            },
+            "extensions": []
+          },
+          {
+            "name": "CSK_M08",
+            "baseColorFactor": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "metallicFactor": 1,
+            "roughnessFactor": 1,
+            "emissiveFactor": [
+              0,
+              0,
+              0
+            ],
+            "alphaMode": "OPAQUE",
+            "doubleSided": true,
+            "textureImages": {
+              "baseColor": "CSK_0_1_M08_basecolor",
+              "metallicRoughness": "CSK_0_1_M08_orm",
+              "occlusion": "CSK_0_1_M08_orm",
+              "normal": "CSK_0_1_M08_normal"
+            },
+            "extensions": []
+          },
+          {
+            "name": "CSK_M09",
+            "baseColorFactor": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "metallicFactor": 1,
+            "roughnessFactor": 1,
+            "emissiveFactor": [
+              0,
+              0,
+              0
+            ],
+            "alphaMode": "OPAQUE",
+            "doubleSided": true,
+            "textureImages": {
+              "baseColor": "CSK_0_1_M09_basecolor",
+              "metallicRoughness": "CSK_0_1_M09_orm",
+              "occlusion": "CSK_0_1_M09_orm",
+              "normal": "CSK_0_1_M09_normal"
+            },
+            "extensions": []
+          }
+        ],
+        "semanticEmptyNodes": [
+          {
+            "name": "LM.RT.Asset",
+            "worldGLTFm": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "extras": {
+              "asset_id": "landmark.ai.core.ring-bay",
+              "parent_asset_id": "landmark.ai.core",
+              "asset_version": "0.1.0",
+              "axis_blender": "Z-up metres; south is -Y",
+              "phase": "A5 production sample; not G0"
+            }
+          },
+          {
+            "name": "LM.RT.Anchor.energy",
+            "worldGLTFm": [
+              6.1238279,
+              58.6183395,
+              14.4268351
+            ],
+            "extras": {
+              "stable_id": "landmark.ai.core.ring-bay.anchor.energy",
+              "role": "local diagnostic port, not universe cognitive core"
+            }
+          },
+          {
+            "name": "LM.RT.Anchor.focus",
+            "worldGLTFm": [
+              30.5023232,
+              16.4460869,
+              4.4899998
+            ],
+            "extras": {
+              "stable_id": "landmark.ai.core.ring-bay.anchor.focus",
+              "role": "mechanical detail, not a knowledge object"
+            }
+          },
+          {
+            "name": "LM.RT.Anchor.pick",
+            "worldGLTFm": [
+              30.807703,
+              15.5679398,
+              0.0
+            ],
+            "extras": {
+              "stable_id": "landmark.ai.core.ring-bay.anchor.pick",
+              "role": "select same landmark identity"
+            }
+          },
+          {
+            "name": "LM.RT.Anchor.plinth",
+            "worldGLTFm": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "extras": {
+              "stable_id": "landmark.ai.core.ring-bay.anchor.plinth",
+              "role": "mount plane; geometric zero"
+            }
+          },
+          {
+            "name": "LM.RT.Anchor.return",
+            "worldGLTFm": [
+              -70.0,
+              70.0,
+              190.0
+            ],
+            "extras": {
+              "stable_id": "landmark.ai.core.ring-bay.anchor.return",
+              "role": "spatial overview return hint"
+            }
+          },
+          {
+            "name": "LM.RT.Bearing.E1",
+            "worldGLTFm": [
+              30.807703,
+              15.5679398,
+              0.0
+            ],
+            "extras": {
+              "stable_id": "landmark.ai.core.bearing.E1",
+              "mounting": "fixed fork, roller spins local Y"
+            }
+          },
+          {
+            "name": "LM.RT.E1.drum.axis",
+            "worldGLTFm": [
+              30.807703,
+              15.5679398,
+              0.0
+            ],
+            "extras": {
+              "module_id": "landmark.ai.core.ring-bay.roller",
+              "motion": "revolve_local_Y",
+              "units": "m"
+            }
+          },
+          {
+            "name": "LM.RT.Bearing.E2",
+            "worldGLTFm": [
+              17.9327316,
+              8.2836342,
+              0.0
+            ],
+            "extras": {
+              "stable_id": "landmark.ai.core.bearing.E2",
+              "mounting": "fixed fork, roller spins local Y"
+            }
+          },
+          {
+            "name": "LM.RT.Bearing.W1",
+            "worldGLTFm": [
+              -30.807703,
+              15.5679398,
+              0.0
+            ],
+            "extras": {
+              "stable_id": "landmark.ai.core.bearing.W1",
+              "mounting": "fixed fork, roller spins local Y"
+            }
+          },
+          {
+            "name": "LM.RT.Bearing.W2",
+            "worldGLTFm": [
+              -17.9327316,
+              8.2836342,
+              0.0
+            ],
+            "extras": {
+              "stable_id": "landmark.ai.core.bearing.W2",
+              "mounting": "fixed fork, roller spins local Y"
+            }
+          },
+          {
+            "name": "LM.RT.camera.core-port",
+            "worldGLTFm": [
+              7.5631046,
+              59.5329399,
+              16.8673096
+            ],
+            "extras": {
+              "preset_id": "core-port"
+            }
+          },
+          {
+            "name": "LM.RT.camera.ring-splice",
+            "worldGLTFm": [
+              28.7193966,
+              19.7040329,
+              4.9881907
+            ],
+            "extras": {
+              "preset_id": "ring-splice"
+            }
+          },
+          {
+            "name": "LM.RT.camera.v08-front",
+            "worldGLTFm": [
+              30.4550915,
+              16.3863449,
+              5.4759998
+            ],
+            "extras": {
+              "preset_id": "v08-front"
+            }
+          },
+          {
+            "name": "LM.RT.camera.v08-oblique",
+            "worldGLTFm": [
+              30.6910496,
+              16.9013424,
+              5.3019476
+            ],
+            "extras": {
+              "preset_id": "v08-oblique"
+            }
+          },
+          {
+            "name": "LM.RT.Core.Frame",
+            "worldGLTFm": [
+              0.0,
+              55.0,
+              0.0
+            ],
+            "extras": {
+              "asset_id": "landmark.ai.core.floating-shell",
+              "radius_m": 16.0,
+              "anchoring": "independent suspended local sphere, no through rod"
+            }
+          },
+          {
+            "name": "LM.RT.Core.Optic",
+            "worldGLTFm": [
+              6.1238279,
+              58.6183395,
+              14.4268351
+            ],
+            "extras": {
+              "asset_id": "landmark.ai.core.diagnostic-aperture"
+            }
+          },
+          {
+            "name": "LM.RT.R01.plane",
+            "worldGLTFm": [
+              0.0,
+              55.0,
+              0.0
+            ],
+            "extras": {
+              "asset_id": "landmark.ai.core.R01",
+              "outer_diameter_m": 96.0,
+              "local_spin_axis": "+Y"
+            }
+          },
+          {
+            "name": "LM.RT.R01.rotor",
+            "worldGLTFm": [
+              0.0,
+              55.0,
+              0.0
+            ],
+            "extras": {
+              "motion": "rotation local Y",
+              "radial_width_m": 3.8,
+              "axial_width_m": 5.8
+            }
+          },
+          {
+            "name": "LM.RT.R01.Bay20",
+            "worldGLTFm": [
+              0.0,
+              55.0,
+              0.0
+            ],
+            "extras": {
+              "asset_id": "landmark.ai.core.ring-bay",
+              "segment": "300..315deg XZ",
+              "connect_type": "circumferential bay",
+              "forward": "increasing theta about XZ"
+            }
+          },
+          {
+            "name": "LM.RT.Anchor.Join.A",
+            "worldGLTFm": [
+              23.0499992,
+              15.0762291,
+              0.0
+            ],
+            "extras": {
+              "stable_id": "landmark.ai.core.ring-bay.join.A",
+              "intended_adjacent": "R01 neighbouring segment",
+              "rail_radial_width_m": 3.8
+            }
+          },
+          {
+            "name": "LM.RT.Anchor.Join.B",
+            "worldGLTFm": [
+              32.5976219,
+              22.4023781,
+              0.0
+            ],
+            "extras": {
+              "stable_id": "landmark.ai.core.ring-bay.join.B",
+              "intended_adjacent": "R01 neighbouring segment",
+              "rail_radial_width_m": 3.8
+            }
+          },
+          {
+            "name": "LM.RT.R02.plane",
+            "worldGLTFm": [
+              0.0,
+              55.0,
+              0.0
+            ],
+            "extras": {
+              "asset_id": "landmark.ai.core.R02",
+              "outer_diameter_m": 73.0,
+              "local_spin_axis": "+Y"
+            }
+          },
+          {
+            "name": "LM.RT.R02.rotor",
+            "worldGLTFm": [
+              -2.4e-06,
+              54.9999931,
+              -2.2e-06
+            ],
+            "extras": {
+              "motion": "rotation local Y",
+              "radial_width_m": 2.65,
+              "axial_width_m": 3.25
+            }
+          },
+          {
+            "name": "LM.RT.R03.plane",
+            "worldGLTFm": [
+              0.0,
+              55.0,
+              0.0
+            ],
+            "extras": {
+              "asset_id": "landmark.ai.core.R03",
+              "outer_diameter_m": 50.0,
+              "local_spin_axis": "+Y"
+            }
+          },
+          {
+            "name": "LM.RT.R03.rotor",
+            "worldGLTFm": [
+              0.0,
+              55.0,
+              0.0
+            ],
+            "extras": {
+              "motion": "rotation local Y",
+              "radial_width_m": 2.05,
+              "axial_width_m": 2.5
+            }
+          }
+        ],
+        "animations": 0,
+        "embeddedImages": [
+          {
+            "name": "CSK_0_1_M06_normal",
+            "mime": "image/png",
+            "size": [
+              512,
+              512
+            ],
+            "channels": "RGB",
+            "payloadBytes": 84737,
+            "sha256": "8a61464031a4e2e511d4fffe5dbb9780860469fa0e9e50bfe6b3b19b6d9ed1cf",
+            "decodedRgbaSha256": "97d3de9d84b9a41e3ed1f6a59d9bf95efb1cc644bdee0c550a450b23c9435708",
+            "originalPixelMatches": [
+              {
+                "projectOriginal": "materials/maps/M06_normal.png",
+                "proof": "identical compressed bytes"
+              }
+            ]
+          },
+          {
+            "name": "CSK_0_1_M06_orm",
+            "mime": "image/png",
+            "size": [
+              512,
+              512
+            ],
+            "channels": "RGB",
+            "payloadBytes": 86748,
+            "sha256": "7679789faf8702e38d7182fc03213f02e8a066d2fefbbaac13e560ca44c7383d",
+            "decodedRgbaSha256": "5a2854212bc992a9605586878423bdab66e21520b514e0104a13fabcf31caaa7",
+            "originalPixelMatches": [
+              {
+                "projectOriginal": "materials/maps/M06_orm.png",
+                "proof": "identical compressed bytes"
+              }
+            ]
+          },
+          {
+            "name": "CSK_0_1_M06_basecolor",
+            "mime": "image/png",
+            "size": [
+              512,
+              512
+            ],
+            "channels": "RGB",
+            "payloadBytes": 35820,
+            "sha256": "771d5fd4ebbf85677c36b558528b63b0862fc254f5994f00480370efc5c7a8f0",
+            "decodedRgbaSha256": "ad836d675bcb12452cb79e862fe5cb481e7991c37e993d5dfdfec334429830f1",
+            "originalPixelMatches": [
+              {
+                "projectOriginal": "materials/maps/M06_basecolor.png",
+                "proof": "identical compressed bytes"
+              }
+            ]
+          },
+          {
+            "name": "CSK_0_1_M07_normal",
+            "mime": "image/png",
+            "size": [
+              512,
+              512
+            ],
+            "channels": "RGB",
+            "payloadBytes": 86150,
+            "sha256": "19de2128a5c564a789566e1ce62f3dc47c0d163f454fa079d39d0501a7da4338",
+            "decodedRgbaSha256": "cbb4620e8ab4e593feb45bfd17323c81fb45fc37afad2cf5e85474b29852a8e1",
+            "originalPixelMatches": [
+              {
+                "projectOriginal": "materials/maps/M07_normal.png",
+                "proof": "identical compressed bytes"
+              }
+            ]
+          },
+          {
+            "name": "CSK_0_1_M07_orm",
+            "mime": "image/png",
+            "size": [
+              512,
+              512
+            ],
+            "channels": "RGB",
+            "payloadBytes": 84864,
+            "sha256": "4bf54f2380b1571390784d792c633ef14b29ad6c3099d3a8a22dde1f0b65a6a9",
+            "decodedRgbaSha256": "0ee618f8b594c4617713d4c380e287dcb0d3c14fa2f4239cc35aa193145abf64",
+            "originalPixelMatches": [
+              {
+                "projectOriginal": "materials/maps/M07_orm.png",
+                "proof": "identical compressed bytes"
+              }
+            ]
+          },
+          {
+            "name": "CSK_0_1_M07_basecolor",
+            "mime": "image/png",
+            "size": [
+              512,
+              512
+            ],
+            "channels": "RGB",
+            "payloadBytes": 42009,
+            "sha256": "b05a33fdf617548b298165eb91e69b67ebbde47da528c89d4798e43489bfd298",
+            "decodedRgbaSha256": "1f3a3e61b4c8cce55826c1ccdb57cc1c5002af039a9634d257d18938fffdca57",
+            "originalPixelMatches": [
+              {
+                "projectOriginal": "materials/maps/M07_basecolor.png",
+                "proof": "identical compressed bytes"
+              }
+            ]
+          },
+          {
+            "name": "CSK_0_1_M05_normal",
+            "mime": "image/png",
+            "size": [
+              512,
+              512
+            ],
+            "channels": "RGB",
+            "payloadBytes": 192319,
+            "sha256": "0b3412c7f47f47ad71aa16c8c0a9e4a5600bd326b0021154d6edb24e0476fecf",
+            "decodedRgbaSha256": "f384d89da514b2e949b2685a975411373e40dd9f1c842246abc0b24adbaafbf9",
+            "originalPixelMatches": [
+              {
+                "projectOriginal": "materials/maps/M05_normal.png",
+                "proof": "identical compressed bytes"
+              }
+            ]
+          },
+          {
+            "name": "CSK_0_1_M05_orm",
+            "mime": "image/png",
+            "size": [
+              512,
+              512
+            ],
+            "channels": "RGB",
+            "payloadBytes": 168710,
+            "sha256": "133367056899c2ac1bf2ad0069321e9e4e9035c5099bcbfb95493378f43b9255",
+            "decodedRgbaSha256": "47206e7e500fa8576a1c1eaa3e33299712dcc0d9aaa9cc036a35593b9d94fcc5",
+            "originalPixelMatches": [
+              {
+                "projectOriginal": "materials/maps/M05_orm.png",
+                "proof": "identical compressed bytes"
+              }
+            ]
+          },
+          {
+            "name": "CSK_0_1_M05_basecolor",
+            "mime": "image/png",
+            "size": [
+              512,
+              512
+            ],
+            "channels": "RGB",
+            "payloadBytes": 35652,
+            "sha256": "7823597395d4ca4a672be05dd8aaadd758c6120256fcca4d07f47c222b79e374",
+            "decodedRgbaSha256": "811cf45b4171f348497ec51c768ad1d0d34c319f70ad4067dabf186d182e7b57",
+            "originalPixelMatches": [
+              {
+                "projectOriginal": "materials/maps/M05_basecolor.png",
+                "proof": "identical compressed bytes"
+              }
+            ]
+          },
+          {
+            "name": "CSK_0_1_M10_normal",
+            "mime": "image/png",
+            "size": [
+              512,
+              512
+            ],
+            "channels": "RGB",
+            "payloadBytes": 45771,
+            "sha256": "6fe4490917b197b7b5833e90829fb7e8b642dc97d78efd38b246e060c8831d52",
+            "decodedRgbaSha256": "5d10db1f0ad4b380a5e5b2ad3c2a0f51f41b517d85cc4a4bac1e9cbf2df262ff",
+            "originalPixelMatches": [
+              {
+                "projectOriginal": "materials/maps/M10_normal.png",
+                "proof": "identical compressed bytes"
+              }
+            ]
+          },
+          {
+            "name": "CSK_0_1_M10_orm",
+            "mime": "image/png",
+            "size": [
+              512,
+              512
+            ],
+            "channels": "RGB",
+            "payloadBytes": 49334,
+            "sha256": "6ebac2dedb5bdd0a2f0bf06a25677fd068fe70d530fe7ad32765bfb713b93b1d",
+            "decodedRgbaSha256": "8e1e1e7d39a27a9f64f77de7906c87c3910ee489c55840780b8b0a88516f728a",
+            "originalPixelMatches": [
+              {
+                "projectOriginal": "materials/maps/M10_orm.png",
+                "proof": "identical compressed bytes"
+              }
+            ]
+          },
+          {
+            "name": "CSK_0_1_M10_basecolor",
+            "mime": "image/png",
+            "size": [
+              512,
+              512
+            ],
+            "channels": "RGB",
+            "payloadBytes": 33220,
+            "sha256": "f01608b4638c10ca749807a491bfc883758b858fc641212b262a19f8e6f2985b",
+            "decodedRgbaSha256": "ca608225537e40b30c84d66a49dd9142bd5c2536d581735746acd40da84bea70",
+            "originalPixelMatches": [
+              {
+                "projectOriginal": "materials/maps/M10_basecolor.png",
+                "proof": "identical compressed bytes"
+              }
+            ]
+          },
+          {
+            "name": "CSK_0_1_M06_contact_normal",
+            "mime": "image/png",
+            "size": [
+              512,
+              512
+            ],
+            "channels": "RGB",
+            "payloadBytes": 84348,
+            "sha256": "15790f267fae92abe3594ad366f3eb2c73a89e295086ca851c87f4790ecbdb6a",
+            "decodedRgbaSha256": "cf5279afb32130757501829a283e802f9970ace7b2e356277f810bbcebe448e9",
+            "originalPixelMatches": [
+              {
+                "projectOriginal": "materials/variants/M06_contact_normal.png",
+                "proof": "identical compressed bytes"
+              }
+            ]
+          },
+          {
+            "name": "CSK_0_1_M06_contact_orm",
+            "mime": "image/png",
+            "size": [
+              512,
+              512
+            ],
+            "channels": "RGB",
+            "payloadBytes": 86705,
+            "sha256": "afe8418520da575e064a3d299acc8d9c25b4b8e37348f54037cd21b1c0dbecd6",
+            "decodedRgbaSha256": "f0b0b51f43f1e09a13eec9201fc37bdfd5dfe5b9fdc37c849864af2913536281",
+            "originalPixelMatches": [
+              {
+                "projectOriginal": "materials/variants/M06_contact_orm.png",
+                "proof": "identical compressed bytes"
+              }
+            ]
+          },
+          {
+            "name": "CSK_0_1_M06_contact_basecolor",
+            "mime": "image/png",
+            "size": [
+              512,
+              512
+            ],
+            "channels": "RGB",
+            "payloadBytes": 36236,
+            "sha256": "b4aa4b3408db85d3d00c78313af083d1f2fbd7921119c4328ed67f1bd462eee1",
+            "decodedRgbaSha256": "cfffbd1485bf50d8452e092f6f318541ca7dd6e104c9f71835b506494c1cb19c",
+            "originalPixelMatches": [
+              {
+                "projectOriginal": "materials/variants/M06_contact_basecolor.png",
+                "proof": "identical compressed bytes"
+              }
+            ]
+          },
+          {
+            "name": "CSK_0_1_M08_normal",
+            "mime": "image/png",
+            "size": [
+              512,
+              512
+            ],
+            "channels": "RGB",
+            "payloadBytes": 45975,
+            "sha256": "bf6fd77e4cdd9ccfeed1e78f73851f5a7d61c9035571d8d056d878aa4c2dc29d",
+            "decodedRgbaSha256": "0ac91f67845e1d84d45da782275eabf3c8032459bace5b368e989b9edf575be8",
+            "originalPixelMatches": [
+              {
+                "projectOriginal": "materials/maps/M08_normal.png",
+                "proof": "identical compressed bytes"
+              }
+            ]
+          },
+          {
+            "name": "CSK_0_1_M08_orm",
+            "mime": "image/png",
+            "size": [
+              512,
+              512
+            ],
+            "channels": "RGB",
+            "payloadBytes": 46941,
+            "sha256": "0b07c916b347ef493fc0839643a97e74fb6c9db38e19f279b27437777e39f4f6",
+            "decodedRgbaSha256": "2f028318e20800adb8a121f29596c202a91461bab1cc5f5ce8fc796445439028",
+            "originalPixelMatches": [
+              {
+                "projectOriginal": "materials/maps/M08_orm.png",
+                "proof": "identical compressed bytes"
+              }
+            ]
+          },
+          {
+            "name": "CSK_0_1_M08_basecolor",
+            "mime": "image/png",
+            "size": [
+              512,
+              512
+            ],
+            "channels": "RGB",
+            "payloadBytes": 8565,
+            "sha256": "4ac28b3aac45f9bb4aaa0fffaea486d099b20605a8b1c37ad9c78f511f4464f8",
+            "decodedRgbaSha256": "0de1e1a966a6cd57307901907e141cff2df92fc89d1870f51533912c2fa84d0d",
+            "originalPixelMatches": [
+              {
+                "projectOriginal": "materials/maps/M08_basecolor.png",
+                "proof": "identical compressed bytes"
+              }
+            ]
+          },
+          {
+            "name": "CSK_0_1_M02_normal",
+            "mime": "image/png",
+            "size": [
+              512,
+              512
+            ],
+            "channels": "RGB",
+            "payloadBytes": 278014,
+            "sha256": "a1ba4d5a2889018c8f2061ea0cfa4fb3bcd4683a6296ba646aabaa6ba897091f",
+            "decodedRgbaSha256": "c848a26701d3989e4cde8a53a0988c875fab6252986d0712157374cb826a49d2",
+            "originalPixelMatches": [
+              {
+                "projectOriginal": "materials/maps/M02_normal.png",
+                "proof": "identical compressed bytes"
+              }
+            ]
+          },
+          {
+            "name": "CSK_0_1_M02_orm",
+            "mime": "image/png",
+            "size": [
+              512,
+              512
+            ],
+            "channels": "RGB",
+            "payloadBytes": 170836,
+            "sha256": "b1a4fb65391a166e587420d335af3d03c3be77926b0c92a8c659375c951d5177",
+            "decodedRgbaSha256": "07d59aee296a4c36679737505813febc7eb4187ca85bdb0cbdbe51a0bc03b435",
+            "originalPixelMatches": [
+              {
+                "projectOriginal": "materials/maps/M02_orm.png",
+                "proof": "identical compressed bytes"
+              }
+            ]
+          },
+          {
+            "name": "CSK_0_1_M02_basecolor",
+            "mime": "image/png",
+            "size": [
+              512,
+              512
+            ],
+            "channels": "RGB",
+            "payloadBytes": 88503,
+            "sha256": "1b88bec42412aeccb9dde1a1e74d1d1737b96250048dfadf2510298bd562a9d4",
+            "decodedRgbaSha256": "bd2bda47ada82fdc9b9771fe2a5789125356bb4d00a03cbbf86b127fb8fa1814",
+            "originalPixelMatches": [
+              {
+                "projectOriginal": "materials/maps/M02_basecolor.png",
+                "proof": "identical compressed bytes"
+              }
+            ]
+          },
+          {
+            "name": "CSK_0_1_M03_normal",
+            "mime": "image/png",
+            "size": [
+              512,
+              512
+            ],
+            "channels": "RGB",
+            "payloadBytes": 152959,
+            "sha256": "558a725bf01d192964d819cc21fa32593a0d2a354cb2f94a719049f3a6edc9aa",
+            "decodedRgbaSha256": "ffa3f0b68f7ca11b72b81287ddd6c54a372cd1f6531f63c2c7d3994f97c7036d",
+            "originalPixelMatches": [
+              {
+                "projectOriginal": "materials/maps/M03_normal.png",
+                "proof": "identical compressed bytes"
+              }
+            ]
+          },
+          {
+            "name": "CSK_0_1_M03_orm",
+            "mime": "image/png",
+            "size": [
+              512,
+              512
+            ],
+            "channels": "RGB",
+            "payloadBytes": 168326,
+            "sha256": "4e42e4e94dbe79bdaf998a9b1e9e8b145e77792143027a18398b86760c6980fa",
+            "decodedRgbaSha256": "1c131e9a4db548ca1fa7caff128ac514a026d90984249bd611c3f80040b60cea",
+            "originalPixelMatches": [
+              {
+                "projectOriginal": "materials/maps/M03_orm.png",
+                "proof": "identical compressed bytes"
+              }
+            ]
+          },
+          {
+            "name": "CSK_0_1_M03_basecolor",
+            "mime": "image/png",
+            "size": [
+              512,
+              512
+            ],
+            "channels": "RGB",
+            "payloadBytes": 64434,
+            "sha256": "cd1823b3578f0922157b4ec13115a0c057510ee9b4716020ff37dc8f4cb2cd55",
+            "decodedRgbaSha256": "ebfffd1a1cb7e797f8ff898b811b6909abe51e0c37c31a6046ed7ba5e113bf97",
+            "originalPixelMatches": [
+              {
+                "projectOriginal": "materials/maps/M03_basecolor.png",
+                "proof": "identical compressed bytes"
+              }
+            ]
+          },
+          {
+            "name": "CSK_0_1_M09_normal",
+            "mime": "image/png",
+            "size": [
+              512,
+              512
+            ],
+            "channels": "RGB",
+            "payloadBytes": 166104,
+            "sha256": "9992a7a7b2176f1a676f4744486c8891d784a16e487052c8ec986f18a2529525",
+            "decodedRgbaSha256": "bf025dfdf9afce9fbe2f32868a14063264e49c8074beca174e223617c79eb35e",
+            "originalPixelMatches": [
+              {
+                "projectOriginal": "materials/maps/M09_normal.png",
+                "proof": "identical compressed bytes"
+              }
+            ]
+          },
+          {
+            "name": "CSK_0_1_M09_orm",
+            "mime": "image/png",
+            "size": [
+              512,
+              512
+            ],
+            "channels": "RGB",
+            "payloadBytes": 167815,
+            "sha256": "f8d14a151591ec25ab40b2dc07f7044e339a8481a783b9c38978b669a70c75a4",
+            "decodedRgbaSha256": "f0db26d25934591d0931ec6e31bf4a76649783c5d0d118022047ce6768a1934f",
+            "originalPixelMatches": [
+              {
+                "projectOriginal": "materials/maps/M09_orm.png",
+                "proof": "identical compressed bytes"
+              }
+            ]
+          },
+          {
+            "name": "CSK_0_1_M09_basecolor",
+            "mime": "image/png",
+            "size": [
+              512,
+              512
+            ],
+            "channels": "RGB",
+            "payloadBytes": 52349,
+            "sha256": "190199c488411dbc933845f190adc4b7595ab4c45538de9bc0121492ba08cc2b",
+            "decodedRgbaSha256": "5d76d169e3f1e388bcd8237cdfcf78b56fcac804a4aa56b2aeeaf44a7651e312",
+            "originalPixelMatches": [
+              {
+                "projectOriginal": "materials/maps/M09_basecolor.png",
+                "proof": "identical compressed bytes"
+              }
+            ]
+          }
+        ]
+      },
+      "interface": {
+        "connectors": "landmark/modules.json",
+        "pose": "landmark/cameras.json",
+        "coordinates": "Blender (x,y,z) -> glTF (x,z,-y); metres; active world transforms retained"
+      },
+      "newProcess": {
+        "filesBeforeExport": [
+          "export_runtime.py",
+          "meridian-junction-high.blend"
+        ],
+        "existingOutputs": 0,
+        "factoryStartup": true,
+        "blenderThreads": 2,
+        "automaticBlendScripts": false,
+        "blenderOfflineMode": true,
+        "freshUserProfile": true,
+        "externalProcessFirewall": "not claimed",
+        "comparison": "raw bytes; canonical decoded accessors, active data, image RGBA, materials, node layout and transforms",
+        "rebuiltSha256": "9ef4b25d42c9d16a037ae932186da6c0ccb2c5b0d172551aeb464862056b8ea3",
+        "rebuiltDecodedSceneSha256": "ea1e31543fbb055b2d76629eb3552ecbde01eb2c50d56c1bb2996275348acf2a",
+        "rawByteIdentical": true,
+        "decodedSceneIdentical": true,
+        "float32UVOnlyEquivalenceIfNeeded": null
+      },
+      "origin": "project-original procedural geometry and maps; no commercial model, photograph, CAD, font, recording or third-party texture in this asset",
+      "highGeometryAccounting": "raw triangulated, then evaluated non-destructive modifiers; only the declared high collections, no studio, camera, or runtime clone",
+      "glbGeometryAccounting": "unique geometry and active-scene triangle instances; not a frame-time or a product budget"
+    },
+    {
+      "id": "generic.foldleaf.library.entry",
+      "semanticVersion": "0.1.0",
+      "parentId": "generic.foldleaf.library",
+      "source": {
+        "file": "generic/model/foldleaf-entry-hi.blend",
+        "sha256": "db0602c94ab95b1665d10d81f212e1523d3eee6c4c22f3224399c53208ba0219",
+        "bytes": 3166543,
+        "exporter": "generic/source/export_entry.py",
+        "exporterSha256": "9b81c0ccbbbb7f2d6e16296cf4a081ec2d086a39e9c226f43b28cb21979eb6e4",
+        "selection": "/(A00_Masonry|A01_Soffit|P01_FixedFrame|P01_LeftLeaf|P01_RightLeaf|A02_Threshold|W01_FixedCassette|J01_ClevisJoint|A03_Plinth)$",
+        "blender": "5.3.1",
+        "units": {
+          "system": "METRIC",
+          "scaleLength": 1.0
+        },
+        "meshInstancesInSelection": 347,
+        "distinctRawMeshDatablocks": 347,
+        "rawTriangleCount": 9964,
+        "evaluatedTriangleCount": 136196,
+        "rawVertexCount": 5866,
+        "evaluatedVertexCount": 69666,
+        "nonDestructiveModifiers": {
+          "BEVEL": 341
+        },
+        "meshBoundsBlenderM": {
+          "min": [
+            -4.29,
+            -1.42,
+            -0.145
+          ],
+          "max": [
+            10.71,
+            1.395,
+            6.265
+          ]
+        },
+        "images": [
+          {
+            "name": "G11_threshold_basecolor.png",
+            "source": "FILE",
+            "declared": "//G11_threshold_basecolor.png",
+            "declaresAbsolutePath": false,
+            "packed": true,
+            "packedBytesSHA256": "f6493890c209f38d7898ebe0fce7ae82fbc3aa93bf4d500294d1cb9125ddd740",
+            "accessibleAtSource": false,
+            "colorspace": "sRGB",
+            "size": [
+              1024,
+              256
+            ]
+          },
+          {
+            "name": "G11_threshold_normal.png",
+            "source": "FILE",
+            "declared": "//G11_threshold_normal.png",
+            "declaresAbsolutePath": false,
+            "packed": true,
+            "packedBytesSHA256": "cb362479c9e758311b3b401172506126dfc1159fc6f2680d58fa4d6869949b93",
+            "accessibleAtSource": false,
+            "colorspace": "Non-Color",
+            "size": [
+              1024,
+              256
+            ]
+          },
+          {
+            "name": "G11_threshold_orm.png",
+            "source": "FILE",
+            "declared": "//G11_threshold_orm.png",
+            "declaresAbsolutePath": false,
+            "packed": true,
+            "packedBytesSHA256": "017f8b92302fe20019b1a629667a533604827dcc86ecc9958a6297569dc616d3",
+            "accessibleAtSource": false,
+            "colorspace": "Non-Color",
+            "size": [
+              1024,
+              256
+            ]
+          },
+          {
+            "name": "M03_basecolor.png",
+            "source": "FILE",
+            "declared": "//M03_basecolor.png",
+            "declaresAbsolutePath": false,
+            "packed": true,
+            "packedBytesSHA256": "cd1823b3578f0922157b4ec13115a0c057510ee9b4716020ff37dc8f4cb2cd55",
+            "accessibleAtSource": false,
+            "colorspace": "sRGB",
+            "size": [
+              512,
+              512
+            ]
+          },
+          {
+            "name": "M03_normal.png",
+            "source": "FILE",
+            "declared": "//M03_normal.png",
+            "declaresAbsolutePath": false,
+            "packed": true,
+            "packedBytesSHA256": "558a725bf01d192964d819cc21fa32593a0d2a354cb2f94a719049f3a6edc9aa",
+            "accessibleAtSource": false,
+            "colorspace": "Non-Color",
+            "size": [
+              512,
+              512
+            ]
+          },
+          {
+            "name": "M03_orm.png",
+            "source": "FILE",
+            "declared": "//M03_orm.png",
+            "declaresAbsolutePath": false,
+            "packed": true,
+            "packedBytesSHA256": "4e42e4e94dbe79bdaf998a9b1e9e8b145e77792143027a18398b86760c6980fa",
+            "accessibleAtSource": false,
+            "colorspace": "Non-Color",
+            "size": [
+              512,
+              512
+            ]
+          },
+          {
+            "name": "M05_basecolor.png",
+            "source": "FILE",
+            "declared": "//M05_basecolor.png",
+            "declaresAbsolutePath": false,
+            "packed": true,
+            "packedBytesSHA256": "7823597395d4ca4a672be05dd8aaadd758c6120256fcca4d07f47c222b79e374",
+            "accessibleAtSource": false,
+            "colorspace": "sRGB",
+            "size": [
+              512,
+              512
+            ]
+          },
+          {
+            "name": "M05_normal.png",
+            "source": "FILE",
+            "declared": "//M05_normal.png",
+            "declaresAbsolutePath": false,
+            "packed": true,
+            "packedBytesSHA256": "0b3412c7f47f47ad71aa16c8c0a9e4a5600bd326b0021154d6edb24e0476fecf",
+            "accessibleAtSource": false,
+            "colorspace": "Non-Color",
+            "size": [
+              512,
+              512
+            ]
+          },
+          {
+            "name": "M05_orm.png",
+            "source": "FILE",
+            "declared": "//M05_orm.png",
+            "declaresAbsolutePath": false,
+            "packed": true,
+            "packedBytesSHA256": "133367056899c2ac1bf2ad0069321e9e4e9035c5099bcbfb95493378f43b9255",
+            "accessibleAtSource": false,
+            "colorspace": "Non-Color",
+            "size": [
+              512,
+              512
+            ]
+          },
+          {
+            "name": "M06_basecolor.png",
+            "source": "FILE",
+            "declared": "//M06_basecolor.png",
+            "declaresAbsolutePath": false,
+            "packed": true,
+            "packedBytesSHA256": "771d5fd4ebbf85677c36b558528b63b0862fc254f5994f00480370efc5c7a8f0",
+            "accessibleAtSource": false,
+            "colorspace": "sRGB",
+            "size": [
+              512,
+              512
+            ]
+          },
+          {
+            "name": "M06_normal.png",
+            "source": "FILE",
+            "declared": "//M06_normal.png",
+            "declaresAbsolutePath": false,
+            "packed": true,
+            "packedBytesSHA256": "8a61464031a4e2e511d4fffe5dbb9780860469fa0e9e50bfe6b3b19b6d9ed1cf",
+            "accessibleAtSource": false,
+            "colorspace": "Non-Color",
+            "size": [
+              512,
+              512
+            ]
+          },
+          {
+            "name": "M06_orm.png",
+            "source": "FILE",
+            "declared": "//M06_orm.png",
+            "declaresAbsolutePath": false,
+            "packed": true,
+            "packedBytesSHA256": "7679789faf8702e38d7182fc03213f02e8a066d2fefbbaac13e560ca44c7383d",
+            "accessibleAtSource": false,
+            "colorspace": "Non-Color",
+            "size": [
+              512,
+              512
+            ]
+          },
+          {
+            "name": "M07_basecolor.png",
+            "source": "FILE",
+            "declared": "//M07_basecolor.png",
+            "declaresAbsolutePath": false,
+            "packed": true,
+            "packedBytesSHA256": "b05a33fdf617548b298165eb91e69b67ebbde47da528c89d4798e43489bfd298",
+            "accessibleAtSource": false,
+            "colorspace": "sRGB",
+            "size": [
+              512,
+              512
+            ]
+          },
+          {
+            "name": "M07_normal.png",
+            "source": "FILE",
+            "declared": "//M07_normal.png",
+            "declaresAbsolutePath": false,
+            "packed": true,
+            "packedBytesSHA256": "19de2128a5c564a789566e1ce62f3dc47c0d163f454fa079d39d0501a7da4338",
+            "accessibleAtSource": false,
+            "colorspace": "Non-Color",
+            "size": [
+              512,
+              512
+            ]
+          },
+          {
+            "name": "M07_orm.png",
+            "source": "FILE",
+            "declared": "//M07_orm.png",
+            "declaresAbsolutePath": false,
+            "packed": true,
+            "packedBytesSHA256": "4bf54f2380b1571390784d792c633ef14b29ad6c3099d3a8a22dde1f0b65a6a9",
+            "accessibleAtSource": false,
+            "colorspace": "Non-Color",
+            "size": [
+              512,
+              512
+            ]
+          },
+          {
+            "name": "M09_basecolor.png",
+            "source": "FILE",
+            "declared": "//M09_basecolor.png",
+            "declaresAbsolutePath": false,
+            "packed": true,
+            "packedBytesSHA256": "190199c488411dbc933845f190adc4b7595ab4c45538de9bc0121492ba08cc2b",
+            "accessibleAtSource": false,
+            "colorspace": "sRGB",
+            "size": [
+              512,
+              512
+            ]
+          },
+          {
+            "name": "M09_normal.png",
+            "source": "FILE",
+            "declared": "//M09_normal.png",
+            "declaresAbsolutePath": false,
+            "packed": true,
+            "packedBytesSHA256": "9992a7a7b2176f1a676f4744486c8891d784a16e487052c8ec986f18a2529525",
+            "accessibleAtSource": false,
+            "colorspace": "Non-Color",
+            "size": [
+              512,
+              512
+            ]
+          },
+          {
+            "name": "M09_orm.png",
+            "source": "FILE",
+            "declared": "//M09_orm.png",
+            "declaresAbsolutePath": false,
+            "packed": true,
+            "packedBytesSHA256": "f8d14a151591ec25ab40b2dc07f7044e339a8481a783b9c38978b669a70c75a4",
+            "accessibleAtSource": false,
+            "colorspace": "Non-Color",
+            "size": [
+              512,
+              512
+            ]
+          }
+        ],
+        "linkedLibraries": []
+      },
+      "runtime": {
+        "file": "generic/runtime/foldleaf-entry.glb",
+        "bytes": 6717540,
+        "sha256": "eeb43663b474580341a59b642ce5759cd02bc3e2e87b754c566379de453982a6",
+        "decodedSceneSha256": "6a7464f783c5b12ece197593452377ca5e0106fe48ee99860e21ec169e8164e8",
+        "generator": "Khronos glTF Blender I/O v5.3.43",
+        "glTFVersion": "2.0",
+        "extensionsUsed": [
+          "KHR_materials_transmission",
+          "KHR_materials_ior"
+        ],
+        "activeNodes": 27,
+        "meshInstances": 9,
+        "uniqueMeshCount": 9,
+        "primitivesUniqueMeshSum": 44,
+        "uniqueMeshTriangles": 35280,
+        "drawnInstanceTriangles": 35280,
+        "drawnVertexAttributeRows": 90899,
+        "activeMeshBoundsGLTFm": {
+          "min": [
+            -4.29,
+            -0.145,
+            -1.395
+          ],
+          "max": [
+            10.71,
+            6.2649999,
+            1.42
+          ]
+        },
+        "materialsDefined": 11,
+        "materialsBoundByGeometry": 11,
+        "materials": [
+          {
+            "name": "M05_Graphite",
+            "baseColorFactor": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "metallicFactor": 1,
+            "roughnessFactor": 1,
+            "emissiveFactor": [
+              0,
+              0,
+              0
+            ],
+            "alphaMode": "OPAQUE",
+            "doubleSided": true,
+            "textureImages": {
+              "baseColor": "M05_basecolor",
+              "metallicRoughness": "M05_orm",
+              "occlusion": "M05_orm",
+              "normal": "M05_normal"
+            },
+            "extensions": []
+          },
+          {
+            "name": "M09_JadeShingle",
+            "baseColorFactor": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "metallicFactor": 1,
+            "roughnessFactor": 1,
+            "emissiveFactor": [
+              0,
+              0,
+              0
+            ],
+            "alphaMode": "OPAQUE",
+            "doubleSided": true,
+            "textureImages": {
+              "baseColor": "M09_basecolor",
+              "metallicRoughness": "M09_orm",
+              "occlusion": "M09_orm",
+              "normal": "M09_normal"
+            },
+            "extensions": []
+          },
+          {
+            "name": "M03_BoneShell",
+            "baseColorFactor": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "metallicFactor": 1,
+            "roughnessFactor": 1,
+            "emissiveFactor": [
+              0,
+              0,
+              0
+            ],
+            "alphaMode": "OPAQUE",
+            "doubleSided": true,
+            "textureImages": {
+              "baseColor": "M03_basecolor",
+              "metallicRoughness": "M03_orm",
+              "occlusion": "M03_orm",
+              "normal": "M03_normal"
+            },
+            "extensions": []
+          },
+          {
+            "name": "M06_BrushedMetal",
+            "baseColorFactor": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "metallicFactor": 1,
+            "roughnessFactor": 1,
+            "emissiveFactor": [
+              0,
+              0,
+              0
+            ],
+            "alphaMode": "OPAQUE",
+            "doubleSided": true,
+            "textureImages": {
+              "baseColor": "M06_basecolor",
+              "metallicRoughness": "M06_orm",
+              "occlusion": "M06_orm",
+              "normal": "M06_normal"
+            },
+            "extensions": []
+          },
+          {
+            "name": "G08_InsetLiner",
+            "baseColorFactor": [
+              0.09758734703063965,
+              0.1441284716129303,
+              0.1441284716129303,
+              1
+            ],
+            "metallicFactor": 0.11999999731779099,
+            "roughnessFactor": 0.7799999713897705,
+            "emissiveFactor": [
+              0,
+              0,
+              0
+            ],
+            "alphaMode": "OPAQUE",
+            "doubleSided": true,
+            "textureImages": {},
+            "extensions": []
+          },
+          {
+            "name": "M10_PinpointAmber",
+            "baseColorFactor": [
+              0.8549926280975342,
+              0.4507857859134674,
+              0.1384316086769104,
+              1
+            ],
+            "metallicFactor": 0.15000000596046448,
+            "roughnessFactor": 0.3799999952316284,
+            "emissiveFactor": [
+              0.21374815702438354,
+              0.11269644647836685,
+              0.0346079021692276
+            ],
+            "alphaMode": "OPAQUE",
+            "doubleSided": true,
+            "textureImages": {},
+            "extensions": []
+          },
+          {
+            "name": "G11_TreadWear",
+            "baseColorFactor": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "metallicFactor": 1,
+            "roughnessFactor": 1,
+            "emissiveFactor": [
+              0,
+              0,
+              0
+            ],
+            "alphaMode": "OPAQUE",
+            "doubleSided": true,
+            "textureImages": {
+              "baseColor": "G11_threshold_basecolor",
+              "metallicRoughness": "G11_threshold_orm",
+              "occlusion": "G11_threshold_orm",
+              "normal": "G11_threshold_normal"
+            },
+            "extensions": []
+          },
+          {
+            "name": "G02_EPDM_seal",
+            "baseColorFactor": [
+              0.019382361322641373,
+              0.02955683507025242,
+              0.03433980792760849,
+              1
+            ],
+            "metallicFactor": 0.019999999552965164,
+            "roughnessFactor": 0.8700000047683716,
+            "emissiveFactor": [
+              0,
+              0,
+              0
+            ],
+            "alphaMode": "OPAQUE",
+            "doubleSided": true,
+            "textureImages": {},
+            "extensions": []
+          },
+          {
+            "name": "M07_AnodizedBronze",
+            "baseColorFactor": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "metallicFactor": 1,
+            "roughnessFactor": 1,
+            "emissiveFactor": [
+              0,
+              0,
+              0
+            ],
+            "alphaMode": "OPAQUE",
+            "doubleSided": true,
+            "textureImages": {
+              "baseColor": "M07_basecolor",
+              "metallicRoughness": "M07_orm",
+              "occlusion": "M07_orm",
+              "normal": "M07_normal"
+            },
+            "extensions": []
+          },
+          {
+            "name": "M08_SmokeGlass_dual",
+            "baseColorFactor": [
+              0.366252601146698,
+              0.5088813304901123,
+              0.5028864741325378,
+              1
+            ],
+            "metallicFactor": 0.02500000037252903,
+            "roughnessFactor": 0.125,
+            "emissiveFactor": [
+              0,
+              0,
+              0
+            ],
+            "alphaMode": "OPAQUE",
+            "doubleSided": true,
+            "textureImages": {},
+            "extensions": [
+              "KHR_materials_ior",
+              "KHR_materials_transmission"
+            ]
+          },
+          {
+            "name": "G09_InnerGlass",
+            "baseColorFactor": [
+              0.28314873576164246,
+              0.3967552185058594,
+              0.4019777774810791,
+              1
+            ],
+            "metallicFactor": 0.019999999552965164,
+            "roughnessFactor": 0.14499999582767487,
+            "emissiveFactor": [
+              0,
+              0,
+              0
+            ],
+            "alphaMode": "OPAQUE",
+            "doubleSided": true,
+            "textureImages": {},
+            "extensions": [
+              "KHR_materials_ior",
+              "KHR_materials_transmission"
+            ]
+          }
+        ],
+        "semanticEmptyNodes": [
+          {
+            "name": "generic.foldleaf.library.entry",
+            "worldGLTFm": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "extras": {
+              "asset_id": "generic.foldleaf.library.entry",
+              "parent_template": "generic.foldleaf.library",
+              "protocol": "0.1.0"
+            }
+          },
+          {
+            "name": "A00_Masonry",
+            "worldGLTFm": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "extras": {
+              "stable_id": "generic.foldleaf.library.entry.A00_Masonry",
+              "pickable": true
+            }
+          },
+          {
+            "name": "A01_Soffit",
+            "worldGLTFm": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "extras": {
+              "stable_id": "generic.foldleaf.library.entry.A01_Soffit",
+              "pickable": true
+            }
+          },
+          {
+            "name": "A02_Threshold",
+            "worldGLTFm": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "extras": {
+              "stable_id": "generic.foldleaf.library.entry.A02_Threshold",
+              "pickable": true
+            }
+          },
+          {
+            "name": "A03_Plinth",
+            "worldGLTFm": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "extras": {
+              "stable_id": "generic.foldleaf.library.entry.A03_Plinth",
+              "pickable": true
+            }
+          },
+          {
+            "name": "DOOR_L_Pivot__glb",
+            "worldGLTFm": [
+              -2.135,
+              0.0,
+              0.132
+            ],
+            "extras": {
+              "anchor_id": "DOOR_L_Pivot",
+              "purpose": "left leaf hinge axis +Z"
+            }
+          },
+          {
+            "name": "DOOR_R_Pivot__glb",
+            "worldGLTFm": [
+              2.135,
+              0.0,
+              0.132
+            ],
+            "extras": {
+              "anchor_id": "DOOR_R_Pivot",
+              "purpose": "right leaf hinge axis +Z"
+            }
+          },
+          {
+            "name": "FOCUS_Entry__glb",
+            "worldGLTFm": [
+              0.0,
+              2.1400001,
+              0.03
+            ],
+            "extras": {
+              "anchor_id": "FOCUS_Entry",
+              "purpose": "explicit exterior selection; not a learning event"
+            }
+          },
+          {
+            "name": "J01_ClevisJoint",
+            "worldGLTFm": [
+              3.642,
+              1.2180001,
+              0.391
+            ],
+            "extras": {
+              "stable_id": "generic.foldleaf.library.entry.J01_ClevisJoint",
+              "pickable": true
+            }
+          },
+          {
+            "name": "ORIGIN_Installation__glb",
+            "worldGLTFm": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "extras": {
+              "anchor_id": "ORIGIN_Installation",
+              "purpose": "threshold centre / geometry; local (0,0,0) corresponds to A4 world (0,-7.18,0.91)"
+            }
+          },
+          {
+            "name": "P01_FixedFrame",
+            "worldGLTFm": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "extras": {
+              "stable_id": "generic.foldleaf.library.entry.P01_FixedFrame",
+              "pickable": true
+            }
+          },
+          {
+            "name": "P01_LeftLeaf",
+            "worldGLTFm": [
+              -2.135,
+              0.0,
+              0.132
+            ],
+            "extras": {
+              "stable_id": "generic.foldleaf.library.entry.P01_LeftLeaf",
+              "pickable": true
+            }
+          },
+          {
+            "name": "P01_RightLeaf",
+            "worldGLTFm": [
+              2.135,
+              0.0,
+              0.132
+            ],
+            "extras": {
+              "stable_id": "generic.foldleaf.library.entry.P01_RightLeaf",
+              "pickable": true
+            }
+          },
+          {
+            "name": "PICK_Casement__glb",
+            "worldGLTFm": [
+              7.0339999,
+              2.6199999,
+              0.27
+            ],
+            "extras": {
+              "anchor_id": "PICK_Casement",
+              "purpose": "stable window target; no transparent overlay mesh"
+            }
+          },
+          {
+            "name": "RETURN_Exterior__glb",
+            "worldGLTFm": [
+              0.0,
+              0.09,
+              0.67
+            ],
+            "extras": {
+              "anchor_id": "RETURN_Exterior",
+              "purpose": "A4 outside return marker"
+            }
+          },
+          {
+            "name": "W01_FixedCassette",
+            "worldGLTFm": [
+              7.0300002,
+              1.12,
+              0.0
+            ],
+            "extras": {
+              "stable_id": "generic.foldleaf.library.entry.W01_FixedCassette",
+              "pickable": true
+            }
+          },
+          {
+            "name": "WALL_ClipSocket__glb",
+            "worldGLTFm": [
+              3.642,
+              1.2180001,
+              0.391
+            ],
+            "extras": {
+              "anchor_id": "WALL_ClipSocket",
+              "purpose": "lower double shear pin; axis +X"
+            }
+          },
+          {
+            "name": "WINDOW_FrameSocket__glb",
+            "worldGLTFm": [
+              7.0300002,
+              1.12,
+              0.0
+            ],
+            "extras": {
+              "anchor_id": "WINDOW_FrameSocket",
+              "purpose": "A4 front right W01 sill; +X along rail"
+            }
+          }
+        ],
+        "animations": 0,
+        "embeddedImages": [
+          {
+            "name": "M05_normal",
+            "mime": "image/png",
+            "size": [
+              512,
+              512
+            ],
+            "channels": "RGB",
+            "payloadBytes": 192319,
+            "sha256": "0b3412c7f47f47ad71aa16c8c0a9e4a5600bd326b0021154d6edb24e0476fecf",
+            "decodedRgbaSha256": "f384d89da514b2e949b2685a975411373e40dd9f1c842246abc0b24adbaafbf9",
+            "originalPixelMatches": [
+              {
+                "projectOriginal": "materials/maps/M05_normal.png",
+                "proof": "identical compressed bytes"
+              }
+            ]
+          },
+          {
+            "name": "M05_orm",
+            "mime": "image/png",
+            "size": [
+              512,
+              512
+            ],
+            "channels": "RGB",
+            "payloadBytes": 168710,
+            "sha256": "133367056899c2ac1bf2ad0069321e9e4e9035c5099bcbfb95493378f43b9255",
+            "decodedRgbaSha256": "47206e7e500fa8576a1c1eaa3e33299712dcc0d9aaa9cc036a35593b9d94fcc5",
+            "originalPixelMatches": [
+              {
+                "projectOriginal": "materials/maps/M05_orm.png",
+                "proof": "identical compressed bytes"
+              }
+            ]
+          },
+          {
+            "name": "M05_basecolor",
+            "mime": "image/png",
+            "size": [
+              512,
+              512
+            ],
+            "channels": "RGB",
+            "payloadBytes": 35652,
+            "sha256": "7823597395d4ca4a672be05dd8aaadd758c6120256fcca4d07f47c222b79e374",
+            "decodedRgbaSha256": "811cf45b4171f348497ec51c768ad1d0d34c319f70ad4067dabf186d182e7b57",
+            "originalPixelMatches": [
+              {
+                "projectOriginal": "materials/maps/M05_basecolor.png",
+                "proof": "identical compressed bytes"
+              }
+            ]
+          },
+          {
+            "name": "M09_normal",
+            "mime": "image/png",
+            "size": [
+              512,
+              512
+            ],
+            "channels": "RGB",
+            "payloadBytes": 166104,
+            "sha256": "9992a7a7b2176f1a676f4744486c8891d784a16e487052c8ec986f18a2529525",
+            "decodedRgbaSha256": "bf025dfdf9afce9fbe2f32868a14063264e49c8074beca174e223617c79eb35e",
+            "originalPixelMatches": [
+              {
+                "projectOriginal": "materials/maps/M09_normal.png",
+                "proof": "identical compressed bytes"
+              }
+            ]
+          },
+          {
+            "name": "M09_orm",
+            "mime": "image/png",
+            "size": [
+              512,
+              512
+            ],
+            "channels": "RGB",
+            "payloadBytes": 167815,
+            "sha256": "f8d14a151591ec25ab40b2dc07f7044e339a8481a783b9c38978b669a70c75a4",
+            "decodedRgbaSha256": "f0db26d25934591d0931ec6e31bf4a76649783c5d0d118022047ce6768a1934f",
+            "originalPixelMatches": [
+              {
+                "projectOriginal": "materials/maps/M09_orm.png",
+                "proof": "identical compressed bytes"
+              }
+            ]
+          },
+          {
+            "name": "M09_basecolor",
+            "mime": "image/png",
+            "size": [
+              512,
+              512
+            ],
+            "channels": "RGB",
+            "payloadBytes": 52349,
+            "sha256": "190199c488411dbc933845f190adc4b7595ab4c45538de9bc0121492ba08cc2b",
+            "decodedRgbaSha256": "5d76d169e3f1e388bcd8237cdfcf78b56fcac804a4aa56b2aeeaf44a7651e312",
+            "originalPixelMatches": [
+              {
+                "projectOriginal": "materials/maps/M09_basecolor.png",
+                "proof": "identical compressed bytes"
+              }
+            ]
+          },
+          {
+            "name": "M03_normal",
+            "mime": "image/png",
+            "size": [
+              512,
+              512
+            ],
+            "channels": "RGB",
+            "payloadBytes": 152959,
+            "sha256": "558a725bf01d192964d819cc21fa32593a0d2a354cb2f94a719049f3a6edc9aa",
+            "decodedRgbaSha256": "ffa3f0b68f7ca11b72b81287ddd6c54a372cd1f6531f63c2c7d3994f97c7036d",
+            "originalPixelMatches": [
+              {
+                "projectOriginal": "materials/maps/M03_normal.png",
+                "proof": "identical compressed bytes"
+              }
+            ]
+          },
+          {
+            "name": "M03_orm",
+            "mime": "image/png",
+            "size": [
+              512,
+              512
+            ],
+            "channels": "RGB",
+            "payloadBytes": 168326,
+            "sha256": "4e42e4e94dbe79bdaf998a9b1e9e8b145e77792143027a18398b86760c6980fa",
+            "decodedRgbaSha256": "1c131e9a4db548ca1fa7caff128ac514a026d90984249bd611c3f80040b60cea",
+            "originalPixelMatches": [
+              {
+                "projectOriginal": "materials/maps/M03_orm.png",
+                "proof": "identical compressed bytes"
+              }
+            ]
+          },
+          {
+            "name": "M03_basecolor",
+            "mime": "image/png",
+            "size": [
+              512,
+              512
+            ],
+            "channels": "RGB",
+            "payloadBytes": 64434,
+            "sha256": "cd1823b3578f0922157b4ec13115a0c057510ee9b4716020ff37dc8f4cb2cd55",
+            "decodedRgbaSha256": "ebfffd1a1cb7e797f8ff898b811b6909abe51e0c37c31a6046ed7ba5e113bf97",
+            "originalPixelMatches": [
+              {
+                "projectOriginal": "materials/maps/M03_basecolor.png",
+                "proof": "identical compressed bytes"
+              }
+            ]
+          },
+          {
+            "name": "M06_normal",
+            "mime": "image/png",
+            "size": [
+              512,
+              512
+            ],
+            "channels": "RGB",
+            "payloadBytes": 84737,
+            "sha256": "8a61464031a4e2e511d4fffe5dbb9780860469fa0e9e50bfe6b3b19b6d9ed1cf",
+            "decodedRgbaSha256": "97d3de9d84b9a41e3ed1f6a59d9bf95efb1cc644bdee0c550a450b23c9435708",
+            "originalPixelMatches": [
+              {
+                "projectOriginal": "materials/maps/M06_normal.png",
+                "proof": "identical compressed bytes"
+              }
+            ]
+          },
+          {
+            "name": "M06_orm",
+            "mime": "image/png",
+            "size": [
+              512,
+              512
+            ],
+            "channels": "RGB",
+            "payloadBytes": 86748,
+            "sha256": "7679789faf8702e38d7182fc03213f02e8a066d2fefbbaac13e560ca44c7383d",
+            "decodedRgbaSha256": "5a2854212bc992a9605586878423bdab66e21520b514e0104a13fabcf31caaa7",
+            "originalPixelMatches": [
+              {
+                "projectOriginal": "materials/maps/M06_orm.png",
+                "proof": "identical compressed bytes"
+              }
+            ]
+          },
+          {
+            "name": "M06_basecolor",
+            "mime": "image/png",
+            "size": [
+              512,
+              512
+            ],
+            "channels": "RGB",
+            "payloadBytes": 35820,
+            "sha256": "771d5fd4ebbf85677c36b558528b63b0862fc254f5994f00480370efc5c7a8f0",
+            "decodedRgbaSha256": "ad836d675bcb12452cb79e862fe5cb481e7991c37e993d5dfdfec334429830f1",
+            "originalPixelMatches": [
+              {
+                "projectOriginal": "materials/maps/M06_basecolor.png",
+                "proof": "identical compressed bytes"
+              }
+            ]
+          },
+          {
+            "name": "G11_threshold_normal",
+            "mime": "image/png",
+            "size": [
+              1024,
+              256
+            ],
+            "channels": "RGB",
+            "payloadBytes": 169045,
+            "sha256": "cb362479c9e758311b3b401172506126dfc1159fc6f2680d58fa4d6869949b93",
+            "decodedRgbaSha256": "705f10bcb7ccd8ed27e7715f2d76c56da70941325346bad6ed3e5879dfe55b6c",
+            "originalPixelMatches": [
+              {
+                "projectOriginal": "generic/textures/G11_threshold_normal.png",
+                "proof": "identical compressed bytes"
+              }
+            ]
+          },
+          {
+            "name": "G11_threshold_orm",
+            "mime": "image/png",
+            "size": [
+              1024,
+              256
+            ],
+            "channels": "RGB",
+            "payloadBytes": 125333,
+            "sha256": "017f8b92302fe20019b1a629667a533604827dcc86ecc9958a6297569dc616d3",
+            "decodedRgbaSha256": "c677b9a9b32bd5e0f7ba2919112f3b65960578e772210827b02210cc7bd31cc7",
+            "originalPixelMatches": [
+              {
+                "projectOriginal": "generic/textures/G11_threshold_orm.png",
+                "proof": "identical compressed bytes"
+              }
+            ]
+          },
+          {
+            "name": "G11_threshold_basecolor",
+            "mime": "image/png",
+            "size": [
+              1024,
+              256
+            ],
+            "channels": "RGB",
+            "payloadBytes": 208465,
+            "sha256": "f6493890c209f38d7898ebe0fce7ae82fbc3aa93bf4d500294d1cb9125ddd740",
+            "decodedRgbaSha256": "fcc7edff3fc546a04a8d77aaf043c111b65875f06c240c972bd91563b0ae0829",
+            "originalPixelMatches": [
+              {
+                "projectOriginal": "generic/textures/G11_threshold_basecolor.png",
+                "proof": "identical compressed bytes"
+              }
+            ]
+          },
+          {
+            "name": "M07_normal",
+            "mime": "image/png",
+            "size": [
+              512,
+              512
+            ],
+            "channels": "RGB",
+            "payloadBytes": 86150,
+            "sha256": "19de2128a5c564a789566e1ce62f3dc47c0d163f454fa079d39d0501a7da4338",
+            "decodedRgbaSha256": "cbb4620e8ab4e593feb45bfd17323c81fb45fc37afad2cf5e85474b29852a8e1",
+            "originalPixelMatches": [
+              {
+                "projectOriginal": "materials/maps/M07_normal.png",
+                "proof": "identical compressed bytes"
+              }
+            ]
+          },
+          {
+            "name": "M07_orm",
+            "mime": "image/png",
+            "size": [
+              512,
+              512
+            ],
+            "channels": "RGB",
+            "payloadBytes": 84864,
+            "sha256": "4bf54f2380b1571390784d792c633ef14b29ad6c3099d3a8a22dde1f0b65a6a9",
+            "decodedRgbaSha256": "0ee618f8b594c4617713d4c380e287dcb0d3c14fa2f4239cc35aa193145abf64",
+            "originalPixelMatches": [
+              {
+                "projectOriginal": "materials/maps/M07_orm.png",
+                "proof": "identical compressed bytes"
+              }
+            ]
+          },
+          {
+            "name": "M07_basecolor",
+            "mime": "image/png",
+            "size": [
+              512,
+              512
+            ],
+            "channels": "RGB",
+            "payloadBytes": 42009,
+            "sha256": "b05a33fdf617548b298165eb91e69b67ebbde47da528c89d4798e43489bfd298",
+            "decodedRgbaSha256": "1f3a3e61b4c8cce55826c1ccdb57cc1c5002af039a9634d257d18938fffdca57",
+            "originalPixelMatches": [
+              {
+                "projectOriginal": "materials/maps/M07_basecolor.png",
+                "proof": "identical compressed bytes"
+              }
+            ]
+          }
+        ]
+      },
+      "interface": {
+        "connectors": "generic/runtime/entry-contract.json",
+        "pose": "generic/runtime/entry-contract.json",
+        "coordinates": "Blender (x,y,z) -> glTF (x,z,-y); metres; active world transforms retained"
+      },
+      "newProcess": {
+        "filesBeforeExport": [
+          "export_entry.py",
+          "foldleaf-entry-hi.blend"
+        ],
+        "existingOutputs": 0,
+        "factoryStartup": true,
+        "blenderThreads": 2,
+        "automaticBlendScripts": false,
+        "blenderOfflineMode": true,
+        "freshUserProfile": true,
+        "externalProcessFirewall": "not claimed",
+        "comparison": "raw bytes; canonical decoded accessors, active data, image RGBA, materials, node layout and transforms",
+        "rebuiltSha256": "eeb43663b474580341a59b642ce5759cd02bc3e2e87b754c566379de453982a6",
+        "rebuiltDecodedSceneSha256": "6a7464f783c5b12ece197593452377ca5e0106fe48ee99860e21ec169e8164e8",
+        "rawByteIdentical": true,
+        "decodedSceneIdentical": true,
+        "float32UVOnlyEquivalenceIfNeeded": null
+      },
+      "origin": "project-original procedural geometry and maps; no commercial model, photograph, CAD, font, recording or third-party texture in this asset",
+      "highGeometryAccounting": "raw triangulated, then evaluated non-destructive modifiers; only the declared high collections, no studio, camera, or runtime clone",
+      "glbGeometryAccounting": "unique geometry and active-scene triangle instances; not a frame-time or a product budget"
+    }
+  ],
+  "optionalResearchInstance": {
+    "instanceId": "math.matrix-multiplication.research-center.entry",
+    "geometryTemplateId": "generic.foldleaf.library.entry",
+    "preset": "generic/runtime/matrix-research-entry.json",
+    "presetSha256": "603806257670fe7e77d9d099bd0c933670e3de52112b75a7e57975ac37b9f513",
+    "source": "generic/model/matrix-marker.blend",
+    "sourceSha256": "b51a34cd79b760fb91b5967f0d4e407139075312eef007753629fad41cb6a7fd",
+    "runtime": "generic/runtime/matrix-marker.glb",
+    "runtimeSha256": "f28d6058346454f9ce572e6e4b6678e5d814edbab5d96381f5f6a7ae6ee1834a",
+    "runtimeBytes": 994952,
+    "triangles": 13124,
+    "materials": 5,
+    "textureCount": 0,
+    "template": "generic/runtime/foldleaf-entry.glb",
+    "templateSha256": "eeb43663b474580341a59b642ce5759cd02bc3e2e87b754c566379de453982a6",
+    "socketId": "DOOR_R_Pivot",
+    "templateParentNode": "P01_RightLeaf",
+    "attachmentRootNode": "MatrixResearchRoot",
+    "composedMarkerOriginGLTFm": [
+      1.119999990463257,
+      2.91,
+      0.11399999928474426
+    ],
+    "raisedMatrixCellCount": 12,
+    "visibleMemberNames": [
+      "MatrixObservationPlate",
+      "MatrixCell.A.00",
+      "MatrixCell.B.00",
+      "MatrixCell.C.00"
+    ],
+    "meaning": "an installed original A × B = C plaque; distinct from the reusable entry template; not a complete city/building nor knowledge evidence",
+    "cleanFromNative": {
+      "rawByteIdentical": true,
+      "decodedContentsIdentical": true,
+      "rebuiltSha256": "f28d6058346454f9ce572e6e4b6678e5d814edbab5d96381f5f6a7ae6ee1834a",
+      "sourceDecodedSceneSha256": "fd7a421eb15013e54bbc4b448ae1d12f1dea24a0153acea054314515f79bf933",
+      "rebuiltDecodedSceneSha256": "fd7a421eb15013e54bbc4b448ae1d12f1dea24a0153acea054314515f79bf933"
+    }
+  },
+  "otherSourcesAndEvidence": [
+    {
+      "file": "materials/generate_maps.py",
+      "bytes": 6196,
+      "sha256": "8a2753ebc0139db6b4c5395a1e94653e6613066b093bc40fdd67a86a24084a0e",
+      "role": "original pixel generator",
+      "originAndLicense": "first-party project-generated surfaces, geometry, scripts and evidence; repository Apache-2.0; no A3 artwork embedded"
+    },
+    {
+      "file": "materials/family.json",
+      "bytes": 9197,
+      "sha256": "dd2d83b37f86f15c2782e45a5442b2636b22f29c74658a122a38f93a37da1529",
+      "role": "shared PBR map families / scope",
+      "originAndLicense": "first-party project-generated surfaces, geometry, scripts and evidence; repository Apache-2.0; no A3 artwork embedded"
+    },
+    {
+      "file": "generic/source/make_threshold.py",
+      "bytes": 2053,
+      "sha256": "b6b5a36b090f941e154b1266be2d6e7b221cfc72595954b02067a8823628c8c4",
+      "role": "dedicated threshold capture / source",
+      "originAndLicense": "first-party project-generated surfaces, geometry, scripts and evidence; repository Apache-2.0; no A3 artwork embedded"
+    },
+    {
+      "file": "materials/surface-studio.blend",
+      "bytes": 2722759,
+      "sha256": "6eae9c3a7ca311aec09ceb28f11cb0081e1b0f9397e847b012c1b180b58558d9",
+      "role": "editable materials source/check studio",
+      "originAndLicense": "first-party project-generated surfaces, geometry, scripts and evidence; repository Apache-2.0; no A3 artwork embedded"
+    },
+    {
+      "file": "materials/surface-probe.glb",
+      "bytes": 2839428,
+      "sha256": "11086884c320dd94086e72495f58aea3a4a8a2b3a831923d1f6a507ae4d54c15",
+      "role": "secondary material-probe GLB; not a third primary architectural sample",
+      "originAndLicense": "first-party project-generated surfaces, geometry, scripts and evidence; repository Apache-2.0; no A3 artwork embedded"
+    },
+    {
+      "file": "materials/verification.json",
+      "bytes": 8458,
+      "sha256": "7ef154668d8020e1451631a0d85b5bc1c2e35ee2f78b27d360793492fbcf1b83",
+      "role": "materials clean export results",
+      "originAndLicense": "first-party project-generated surfaces, geometry, scripts and evidence; repository Apache-2.0; no A3 artwork embedded"
+    },
+    {
+      "file": "materials/assets-verified.json",
+      "bytes": 12199,
+      "sha256": "492832c6771283e6eedd1aa2e41cade53a50b2c670086e27b6ef925930ac9f9b",
+      "role": "GLB embedded pixel/slot to original material map",
+      "originAndLicense": "first-party project-generated surfaces, geometry, scripts and evidence; repository Apache-2.0; no A3 artwork embedded"
+    },
+    {
+      "file": "pipeline/texture-rebuild.json",
+      "bytes": 12159,
+      "sha256": "639082bea725ecf4d4584ebfbf8397c1e869759cbd895e9d344e896334f75860",
+      "role": "32 independent source/byte/pixel records",
+      "originAndLicense": "first-party project-generated surfaces, geometry, scripts and evidence; repository Apache-2.0; no A3 artwork embedded"
+    },
+    {
+      "file": "pipeline/pose-evidence.json",
+      "bytes": 5263,
+      "sha256": "415e77c5ab459b69220610cd4a16bf122d66971490c976121343a6e660f7f02d",
+      "role": "four decoded first triangle records",
+      "originAndLicense": "first-party project-generated surfaces, geometry, scripts and evidence; repository Apache-2.0; no A3 artwork embedded"
+    },
+    {
+      "file": "pipeline/installation-run.json",
+      "bytes": 1720,
+      "sha256": "d198df06ed54ad0605efefbbd554bc6c92311eea7f0536af463da616d7486a79",
+      "role": "installed detachable research sample and independent reconstruction",
+      "originAndLicense": "first-party project-generated surfaces, geometry, scripts and evidence; repository Apache-2.0; no A3 artwork embedded"
+    },
+    {
+      "file": "comparison/frame-sources.json",
+      "bytes": 2157,
+      "sha256": "79ff7e73c69a8ed3096ed8c6093e817fa76718425b5f7efe83a6012a0c759767",
+      "role": "eight source/runtime image fingerprints",
+      "originAndLicense": "first-party project-generated surfaces, geometry, scripts and evidence; repository Apache-2.0; no A3 artwork embedded"
+    },
+    {
+      "file": "comparison/e1-near-revision.json",
+      "bytes": 9659,
+      "sha256": "6c76c6799b6d817e79efc02c98dc0643cc8731f3dd8a1f943d058629484437ff",
+      "role": "fixed camera early rejection and final correction, physical image strip",
+      "originAndLicense": "first-party project-generated surfaces, geometry, scripts and evidence; repository Apache-2.0; no A3 artwork embedded"
+    },
+    {
+      "file": "comparison/e1-near-revision.jpg",
+      "bytes": 186919,
+      "sha256": "1e3cac4e59e6d2b31dc76a1c610d3cb4033ac24ebc276f7ef0c0be327811e0d2",
+      "role": "matched 1:1 source/first/final crops of real images; no retouch",
+      "originAndLicense": "first-party project-generated surfaces, geometry, scripts and evidence; repository Apache-2.0; no A3 artwork embedded"
+    },
+    {
+      "file": "viewer/asset-lock.json",
+      "bytes": 637,
+      "sha256": "7cfdc3a6a8b6d7085b2931e317e97109f910a510c3b104bb59b959e6049964b3",
+      "role": "actual GLB and camera contract identities recorded before loading",
+      "originAndLicense": "first-party project-generated surfaces, geometry, scripts and evidence; repository Apache-2.0; no A3 artwork embedded"
+    },
+    {
+      "file": "v08-webgl-1m.png",
+      "bytes": 725140,
+      "sha256": "10d4f16df9caf7d9cced6bba540cd21b4e56ba1fd6f6df615db35b9652c8acd5",
+      "role": "unmodified root copy of formal WebGL front, 1 m; same SHA as viewer proof",
+      "originAndLicense": "first-party project-generated surfaces, geometry, scripts and evidence; repository Apache-2.0; no A3 artwork embedded"
+    },
+    {
+      "file": "viewer/browser-run.json",
+      "bytes": 72597,
+      "sha256": "cd1bc4efcf4f61a920dd032fe12e6008f806aaad65d677d133fe68063aee145c",
+      "role": "real Chrome hardware WebGL specimen measurements",
+      "originAndLicense": "first-party project-generated surfaces, geometry, scripts and evidence; repository Apache-2.0; no A3 artwork embedded"
+    },
+    {
+      "file": "viewer/vendor/THREE-LICENSE.txt",
+      "bytes": 1081,
+      "sha256": "8b378ebe60e2fe500158cb0ac71cb5e8b7d92953c2abcc63a0eb90499653b5bc",
+      "role": "third-party program license",
+      "originAndLicense": "Three.js authors, MIT; not original project artwork; shipped upstream notice"
+    },
+    {
+      "file": "viewer/vendor/three.r187.js",
+      "bytes": 640928,
+      "sha256": "91fcaf5c1078777cedf11b174b35dd49e8ce5dd00f399aad4fd6a6e80bb19b8d",
+      "role": "runtime inspection library, including GLTFLoader and OrbitControls",
+      "originAndLicense": "Three.js authors, MIT; not original project artwork; shipped upstream notice"
+    }
+  ],
+  "measurementsLimits": "Only the submitted assets and poses; profile measurements and source images are not a performance floor or handheld/whole-city certification."
+}

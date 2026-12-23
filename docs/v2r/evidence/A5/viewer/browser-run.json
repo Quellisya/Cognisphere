@@ -1,0 +1,2588 @@
+{
+  "schema": "a5-live-proof/1",
+  "startedUTC": "2026-12-23T14:03:28.781263+00:00",
+  "host": {
+    "os": "Windows",
+    "osBuild": "10.0.26300",
+    "python": "3.14.7",
+    "pillow": "12.3.0",
+    "websockets": "17.3"
+  },
+  "fixture": false,
+  "assetPaths": {
+    "landmark.ai.core.ring-bay": {
+      "glbSource": "landmark/landmark-junction.glb",
+      "contractSource": "landmark/cameras.json",
+      "contractSHA256": "f9c7ab4b90bb84c4177b6d634677b1c2fde06baddaa31bc11d2a26a1285b4e60",
+      "sha256": "9ef4b25d42c9d16a037ae932186da6c0ccb2c5b0d172551aeb464862056b8ea3"
+    },
+    "generic.foldleaf.library.entry": {
+      "glbSource": "generic/runtime/foldleaf-entry.glb",
+      "contractSource": "generic/runtime/entry-contract.json",
+      "contractSHA256": "a9f09a0339dc85149e3296f6320374338517f00d7bc6af826657338e243e9f01",
+      "sha256": "eeb43663b474580341a59b642ce5759cd02bc3e2e87b754c566379de453982a6"
+    }
+  },
+  "captures": {
+    "landmark-front": {
+      "sourceCamera": {
+        "id": "v08-front",
+        "eye": [
+          30.4550915,
+          16.3863449,
+          5.4759998
+        ],
+        "target": [
+          30.4550915,
+          16.3863449,
+          4.4759998
+        ],
+        "up": [
+          0.0,
+          0.9999999,
+          -0.0
+        ],
+        "fovY": 51.0,
+        "near": 0.035,
+        "far": 600,
+        "aspect": 1.6,
+        "pixels": [
+          1280,
+          800
+        ],
+        "expectedHit": {
+          "distance": 1.0,
+          "point": [
+            30.4550915,
+            16.3863449,
+            4.4759998
+          ],
+          "mesh": "LM.HI.E1.Front.Index",
+          "runtimeMesh": "LM.RT.E1.Front.Index"
+        }
+      },
+      "observation": {
+        "ready": true,
+        "error": null,
+        "fixture": false,
+        "mode": "preset",
+        "assetId": "landmark.ai.core.ring-bay",
+        "poseId": "v08-front",
+        "eye": [
+          30.455092,
+          16.386345,
+          5.476
+        ],
+        "target": [
+          30.455092,
+          16.386345,
+          4.476
+        ],
+        "up": [
+          0,
+          1,
+          0
+        ],
+        "fovY": 51,
+        "near": 0.035,
+        "far": 600,
+        "aspect": 1.6,
+        "displayCSS": [
+          1280,
+          800
+        ],
+        "renderBuffer": [
+          1280,
+          800
+        ],
+        "pixelRatio": 1,
+        "frame": 29,
+        "gpu": {
+          "engine": "Three.js r187",
+          "api": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Laptop GPU (0x00002D58) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "vendor": "Google Inc. (NVIDIA)",
+          "glsl": "WebGL GLSL ES 3.00 (OpenGL ES GLSL ES 3.0 Chromium)",
+          "antialias": true
+        },
+        "selected": {
+          "mode": "center",
+          "ndc": [
+            0,
+            0
+          ]
+        },
+        "hit": {
+          "name": "LMRTE1FrontIndex_6",
+          "sourceNodePath": [
+            "LMRTE1FrontIndex_6",
+            "LM.RT.E1.Front.Index",
+            "LM.RT.Bearing.E1",
+            "LM.RT.Asset",
+            "Scene"
+          ],
+          "hitMeshWorldAABB": {
+            "min": [
+              30.302623,
+              16.110784,
+              4.469
+            ],
+            "max": [
+              31.04581,
+              16.570935,
+              4.5955
+            ],
+            "size": [
+              0.743187,
+              0.460152,
+              0.1265
+            ]
+          },
+          "isResearchMarker": false,
+          "distance": 1,
+          "point": [
+            30.455092,
+            16.386345,
+            4.476
+          ],
+          "faceIndex": 102,
+          "uv": [
+            0.225999,
+            0.137999
+          ]
+        },
+        "centerHit": {
+          "name": "LMRTE1FrontIndex_6",
+          "sourceNodePath": [
+            "LMRTE1FrontIndex_6",
+            "LM.RT.E1.Front.Index",
+            "LM.RT.Bearing.E1",
+            "LM.RT.Asset",
+            "Scene"
+          ],
+          "hitMeshWorldAABB": {
+            "min": [
+              30.302623,
+              16.110784,
+              4.469
+            ],
+            "max": [
+              31.04581,
+              16.570935,
+              4.5955
+            ],
+            "size": [
+              0.743187,
+              0.460152,
+              0.1265
+            ]
+          },
+          "isResearchMarker": false,
+          "distance": 1,
+          "point": [
+            30.455092,
+            16.386345,
+            4.476
+          ],
+          "faceIndex": 102,
+          "uv": [
+            0.225999,
+            0.137999
+          ]
+        },
+        "installation": null,
+        "asset": {
+          "sha256": "9ef4b25d42c9d16a037ae932186da6c0ccb2c5b0d172551aeb464862056b8ea3",
+          "bytes": 10112236,
+          "meshes": 109,
+          "triangles": 139608,
+          "materials": 14,
+          "loadedMaterials": [
+            {
+              "name": "LM_M04_BeadBlastedPearl",
+              "type": "MeshStandardMaterial",
+              "baseColorSpace": null,
+              "normalColorSpace": null,
+              "usesRoughnessMap": false,
+              "usesMetalnessMap": false,
+              "usesAOMap": false,
+              "transparent": false
+            },
+            {
+              "name": "CSK_M06",
+              "type": "MeshStandardMaterial",
+              "baseColorSpace": "srgb",
+              "normalColorSpace": "",
+              "usesRoughnessMap": true,
+              "usesMetalnessMap": true,
+              "usesAOMap": true,
+              "transparent": false
+            },
+            {
+              "name": "CSK_M07",
+              "type": "MeshStandardMaterial",
+              "baseColorSpace": "srgb",
+              "normalColorSpace": "",
+              "usesRoughnessMap": true,
+              "usesMetalnessMap": true,
+              "usesAOMap": true,
+              "transparent": false
+            },
+            {
+              "name": "CSK_M05",
+              "type": "MeshStandardMaterial",
+              "baseColorSpace": "srgb",
+              "normalColorSpace": "",
+              "usesRoughnessMap": true,
+              "usesMetalnessMap": true,
+              "usesAOMap": true,
+              "transparent": false
+            },
+            {
+              "name": "LM_SplitLabyrinth_EPDM",
+              "type": "MeshStandardMaterial",
+              "baseColorSpace": null,
+              "normalColorSpace": null,
+              "usesRoughnessMap": false,
+              "usesMetalnessMap": false,
+              "usesAOMap": false,
+              "transparent": false
+            },
+            {
+              "name": "LM_PaleEnamel_Inlay",
+              "type": "MeshStandardMaterial",
+              "baseColorSpace": null,
+              "normalColorSpace": null,
+              "usesRoughnessMap": false,
+              "usesMetalnessMap": false,
+              "usesAOMap": false,
+              "transparent": false
+            },
+            {
+              "name": "LM_MutedInspectionWitness",
+              "type": "MeshStandardMaterial",
+              "baseColorSpace": null,
+              "normalColorSpace": null,
+              "usesRoughnessMap": false,
+              "usesMetalnessMap": false,
+              "usesAOMap": false,
+              "transparent": false
+            },
+            {
+              "name": "CSK_M10_marker",
+              "type": "MeshStandardMaterial",
+              "baseColorSpace": "srgb",
+              "normalColorSpace": "",
+              "usesRoughnessMap": true,
+              "usesMetalnessMap": true,
+              "usesAOMap": true,
+              "transparent": false
+            },
+            {
+              "name": "LM_A5_SingleContactCoupon",
+              "type": "MeshStandardMaterial",
+              "baseColorSpace": "srgb",
+              "normalColorSpace": "",
+              "usesRoughnessMap": true,
+              "usesMetalnessMap": true,
+              "usesAOMap": true,
+              "transparent": false
+            },
+            {
+              "name": "LM_M08_DiagnosticLens",
+              "type": "MeshPhysicalMaterial",
+              "baseColorSpace": "srgb",
+              "normalColorSpace": "",
+              "usesRoughnessMap": true,
+              "usesMetalnessMap": true,
+              "usesAOMap": true,
+              "transparent": false
+            },
+            {
+              "name": "CSK_M02",
+              "type": "MeshStandardMaterial",
+              "baseColorSpace": "srgb",
+              "normalColorSpace": "",
+              "usesRoughnessMap": true,
+              "usesMetalnessMap": true,
+              "usesAOMap": true,
+              "transparent": false
+            },
+            {
+              "name": "CSK_M03",
+              "type": "MeshStandardMaterial",
+              "baseColorSpace": "srgb",
+              "normalColorSpace": "",
+              "usesRoughnessMap": true,
+              "usesMetalnessMap": true,
+              "usesAOMap": true,
+              "transparent": false
+            },
+            {
+              "name": "CSK_M08",
+              "type": "MeshStandardMaterial",
+              "baseColorSpace": "srgb",
+              "normalColorSpace": "",
+              "usesRoughnessMap": true,
+              "usesMetalnessMap": true,
+              "usesAOMap": true,
+              "transparent": false
+            },
+            {
+              "name": "CSK_M09",
+              "type": "MeshStandardMaterial",
+              "baseColorSpace": "srgb",
+              "normalColorSpace": "",
+              "usesRoughnessMap": true,
+              "usesMetalnessMap": true,
+              "usesAOMap": true,
+              "transparent": false
+            }
+          ],
+          "gltfMaterials": [
+            {
+              "name": "LM_M04_BeadBlastedPearl",
+              "baseColorMap": null,
+              "ormMap": null,
+              "occlusion": null,
+              "normalMap": null,
+              "alphaMode": "OPAQUE"
+            },
+            {
+              "name": "CSK_M06",
+              "baseColorMap": 2,
+              "ormMap": 1,
+              "occlusion": 1,
+              "normalMap": 0,
+              "alphaMode": "OPAQUE"
+            },
+            {
+              "name": "CSK_M07",
+              "baseColorMap": 5,
+              "ormMap": 4,
+              "occlusion": 4,
+              "normalMap": 3,
+              "alphaMode": "OPAQUE"
+            },
+            {
+              "name": "CSK_M05",
+              "baseColorMap": 8,
+              "ormMap": 7,
+              "occlusion": 7,
+              "normalMap": 6,
+              "alphaMode": "OPAQUE"
+            },
+            {
+              "name": "LM_SplitLabyrinth_EPDM",
+              "baseColorMap": null,
+              "ormMap": null,
+              "occlusion": null,
+              "normalMap": null,
+              "alphaMode": "OPAQUE"
+            },
+            {
+              "name": "LM_PaleEnamel_Inlay",
+              "baseColorMap": null,
+              "ormMap": null,
+              "occlusion": null,
+              "normalMap": null,
+              "alphaMode": "OPAQUE"
+            },
+            {
+              "name": "LM_MutedInspectionWitness",
+              "baseColorMap": null,
+              "ormMap": null,
+              "occlusion": null,
+              "normalMap": null,
+              "alphaMode": "OPAQUE"
+            },
+            {
+              "name": "CSK_M10_marker",
+              "baseColorMap": 11,
+              "ormMap": 10,
+              "occlusion": 10,
+              "normalMap": 9,
+              "alphaMode": "OPAQUE"
+            },
+            {
+              "name": "LM_A5_SingleContactCoupon",
+              "baseColorMap": 14,
+              "ormMap": 13,
+              "occlusion": 13,
+              "normalMap": 12,
+              "alphaMode": "OPAQUE"
+            },
+            {
+              "name": "LM_M08_DiagnosticLens",
+              "baseColorMap": 17,
+              "ormMap": 16,
+              "occlusion": 16,
+              "normalMap": 15,
+              "alphaMode": "OPAQUE"
+            },
+            {
+              "name": "CSK_M02",
+              "baseColorMap": 20,
+              "ormMap": 19,
+              "occlusion": 19,
+              "normalMap": 18,
+              "alphaMode": "OPAQUE"
+            },
+            {
+              "name": "CSK_M03",
+              "baseColorMap": 23,
+              "ormMap": 22,
+              "occlusion": 22,
+              "normalMap": 21,
+              "alphaMode": "OPAQUE"
+            },
+            {
+              "name": "CSK_M08",
+              "baseColorMap": 26,
+              "ormMap": 25,
+              "occlusion": 25,
+              "normalMap": 24,
+              "alphaMode": "OPAQUE"
+            },
+            {
+              "name": "CSK_M09",
+              "baseColorMap": 29,
+              "ormMap": 28,
+              "occlusion": 28,
+              "normalMap": 27,
+              "alphaMode": "OPAQUE"
+            }
+          ],
+          "gltfImages": 27,
+          "gltfTextures": 30,
+          "bounds": {
+            "min": [
+              -60,
+              0,
+              -60
+            ],
+            "max": [
+              60,
+              103,
+              60
+            ],
+            "size": [
+              120,
+              103,
+              120
+            ]
+          },
+          "externalResources": 0
+        },
+        "light": {
+          "directionToSun": [
+            -0.40161,
+            0.722897,
+            0.562254
+          ],
+          "color": "#ffffff",
+          "intensity": 2.4,
+          "worldLinearRGB": [
+            0.72,
+            0.72,
+            0.72
+          ],
+          "worldStrength": 0.36,
+          "sourceSunAngularDiameterDeg": 4,
+          "sourceDiskApproximation": "fixed HDR disk projected from source card at inspection point",
+          "webGLShadowFilter": "fixed world-space PCF, not Cycles area shadow integration",
+          "shadow": {
+            "profile": "fixed E1 inspection volume / metric bias",
+            "mapSizePx": 4096,
+            "projectionWidthM": 3.5,
+            "worldTexelMm": 0.8544921875,
+            "clipNearM": 0.25,
+            "clipFarM": 138.15832083591928,
+            "depthBiasNormalized": -1.7402865798471105e-05,
+            "depthBiasMm": -2.4,
+            "normalBiasMm": 0.85
+          },
+          "toneMapping": "AgX",
+          "exposureEV": 0,
+          "shadowMapPx": 4096
+        },
+        "draw": {
+          "calls": 220,
+          "triangles": 355808
+        }
+      },
+      "distanceDifferenceM": 0.0,
+      "intersectionPointDifferenceM": 5e-07
+    },
+    "landmark-oblique": {
+      "sourceCamera": {
+        "id": "v08-oblique",
+        "eye": [
+          30.6910496,
+          16.9013424,
+          5.3019476
+        ],
+        "target": [
+          30.4562302,
+          16.3888283,
+          4.4759998
+        ],
+        "up": [
+          -0.140155,
+          0.858679,
+          -0.4929779
+        ],
+        "fovY": 51.0,
+        "near": 0.035,
+        "far": 600,
+        "aspect": 1.6,
+        "pixels": [
+          1280,
+          800
+        ],
+        "expectedHit": {
+          "distance": 1.0,
+          "point": [
+            30.4562302,
+            16.3888283,
+            4.4759998
+          ],
+          "mesh": "LM.HI.E1.Front.Index",
+          "runtimeMesh": "LM.RT.E1.Front.Index"
+        }
+      },
+      "observation": {
+        "ready": true,
+        "error": null,
+        "fixture": false,
+        "mode": "preset",
+        "assetId": "landmark.ai.core.ring-bay",
+        "poseId": "v08-oblique",
+        "eye": [
+          30.69105,
+          16.901342,
+          5.301948
+        ],
+        "target": [
+          30.45623,
+          16.388828,
+          4.476
+        ],
+        "up": [
+          -0.140155,
+          0.858679,
+          -0.492978
+        ],
+        "fovY": 51,
+        "near": 0.035,
+        "far": 600,
+        "aspect": 1.6,
+        "displayCSS": [
+          1280,
+          800
+        ],
+        "renderBuffer": [
+          1280,
+          800
+        ],
+        "pixelRatio": 1,
+        "frame": 97,
+        "gpu": {
+          "engine": "Three.js r187",
+          "api": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Laptop GPU (0x00002D58) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "vendor": "Google Inc. (NVIDIA)",
+          "glsl": "WebGL GLSL ES 3.00 (OpenGL ES GLSL ES 3.0 Chromium)",
+          "antialias": true
+        },
+        "selected": {
+          "mode": "center",
+          "ndc": [
+            0,
+            0
+          ]
+        },
+        "hit": {
+          "name": "LMRTE1FrontIndex_6",
+          "sourceNodePath": [
+            "LMRTE1FrontIndex_6",
+            "LM.RT.E1.Front.Index",
+            "LM.RT.Bearing.E1",
+            "LM.RT.Asset",
+            "Scene"
+          ],
+          "hitMeshWorldAABB": {
+            "min": [
+              30.302623,
+              16.110784,
+              4.469
+            ],
+            "max": [
+              31.04581,
+              16.570935,
+              4.5955
+            ],
+            "size": [
+              0.743187,
+              0.460152,
+              0.1265
+            ]
+          },
+          "isResearchMarker": false,
+          "distance": 1,
+          "point": [
+            30.45623,
+            16.388828,
+            4.476
+          ],
+          "faceIndex": 102,
+          "uv": [
+            0.228425,
+            0.136743
+          ]
+        },
+        "centerHit": {
+          "name": "LMRTE1FrontIndex_6",
+          "sourceNodePath": [
+            "LMRTE1FrontIndex_6",
+            "LM.RT.E1.Front.Index",
+            "LM.RT.Bearing.E1",
+            "LM.RT.Asset",
+            "Scene"
+          ],
+          "hitMeshWorldAABB": {
+            "min": [
+              30.302623,
+              16.110784,
+              4.469
+            ],
+            "max": [
+              31.04581,
+              16.570935,
+              4.5955
+            ],
+            "size": [
+              0.743187,
+              0.460152,
+              0.1265
+            ]
+          },
+          "isResearchMarker": false,
+          "distance": 1,
+          "point": [
+            30.45623,
+            16.388828,
+            4.476
+          ],
+          "faceIndex": 102,
+          "uv": [
+            0.228425,
+            0.136743
+          ]
+        },
+        "installation": null,
+        "asset": {
+          "sha256": "9ef4b25d42c9d16a037ae932186da6c0ccb2c5b0d172551aeb464862056b8ea3",
+          "bytes": 10112236,
+          "meshes": 109,
+          "triangles": 139608,
+          "materials": 14,
+          "loadedMaterials": [
+            {
+              "name": "LM_M04_BeadBlastedPearl",
+              "type": "MeshStandardMaterial",
+              "baseColorSpace": null,
+              "normalColorSpace": null,
+              "usesRoughnessMap": false,
+              "usesMetalnessMap": false,
+              "usesAOMap": false,
+              "transparent": false
+            },
+            {
+              "name": "CSK_M06",
+              "type": "MeshStandardMaterial",
+              "baseColorSpace": "srgb",
+              "normalColorSpace": "",
+              "usesRoughnessMap": true,
+              "usesMetalnessMap": true,
+              "usesAOMap": true,
+              "transparent": false
+            },
+            {
+              "name": "CSK_M07",
+              "type": "MeshStandardMaterial",
+              "baseColorSpace": "srgb",
+              "normalColorSpace": "",
+              "usesRoughnessMap": true,
+              "usesMetalnessMap": true,
+              "usesAOMap": true,
+              "transparent": false
+            },
+            {
+              "name": "CSK_M05",
+              "type": "MeshStandardMaterial",
+              "baseColorSpace": "srgb",
+              "normalColorSpace": "",
+              "usesRoughnessMap": true,
+              "usesMetalnessMap": true,
+              "usesAOMap": true,
+              "transparent": false
+            },
+            {
+              "name": "LM_SplitLabyrinth_EPDM",
+              "type": "MeshStandardMaterial",
+              "baseColorSpace": null,
+              "normalColorSpace": null,
+              "usesRoughnessMap": false,
+              "usesMetalnessMap": false,
+              "usesAOMap": false,
+              "transparent": false
+            },
+            {
+              "name": "LM_PaleEnamel_Inlay",
+              "type": "MeshStandardMaterial",
+              "baseColorSpace": null,
+              "normalColorSpace": null,
+              "usesRoughnessMap": false,
+              "usesMetalnessMap": false,
+              "usesAOMap": false,
+              "transparent": false
+            },
+            {
+              "name": "LM_MutedInspectionWitness",
+              "type": "MeshStandardMaterial",
+              "baseColorSpace": null,
+              "normalColorSpace": null,
+              "usesRoughnessMap": false,
+              "usesMetalnessMap": false,
+              "usesAOMap": false,
+              "transparent": false
+            },
+            {
+              "name": "CSK_M10_marker",
+              "type": "MeshStandardMaterial",
+              "baseColorSpace": "srgb",
+              "normalColorSpace": "",
+              "usesRoughnessMap": true,
+              "usesMetalnessMap": true,
+              "usesAOMap": true,
+              "transparent": false
+            },
+            {
+              "name": "LM_A5_SingleContactCoupon",
+              "type": "MeshStandardMaterial",
+              "baseColorSpace": "srgb",
+              "normalColorSpace": "",
+              "usesRoughnessMap": true,
+              "usesMetalnessMap": true,
+              "usesAOMap": true,
+              "transparent": false
+            },
+            {
+              "name": "LM_M08_DiagnosticLens",
+              "type": "MeshPhysicalMaterial",
+              "baseColorSpace": "srgb",
+              "normalColorSpace": "",
+              "usesRoughnessMap": true,
+              "usesMetalnessMap": true,
+              "usesAOMap": true,
+              "transparent": false
+            },
+            {
+              "name": "CSK_M02",
+              "type": "MeshStandardMaterial",
+              "baseColorSpace": "srgb",
+              "normalColorSpace": "",
+              "usesRoughnessMap": true,
+              "usesMetalnessMap": true,
+              "usesAOMap": true,
+              "transparent": false
+            },
+            {
+              "name": "CSK_M03",
+              "type": "MeshStandardMaterial",
+              "baseColorSpace": "srgb",
+              "normalColorSpace": "",
+              "usesRoughnessMap": true,
+              "usesMetalnessMap": true,
+              "usesAOMap": true,
+              "transparent": false
+            },
+            {
+              "name": "CSK_M08",
+              "type": "MeshStandardMaterial",
+              "baseColorSpace": "srgb",
+              "normalColorSpace": "",
+              "usesRoughnessMap": true,
+              "usesMetalnessMap": true,
+              "usesAOMap": true,
+              "transparent": false
+            },
+            {
+              "name": "CSK_M09",
+              "type": "MeshStandardMaterial",
+              "baseColorSpace": "srgb",
+              "normalColorSpace": "",
+              "usesRoughnessMap": true,
+              "usesMetalnessMap": true,
+              "usesAOMap": true,
+              "transparent": false
+            }
+          ],
+          "gltfMaterials": [
+            {
+              "name": "LM_M04_BeadBlastedPearl",
+              "baseColorMap": null,
+              "ormMap": null,
+              "occlusion": null,
+              "normalMap": null,
+              "alphaMode": "OPAQUE"
+            },
+            {
+              "name": "CSK_M06",
+              "baseColorMap": 2,
+              "ormMap": 1,
+              "occlusion": 1,
+              "normalMap": 0,
+              "alphaMode": "OPAQUE"
+            },
+            {
+              "name": "CSK_M07",
+              "baseColorMap": 5,
+              "ormMap": 4,
+              "occlusion": 4,
+              "normalMap": 3,
+              "alphaMode": "OPAQUE"
+            },
+            {
+              "name": "CSK_M05",
+              "baseColorMap": 8,
+              "ormMap": 7,
+              "occlusion": 7,
+              "normalMap": 6,
+              "alphaMode": "OPAQUE"
+            },
+            {
+              "name": "LM_SplitLabyrinth_EPDM",
+              "baseColorMap": null,
+              "ormMap": null,
+              "occlusion": null,
+              "normalMap": null,
+              "alphaMode": "OPAQUE"
+            },
+            {
+              "name": "LM_PaleEnamel_Inlay",
+              "baseColorMap": null,
+              "ormMap": null,
+              "occlusion": null,
+              "normalMap": null,
+              "alphaMode": "OPAQUE"
+            },
+            {
+              "name": "LM_MutedInspectionWitness",
+              "baseColorMap": null,
+              "ormMap": null,
+              "occlusion": null,
+              "normalMap": null,
+              "alphaMode": "OPAQUE"
+            },
+            {
+              "name": "CSK_M10_marker",
+              "baseColorMap": 11,
+              "ormMap": 10,
+              "occlusion": 10,
+              "normalMap": 9,
+              "alphaMode": "OPAQUE"
+            },
+            {
+              "name": "LM_A5_SingleContactCoupon",
+              "baseColorMap": 14,
+              "ormMap": 13,
+              "occlusion": 13,
+              "normalMap": 12,
+              "alphaMode": "OPAQUE"
+            },
+            {
+              "name": "LM_M08_DiagnosticLens",
+              "baseColorMap": 17,
+              "ormMap": 16,
+              "occlusion": 16,
+              "normalMap": 15,
+              "alphaMode": "OPAQUE"
+            },
+            {
+              "name": "CSK_M02",
+              "baseColorMap": 20,
+              "ormMap": 19,
+              "occlusion": 19,
+              "normalMap": 18,
+              "alphaMode": "OPAQUE"
+            },
+            {
+              "name": "CSK_M03",
+              "baseColorMap": 23,
+              "ormMap": 22,
+              "occlusion": 22,
+              "normalMap": 21,
+              "alphaMode": "OPAQUE"
+            },
+            {
+              "name": "CSK_M08",
+              "baseColorMap": 26,
+              "ormMap": 25,
+              "occlusion": 25,
+              "normalMap": 24,
+              "alphaMode": "OPAQUE"
+            },
+            {
+              "name": "CSK_M09",
+              "baseColorMap": 29,
+              "ormMap": 28,
+              "occlusion": 28,
+              "normalMap": 27,
+              "alphaMode": "OPAQUE"
+            }
+          ],
+          "gltfImages": 27,
+          "gltfTextures": 30,
+          "bounds": {
+            "min": [
+              -60,
+              0,
+              -60
+            ],
+            "max": [
+              60,
+              103,
+              60
+            ],
+            "size": [
+              120,
+              103,
+              120
+            ]
+          },
+          "externalResources": 0
+        },
+        "light": {
+          "directionToSun": [
+            -0.40161,
+            0.722897,
+            0.562254
+          ],
+          "color": "#ffffff",
+          "intensity": 2.4,
+          "worldLinearRGB": [
+            0.72,
+            0.72,
+            0.72
+          ],
+          "worldStrength": 0.36,
+          "sourceSunAngularDiameterDeg": 4,
+          "sourceDiskApproximation": "fixed HDR disk projected from source card at inspection point",
+          "webGLShadowFilter": "fixed world-space PCF, not Cycles area shadow integration",
+          "shadow": {
+            "profile": "fixed E1 inspection volume / metric bias",
+            "mapSizePx": 4096,
+            "projectionWidthM": 3.5,
+            "worldTexelMm": 0.8544921875,
+            "clipNearM": 0.25,
+            "clipFarM": 138.15832083591928,
+            "depthBiasNormalized": -1.7402865798471105e-05,
+            "depthBiasMm": -2.4,
+            "normalBiasMm": 0.85
+          },
+          "toneMapping": "AgX",
+          "exposureEV": 0,
+          "shadowMapPx": 4096
+        },
+        "draw": {
+          "calls": 216,
+          "triangles": 338888
+        }
+      },
+      "distanceDifferenceM": 0.0,
+      "intersectionPointDifferenceM": 4e-07
+    },
+    "generic-front": {
+      "sourceCamera": {
+        "id": "v07-front",
+        "eye": [
+          -0.65,
+          2.12,
+          4.2
+        ],
+        "target": [
+          0.0,
+          2.14,
+          -0.1
+        ],
+        "up": [
+          -0.0006873831152915955,
+          0.9999895095825195,
+          0.004547251388430595
+        ],
+        "fovY": 44.4433546936895,
+        "near": 0.06,
+        "far": 125,
+        "aspect": 1.5,
+        "pixels": [
+          960,
+          640
+        ],
+        "expectedHit": {
+          "distance": 4.27292,
+          "point": [
+            -0.011355027556419373,
+            2.139650821685791,
+            -0.02488195151090622
+          ],
+          "mesh": "Leaf vertical extrusion.001"
+        }
+      },
+      "observation": {
+        "ready": true,
+        "error": null,
+        "fixture": false,
+        "mode": "preset",
+        "assetId": "generic.foldleaf.library.entry",
+        "poseId": "v07-front",
+        "eye": [
+          -0.65,
+          2.12,
+          4.2
+        ],
+        "target": [
+          0,
+          2.14,
+          -0.1
+        ],
+        "up": [
+          -0.000687,
+          0.99999,
+          0.004547
+        ],
+        "fovY": 44.4433546936895,
+        "near": 0.06,
+        "far": 125,
+        "aspect": 1.5,
+        "displayCSS": [
+          960,
+          640
+        ],
+        "renderBuffer": [
+          960,
+          640
+        ],
+        "pixelRatio": 1,
+        "frame": 223,
+        "gpu": {
+          "engine": "Three.js r187",
+          "api": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Laptop GPU (0x00002D58) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "vendor": "Google Inc. (NVIDIA)",
+          "glsl": "WebGL GLSL ES 3.00 (OpenGL ES GLSL ES 3.0 Chromium)",
+          "antialias": true
+        },
+        "selected": {
+          "mode": "center",
+          "ndc": [
+            0,
+            0
+          ]
+        },
+        "hit": {
+          "name": "P01_LeftLeafbatched-mesh_1",
+          "sourceNodePath": [
+            "P01_LeftLeafbatched-mesh_1",
+            "P01_LeftLeaf.surface",
+            "P01_LeftLeaf",
+            "generic.foldleaf.library.entry",
+            "A5_GLB_RUNTIME_ONLY"
+          ],
+          "hitMeshWorldAABB": {
+            "min": [
+              -2.1045,
+              0.035,
+              -0.233
+            ],
+            "max": [
+              -0.0055,
+              4.285,
+              -0.02
+            ],
+            "size": [
+              2.099,
+              4.25,
+              0.213
+            ]
+          },
+          "isResearchMarker": false,
+          "distance": 4.281578,
+          "point": [
+            -0.010062,
+            2.13969,
+            -0.033438
+          ],
+          "faceIndex": 79,
+          "uv": [
+            -0.010056,
+            -1.139686
+          ]
+        },
+        "centerHit": {
+          "name": "P01_LeftLeafbatched-mesh_1",
+          "sourceNodePath": [
+            "P01_LeftLeafbatched-mesh_1",
+            "P01_LeftLeaf.surface",
+            "P01_LeftLeaf",
+            "generic.foldleaf.library.entry",
+            "A5_GLB_RUNTIME_ONLY"
+          ],
+          "hitMeshWorldAABB": {
+            "min": [
+              -2.1045,
+              0.035,
+              -0.233
+            ],
+            "max": [
+              -0.0055,
+              4.285,
+              -0.02
+            ],
+            "size": [
+              2.099,
+              4.25,
+              0.213
+            ]
+          },
+          "isResearchMarker": false,
+          "distance": 4.281578,
+          "point": [
+            -0.010062,
+            2.13969,
+            -0.033438
+          ],
+          "faceIndex": 79,
+          "uv": [
+            -0.010056,
+            -1.139686
+          ]
+        },
+        "installation": {
+          "mounted": true,
+          "instanceId": "math.matrix-multiplication.research-center.entry",
+          "templateId": "generic.foldleaf.library.entry",
+          "presetSource": "generic/runtime/matrix-research-entry.json",
+          "presetSHA256": "603806257670fe7e77d9d099bd0c933670e3de52112b75a7e57975ac37b9f513",
+          "markerSource": "generic/runtime/matrix-marker.glb",
+          "marker": {
+            "triangles": 13124,
+            "nodesWithGeometry": [
+              "BracketReturn.A1-1",
+              "BracketReturn.A11",
+              "BracketReturn.A-1-1",
+              "BracketReturn.A-11",
+              "BracketReturn.B1-1",
+              "BracketReturn.B11",
+              "BracketReturn.B-1-1",
+              "BracketReturn.B-11",
+              "BracketReturn.C1-1",
+              "BracketReturn.C11",
+              "BracketReturn.C-1-1",
+              "BracketReturn.C-11",
+              "BracketSpine.A1",
+              "BracketSpine.A-1",
+              "BracketSpine.B1",
+              "BracketSpine.B-1",
+              "BracketSpine.C1",
+              "BracketSpine.C-1",
+              "CarrierEar.1",
+              "CarrierEar.-1",
+              "EqualsBar.1",
+              "EqualsBar.-1",
+              "FaceRivet",
+              "FaceRivet.001",
+              "FaceRivet.002",
+              "FaceRivet.003",
+              "MatrixCell.A.00",
+              "MatrixCell.A.01",
+              "MatrixCell.A.10",
+              "MatrixCell.A.11",
+              "MatrixCell.B.00",
+              "MatrixCell.B.01",
+              "MatrixCell.B.10",
+              "MatrixCell.B.11",
+              "MatrixCell.C.00",
+              "MatrixCell.C.01",
+              "MatrixCell.C.10",
+              "MatrixCell.C.11",
+              "MatrixEnamelBed",
+              "MatrixObservationPlate",
+              "MatrixThinOuterLip",
+              "ProductCross.1",
+              "ProductCross.-1",
+              "RailClampScrew.1",
+              "RailClampScrew.-1",
+              "RailContactPacker.1",
+              "RailContactPacker.-1"
+            ],
+            "sourceNodes": [
+              "BracketReturn.A1-1",
+              "BracketReturn.A11",
+              "BracketReturn.A-1-1",
+              "BracketReturn.A-11",
+              "BracketReturn.B1-1",
+              "BracketReturn.B11",
+              "BracketReturn.B-1-1",
+              "BracketReturn.B-11",
+              "BracketReturn.C1-1",
+              "BracketReturn.C11",
+              "BracketReturn.C-1-1",
+              "BracketReturn.C-11",
+              "BracketSpine.A1",
+              "BracketSpine.A-1",
+              "BracketSpine.B1",
+              "BracketSpine.B-1",
+              "BracketSpine.C1",
+              "BracketSpine.C-1",
+              "CarrierEar.1",
+              "CarrierEar.-1",
+              "EqualsBar.1",
+              "EqualsBar.-1",
+              "FaceRivet",
+              "FaceRivet.001",
+              "FaceRivet.002",
+              "FaceRivet.003",
+              "MatrixCell.A.00",
+              "MatrixCell.A.01",
+              "MatrixCell.A.10",
+              "MatrixCell.A.11",
+              "MatrixCell.B.00",
+              "MatrixCell.B.01",
+              "MatrixCell.B.10",
+              "MatrixCell.B.11",
+              "MatrixCell.C.00",
+              "MatrixCell.C.01",
+              "MatrixCell.C.10",
+              "MatrixCell.C.11",
+              "MatrixEnamelBed",
+              "MatrixObservationPlate",
+              "MatrixThinOuterLip",
+              "ProductCross.1",
+              "ProductCross.-1",
+              "RailClampScrew.1",
+              "RailClampScrew.-1",
+              "RailContactPacker.1",
+              "RailContactPacker.-1",
+              "MatrixResearchRoot"
+            ],
+            "sha256": "f28d6058346454f9ce572e6e4b6678e5d814edbab5d96381f5f6a7ae6ee1834a",
+            "bytes": 994952,
+            "embeddedImages": 0
+          },
+          "declaredMount": "P01_RightLeaf",
+          "actualMount": "P01_RightLeaf",
+          "actualParentStableId": "generic.foldleaf.library.entry.P01_RightLeaf",
+          "socket": "DOOR_R_Pivot",
+          "realSocketWorld": [
+            2.135,
+            0,
+            0.132
+          ],
+          "parentWorld": [
+            2.135,
+            0,
+            0.132
+          ],
+          "localPosition": [
+            -1.015,
+            2.91,
+            -0.018
+          ],
+          "localQuaternion": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "localScale": [
+            1,
+            1,
+            1
+          ],
+          "worldPosition": [
+            1.12,
+            2.91,
+            0.114
+          ],
+          "worldBounds": {
+            "min": [
+              0.64,
+              2.6905,
+              0.074
+            ],
+            "max": [
+              1.6,
+              3.1055,
+              0.195
+            ]
+          },
+          "projectedBoundsNDC": {
+            "min": [
+              0.251369,
+              0.304792
+            ],
+            "max": [
+              0.617273,
+              0.569
+            ]
+          },
+          "visibleSurfaceTrace": {
+            "ndc": [
+              0.43478895987749533,
+              0.4328724401071395
+            ],
+            "hit": {
+              "name": "MatrixCellB00",
+              "sourceNodePath": [
+                "MatrixCell.B.00",
+                "MatrixResearchRoot",
+                "matrix_research_identity_authoring",
+                "P01_RightLeaf",
+                "generic.foldleaf.library.entry",
+                "A5_GLB_RUNTIME_ONLY"
+              ],
+              "hitMeshWorldAABB": {
+                "min": [
+                  1.0565,
+                  2.8775,
+                  0.179
+                ],
+                "max": [
+                  1.1075,
+                  2.9185,
+                  0.195
+                ],
+                "size": [
+                  0.051,
+                  0.041,
+                  0.016
+                ]
+              },
+              "isResearchMarker": true,
+              "distance": 4.434837,
+              "point": [
+                1.09366,
+                2.886422,
+                0.195
+              ],
+              "faceIndex": 364,
+              "uv": null
+            }
+          }
+        },
+        "asset": {
+          "sha256": "eeb43663b474580341a59b642ce5759cd02bc3e2e87b754c566379de453982a6",
+          "bytes": 6717540,
+          "meshes": 44,
+          "triangles": 35280,
+          "materials": 11,
+          "loadedMaterials": [
+            {
+              "name": "M05_Graphite",
+              "type": "MeshStandardMaterial",
+              "baseColorSpace": "srgb",
+              "normalColorSpace": "",
+              "usesRoughnessMap": true,
+              "usesMetalnessMap": true,
+              "usesAOMap": true,
+              "transparent": false
+            },
+            {
+              "name": "M09_JadeShingle",
+              "type": "MeshStandardMaterial",
+              "baseColorSpace": "srgb",
+              "normalColorSpace": "",
+              "usesRoughnessMap": true,
+              "usesMetalnessMap": true,
+              "usesAOMap": true,
+              "transparent": false
+            },
+            {
+              "name": "M03_BoneShell",
+              "type": "MeshStandardMaterial",
+              "baseColorSpace": "srgb",
+              "normalColorSpace": "",
+              "usesRoughnessMap": true,
+              "usesMetalnessMap": true,
+              "usesAOMap": true,
+              "transparent": false
+            },
+            {
+              "name": "M06_BrushedMetal",
+              "type": "MeshStandardMaterial",
+              "baseColorSpace": "srgb",
+              "normalColorSpace": "",
+              "usesRoughnessMap": true,
+              "usesMetalnessMap": true,
+              "usesAOMap": true,
+              "transparent": false
+            },
+            {
+              "name": "G08_InsetLiner",
+              "type": "MeshStandardMaterial",
+              "baseColorSpace": null,
+              "normalColorSpace": null,
+              "usesRoughnessMap": false,
+              "usesMetalnessMap": false,
+              "usesAOMap": false,
+              "transparent": false
+            },
+            {
+              "name": "M10_PinpointAmber",
+              "type": "MeshStandardMaterial",
+              "baseColorSpace": null,
+              "normalColorSpace": null,
+              "usesRoughnessMap": false,
+              "usesMetalnessMap": false,
+              "usesAOMap": false,
+              "transparent": false
+            },
+            {
+              "name": "G11_TreadWear",
+              "type": "MeshStandardMaterial",
+              "baseColorSpace": "srgb",
+              "normalColorSpace": "",
+              "usesRoughnessMap": true,
+              "usesMetalnessMap": true,
+              "usesAOMap": true,
+              "transparent": false
+            },
+            {
+              "name": "G02_EPDM_seal",
+              "type": "MeshStandardMaterial",
+              "baseColorSpace": null,
+              "normalColorSpace": null,
+              "usesRoughnessMap": false,
+              "usesMetalnessMap": false,
+              "usesAOMap": false,
+              "transparent": false
+            },
+            {
+              "name": "M07_AnodizedBronze",
+              "type": "MeshStandardMaterial",
+              "baseColorSpace": "srgb",
+              "normalColorSpace": "",
+              "usesRoughnessMap": true,
+              "usesMetalnessMap": true,
+              "usesAOMap": true,
+              "transparent": false
+            },
+            {
+              "name": "M08_SmokeGlass_dual",
+              "type": "MeshPhysicalMaterial",
+              "baseColorSpace": null,
+              "normalColorSpace": null,
+              "usesRoughnessMap": false,
+              "usesMetalnessMap": false,
+              "usesAOMap": false,
+              "transparent": false
+            },
+            {
+              "name": "G09_InnerGlass",
+              "type": "MeshPhysicalMaterial",
+              "baseColorSpace": null,
+              "normalColorSpace": null,
+              "usesRoughnessMap": false,
+              "usesMetalnessMap": false,
+              "usesAOMap": false,
+              "transparent": false
+            }
+          ],
+          "gltfMaterials": [
+            {
+              "name": "M05_Graphite",
+              "baseColorMap": 2,
+              "ormMap": 1,
+              "occlusion": 1,
+              "normalMap": 0,
+              "alphaMode": "OPAQUE"
+            },
+            {
+              "name": "M09_JadeShingle",
+              "baseColorMap": 5,
+              "ormMap": 4,
+              "occlusion": 4,
+              "normalMap": 3,
+              "alphaMode": "OPAQUE"
+            },
+            {
+              "name": "M03_BoneShell",
+              "baseColorMap": 8,
+              "ormMap": 7,
+              "occlusion": 7,
+              "normalMap": 6,
+              "alphaMode": "OPAQUE"
+            },
+            {
+              "name": "M06_BrushedMetal",
+              "baseColorMap": 11,
+              "ormMap": 10,
+              "occlusion": 10,
+              "normalMap": 9,
+              "alphaMode": "OPAQUE"
+            },
+            {
+              "name": "G08_InsetLiner",
+              "baseColorMap": null,
+              "ormMap": null,
+              "occlusion": null,
+              "normalMap": null,
+              "alphaMode": "OPAQUE"
+            },
+            {
+              "name": "M10_PinpointAmber",
+              "baseColorMap": null,
+              "ormMap": null,
+              "occlusion": null,
+              "normalMap": null,
+              "alphaMode": "OPAQUE"
+            },
+            {
+              "name": "G11_TreadWear",
+              "baseColorMap": 14,
+              "ormMap": 13,
+              "occlusion": 13,
+              "normalMap": 12,
+              "alphaMode": "OPAQUE"
+            },
+            {
+              "name": "G02_EPDM_seal",
+              "baseColorMap": null,
+              "ormMap": null,
+              "occlusion": null,
+              "normalMap": null,
+              "alphaMode": "OPAQUE"
+            },
+            {
+              "name": "M07_AnodizedBronze",
+              "baseColorMap": 17,
+              "ormMap": 16,
+              "occlusion": 16,
+              "normalMap": 15,
+              "alphaMode": "OPAQUE"
+            },
+            {
+              "name": "M08_SmokeGlass_dual",
+              "baseColorMap": null,
+              "ormMap": null,
+              "occlusion": null,
+              "normalMap": null,
+              "alphaMode": "OPAQUE"
+            },
+            {
+              "name": "G09_InnerGlass",
+              "baseColorMap": null,
+              "ormMap": null,
+              "occlusion": null,
+              "normalMap": null,
+              "alphaMode": "OPAQUE"
+            }
+          ],
+          "gltfImages": 18,
+          "gltfTextures": 18,
+          "bounds": {
+            "min": [
+              -4.29,
+              -0.145,
+              -1.395
+            ],
+            "max": [
+              10.71,
+              6.265,
+              1.42
+            ],
+            "size": [
+              15,
+              6.41,
+              2.815
+            ]
+          },
+          "externalResources": 0
+        },
+        "light": {
+          "directionToSun": [
+            -0.40161,
+            0.722897,
+            0.562254
+          ],
+          "color": "#ffffff",
+          "intensity": 3,
+          "worldLinearRGB": [
+            0.75,
+            0.78,
+            0.79
+          ],
+          "worldStrength": 0.48,
+          "sourceSunAngularDiameterDeg": 6,
+          "sourceDiskApproximation": null,
+          "webGLShadowFilter": "fixed world-space PCF, not Cycles area shadow integration",
+          "shadow": {
+            "profile": "original entrance / bootstrap volume",
+            "mapSizePx": 2048,
+            "projectionWidthM": 15.749295064713952,
+            "worldTexelMm": 7.690085480817359,
+            "clipNearM": 0.1,
+            "clipFarM": 59.24788519414186,
+            "depthBiasNormalized": -3.5e-05,
+            "depthBiasMm": -2.0701759817949648,
+            "normalBiasMm": 0.6
+          },
+          "toneMapping": "AgX",
+          "exposureEV": 0,
+          "shadowMapPx": 2048
+        },
+        "draw": {
+          "calls": 257,
+          "triangles": 139348
+        }
+      },
+      "distanceDifferenceM": 0.008658,
+      "intersectionPointDifferenceM": 0.0086533
+    },
+    "generic-oblique": {
+      "sourceCamera": {
+        "id": "v07-oblique",
+        "eye": [
+          5.05,
+          2.58,
+          4.45
+        ],
+        "target": [
+          7.02,
+          2.63,
+          0.23
+        ],
+        "up": [
+          -0.0045412033796310425,
+          0.999942421913147,
+          0.009727783501148224
+        ],
+        "fovY": 44.4433546936895,
+        "near": 0.06,
+        "far": 125,
+        "aspect": 1.5,
+        "pixels": [
+          960,
+          640
+        ],
+        "expectedHit": {
+          "distance": 4.60307,
+          "point": [
+            6.996999740600586,
+            2.6294164657592773,
+            0.27926939725875854
+          ],
+          "mesh": "Glazing cap face.001"
+        }
+      },
+      "observation": {
+        "ready": true,
+        "error": null,
+        "fixture": false,
+        "mode": "preset",
+        "assetId": "generic.foldleaf.library.entry",
+        "poseId": "v07-oblique",
+        "eye": [
+          5.05,
+          2.58,
+          4.45
+        ],
+        "target": [
+          7.02,
+          2.63,
+          0.23
+        ],
+        "up": [
+          -0.004541,
+          0.999942,
+          0.009728
+        ],
+        "fovY": 44.4433546936895,
+        "near": 0.06,
+        "far": 125,
+        "aspect": 1.5,
+        "displayCSS": [
+          960,
+          640
+        ],
+        "renderBuffer": [
+          960,
+          640
+        ],
+        "pixelRatio": 1,
+        "frame": 268,
+        "gpu": {
+          "engine": "Three.js r187",
+          "api": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Laptop GPU (0x00002D58) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "vendor": "Google Inc. (NVIDIA)",
+          "glsl": "WebGL GLSL ES 3.00 (OpenGL ES GLSL ES 3.0 Chromium)",
+          "antialias": true
+        },
+        "selected": {
+          "mode": "center",
+          "ndc": [
+            0,
+            0
+          ]
+        },
+        "hit": {
+          "name": "W01_FixedCassettebatched-mesh_6",
+          "sourceNodePath": [
+            "W01_FixedCassettebatched-mesh_6",
+            "W01_FixedCassette.surface",
+            "W01_FixedCassette",
+            "generic.foldleaf.library.entry",
+            "A5_GLB_RUNTIME_ONLY"
+          ],
+          "hitMeshWorldAABB": {
+            "min": [
+              4.3,
+              0.836521,
+              -0.34
+            ],
+            "max": [
+              9.76,
+              4.16,
+              0.61
+            ],
+            "size": [
+              5.46,
+              3.323479,
+              0.95
+            ]
+          },
+          "isResearchMarker": false,
+          "distance": 4.60307,
+          "point": [
+            6.997,
+            2.629416,
+            0.279269
+          ],
+          "faceIndex": 84,
+          "uv": [
+            0.27927,
+            -1.629419
+          ]
+        },
+        "centerHit": {
+          "name": "W01_FixedCassettebatched-mesh_6",
+          "sourceNodePath": [
+            "W01_FixedCassettebatched-mesh_6",
+            "W01_FixedCassette.surface",
+            "W01_FixedCassette",
+            "generic.foldleaf.library.entry",
+            "A5_GLB_RUNTIME_ONLY"
+          ],
+          "hitMeshWorldAABB": {
+            "min": [
+              4.3,
+              0.836521,
+              -0.34
+            ],
+            "max": [
+              9.76,
+              4.16,
+              0.61
+            ],
+            "size": [
+              5.46,
+              3.323479,
+              0.95
+            ]
+          },
+          "isResearchMarker": false,
+          "distance": 4.60307,
+          "point": [
+            6.997,
+            2.629416,
+            0.279269
+          ],
+          "faceIndex": 84,
+          "uv": [
+            0.27927,
+            -1.629419
+          ]
+        },
+        "installation": {
+          "mounted": true,
+          "instanceId": "math.matrix-multiplication.research-center.entry",
+          "templateId": "generic.foldleaf.library.entry",
+          "presetSource": "generic/runtime/matrix-research-entry.json",
+          "presetSHA256": "603806257670fe7e77d9d099bd0c933670e3de52112b75a7e57975ac37b9f513",
+          "markerSource": "generic/runtime/matrix-marker.glb",
+          "marker": {
+            "triangles": 13124,
+            "nodesWithGeometry": [
+              "BracketReturn.A1-1",
+              "BracketReturn.A11",
+              "BracketReturn.A-1-1",
+              "BracketReturn.A-11",
+              "BracketReturn.B1-1",
+              "BracketReturn.B11",
+              "BracketReturn.B-1-1",
+              "BracketReturn.B-11",
+              "BracketReturn.C1-1",
+              "BracketReturn.C11",
+              "BracketReturn.C-1-1",
+              "BracketReturn.C-11",
+              "BracketSpine.A1",
+              "BracketSpine.A-1",
+              "BracketSpine.B1",
+              "BracketSpine.B-1",
+              "BracketSpine.C1",
+              "BracketSpine.C-1",
+              "CarrierEar.1",
+              "CarrierEar.-1",
+              "EqualsBar.1",
+              "EqualsBar.-1",
+              "FaceRivet",
+              "FaceRivet.001",
+              "FaceRivet.002",
+              "FaceRivet.003",
+              "MatrixCell.A.00",
+              "MatrixCell.A.01",
+              "MatrixCell.A.10",
+              "MatrixCell.A.11",
+              "MatrixCell.B.00",
+              "MatrixCell.B.01",
+              "MatrixCell.B.10",
+              "MatrixCell.B.11",
+              "MatrixCell.C.00",
+              "MatrixCell.C.01",
+              "MatrixCell.C.10",
+              "MatrixCell.C.11",
+              "MatrixEnamelBed",
+              "MatrixObservationPlate",
+              "MatrixThinOuterLip",
+              "ProductCross.1",
+              "ProductCross.-1",
+              "RailClampScrew.1",
+              "RailClampScrew.-1",
+              "RailContactPacker.1",
+              "RailContactPacker.-1"
+            ],
+            "sourceNodes": [
+              "BracketReturn.A1-1",
+              "BracketReturn.A11",
+              "BracketReturn.A-1-1",
+              "BracketReturn.A-11",
+              "BracketReturn.B1-1",
+              "BracketReturn.B11",
+              "BracketReturn.B-1-1",
+              "BracketReturn.B-11",
+              "BracketReturn.C1-1",
+              "BracketReturn.C11",
+              "BracketReturn.C-1-1",
+              "BracketReturn.C-11",
+              "BracketSpine.A1",
+              "BracketSpine.A-1",
+              "BracketSpine.B1",
+              "BracketSpine.B-1",
+              "BracketSpine.C1",
+              "BracketSpine.C-1",
+              "CarrierEar.1",
+              "CarrierEar.-1",
+              "EqualsBar.1",
+              "EqualsBar.-1",
+              "FaceRivet",
+              "FaceRivet.001",
+              "FaceRivet.002",
+              "FaceRivet.003",
+              "MatrixCell.A.00",
+              "MatrixCell.A.01",
+              "MatrixCell.A.10",
+              "MatrixCell.A.11",
+              "MatrixCell.B.00",
+              "MatrixCell.B.01",
+              "MatrixCell.B.10",
+              "MatrixCell.B.11",
+              "MatrixCell.C.00",
+              "MatrixCell.C.01",
+              "MatrixCell.C.10",
+              "MatrixCell.C.11",
+              "MatrixEnamelBed",
+              "MatrixObservationPlate",
+              "MatrixThinOuterLip",
+              "ProductCross.1",
+              "ProductCross.-1",
+              "RailClampScrew.1",
+              "RailClampScrew.-1",
+              "RailContactPacker.1",
+              "RailContactPacker.-1",
+              "MatrixResearchRoot"
+            ],
+            "sha256": "f28d6058346454f9ce572e6e4b6678e5d814edbab5d96381f5f6a7ae6ee1834a",
+            "bytes": 994952,
+            "embeddedImages": 0
+          },
+          "declaredMount": "P01_RightLeaf",
+          "actualMount": "P01_RightLeaf",
+          "actualParentStableId": "generic.foldleaf.library.entry.P01_RightLeaf",
+          "socket": "DOOR_R_Pivot",
+          "realSocketWorld": [
+            2.135,
+            0,
+            0.132
+          ],
+          "parentWorld": [
+            2.135,
+            0,
+            0.132
+          ],
+          "localPosition": [
+            -1.015,
+            2.91,
+            -0.018
+          ],
+          "localQuaternion": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "localScale": [
+            1,
+            1,
+            1
+          ],
+          "worldPosition": [
+            1.12,
+            2.91,
+            0.114
+          ],
+          "worldBounds": {
+            "min": [
+              0.64,
+              2.6905,
+              0.074
+            ],
+            "max": [
+              1.6,
+              3.1055,
+              0.195
+            ]
+          },
+          "projectedBoundsNDC": {
+            "min": [
+              -4.749917,
+              0.081621
+            ],
+            "max": [
+              -3.234135,
+              0.61831
+            ]
+          },
+          "visibleSurfaceTrace": null
+        },
+        "asset": {
+          "sha256": "eeb43663b474580341a59b642ce5759cd02bc3e2e87b754c566379de453982a6",
+          "bytes": 6717540,
+          "meshes": 44,
+          "triangles": 35280,
+          "materials": 11,
+          "loadedMaterials": [
+            {
+              "name": "M05_Graphite",
+              "type": "MeshStandardMaterial",
+              "baseColorSpace": "srgb",
+              "normalColorSpace": "",
+              "usesRoughnessMap": true,
+              "usesMetalnessMap": true,
+              "usesAOMap": true,
+              "transparent": false
+            },
+            {
+              "name": "M09_JadeShingle",
+              "type": "MeshStandardMaterial",
+              "baseColorSpace": "srgb",
+              "normalColorSpace": "",
+              "usesRoughnessMap": true,
+              "usesMetalnessMap": true,
+              "usesAOMap": true,
+              "transparent": false
+            },
+            {
+              "name": "M03_BoneShell",
+              "type": "MeshStandardMaterial",
+              "baseColorSpace": "srgb",
+              "normalColorSpace": "",
+              "usesRoughnessMap": true,
+              "usesMetalnessMap": true,
+              "usesAOMap": true,
+              "transparent": false
+            },
+            {
+              "name": "M06_BrushedMetal",
+              "type": "MeshStandardMaterial",
+              "baseColorSpace": "srgb",
+              "normalColorSpace": "",
+              "usesRoughnessMap": true,
+              "usesMetalnessMap": true,
+              "usesAOMap": true,
+              "transparent": false
+            },
+            {
+              "name": "G08_InsetLiner",
+              "type": "MeshStandardMaterial",
+              "baseColorSpace": null,
+              "normalColorSpace": null,
+              "usesRoughnessMap": false,
+              "usesMetalnessMap": false,
+              "usesAOMap": false,
+              "transparent": false
+            },
+            {
+              "name": "M10_PinpointAmber",
+              "type": "MeshStandardMaterial",
+              "baseColorSpace": null,
+              "normalColorSpace": null,
+              "usesRoughnessMap": false,
+              "usesMetalnessMap": false,
+              "usesAOMap": false,
+              "transparent": false
+            },
+            {
+              "name": "G11_TreadWear",
+              "type": "MeshStandardMaterial",
+              "baseColorSpace": "srgb",
+              "normalColorSpace": "",
+              "usesRoughnessMap": true,
+              "usesMetalnessMap": true,
+              "usesAOMap": true,
+              "transparent": false
+            },
+            {
+              "name": "G02_EPDM_seal",
+              "type": "MeshStandardMaterial",
+              "baseColorSpace": null,
+              "normalColorSpace": null,
+              "usesRoughnessMap": false,
+              "usesMetalnessMap": false,
+              "usesAOMap": false,
+              "transparent": false
+            },
+            {
+              "name": "M07_AnodizedBronze",
+              "type": "MeshStandardMaterial",
+              "baseColorSpace": "srgb",
+              "normalColorSpace": "",
+              "usesRoughnessMap": true,
+              "usesMetalnessMap": true,
+              "usesAOMap": true,
+              "transparent": false
+            },
+            {
+              "name": "M08_SmokeGlass_dual",
+              "type": "MeshPhysicalMaterial",
+              "baseColorSpace": null,
+              "normalColorSpace": null,
+              "usesRoughnessMap": false,
+              "usesMetalnessMap": false,
+              "usesAOMap": false,
+              "transparent": false
+            },
+            {
+              "name": "G09_InnerGlass",
+              "type": "MeshPhysicalMaterial",
+              "baseColorSpace": null,
+              "normalColorSpace": null,
+              "usesRoughnessMap": false,
+              "usesMetalnessMap": false,
+              "usesAOMap": false,
+              "transparent": false
+            }
+          ],
+          "gltfMaterials": [
+            {
+              "name": "M05_Graphite",
+              "baseColorMap": 2,
+              "ormMap": 1,
+              "occlusion": 1,
+              "normalMap": 0,
+              "alphaMode": "OPAQUE"
+            },
+            {
+              "name": "M09_JadeShingle",
+              "baseColorMap": 5,
+              "ormMap": 4,
+              "occlusion": 4,
+              "normalMap": 3,
+              "alphaMode": "OPAQUE"
+            },
+            {
+              "name": "M03_BoneShell",
+              "baseColorMap": 8,
+              "ormMap": 7,
+              "occlusion": 7,
+              "normalMap": 6,
+              "alphaMode": "OPAQUE"
+            },
+            {
+              "name": "M06_BrushedMetal",
+              "baseColorMap": 11,
+              "ormMap": 10,
+              "occlusion": 10,
+              "normalMap": 9,
+              "alphaMode": "OPAQUE"
+            },
+            {
+              "name": "G08_InsetLiner",
+              "baseColorMap": null,
+              "ormMap": null,
+              "occlusion": null,
+              "normalMap": null,
+              "alphaMode": "OPAQUE"
+            },
+            {
+              "name": "M10_PinpointAmber",
+              "baseColorMap": null,
+              "ormMap": null,
+              "occlusion": null,
+              "normalMap": null,
+              "alphaMode": "OPAQUE"
+            },
+            {
+              "name": "G11_TreadWear",
+              "baseColorMap": 14,
+              "ormMap": 13,
+              "occlusion": 13,
+              "normalMap": 12,
+              "alphaMode": "OPAQUE"
+            },
+            {
+              "name": "G02_EPDM_seal",
+              "baseColorMap": null,
+              "ormMap": null,
+              "occlusion": null,
+              "normalMap": null,
+              "alphaMode": "OPAQUE"
+            },
+            {
+              "name": "M07_AnodizedBronze",
+              "baseColorMap": 17,
+              "ormMap": 16,
+              "occlusion": 16,
+              "normalMap": 15,
+              "alphaMode": "OPAQUE"
+            },
+            {
+              "name": "M08_SmokeGlass_dual",
+              "baseColorMap": null,
+              "ormMap": null,
+              "occlusion": null,
+              "normalMap": null,
+              "alphaMode": "OPAQUE"
+            },
+            {
+              "name": "G09_InnerGlass",
+              "baseColorMap": null,
+              "ormMap": null,
+              "occlusion": null,
+              "normalMap": null,
+              "alphaMode": "OPAQUE"
+            }
+          ],
+          "gltfImages": 18,
+          "gltfTextures": 18,
+          "bounds": {
+            "min": [
+              -4.29,
+              -0.145,
+              -1.395
+            ],
+            "max": [
+              10.71,
+              6.265,
+              1.42
+            ],
+            "size": [
+              15,
+              6.41,
+              2.815
+            ]
+          },
+          "externalResources": 0
+        },
+        "light": {
+          "directionToSun": [
+            -0.40161,
+            0.722897,
+            0.562254
+          ],
+          "color": "#ffffff",
+          "intensity": 3,
+          "worldLinearRGB": [
+            0.75,
+            0.78,
+            0.79
+          ],
+          "worldStrength": 0.48,
+          "sourceSunAngularDiameterDeg": 6,
+          "sourceDiskApproximation": null,
+          "webGLShadowFilter": "fixed world-space PCF, not Cycles area shadow integration",
+          "shadow": {
+            "profile": "original entrance / bootstrap volume",
+            "mapSizePx": 2048,
+            "projectionWidthM": 15.749295064713952,
+            "worldTexelMm": 7.690085480817359,
+            "clipNearM": 0.1,
+            "clipFarM": 59.24788519414186,
+            "depthBiasNormalized": -3.5e-05,
+            "depthBiasMm": -2.0701759817949648,
+            "normalBiasMm": 0.6
+          },
+          "toneMapping": "AgX",
+          "exposureEV": 0,
+          "shadowMapPx": 2048
+        },
+        "draw": {
+          "calls": 129,
+          "triangles": 74604
+        }
+      },
+      "distanceDifferenceM": 0.0,
+      "intersectionPointDifferenceM": 7e-07
+    }
+  },
+  "interactions": {
+    "landmark": {
+      "orbitEyeDeltaM": 0.879797,
+      "wheelEyeDeltaM": 0.074055,
+      "radiusBeforeZoomM": 1.000001,
+      "radiusAfterZoomM": 0.925946,
+      "restoredEyeDeltaM": 0.0,
+      "pickedNDC": [
+        0.049999975702867516,
+        0.03999999222482087
+      ],
+      "pickedRealMesh": {
+        "name": "LMRTE1FrontIndex_6",
+        "sourceNodePath": [
+          "LMRTE1FrontIndex_6",
+          "LM.RT.E1.Front.Index",
+          "LM.RT.Bearing.E1",
+          "LM.RT.Asset",
+          "Scene"
+        ],
+        "hitMeshWorldAABB": {
+          "min": [
+            30.302623,
+            16.110784,
+            4.469
+          ],
+          "max": [
+            31.04581,
+            16.570935,
+            4.5955
+          ],
+          "size": [
+            0.743187,
+            0.460152,
+            0.1265
+          ]
+        },
+        "isResearchMarker": false,
+        "distance": 1.00091,
+        "point": [
+          30.49325,
+          16.405424,
+          4.476
+        ],
+        "faceIndex": 102,
+        "uv": [
+          0.267814,
+          0.146457
+        ]
+      },
+      "lightUnchanged": true
+    },
+    "generic": {
+      "orbitEyeDeltaM": 3.607065,
+      "wheelEyeDeltaM": 0.322055,
+      "radiusBeforeZoomM": 4.348896,
+      "radiusAfterZoomM": 4.026841,
+      "restoredEyeDeltaM": 0.0,
+      "pickedNDC": [
+        0.049999975334659386,
+        0.04000002959840876
+      ],
+      "pickedRealMesh": {
+        "name": "P01_RightLeafbatched-mesh_1",
+        "sourceNodePath": [
+          "P01_RightLeafbatched-mesh_1",
+          "P01_RightLeaf.surface",
+          "P01_RightLeaf",
+          "generic.foldleaf.library.entry",
+          "A5_GLB_RUNTIME_ONLY"
+        ],
+        "hitMeshWorldAABB": {
+          "min": [
+            0.0055,
+            0.035,
+            -0.233
+          ],
+          "max": [
+            2.1045,
+            4.285,
+            -0.02
+          ],
+          "size": [
+            2.099,
+            4.25,
+            0.213
+          ]
+        },
+        "isResearchMarker": false,
+        "distance": 4.301067,
+        "point": [
+          0.122642,
+          2.21001,
+          -0.030142
+        ],
+        "faceIndex": 35,
+        "uv": [
+          0.122639,
+          -1.210006
+        ]
+      },
+      "lightUnchanged": true
+    }
+  },
+  "images": {
+    "landmark-front": {
+      "path": "proof/landmark-front.png",
+      "sha256": "10d4f16df9caf7d9cced6bba540cd21b4e56ba1fd6f6df615db35b9652c8acd5",
+      "pixels": [
+        1280,
+        800
+      ],
+      "occupiedLumaBins": 159,
+      "lumaStdDev": 23.862
+    },
+    "landmark-oblique": {
+      "path": "proof/landmark-oblique.png",
+      "sha256": "d6ecbd038f10f691854ceaa73c195ddec63b27b0eb3a1b01f7cab7e847fc90a7",
+      "pixels": [
+        1280,
+        800
+      ],
+      "occupiedLumaBins": 212,
+      "lumaStdDev": 23.066
+    },
+    "generic-front": {
+      "path": "proof/generic-front.png",
+      "sha256": "b8bb4a6d8a6757212fc1145bf5fe8a345b44e32ac4f48cb97816ddcf282d7b29",
+      "pixels": [
+        960,
+        640
+      ],
+      "occupiedLumaBins": 165,
+      "lumaStdDev": 26.797
+    },
+    "generic-oblique": {
+      "path": "proof/generic-oblique.png",
+      "sha256": "dec40a2dfc92a3a53f67d89c17f4edde13607686f175585f07414899a681e7ff",
+      "pixels": [
+        960,
+        640
+      ],
+      "occupiedLumaBins": 159,
+      "lumaStdDev": 41.551
+    },
+    "generic-template-front": {
+      "path": "proof/generic-template-front.png",
+      "sha256": "bc06ba68d488252640a5a53ed89ff40f8f388663aedfaa8e9d970421e85d4793",
+      "pixels": [
+        960,
+        640
+      ],
+      "occupiedLumaBins": 162,
+      "lumaStdDev": 26.815
+    },
+    "workbench": {
+      "path": "proof/workbench.png",
+      "sha256": "d3375f193264ff65db4c977fdef8f93963d56aa20cae7bb31c687102009e8271",
+      "pixels": [
+        1440,
+        950
+      ],
+      "occupiedLumaBins": 195,
+      "lumaStdDev": 48.07
+    }
+  },
+  "browser": "Chrome/159.0.8154.108",
+  "gpuBrowser": {
+    "devices": [
+      {
+        "deviceString": "NVIDIA GeForce RTX 5070 Laptop GPU",
+        "vendorId": 4318,
+        "deviceId": 11608,
+        "driverVersion": "32.0.15.9621"
+      },
+      {
+        "deviceString": "Intel(R) UHD Graphics",
+        "vendorId": 32902,
+        "deviceId": 42891,
+        "driverVersion": "32.0.101.6651"
+      },
+      {
+        "deviceString": "Intel(R) UHD Graphics",
+        "vendorId": 32902,
+        "deviceId": 42891,
+        "driverVersion": "32.0.101.6651"
+      },
+      {
+        "deviceString": "Intel(R) UHD Graphics",
+        "vendorId": 32902,
+        "deviceId": 42891,
+        "driverVersion": "32.0.101.6651"
+      },
+      {
+        "deviceString": "Microsoft Basic Render Driver",
+        "vendorId": 5140,
+        "deviceId": 140,
+        "driverVersion": "10.0.26100.10248"
+      }
+    ],
+    "webgl": "enabled"
+  },
+  "actualCanvas": {
+    "engine": "Three.js r187",
+    "api": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Laptop GPU (0x00002D58) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "vendor": "Google Inc. (NVIDIA)",
+    "glsl": "WebGL GLSL ES 3.00 (OpenGL ES GLSL ES 3.0 Chromium)",
+    "antialias": true
+  },
+  "light": {
+    "directionToSun": [
+      -0.40161,
+      0.722897,
+      0.562254
+    ],
+    "color": "#ffffff",
+    "intensity": 2.4,
+    "worldLinearRGB": [
+      0.72,
+      0.72,
+      0.72
+    ],
+    "worldStrength": 0.36,
+    "sourceSunAngularDiameterDeg": 4,
+    "sourceDiskApproximation": "fixed HDR disk projected from source card at inspection point",
+    "webGLShadowFilter": "fixed world-space PCF, not Cycles area shadow integration",
+    "shadow": {
+      "profile": "fixed E1 inspection volume / metric bias",
+      "mapSizePx": 4096,
+      "projectionWidthM": 3.5,
+      "worldTexelMm": 0.8544921875,
+      "clipNearM": 0.25,
+      "clipFarM": 138.15832083591928,
+      "depthBiasNormalized": -1.7402865798471105e-05,
+      "depthBiasMm": -2.4,
+      "normalBiasMm": 0.85
+    },
+    "toneMapping": "AgX",
+    "exposureEV": 0,
+    "shadowMapPx": 4096
+  },
+  "harness": "Fresh profile, verified WebGL2, browser compositor screenshots, no software fallback",
+  "installationContrast": {
+    "instanceId": "math.matrix-multiplication.research-center.entry",
+    "templateId": "generic.foldleaf.library.entry",
+    "preset": "generic/runtime/matrix-research-entry.json",
+    "presetSHA256": "603806257670fe7e77d9d099bd0c933670e3de52112b75a7e57975ac37b9f513",
+    "nativeParentNode": "P01_RightLeaf",
+    "nativeSocket": "DOOR_R_Pivot",
+    "actualWorldPosition": [
+      1.12,
+      2.91,
+      0.114
+    ],
+    "frontActualVisibleMesh": {
+      "name": "MatrixCellB00",
+      "sourceNodePath": [
+        "MatrixCell.B.00",
+        "MatrixResearchRoot",
+        "matrix_research_identity_authoring",
+        "P01_RightLeaf",
+        "generic.foldleaf.library.entry",
+        "A5_GLB_RUNTIME_ONLY"
+      ],
+      "hitMeshWorldAABB": {
+        "min": [
+          1.0565,
+          2.8775,
+          0.179
+        ],
+        "max": [
+          1.1075,
+          2.9185,
+          0.195
+        ],
+        "size": [
+          0.051,
+          0.041,
+          0.016
+        ]
+      },
+      "isResearchMarker": true,
+      "distance": 4.434837,
+      "point": [
+        1.09366,
+        2.886422,
+        0.195
+      ],
+      "faceIndex": 364,
+      "uv": null
+    },
+    "separateThirdGLB": "generic/runtime/matrix-marker.glb",
+    "markerSHA256": "f28d6058346454f9ce572e6e4b6678e5d814edbab5d96381f5f6a7ae6ee1834a",
+    "markerTriangleCount": 13124,
+    "sameCameraNoMarker": "proof/generic-template-front.png",
+    "sameCameraInstalled": "proof/generic-front.png",
+    "changedPixelsAtLeastFourCodeValues": 21347,
+    "changedPixelBoundingBox": [
+      603,
+      141,
+      781,
+      283
+    ],
+    "reversibleViaUI": true
+  },
+  "network": {
+    "offsitePageRequests": 0,
+    "pageExceptions": 0,
+    "GLBResponses": [
+      [
+        "<loopback>/asset/0.glb",
+        200
+      ],
+      [
+        "<loopback>/asset/1.glb",
+        200
+      ],
+      [
+        "<loopback>/asset/matrix-marker.glb",
+        200
+      ]
+    ]
+  },
+  "limits": [
+    "Two component close-ups, not G0, G1, engine selection, a full city, or promised performance.",
+    "Fixed camera, sun direction, and exposure. Offline path tracing and hardware WebGL2 differ."
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "id": "math.matrix-multiplication.research-center.entry",
+  "marker_origin_actual_gltf_m": [
+    1.1200000047683716,
+    2.9100000858306885,
+    0.11400000005960464
+  ],
+  "template_native_sha256": "db0602c94ab95b1665d10d81f212e1523d3eee6c4c22f3224399c53208ba0219",
+  "editable_high_signature": "bb8dedec04be611a6149dd71f1b49c3532707b5baeac9f12bc434c131f383e61",
+  "marker_native_sha256": "b51a34cd79b760fb91b5967f0d4e407139075312eef007753629fad41cb6a7fd",
+  "marker_glb_sha256": "585e71ec11d0e319afcd705426e7cf11c4b902af6d084a1e407ba85e4c5d2e48",
+  "preset_sha256": "b3e8704344835a1dd751aa31fd4de79aa88d5695e829c08cb8e9d37ac921509b",
+  "attachment_count": 1,
+  "visible_matrix_cell_meshes": 12,
+  "source": "genuine base native geometry + attached original marker native collection, matching the browser instance preset",
+  "shots": {
+    "front": {
+      "clipped_projection_marker_plate_px": [
+        602.9,
+        152.1,
+        773.9,
+        221.6
+      ],
+      "centre_ray_part": "Leaf vertical extrusion.001",
+      "centre_ray_m": 4.27292,
+      "camera": "CAM_front",
+      "pixel_size": [
+        960,
+        640
+      ],
+      "samples": 16,
+      "device": "CPU",
+      "png": "research-front.png",
+      "sha256": "290644f434fee88805e4d86047928877995e204585571a12c9706371a761b90a"
+    },
+    "oblique": {
+      "clipped_projection_marker_plate_px": [
+        -1778.4,
+        151.6,
+        -1090.2,
+        293.4
+      ],
+      "centre_ray_part": "Glazing cap face.001",
+      "centre_ray_m": 4.60307,
+      "camera": "CAM_oblique",
+      "pixel_size": [
+        960,
+        640
+      ],
+      "samples": 16,
+      "device": "CPU",
+      "png": "research-oblique.png",
+      "sha256": "66353b75b49100bc1c9ded0b263c9f0984b52a53c98f09553843b0f36a0010f8"
+    }
+  },
+  "shipping_paired_preset": {
+    "preset_sha256": "603806257670fe7e77d9d099bd0c933670e3de52112b75a7e57975ac37b9f513",
+    "marker_glb_sha256": "f28d6058346454f9ce572e6e4b6678e5d814edbab5d96381f5f6a7ae6ee1834a",
+    "template_glb_sha256": "eeb43663b474580341a59b642ce5759cd02bc3e2e87b754c566379de453982a6",
+    "note": "The post-capture marker export omits the unreferenced UV on 5 constant PBR factors. Native geometry, materials, attach transform and both camera rectangles are unchanged."
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "instanceId": "math.matrix-multiplication.research-center.entry",
+  "geometryTemplateId": "generic.foldleaf.library.entry",
+  "preset": "generic/runtime/matrix-research-entry.json",
+  "presetSha256": "603806257670fe7e77d9d099bd0c933670e3de52112b75a7e57975ac37b9f513",
+  "source": "generic/model/matrix-marker.blend",
+  "sourceSha256": "b51a34cd79b760fb91b5967f0d4e407139075312eef007753629fad41cb6a7fd",
+  "runtime": "generic/runtime/matrix-marker.glb",
+  "runtimeSha256": "f28d6058346454f9ce572e6e4b6678e5d814edbab5d96381f5f6a7ae6ee1834a",
+  "runtimeBytes": 994952,
+  "triangles": 13124,
+  "materials": 5,
+  "textureCount": 0,
+  "template": "generic/runtime/foldleaf-entry.glb",
+  "templateSha256": "eeb43663b474580341a59b642ce5759cd02bc3e2e87b754c566379de453982a6",
+  "socketId": "DOOR_R_Pivot",
+  "templateParentNode": "P01_RightLeaf",
+  "attachmentRootNode": "MatrixResearchRoot",
+  "composedMarkerOriginGLTFm": [
+    1.119999990463257,
+    2.91,
+    0.11399999928474426
+  ],
+  "raisedMatrixCellCount": 12,
+  "visibleMemberNames": [
+    "MatrixObservationPlate",
+    "MatrixCell.A.00",
+    "MatrixCell.B.00",
+    "MatrixCell.C.00"
+  ],
+  "meaning": "an installed original A × B = C plaque; distinct from the reusable entry template; not a complete city/building nor knowledge evidence",
+  "cleanFromNative": {
+    "rawByteIdentical": true,
+    "decodedContentsIdentical": true,
+    "rebuiltSha256": "f28d6058346454f9ce572e6e4b6678e5d814edbab5d96381f5f6a7ae6ee1834a",
+    "sourceDecodedSceneSha256": "fd7a421eb15013e54bbc4b448ae1d12f1dea24a0153acea054314515f79bf933",
+    "rebuiltDecodedSceneSha256": "fd7a421eb15013e54bbc4b448ae1d12f1dea24a0153acea054314515f79bf933"
+  }
+}

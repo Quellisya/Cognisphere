@@ -1,0 +1,118 @@
+{
+  "algorithm": "SHA-256",
+  "scope": "all delivered files in this lane except this self-referential manifest",
+  "files": {
+    "README.md": {
+      "bytes": 12869,
+      "sha256": "e9e817eff039c8574552b5cb61b3777ae135b463ba71e7cec5871957444c909e"
+    },
+    "build.py": {
+      "bytes": 13497,
+      "sha256": "9a687d5b16fe9d678fde00ca67cebb67678911224bf4a669e4488e7c026eefdb"
+    },
+    "geom_ops.py": {
+      "bytes": 7805,
+      "sha256": "000993947e935dee428cb5e90973d6e8297a7121aa0cb471c247d118f413ff5a"
+    },
+    "scaffold.py": {
+      "bytes": 10841,
+      "sha256": "3a1443a11897abcd5e483220382a2b0f4733ac2784eba64dfd1834142cc346f3"
+    },
+    "bearing.py": {
+      "bytes": 8551,
+      "sha256": "48e52d4b32d83370fd8e2abe50e08028fc15c5de6bc63d5ecbab90f73732efeb"
+    },
+    "finishes.py": {
+      "bytes": 1623,
+      "sha256": "51eb20e77f312eed136bac812591ded584769dee24b5539d9b320d98f3fda480"
+    },
+    "calibrated_uv.py": {
+      "bytes": 2357,
+      "sha256": "48ea4a9667eced7de2ac7557b8624fd90cf001e1ccee1a167205246788e6b524"
+    },
+    "bevel-uv.cal": {
+      "bytes": 38490,
+      "sha256": "aed1a72b58577ef740d6f191bca33131f06bf00aeec174ad9f2eddcaca401bff"
+    },
+    "export_runtime.py": {
+      "bytes": 1856,
+      "sha256": "05480fd51f26c522465f46045d90a68bd5d59c61dd70d86990b8d6e1a87d5803"
+    },
+    "inspect_glb.py": {
+      "bytes": 6394,
+      "sha256": "26583dc7b028b386563029e3af5d5354d9dd42a9fa11ae9300ff9aa3c8bb3604"
+    },
+    "render_source.py": {
+      "bytes": 1668,
+      "sha256": "13812b48dc28c12859ec01415e2b5d34b8ed628c695d242767f59cd8748158e8"
+    },
+    "verify_delivery.py": {
+      "bytes": 4924,
+      "sha256": "f60a8f3125b098115727b3a2f4f6c8b003c996d5bea94bb199fcc92621105148"
+    },
+    "high_signature.py": {
+      "bytes": 4393,
+      "sha256": "ae11e27134139c3c9153f570e47954ba5a3bee50fa5efd86bef990a562a417ca"
+    },
+    "lod_evidence.py": {
+      "bytes": 6403,
+      "sha256": "17883d2e39dff7af81f87de1f1970315244efd0b1ee9f711977847b9236b707b"
+    },
+    "high-equivalence.json": {
+      "bytes": 3008,
+      "sha256": "50477dd3c71b88e0557e3b17be2d7d794ae62d2685834b75a58144b6d761ab94"
+    },
+    "lod-detail.json": {
+      "bytes": 3953,
+      "sha256": "6149ee87984c7f74b479248cc85c73553e059ac08d05f212cdb619f6c781b90d"
+    },
+    "landmark-junction.glb": {
+      "bytes": 10112236,
+      "sha256": "9ef4b25d42c9d16a037ae932186da6c0ccb2c5b0d172551aeb464862056b8ea3"
+    },
+    "meridian-junction-high.blend": {
+      "bytes": 10238977,
+      "sha256": "7414e533b0b1dc1a301f92662883aefbf0535bac4cf5d969341f2d86f36b8b08"
+    },
+    "cameras.json": {
+      "bytes": 6649,
+      "sha256": "f9c7ab4b90bb84c4177b6d634677b1c2fde06baddaa31bc11d2a26a1285b4e60"
+    },
+    "modules.json": {
+      "bytes": 39176,
+      "sha256": "1a2961bb9ea3f025f66c53ec384682e0275d252bb17cab547a94fba75bb42bea"
+    },
+    "glb-audit.json": {
+      "bytes": 13742,
+      "sha256": "db47207ed1cb7bc41f6c14a346ce349bfe7093d1b01831717977d030f6c936ef"
+    },
+    "reproduction.json": {
+      "bytes": 3719,
+      "sha256": "1c4ae74369ab8e38eac5cdac8a51641bcc084242d06149a6dae6aab1d8c6cfc2"
+    },
+    "source-v08-front.png": {
+      "bytes": 1188314,
+      "sha256": "b489df82ff27d38e8bb00a8812675af76e6d8e4154e620bcdecac223d7cdef88"
+    },
+    "source-v08-oblique.png": {
+      "bytes": 1126742,
+      "sha256": "1a1963a3afe5bb6f2667eebf48142429f12ca700380c594884bf62f1328781c3"
+    },
+    "source-ring-splice.png": {
+      "bytes": 954344,
+      "sha256": "68a770224a0ee5ba082bf34a503e35263b2fdd434be4147b2943fc709ca760b9"
+    },
+    "source-core-port.png": {
+      "bytes": 1075097,
+      "sha256": "cc3ae5b1ebd602e3d8f4a21e41ff2b61200dd1ce1bad263c3d8cd9164117ee49"
+    },
+    "source-service-context.png": {
+      "bytes": 1094921,
+      "sha256": "a891c70902d3be92028dc530993b9442a3b28b3788faeeedbd0d66d801f71d06"
+    },
+    "source-assembly.png": {
+      "bytes": 937652,
+      "sha256": "ae25c128df50b99af14497a9f7f89a94cb3ca25c3363d59d098608efb075481c"
+    }
+  }
+}

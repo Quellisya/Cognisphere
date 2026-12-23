@@ -1,0 +1,274 @@
+{
+  "id": "cognisphere.surface-kit",
+  "version": "0.1.0",
+  "original_design": "Project-created from periodic mathematical fields; no imported art, scans, or third-party imagery. See repository LICENSE.",
+  "generator_sha256": "8a2753ebc0139db6b4c5395a1e94653e6613066b093bc40fdd67a86a24084a0e",
+  "software": {
+    "python": "3.14.7",
+    "numpy": "2.5.3",
+    "Pillow": "12.3.0"
+  },
+  "size_px": [
+    512,
+    512
+  ],
+  "texels_per_m": 512,
+  "uv": "TEXCOORD_0: +U follows long physical brush; one repeat=1.0 metre both axes. No embedded lamp or wetness; repeat/linear/trilinear.",
+  "channels": {
+    "basecolor": {
+      "role": "intrinsic base color, no shadows or highlights",
+      "encoding": "sRGB",
+      "packing": "RGB"
+    },
+    "normal": {
+      "role": "tangent-space normal; +X +Y +Z, unit pre-quantization",
+      "encoding": "linear data",
+      "packing": "OpenGL +Y, blue is out; normalTexture.scale=1"
+    },
+    "orm": {
+      "role": "surface factors",
+      "encoding": "linear data",
+      "packing": "R=micro AO (near white), G=roughness, B=metallic; glTF metallic/roughness factors=1"
+    }
+  },
+  "materials": {
+    "M02": {
+      "role": "mineral-foundation",
+      "nominal_srgb_hex": "#9CA8A3",
+      "nominal_roughness": 0.67,
+      "nominal_metallic": 0.0,
+      "maps": {
+        "basecolor": {
+          "file": "maps/M02_basecolor.png",
+          "sha256": "1b88bec42412aeccb9dde1a1e74d1d1737b96250048dfadf2510298bd562a9d4",
+          "bytes": 88503
+        },
+        "normal": {
+          "file": "maps/M02_normal.png",
+          "sha256": "a1ba4d5a2889018c8f2061ea0cfa4fb3bcd4683a6296ba646aabaa6ba897091f",
+          "bytes": 278014
+        },
+        "orm": {
+          "file": "maps/M02_orm.png",
+          "sha256": "b1a4fb65391a166e587420d335af3d03c3be77926b0c92a8c659375c951d5177",
+          "bytes": 170836
+        }
+      },
+      "nominal_ior": 1.5,
+      "optional_transmission": 0,
+      "optional_emissive_strength": 0
+    },
+    "M03": {
+      "role": "bone-mineral-enamel",
+      "nominal_srgb_hex": "#E9DECA",
+      "nominal_roughness": 0.32,
+      "nominal_metallic": 0.01,
+      "maps": {
+        "basecolor": {
+          "file": "maps/M03_basecolor.png",
+          "sha256": "cd1823b3578f0922157b4ec13115a0c057510ee9b4716020ff37dc8f4cb2cd55",
+          "bytes": 64434
+        },
+        "normal": {
+          "file": "maps/M03_normal.png",
+          "sha256": "558a725bf01d192964d819cc21fa32593a0d2a354cb2f94a719049f3a6edc9aa",
+          "bytes": 152959
+        },
+        "orm": {
+          "file": "maps/M03_orm.png",
+          "sha256": "4e42e4e94dbe79bdaf998a9b1e9e8b145e77792143027a18398b86760c6980fa",
+          "bytes": 168326
+        }
+      },
+      "nominal_ior": 1.5,
+      "optional_transmission": 0,
+      "optional_emissive_strength": 0
+    },
+    "M05": {
+      "role": "graphite-powdercoat",
+      "nominal_srgb_hex": "#263841",
+      "nominal_roughness": 0.44,
+      "nominal_metallic": 0.03,
+      "maps": {
+        "basecolor": {
+          "file": "maps/M05_basecolor.png",
+          "sha256": "7823597395d4ca4a672be05dd8aaadd758c6120256fcca4d07f47c222b79e374",
+          "bytes": 35652
+        },
+        "normal": {
+          "file": "maps/M05_normal.png",
+          "sha256": "0b3412c7f47f47ad71aa16c8c0a9e4a5600bd326b0021154d6edb24e0476fecf",
+          "bytes": 192319
+        },
+        "orm": {
+          "file": "maps/M05_orm.png",
+          "sha256": "133367056899c2ac1bf2ad0069321e9e4e9035c5099bcbfb95493378f43b9255",
+          "bytes": 168710
+        }
+      },
+      "nominal_ior": 1.5,
+      "optional_transmission": 0,
+      "optional_emissive_strength": 0
+    },
+    "M06": {
+      "role": "brushed-steel",
+      "nominal_srgb_hex": "#9FAEAF",
+      "nominal_roughness": 0.29,
+      "nominal_metallic": 0.94,
+      "maps": {
+        "basecolor": {
+          "file": "maps/M06_basecolor.png",
+          "sha256": "771d5fd4ebbf85677c36b558528b63b0862fc254f5994f00480370efc5c7a8f0",
+          "bytes": 35820
+        },
+        "normal": {
+          "file": "maps/M06_normal.png",
+          "sha256": "8a61464031a4e2e511d4fffe5dbb9780860469fa0e9e50bfe6b3b19b6d9ed1cf",
+          "bytes": 84737
+        },
+        "orm": {
+          "file": "maps/M06_orm.png",
+          "sha256": "7679789faf8702e38d7182fc03213f02e8a066d2fefbbaac13e560ca44c7383d",
+          "bytes": 86748
+        }
+      },
+      "nominal_ior": 1.5,
+      "optional_transmission": 0,
+      "optional_emissive_strength": 0
+    },
+    "M07": {
+      "role": "satin-bronze-sleeve",
+      "nominal_srgb_hex": "#AE8760",
+      "nominal_roughness": 0.35,
+      "nominal_metallic": 0.88,
+      "maps": {
+        "basecolor": {
+          "file": "maps/M07_basecolor.png",
+          "sha256": "b05a33fdf617548b298165eb91e69b67ebbde47da528c89d4798e43489bfd298",
+          "bytes": 42009
+        },
+        "normal": {
+          "file": "maps/M07_normal.png",
+          "sha256": "19de2128a5c564a789566e1ce62f3dc47c0d163f454fa079d39d0501a7da4338",
+          "bytes": 86150
+        },
+        "orm": {
+          "file": "maps/M07_orm.png",
+          "sha256": "4bf54f2380b1571390784d792c633ef14b29ad6c3099d3a8a22dde1f0b65a6a9",
+          "bytes": 84864
+        }
+      },
+      "nominal_ior": 1.5,
+      "optional_transmission": 0,
+      "optional_emissive_strength": 0
+    },
+    "M08": {
+      "role": "smoked-teal-laminate",
+      "nominal_srgb_hex": "#24535D",
+      "nominal_roughness": 0.19,
+      "nominal_metallic": 0.01,
+      "maps": {
+        "basecolor": {
+          "file": "maps/M08_basecolor.png",
+          "sha256": "4ac28b3aac45f9bb4aaa0fffaea486d099b20605a8b1c37ad9c78f511f4464f8",
+          "bytes": 8565
+        },
+        "normal": {
+          "file": "maps/M08_normal.png",
+          "sha256": "bf6fd77e4cdd9ccfeed1e78f73851f5a7d61c9035571d8d056d878aa4c2dc29d",
+          "bytes": 45975
+        },
+        "orm": {
+          "file": "maps/M08_orm.png",
+          "sha256": "0b07c916b347ef493fc0839643a97e74fb6c9db38e19f279b27437777e39f4f6",
+          "bytes": 46941
+        }
+      },
+      "nominal_ior": 1.48,
+      "optional_transmission": 0.15,
+      "optional_emissive_strength": 0
+    },
+    "M09": {
+      "role": "jade-secondary-shell",
+      "nominal_srgb_hex": "#40717A",
+      "nominal_roughness": 0.35,
+      "nominal_metallic": 0.04,
+      "maps": {
+        "basecolor": {
+          "file": "maps/M09_basecolor.png",
+          "sha256": "190199c488411dbc933845f190adc4b7595ab4c45538de9bc0121492ba08cc2b",
+          "bytes": 52349
+        },
+        "normal": {
+          "file": "maps/M09_normal.png",
+          "sha256": "9992a7a7b2176f1a676f4744486c8891d784a16e487052c8ec986f18a2529525",
+          "bytes": 166104
+        },
+        "orm": {
+          "file": "maps/M09_orm.png",
+          "sha256": "f8d14a151591ec25ab40b2dc07f7044e339a8481a783b9c38978b669a70c75a4",
+          "bytes": 167815
+        }
+      },
+      "nominal_ior": 1.5,
+      "optional_transmission": 0,
+      "optional_emissive_strength": 0
+    },
+    "M10": {
+      "role": "amber-local-marker",
+      "nominal_srgb_hex": "#EEB368",
+      "nominal_roughness": 0.26,
+      "nominal_metallic": 0.0,
+      "maps": {
+        "basecolor": {
+          "file": "maps/M10_basecolor.png",
+          "sha256": "f01608b4638c10ca749807a491bfc883758b858fc641212b262a19f8e6f2985b",
+          "bytes": 33220
+        },
+        "normal": {
+          "file": "maps/M10_normal.png",
+          "sha256": "6fe4490917b197b7b5833e90829fb7e8b642dc97d78efd38b246e060c8831d52",
+          "bytes": 45771
+        },
+        "orm": {
+          "file": "maps/M10_orm.png",
+          "sha256": "6ebac2dedb5bdd0a2f0bf06a25677fd068fe70d530fe7ad32765bfb713b93b1d",
+          "bytes": 49334
+        }
+      },
+      "nominal_ior": 1.48,
+      "optional_transmission": 0,
+      "optional_emissive_strength": 0.3
+    }
+  },
+  "variants": {
+    "M06_contact": {
+      "use": "single named high-contact coupon, one metre square, CLAMP_TO_EDGE; not for arbitrary facade or all thresholds",
+      "maps": {
+        "basecolor": {
+          "file": "variants/M06_contact_basecolor.png",
+          "sha256": "b4aa4b3408db85d3d00c78313af083d1f2fbd7921119c4328ed67f1bd462eee1",
+          "bytes": 36236
+        },
+        "normal": {
+          "file": "variants/M06_contact_normal.png",
+          "sha256": "15790f267fae92abe3594ad366f3eb2c73a89e295086ca851c87f4790ecbdb6a",
+          "bytes": 84348
+        },
+        "orm": {
+          "file": "variants/M06_contact_orm.png",
+          "sha256": "afe8418520da575e064a3d299acc8d9c25b4b8e37348f54037cd21b1c0dbecd6",
+          "bytes": 86705
+        }
+      },
+      "mask": {
+        "file": "variants/M06_contact_mask.png",
+        "sha256": "663cdbab430ae755e608f2b8383e4f08b8717d6b4f3a97fcfcc9014051082d4a",
+        "bytes": 5176
+      },
+      "full_contact_roughness_multiplier": 0.53,
+      "height_response": 0.58,
+      "weather_baked": false
+    }
+  }
+}

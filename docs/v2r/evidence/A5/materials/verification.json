@@ -1,0 +1,317 @@
+{
+  "asset": "cognisphere.surface-kit@0.1.0",
+  "materials": {
+    "M02": {
+      "median_rgb8": [
+        156,
+        168,
+        163
+      ],
+      "r05_r95": [
+        0.6,
+        0.73725
+      ],
+      "metallic_median": 0.0,
+      "normal_inclination_p95_deg": 7.647,
+      "normal_length_error_max": 0.00486,
+      "std_tangent_y_x": 0.942,
+      "periodic_sample_max_error": 4.88e-15,
+      "seam_to_interior_rms_max": 1.179
+    },
+    "M03": {
+      "median_rgb8": [
+        233,
+        222,
+        202
+      ],
+      "r05_r95": [
+        0.27059,
+        0.36863
+      ],
+      "metallic_median": 0.01176,
+      "normal_inclination_p95_deg": 2.034,
+      "normal_length_error_max": 0.00339,
+      "std_tangent_y_x": 0.926,
+      "periodic_sample_max_error": 4.39e-15,
+      "seam_to_interior_rms_max": 1.071
+    },
+    "M05": {
+      "median_rgb8": [
+        38,
+        56,
+        65
+      ],
+      "r05_r95": [
+        0.39216,
+        0.4902
+      ],
+      "metallic_median": 0.03137,
+      "normal_inclination_p95_deg": 3.374,
+      "normal_length_error_max": 0.00431,
+      "std_tangent_y_x": 0.941,
+      "periodic_sample_max_error": 3.61e-15,
+      "seam_to_interior_rms_max": 1.215
+    },
+    "M06": {
+      "median_rgb8": [
+        159,
+        174,
+        175
+      ],
+      "r05_r95": [
+        0.23137,
+        0.3451
+      ],
+      "metallic_median": 0.94118,
+      "normal_inclination_p95_deg": 4.713,
+      "normal_length_error_max": 0.00413,
+      "std_tangent_y_x": 9.953,
+      "periodic_sample_max_error": 2.83e-15,
+      "seam_to_interior_rms_max": 1.225
+    },
+    "M07": {
+      "median_rgb8": [
+        174,
+        135,
+        96
+      ],
+      "r05_r95": [
+        0.29412,
+        0.40784
+      ],
+      "metallic_median": 0.87843,
+      "normal_inclination_p95_deg": 4.713,
+      "normal_length_error_max": 0.00413,
+      "std_tangent_y_x": 10.262,
+      "periodic_sample_max_error": 2.89e-15,
+      "seam_to_interior_rms_max": 1.284
+    },
+    "M08": {
+      "median_rgb8": [
+        36,
+        83,
+        93
+      ],
+      "r05_r95": [
+        0.17255,
+        0.21176
+      ],
+      "metallic_median": 0.01176,
+      "normal_inclination_p95_deg": 0.318,
+      "normal_length_error_max": 8e-05,
+      "std_tangent_y_x": 1.0,
+      "periodic_sample_max_error": 5.55e-16,
+      "seam_to_interior_rms_max": 1.777
+    },
+    "M09": {
+      "median_rgb8": [
+        64,
+        113,
+        122
+      ],
+      "r05_r95": [
+        0.30588,
+        0.40392
+      ],
+      "metallic_median": 0.03922,
+      "normal_inclination_p95_deg": 2.48,
+      "normal_length_error_max": 0.00425,
+      "std_tangent_y_x": 0.946,
+      "periodic_sample_max_error": 4.27e-15,
+      "seam_to_interior_rms_max": 1.02
+    },
+    "M10": {
+      "median_rgb8": [
+        238,
+        179,
+        104
+      ],
+      "r05_r95": [
+        0.24314,
+        0.27843
+      ],
+      "metallic_median": 0.0,
+      "normal_inclination_p95_deg": 0.318,
+      "normal_length_error_max": 8e-05,
+      "std_tangent_y_x": 1.0,
+      "periodic_sample_max_error": 4.44e-16,
+      "seam_to_interior_rms_max": 1.75
+    }
+  },
+  "contact_mask": {
+    "area_mask_above_5pct": 0.0648,
+    "analytic_zero_border_identical": true,
+    "quantized_zero_mask_max_8bit_delta": 1,
+    "quantized_zero_mask_changed_pixels": 224,
+    "quantized_zero_mask_population": 233779,
+    "local_mean_roughness_original": 0.28015,
+    "local_mean_roughness_used": 0.15415,
+    "analytic_positive_U_and_V_normal_sign": true
+  },
+  "portable_glb": {
+    "id_count": 8,
+    "images": 24,
+    "relative_or_network_uris": 0,
+    "uses_uv0_and_tangent": true,
+    "orm_ao_shared_texture": true,
+    "all_triangles_checked": 3232,
+    "nondegenerate_uv_on_every_bevel_and_face": true,
+    "minimum_uv_to_m2_area_ratio_all_surfaces": 0.8392,
+    "uv_to_m2_ratio_primary_triangle_median": 1.0,
+    "source_pngs": {
+      "M02": {
+        "basecolor": {
+          "pixels_identical": true,
+          "encoded_sha_identical": true
+        },
+        "normal": {
+          "pixels_identical": true,
+          "encoded_sha_identical": true
+        },
+        "orm": {
+          "pixels_identical": true,
+          "encoded_sha_identical": true
+        }
+      },
+      "M03": {
+        "basecolor": {
+          "pixels_identical": true,
+          "encoded_sha_identical": true
+        },
+        "normal": {
+          "pixels_identical": true,
+          "encoded_sha_identical": true
+        },
+        "orm": {
+          "pixels_identical": true,
+          "encoded_sha_identical": true
+        }
+      },
+      "M05": {
+        "basecolor": {
+          "pixels_identical": true,
+          "encoded_sha_identical": true
+        },
+        "normal": {
+          "pixels_identical": true,
+          "encoded_sha_identical": true
+        },
+        "orm": {
+          "pixels_identical": true,
+          "encoded_sha_identical": true
+        }
+      },
+      "M06": {
+        "basecolor": {
+          "pixels_identical": true,
+          "encoded_sha_identical": true
+        },
+        "normal": {
+          "pixels_identical": true,
+          "encoded_sha_identical": true
+        },
+        "orm": {
+          "pixels_identical": true,
+          "encoded_sha_identical": true
+        }
+      },
+      "M07": {
+        "basecolor": {
+          "pixels_identical": true,
+          "encoded_sha_identical": true
+        },
+        "normal": {
+          "pixels_identical": true,
+          "encoded_sha_identical": true
+        },
+        "orm": {
+          "pixels_identical": true,
+          "encoded_sha_identical": true
+        }
+      },
+      "M08": {
+        "basecolor": {
+          "pixels_identical": true,
+          "encoded_sha_identical": true
+        },
+        "normal": {
+          "pixels_identical": true,
+          "encoded_sha_identical": true
+        },
+        "orm": {
+          "pixels_identical": true,
+          "encoded_sha_identical": true
+        }
+      },
+      "M09": {
+        "basecolor": {
+          "pixels_identical": true,
+          "encoded_sha_identical": true
+        },
+        "normal": {
+          "pixels_identical": true,
+          "encoded_sha_identical": true
+        },
+        "orm": {
+          "pixels_identical": true,
+          "encoded_sha_identical": true
+        }
+      },
+      "M10": {
+        "basecolor": {
+          "pixels_identical": true,
+          "encoded_sha_identical": true
+        },
+        "normal": {
+          "pixels_identical": true,
+          "encoded_sha_identical": true
+        },
+        "orm": {
+          "pixels_identical": true,
+          "encoded_sha_identical": true
+        }
+      }
+    },
+    "scene_sha256": "11086884c320dd94086e72495f58aea3a4a8a2b3a831923d1f6a507ae4d54c15"
+  },
+  "clean_rebuild": {
+    "maps_png_byte_identical": 28,
+    "family_json_byte_identical": true,
+    "canonically_equal_per_vertex_uv_normals_materials_nodes": {
+      "geometry_uv_normals_tangents_material_winding_1e6": "537467384c989237fdcd958df2749db7c9bcef999f315b26e56fc95a2401c8ed",
+      "reachable_node_transforms": "e327630c7ad963dfb3fdc4c3257867c406d1944e56a312445cf2e4aeefd754ae",
+      "material_parameters_and_named_slots": "951c8068d1140d42e635fe6079fa42c22913201ba0bfc08321bf621013dea0e5"
+    },
+    "different_storage_order_tables": [],
+    "blender_new_process_reexport": true,
+    "blender_glb_byte_identical": true
+  },
+  "studio_comparison": {
+    "palette-studio": {
+      "px": [
+        1440,
+        900
+      ],
+      "sha256": "de964878c48b4b6b1c431790b83b3f2ee64dc754cff20a4a505c11bd42887f5b"
+    },
+    "calibration-dry": {
+      "px": [
+        1440,
+        900
+      ],
+      "sha256": "9f7ecb86d92d33f89fbda99b19bbd6b38a861b6a162a03885a4d7ade663881c0"
+    },
+    "calibration-exposed": {
+      "px": [
+        1440,
+        900
+      ],
+      "sha256": "aef88395dddd91840b527f9cac94398c65cf215eb15f884b45cbb8e4439689c4"
+    },
+    "wet_vs_dry": {
+      "pixel_fraction_abs_delta_ge_8": 0.04502,
+      "same_camera_geometry_and_four_lamps": true
+    }
+  },
+  "scope": "Evidence for A5 materials only: neutral calibration lights not a G0 day/night or real-device test."
+}

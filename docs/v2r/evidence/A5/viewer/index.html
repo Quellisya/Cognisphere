@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="dark"><link rel="icon" href="data:,"><link rel="stylesheet" href="./studio.css"><title>知穹 · 构件近检台</title></head><body>
+<header><div class="brand"><svg aria-hidden="true" width="29" height="29" viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="13" stroke="currentColor"/><ellipse cx="20" cy="20" rx="7" ry="17" transform="rotate(38 20 20)" stroke="currentColor"/><circle cx="27" cy="10" r="2.8" fill="currentColor"/></svg><span>知穹 <b>/</b> Cognisphere</span></div><span class="mono top-id">FIELD LAB <i></i> V2R / A5</span></header>
+<main>
+<section id="intro"><div><p class="cap">FIELD OPTICS <span>/</span> 近距样件</p><h1>构件近检台</h1><p class="lead">用相同的机位看一件真实模型：凸起的边、框里的暗部、两层材料之间的空隙。</p></div><div class="flag"><i></i>隔离样件 · 实时查看</div></section>
+<div class="bench">
+<section class="stagebox" aria-label="可交互三维样件"><div class="stagebar"><span id="asset-tag">— / —</span><span id="camera-tag">正在初始化</span></div>
+<div id="rim"><canvas id="view" tabindex="0" aria-label="实时三维画布，拖动旋转，滚轮缩放，点击构件读取距离"></canvas></div>
+<div class="stagefoot"><span><b>拖动</b> 环绕　<b>滚轮</b> 缩放　<b>右键拖动</b> 平移</span><span id="resolution" class="mono">—</span></div></section>
+<aside><section class="form"><p class="cap">01 <span>/</span> 样件和视角</p><label for="asset">选择样件</label><select id="asset"></select>
+<div class="row"><button id="front" type="button">正面</button><button id="oblique" type="button">斜侧</button><button id="restore" type="button">归位</button></div><div id="installation" hidden><span id="install-label"></span><button id="mount-toggle" type="button">对照通用模板</button></div></section>
+<section class="read"><p class="cap">02 <span>/</span> 实测读数</p><span class="key">相机到首个网格表面</span><p id="distance">— <small>m</small></p><div class="line"><span>取样</span><strong id="ray">画面中心</strong></div><div class="line"><span>构件</span><strong id="mesh">—</strong></div><div class="line"><span>构件 X × Y × Z</span><strong id="mesh-dims">—</strong></div><div class="line"><span>整件 X × Y × Z</span><strong id="dims">—</strong></div><div class="line"><span>模型面数</span><strong id="tris">—</strong></div></section>
+<section class="session"><p class="cap">03 <span>/</span> 成像条件</p><p>正午白色日光 · 固定 0 EV<br>glTF 米制，Y 轴向上；无自动曝光。</p><details><summary>渲染与证据</summary><p id="renderer"></p><p id="asset-provenance"></p></details></section></aside>
+</div><footer><span id="status" role="status" aria-live="polite">等待本地样件。</span><span class="mono">A5 · NOT AN ENGINE SELECTION</span></footer>
+</main><noscript>此核验台需要浏览器支持 JavaScript 和 WebGL 2。不会用截图替代三维样件。</noscript><script type="module" src="./studio.js"></script></body></html>

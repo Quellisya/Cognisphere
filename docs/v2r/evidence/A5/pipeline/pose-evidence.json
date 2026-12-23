@@ -1,0 +1,202 @@
+[
+  {
+    "family": "ring",
+    "view": "front",
+    "runtimeFile": "landmark/landmark-junction.glb",
+    "runtimeSha256": "9ef4b25d42c9d16a037ae932186da6c0ccb2c5b0d172551aeb464862056b8ea3",
+    "poseFile": "landmark/cameras.json",
+    "poseFileSha256": "f9c7ab4b90bb84c4177b6d634677b1c2fde06baddaa31bc11d2a26a1285b4e60",
+    "cameraGLTFm": [
+      30.4550915,
+      16.3863449,
+      5.4759998
+    ],
+    "aimGLTFm": [
+      30.4550915,
+      16.3863449,
+      4.4759998
+    ],
+    "upGLTF": [
+      0.0,
+      0.9999999,
+      -0.0
+    ],
+    "verticalFovDeg": 51.0,
+    "sourcePixels": [
+      1280,
+      800
+    ],
+    "sourceHitNode": "LM.HI.E1.Front.Index",
+    "sourceFirstHitM": 1.0,
+    "cpuDecodedGLBFirstHit": {
+      "node": "LM.RT.E1.Front.Index",
+      "mesh": "LM.RT.E1.Front.Index",
+      "material": "CSK_M05",
+      "alphaMode": "OPAQUE",
+      "triangleInPrimitive": 102,
+      "hitGLTFm": [
+        30.4550915,
+        16.3863449,
+        4.47599983215332
+      ],
+      "faceNormalGLTF": [
+        0.0,
+        -0.0,
+        1.0
+      ],
+      "distanceM": 0.99999996784668
+    },
+    "absoluteDifferenceM": 3.215332000650051e-08,
+    "runtimeMinusSourceM": -3.215332000650051e-08
+  },
+  {
+    "family": "ring",
+    "view": "oblique",
+    "runtimeFile": "landmark/landmark-junction.glb",
+    "runtimeSha256": "9ef4b25d42c9d16a037ae932186da6c0ccb2c5b0d172551aeb464862056b8ea3",
+    "poseFile": "landmark/cameras.json",
+    "poseFileSha256": "f9c7ab4b90bb84c4177b6d634677b1c2fde06baddaa31bc11d2a26a1285b4e60",
+    "cameraGLTFm": [
+      30.6910496,
+      16.9013424,
+      5.3019476
+    ],
+    "aimGLTFm": [
+      30.4562302,
+      16.3888283,
+      4.4759998
+    ],
+    "upGLTF": [
+      -0.140155,
+      0.858679,
+      -0.4929779
+    ],
+    "verticalFovDeg": 51.0,
+    "sourcePixels": [
+      1280,
+      800
+    ],
+    "sourceHitNode": "LM.HI.E1.Front.Index",
+    "sourceFirstHitM": 1.0,
+    "cpuDecodedGLBFirstHit": {
+      "node": "LM.RT.E1.Front.Index",
+      "mesh": "LM.RT.E1.Front.Index",
+      "material": "CSK_M05",
+      "alphaMode": "OPAQUE",
+      "triangleInPrimitive": 102,
+      "hitGLTFm": [
+        30.456230209141285,
+        16.38882831995166,
+        4.47599983215332
+      ],
+      "faceNormalGLTF": [
+        0.0,
+        -0.0,
+        1.0
+      ],
+      "distanceM": 1.0000002718909466
+    },
+    "absoluteDifferenceM": 2.7189094664592517e-07,
+    "runtimeMinusSourceM": 2.7189094664592517e-07
+  },
+  {
+    "family": "entry",
+    "view": "front",
+    "runtimeFile": "generic/runtime/foldleaf-entry.glb",
+    "runtimeSha256": "eeb43663b474580341a59b642ce5759cd02bc3e2e87b754c566379de453982a6",
+    "poseFile": "generic/runtime/entry-contract.json",
+    "poseFileSha256": "a9f09a0339dc85149e3296f6320374338517f00d7bc6af826657338e243e9f01",
+    "cameraGLTFm": [
+      -0.65,
+      2.12,
+      4.2
+    ],
+    "aimGLTFm": [
+      0.0,
+      2.14,
+      -0.1
+    ],
+    "upGLTF": [
+      -0.0006873831152915955,
+      0.9999895095825195,
+      0.004547251388430595
+    ],
+    "verticalFovDeg": 44.4433546936895,
+    "sourcePixels": [
+      960,
+      640
+    ],
+    "sourceHitNode": "Leaf vertical extrusion.001",
+    "sourceFirstHitM": 4.27292,
+    "cpuDecodedGLBFirstHit": {
+      "node": "P01_LeftLeaf.surface",
+      "mesh": "P01_LeftLeaf.batched-mesh",
+      "material": "M09_JadeShingle",
+      "alphaMode": "OPAQUE",
+      "triangleInPrimitive": 79,
+      "hitGLTFm": [
+        -0.010061634170956624,
+        2.1396904112562782,
+        -0.03343842009982545
+      ],
+      "faceNormalGLTF": [
+        0.7071088299955879,
+        -0.0,
+        0.7071047323715709
+      ],
+      "distanceM": 4.281577942900571
+    },
+    "absoluteDifferenceM": 0.008657942900571314,
+    "runtimeMinusSourceM": 0.008657942900571314
+  },
+  {
+    "family": "entry",
+    "view": "oblique",
+    "runtimeFile": "generic/runtime/foldleaf-entry.glb",
+    "runtimeSha256": "eeb43663b474580341a59b642ce5759cd02bc3e2e87b754c566379de453982a6",
+    "poseFile": "generic/runtime/entry-contract.json",
+    "poseFileSha256": "a9f09a0339dc85149e3296f6320374338517f00d7bc6af826657338e243e9f01",
+    "cameraGLTFm": [
+      5.05,
+      2.58,
+      4.45
+    ],
+    "aimGLTFm": [
+      7.02,
+      2.63,
+      0.23
+    ],
+    "upGLTF": [
+      -0.0045412033796310425,
+      0.999942421913147,
+      0.009727783501148224
+    ],
+    "verticalFovDeg": 44.4433546936895,
+    "sourcePixels": [
+      960,
+      640
+    ],
+    "sourceHitNode": "Glazing cap face.001",
+    "sourceFirstHitM": 4.60307,
+    "cpuDecodedGLBFirstHit": {
+      "node": "W01_FixedCassette.surface",
+      "mesh": "W01_FixedCassette.batched-mesh",
+      "material": "M09_JadeShingle",
+      "alphaMode": "OPAQUE",
+      "triangleInPrimitive": 84,
+      "hitGLTFm": [
+        6.9970002099871635,
+        2.6294162489844455,
+        0.27926858571277524
+      ],
+      "faceNormalGLTF": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "distanceM": 4.6030698792736215
+    },
+    "absoluteDifferenceM": 1.2072637822768684e-07,
+    "runtimeMinusSourceM": -1.2072637822768684e-07
+  }
+]

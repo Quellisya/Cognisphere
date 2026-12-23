@@ -1,0 +1,323 @@
+{
+  "asset": "landmark.ai.core.ring-bay@0.1.0",
+  "presets": [
+    {
+      "id": "v08-front",
+      "units": "m",
+      "projection": "perspective",
+      "aspect": 1.6,
+      "fovYDegrees": 51.0,
+      "fovXDegrees": 74.698912,
+      "near": 0.035,
+      "far": 600,
+      "surfaceDistanceM": 1.0,
+      "expectedRuntimeNode": "LM.RT.E1.Front.Index",
+      "highHitNode": "LM.HI.E1.Front.Index",
+      "camera": [
+        30.4550915,
+        16.3863449,
+        5.4759998
+      ],
+      "target": [
+        30.4550915,
+        16.3863449,
+        4.4759998
+      ],
+      "normal": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "up": [
+        0.0,
+        0.9999999,
+        -0.0
+      ],
+      "direction": [
+        -0.0,
+        -0.0,
+        -1.0
+      ],
+      "gltfCoordinateSystem": "Y-up, right-handed; [x,z,-y] of Blender",
+      "blenderWorld": {
+        "camera": [
+          30.4550915,
+          -5.4759998,
+          16.3863449
+        ],
+        "target": [
+          30.4550915,
+          -4.4759998,
+          16.3863449
+        ],
+        "normal": [
+          0.0,
+          -1.0,
+          0.0
+        ],
+        "up": [
+          0.0,
+          0.0,
+          0.9999999
+        ],
+        "ray": [
+          -0.0,
+          1.0,
+          -0.0
+        ]
+      },
+      "width": 1280,
+      "height": 800,
+      "sourceFile": "source-v08-front.png"
+    },
+    {
+      "id": "v08-oblique",
+      "units": "m",
+      "projection": "perspective",
+      "aspect": 1.6,
+      "fovYDegrees": 51.0,
+      "fovXDegrees": 74.698912,
+      "near": 0.035,
+      "far": 600,
+      "surfaceDistanceM": 1.0,
+      "expectedRuntimeNode": "LM.RT.E1.Front.Index",
+      "highHitNode": "LM.HI.E1.Front.Index",
+      "camera": [
+        30.6910496,
+        16.9013424,
+        5.3019476
+      ],
+      "target": [
+        30.4562302,
+        16.3888283,
+        4.4759998
+      ],
+      "normal": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "up": [
+        -0.140155,
+        0.858679,
+        -0.4929779
+      ],
+      "direction": [
+        -0.2348185,
+        -0.5125138,
+        -0.8259479
+      ],
+      "gltfCoordinateSystem": "Y-up, right-handed; [x,z,-y] of Blender",
+      "blenderWorld": {
+        "camera": [
+          30.6910496,
+          -5.3019476,
+          16.9013424
+        ],
+        "target": [
+          30.4562302,
+          -4.4759998,
+          16.3888283
+        ],
+        "normal": [
+          0.0,
+          -1.0,
+          0.0
+        ],
+        "up": [
+          -0.140155,
+          0.4929779,
+          0.858679
+        ],
+        "ray": [
+          -0.2348185,
+          0.8259479,
+          -0.5125138
+        ]
+      },
+      "width": 1280,
+      "height": 800,
+      "sourceFile": "source-v08-oblique.png"
+    },
+    {
+      "id": "ring-splice",
+      "units": "m",
+      "projection": "perspective",
+      "aspect": 1.6,
+      "fovYDegrees": 48.0,
+      "fovXDegrees": 70.929551,
+      "near": 0.035,
+      "far": 600,
+      "surfaceDistanceM": 2.35,
+      "expectedRuntimeNode": "LM.RT.R01.B20.ServiceCassette",
+      "highHitNode": "LM.HI.R01.B20.ServiceCassette",
+      "camera": [
+        28.7193966,
+        19.7040329,
+        4.9881907
+      ],
+      "target": [
+        28.2141857,
+        19.151825,
+        2.7605622
+      ],
+      "normal": [
+        0.7858592,
+        0.6184056,
+        -0.0
+      ],
+      "up": [
+        -0.0519725,
+        0.9719996,
+        -0.2291625
+      ],
+      "direction": [
+        -0.2149834,
+        -0.2349819,
+        -0.947927
+      ],
+      "gltfCoordinateSystem": "Y-up, right-handed; [x,z,-y] of Blender",
+      "blenderWorld": {
+        "camera": [
+          28.7193966,
+          -4.9881907,
+          19.7040329
+        ],
+        "target": [
+          28.2141857,
+          -2.7605622,
+          19.151825
+        ],
+        "normal": [
+          0.7858592,
+          0.0,
+          0.6184056
+        ],
+        "up": [
+          -0.0519725,
+          0.2291625,
+          0.9719996
+        ],
+        "ray": [
+          -0.2149834,
+          0.947927,
+          -0.2349819
+        ]
+      },
+      "width": 1280,
+      "height": 800,
+      "sourceFile": "source-ring-splice.png"
+    },
+    {
+      "id": "core-port",
+      "units": "m",
+      "projection": "perspective",
+      "aspect": 1.6,
+      "fovYDegrees": 49.0,
+      "fovXDegrees": 72.196219,
+      "near": 0.035,
+      "far": 600,
+      "surfaceDistanceM": 2.799999,
+      "expectedRuntimeNode": "LM.RT.Core.InstrumentLens",
+      "highHitNode": "LM.HI.Core.InstrumentLens",
+      "camera": [
+        7.5631046,
+        59.5329399,
+        16.8673096
+      ],
+      "target": [
+        6.190032,
+        58.6569862,
+        14.5897293
+      ],
+      "normal": [
+        0.3807167,
+        0.2249511,
+        0.8969124
+      ],
+      "up": [
+        -0.1615191,
+        0.9498056,
+        -0.2679194
+      ],
+      "direction": [
+        -0.4903832,
+        -0.3128407,
+        -0.8134218
+      ],
+      "gltfCoordinateSystem": "Y-up, right-handed; [x,z,-y] of Blender",
+      "blenderWorld": {
+        "camera": [
+          7.5631046,
+          -16.8673096,
+          59.5329399
+        ],
+        "target": [
+          6.190032,
+          -14.5897293,
+          58.6569862
+        ],
+        "normal": [
+          0.3807167,
+          -0.8969124,
+          0.2249511
+        ],
+        "up": [
+          -0.1615191,
+          0.2679194,
+          0.9498056
+        ],
+        "ray": [
+          -0.4903832,
+          0.8134218,
+          -0.3128407
+        ]
+      },
+      "width": 1280,
+      "height": 800,
+      "sourceFile": "source-core-port.png"
+    }
+  ],
+  "lighting": {
+    "sunDirectionToLightBlender": [
+      -5,
+      -7,
+      9
+    ],
+    "sunDirectionToLightGltf": [
+      -5,
+      9,
+      7
+    ],
+    "sunWattsPerSquareMeter": 2.4,
+    "sunAngularDiameterDegrees": 4,
+    "sunColorLinear": [
+      1,
+      1,
+      1
+    ],
+    "worldColorLinear": [
+      0.72,
+      0.72,
+      0.72
+    ],
+    "worldStrength": 0.36,
+    "sourceNeutralAreaCard": {
+      "posBlender": [
+        -19,
+        -22,
+        50
+      ],
+      "targetBlender": [
+        30.807703,
+        0.0,
+        15.5679398
+      ],
+      "watts": 1800,
+      "diameterM": 14
+    },
+    "viewTransform": "AgX",
+    "look": "None",
+    "exposureEV": 0
+  }
+}

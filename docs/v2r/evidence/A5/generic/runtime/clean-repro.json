@@ -1,0 +1,49 @@
+{
+  "source": "separate empty input/output directories and factory Blender processes; only native file and its single export script for each import",
+  "preset_sha256": "603806257670fe7e77d9d099bd0c933670e3de52112b75a7e57975ac37b9f513",
+  "preset_references_verified": true,
+  "samples": [
+    {
+      "number_of_input_files": 2,
+      "inputs": [
+        {
+          "filename": "foldleaf-entry-hi.blend",
+          "sha256": "db0602c94ab95b1665d10d81f212e1523d3eee6c4c22f3224399c53208ba0219"
+        },
+        {
+          "filename": "export_entry.py",
+          "sha256": "9b81c0ccbbbb7f2d6e16296cf4a081ec2d086a39e9c226f43b28cb21979eb6e4"
+        }
+      ],
+      "candidate": "foldleaf-entry.glb",
+      "sha256": "eeb43663b474580341a59b642ce5759cd02bc3e2e87b754c566379de453982a6",
+      "bytes": 6717540,
+      "raw_byte_for_byte_match": true,
+      "blender": "Blender 5.3.1",
+      "triangle_count": 35280,
+      "attrs": {
+        "primitives": 44,
+        "uv0": 44,
+        "tangent": 44
+      }
+    },
+    {
+      "number_of_input_files": 2,
+      "inputs": [
+        {
+          "filename": "matrix-marker.blend",
+          "sha256": "b51a34cd79b760fb91b5967f0d4e407139075312eef007753629fad41cb6a7fd"
+        },
+        {
+          "filename": "export_matrix_marker.py",
+          "sha256": "195dcb04663bcfcf859639b15e4a4dd82ea9765af8951f1606acebd6759b78c2"
+        }
+      ],
+      "candidate": "matrix-marker.glb",
+      "sha256": "f28d6058346454f9ce572e6e4b6678e5d814edbab5d96381f5f6a7ae6ee1834a",
+      "bytes": 994952,
+      "raw_byte_for_byte_match": true
+    }
+  ],
+  "pass": true
+}

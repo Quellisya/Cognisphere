@@ -1,0 +1,7 @@
+# A5 evidence is a byte-checked package. Preserve the published CRLF/LF of each individual artifact on every platform.
+* -text
+*.blend -diff
+*.glb -diff
+*.png -diff
+*.jpg -diff
+*.cal -diff

@@ -1,0 +1,381 @@
+{
+  "protocol": "0.1.0",
+  "asset_id": "generic.foldleaf.library.entry",
+  "parent_id": "generic.foldleaf.library",
+  "file": "foldleaf-entry.glb",
+  "metres": true,
+  "conversion": "glTF (x,z,-y) from Blender; Blender +Z up, outside faces -Y; glTF outside +Z",
+  "pivot_blender": [
+    0,
+    0,
+    0
+  ],
+  "a4_world_from_local": "(x, y-7.18, z+0.91)",
+  "light": {
+    "preset": "neutral dry noon",
+    "incoming_source_vector_blender": [
+      -5,
+      -7,
+      9
+    ],
+    "incoming_source_vector_gltf": [
+      -5,
+      9,
+      7
+    ],
+    "sun_strength_blender": 3.0,
+    "light_color_srgb": "#FFFFFF",
+    "sun_angular_deg": 6,
+    "world_strength": 0.48,
+    "world_rgb_linear": [
+      0.75,
+      0.78,
+      0.79
+    ],
+    "view_transform": "AgX",
+    "exposure_ev": 0,
+    "renderer": "Cycles CPU",
+    "samples": 16
+  },
+  "views": {
+    "front": {
+      "camera": "CAM_front",
+      "eye_blender": [
+        -0.65,
+        -4.2,
+        2.12
+      ],
+      "target_blender": [
+        0,
+        0.1,
+        2.14
+      ],
+      "gltf": {
+        "eye": [
+          -0.65,
+          2.12,
+          4.2
+        ],
+        "target": [
+          0.0,
+          2.14,
+          -0.1
+        ],
+        "up": [
+          -0.0006873831152915955,
+          0.9999895095825195,
+          0.004547251388430595
+        ]
+      },
+      "hfov_deg": 63,
+      "vfov_deg": 44.4433546936895,
+      "pixels": [
+        960,
+        640
+      ],
+      "lens_mm": 29.37333106994629,
+      "sensor_fit": "HORIZONTAL",
+      "clip_m": [
+        0.06,
+        125
+      ],
+      "centre_hit": {
+        "mesh": "Leaf vertical extrusion.001",
+        "assembly": "P01_LeftLeaf",
+        "distance_m": 4.27292,
+        "blender_point_m": [
+          -0.011355027556419373,
+          0.02488195151090622,
+          2.139650821685791
+        ],
+        "gltf_point_m": [
+          -0.011355027556419373,
+          2.139650821685791,
+          -0.02488195151090622
+        ],
+        "occlusion": "first hit against evaluated source geometry, no hidden proxy or camera target"
+      }
+    },
+    "oblique": {
+      "camera": "CAM_oblique",
+      "eye_blender": [
+        5.05,
+        -4.45,
+        2.58
+      ],
+      "target_blender": [
+        7.02,
+        -0.23,
+        2.63
+      ],
+      "gltf": {
+        "eye": [
+          5.05,
+          2.58,
+          4.45
+        ],
+        "target": [
+          7.02,
+          2.63,
+          0.23
+        ],
+        "up": [
+          -0.0045412033796310425,
+          0.999942421913147,
+          0.009727783501148224
+        ]
+      },
+      "hfov_deg": 63,
+      "vfov_deg": 44.4433546936895,
+      "pixels": [
+        960,
+        640
+      ],
+      "lens_mm": 29.37333106994629,
+      "sensor_fit": "HORIZONTAL",
+      "clip_m": [
+        0.06,
+        125
+      ],
+      "centre_hit": {
+        "mesh": "Glazing cap face.001",
+        "assembly": "W01_FixedCassette",
+        "distance_m": 4.60307,
+        "blender_point_m": [
+          6.996999740600586,
+          -0.27926939725875854,
+          2.6294164657592773
+        ],
+        "gltf_point_m": [
+          6.996999740600586,
+          2.6294164657592773,
+          0.27926939725875854
+        ],
+        "occlusion": "first hit against evaluated source geometry, no hidden proxy or camera target"
+      }
+    },
+    "assembly": {
+      "camera": "CAM_assembly",
+      "eye_blender": [
+        10,
+        -15,
+        7.4
+      ],
+      "target_blender": [
+        3.642,
+        -0.469,
+        2.558
+      ],
+      "gltf": {
+        "eye": [
+          10.0,
+          7.4,
+          15.0
+        ],
+        "target": [
+          3.642,
+          2.558,
+          0.469
+        ],
+        "up": [
+          -0.11703906208276749,
+          0.9564262628555298,
+          -0.26748907566070557
+        ]
+      },
+      "hfov_deg": 55,
+      "vfov_deg": 38.278120095481384,
+      "pixels": [
+        960,
+        640
+      ],
+      "lens_mm": 34.57767868041992,
+      "sensor_fit": "HORIZONTAL",
+      "clip_m": [
+        0.06,
+        125
+      ],
+      "centre_hit": {
+        "mesh": "Single local amber stroke",
+        "assembly": "J01_ClevisJoint",
+        "distance_m": 16.57229,
+        "blender_point_m": [
+          3.6463749408721924,
+          -0.47899898886680603,
+          2.5613317489624023
+        ],
+        "gltf_point_m": [
+          3.6463749408721924,
+          2.5613317489624023,
+          0.47899898886680603
+        ],
+        "occlusion": "first hit against evaluated source geometry, no hidden proxy or camera target"
+      }
+    },
+    "threshold": {
+      "camera": "CAM_threshold",
+      "eye_blender": [
+        -1.38,
+        -3.7,
+        1.58
+      ],
+      "target_blender": [
+        -0.65,
+        -0.43,
+        0.16
+      ],
+      "gltf": {
+        "eye": [
+          -1.38,
+          1.58,
+          3.7
+        ],
+        "target": [
+          -0.65,
+          0.16,
+          0.43
+        ],
+        "up": [
+          0.0850202739238739,
+          0.9207221865653992,
+          -0.3808442950248718
+        ]
+      },
+      "hfov_deg": 52,
+      "vfov_deg": 36.024393441443316,
+      "pixels": [
+        960,
+        640
+      ],
+      "lens_mm": 36.90546798706055,
+      "sensor_fit": "HORIZONTAL",
+      "clip_m": [
+        0.06,
+        125
+      ],
+      "centre_hit": {
+        "mesh": "Threshold worn cap",
+        "assembly": "A02_Threshold",
+        "distance_m": 3.75174,
+        "blender_point_m": [
+          -0.62738037109375,
+          -0.328676700592041,
+          0.11600017547607422
+        ],
+        "gltf_point_m": [
+          -0.62738037109375,
+          0.11600017547607422,
+          0.328676700592041
+        ],
+        "occlusion": "first hit against evaluated source geometry, no hidden proxy or camera target"
+      }
+    }
+  },
+  "anchors": {
+    "ORIGIN_Installation": {
+      "blender_m": [
+        0,
+        0,
+        0
+      ],
+      "gltf_m": [
+        0,
+        0,
+        0
+      ],
+      "function": "threshold centre / geometry; local (0,0,0) corresponds to A4 world (0,-7.18,0.91)"
+    },
+    "DOOR_L_Pivot": {
+      "blender_m": [
+        -2.135,
+        -0.132,
+        0
+      ],
+      "gltf_m": [
+        -2.135,
+        0,
+        0.132
+      ],
+      "function": "left leaf hinge axis +Z"
+    },
+    "DOOR_R_Pivot": {
+      "blender_m": [
+        2.135,
+        -0.132,
+        0
+      ],
+      "gltf_m": [
+        2.135,
+        0,
+        0.132
+      ],
+      "function": "right leaf hinge axis +Z"
+    },
+    "WINDOW_FrameSocket": {
+      "blender_m": [
+        7.03,
+        0,
+        1.12
+      ],
+      "gltf_m": [
+        7.03,
+        1.12,
+        0
+      ],
+      "function": "A4 front right W01 sill; +X along rail"
+    },
+    "WALL_ClipSocket": {
+      "blender_m": [
+        3.642,
+        -0.391,
+        1.218
+      ],
+      "gltf_m": [
+        3.642,
+        1.218,
+        0.391
+      ],
+      "function": "lower double shear pin; axis +X"
+    },
+    "FOCUS_Entry": {
+      "blender_m": [
+        0,
+        -0.03,
+        2.14
+      ],
+      "gltf_m": [
+        0,
+        2.14,
+        0.03
+      ],
+      "function": "explicit exterior selection; not a learning event"
+    },
+    "PICK_Casement": {
+      "blender_m": [
+        7.034,
+        -0.27,
+        2.62
+      ],
+      "gltf_m": [
+        7.034,
+        2.62,
+        0.27
+      ],
+      "function": "stable window target; no transparent overlay mesh"
+    },
+    "RETURN_Exterior": {
+      "blender_m": [
+        0,
+        -0.67,
+        0.09
+      ],
+      "gltf_m": [
+        0,
+        0.09,
+        0.67
+      ],
+      "function": "A4 outside return marker"
+    }
+  },
+  "nonapplied": "no learning state, no LOD switching or runtime physics"
+}

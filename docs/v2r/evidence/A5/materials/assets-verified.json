@@ -1,0 +1,360 @@
+{
+  "surface_kit": "cognisphere.surface-kit@0.1.0",
+  "how": "reachable scene node/primitive and all 3 texture slots; decode and compare every RGB pixel, flags report glTF usage",
+  "assets": [
+    {
+      "file": "generic\\runtime\\foldleaf-entry.glb",
+      "sha256": "eeb43663b474580341a59b642ce5759cd02bc3e2e87b754c566379de453982a6",
+      "all_scene_primitive_count": 44,
+      "visible_embedded_three_map_families": [
+        "M03",
+        "M05",
+        "M06",
+        "M07",
+        "M09"
+      ],
+      "matched_materials": {
+        "M03_BoneShell": {
+          "image_source_ids": {
+            "basecolor": "M03",
+            "normal": "M03",
+            "orm": "M03"
+          },
+          "all_three_raw_pixels_match_one_family": true,
+          "uses_orm_for_occlusion": true,
+          "normal_strength": 0.7200000286102295,
+          "visible_mesh_nodes": [
+            "W01_FixedCassette.surface",
+            "P01_FixedFrame.surface",
+            "A00_Masonry.surface"
+          ],
+          "all_used_prims_have_uv0": true,
+          "all_used_prims_have_tangents": true
+        },
+        "M06_BrushedMetal": {
+          "image_source_ids": {
+            "basecolor": "M06",
+            "normal": "M06",
+            "orm": "M06"
+          },
+          "all_three_raw_pixels_match_one_family": true,
+          "uses_orm_for_occlusion": true,
+          "normal_strength": 0.75,
+          "visible_mesh_nodes": [
+            "W01_FixedCassette.surface",
+            "P01_RightLeaf.surface",
+            "P01_LeftLeaf.surface",
+            "P01_FixedFrame.surface",
+            "J01_ClevisJoint.surface",
+            "A02_Threshold.surface",
+            "A01_Soffit.surface",
+            "A00_Masonry.surface"
+          ],
+          "all_used_prims_have_uv0": true,
+          "all_used_prims_have_tangents": true
+        },
+        "M05_Graphite": {
+          "image_source_ids": {
+            "basecolor": "M05",
+            "normal": "M05",
+            "orm": "M05"
+          },
+          "all_three_raw_pixels_match_one_family": true,
+          "uses_orm_for_occlusion": true,
+          "normal_strength": 0.8500000238418579,
+          "visible_mesh_nodes": [
+            "W01_FixedCassette.surface",
+            "P01_RightLeaf.surface",
+            "P01_LeftLeaf.surface",
+            "P01_FixedFrame.surface",
+            "J01_ClevisJoint.surface",
+            "A03_Plinth.surface",
+            "A01_Soffit.surface",
+            "A00_Masonry.surface"
+          ],
+          "all_used_prims_have_uv0": true,
+          "all_used_prims_have_tangents": true
+        },
+        "M09_JadeShingle": {
+          "image_source_ids": {
+            "basecolor": "M09",
+            "normal": "M09",
+            "orm": "M09"
+          },
+          "all_three_raw_pixels_match_one_family": true,
+          "uses_orm_for_occlusion": true,
+          "normal_strength": 0.7200000286102295,
+          "visible_mesh_nodes": [
+            "W01_FixedCassette.surface",
+            "P01_RightLeaf.surface",
+            "P01_LeftLeaf.surface",
+            "J01_ClevisJoint.surface",
+            "A01_Soffit.surface",
+            "A00_Masonry.surface"
+          ],
+          "all_used_prims_have_uv0": true,
+          "all_used_prims_have_tangents": true
+        },
+        "M07_AnodizedBronze": {
+          "image_source_ids": {
+            "basecolor": "M07",
+            "normal": "M07",
+            "orm": "M07"
+          },
+          "all_three_raw_pixels_match_one_family": true,
+          "uses_orm_for_occlusion": true,
+          "normal_strength": 0.7200000286102295,
+          "visible_mesh_nodes": [
+            "P01_RightLeaf.surface",
+            "P01_LeftLeaf.surface",
+            "P01_FixedFrame.surface",
+            "J01_ClevisJoint.surface"
+          ],
+          "all_used_prims_have_uv0": true,
+          "all_used_prims_have_tangents": true
+        }
+      }
+    },
+    {
+      "file": "landmark\\landmark-junction.glb",
+      "sha256": "9ef4b25d42c9d16a037ae932186da6c0ccb2c5b0d172551aeb464862056b8ea3",
+      "all_scene_primitive_count": 109,
+      "visible_embedded_three_map_families": [
+        "M02",
+        "M03",
+        "M05",
+        "M06",
+        "M06_contact",
+        "M07",
+        "M08",
+        "M09",
+        "M10"
+      ],
+      "matched_materials": {
+        "CSK_M05": {
+          "image_source_ids": {
+            "basecolor": "M05",
+            "normal": "M05",
+            "orm": "M05"
+          },
+          "all_three_raw_pixels_match_one_family": true,
+          "uses_orm_for_occlusion": true,
+          "normal_strength": 1,
+          "visible_mesh_nodes": [
+            "LM.RT.R03.rail",
+            "LM.RT.R02.rail",
+            "LM.RT.R01.rail",
+            "LM.RT.R01.B20.Splice",
+            "LM.RT.R01.B20.ServiceCassette",
+            "LM.RT.Frame.SaddleStruts",
+            "LM.RT.Core.InstrumentBezel",
+            "LM.RT.Core.CarbonBed",
+            "LM.RT.Context.Plinth",
+            "LM.RT.E1.Rear.Washers",
+            "LM.RT.E1.Rear.SteelLabyrinth",
+            "LM.RT.E1.Rear.Seal",
+            "LM.RT.E1.Rear.Index",
+            "LM.RT.E1.Rear.Fasteners",
+            "LM.RT.E1.Front.Washers",
+            "LM.RT.E1.Front.SteelLabyrinth",
+            "LM.RT.E1.Front.Seal",
+            "LM.RT.E1.Front.Index",
+            "LM.RT.E1.Front.Fasteners",
+            "LM.RT.E1.ForkCasting"
+          ],
+          "all_used_prims_have_uv0": true,
+          "all_used_prims_have_tangents": true
+        },
+        "CSK_M06": {
+          "image_source_ids": {
+            "basecolor": "M06",
+            "normal": "M06",
+            "orm": "M06"
+          },
+          "all_three_raw_pixels_match_one_family": true,
+          "uses_orm_for_occlusion": true,
+          "normal_strength": 1,
+          "visible_mesh_nodes": [
+            "LM.RT.R03.rail",
+            "LM.RT.R03.context-shell",
+            "LM.RT.R02.rail",
+            "LM.RT.R01.rail",
+            "LM.RT.R01.B20.Splice",
+            "LM.RT.R01.B20.ServiceCassette",
+            "LM.RT.Frame.SaddleStruts",
+            "LM.RT.Core.InstrumentFittings",
+            "LM.RT.Core.InstrumentBezel",
+            "LM.RT.Context.RearRunners",
+            "LM.RT.Context.W2.Follower",
+            "LM.RT.Context.W2.Follower",
+            "LM.RT.Context.W1.Follower",
+            "LM.RT.Context.W1.Follower",
+            "LM.RT.Context.E2.Follower",
+            "LM.RT.Context.E2.Follower",
+            "LM.RT.E1.Rear.SteelLabyrinth",
+            "LM.RT.E1.Rear.Index",
+            "LM.RT.E1.Rear.Fasteners",
+            "LM.RT.E1.LoadAxle",
+            "LM.RT.E1.Front.SteelLabyrinth",
+            "LM.RT.E1.Front.Index",
+            "LM.RT.E1.Front.Fasteners",
+            "LM.RT.E1.RollingBarrel",
+            "LM.RT.E1.CastWebs"
+          ],
+          "all_used_prims_have_uv0": true,
+          "all_used_prims_have_tangents": true
+        },
+        "CSK_M07": {
+          "image_source_ids": {
+            "basecolor": "M07",
+            "normal": "M07",
+            "orm": "M07"
+          },
+          "all_three_raw_pixels_match_one_family": true,
+          "uses_orm_for_occlusion": true,
+          "normal_strength": 1,
+          "visible_mesh_nodes": [
+            "LM.RT.R03.index",
+            "LM.RT.R02.index",
+            "LM.RT.R01.index",
+            "LM.RT.R01.B20.Splice",
+            "LM.RT.Core.InstrumentBezel",
+            "LM.RT.Core.Conductors",
+            "LM.RT.Context.W2.Follower",
+            "LM.RT.Context.W1.Follower",
+            "LM.RT.Context.E2.Follower",
+            "LM.RT.E1.Rear.SteelLabyrinth",
+            "LM.RT.E1.Rear.PerforatedFlange",
+            "LM.RT.E1.Rear.Fasteners",
+            "LM.RT.E1.LoadAxle",
+            "LM.RT.E1.Front.SteelLabyrinth",
+            "LM.RT.E1.Front.PerforatedFlange",
+            "LM.RT.E1.Front.Fasteners",
+            "LM.RT.E1.RollingBarrel"
+          ],
+          "all_used_prims_have_uv0": true,
+          "all_used_prims_have_tangents": true
+        },
+        "CSK_M10_marker": {
+          "image_source_ids": {
+            "basecolor": "M10",
+            "normal": "M10",
+            "orm": "M10"
+          },
+          "all_three_raw_pixels_match_one_family": true,
+          "uses_orm_for_occlusion": true,
+          "normal_strength": 1,
+          "visible_mesh_nodes": [
+            "LM.RT.R03.index",
+            "LM.RT.R02.index",
+            "LM.RT.R01.index",
+            "LM.RT.R01.B20.ServiceCassette",
+            "LM.RT.Core.InstrumentDial",
+            "LM.RT.Core.Conductors",
+            "LM.RT.E1.Rear.Index",
+            "LM.RT.E1.Front.Index"
+          ],
+          "all_used_prims_have_uv0": true,
+          "all_used_prims_have_tangents": true
+        },
+        "CSK_M03": {
+          "image_source_ids": {
+            "basecolor": "M03",
+            "normal": "M03",
+            "orm": "M03"
+          },
+          "all_three_raw_pixels_match_one_family": true,
+          "uses_orm_for_occlusion": true,
+          "normal_strength": 1,
+          "visible_mesh_nodes": [
+            "LM.RT.R01.context-shell",
+            "LM.RT.R01.B20.ScarfPanel",
+            "LM.RT.Frame.SaddleStruts",
+            "LM.RT.Context.RearRunners"
+          ],
+          "all_used_prims_have_uv0": true,
+          "all_used_prims_have_tangents": true
+        },
+        "CSK_M08": {
+          "image_source_ids": {
+            "basecolor": "M08",
+            "normal": "M08",
+            "orm": "M08"
+          },
+          "all_three_raw_pixels_match_one_family": true,
+          "uses_orm_for_occlusion": true,
+          "normal_strength": 1,
+          "visible_mesh_nodes": [
+            "LM.RT.Core.Scalework",
+            "LM.RT.Core.InstrumentDial"
+          ],
+          "all_used_prims_have_uv0": true,
+          "all_used_prims_have_tangents": true
+        },
+        "CSK_M09": {
+          "image_source_ids": {
+            "basecolor": "M09",
+            "normal": "M09",
+            "orm": "M09"
+          },
+          "all_three_raw_pixels_match_one_family": true,
+          "uses_orm_for_occlusion": true,
+          "normal_strength": 1,
+          "visible_mesh_nodes": [
+            "LM.RT.Core.Scalework"
+          ],
+          "all_used_prims_have_uv0": true,
+          "all_used_prims_have_tangents": true
+        },
+        "LM_M08_DiagnosticLens": {
+          "image_source_ids": {
+            "basecolor": "M08",
+            "normal": "M08",
+            "orm": "M08"
+          },
+          "all_three_raw_pixels_match_one_family": true,
+          "uses_orm_for_occlusion": true,
+          "normal_strength": 1,
+          "visible_mesh_nodes": [
+            "LM.RT.Core.InstrumentLens",
+            "LM.RT.E1.Rear.SightGlass",
+            "LM.RT.E1.Front.SightGlass"
+          ],
+          "all_used_prims_have_uv0": true,
+          "all_used_prims_have_tangents": true
+        },
+        "CSK_M02": {
+          "image_source_ids": {
+            "basecolor": "M02",
+            "normal": "M02",
+            "orm": "M02"
+          },
+          "all_three_raw_pixels_match_one_family": true,
+          "uses_orm_for_occlusion": true,
+          "normal_strength": 1,
+          "visible_mesh_nodes": [
+            "LM.RT.Context.Plinth",
+            "LM.RT.Context.Plinth"
+          ],
+          "all_used_prims_have_uv0": true,
+          "all_used_prims_have_tangents": true
+        },
+        "LM_A5_SingleContactCoupon": {
+          "image_source_ids": {
+            "basecolor": "M06_contact",
+            "normal": "M06_contact",
+            "orm": "M06_contact"
+          },
+          "all_three_raw_pixels_match_one_family": true,
+          "uses_orm_for_occlusion": true,
+          "normal_strength": 1,
+          "visible_mesh_nodes": [
+            "LM.RT.E1.Front.Index"
+          ],
+          "all_used_prims_have_uv0": true,
+          "all_used_prims_have_tangents": true
+        }
+      }
+    }
+  ]
+}

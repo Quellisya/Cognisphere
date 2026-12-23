@@ -1,0 +1,824 @@
+{
+  "description": "Analytic same-ray/same-pixel views. Stored source and final are repeatable using measure_seam.py; the previous capture hashes identify withdrawn local before exposures; they are not included in release proof. No image has been edited.",
+  "sourceNative": {
+    "imageSHA256": "b489df82ff27d38e8bb00a8812675af76e6d8e4154e620bcdecac223d7cdef88",
+    "method": "Displayed 8-bit PIL luma. Analytically project local bronze front plane z=4.468m, bearing rotation from GLB; differences are median shoulders at +-6..8px minus darkest central +-2px normal to the line. These fixed-pose checks are not a perceptual equivalence or other-camera test.",
+    "trueQuadrant": {
+      "localAngleDegrees": 105,
+      "rangeOfDifferences": [
+        74.5,
+        87.0
+      ],
+      "medianDifference": 80.5,
+      "sites": [
+        {
+          "rM": 0.87,
+          "pixelXY": [
+            355.3,
+            645.28
+          ],
+          "neighborsLuma": 93.5,
+          "centerMinLuma": 19,
+          "difference": 74.5
+        },
+        {
+          "rM": 0.9,
+          "pixelXY": [
+            335.37,
+            630.26
+          ],
+          "neighborsLuma": 93.5,
+          "centerMinLuma": 17,
+          "difference": 76.5
+        },
+        {
+          "rM": 0.93,
+          "pixelXY": [
+            315.44,
+            615.24
+          ],
+          "neighborsLuma": 95.0,
+          "centerMinLuma": 14,
+          "difference": 81.0
+        },
+        {
+          "rM": 0.96,
+          "pixelXY": [
+            295.5,
+            600.22
+          ],
+          "neighborsLuma": 95.5,
+          "centerMinLuma": 17,
+          "difference": 78.5
+        },
+        {
+          "rM": 0.99,
+          "pixelXY": [
+            275.57,
+            585.2
+          ],
+          "neighborsLuma": 95.5,
+          "centerMinLuma": 15,
+          "difference": 80.5
+        },
+        {
+          "rM": 1.02,
+          "pixelXY": [
+            255.64,
+            570.18
+          ],
+          "neighborsLuma": 94.0,
+          "centerMinLuma": 13,
+          "difference": 81.0
+        },
+        {
+          "rM": 1.05,
+          "pixelXY": [
+            235.7,
+            555.16
+          ],
+          "neighborsLuma": 94.5,
+          "centerMinLuma": 12,
+          "difference": 82.5
+        },
+        {
+          "rM": 1.08,
+          "pixelXY": [
+            215.77,
+            540.14
+          ],
+          "neighborsLuma": 94.0,
+          "centerMinLuma": 17,
+          "difference": 77.0
+        },
+        {
+          "rM": 1.11,
+          "pixelXY": [
+            195.84,
+            525.12
+          ],
+          "neighborsLuma": 96.0,
+          "centerMinLuma": 14,
+          "difference": 82.0
+        },
+        {
+          "rM": 1.14,
+          "pixelXY": [
+            175.9,
+            510.1
+          ],
+          "neighborsLuma": 96.0,
+          "centerMinLuma": 9,
+          "difference": 87.0
+        },
+        {
+          "rM": 1.17,
+          "pixelXY": [
+            155.97,
+            495.08
+          ],
+          "neighborsLuma": 94.5,
+          "centerMinLuma": 12,
+          "difference": 82.5
+        },
+        {
+          "rM": 1.2,
+          "pixelXY": [
+            136.04,
+            480.06
+          ],
+          "neighborsLuma": 95.0,
+          "centerMinLuma": 15,
+          "difference": 80.0
+        },
+        {
+          "rM": 1.23,
+          "pixelXY": [
+            116.11,
+            465.04
+          ],
+          "neighborsLuma": 95.5,
+          "centerMinLuma": 13,
+          "difference": 82.5
+        },
+        {
+          "rM": 1.26,
+          "pixelXY": [
+            96.17,
+            450.02
+          ],
+          "neighborsLuma": 95.0,
+          "centerMinLuma": 16,
+          "difference": 79.0
+        },
+        {
+          "rM": 1.29,
+          "pixelXY": [
+            76.24,
+            435.0
+          ],
+          "neighborsLuma": 95.5,
+          "centerMinLuma": 19,
+          "difference": 76.5
+        }
+      ]
+    },
+    "adjacentUncutSector": {
+      "localAngleDegrees": 45,
+      "rangeOfDifferences": [
+        -2.0,
+        3.5
+      ],
+      "medianDifference": 1.0,
+      "sites": [
+        {
+          "rM": 0.87,
+          "pixelXY": [
+            1021.57,
+            362.47
+          ],
+          "neighborsLuma": 83.0,
+          "centerMinLuma": 82,
+          "difference": 1.0
+        },
+        {
+          "rM": 0.9,
+          "pixelXY": [
+            1024.61,
+            337.7
+          ],
+          "neighborsLuma": 83.0,
+          "centerMinLuma": 85,
+          "difference": -2.0
+        },
+        {
+          "rM": 0.93,
+          "pixelXY": [
+            1027.65,
+            312.92
+          ],
+          "neighborsLuma": 84.0,
+          "centerMinLuma": 83,
+          "difference": 1.0
+        },
+        {
+          "rM": 0.96,
+          "pixelXY": [
+            1030.69,
+            288.15
+          ],
+          "neighborsLuma": 84.0,
+          "centerMinLuma": 81,
+          "difference": 3.0
+        },
+        {
+          "rM": 0.99,
+          "pixelXY": [
+            1033.74,
+            263.38
+          ],
+          "neighborsLuma": 85.5,
+          "centerMinLuma": 85,
+          "difference": 0.5
+        },
+        {
+          "rM": 1.02,
+          "pixelXY": [
+            1036.78,
+            238.61
+          ],
+          "neighborsLuma": 82.5,
+          "centerMinLuma": 83,
+          "difference": -0.5
+        },
+        {
+          "rM": 1.05,
+          "pixelXY": [
+            1039.82,
+            213.83
+          ],
+          "neighborsLuma": 84.0,
+          "centerMinLuma": 82,
+          "difference": 2.0
+        },
+        {
+          "rM": 1.08,
+          "pixelXY": [
+            1042.86,
+            189.06
+          ],
+          "neighborsLuma": 82.5,
+          "centerMinLuma": 79,
+          "difference": 3.5
+        },
+        {
+          "rM": 1.11,
+          "pixelXY": [
+            1045.9,
+            164.29
+          ],
+          "neighborsLuma": 83.0,
+          "centerMinLuma": 80,
+          "difference": 3.0
+        },
+        {
+          "rM": 1.14,
+          "pixelXY": [
+            1048.94,
+            139.51
+          ],
+          "neighborsLuma": 83.0,
+          "centerMinLuma": 82,
+          "difference": 1.0
+        },
+        {
+          "rM": 1.17,
+          "pixelXY": [
+            1051.99,
+            114.74
+          ],
+          "neighborsLuma": 80.5,
+          "centerMinLuma": 82,
+          "difference": -1.5
+        },
+        {
+          "rM": 1.2,
+          "pixelXY": [
+            1055.03,
+            89.97
+          ],
+          "neighborsLuma": 82.0,
+          "centerMinLuma": 81,
+          "difference": 1.0
+        },
+        {
+          "rM": 1.23,
+          "pixelXY": [
+            1058.07,
+            65.2
+          ],
+          "neighborsLuma": 84.0,
+          "centerMinLuma": 81,
+          "difference": 3.0
+        },
+        {
+          "rM": 1.26,
+          "pixelXY": [
+            1061.11,
+            40.42
+          ],
+          "neighborsLuma": 83.5,
+          "centerMinLuma": 83,
+          "difference": 0.5
+        }
+      ]
+    },
+    "clearPlatePatches": [
+      {
+        "xy": [
+          220,
+          480
+        ],
+        "width": 32,
+        "height": 32,
+        "meanAbsLocalHighpass": 0.4414
+      },
+      {
+        "xy": [
+          435,
+          490
+        ],
+        "width": 32,
+        "height": 32,
+        "meanAbsLocalHighpass": 0.499
+      },
+      {
+        "xy": [
+          160,
+          562
+        ],
+        "width": 32,
+        "height": 32,
+        "meanAbsLocalHighpass": 0.3889
+      },
+      {
+        "xy": [
+          130,
+          530
+        ],
+        "width": 32,
+        "height": 32,
+        "meanAbsLocalHighpass": 0.4331
+      }
+    ]
+  },
+  "acceptedCandidate": {
+    "imageSHA256": "10d4f16df9caf7d9cced6bba540cd21b4e56ba1fd6f6df615db35b9652c8acd5",
+    "method": "Displayed 8-bit PIL luma. Analytically project local bronze front plane z=4.468m, bearing rotation from GLB; differences are median shoulders at +-6..8px minus darkest central +-2px normal to the line. These fixed-pose checks are not a perceptual equivalence or other-camera test.",
+    "trueQuadrant": {
+      "localAngleDegrees": 105,
+      "rangeOfDifferences": [
+        56.5,
+        65.5
+      ],
+      "medianDifference": 61.5,
+      "sites": [
+        {
+          "rM": 0.87,
+          "pixelXY": [
+            355.3,
+            645.28
+          ],
+          "neighborsLuma": 95.0,
+          "centerMinLuma": 37,
+          "difference": 58.0
+        },
+        {
+          "rM": 0.9,
+          "pixelXY": [
+            335.37,
+            630.26
+          ],
+          "neighborsLuma": 94.5,
+          "centerMinLuma": 38,
+          "difference": 56.5
+        },
+        {
+          "rM": 0.93,
+          "pixelXY": [
+            315.44,
+            615.24
+          ],
+          "neighborsLuma": 98.5,
+          "centerMinLuma": 39,
+          "difference": 59.5
+        },
+        {
+          "rM": 0.96,
+          "pixelXY": [
+            295.5,
+            600.22
+          ],
+          "neighborsLuma": 97.5,
+          "centerMinLuma": 36,
+          "difference": 61.5
+        },
+        {
+          "rM": 0.99,
+          "pixelXY": [
+            275.57,
+            585.2
+          ],
+          "neighborsLuma": 98.0,
+          "centerMinLuma": 35,
+          "difference": 63.0
+        },
+        {
+          "rM": 1.02,
+          "pixelXY": [
+            255.64,
+            570.18
+          ],
+          "neighborsLuma": 95.0,
+          "centerMinLuma": 37,
+          "difference": 58.0
+        },
+        {
+          "rM": 1.05,
+          "pixelXY": [
+            235.7,
+            555.16
+          ],
+          "neighborsLuma": 96.0,
+          "centerMinLuma": 35,
+          "difference": 61.0
+        },
+        {
+          "rM": 1.08,
+          "pixelXY": [
+            215.77,
+            540.14
+          ],
+          "neighborsLuma": 94.5,
+          "centerMinLuma": 36,
+          "difference": 58.5
+        },
+        {
+          "rM": 1.11,
+          "pixelXY": [
+            195.84,
+            525.12
+          ],
+          "neighborsLuma": 97.5,
+          "centerMinLuma": 36,
+          "difference": 61.5
+        },
+        {
+          "rM": 1.14,
+          "pixelXY": [
+            175.9,
+            510.1
+          ],
+          "neighborsLuma": 98.5,
+          "centerMinLuma": 38,
+          "difference": 60.5
+        },
+        {
+          "rM": 1.17,
+          "pixelXY": [
+            155.97,
+            495.08
+          ],
+          "neighborsLuma": 97.5,
+          "centerMinLuma": 35,
+          "difference": 62.5
+        },
+        {
+          "rM": 1.2,
+          "pixelXY": [
+            136.04,
+            480.06
+          ],
+          "neighborsLuma": 97.5,
+          "centerMinLuma": 35,
+          "difference": 62.5
+        },
+        {
+          "rM": 1.23,
+          "pixelXY": [
+            116.11,
+            465.04
+          ],
+          "neighborsLuma": 98.5,
+          "centerMinLuma": 35,
+          "difference": 63.5
+        },
+        {
+          "rM": 1.26,
+          "pixelXY": [
+            96.17,
+            450.02
+          ],
+          "neighborsLuma": 100.5,
+          "centerMinLuma": 35,
+          "difference": 65.5
+        },
+        {
+          "rM": 1.29,
+          "pixelXY": [
+            76.24,
+            435.0
+          ],
+          "neighborsLuma": 99.0,
+          "centerMinLuma": 36,
+          "difference": 63.0
+        }
+      ]
+    },
+    "adjacentUncutSector": {
+      "localAngleDegrees": 45,
+      "rangeOfDifferences": [
+        -1.5,
+        4.0
+      ],
+      "medianDifference": 1.25,
+      "sites": [
+        {
+          "rM": 0.87,
+          "pixelXY": [
+            1021.57,
+            362.47
+          ],
+          "neighborsLuma": 95.5,
+          "centerMinLuma": 94,
+          "difference": 1.5
+        },
+        {
+          "rM": 0.9,
+          "pixelXY": [
+            1024.61,
+            337.7
+          ],
+          "neighborsLuma": 94.5,
+          "centerMinLuma": 96,
+          "difference": -1.5
+        },
+        {
+          "rM": 0.93,
+          "pixelXY": [
+            1027.65,
+            312.92
+          ],
+          "neighborsLuma": 94.5,
+          "centerMinLuma": 95,
+          "difference": -0.5
+        },
+        {
+          "rM": 0.96,
+          "pixelXY": [
+            1030.69,
+            288.15
+          ],
+          "neighborsLuma": 95.0,
+          "centerMinLuma": 94,
+          "difference": 1.0
+        },
+        {
+          "rM": 0.99,
+          "pixelXY": [
+            1033.74,
+            263.38
+          ],
+          "neighborsLuma": 98.5,
+          "centerMinLuma": 96,
+          "difference": 2.5
+        },
+        {
+          "rM": 1.02,
+          "pixelXY": [
+            1036.78,
+            238.61
+          ],
+          "neighborsLuma": 94.0,
+          "centerMinLuma": 95,
+          "difference": -1.0
+        },
+        {
+          "rM": 1.05,
+          "pixelXY": [
+            1039.82,
+            213.83
+          ],
+          "neighborsLuma": 96.5,
+          "centerMinLuma": 94,
+          "difference": 2.5
+        },
+        {
+          "rM": 1.08,
+          "pixelXY": [
+            1042.86,
+            189.06
+          ],
+          "neighborsLuma": 95.5,
+          "centerMinLuma": 92,
+          "difference": 3.5
+        },
+        {
+          "rM": 1.11,
+          "pixelXY": [
+            1045.9,
+            164.29
+          ],
+          "neighborsLuma": 96.0,
+          "centerMinLuma": 92,
+          "difference": 4.0
+        },
+        {
+          "rM": 1.14,
+          "pixelXY": [
+            1048.94,
+            139.51
+          ],
+          "neighborsLuma": 96.0,
+          "centerMinLuma": 94,
+          "difference": 2.0
+        },
+        {
+          "rM": 1.17,
+          "pixelXY": [
+            1051.99,
+            114.74
+          ],
+          "neighborsLuma": 94.0,
+          "centerMinLuma": 94,
+          "difference": 0.0
+        },
+        {
+          "rM": 1.2,
+          "pixelXY": [
+            1055.03,
+            89.97
+          ],
+          "neighborsLuma": 95.0,
+          "centerMinLuma": 94,
+          "difference": 1.0
+        },
+        {
+          "rM": 1.23,
+          "pixelXY": [
+            1058.07,
+            65.2
+          ],
+          "neighborsLuma": 96.5,
+          "centerMinLuma": 94,
+          "difference": 2.5
+        },
+        {
+          "rM": 1.26,
+          "pixelXY": [
+            1061.11,
+            40.42
+          ],
+          "neighborsLuma": 96.0,
+          "centerMinLuma": 96,
+          "difference": 0.0
+        }
+      ]
+    },
+    "clearPlatePatches": [
+      {
+        "xy": [
+          220,
+          480
+        ],
+        "width": 32,
+        "height": 32,
+        "meanAbsLocalHighpass": 0.4102
+      },
+      {
+        "xy": [
+          435,
+          490
+        ],
+        "width": 32,
+        "height": 32,
+        "meanAbsLocalHighpass": 0.6731
+      },
+      {
+        "xy": [
+          160,
+          562
+        ],
+        "width": 32,
+        "height": 32,
+        "meanAbsLocalHighpass": 0.281
+      },
+      {
+        "xy": [
+          130,
+          530
+        ],
+        "width": 32,
+        "height": 32,
+        "meanAbsLocalHighpass": 0.3088
+      }
+    ]
+  },
+  "history": {
+    "withdrawnLowLOD": {
+      "displayedImageSHA256": "c194c6229c7cd51933511c73a5835d58728ae19254d6a090266962b245fadd3f",
+      "sameAngle105Range": [
+        2.0,
+        8.5
+      ],
+      "sameNeighborCellsRange": [
+        -1.5,
+        4.0
+      ],
+      "clearPlatePatches": [
+        {
+          "xy": [
+            220,
+            480
+          ],
+          "width": 32,
+          "height": 32,
+          "meanAbsLocalHighpass": 0.3877
+        },
+        {
+          "xy": [
+            435,
+            490
+          ],
+          "width": 32,
+          "height": 32,
+          "meanAbsLocalHighpass": 0.9202
+        },
+        {
+          "xy": [
+            160,
+            562
+          ],
+          "width": 32,
+          "height": 32,
+          "meanAbsLocalHighpass": 0.2898
+        },
+        {
+          "xy": [
+            130,
+            530
+          ],
+          "width": 32,
+          "height": 32,
+          "meanAbsLocalHighpass": 0.3108
+        }
+      ]
+    },
+    "discardedTinyBias": {
+      "displayedImageSHA256": "8742b9d5b54a5f7a85abfc98982a6bbcdb9d6004a2633712234a734042b4c0e4",
+      "sameAngle105Range": [
+        54.5,
+        60.5
+      ],
+      "sameNeighborCellsRange": [
+        -0.5,
+        5.0
+      ],
+      "clearPlatePatches": [
+        {
+          "xy": [
+            220,
+            480
+          ],
+          "width": 32,
+          "height": 32,
+          "meanAbsLocalHighpass": 1.4575
+        },
+        {
+          "xy": [
+            435,
+            490
+          ],
+          "width": 32,
+          "height": 32,
+          "meanAbsLocalHighpass": 1.801
+        },
+        {
+          "xy": [
+            160,
+            562
+          ],
+          "width": 32,
+          "height": 32,
+          "meanAbsLocalHighpass": 0.8909
+        },
+        {
+          "xy": [
+            130,
+            530
+          ],
+          "width": 32,
+          "height": 32,
+          "meanAbsLocalHighpass": 1.0068
+        }
+      ]
+    }
+  },
+  "sameCameraUnchangedGeneric": {
+    "generic-front": {
+      "RGBPixelsChangingByAtLeast4OutOf255": 30,
+      "pixelCount": 614400,
+      "comment": "Two fresh browser processes, same entrance assets, scene lights and shadows; tiny raster differences are reported rather than asserting byte-identical screenshots."
+    },
+    "generic-oblique": {
+      "RGBPixelsChangingByAtLeast4OutOf255": 2,
+      "pixelCount": 614400,
+      "comment": "Two fresh browser processes, same entrance assets, scene lights and shadows; tiny raster differences are reported rather than asserting byte-identical screenshots."
+    },
+    "generic-template-front": {
+      "RGBPixelsChangingByAtLeast4OutOf255": 30,
+      "pixelCount": 614400,
+      "comment": "Two fresh browser processes, same entrance assets, scene lights and shadows; tiny raster differences are reported rather than asserting byte-identical screenshots."
+    }
+  }
+}

@@ -1,0 +1,1163 @@
+{
+  "baseline": "974bdc1d03133f17378ab19717e7edb1be18a091",
+  "schema": "cognisphere.a5.asset-manifest/1",
+  "rights": "See repository LICENSE and A5/origin-and-rights.md. Tool licenses are separate from the original sample assets.",
+  "samples": [
+    {
+      "id": "generic.foldleaf.library.entry",
+      "semanticVersion": "0.1.0",
+      "parentId": "generic.foldleaf.library",
+      "source": {
+        "file": "generic/model/foldleaf-entry-hi.blend",
+        "sha256": "db0602c94ab95b1665d10d81f212e1523d3eee6c4c22f3224399c53208ba0219",
+        "bytes": 3166543,
+        "exporter": "generic/source/export_entry.py",
+        "exporterSha256": "9b81c0ccbbbb7f2d6e16296cf4a081ec2d086a39e9c226f43b28cb21979eb6e4",
+        "selection": "/(A00_Masonry|A01_Soffit|P01_FixedFrame|P01_LeftLeaf|P01_RightLeaf|A02_Threshold|W01_FixedCassette|J01_ClevisJoint|A03_Plinth)$",
+        "blender": "5.3.1",
+        "units": {
+          "system": "METRIC",
+          "scaleLength": 1.0
+        },
+        "meshInstancesInSelection": 347,
+        "distinctRawMeshDatablocks": 347,
+        "rawTriangleCount": 9964,
+        "evaluatedTriangleCount": 136196,
+        "rawVertexCount": 5866,
+        "evaluatedVertexCount": 69666,
+        "nonDestructiveModifiers": {
+          "BEVEL": 341
+        },
+        "meshBoundsBlenderM": {
+          "min": [
+            -4.29,
+            -1.42,
+            -0.145
+          ],
+          "max": [
+            10.71,
+            1.395,
+            6.265
+          ]
+        },
+        "images": [
+          {
+            "name": "G11_threshold_basecolor.png",
+            "source": "FILE",
+            "declared": "//G11_threshold_basecolor.png",
+            "declaresAbsolutePath": false,
+            "packed": true,
+            "packedBytesSHA256": "f6493890c209f38d7898ebe0fce7ae82fbc3aa93bf4d500294d1cb9125ddd740",
+            "accessibleAtSource": false,
+            "colorspace": "sRGB",
+            "size": [
+              1024,
+              256
+            ]
+          },
+          {
+            "name": "G11_threshold_normal.png",
+            "source": "FILE",
+            "declared": "//G11_threshold_normal.png",
+            "declaresAbsolutePath": false,
+            "packed": true,
+            "packedBytesSHA256": "cb362479c9e758311b3b401172506126dfc1159fc6f2680d58fa4d6869949b93",
+            "accessibleAtSource": false,
+            "colorspace": "Non-Color",
+            "size": [
+              1024,
+              256
+            ]
+          },
+          {
+            "name": "G11_threshold_orm.png",
+            "source": "FILE",
+            "declared": "//G11_threshold_orm.png",
+            "declaresAbsolutePath": false,
+            "packed": true,
+            "packedBytesSHA256": "017f8b92302fe20019b1a629667a533604827dcc86ecc9958a6297569dc616d3",
+            "accessibleAtSource": false,
+            "colorspace": "Non-Color",
+            "size": [
+              1024,
+              256
+            ]
+          },
+          {
+            "name": "M03_basecolor.png",
+            "source": "FILE",
+            "declared": "//M03_basecolor.png",
+            "declaresAbsolutePath": false,
+            "packed": true,
+            "packedBytesSHA256": "cd1823b3578f0922157b4ec13115a0c057510ee9b4716020ff37dc8f4cb2cd55",
+            "accessibleAtSource": false,
+            "colorspace": "sRGB",
+            "size": [
+              512,
+              512
+            ]
+          },
+          {
+            "name": "M03_normal.png",
+            "source": "FILE",
+            "declared": "//M03_normal.png",
+            "declaresAbsolutePath": false,
+            "packed": true,
+            "packedBytesSHA256": "558a725bf01d192964d819cc21fa32593a0d2a354cb2f94a719049f3a6edc9aa",
+            "accessibleAtSource": false,
+            "colorspace": "Non-Color",
+            "size": [
+              512,
+              512
+            ]
+          },
+          {
+            "name": "M03_orm.png",
+            "source": "FILE",
+            "declared": "//M03_orm.png",
+            "declaresAbsolutePath": false,
+            "packed": true,
+            "packedBytesSHA256": "4e42e4e94dbe79bdaf998a9b1e9e8b145e77792143027a18398b86760c6980fa",
+            "accessibleAtSource": false,
+            "colorspace": "Non-Color",
+            "size": [
+              512,
+              512
+            ]
+          },
+          {
+            "name": "M05_basecolor.png",
+            "source": "FILE",
+            "declared": "//M05_basecolor.png",
+            "declaresAbsolutePath": false,
+            "packed": true,
+            "packedBytesSHA256": "7823597395d4ca4a672be05dd8aaadd758c6120256fcca4d07f47c222b79e374",
+            "accessibleAtSource": false,
+            "colorspace": "sRGB",
+            "size": [
+              512,
+              512
+            ]
+          },
+          {
+            "name": "M05_normal.png",
+            "source": "FILE",
+            "declared": "//M05_normal.png",
+            "declaresAbsolutePath": false,
+            "packed": true,
+            "packedBytesSHA256": "0b3412c7f47f47ad71aa16c8c0a9e4a5600bd326b0021154d6edb24e0476fecf",
+            "accessibleAtSource": false,
+            "colorspace": "Non-Color",
+            "size": [
+              512,
+              512
+            ]
+          },
+          {
+            "name": "M05_orm.png",
+            "source": "FILE",
+            "declared": "//M05_orm.png",
+            "declaresAbsolutePath": false,
+            "packed": true,
+            "packedBytesSHA256": "133367056899c2ac1bf2ad0069321e9e4e9035c5099bcbfb95493378f43b9255",
+            "accessibleAtSource": false,
+            "colorspace": "Non-Color",
+            "size": [
+              512,
+              512
+            ]
+          },
+          {
+            "name": "M06_basecolor.png",
+            "source": "FILE",
+            "declared": "//M06_basecolor.png",
+            "declaresAbsolutePath": false,
+            "packed": true,
+            "packedBytesSHA256": "771d5fd4ebbf85677c36b558528b63b0862fc254f5994f00480370efc5c7a8f0",
+            "accessibleAtSource": false,
+            "colorspace": "sRGB",
+            "size": [
+              512,
+              512
+            ]
+          },
+          {
+            "name": "M06_normal.png",
+            "source": "FILE",
+            "declared": "//M06_normal.png",
+            "declaresAbsolutePath": false,
+            "packed": true,
+            "packedBytesSHA256": "8a61464031a4e2e511d4fffe5dbb9780860469fa0e9e50bfe6b3b19b6d9ed1cf",
+            "accessibleAtSource": false,
+            "colorspace": "Non-Color",
+            "size": [
+              512,
+              512
+            ]
+          },
+          {
+            "name": "M06_orm.png",
+            "source": "FILE",
+            "declared": "//M06_orm.png",
+            "declaresAbsolutePath": false,
+            "packed": true,
+            "packedBytesSHA256": "7679789faf8702e38d7182fc03213f02e8a066d2fefbbaac13e560ca44c7383d",
+            "accessibleAtSource": false,
+            "colorspace": "Non-Color",
+            "size": [
+              512,
+              512
+            ]
+          },
+          {
+            "name": "M07_basecolor.png",
+            "source": "FILE",
+            "declared": "//M07_basecolor.png",
+            "declaresAbsolutePath": false,
+            "packed": true,
+            "packedBytesSHA256": "b05a33fdf617548b298165eb91e69b67ebbde47da528c89d4798e43489bfd298",
+            "accessibleAtSource": false,
+            "colorspace": "sRGB",
+            "size": [
+              512,
+              512
+            ]
+          },
+          {
+            "name": "M07_normal.png",
+            "source": "FILE",
+            "declared": "//M07_normal.png",
+            "declaresAbsolutePath": false,
+            "packed": true,
+            "packedBytesSHA256": "19de2128a5c564a789566e1ce62f3dc47c0d163f454fa079d39d0501a7da4338",
+            "accessibleAtSource": false,
+            "colorspace": "Non-Color",
+            "size": [
+              512,
+              512
+            ]
+          },
+          {
+            "name": "M07_orm.png",
+            "source": "FILE",
+            "declared": "//M07_orm.png",
+            "declaresAbsolutePath": false,
+            "packed": true,
+            "packedBytesSHA256": "4bf54f2380b1571390784d792c633ef14b29ad6c3099d3a8a22dde1f0b65a6a9",
+            "accessibleAtSource": false,
+            "colorspace": "Non-Color",
+            "size": [
+              512,
+              512
+            ]
+          },
+          {
+            "name": "M09_basecolor.png",
+            "source": "FILE",
+            "declared": "//M09_basecolor.png",
+            "declaresAbsolutePath": false,
+            "packed": true,
+            "packedBytesSHA256": "190199c488411dbc933845f190adc4b7595ab4c45538de9bc0121492ba08cc2b",
+            "accessibleAtSource": false,
+            "colorspace": "sRGB",
+            "size": [
+              512,
+              512
+            ]
+          },
+          {
+            "name": "M09_normal.png",
+            "source": "FILE",
+            "declared": "//M09_normal.png",
+            "declaresAbsolutePath": false,
+            "packed": true,
+            "packedBytesSHA256": "9992a7a7b2176f1a676f4744486c8891d784a16e487052c8ec986f18a2529525",
+            "accessibleAtSource": false,
+            "colorspace": "Non-Color",
+            "size": [
+              512,
+              512
+            ]
+          },
+          {
+            "name": "M09_orm.png",
+            "source": "FILE",
+            "declared": "//M09_orm.png",
+            "declaresAbsolutePath": false,
+            "packed": true,
+            "packedBytesSHA256": "f8d14a151591ec25ab40b2dc07f7044e339a8481a783b9c38978b669a70c75a4",
+            "accessibleAtSource": false,
+            "colorspace": "Non-Color",
+            "size": [
+              512,
+              512
+            ]
+          }
+        ],
+        "linkedLibraries": []
+      },
+      "runtime": {
+        "file": "generic/runtime/foldleaf-entry.glb",
+        "bytes": 6717540,
+        "sha256": "eeb43663b474580341a59b642ce5759cd02bc3e2e87b754c566379de453982a6",
+        "decodedSceneSha256": "6a7464f783c5b12ece197593452377ca5e0106fe48ee99860e21ec169e8164e8",
+        "generator": "Khronos glTF Blender I/O v5.3.43",
+        "glTFVersion": "2.0",
+        "extensionsUsed": [
+          "KHR_materials_transmission",
+          "KHR_materials_ior"
+        ],
+        "activeNodes": 27,
+        "meshInstances": 9,
+        "uniqueMeshCount": 9,
+        "primitivesUniqueMeshSum": 44,
+        "uniqueMeshTriangles": 35280,
+        "drawnInstanceTriangles": 35280,
+        "drawnVertexAttributeRows": 90899,
+        "activeMeshBoundsGLTFm": {
+          "min": [
+            -4.29,
+            -0.145,
+            -1.395
+          ],
+          "max": [
+            10.71,
+            6.2649999,
+            1.42
+          ]
+        },
+        "materialsDefined": 11,
+        "materialsBoundByGeometry": 11,
+        "materials": [
+          {
+            "name": "M05_Graphite",
+            "baseColorFactor": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "metallicFactor": 1,
+            "roughnessFactor": 1,
+            "emissiveFactor": [
+              0,
+              0,
+              0
+            ],
+            "alphaMode": "OPAQUE",
+            "doubleSided": true,
+            "textureImages": {
+              "baseColor": "M05_basecolor",
+              "metallicRoughness": "M05_orm",
+              "occlusion": "M05_orm",
+              "normal": "M05_normal"
+            },
+            "extensions": []
+          },
+          {
+            "name": "M09_JadeShingle",
+            "baseColorFactor": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "metallicFactor": 1,
+            "roughnessFactor": 1,
+            "emissiveFactor": [
+              0,
+              0,
+              0
+            ],
+            "alphaMode": "OPAQUE",
+            "doubleSided": true,
+            "textureImages": {
+              "baseColor": "M09_basecolor",
+              "metallicRoughness": "M09_orm",
+              "occlusion": "M09_orm",
+              "normal": "M09_normal"
+            },
+            "extensions": []
+          },
+          {
+            "name": "M03_BoneShell",
+            "baseColorFactor": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "metallicFactor": 1,
+            "roughnessFactor": 1,
+            "emissiveFactor": [
+              0,
+              0,
+              0
+            ],
+            "alphaMode": "OPAQUE",
+            "doubleSided": true,
+            "textureImages": {
+              "baseColor": "M03_basecolor",
+              "metallicRoughness": "M03_orm",
+              "occlusion": "M03_orm",
+              "normal": "M03_normal"
+            },
+            "extensions": []
+          },
+          {
+            "name": "M06_BrushedMetal",
+            "baseColorFactor": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "metallicFactor": 1,
+            "roughnessFactor": 1,
+            "emissiveFactor": [
+              0,
+              0,
+              0
+            ],
+            "alphaMode": "OPAQUE",
+            "doubleSided": true,
+            "textureImages": {
+              "baseColor": "M06_basecolor",
+              "metallicRoughness": "M06_orm",
+              "occlusion": "M06_orm",
+              "normal": "M06_normal"
+            },
+            "extensions": []
+          },
+          {
+            "name": "G08_InsetLiner",
+            "baseColorFactor": [
+              0.09758734703063965,
+              0.1441284716129303,
+              0.1441284716129303,
+              1
+            ],
+            "metallicFactor": 0.11999999731779099,
+            "roughnessFactor": 0.7799999713897705,
+            "emissiveFactor": [
+              0,
+              0,
+              0
+            ],
+            "alphaMode": "OPAQUE",
+            "doubleSided": true,
+            "textureImages": {},
+            "extensions": []
+          },
+          {
+            "name": "M10_PinpointAmber",
+            "baseColorFactor": [
+              0.8549926280975342,
+              0.4507857859134674,
+              0.1384316086769104,
+              1
+            ],
+            "metallicFactor": 0.15000000596046448,
+            "roughnessFactor": 0.3799999952316284,
+            "emissiveFactor": [
+              0.21374815702438354,
+              0.11269644647836685,
+              0.0346079021692276
+            ],
+            "alphaMode": "OPAQUE",
+            "doubleSided": true,
+            "textureImages": {},
+            "extensions": []
+          },
+          {
+            "name": "G11_TreadWear",
+            "baseColorFactor": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "metallicFactor": 1,
+            "roughnessFactor": 1,
+            "emissiveFactor": [
+              0,
+              0,
+              0
+            ],
+            "alphaMode": "OPAQUE",
+            "doubleSided": true,
+            "textureImages": {
+              "baseColor": "G11_threshold_basecolor",
+              "metallicRoughness": "G11_threshold_orm",
+              "occlusion": "G11_threshold_orm",
+              "normal": "G11_threshold_normal"
+            },
+            "extensions": []
+          },
+          {
+            "name": "G02_EPDM_seal",
+            "baseColorFactor": [
+              0.019382361322641373,
+              0.02955683507025242,
+              0.03433980792760849,
+              1
+            ],
+            "metallicFactor": 0.019999999552965164,
+            "roughnessFactor": 0.8700000047683716,
+            "emissiveFactor": [
+              0,
+              0,
+              0
+            ],
+            "alphaMode": "OPAQUE",
+            "doubleSided": true,
+            "textureImages": {},
+            "extensions": []
+          },
+          {
+            "name": "M07_AnodizedBronze",
+            "baseColorFactor": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "metallicFactor": 1,
+            "roughnessFactor": 1,
+            "emissiveFactor": [
+              0,
+              0,
+              0
+            ],
+            "alphaMode": "OPAQUE",
+            "doubleSided": true,
+            "textureImages": {
+              "baseColor": "M07_basecolor",
+              "metallicRoughness": "M07_orm",
+              "occlusion": "M07_orm",
+              "normal": "M07_normal"
+            },
+            "extensions": []
+          },
+          {
+            "name": "M08_SmokeGlass_dual",
+            "baseColorFactor": [
+              0.366252601146698,
+              0.5088813304901123,
+              0.5028864741325378,
+              1
+            ],
+            "metallicFactor": 0.02500000037252903,
+            "roughnessFactor": 0.125,
+            "emissiveFactor": [
+              0,
+              0,
+              0
+            ],
+            "alphaMode": "OPAQUE",
+            "doubleSided": true,
+            "textureImages": {},
+            "extensions": [
+              "KHR_materials_ior",
+              "KHR_materials_transmission"
+            ]
+          },
+          {
+            "name": "G09_InnerGlass",
+            "baseColorFactor": [
+              0.28314873576164246,
+              0.3967552185058594,
+              0.4019777774810791,
+              1
+            ],
+            "metallicFactor": 0.019999999552965164,
+            "roughnessFactor": 0.14499999582767487,
+            "emissiveFactor": [
+              0,
+              0,
+              0
+            ],
+            "alphaMode": "OPAQUE",
+            "doubleSided": true,
+            "textureImages": {},
+            "extensions": [
+              "KHR_materials_ior",
+              "KHR_materials_transmission"
+            ]
+          }
+        ],
+        "semanticEmptyNodes": [
+          {
+            "name": "generic.foldleaf.library.entry",
+            "worldGLTFm": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "extras": {
+              "asset_id": "generic.foldleaf.library.entry",
+              "parent_template": "generic.foldleaf.library",
+              "protocol": "0.1.0"
+            }
+          },
+          {
+            "name": "A00_Masonry",
+            "worldGLTFm": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "extras": {
+              "stable_id": "generic.foldleaf.library.entry.A00_Masonry",
+              "pickable": true
+            }
+          },
+          {
+            "name": "A01_Soffit",
+            "worldGLTFm": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "extras": {
+              "stable_id": "generic.foldleaf.library.entry.A01_Soffit",
+              "pickable": true
+            }
+          },
+          {
+            "name": "A02_Threshold",
+            "worldGLTFm": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "extras": {
+              "stable_id": "generic.foldleaf.library.entry.A02_Threshold",
+              "pickable": true
+            }
+          },
+          {
+            "name": "A03_Plinth",
+            "worldGLTFm": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "extras": {
+              "stable_id": "generic.foldleaf.library.entry.A03_Plinth",
+              "pickable": true
+            }
+          },
+          {
+            "name": "DOOR_L_Pivot__glb",
+            "worldGLTFm": [
+              -2.135,
+              0.0,
+              0.132
+            ],
+            "extras": {
+              "anchor_id": "DOOR_L_Pivot",
+              "purpose": "left leaf hinge axis +Z"
+            }
+          },
+          {
+            "name": "DOOR_R_Pivot__glb",
+            "worldGLTFm": [
+              2.135,
+              0.0,
+              0.132
+            ],
+            "extras": {
+              "anchor_id": "DOOR_R_Pivot",
+              "purpose": "right leaf hinge axis +Z"
+            }
+          },
+          {
+            "name": "FOCUS_Entry__glb",
+            "worldGLTFm": [
+              0.0,
+              2.1400001,
+              0.03
+            ],
+            "extras": {
+              "anchor_id": "FOCUS_Entry",
+              "purpose": "explicit exterior selection; not a learning event"
+            }
+          },
+          {
+            "name": "J01_ClevisJoint",
+            "worldGLTFm": [
+              3.642,
+              1.2180001,
+              0.391
+            ],
+            "extras": {
+              "stable_id": "generic.foldleaf.library.entry.J01_ClevisJoint",
+              "pickable": true
+            }
+          },
+          {
+            "name": "ORIGIN_Installation__glb",
+            "worldGLTFm": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "extras": {
+              "anchor_id": "ORIGIN_Installation",
+              "purpose": "threshold centre / geometry; local (0,0,0) corresponds to A4 world (0,-7.18,0.91)"
+            }
+          },
+          {
+            "name": "P01_FixedFrame",
+            "worldGLTFm": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "extras": {
+              "stable_id": "generic.foldleaf.library.entry.P01_FixedFrame",
+              "pickable": true
+            }
+          },
+          {
+            "name": "P01_LeftLeaf",
+            "worldGLTFm": [
+              -2.135,
+              0.0,
+              0.132
+            ],
+            "extras": {
+              "stable_id": "generic.foldleaf.library.entry.P01_LeftLeaf",
+              "pickable": true
+            }
+          },
+          {
+            "name": "P01_RightLeaf",
+            "worldGLTFm": [
+              2.135,
+              0.0,
+              0.132
+            ],
+            "extras": {
+              "stable_id": "generic.foldleaf.library.entry.P01_RightLeaf",
+              "pickable": true
+            }
+          },
+          {
+            "name": "PICK_Casement__glb",
+            "worldGLTFm": [
+              7.0339999,
+              2.6199999,
+              0.27
+            ],
+            "extras": {
+              "anchor_id": "PICK_Casement",
+              "purpose": "stable window target; no transparent overlay mesh"
+            }
+          },
+          {
+            "name": "RETURN_Exterior__glb",
+            "worldGLTFm": [
+              0.0,
+              0.09,
+              0.67
+            ],
+            "extras": {
+              "anchor_id": "RETURN_Exterior",
+              "purpose": "A4 outside return marker"
+            }
+          },
+          {
+            "name": "W01_FixedCassette",
+            "worldGLTFm": [
+              7.0300002,
+              1.12,
+              0.0
+            ],
+            "extras": {
+              "stable_id": "generic.foldleaf.library.entry.W01_FixedCassette",
+              "pickable": true
+            }
+          },
+          {
+            "name": "WALL_ClipSocket__glb",
+            "worldGLTFm": [
+              3.642,
+              1.2180001,
+              0.391
+            ],
+            "extras": {
+              "anchor_id": "WALL_ClipSocket",
+              "purpose": "lower double shear pin; axis +X"
+            }
+          },
+          {
+            "name": "WINDOW_FrameSocket__glb",
+            "worldGLTFm": [
+              7.0300002,
+              1.12,
+              0.0
+            ],
+            "extras": {
+              "anchor_id": "WINDOW_FrameSocket",
+              "purpose": "A4 front right W01 sill; +X along rail"
+            }
+          }
+        ],
+        "animations": 0,
+        "embeddedImages": [
+          {
+            "name": "M05_normal",
+            "mime": "image/png",
+            "size": [
+              512,
+              512
+            ],
+            "channels": "RGB",
+            "payloadBytes": 192319,
+            "sha256": "0b3412c7f47f47ad71aa16c8c0a9e4a5600bd326b0021154d6edb24e0476fecf",
+            "decodedRgbaSha256": "f384d89da514b2e949b2685a975411373e40dd9f1c842246abc0b24adbaafbf9",
+            "originalPixelMatches": [
+              {
+                "projectOriginal": "materials/maps/M05_normal.png",
+                "proof": "identical compressed bytes"
+              }
+            ]
+          },
+          {
+            "name": "M05_orm",
+            "mime": "image/png",
+            "size": [
+              512,
+              512
+            ],
+            "channels": "RGB",
+            "payloadBytes": 168710,
+            "sha256": "133367056899c2ac1bf2ad0069321e9e4e9035c5099bcbfb95493378f43b9255",
+            "decodedRgbaSha256": "47206e7e500fa8576a1c1eaa3e33299712dcc0d9aaa9cc036a35593b9d94fcc5",
+            "originalPixelMatches": [
+              {
+                "projectOriginal": "materials/maps/M05_orm.png",
+                "proof": "identical compressed bytes"
+              }
+            ]
+          },
+          {
+            "name": "M05_basecolor",
+            "mime": "image/png",
+            "size": [
+              512,
+              512
+            ],
+            "channels": "RGB",
+            "payloadBytes": 35652,
+            "sha256": "7823597395d4ca4a672be05dd8aaadd758c6120256fcca4d07f47c222b79e374",
+            "decodedRgbaSha256": "811cf45b4171f348497ec51c768ad1d0d34c319f70ad4067dabf186d182e7b57",
+            "originalPixelMatches": [
+              {
+                "projectOriginal": "materials/maps/M05_basecolor.png",
+                "proof": "identical compressed bytes"
+              }
+            ]
+          },
+          {
+            "name": "M09_normal",
+            "mime": "image/png",
+            "size": [
+              512,
+              512
+            ],
+            "channels": "RGB",
+            "payloadBytes": 166104,
+            "sha256": "9992a7a7b2176f1a676f4744486c8891d784a16e487052c8ec986f18a2529525",
+            "decodedRgbaSha256": "bf025dfdf9afce9fbe2f32868a14063264e49c8074beca174e223617c79eb35e",
+            "originalPixelMatches": [
+              {
+                "projectOriginal": "materials/maps/M09_normal.png",
+                "proof": "identical compressed bytes"
+              }
+            ]
+          },
+          {
+            "name": "M09_orm",
+            "mime": "image/png",
+            "size": [
+              512,
+              512
+            ],
+            "channels": "RGB",
+            "payloadBytes": 167815,
+            "sha256": "f8d14a151591ec25ab40b2dc07f7044e339a8481a783b9c38978b669a70c75a4",
+            "decodedRgbaSha256": "f0db26d25934591d0931ec6e31bf4a76649783c5d0d118022047ce6768a1934f",
+            "originalPixelMatches": [
+              {
+                "projectOriginal": "materials/maps/M09_orm.png",
+                "proof": "identical compressed bytes"
+              }
+            ]
+          },
+          {
+            "name": "M09_basecolor",
+            "mime": "image/png",
+            "size": [
+              512,
+              512
+            ],
+            "channels": "RGB",
+            "payloadBytes": 52349,
+            "sha256": "190199c488411dbc933845f190adc4b7595ab4c45538de9bc0121492ba08cc2b",
+            "decodedRgbaSha256": "5d76d169e3f1e388bcd8237cdfcf78b56fcac804a4aa56b2aeeaf44a7651e312",
+            "originalPixelMatches": [
+              {
+                "projectOriginal": "materials/maps/M09_basecolor.png",
+                "proof": "identical compressed bytes"
+              }
+            ]
+          },
+          {
+            "name": "M03_normal",
+            "mime": "image/png",
+            "size": [
+              512,
+              512
+            ],
+            "channels": "RGB",
+            "payloadBytes": 152959,
+            "sha256": "558a725bf01d192964d819cc21fa32593a0d2a354cb2f94a719049f3a6edc9aa",
+            "decodedRgbaSha256": "ffa3f0b68f7ca11b72b81287ddd6c54a372cd1f6531f63c2c7d3994f97c7036d",
+            "originalPixelMatches": [
+              {
+                "projectOriginal": "materials/maps/M03_normal.png",
+                "proof": "identical compressed bytes"
+              }
+            ]
+          },
+          {
+            "name": "M03_orm",
+            "mime": "image/png",
+            "size": [
+              512,
+              512
+            ],
+            "channels": "RGB",
+            "payloadBytes": 168326,
+            "sha256": "4e42e4e94dbe79bdaf998a9b1e9e8b145e77792143027a18398b86760c6980fa",
+            "decodedRgbaSha256": "1c131e9a4db548ca1fa7caff128ac514a026d90984249bd611c3f80040b60cea",
+            "originalPixelMatches": [
+              {
+                "projectOriginal": "materials/maps/M03_orm.png",
+                "proof": "identical compressed bytes"
+              }
+            ]
+          },
+          {
+            "name": "M03_basecolor",
+            "mime": "image/png",
+            "size": [
+              512,
+              512
+            ],
+            "channels": "RGB",
+            "payloadBytes": 64434,
+            "sha256": "cd1823b3578f0922157b4ec13115a0c057510ee9b4716020ff37dc8f4cb2cd55",
+            "decodedRgbaSha256": "ebfffd1a1cb7e797f8ff898b811b6909abe51e0c37c31a6046ed7ba5e113bf97",
+            "originalPixelMatches": [
+              {
+                "projectOriginal": "materials/maps/M03_basecolor.png",
+                "proof": "identical compressed bytes"
+              }
+            ]
+          },
+          {
+            "name": "M06_normal",
+            "mime": "image/png",
+            "size": [
+              512,
+              512
+            ],
+            "channels": "RGB",
+            "payloadBytes": 84737,
+            "sha256": "8a61464031a4e2e511d4fffe5dbb9780860469fa0e9e50bfe6b3b19b6d9ed1cf",
+            "decodedRgbaSha256": "97d3de9d84b9a41e3ed1f6a59d9bf95efb1cc644bdee0c550a450b23c9435708",
+            "originalPixelMatches": [
+              {
+                "projectOriginal": "materials/maps/M06_normal.png",
+                "proof": "identical compressed bytes"
+              }
+            ]
+          },
+          {
+            "name": "M06_orm",
+            "mime": "image/png",
+            "size": [
+              512,
+              512
+            ],
+            "channels": "RGB",
+            "payloadBytes": 86748,
+            "sha256": "7679789faf8702e38d7182fc03213f02e8a066d2fefbbaac13e560ca44c7383d",
+            "decodedRgbaSha256": "5a2854212bc992a9605586878423bdab66e21520b514e0104a13fabcf31caaa7",
+            "originalPixelMatches": [
+              {
+                "projectOriginal": "materials/maps/M06_orm.png",
+                "proof": "identical compressed bytes"
+              }
+            ]
+          },
+          {
+            "name": "M06_basecolor",
+            "mime": "image/png",
+            "size": [
+              512,
+              512
+            ],
+            "channels": "RGB",
+            "payloadBytes": 35820,
+            "sha256": "771d5fd4ebbf85677c36b558528b63b0862fc254f5994f00480370efc5c7a8f0",
+            "decodedRgbaSha256": "ad836d675bcb12452cb79e862fe5cb481e7991c37e993d5dfdfec334429830f1",
+            "originalPixelMatches": [
+              {
+                "projectOriginal": "materials/maps/M06_basecolor.png",
+                "proof": "identical compressed bytes"
+              }
+            ]
+          },
+          {
+            "name": "G11_threshold_normal",
+            "mime": "image/png",
+            "size": [
+              1024,
+              256
+            ],
+            "channels": "RGB",
+            "payloadBytes": 169045,
+            "sha256": "cb362479c9e758311b3b401172506126dfc1159fc6f2680d58fa4d6869949b93",
+            "decodedRgbaSha256": "705f10bcb7ccd8ed27e7715f2d76c56da70941325346bad6ed3e5879dfe55b6c",
+            "originalPixelMatches": [
+              {
+                "projectOriginal": "generic/textures/G11_threshold_normal.png",
+                "proof": "identical compressed bytes"
+              }
+            ]
+          },
+          {
+            "name": "G11_threshold_orm",
+            "mime": "image/png",
+            "size": [
+              1024,
+              256
+            ],
+            "channels": "RGB",
+            "payloadBytes": 125333,
+            "sha256": "017f8b92302fe20019b1a629667a533604827dcc86ecc9958a6297569dc616d3",
+            "decodedRgbaSha256": "c677b9a9b32bd5e0f7ba2919112f3b65960578e772210827b02210cc7bd31cc7",
+            "originalPixelMatches": [
+              {
+                "projectOriginal": "generic/textures/G11_threshold_orm.png",
+                "proof": "identical compressed bytes"
+              }
+            ]
+          },
+          {
+            "name": "G11_threshold_basecolor",
+            "mime": "image/png",
+            "size": [
+              1024,
+              256
+            ],
+            "channels": "RGB",
+            "payloadBytes": 208465,
+            "sha256": "f6493890c209f38d7898ebe0fce7ae82fbc3aa93bf4d500294d1cb9125ddd740",
+            "decodedRgbaSha256": "fcc7edff3fc546a04a8d77aaf043c111b65875f06c240c972bd91563b0ae0829",
+            "originalPixelMatches": [
+              {
+                "projectOriginal": "generic/textures/G11_threshold_basecolor.png",
+                "proof": "identical compressed bytes"
+              }
+            ]
+          },
+          {
+            "name": "M07_normal",
+            "mime": "image/png",
+            "size": [
+              512,
+              512
+            ],
+            "channels": "RGB",
+            "payloadBytes": 86150,
+            "sha256": "19de2128a5c564a789566e1ce62f3dc47c0d163f454fa079d39d0501a7da4338",
+            "decodedRgbaSha256": "cbb4620e8ab4e593feb45bfd17323c81fb45fc37afad2cf5e85474b29852a8e1",
+            "originalPixelMatches": [
+              {
+                "projectOriginal": "materials/maps/M07_normal.png",
+                "proof": "identical compressed bytes"
+              }
+            ]
+          },
+          {
+            "name": "M07_orm",
+            "mime": "image/png",
+            "size": [
+              512,
+              512
+            ],
+            "channels": "RGB",
+            "payloadBytes": 84864,
+            "sha256": "4bf54f2380b1571390784d792c633ef14b29ad6c3099d3a8a22dde1f0b65a6a9",
+            "decodedRgbaSha256": "0ee618f8b594c4617713d4c380e287dcb0d3c14fa2f4239cc35aa193145abf64",
+            "originalPixelMatches": [
+              {
+                "projectOriginal": "materials/maps/M07_orm.png",
+                "proof": "identical compressed bytes"
+              }
+            ]
+          },
+          {
+            "name": "M07_basecolor",
+            "mime": "image/png",
+            "size": [
+              512,
+              512
+            ],
+            "channels": "RGB",
+            "payloadBytes": 42009,
+            "sha256": "b05a33fdf617548b298165eb91e69b67ebbde47da528c89d4798e43489bfd298",
+            "decodedRgbaSha256": "1f3a3e61b4c8cce55826c1ccdb57cc1c5002af039a9634d257d18938fffdca57",
+            "originalPixelMatches": [
+              {
+                "projectOriginal": "materials/maps/M07_basecolor.png",
+                "proof": "identical compressed bytes"
+              }
+            ]
+          }
+        ]
+      },
+      "interface": {
+        "connectors": "generic/runtime/entry-contract.json",
+        "pose": "generic/runtime/entry-contract.json",
+        "coordinates": "Blender (x,y,z) -> glTF (x,z,-y); metres; active world transforms retained"
+      },
+      "newProcess": {
+        "filesBeforeExport": [
+          "export_entry.py",
+          "foldleaf-entry-hi.blend"
+        ],
+        "existingOutputs": 0,
+        "factoryStartup": true,
+        "blenderThreads": 2,
+        "automaticBlendScripts": false,
+        "blenderOfflineMode": true,
+        "freshUserProfile": true,
+        "externalProcessFirewall": "not claimed",
+        "comparison": "raw bytes; canonical decoded accessors, active data, image RGBA, materials, node layout and transforms",
+        "rebuiltSha256": "eeb43663b474580341a59b642ce5759cd02bc3e2e87b754c566379de453982a6",
+        "rebuiltDecodedSceneSha256": "6a7464f783c5b12ece197593452377ca5e0106fe48ee99860e21ec169e8164e8",
+        "rawByteIdentical": true,
+        "decodedSceneIdentical": true,
+        "float32UVOnlyEquivalenceIfNeeded": null
+      },
+      "origin": "project-original procedural geometry and maps; no commercial model, photograph, CAD, font, recording or third-party texture in this asset"
+    }
+  ]
+}

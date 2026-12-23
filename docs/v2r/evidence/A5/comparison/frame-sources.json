@@ -1,0 +1,90 @@
+[
+  {
+    "sheet": "landmark",
+    "view": "front",
+    "kind": "source",
+    "source": "landmark/source-v08-front.png",
+    "sourceSha256": "b489df82ff27d38e8bb00a8812675af76e6d8e4154e620bcdecac223d7cdef88",
+    "pixels": [
+      1280,
+      800
+    ]
+  },
+  {
+    "sheet": "landmark",
+    "view": "front",
+    "kind": "live",
+    "source": "viewer/proof/landmark-front.png",
+    "sourceSha256": "10d4f16df9caf7d9cced6bba540cd21b4e56ba1fd6f6df615db35b9652c8acd5",
+    "pixels": [
+      1280,
+      800
+    ]
+  },
+  {
+    "sheet": "landmark",
+    "view": "oblique",
+    "kind": "source",
+    "source": "landmark/source-v08-oblique.png",
+    "sourceSha256": "1a1963a3afe5bb6f2667eebf48142429f12ca700380c594884bf62f1328781c3",
+    "pixels": [
+      1280,
+      800
+    ]
+  },
+  {
+    "sheet": "landmark",
+    "view": "oblique",
+    "kind": "live",
+    "source": "viewer/proof/landmark-oblique.png",
+    "sourceSha256": "d6ecbd038f10f691854ceaa73c195ddec63b27b0eb3a1b01f7cab7e847fc90a7",
+    "pixels": [
+      1280,
+      800
+    ]
+  },
+  {
+    "sheet": "generic",
+    "view": "front",
+    "kind": "source",
+    "source": "generic/renders/research-front.png",
+    "sourceSha256": "290644f434fee88805e4d86047928877995e204585571a12c9706371a761b90a",
+    "pixels": [
+      960,
+      640
+    ]
+  },
+  {
+    "sheet": "generic",
+    "view": "front",
+    "kind": "live",
+    "source": "viewer/proof/generic-front.png",
+    "sourceSha256": "b8bb4a6d8a6757212fc1145bf5fe8a345b44e32ac4f48cb97816ddcf282d7b29",
+    "pixels": [
+      960,
+      640
+    ]
+  },
+  {
+    "sheet": "generic",
+    "view": "oblique",
+    "kind": "source",
+    "source": "generic/renders/research-oblique.png",
+    "sourceSha256": "66353b75b49100bc1c9ded0b263c9f0984b52a53c98f09553843b0f36a0010f8",
+    "pixels": [
+      960,
+      640
+    ]
+  },
+  {
+    "sheet": "generic",
+    "view": "oblique",
+    "kind": "live",
+    "source": "viewer/proof/generic-oblique.png",
+    "sourceSha256": "dec40a2dfc92a3a53f67d89c17f4edde13607686f175585f07414899a681e7ff",
+    "pixels": [
+      960,
+      640
+    ]
+  }
+]

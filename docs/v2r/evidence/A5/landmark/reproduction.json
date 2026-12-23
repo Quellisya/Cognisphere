@@ -1,0 +1,112 @@
+{
+  "asset": "landmark.ai.core.ring-bay@0.1.0",
+  "scope": "A5 source, self-contained export and same-view source evidence; not G0, physics or measured realtime framerate",
+  "environment": {
+    "OS": "Windows",
+    "Blender": "5.3.1 (6dba84d904e6)",
+    "sourceRenderer": "Cycles OptiX",
+    "renderDevice": "NVIDIA GeForce RTX 5070 Laptop GPU",
+    "CPUThreadCap": 2,
+    "samples": 32,
+    "viewTransform": "AgX + None, 0 EV",
+    "isolatedInputsOnly": true
+  },
+  "nativeReexport": {
+    "inputs": [
+      "meridian-junction-high.blend",
+      "export_runtime.py"
+    ],
+    "emptyOutputAtStart": true,
+    "externalTextureFoldersProvided": false,
+    "authorTestPythonSocketAudit": "getaddrinfo, connect, bind, sendto denied; not an operating-system-wide air gap",
+    "sourceFileSHA256": "7414e533b0b1dc1a301f92662883aefbf0535bac4cf5d969341f2d86f36b8b08",
+    "deliveredGLBSHA256": "9ef4b25d42c9d16a037ae932186da6c0ccb2c5b0d172551aeb464862056b8ea3",
+    "newGLBSHA256": "9ef4b25d42c9d16a037ae932186da6c0ccb2c5b0d172551aeb464862056b8ea3",
+    "byteIdentical": true
+  },
+  "fromAuthorProgram": {
+    "inputs": [
+      "authoring *.py",
+      "bevel-uv.cal",
+      "../materials/blender_materials.py",
+      "../materials/family.json",
+      "../materials/maps/",
+      "../materials/variants/"
+    ],
+    "nativeFileSupplied": false,
+    "previousGLBSupplied": false,
+    "UVCalibrationIsSourceArt": "canonical values for only 4 original runtime bevel charts; position, topology and near-equality checked, no third-party input or model geometry",
+    "newGLBSHA256": "e0bb59b7da80d54232ab72691d85a08e0404aeb0eca2896f27781abe739e3775",
+    "newCamerasSHA256": "f9c7ab4b90bb84c4177b6d634677b1c2fde06baddaa31bc11d2a26a1285b4e60",
+    "newModulesSHA256": "1a2961bb9ea3f025f66c53ec384682e0275d252bb17cab547a94fba75bb42bea",
+    "allThreeByteIdentical": false,
+    "camerasAndModulesByteIdentical": true,
+    "coldGeometryAndShadingDetails": "lod-detail.json",
+    "maxTangentComponentDifference": 0.00010001659393310547,
+    "nativeSerializationByteGuarantee": false
+  },
+  "scenes": {
+    "highMeshObjects": 44,
+    "highTriangles": 353640,
+    "runtimeMeshObjects": 44,
+    "runtimeTriangles": 139608,
+    "uvDegenerateRuntimeTriangles": 0,
+    "firstHitDistancesMetres": {
+      "v08-front": 1.0,
+      "v08-oblique": 1.0,
+      "ring-splice": 2.350001,
+      "core-port": 2.8
+    }
+  },
+  "sourceViews": {
+    "source-v08-front.png": {
+      "size": [
+        1280,
+        800
+      ],
+      "sha256": "b489df82ff27d38e8bb00a8812675af76e6d8e4154e620bcdecac223d7cdef88"
+    },
+    "source-v08-oblique.png": {
+      "size": [
+        1280,
+        800
+      ],
+      "sha256": "1a1963a3afe5bb6f2667eebf48142429f12ca700380c594884bf62f1328781c3"
+    },
+    "source-ring-splice.png": {
+      "size": [
+        1280,
+        800
+      ],
+      "sha256": "68a770224a0ee5ba082bf34a503e35263b2fdd434be4147b2943fc709ca760b9"
+    },
+    "source-core-port.png": {
+      "size": [
+        1280,
+        800
+      ],
+      "sha256": "cc3ae5b1ebd602e3d8f4a21e41ff2b61200dd1ce1bad263c3d8cd9164117ee49"
+    },
+    "source-service-context.png": {
+      "size": [
+        1280,
+        800
+      ],
+      "sha256": "a891c70902d3be92028dc530993b9442a3b28b3788faeeedbd0d66d801f71d06"
+    },
+    "source-assembly.png": {
+      "size": [
+        1280,
+        800
+      ],
+      "sha256": "ae25c128df50b99af14497a9f7f89a94cb3ca25c3363d59d098608efb075481c"
+    }
+  },
+  "unproven": [
+    "engine selection",
+    "comprehensive product performance",
+    "G0 sign-off",
+    "structural strength",
+    "dynamic simulation"
+  ]
+}

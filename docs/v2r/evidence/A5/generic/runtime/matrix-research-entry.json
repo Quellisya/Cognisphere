@@ -1,0 +1,56 @@
+{
+  "protocol": "0.1.0",
+  "instance_id": "math.matrix-multiplication.research-center.entry",
+  "subject": "矩阵乘法研究中心",
+  "template": {
+    "asset_id": "generic.foldleaf.library.entry",
+    "uri": "foldleaf-entry.glb"
+  },
+  "attachments": [
+    {
+      "id": "matrix-research.identity",
+      "uri": "matrix-marker.glb",
+      "native": "../model/matrix-marker.blend",
+      "root_node": "MatrixResearchRoot",
+      "parent_node": "P01_RightLeaf",
+      "socket_id": "DOOR_R_Pivot",
+      "translation_gltf_m": [
+        -1.015,
+        2.91,
+        -0.018
+      ],
+      "quaternion_gltf": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "world_origin_gltf_m": [
+        1.12,
+        2.91,
+        0.114
+      ],
+      "blender_world_m": [
+        1.12,
+        -0.114,
+        2.91
+      ],
+      "visible_members": [
+        "MatrixObservationPlate",
+        "MatrixCell.A.00",
+        "MatrixCell.B.00",
+        "MatrixCell.C.00"
+      ],
+      "meaning": "Two factor matrices, product cross and equals leading to the bronze result matrix. All are detachable 3-D relief pieces; 2 mounts fix to the existing upper leaf retainer.",
+      "sha256": "f28d6058346454f9ce572e6e4b6678e5d814edbab5d96381f5f6a7ae6ee1834a"
+    }
+  ],
+  "width_m": 0.96,
+  "face_height_m": 0.345,
+  "shell_semantics": "Reusable ordinary knowledge entrance, not E17, not a complete research building, not a UI overlay or new evidence of learning."
+}

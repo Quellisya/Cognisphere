@@ -1,0 +1,276 @@
+{
+  "requests": [
+    "<loopback>/",
+    "<loopback>/studio.css",
+    "<loopback>/studio.js",
+    "<loopback>/vendor/three.r187.js",
+    "<loopback>/catalog.json",
+    "<loopback>/asset/0.glb",
+    "blob:<embedded local GLB image>",
+    "blob:<embedded local GLB image>",
+    "blob:<embedded local GLB image>",
+    "blob:<embedded local GLB image>",
+    "blob:<embedded local GLB image>",
+    "blob:<embedded local GLB image>",
+    "blob:<embedded local GLB image>",
+    "blob:<embedded local GLB image>",
+    "blob:<embedded local GLB image>",
+    "blob:<embedded local GLB image>",
+    "blob:<embedded local GLB image>",
+    "blob:<embedded local GLB image>",
+    "blob:<embedded local GLB image>",
+    "blob:<embedded local GLB image>",
+    "blob:<embedded local GLB image>",
+    "blob:<embedded local GLB image>",
+    "blob:<embedded local GLB image>",
+    "blob:<embedded local GLB image>",
+    "blob:<embedded local GLB image>",
+    "blob:<embedded local GLB image>",
+    "blob:<embedded local GLB image>",
+    "blob:<embedded local GLB image>",
+    "blob:<embedded local GLB image>",
+    "blob:<embedded local GLB image>",
+    "blob:<embedded local GLB image>",
+    "blob:<embedded local GLB image>",
+    "blob:<embedded local GLB image>",
+    "<loopback>/asset/1.glb",
+    "blob:<embedded local GLB image>",
+    "blob:<embedded local GLB image>",
+    "blob:<embedded local GLB image>",
+    "blob:<embedded local GLB image>",
+    "blob:<embedded local GLB image>",
+    "blob:<embedded local GLB image>",
+    "blob:<embedded local GLB image>",
+    "blob:<embedded local GLB image>",
+    "blob:<embedded local GLB image>",
+    "blob:<embedded local GLB image>",
+    "blob:<embedded local GLB image>",
+    "blob:<embedded local GLB image>",
+    "blob:<embedded local GLB image>",
+    "blob:<embedded local GLB image>",
+    "blob:<embedded local GLB image>",
+    "blob:<embedded local GLB image>",
+    "blob:<embedded local GLB image>",
+    "blob:<embedded local GLB image>",
+    "<loopback>/asset/matrix-marker.glb"
+  ],
+  "responses": [
+    [
+      "<loopback>/",
+      200
+    ],
+    [
+      "<loopback>/studio.css",
+      200
+    ],
+    [
+      "<loopback>/studio.js",
+      200
+    ],
+    [
+      "<loopback>/vendor/three.r187.js",
+      200
+    ],
+    [
+      "<loopback>/catalog.json",
+      200
+    ],
+    [
+      "<loopback>/asset/0.glb",
+      200
+    ],
+    [
+      "blob:<embedded local GLB image>",
+      200
+    ],
+    [
+      "blob:<embedded local GLB image>",
+      200
+    ],
+    [
+      "blob:<embedded local GLB image>",
+      200
+    ],
+    [
+      "blob:<embedded local GLB image>",
+      200
+    ],
+    [
+      "blob:<embedded local GLB image>",
+      200
+    ],
+    [
+      "blob:<embedded local GLB image>",
+      200
+    ],
+    [
+      "blob:<embedded local GLB image>",
+      200
+    ],
+    [
+      "blob:<embedded local GLB image>",
+      200
+    ],
+    [
+      "blob:<embedded local GLB image>",
+      200
+    ],
+    [
+      "blob:<embedded local GLB image>",
+      200
+    ],
+    [
+      "blob:<embedded local GLB image>",
+      200
+    ],
+    [
+      "blob:<embedded local GLB image>",
+      200
+    ],
+    [
+      "blob:<embedded local GLB image>",
+      200
+    ],
+    [
+      "blob:<embedded local GLB image>",
+      200
+    ],
+    [
+      "blob:<embedded local GLB image>",
+      200
+    ],
+    [
+      "blob:<embedded local GLB image>",
+      200
+    ],
+    [
+      "blob:<embedded local GLB image>",
+      200
+    ],
+    [
+      "blob:<embedded local GLB image>",
+      200
+    ],
+    [
+      "blob:<embedded local GLB image>",
+      200
+    ],
+    [
+      "blob:<embedded local GLB image>",
+      200
+    ],
+    [
+      "blob:<embedded local GLB image>",
+      200
+    ],
+    [
+      "blob:<embedded local GLB image>",
+      200
+    ],
+    [
+      "blob:<embedded local GLB image>",
+      200
+    ],
+    [
+      "blob:<embedded local GLB image>",
+      200
+    ],
+    [
+      "blob:<embedded local GLB image>",
+      200
+    ],
+    [
+      "blob:<embedded local GLB image>",
+      200
+    ],
+    [
+      "blob:<embedded local GLB image>",
+      200
+    ],
+    [
+      "<loopback>/asset/1.glb",
+      200
+    ],
+    [
+      "blob:<embedded local GLB image>",
+      200
+    ],
+    [
+      "blob:<embedded local GLB image>",
+      200
+    ],
+    [
+      "blob:<embedded local GLB image>",
+      200
+    ],
+    [
+      "blob:<embedded local GLB image>",
+      200
+    ],
+    [
+      "blob:<embedded local GLB image>",
+      200
+    ],
+    [
+      "blob:<embedded local GLB image>",
+      200
+    ],
+    [
+      "blob:<embedded local GLB image>",
+      200
+    ],
+    [
+      "blob:<embedded local GLB image>",
+      200
+    ],
+    [
+      "blob:<embedded local GLB image>",
+      200
+    ],
+    [
+      "blob:<embedded local GLB image>",
+      200
+    ],
+    [
+      "blob:<embedded local GLB image>",
+      200
+    ],
+    [
+      "blob:<embedded local GLB image>",
+      200
+    ],
+    [
+      "blob:<embedded local GLB image>",
+      200
+    ],
+    [
+      "blob:<embedded local GLB image>",
+      200
+    ],
+    [
+      "blob:<embedded local GLB image>",
+      200
+    ],
+    [
+      "blob:<embedded local GLB image>",
+      200
+    ],
+    [
+      "blob:<embedded local GLB image>",
+      200
+    ],
+    [
+      "blob:<embedded local GLB image>",
+      200
+    ],
+    [
+      "<loopback>/asset/matrix-marker.glb",
+      200
+    ]
+  ],
+  "offsitePageRequests": [],
+  "pageExceptions": [],
+  "warningsOrErrors": [],
+  "isolation": "ephemeral Chrome profile, deny proxy, loopback bypass only, CSP local-only, embedded blobs local",
+  "browserBackgroundDenyCount": 9
+}

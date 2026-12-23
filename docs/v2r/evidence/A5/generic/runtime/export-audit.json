@@ -1,0 +1,157 @@
+{
+  "result": "PASS",
+  "protocol": "0.1.0",
+  "native_packed_images": 18,
+  "source_select": "explicit 9-collection whitelist; no studio, lamp, camera or unrelated mesh exported",
+  "native_parts": 347,
+  "frozen_runtime_scene": "A5_GLB_RUNTIME_ONLY",
+  "high_revision_signature": "bb8dedec04be611a6149dd71f1b49c3532707b5baeac9f12bc434c131f383e61",
+  "UV_grid_per_unit": 65536,
+  "max_runtime_uv_quantization_error_texels_at_1024": 0.0078125,
+  "degenerate_uv_triangles_repaired": 6,
+  "zero_area_faces_removed_in_native_runtime_mesh": 224,
+  "GLB_tangent_frames_reconditioned": 56450,
+  "GLB_tangent_degenerate_fallbacks": 11,
+  "GLB_max_tangent_frame_error": 9.990000422473841e-06,
+  "GLB_min_true_triangle_area_m2": 2.9629312336965086e-09,
+  "GLB_min_abs_determinant_UV": 4.163011908531189e-07,
+  "post_snap_tiny_uv_reprojected": 12,
+  "native_evaluated_triangles": 136196,
+  "candidate_triangles": 35280,
+  "fraction_of_hi": 0.259,
+  "candidate_scene_nodes": 27,
+  "candidate_mesh_batches": 9,
+  "primitives_by_material": 44,
+  "UV0_primitives": 44,
+  "tangent_primitives": 44,
+  "embedded_images": 18,
+  "external_uri_count": 0,
+  "embedded_material_usage": {
+    "M05_Graphite": {
+      "baseColor": 2,
+      "normal": 0,
+      "ORM": 1,
+      "AO": 1,
+      "extensions": []
+    },
+    "M09_JadeShingle": {
+      "baseColor": 5,
+      "normal": 3,
+      "ORM": 4,
+      "AO": 4,
+      "extensions": []
+    },
+    "M03_BoneShell": {
+      "baseColor": 8,
+      "normal": 6,
+      "ORM": 7,
+      "AO": 7,
+      "extensions": []
+    },
+    "M06_BrushedMetal": {
+      "baseColor": 11,
+      "normal": 9,
+      "ORM": 10,
+      "AO": 10,
+      "extensions": []
+    },
+    "G08_InsetLiner": {
+      "baseColor": null,
+      "normal": null,
+      "ORM": null,
+      "AO": null,
+      "extensions": []
+    },
+    "M10_PinpointAmber": {
+      "baseColor": null,
+      "normal": null,
+      "ORM": null,
+      "AO": null,
+      "extensions": []
+    },
+    "G11_TreadWear": {
+      "baseColor": 14,
+      "normal": 12,
+      "ORM": 13,
+      "AO": 13,
+      "extensions": []
+    },
+    "G02_EPDM_seal": {
+      "baseColor": null,
+      "normal": null,
+      "ORM": null,
+      "AO": null,
+      "extensions": []
+    },
+    "M07_AnodizedBronze": {
+      "baseColor": 17,
+      "normal": 15,
+      "ORM": 16,
+      "AO": 16,
+      "extensions": []
+    },
+    "M08_SmokeGlass_dual": {
+      "baseColor": null,
+      "normal": null,
+      "ORM": null,
+      "AO": null,
+      "extensions": [
+        "KHR_materials_transmission",
+        "KHR_materials_ior"
+      ]
+    },
+    "G09_InnerGlass": {
+      "baseColor": null,
+      "normal": null,
+      "ORM": null,
+      "AO": null,
+      "extensions": [
+        "KHR_materials_transmission",
+        "KHR_materials_ior"
+      ]
+    }
+  },
+  "anchors": 8,
+  "runtime_ray_checks": {
+    "front": {
+      "first_mesh": "P01_LeftLeaf.surface",
+      "distance_m": 4.28158,
+      "hit_gltf_m": [
+        -0.01006174087524414,
+        2.139690399169922,
+        -0.03343769907951355
+      ]
+    },
+    "oblique": {
+      "first_mesh": "W01_FixedCassette.surface",
+      "distance_m": 4.60307,
+      "hit_gltf_m": [
+        6.997000694274902,
+        2.6294164657592773,
+        0.279268741607666
+      ]
+    },
+    "assembly": {
+      "first_mesh": "J01_ClevisJoint.surface",
+      "distance_m": 16.57229,
+      "hit_gltf_m": [
+        3.6463735103607178,
+        2.561333179473877,
+        0.4790003001689911
+      ]
+    },
+    "threshold": {
+      "first_mesh": "A02_Threshold.surface",
+      "distance_m": 3.75174,
+      "hit_gltf_m": [
+        -0.6273798942565918,
+        0.11600005626678467,
+        0.3286747932434082
+      ]
+    }
+  },
+  "runtime_source_blend_sha256": "db0602c94ab95b1665d10d81f212e1523d3eee6c4c22f3224399c53208ba0219",
+  "glb_size_bytes": 6717540,
+  "glb_sha256": "eeb43663b474580341a59b642ce5759cd02bc3e2e87b754c566379de453982a6",
+  "tool": "Blender 5.3.1"
+}

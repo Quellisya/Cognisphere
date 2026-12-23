@@ -1,0 +1,1757 @@
+{
+  "schema": "0.1.0",
+  "id": "landmark.ai.core.ring-bay",
+  "parent": "landmark.ai.core",
+  "semantics": "city central mechanical landmark only; not universe root or domain management star",
+  "base": "974bdc1d03133f17378ab19717e7edb1be18a091",
+  "software": "5.3.1",
+  "unit": "metre",
+  "space": "Blender +Z / glTF Y-up [x,z,-y]",
+  "high": {
+    "meshObjects": 44,
+    "uniqueMeshDatablocks": 44,
+    "evaluatedTriangles": 353640,
+    "evaluatedVertexSum": 178142,
+    "uvMissingMeshes": 0
+  },
+  "runtime": {
+    "meshObjects": 44,
+    "uniqueMeshDatablocks": 44,
+    "evaluatedTriangles": 139608,
+    "evaluatedVertexSum": 71202,
+    "uvMissingMeshes": 0
+  },
+  "runtimePreparation": {
+    "zeroAreaGeometryRemoved": 496,
+    "bevelUVsReprojected": 0
+  },
+  "runtimeDetail": "inspection",
+  "runtimeDetailPolicy": "inspection front E1 only: 72-sided circular screw heads (physical 6-sided drives), 96-sided washers, 192/128-sided cover profiles, true recessed split weather seals; distance retains original lighter front",
+  "bearingCenterBlender": [
+    30.807703,
+    0.0,
+    15.5679398
+  ],
+  "bearingCenterGltf": [
+    30.807703,
+    15.5679398,
+    -0.0
+  ],
+  "mainRotorCenterGlTF": [
+    0,
+    55,
+    0
+  ],
+  "wheelRadius": 2.04,
+  "ringEnvelopeRadii": [
+    44.2,
+    48.0
+  ],
+  "crew": "Cognisphere A5 original",
+  "packedImages": [
+    {
+      "image": "CSK_0_1_M02_basecolor",
+      "w": 512,
+      "h": 512,
+      "sha256OriginalPNG": "1b88bec42412aeccb9dde1a1e74d1d1737b96250048dfadf2510298bd562a9d4"
+    },
+    {
+      "image": "CSK_0_1_M02_normal",
+      "w": 512,
+      "h": 512,
+      "sha256OriginalPNG": "a1ba4d5a2889018c8f2061ea0cfa4fb3bcd4683a6296ba646aabaa6ba897091f"
+    },
+    {
+      "image": "CSK_0_1_M02_orm",
+      "w": 512,
+      "h": 512,
+      "sha256OriginalPNG": "b1a4fb65391a166e587420d335af3d03c3be77926b0c92a8c659375c951d5177"
+    },
+    {
+      "image": "CSK_0_1_M03_basecolor",
+      "w": 512,
+      "h": 512,
+      "sha256OriginalPNG": "cd1823b3578f0922157b4ec13115a0c057510ee9b4716020ff37dc8f4cb2cd55"
+    },
+    {
+      "image": "CSK_0_1_M03_normal",
+      "w": 512,
+      "h": 512,
+      "sha256OriginalPNG": "558a725bf01d192964d819cc21fa32593a0d2a354cb2f94a719049f3a6edc9aa"
+    },
+    {
+      "image": "CSK_0_1_M03_orm",
+      "w": 512,
+      "h": 512,
+      "sha256OriginalPNG": "4e42e4e94dbe79bdaf998a9b1e9e8b145e77792143027a18398b86760c6980fa"
+    },
+    {
+      "image": "CSK_0_1_M05_basecolor",
+      "w": 512,
+      "h": 512,
+      "sha256OriginalPNG": "7823597395d4ca4a672be05dd8aaadd758c6120256fcca4d07f47c222b79e374"
+    },
+    {
+      "image": "CSK_0_1_M05_normal",
+      "w": 512,
+      "h": 512,
+      "sha256OriginalPNG": "0b3412c7f47f47ad71aa16c8c0a9e4a5600bd326b0021154d6edb24e0476fecf"
+    },
+    {
+      "image": "CSK_0_1_M05_orm",
+      "w": 512,
+      "h": 512,
+      "sha256OriginalPNG": "133367056899c2ac1bf2ad0069321e9e4e9035c5099bcbfb95493378f43b9255"
+    },
+    {
+      "image": "CSK_0_1_M06_basecolor",
+      "w": 512,
+      "h": 512,
+      "sha256OriginalPNG": "771d5fd4ebbf85677c36b558528b63b0862fc254f5994f00480370efc5c7a8f0"
+    },
+    {
+      "image": "CSK_0_1_M06_contact_basecolor",
+      "w": 512,
+      "h": 512,
+      "sha256OriginalPNG": "b4aa4b3408db85d3d00c78313af083d1f2fbd7921119c4328ed67f1bd462eee1"
+    },
+    {
+      "image": "CSK_0_1_M06_contact_normal",
+      "w": 512,
+      "h": 512,
+      "sha256OriginalPNG": "15790f267fae92abe3594ad366f3eb2c73a89e295086ca851c87f4790ecbdb6a"
+    },
+    {
+      "image": "CSK_0_1_M06_contact_orm",
+      "w": 512,
+      "h": 512,
+      "sha256OriginalPNG": "afe8418520da575e064a3d299acc8d9c25b4b8e37348f54037cd21b1c0dbecd6"
+    },
+    {
+      "image": "CSK_0_1_M06_normal",
+      "w": 512,
+      "h": 512,
+      "sha256OriginalPNG": "8a61464031a4e2e511d4fffe5dbb9780860469fa0e9e50bfe6b3b19b6d9ed1cf"
+    },
+    {
+      "image": "CSK_0_1_M06_orm",
+      "w": 512,
+      "h": 512,
+      "sha256OriginalPNG": "7679789faf8702e38d7182fc03213f02e8a066d2fefbbaac13e560ca44c7383d"
+    },
+    {
+      "image": "CSK_0_1_M07_basecolor",
+      "w": 512,
+      "h": 512,
+      "sha256OriginalPNG": "b05a33fdf617548b298165eb91e69b67ebbde47da528c89d4798e43489bfd298"
+    },
+    {
+      "image": "CSK_0_1_M07_normal",
+      "w": 512,
+      "h": 512,
+      "sha256OriginalPNG": "19de2128a5c564a789566e1ce62f3dc47c0d163f454fa079d39d0501a7da4338"
+    },
+    {
+      "image": "CSK_0_1_M07_orm",
+      "w": 512,
+      "h": 512,
+      "sha256OriginalPNG": "4bf54f2380b1571390784d792c633ef14b29ad6c3099d3a8a22dde1f0b65a6a9"
+    },
+    {
+      "image": "CSK_0_1_M08_basecolor",
+      "w": 512,
+      "h": 512,
+      "sha256OriginalPNG": "4ac28b3aac45f9bb4aaa0fffaea486d099b20605a8b1c37ad9c78f511f4464f8"
+    },
+    {
+      "image": "CSK_0_1_M08_normal",
+      "w": 512,
+      "h": 512,
+      "sha256OriginalPNG": "bf6fd77e4cdd9ccfeed1e78f73851f5a7d61c9035571d8d056d878aa4c2dc29d"
+    },
+    {
+      "image": "CSK_0_1_M08_orm",
+      "w": 512,
+      "h": 512,
+      "sha256OriginalPNG": "0b07c916b347ef493fc0839643a97e74fb6c9db38e19f279b27437777e39f4f6"
+    },
+    {
+      "image": "CSK_0_1_M09_basecolor",
+      "w": 512,
+      "h": 512,
+      "sha256OriginalPNG": "190199c488411dbc933845f190adc4b7595ab4c45538de9bc0121492ba08cc2b"
+    },
+    {
+      "image": "CSK_0_1_M09_normal",
+      "w": 512,
+      "h": 512,
+      "sha256OriginalPNG": "9992a7a7b2176f1a676f4744486c8891d784a16e487052c8ec986f18a2529525"
+    },
+    {
+      "image": "CSK_0_1_M09_orm",
+      "w": 512,
+      "h": 512,
+      "sha256OriginalPNG": "f8d14a151591ec25ab40b2dc07f7044e339a8481a783b9c38978b669a70c75a4"
+    },
+    {
+      "image": "CSK_0_1_M10_basecolor",
+      "w": 512,
+      "h": 512,
+      "sha256OriginalPNG": "f01608b4638c10ca749807a491bfc883758b858fc641212b262a19f8e6f2985b"
+    },
+    {
+      "image": "CSK_0_1_M10_normal",
+      "w": 512,
+      "h": 512,
+      "sha256OriginalPNG": "6fe4490917b197b7b5833e90829fb7e8b642dc97d78efd38b246e060c8831d52"
+    },
+    {
+      "image": "CSK_0_1_M10_orm",
+      "w": 512,
+      "h": 512,
+      "sha256OriginalPNG": "6ebac2dedb5bdd0a2f0bf06a25677fd068fe70d530fe7ad32765bfb713b93b1d"
+    }
+  ],
+  "runtimeModules": [
+    {
+      "node": "LM.RT.Anchor.Join.A",
+      "parent": "LM.RT.R01.Bay20",
+      "type": "EMPTY",
+      "localOrigin": [
+        23.0499992,
+        0.0,
+        -39.9237709
+      ],
+      "worldBlender": [
+        23.0499992,
+        0.0,
+        15.0762291
+      ],
+      "worldGltf": [
+        23.0499992,
+        15.0762291,
+        -0.0
+      ],
+      "part": "landmark.ai.core.ring-bay.join.A",
+      "assembly": null
+    },
+    {
+      "node": "LM.RT.Anchor.Join.B",
+      "parent": "LM.RT.R01.Bay20",
+      "type": "EMPTY",
+      "localOrigin": [
+        32.5976219,
+        0.0,
+        -32.5976219
+      ],
+      "worldBlender": [
+        32.5976219,
+        0.0,
+        22.4023781
+      ],
+      "worldGltf": [
+        32.5976219,
+        22.4023781,
+        -0.0
+      ],
+      "part": "landmark.ai.core.ring-bay.join.B",
+      "assembly": null
+    },
+    {
+      "node": "LM.RT.Anchor.energy",
+      "parent": "LM.RT.Asset",
+      "type": "EMPTY",
+      "localOrigin": [
+        6.1238279,
+        -14.4268351,
+        58.6183395
+      ],
+      "worldBlender": [
+        6.1238279,
+        -14.4268351,
+        58.6183395
+      ],
+      "worldGltf": [
+        6.1238279,
+        58.6183395,
+        14.4268351
+      ],
+      "part": "landmark.ai.core.ring-bay.anchor.energy",
+      "assembly": "local diagnostic port, not universe cognitive core"
+    },
+    {
+      "node": "LM.RT.Anchor.focus",
+      "parent": "LM.RT.Asset",
+      "type": "EMPTY",
+      "localOrigin": [
+        30.5023232,
+        -4.4899998,
+        16.4460869
+      ],
+      "worldBlender": [
+        30.5023232,
+        -4.4899998,
+        16.4460869
+      ],
+      "worldGltf": [
+        30.5023232,
+        16.4460869,
+        4.4899998
+      ],
+      "part": "landmark.ai.core.ring-bay.anchor.focus",
+      "assembly": "mechanical detail, not a knowledge object"
+    },
+    {
+      "node": "LM.RT.Anchor.pick",
+      "parent": "LM.RT.Asset",
+      "type": "EMPTY",
+      "localOrigin": [
+        30.807703,
+        0.0,
+        15.5679398
+      ],
+      "worldBlender": [
+        30.807703,
+        0.0,
+        15.5679398
+      ],
+      "worldGltf": [
+        30.807703,
+        15.5679398,
+        -0.0
+      ],
+      "part": "landmark.ai.core.ring-bay.anchor.pick",
+      "assembly": "select same landmark identity"
+    },
+    {
+      "node": "LM.RT.Anchor.plinth",
+      "parent": "LM.RT.Asset",
+      "type": "EMPTY",
+      "localOrigin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "worldBlender": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "worldGltf": [
+        0.0,
+        0.0,
+        -0.0
+      ],
+      "part": "landmark.ai.core.ring-bay.anchor.plinth",
+      "assembly": "mount plane; geometric zero"
+    },
+    {
+      "node": "LM.RT.Anchor.return",
+      "parent": "LM.RT.Asset",
+      "type": "EMPTY",
+      "localOrigin": [
+        -70.0,
+        -190.0,
+        70.0
+      ],
+      "worldBlender": [
+        -70.0,
+        -190.0,
+        70.0
+      ],
+      "worldGltf": [
+        -70.0,
+        70.0,
+        190.0
+      ],
+      "part": "landmark.ai.core.ring-bay.anchor.return",
+      "assembly": "spatial overview return hint"
+    },
+    {
+      "node": "LM.RT.Asset",
+      "parent": null,
+      "type": "EMPTY",
+      "localOrigin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "worldBlender": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "worldGltf": [
+        0.0,
+        0.0,
+        -0.0
+      ],
+      "part": "landmark.ai.core.ring-bay",
+      "assembly": null
+    },
+    {
+      "node": "LM.RT.Bearing.E1",
+      "parent": "LM.RT.Asset",
+      "type": "EMPTY",
+      "localOrigin": [
+        30.807703,
+        0.0,
+        15.5679398
+      ],
+      "worldBlender": [
+        30.807703,
+        0.0,
+        15.5679398
+      ],
+      "worldGltf": [
+        30.807703,
+        15.5679398,
+        -0.0
+      ],
+      "part": "landmark.ai.core.bearing.E1",
+      "assembly": null
+    },
+    {
+      "node": "LM.RT.Bearing.E2",
+      "parent": "LM.RT.Asset",
+      "type": "EMPTY",
+      "localOrigin": [
+        17.9327316,
+        0.0,
+        8.2836342
+      ],
+      "worldBlender": [
+        17.9327316,
+        0.0,
+        8.2836342
+      ],
+      "worldGltf": [
+        17.9327316,
+        8.2836342,
+        -0.0
+      ],
+      "part": "landmark.ai.core.bearing.E2",
+      "assembly": null
+    },
+    {
+      "node": "LM.RT.Bearing.W1",
+      "parent": "LM.RT.Asset",
+      "type": "EMPTY",
+      "localOrigin": [
+        -30.807703,
+        0.0,
+        15.5679398
+      ],
+      "worldBlender": [
+        -30.807703,
+        0.0,
+        15.5679398
+      ],
+      "worldGltf": [
+        -30.807703,
+        15.5679398,
+        -0.0
+      ],
+      "part": "landmark.ai.core.bearing.W1",
+      "assembly": null
+    },
+    {
+      "node": "LM.RT.Bearing.W2",
+      "parent": "LM.RT.Asset",
+      "type": "EMPTY",
+      "localOrigin": [
+        -17.9327316,
+        0.0,
+        8.2836342
+      ],
+      "worldBlender": [
+        -17.9327316,
+        0.0,
+        8.2836342
+      ],
+      "worldGltf": [
+        -17.9327316,
+        8.2836342,
+        -0.0
+      ],
+      "part": "landmark.ai.core.bearing.W2",
+      "assembly": null
+    },
+    {
+      "node": "LM.RT.Context.E2.Follower",
+      "parent": "LM.RT.Bearing.E2",
+      "type": "MESH",
+      "localOrigin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "worldBlender": [
+        17.9327316,
+        0.0,
+        8.2836342
+      ],
+      "worldGltf": [
+        17.9327316,
+        8.2836342,
+        -0.0
+      ],
+      "part": "landmark.ai.core.ring-bay.Context.E2.Follower",
+      "assembly": "context-only bearing"
+    },
+    {
+      "node": "LM.RT.Context.Plinth",
+      "parent": "LM.RT.Asset",
+      "type": "MESH",
+      "localOrigin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "worldBlender": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "worldGltf": [
+        0.0,
+        0.0,
+        -0.0
+      ],
+      "part": "landmark.ai.core.ring-bay.Context.Plinth",
+      "assembly": "A4 datum, simplified contextual podium; not a production city"
+    },
+    {
+      "node": "LM.RT.Context.RearRunners",
+      "parent": "LM.RT.Asset",
+      "type": "MESH",
+      "localOrigin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "worldBlender": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "worldGltf": [
+        0.0,
+        0.0,
+        -0.0
+      ],
+      "part": "landmark.ai.core.ring-bay.Context.RearRunners",
+      "assembly": "independent rear guides for middle and inner rings"
+    },
+    {
+      "node": "LM.RT.Context.W1.Follower",
+      "parent": "LM.RT.Bearing.W1",
+      "type": "MESH",
+      "localOrigin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "worldBlender": [
+        -30.807703,
+        0.0,
+        15.5679398
+      ],
+      "worldGltf": [
+        -30.807703,
+        15.5679398,
+        -0.0
+      ],
+      "part": "landmark.ai.core.ring-bay.Context.W1.Follower",
+      "assembly": "context-only bearing"
+    },
+    {
+      "node": "LM.RT.Context.W2.Follower",
+      "parent": "LM.RT.Bearing.W2",
+      "type": "MESH",
+      "localOrigin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "worldBlender": [
+        -17.9327316,
+        0.0,
+        8.2836342
+      ],
+      "worldGltf": [
+        -17.9327316,
+        8.2836342,
+        -0.0
+      ],
+      "part": "landmark.ai.core.ring-bay.Context.W2.Follower",
+      "assembly": "context-only bearing"
+    },
+    {
+      "node": "LM.RT.Core.CarbonBed",
+      "parent": "LM.RT.Core.Frame",
+      "type": "MESH",
+      "localOrigin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "worldBlender": [
+        0.0,
+        0.0,
+        55.0
+      ],
+      "worldGltf": [
+        0.0,
+        55.0,
+        -0.0
+      ],
+      "part": "landmark.ai.core.ring-bay.Core.CarbonBed",
+      "assembly": "visible in intentional shadow joints"
+    },
+    {
+      "node": "LM.RT.Core.Conductors",
+      "parent": "LM.RT.Core.Frame",
+      "type": "MESH",
+      "localOrigin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "worldBlender": [
+        0.0,
+        0.0,
+        55.0
+      ],
+      "worldGltf": [
+        0.0,
+        55.0,
+        -0.0
+      ],
+      "part": "landmark.ai.core.ring-bay.Core.Conductors",
+      "assembly": "recessed broken meridians, not emissive stars"
+    },
+    {
+      "node": "LM.RT.Core.Frame",
+      "parent": "LM.RT.Asset",
+      "type": "EMPTY",
+      "localOrigin": [
+        0.0,
+        0.0,
+        55.0
+      ],
+      "worldBlender": [
+        0.0,
+        0.0,
+        55.0
+      ],
+      "worldGltf": [
+        0.0,
+        55.0,
+        -0.0
+      ],
+      "part": "landmark.ai.core.floating-shell",
+      "assembly": null
+    },
+    {
+      "node": "LM.RT.Core.InstrumentBezel",
+      "parent": "LM.RT.Core.Optic",
+      "type": "MESH",
+      "localOrigin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "worldBlender": [
+        6.1238279,
+        -14.4268351,
+        58.6183395
+      ],
+      "worldGltf": [
+        6.1238279,
+        58.6183395,
+        14.4268351
+      ],
+      "part": "landmark.ai.core.ring-bay.Core.InstrumentBezel",
+      "assembly": "nested inspection rings and O-ring"
+    },
+    {
+      "node": "LM.RT.Core.InstrumentDial",
+      "parent": "LM.RT.Core.Optic",
+      "type": "MESH",
+      "localOrigin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "worldBlender": [
+        6.1238279,
+        -14.4268351,
+        58.6183395
+      ],
+      "worldGltf": [
+        6.1238279,
+        58.6183395,
+        14.4268351
+      ],
+      "part": "landmark.ai.core.ring-bay.Core.InstrumentDial",
+      "assembly": "matte fiducial and scale"
+    },
+    {
+      "node": "LM.RT.Core.InstrumentFittings",
+      "parent": "LM.RT.Core.Optic",
+      "type": "MESH",
+      "localOrigin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "worldBlender": [
+        6.1238279,
+        -14.4268351,
+        58.6183395
+      ],
+      "worldGltf": [
+        6.1238279,
+        58.6183395,
+        14.4268351
+      ],
+      "part": "landmark.ai.core.ring-bay.Core.InstrumentFittings",
+      "assembly": "twelve genuine hex drives"
+    },
+    {
+      "node": "LM.RT.Core.InstrumentLens",
+      "parent": "LM.RT.Core.Optic",
+      "type": "MESH",
+      "localOrigin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "worldBlender": [
+        6.1238279,
+        -14.4268351,
+        58.6183395
+      ],
+      "worldGltf": [
+        6.1238279,
+        58.6183395,
+        14.4268351
+      ],
+      "part": "landmark.ai.core.ring-bay.Core.InstrumentLens",
+      "assembly": "tinted front plate"
+    },
+    {
+      "node": "LM.RT.Core.Optic",
+      "parent": "LM.RT.Core.Frame",
+      "type": "EMPTY",
+      "localOrigin": [
+        6.1238279,
+        -14.4268351,
+        3.6183376
+      ],
+      "worldBlender": [
+        6.1238279,
+        -14.4268351,
+        58.6183395
+      ],
+      "worldGltf": [
+        6.1238279,
+        58.6183395,
+        14.4268351
+      ],
+      "part": "landmark.ai.core.diagnostic-aperture",
+      "assembly": null
+    },
+    {
+      "node": "LM.RT.Core.Scalework",
+      "parent": "LM.RT.Core.Frame",
+      "type": "MESH",
+      "localOrigin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "worldBlender": [
+        0.0,
+        0.0,
+        55.0
+      ],
+      "worldGltf": [
+        0.0,
+        55.0,
+        -0.0
+      ],
+      "part": "landmark.ai.core.ring-bay.Core.Scalework",
+      "assembly": "staggered smoke and jade skin sections; hollows between skin and liner"
+    },
+    {
+      "node": "LM.RT.E1.CastWebs",
+      "parent": "LM.RT.Bearing.E1",
+      "type": "MESH",
+      "localOrigin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "worldBlender": [
+        30.807703,
+        0.0,
+        15.5679398
+      ],
+      "worldGltf": [
+        30.807703,
+        15.5679398,
+        -0.0
+      ],
+      "part": "landmark.ai.core.ring-bay.E1.CastWebs",
+      "assembly": "heel gussets; separate joint pockets"
+    },
+    {
+      "node": "LM.RT.E1.ForkCasting",
+      "parent": "LM.RT.Bearing.E1",
+      "type": "MESH",
+      "localOrigin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "worldBlender": [
+        30.807703,
+        0.0,
+        15.5679398
+      ],
+      "worldGltf": [
+        30.807703,
+        15.5679398,
+        -0.0
+      ],
+      "part": "landmark.ai.core.ring-bay.E1.ForkCasting",
+      "assembly": "bored twin stationary fork; loads into plinth"
+    },
+    {
+      "node": "LM.RT.E1.Front.Fasteners",
+      "parent": "LM.RT.Bearing.E1",
+      "type": "MESH",
+      "localOrigin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "worldBlender": [
+        30.807703,
+        0.0,
+        15.5679398
+      ],
+      "worldGltf": [
+        30.807703,
+        15.5679398,
+        -0.0
+      ],
+      "part": "landmark.ai.core.ring-bay.E1.Front.Fasteners",
+      "assembly": "deep six-sided screw drives, two dowels and service inlet"
+    },
+    {
+      "node": "LM.RT.E1.Front.Index",
+      "parent": "LM.RT.Bearing.E1",
+      "type": "MESH",
+      "localOrigin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "worldBlender": [
+        30.807703,
+        0.0,
+        15.5679398
+      ],
+      "worldGltf": [
+        30.807703,
+        15.5679398,
+        -0.0
+      ],
+      "part": "landmark.ai.core.ring-bay.E1.Front.Index",
+      "assembly": "original geometric serial, torque marks and low-power service dial"
+    },
+    {
+      "node": "LM.RT.E1.Front.PerforatedFlange",
+      "parent": "LM.RT.Bearing.E1",
+      "type": "MESH",
+      "localOrigin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "worldBlender": [
+        30.807703,
+        0.0,
+        15.5679398
+      ],
+      "worldGltf": [
+        30.807703,
+        15.5679398,
+        -0.0
+      ],
+      "part": "landmark.ai.core.ring-bay.E1.Front.PerforatedFlange",
+      "assembly": "four split quadrants; 12 actual counterbored holes in rail datum ring"
+    },
+    {
+      "node": "LM.RT.E1.Front.Seal",
+      "parent": "LM.RT.Bearing.E1",
+      "type": "MESH",
+      "localOrigin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "worldBlender": [
+        30.807703,
+        0.0,
+        15.5679398
+      ],
+      "worldGltf": [
+        30.807703,
+        15.5679398,
+        -0.0
+      ],
+      "part": "landmark.ai.core.ring-bay.E1.Front.Seal",
+      "assembly": "replaceable wiper/retainer and stationary seat"
+    },
+    {
+      "node": "LM.RT.E1.Front.SightGlass",
+      "parent": "LM.RT.Bearing.E1",
+      "type": "MESH",
+      "localOrigin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "worldBlender": [
+        30.807703,
+        0.0,
+        15.5679398
+      ],
+      "worldGltf": [
+        30.807703,
+        15.5679398,
+        -0.0
+      ],
+      "part": "landmark.ai.core.ring-bay.E1.Front.SightGlass",
+      "assembly": "part-specific smoked inspection lens, thin solid"
+    },
+    {
+      "node": "LM.RT.E1.Front.SteelLabyrinth",
+      "parent": "LM.RT.Bearing.E1",
+      "type": "MESH",
+      "localOrigin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "worldBlender": [
+        30.807703,
+        0.0,
+        15.5679398
+      ],
+      "worldGltf": [
+        30.807703,
+        15.5679398,
+        -0.0
+      ],
+      "part": "landmark.ai.core.ring-bay.E1.Front.SteelLabyrinth",
+      "assembly": "stepped milled cover and O-ring, separate telescoping shoulder"
+    },
+    {
+      "node": "LM.RT.E1.Front.Washers",
+      "parent": "LM.RT.Bearing.E1",
+      "type": "MESH",
+      "localOrigin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "worldBlender": [
+        30.807703,
+        0.0,
+        15.5679398
+      ],
+      "worldGltf": [
+        30.807703,
+        15.5679398,
+        -0.0
+      ],
+      "part": "landmark.ai.core.ring-bay.E1.Front.Washers",
+      "assembly": "ten screw seats; two fitted locator pins"
+    },
+    {
+      "node": "LM.RT.E1.LoadAxle",
+      "parent": "LM.RT.Bearing.E1",
+      "type": "MESH",
+      "localOrigin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "worldBlender": [
+        30.807703,
+        0.0,
+        15.5679398
+      ],
+      "worldGltf": [
+        30.807703,
+        15.5679398,
+        -0.0
+      ],
+      "part": "landmark.ai.core.ring-bay.E1.LoadAxle",
+      "assembly": "fixed axle through two cheeks; collars separated from drum"
+    },
+    {
+      "node": "LM.RT.E1.Rear.Fasteners",
+      "parent": "LM.RT.Bearing.E1",
+      "type": "MESH",
+      "localOrigin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "worldBlender": [
+        30.807703,
+        0.0,
+        15.5679398
+      ],
+      "worldGltf": [
+        30.807703,
+        15.5679398,
+        -0.0
+      ],
+      "part": "landmark.ai.core.ring-bay.E1.Rear.Fasteners",
+      "assembly": "deep six-sided screw drives, two dowels and service inlet"
+    },
+    {
+      "node": "LM.RT.E1.Rear.Index",
+      "parent": "LM.RT.Bearing.E1",
+      "type": "MESH",
+      "localOrigin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "worldBlender": [
+        30.807703,
+        0.0,
+        15.5679398
+      ],
+      "worldGltf": [
+        30.807703,
+        15.5679398,
+        -0.0
+      ],
+      "part": "landmark.ai.core.ring-bay.E1.Rear.Index",
+      "assembly": "original geometric serial, torque marks and low-power service dial"
+    },
+    {
+      "node": "LM.RT.E1.Rear.PerforatedFlange",
+      "parent": "LM.RT.Bearing.E1",
+      "type": "MESH",
+      "localOrigin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "worldBlender": [
+        30.807703,
+        0.0,
+        15.5679398
+      ],
+      "worldGltf": [
+        30.807703,
+        15.5679398,
+        -0.0
+      ],
+      "part": "landmark.ai.core.ring-bay.E1.Rear.PerforatedFlange",
+      "assembly": "four split quadrants; 12 actual counterbored holes in rail datum ring"
+    },
+    {
+      "node": "LM.RT.E1.Rear.Seal",
+      "parent": "LM.RT.Bearing.E1",
+      "type": "MESH",
+      "localOrigin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "worldBlender": [
+        30.807703,
+        0.0,
+        15.5679398
+      ],
+      "worldGltf": [
+        30.807703,
+        15.5679398,
+        -0.0
+      ],
+      "part": "landmark.ai.core.ring-bay.E1.Rear.Seal",
+      "assembly": "replaceable wiper/retainer and stationary seat"
+    },
+    {
+      "node": "LM.RT.E1.Rear.SightGlass",
+      "parent": "LM.RT.Bearing.E1",
+      "type": "MESH",
+      "localOrigin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "worldBlender": [
+        30.807703,
+        0.0,
+        15.5679398
+      ],
+      "worldGltf": [
+        30.807703,
+        15.5679398,
+        -0.0
+      ],
+      "part": "landmark.ai.core.ring-bay.E1.Rear.SightGlass",
+      "assembly": "part-specific smoked inspection lens, thin solid"
+    },
+    {
+      "node": "LM.RT.E1.Rear.SteelLabyrinth",
+      "parent": "LM.RT.Bearing.E1",
+      "type": "MESH",
+      "localOrigin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "worldBlender": [
+        30.807703,
+        0.0,
+        15.5679398
+      ],
+      "worldGltf": [
+        30.807703,
+        15.5679398,
+        -0.0
+      ],
+      "part": "landmark.ai.core.ring-bay.E1.Rear.SteelLabyrinth",
+      "assembly": "stepped milled cover and O-ring, separate telescoping shoulder"
+    },
+    {
+      "node": "LM.RT.E1.Rear.Washers",
+      "parent": "LM.RT.Bearing.E1",
+      "type": "MESH",
+      "localOrigin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "worldBlender": [
+        30.807703,
+        0.0,
+        15.5679398
+      ],
+      "worldGltf": [
+        30.807703,
+        15.5679398,
+        -0.0
+      ],
+      "part": "landmark.ai.core.ring-bay.E1.Rear.Washers",
+      "assembly": "ten screw seats; two fitted locator pins"
+    },
+    {
+      "node": "LM.RT.E1.RollingBarrel",
+      "parent": "LM.RT.E1.drum.axis",
+      "type": "MESH",
+      "localOrigin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "worldBlender": [
+        30.807703,
+        0.0,
+        15.5679398
+      ],
+      "worldGltf": [
+        30.807703,
+        15.5679398,
+        -0.0
+      ],
+      "part": "landmark.ai.core.ring-bay.E1.RollingBarrel",
+      "assembly": "tempered running band; double relief shoulder"
+    },
+    {
+      "node": "LM.RT.E1.drum.axis",
+      "parent": "LM.RT.Bearing.E1",
+      "type": "EMPTY",
+      "localOrigin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "worldBlender": [
+        30.807703,
+        0.0,
+        15.5679398
+      ],
+      "worldGltf": [
+        30.807703,
+        15.5679398,
+        -0.0
+      ],
+      "part": "landmark.ai.core.ring-bay.roller",
+      "assembly": "revolve_local_Y"
+    },
+    {
+      "node": "LM.RT.Frame.SaddleStruts",
+      "parent": "LM.RT.Asset",
+      "type": "MESH",
+      "localOrigin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "worldBlender": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "worldGltf": [
+        0.0,
+        0.0,
+        -0.0
+      ],
+      "part": "landmark.ai.core.ring-bay.Frame.SaddleStruts",
+      "assembly": "visible splayed load path from fork to fixed feet"
+    },
+    {
+      "node": "LM.RT.R01.B20.ScarfPanel",
+      "parent": "LM.RT.R01.Bay20",
+      "type": "MESH",
+      "localOrigin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "worldBlender": [
+        0.0,
+        0.0,
+        55.0
+      ],
+      "worldGltf": [
+        0.0,
+        55.0,
+        -0.0
+      ],
+      "part": "landmark.ai.core.ring-bay.R01.B20.ScarfPanel",
+      "assembly": "full modular faceted outer panels and raised cap"
+    },
+    {
+      "node": "LM.RT.R01.B20.ServiceCassette",
+      "parent": "LM.RT.R01.Bay20",
+      "type": "MESH",
+      "localOrigin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "worldBlender": [
+        0.0,
+        0.0,
+        55.0
+      ],
+      "worldGltf": [
+        0.0,
+        55.0,
+        -0.0
+      ],
+      "part": "landmark.ai.core.ring-bay.R01.B20.ServiceCassette",
+      "assembly": "replaceable index insert with seven discrete slots"
+    },
+    {
+      "node": "LM.RT.R01.B20.Splice",
+      "parent": "LM.RT.R01.Bay20",
+      "type": "MESH",
+      "localOrigin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "worldBlender": [
+        0.0,
+        0.0,
+        55.0
+      ],
+      "worldGltf": [
+        0.0,
+        55.0,
+        -0.0
+      ],
+      "part": "landmark.ai.core.ring-bay.R01.B20.Splice",
+      "assembly": "shadow-pocketed metal joint and captive torques"
+    },
+    {
+      "node": "LM.RT.R01.B20.Web",
+      "parent": "LM.RT.R01.Bay20",
+      "type": "MESH",
+      "localOrigin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "worldBlender": [
+        0.0,
+        0.0,
+        55.0
+      ],
+      "worldGltf": [
+        0.0,
+        55.0,
+        -0.0
+      ],
+      "part": "landmark.ai.core.ring-bay.R01.B20.Web",
+      "assembly": "fixed-to-rotor internal reinforcing ribs"
+    },
+    {
+      "node": "LM.RT.R01.Bay20",
+      "parent": "LM.RT.R01.rotor",
+      "type": "EMPTY",
+      "localOrigin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "worldBlender": [
+        0.0,
+        0.0,
+        55.0
+      ],
+      "worldGltf": [
+        0.0,
+        55.0,
+        -0.0
+      ],
+      "part": "landmark.ai.core.ring-bay",
+      "assembly": null
+    },
+    {
+      "node": "LM.RT.R01.context-shell",
+      "parent": "LM.RT.R01.rotor",
+      "type": "MESH",
+      "localOrigin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "worldBlender": [
+        0.0,
+        0.0,
+        55.0
+      ],
+      "worldGltf": [
+        0.0,
+        55.0,
+        -0.0
+      ],
+      "part": "landmark.ai.core.ring-bay.R01.context-shell",
+      "assembly": "articulated nested context, east-one master cassette is separate"
+    },
+    {
+      "node": "LM.RT.R01.index",
+      "parent": "LM.RT.R01.rotor",
+      "type": "MESH",
+      "localOrigin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "worldBlender": [
+        0.0,
+        0.0,
+        55.0
+      ],
+      "worldGltf": [
+        0.0,
+        55.0,
+        -0.0
+      ],
+      "part": "landmark.ai.core.ring-bay.R01.index",
+      "assembly": "localized calibration bands"
+    },
+    {
+      "node": "LM.RT.R01.plane",
+      "parent": "LM.RT.Asset",
+      "type": "EMPTY",
+      "localOrigin": [
+        0.0,
+        0.0,
+        55.0
+      ],
+      "worldBlender": [
+        0.0,
+        0.0,
+        55.0
+      ],
+      "worldGltf": [
+        0.0,
+        55.0,
+        -0.0
+      ],
+      "part": "landmark.ai.core.R01",
+      "assembly": null
+    },
+    {
+      "node": "LM.RT.R01.rail",
+      "parent": "LM.RT.R01.rotor",
+      "type": "MESH",
+      "localOrigin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "worldBlender": [
+        0.0,
+        0.0,
+        55.0
+      ],
+      "worldGltf": [
+        0.0,
+        55.0,
+        -0.0
+      ],
+      "part": "landmark.ai.core.ring-bay.R01.rail",
+      "assembly": "continuous track, finished contact strip and interior web"
+    },
+    {
+      "node": "LM.RT.R01.rotor",
+      "parent": "LM.RT.R01.plane",
+      "type": "EMPTY",
+      "localOrigin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "worldBlender": [
+        0.0,
+        0.0,
+        55.0
+      ],
+      "worldGltf": [
+        0.0,
+        55.0,
+        -0.0
+      ],
+      "part": null,
+      "assembly": "rotation local Y"
+    },
+    {
+      "node": "LM.RT.R02.context-shell",
+      "parent": "LM.RT.R02.rotor",
+      "type": "MESH",
+      "localOrigin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "worldBlender": [
+        0.0,
+        0.0,
+        55.0
+      ],
+      "worldGltf": [
+        0.0,
+        55.0,
+        -0.0
+      ],
+      "part": "landmark.ai.core.ring-bay.R02.context-shell",
+      "assembly": "articulated nested context, east-one master cassette is separate"
+    },
+    {
+      "node": "LM.RT.R02.index",
+      "parent": "LM.RT.R02.rotor",
+      "type": "MESH",
+      "localOrigin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "worldBlender": [
+        0.0,
+        0.0,
+        55.0
+      ],
+      "worldGltf": [
+        0.0,
+        55.0,
+        -0.0
+      ],
+      "part": "landmark.ai.core.ring-bay.R02.index",
+      "assembly": "localized calibration bands"
+    },
+    {
+      "node": "LM.RT.R02.plane",
+      "parent": "LM.RT.Asset",
+      "type": "EMPTY",
+      "localOrigin": [
+        0.0,
+        0.0,
+        55.0
+      ],
+      "worldBlender": [
+        0.0,
+        0.0,
+        55.0
+      ],
+      "worldGltf": [
+        0.0,
+        55.0,
+        -0.0
+      ],
+      "part": "landmark.ai.core.R02",
+      "assembly": null
+    },
+    {
+      "node": "LM.RT.R02.rail",
+      "parent": "LM.RT.R02.rotor",
+      "type": "MESH",
+      "localOrigin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "worldBlender": [
+        0.0,
+        0.0,
+        55.0
+      ],
+      "worldGltf": [
+        0.0,
+        55.0,
+        -0.0
+      ],
+      "part": "landmark.ai.core.ring-bay.R02.rail",
+      "assembly": "continuous track, finished contact strip and interior web"
+    },
+    {
+      "node": "LM.RT.R02.rotor",
+      "parent": "LM.RT.R02.plane",
+      "type": "EMPTY",
+      "localOrigin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "worldBlender": [
+        0.0,
+        0.0,
+        55.0
+      ],
+      "worldGltf": [
+        0.0,
+        55.0,
+        -0.0
+      ],
+      "part": null,
+      "assembly": "rotation local Y"
+    },
+    {
+      "node": "LM.RT.R03.context-shell",
+      "parent": "LM.RT.R03.rotor",
+      "type": "MESH",
+      "localOrigin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "worldBlender": [
+        0.0,
+        0.0,
+        55.0
+      ],
+      "worldGltf": [
+        0.0,
+        55.0,
+        -0.0
+      ],
+      "part": "landmark.ai.core.ring-bay.R03.context-shell",
+      "assembly": "articulated nested context, east-one master cassette is separate"
+    },
+    {
+      "node": "LM.RT.R03.index",
+      "parent": "LM.RT.R03.rotor",
+      "type": "MESH",
+      "localOrigin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "worldBlender": [
+        0.0,
+        0.0,
+        55.0
+      ],
+      "worldGltf": [
+        0.0,
+        55.0,
+        -0.0
+      ],
+      "part": "landmark.ai.core.ring-bay.R03.index",
+      "assembly": "localized calibration bands"
+    },
+    {
+      "node": "LM.RT.R03.plane",
+      "parent": "LM.RT.Asset",
+      "type": "EMPTY",
+      "localOrigin": [
+        0.0,
+        0.0,
+        55.0
+      ],
+      "worldBlender": [
+        0.0,
+        0.0,
+        55.0
+      ],
+      "worldGltf": [
+        0.0,
+        55.0,
+        -0.0
+      ],
+      "part": "landmark.ai.core.R03",
+      "assembly": null
+    },
+    {
+      "node": "LM.RT.R03.rail",
+      "parent": "LM.RT.R03.rotor",
+      "type": "MESH",
+      "localOrigin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "worldBlender": [
+        0.0,
+        0.0,
+        55.0
+      ],
+      "worldGltf": [
+        0.0,
+        55.0,
+        -0.0
+      ],
+      "part": "landmark.ai.core.ring-bay.R03.rail",
+      "assembly": "continuous track, finished contact strip and interior web"
+    },
+    {
+      "node": "LM.RT.R03.rotor",
+      "parent": "LM.RT.R03.plane",
+      "type": "EMPTY",
+      "localOrigin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "worldBlender": [
+        0.0,
+        0.0,
+        55.0
+      ],
+      "worldGltf": [
+        0.0,
+        55.0,
+        -0.0
+      ],
+      "part": null,
+      "assembly": "rotation local Y"
+    },
+    {
+      "node": "LM.RT.camera.core-port",
+      "parent": "LM.RT.Asset",
+      "type": "CAMERA",
+      "localOrigin": [
+        7.5631046,
+        -16.8673096,
+        59.5329399
+      ],
+      "worldBlender": [
+        7.5631046,
+        -16.8673096,
+        59.5329399
+      ],
+      "worldGltf": [
+        7.5631046,
+        59.5329399,
+        16.8673096
+      ],
+      "part": null,
+      "assembly": null
+    },
+    {
+      "node": "LM.RT.camera.ring-splice",
+      "parent": "LM.RT.Asset",
+      "type": "CAMERA",
+      "localOrigin": [
+        28.7193966,
+        -4.9881907,
+        19.7040329
+      ],
+      "worldBlender": [
+        28.7193966,
+        -4.9881907,
+        19.7040329
+      ],
+      "worldGltf": [
+        28.7193966,
+        19.7040329,
+        4.9881907
+      ],
+      "part": null,
+      "assembly": null
+    },
+    {
+      "node": "LM.RT.camera.v08-front",
+      "parent": "LM.RT.Asset",
+      "type": "CAMERA",
+      "localOrigin": [
+        30.4550915,
+        -5.4759998,
+        16.3863449
+      ],
+      "worldBlender": [
+        30.4550915,
+        -5.4759998,
+        16.3863449
+      ],
+      "worldGltf": [
+        30.4550915,
+        16.3863449,
+        5.4759998
+      ],
+      "part": null,
+      "assembly": null
+    },
+    {
+      "node": "LM.RT.camera.v08-oblique",
+      "parent": "LM.RT.Asset",
+      "type": "CAMERA",
+      "localOrigin": [
+        30.6910496,
+        -5.3019476,
+        16.9013424
+      ],
+      "worldBlender": [
+        30.6910496,
+        -5.3019476,
+        16.9013424
+      ],
+      "worldGltf": [
+        30.6910496,
+        16.9013424,
+        5.3019476
+      ],
+      "part": null,
+      "assembly": null
+    }
+  ]
+}

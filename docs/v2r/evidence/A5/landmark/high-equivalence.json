@@ -1,0 +1,53 @@
+{
+  "oldNativeFileSHA256": "596a85d6593d5f837c67a75390ea52747ebb8980e1c4b98dd91a9195bb8a1147",
+  "newNativeFileSHA256": "7414e533b0b1dc1a301f92662883aefbf0535bac4cf5d969341f2d86f36b8b08",
+  "oldVisibleSource": {
+    "recipe": "position/loop indices/raw UV/sharp edges/smoothing/material slots+shader parameters+texture bytes/parent/matrix; all HIGH meshes and studio ground, six source cameras and illumination; excludes RUNTIME collection and host filenames",
+    "version": "1",
+    "counts": {
+      "meshes": 45,
+      "objects": 75,
+      "materials": 14,
+      "packedImages": 27,
+      "sourceCameras": 6,
+      "lighting": 3,
+      "settings": 9
+    },
+    "components": {
+      "meshes": "9091fff42caeca52d0ef32fb7a2d8a6132f487988e7726a1039b3fbab8e06f50",
+      "objects": "a8f4d5a5745413d2e37ca2ce2ec639a014679d126237335fe291900789c1ba01",
+      "materials": "195274754897af21872c992f0348b2b4eaf18aa887560bae4ffd6c19b9170a13",
+      "packedImages": "1916e6a9d6ac06fb4ccca6cd24dd8a48b4d11ea96164e57abbd343b3daf7035c",
+      "sourceCameras": "426f47833ed7b8b756c836e10aefef24b9cb64e0832f093925368601771e739c",
+      "lighting": "b006ce019ad445c8f155038938df57105d95f4b28a7243b8222c625a177091c0",
+      "settings": "47b3307adaec6a20206821a165947c2ddad0012989f6d9f73e4fc86103ecbc82"
+    },
+    "combined": "51fac4176ba5fee47ff51ddbbc6014066e48cebd1e4730a6a03e9df7e80b4f97"
+  },
+  "newVisibleSource": {
+    "recipe": "position/loop indices/raw UV/sharp edges/smoothing/material slots+shader parameters+texture bytes/parent/matrix; all HIGH meshes and studio ground, six source cameras and illumination; excludes RUNTIME collection and host filenames",
+    "version": "1",
+    "counts": {
+      "meshes": 45,
+      "objects": 75,
+      "materials": 14,
+      "packedImages": 27,
+      "sourceCameras": 6,
+      "lighting": 3,
+      "settings": 9
+    },
+    "components": {
+      "meshes": "9091fff42caeca52d0ef32fb7a2d8a6132f487988e7726a1039b3fbab8e06f50",
+      "objects": "a8f4d5a5745413d2e37ca2ce2ec639a014679d126237335fe291900789c1ba01",
+      "materials": "195274754897af21872c992f0348b2b4eaf18aa887560bae4ffd6c19b9170a13",
+      "packedImages": "1916e6a9d6ac06fb4ccca6cd24dd8a48b4d11ea96164e57abbd343b3daf7035c",
+      "sourceCameras": "426f47833ed7b8b756c836e10aefef24b9cb64e0832f093925368601771e739c",
+      "lighting": "b006ce019ad445c8f155038938df57105d95f4b28a7243b8222c625a177091c0",
+      "settings": "47b3307adaec6a20206821a165947c2ddad0012989f6d9f73e4fc86103ecbc82"
+    },
+    "combined": "51fac4176ba5fee47ff51ddbbc6014066e48cebd1e4730a6a03e9df7e80b4f97"
+  },
+  "allHighSourceAndStudioCategoriesEqual": true,
+  "whyNativeFilesDiffer": "only default RUNTIME near geometry and its metadata increased; the original HIGH/source camera/studio contents stayed unchanged",
+  "sourcePNGProvenance": "six published PNGs were rendered from the old native file whose HIGH/studio signature is identical, not from a new renderer or changed mesh"
+}

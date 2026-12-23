@@ -1,0 +1,62 @@
+{
+  "front": {
+    "native_sha256": "8ef90fc75725c709503cd8063ca0216617e0c2e24c181cec64e07273742d2eb8",
+    "png": "blender-front.png",
+    "png_sha256": "988248625bcbaa45078189035e01e960b8f464d277a8b0a2bb0fe076f5b3f1d8",
+    "engine": "Cycles CPU (Blender 5.3.1)",
+    "samples": 16,
+    "threads": 2,
+    "raw_dimensions": [
+      960,
+      640
+    ],
+    "camera": "CAM_front",
+    "view_transform": "AgX",
+    "exposure_ev": 0.0
+  },
+  "oblique": {
+    "native_sha256": "8ef90fc75725c709503cd8063ca0216617e0c2e24c181cec64e07273742d2eb8",
+    "png": "blender-oblique.png",
+    "png_sha256": "5306667222320c8f1580ece85ec36944279f850ed7fce45a42847e5deab2d280",
+    "engine": "Cycles CPU (Blender 5.3.1)",
+    "samples": 16,
+    "threads": 2,
+    "raw_dimensions": [
+      960,
+      640
+    ],
+    "camera": "CAM_oblique",
+    "view_transform": "AgX",
+    "exposure_ev": 0.0
+  },
+  "assembly": {
+    "native_sha256": "8ef90fc75725c709503cd8063ca0216617e0c2e24c181cec64e07273742d2eb8",
+    "png": "blender-assembly.png",
+    "png_sha256": "df43756e9c7e5a7723b77947ffe5c19d254fc6e55e1c85d244c56766d9a933a6",
+    "engine": "Cycles CPU (Blender 5.3.1)",
+    "samples": 16,
+    "threads": 2,
+    "raw_dimensions": [
+      960,
+      640
+    ],
+    "camera": "CAM_assembly",
+    "view_transform": "AgX",
+    "exposure_ev": 0.0
+  },
+  "threshold": {
+    "native_sha256": "8ef90fc75725c709503cd8063ca0216617e0c2e24c181cec64e07273742d2eb8",
+    "png": "blender-threshold.png",
+    "png_sha256": "724850a53645b0331c8aa96c9575bf35759d7fd3a81d913819bfad3cfdac07be",
+    "engine": "Cycles CPU (Blender 5.3.1)",
+    "samples": 16,
+    "threads": 2,
+    "raw_dimensions": [
+      960,
+      640
+    ],
+    "camera": "CAM_threshold",
+    "view_transform": "AgX",
+    "exposure_ev": 0.0
+  }
+}
