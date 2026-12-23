@@ -1,0 +1,11 @@
+{
+  "codec": "VP8",
+  "fps": 12,
+  "width": 1366,
+  "height": 768,
+  "screencast_frames": 108,
+  "decoded_frames": 229,
+  "duration_s": 19.083,
+  "source_elapsed_s": 18.95,
+  "timing": "source timestamps; held frames during stillness, no speed-up"
+}

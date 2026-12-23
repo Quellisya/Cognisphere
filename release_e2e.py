@@ -17,7 +17,7 @@ def check(compose=False, browser_channel=None):
     with tempfile.TemporaryDirectory() as tmp:
         process = None if compose else subprocess.Popen(
             [sys.executable, "-m", "uvicorn", "server:app", "--host", "127.0.0.1", "--port", str(port)],
-            env=dict(os.environ, COGNISPHERE_HOME=tmp))
+            env=dict(os.environ, COGNISPHERE_HOME=tmp, COGNISPHERE_PORT=str(port)))
         try:
             for _ in range(120):
                 if process is not None and process.poll() is not None:

@@ -1,0 +1,54 @@
+[
+  {
+    "t": 0.792,
+    "event": "01 clean welcome: no existing workspace"
+  },
+  {
+    "t": 2.927,
+    "event": "02 personal blank: no guide button, no message input"
+  },
+  {
+    "t": 4.385,
+    "event": "02a actual first personal click on central star: opens cognitive profile, not a conversation"
+  },
+  {
+    "t": 5.629,
+    "event": "02b scroll to service options"
+  },
+  {
+    "t": 6.95,
+    "event": "03 choosing 本地兼容服务 reveals configuration before chat"
+  },
+  {
+    "t": 8.33,
+    "event": "04 ordinary send: JSON visible, no confirmation and no knowledge created"
+  },
+  {
+    "t": 9.678,
+    "event": "05 explicit discussion: proposal shown before writes"
+  },
+  {
+    "t": 11.321,
+    "event": "06 explicit approval created two objects; undo restored empty graph"
+  },
+  {
+    "t": 12.537,
+    "event": "07 personal chart created through UI and reopened"
+  },
+  {
+    "t": 13.786,
+    "event": "08 first personal node click opens the edit form"
+  },
+  {
+    "t": 14.986,
+    "event": "09 explicit opt-in demo"
+  },
+  {
+    "t": 16.226,
+    "event": "10 demo first click on same label opens details, not the editor"
+  },
+  {
+    "t": 17.924,
+    "event": "11 exit demo: unchanged personal chart, editor closed"
+  }
+]

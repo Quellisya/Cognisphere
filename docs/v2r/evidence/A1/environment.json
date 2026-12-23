@@ -1,0 +1,31 @@
+{
+  "frozen_revision": "148df76729d9624cb31523c3cc1eb796ef3649dd",
+  "synthetic_home_new": true,
+  "synthetic_volume_new": true,
+  "app_loopback_port": 57967,
+  "provider_loopback_port": 57968,
+  "browser_deny_proxy_port": 57969,
+  "original_8765_contacted": false,
+  "port_routing": "Browser canonical origin routed to independent loopback ASGI process; preserve browser Origin and session. Every browser request is intercepted. Network fallback proxy loops to a deny-only local port (no loopback exemptions).",
+  "logical_origin": "http://127.0.0.1:8765",
+  "provider": "deterministic local HTTP fixture; real V1 /api/chat and all workspace paths exercised",
+  "viewport": {
+    "width": 1366,
+    "height": 768
+  },
+  "time_zone": "UTC",
+  "browser_clock": "2026-06-01T08:00:00Z",
+  "python": "3.14.7",
+  "platform": "Windows 11",
+  "source_build_asset_count": 64,
+  "browser": "Chrome 159.0.8154.108",
+  "captured_frames": 108,
+  "duration_seconds": 18.95,
+  "fixture_calls": [
+    "ordinary",
+    "explicit-plan",
+    "explicit-plan"
+  ],
+  "page_external_requests": [],
+  "uncaught_page_errors": []
+}

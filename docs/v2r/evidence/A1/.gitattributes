@@ -1,0 +1,5 @@
+# Evidence checksums are for file bytes, including recorded HTTP log line endings.
+* -text
+browser.log whitespace=trailing-space,space-before-tab,cr-at-eol
+# This independent narrative is not part of the evidence checksum manifest.
+review.md text eol=lf

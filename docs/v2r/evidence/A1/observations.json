@@ -1,0 +1,26 @@
+{
+  "empty": {
+    "accessible_buttons_all_scroll": 25,
+    "buttons_intersecting_viewport": 24,
+    "guide_button_count": 0,
+    "message_input_count": 0,
+    "body_count": 0
+  },
+  "core_first_click": {
+    "button": "打开中心天体画像",
+    "panel_visible": true,
+    "message_input_count": 0,
+    "created_bodies": 0
+  },
+  "ordinary_send": {
+    "raw_json_visible": true,
+    "proposal_confirm_buttons": 0,
+    "body_count": 0
+  },
+  "navigation": {
+    "personal_click": "editor",
+    "demo_click": "details",
+    "personal_graph_unchanged_after_demo": true,
+    "semantic_parity": "same labels and three optical objects; not shared IDs or identical datasets"
+  }
+}
