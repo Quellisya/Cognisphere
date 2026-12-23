@@ -55,12 +55,47 @@ def link(k):
     return f"[{k} #{ids[k]}](https://github.com/Quellisya/Cognisphere/issues/{ids[k]})"
 
 
-matrix = ["# 需求与验收矩阵", "", "由 tickets.psv 和 issues.json 生成。变更后运行 python docs/v2r/check.py --render。每行的实测状态与证据见[进度](PROGRESS.md)。", "",
+# T records supplement existing tickets; they never add a gate or change blockers.
+tech_doc = read("TOOL_SKILL_REVIEW.md")
+tech_pattern = r"^## 已确认 · 技术决策 (T\d{2})\n\n\*\*([^*\n]+)\*\*$"
+tech = re.findall(tech_pattern, tech_doc, re.M)
+expected_t = [f"T{i:02d}" for i in range(1, 11)]
+require([key for key, _ in tech] == expected_t, "T01–T10 source or duplicate")
+for key in expected_t:
+    require(tech_doc.count(f'<a id="{key.lower()}"></a>') == 1, key + " decision anchor")
+cases = re.findall(r"^\| (AT\d{2}) / (T\d{2}) · ([^|\n]+) \| ([^|\n]+) \| ([^|\n]+) \|$",
+                   read("ACCEPTANCE.md"), re.M)
+require([(case, key) for case, key, *_ in cases] == [("A"+k,k) for k in expected_t],
+        "AT01–AT10 one scenario per T decision")
+tech_rows = {}
+for line in read("tool_skill_tickets.psv").splitlines():
+    fields = line.split("|")
+    require(len(fields) == 4 and all(x.strip() for x in fields), "tool/skill ticket fields")
+    key, decision_ids, action, result = fields
+    ds = decision_ids.split()
+    require(key in rows and key not in tech_rows, key + " unknown/duplicate T ticket")
+    require(ds and ds == sorted(set(ds)) and set(ds) <= set(expected_t), key + " T IDs")
+    tech_rows[key] = (ds, action, result)
+require({t for ds, _, _ in tech_rows.values() for t in ds} == set(expected_t),
+        "unmapped tool/skill decision")
+require("G2" in tech_rows and tech_rows["G2"][0] == expected_t, "G2 contracts for T01–T10")
+require("G3" in tech_rows and {"T03","T07","T10"} <= set(tech_rows["G3"][0]),
+        "G3 real workspace, delta and recovery")
+for t in expected_t:
+    require(any(t in ts and not k.startswith("G") for k,(ts,_,_) in tech_rows.items()),
+            t + " needs delivery ownership, not just a gate")
+
+matrix = ["# 需求与验收矩阵", "", "由 tickets.psv（交付与前置）、issues.json（工单链接）及 tool_skill_tickets.psv（T 验收增量）等来源生成。变更后运行 python docs/v2r/check.py --render。每行的实测状态与证据见[进度](PROGRESS.md)。", "",
           "工单|阶段|前置|操作|预期与否决条件", "---|---|---|---|---"]
 for k, (g, deps, title, q, r, old, action, result) in rows.items():
     require(q <= qs.keys() and r <= rs.keys() and old <= set(range(58,82)), k + " sources")
     require(k == "G"+g or k in ancestors("G"+g), k + " bypasses gate")
     require(g == "0" or "G"+str(int(g)-1) in ancestors(k), k + " bypasses previous gate")
+    if k in tech_rows:
+        tags, extra_action, extra_result = tech_rows[k]
+        label = "、".join(tags)
+        action += f"；技术 {label}：{extra_action}"
+        result += f"；技术增量：{extra_result}"
     matrix.append(f"{link(k)} {title}|G{g}|{' '.join(deps) or '无'}|{action}|{result}")
 
 for name, prefix, items, pos in [("原始决策","Q",qs,3), ("批准修订","R",rs,4),
@@ -114,6 +149,15 @@ for n, decision in joint:
     keys, observable = trace[int(n)]
     matrix.append(f"[JR{n}](JOURNEY_REVIEW.md#已确认--联合访谈-q{n}) {decision.split('。')[0]}|"
                   + "、".join(f"{link(k)} G{rows[k][0]}" for k in keys) + "|" + observable)
+matrix += ["", "## 原生工具与 Skill：技术决策 T01–T10", "",
+           "独立于 Q/R/M/JR；下表是规划与待实测项，关口、数量及放行人不变。"
+           "来源：[执行规格](TOOL_SKILL_REVIEW.md)、[逐单技术增量](tool_skill_tickets.psv)、[验收场景](ACCEPTANCE.md)。",
+           "", "已确认决策|负责工单及阶段|对应验收（待执行）", "---|---|---"]
+case_title = {k: name for _,k,name,_,_ in cases}
+for t, title in tech:
+    assigned = [f"{link(k)} G{r[0]}" for k,r in rows.items() if k in tech_rows and t in tech_rows[k][0]]
+    matrix.append(f"[{t}](TOOL_SKILL_REVIEW.md#{t.lower()}) {title}|"
+                  + "、".join(assigned) + f"|A{t} {case_title[t]}")
 expected = "\n".join(matrix)+"\n"
 if "--render" in sys.argv:
     (root/"REQUIREMENTS_MATRIX.md").write_text(expected, encoding="utf8")
@@ -147,4 +191,4 @@ for k, status in states:
 for doc in root.glob("*.md"):
     for path in re.findall(r"\]\(([^)#]+)\)", read(doc)):
         require("://" in path or (root/path).exists(), str(doc)+" missing "+path)
-print(f"{len(qs)} decisions, {len(rs)} revisions, {len(joint)} joint decisions, {len(art)} art decisions, {len(rows)} tickets, {sum(len(r[1]) for r in rows.values())} edges, {sum(s=='通过' for _,s in states)} passed")
+print(f"{len(qs)} decisions, {len(rs)} revisions, {len(joint)} joint decisions, {len(art)} art decisions, {len(tech)} technical decisions, {len(cases)} technical acceptance scenarios, {len(tech_rows)} technical ticket supplements, {len(rows)} tickets, {sum(len(r[1]) for r in rows.values())} edges, {sum(s=='通过' for _,s in states)} passed")
