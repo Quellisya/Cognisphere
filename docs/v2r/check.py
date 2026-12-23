@@ -88,7 +88,7 @@ require({"A1", "A4"} <= ancestors("A5") and "A10" in ancestors("A2"), "G0 prereq
 # the single source of ticket groups, issue numbers and acceptance counterexamples.
 joint_doc = read("JOURNEY_REVIEW.md")
 joint = re.findall(r"^## 已确认 · 联合访谈 Q(\d+)[ \t]*\n\s*([^\n]+)", joint_doc, re.M)
-require([int(n) for n, _ in joint] == list(range(31, 93)), "JR31–92 source headings")
+require([int(n) for n, _ in joint] == list(range(31, 104)), "JR31–103 source headings")
 trace = {}
 for span, group, observable in re.findall(
         r"^\| (\d+(?:[–-]\d+)?) \| ([^|]+) \| ([^|]+) \|$", read("JOINT_REVIEW_SYNC.md"), re.M):
@@ -106,8 +106,8 @@ for span, group, observable in re.findall(
     for n in expand(span.replace("–", "-")):
         require(n not in trace, "duplicate JR" + str(n))
         trace[n] = (targets, observable.strip())
-require(set(trace) == set(range(31, 93)), "JR31–92 ticket coverage")
-matrix += ["", "## 联合旅程决策 JR31–JR92", "",
+require(set(trace) == set(range(31, 104)), "JR31–103 ticket coverage")
+matrix += ["", "## 联合旅程决策 JR31–JR103", "",
            "JR 与原始 Q 独立编号；设计确认不等于运行验收。映射来源：[联合对照](JOINT_REVIEW_SYNC.md)。", "",
            "联合决策与原文|执行工单与关口|可观察结果或反例", "---|---|---"]
 for n, decision in joint:
