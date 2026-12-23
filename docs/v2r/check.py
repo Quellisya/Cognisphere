@@ -76,6 +76,14 @@ for name, prefix, items, pos in [("原始决策","Q",qs,3), ("批准修订","R",
             note = {2:"Q19 用户创建",4:"R4–6 完整 3D",26:"R18–23 分级授权",62:"R38 范围内自动调整",
                     77:"R12 核验后结算",88:"R12 建设中",135:"Q147"}.get(i,note)
         matrix.append(f"{prefix}{i} {label}|{'、'.join(targets)}|{note}")
+art = re.findall(r"^- M(\d+) (.+?) \| (.+)$", read("ART_DECISIONS.md"), re.M)
+require([int(i) for i, _, _ in art] == list(range(1,31)), "M1–30")
+matrix += ["", "## G0 美术决定", "", "来源|执行工单|证据目录", "---|---|---"]
+for i, label, keys in art:
+    targets = keys.split()
+    require(targets and all(k in rows and rows[k][0]=="0" for k in targets), "M"+i)
+    matrix.append(f"M{i} {label}|{'、'.join(map(link,targets))}|"+ "、".join("evidence/"+k for k in targets))
+require({"A1", "A4"} <= ancestors("A5") and "A10" in ancestors("A2"), "G0 prerequisites")
 expected = "\n".join(matrix)+"\n"
 if "--render" in sys.argv:
     (root/"REQUIREMENTS_MATRIX.md").write_text(expected, encoding="utf8")
@@ -97,12 +105,16 @@ for k, status in states:
     if k=="G5":
         needed.update(f"tester-{i}.md" for i in range(1,4))
     media = (".mp4",".webm",".mov")
+    if k=="G0":
+        needed.add("shots.md")
+        shots = read("evidence/G0/shots.md") if (folder/"shots.md").is_file() else ""
+        require(all(re.search(rf"^V{i:02}[ \t]+\S+[ \t]+\S+[ \t]+\S+", shots, re.M) for i in range(1,13)), "G0 V01–12")
     if k in {"G2","G4"}:
         needed.add("browser.log")
-    else:
+    elif k!="G0":
         media += (".png",".jpg",".webp")
-    require(needed <= files and any(f.endswith(media) for f in files), k+" missing evidence")
+    require(needed <= files and (any(f.endswith(media) for f in files) or (k=="A3" and "references.md" in files)), k+" missing evidence")
 for doc in root.glob("*.md"):
     for path in re.findall(r"\]\(([^)#]+)\)", read(doc)):
         require("://" in path or (root/path).exists(), str(doc)+" missing "+path)
-print(f"{len(qs)} decisions, {len(rs)} revisions, {len(rows)} tickets, {sum(len(r[1]) for r in rows.values())} edges, {sum(s=='通过' for _,s in states)} passed")
+print(f"{len(qs)} decisions, {len(rs)} revisions, {len(art)} art decisions, {len(rows)} tickets, {sum(len(r[1]) for r in rows.values())} edges, {sum(s=='通过' for _,s in states)} passed")
