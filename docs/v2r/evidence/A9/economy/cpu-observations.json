@@ -1,0 +1,292 @@
+{
+  "scope": "isolated simulated evidence only",
+  "time": "2026-12-21T00:00:00.000Z",
+  "conversion": {
+    "atMs": 1797811200000,
+    "receiptId": "growth-award:identical-linked-evidence",
+    "sameInput": true,
+    "sameOutput": true,
+    "rows": [
+      {
+        "id": "slow",
+        "name": "浣庨樁娈碉紙妯℃嫙锛?,
+        "initialLdp": 0,
+        "stage": 0,
+        "rate": 1,
+        "inputEnergy": 48,
+        "instantResources": 8,
+        "earlyAtMs": 6000,
+        "earlyEnergy": 42,
+        "earlyBalance": 26,
+        "elapsedMs": 48000,
+        "outputResources": 144,
+        "finalBalance": 152,
+        "finalEnergy": 0,
+        "receiptId": "growth-award:identical-linked-evidence"
+      },
+      {
+        "id": "fast",
+        "name": "楂橀樁娈碉紙妯℃嫙锛?,
+        "initialLdp": 50,
+        "stage": 2,
+        "rate": 4,
+        "inputEnergy": 48,
+        "instantResources": 8,
+        "earlyAtMs": 6000,
+        "earlyEnergy": 24,
+        "earlyBalance": 80,
+        "elapsedMs": 12000,
+        "outputResources": 144,
+        "finalBalance": 152,
+        "finalEnergy": 0,
+        "receiptId": "growth-award:identical-linked-evidence"
+      }
+    ]
+  },
+  "earned": {
+    "atMs": 1798415996000,
+    "balance": 24,
+    "storedEnergy": 144,
+    "weeklyEstimate": 12,
+    "lastWeeklySettlement": null,
+    "ldp": 0,
+    "stage": 0,
+    "historicalStage": 0,
+    "needsRecovery": false,
+    "ratePerSecond": 1
+  },
+  "style": {
+    "firstBalance": 16,
+    "reusedBalance": 16,
+    "applications": [
+      {
+        "sku": "style.aurora",
+        "galaxyId": "sim.ai",
+        "targetId": "planet-ai"
+      },
+      {
+        "sku": "style.aurora",
+        "galaxyId": "sim.math",
+        "targetId": "planet-math"
+      }
+    ]
+  },
+  "entity": {
+    "id": "instance:order-entity:1",
+    "balance": 6,
+    "placements": [
+      {
+        "entityId": "instance:order-entity:1",
+        "sku": "entity.obelisk",
+        "location": {
+          "galaxyId": "sim.math",
+          "targetId": "court.math"
+        }
+      }
+    ]
+  },
+  "firstReopen": {
+    "atMs": 1798416002000,
+    "balance": 30,
+    "storedEnergy": 136,
+    "weeklyEstimate": 0,
+    "lastWeeklySettlement": {
+      "weekKey": "2026-12-21",
+      "version": 1,
+      "closedAtMs": 1798416000000,
+      "recordedAtMs": 1798416000000,
+      "dp": 12,
+      "receiptIds": [
+        "growth-award:fixture-math-a",
+        "growth-award:fixture-math-b",
+        "growth-award:fixture-math-c"
+      ],
+      "revisionProof": null
+    },
+    "ldp": 12,
+    "stage": 1,
+    "historicalStage": 1,
+    "needsRecovery": false,
+    "ratePerSecond": 2
+  },
+  "correction": {
+    "atMs": 1798416002000,
+    "balance": 30,
+    "storedEnergy": 136,
+    "weeklyEstimate": 0,
+    "lastWeeklySettlement": {
+      "weekKey": "2026-12-21",
+      "version": 2,
+      "closedAtMs": 1798416000000,
+      "recordedAtMs": 1798416002000,
+      "dp": 8,
+      "receiptIds": [
+        "growth-award:fixture-math-a",
+        "growth-award:fixture-math-b",
+        "growth-award:fixture-math-c"
+      ],
+      "revisionProof": "verified-review-math-a"
+    },
+    "ldp": 8,
+    "stage": 0,
+    "historicalStage": 1,
+    "needsRecovery": true,
+    "ratePerSecond": 1
+  },
+  "laterRate": {
+    "atMs": 1798416004000,
+    "balance": 36,
+    "storedEnergy": 134,
+    "weeklyEstimate": 0,
+    "lastWeeklySettlement": {
+      "weekKey": "2026-12-21",
+      "version": 2,
+      "closedAtMs": 1798416000000,
+      "recordedAtMs": 1798416002000,
+      "dp": 8,
+      "receiptIds": [
+        "growth-award:fixture-math-a",
+        "growth-award:fixture-math-b",
+        "growth-award:fixture-math-c"
+      ],
+      "revisionProof": "verified-review-math-a"
+    },
+    "ldp": 8,
+    "stage": 0,
+    "historicalStage": 1,
+    "needsRecovery": true,
+    "ratePerSecond": 1
+  },
+  "recovery": {
+    "atMs": 1799020800000,
+    "balance": 590,
+    "storedEnergy": 0,
+    "weeklyEstimate": 0,
+    "lastWeeklySettlement": {
+      "weekKey": "2026-12-28",
+      "version": 1,
+      "closedAtMs": 1799020800000,
+      "recordedAtMs": 1799020800000,
+      "dp": 4,
+      "receiptIds": [
+        "growth-award:fixture-recovery-new"
+      ],
+      "revisionProof": null
+    },
+    "ldp": 12,
+    "stage": 1,
+    "historicalStage": 1,
+    "needsRecovery": false,
+    "ratePerSecond": 2
+  },
+  "sameReopenDidNotReissue": true,
+  "sameCorrectionDidNotReissue": true,
+  "receipts": [
+    {
+      "id": "ledger.1",
+      "type": "award",
+      "atMs": 1798415996000,
+      "commandId": "accept:growth-award:fixture-math-a",
+      "receiptId": "growth-award:fixture-math-a",
+      "evidenceId": "fixture-math-a",
+      "knowledgeId": "sample-matrix",
+      "sourceRef": "A9 fixture / fixture-math-a",
+      "galaxyId": "sim.math",
+      "dimension": "understanding",
+      "dp": 4,
+      "weekKey": "2026-12-21",
+      "instantResource": 8,
+      "energy": 48
+    },
+    {
+      "id": "ledger.2",
+      "type": "award",
+      "atMs": 1798415996000,
+      "commandId": "accept:growth-award:fixture-math-b",
+      "receiptId": "growth-award:fixture-math-b",
+      "evidenceId": "fixture-math-b",
+      "knowledgeId": "sample-matrix",
+      "sourceRef": "A9 fixture / fixture-math-b",
+      "galaxyId": "sim.math",
+      "dimension": "practice",
+      "dp": 4,
+      "weekKey": "2026-12-21",
+      "instantResource": 8,
+      "energy": 48
+    },
+    {
+      "id": "ledger.3",
+      "type": "award",
+      "atMs": 1798415996000,
+      "commandId": "accept:growth-award:fixture-math-c",
+      "receiptId": "growth-award:fixture-math-c",
+      "evidenceId": "fixture-math-c",
+      "knowledgeId": "sample-matrix",
+      "sourceRef": "A9 fixture / fixture-math-c",
+      "galaxyId": "sim.math",
+      "dimension": "review",
+      "dp": 4,
+      "weekKey": "2026-12-21",
+      "instantResource": 8,
+      "energy": 48
+    },
+    {
+      "id": "ledger.10",
+      "type": "conversion",
+      "atMs": 1798416000000,
+      "fromAtMs": 1798415996000,
+      "throughAtMs": 1798416000000,
+      "activityEndsAtMs": 1798416000000,
+      "stage": 0,
+      "ratePerSecond": 1,
+      "energy": 4,
+      "resource": 12,
+      "sources": [
+        {
+          "receiptId": "growth-award:fixture-math-a",
+          "galaxyId": "sim.math",
+          "energy": 4,
+          "resource": 12
+        }
+      ]
+    },
+    {
+      "id": "ledger.11",
+      "type": "week-settled",
+      "atMs": 1798416000000,
+      "weekKey": "2026-12-21",
+      "version": 1,
+      "closedAtMs": 1798416000000,
+      "recordedAtMs": 1798416000000,
+      "dp": 12,
+      "receiptIds": [
+        "growth-award:fixture-math-a",
+        "growth-award:fixture-math-b",
+        "growth-award:fixture-math-c"
+      ],
+      "revisionProof": null,
+      "previousStage": 0,
+      "stage": 1
+    },
+    {
+      "id": "ledger.12",
+      "type": "conversion",
+      "atMs": 1798416002000,
+      "fromAtMs": 1798416000000,
+      "throughAtMs": 1798416002000,
+      "activityEndsAtMs": 1798416002000,
+      "stage": 1,
+      "ratePerSecond": 2,
+      "energy": 4,
+      "resource": 12,
+      "sources": [
+        {
+          "receiptId": "growth-award:fixture-math-a",
+          "galaxyId": "sim.math",
+          "energy": 4,
+          "resource": 12
+        }
+      ]
+    }
+  ]
+}

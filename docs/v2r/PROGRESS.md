@@ -13,7 +13,7 @@ G0 美术范围已获批准，尚未放行。A3 参考收集可与 A1 并行，A
 |A6|通过|G0.04 同场景验证 Web 渲染方案|RTX 5070 Chrome 原生 2560×1600，12/12 有效串行实测、同素材雨夜航线，Three r187 WebGPU 优先和明确 WebGL2 兼容；Babylon 首轮着色器回退已排除。仍有47次帧间隔>33.4ms，整城/G0 未通过。[报告](evidence/A6/report.md) · [独立复核](evidence/A6/review.md) · [实机画面对照](evidence/A6/real-render-comparison.jpg)。|
 |A7|通过|G0.05 组装高精度地标与通用建筑库|五段式提示词与原创可编辑源，完成地标、研究中心、通用模块、向导三态及天体/地表；4 实机回执/29原生截图、真实拆装与生成；独立复核通过。[报告](evidence/A7/report.md) · [复核](evidence/A7/review.md) · [实机装配](evidence/A7/real-assembly.webp)。不代表 G0。|
 |A8|通过|G0.06 打通轨道、云层与滨海山谷|4 实机回执/21原生截图/3908姿态，轨道52km→66m同场景穿云，七生态与五景、锁定重开、学习哨兵不变，独立复核通过。仍有59街坊重复体块与云团规则感，A9/G0完善完整街区及细节。[报告](evidence/A8/report.md) · [复核](evidence/A8/review.md) · [连续实飞](evidence/A8/real-descent.webp)。|
-|A9|未开始|G0.07 验证动态城市与离线施工|等待 A8|
+|A9|通过|G0.07 验证动态城市与离线施工|双模板同位五期，六类新街坊与真实文明动态，离线仅授权工程完工，独立三指标、同量能量、样式/实体及纠错/演出不重奖；4硬件回执/33原图，54测试和终审通过。[报告](evidence/A9/report.md) · [复核](evidence/A9/review.md) · [实机施工](evidence/A9/real-construction.webp)。最终整城、性能和G0未验。|
 |A10|未开始|G0.08 自主飞行并进入知识空间|等待 A9|
 |A2|未开始|G0.09 集成六景、向导与隔离验收工具|等待 A1 A10|
 |G0|未开始|G0.10 创造者亲验三维样板世界|等待 A2|

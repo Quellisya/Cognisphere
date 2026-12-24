@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,"><title>知穹 · 潮弧文明观察｜A9</title><link rel="stylesheet" href="./style.css"><link rel="stylesheet" href="../presentation/presentation.css"></head>
+<body>
+<main aria-label="A9 文明成长模拟工作台">
+  <canvas id="stage" aria-label="潮弧海湾三维世界。拖动环绕，滚轮改变观察距离。" tabindex="0"></canvas>
+  <div id="hud">
+    <header>
+      <div class="sigil" aria-hidden="true">◎</div>
+      <div><div class="eyebrow">知穹 / 文明观察 09</div><h1>潮弧共生带</h1><p id="telemetry">正在加载本地三维世界</p></div>
+      <div class="flag" id="backend-label">隔离模拟</div>
+    </header>
+    <section id="view-controls" aria-label="三维观测控制">
+      <div class="view-label">同一海湾 · 镜头</div>
+      <div class="view-group">
+        <button data-camera="bay" type="button">全湾</button><button data-camera="street" type="button">示范街区</button><button data-camera="ai" type="button">AI 地块</button>
+        <button data-camera="generic" type="button">通用地块</button><button data-camera="harbor" type="button">港湾交通</button><button data-camera="matrix" type="button">矩阵研究</button><button data-camera="west" type="button">西侧地块</button>
+      </div>
+      <div class="view-group">
+        <label for="weather-view">实景时段</label><select id="weather-view"><option value="noon">正午</option><option value="dusk" selected>黄昏</option><option value="night">夜晚</option><option value="after-rain">雨后</option></select>
+        <button id="panel-toggle" type="button" aria-expanded="true">收起工作台</button>
+      </div>
+      <div class="view-group"><label for="generic-domain">陌生领域</label><input id="generic-domain" value="潮汐声学" maxlength="36" aria-label="陌生领域名称"><input id="generic-seed" type="number" value="41" min="0" max="2147483647" aria-label="组合种子"><button id="generate-generic" type="button">现场组合</button></div><p id="generated-state" class="quiet" aria-live="polite"></p><p class="quiet">拖拽环绕 · 滚轮远近 · 保存的是独立样板账本</p>
+    </section>
+    <aside id="presentation" aria-label="模拟学习与账本工作台"></aside>
+    <div id="status" role="status">此处不连接个人工作区，不记入真实学习。</div>
+  </div>
+  <div id="fault" role="alert" hidden></div>
+</main>
+<script type="module" src="./main.mjs"></script>
+</body></html>

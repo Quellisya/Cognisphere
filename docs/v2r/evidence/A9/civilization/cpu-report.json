@@ -1,0 +1,76 @@
+{
+  "cpuOnly": true,
+  "sampleCount": 24840,
+  "near": 312,
+  "far": 48,
+  "actors": [
+    {
+      "id": "resident.0",
+      "role": "resident",
+      "local": [
+        -193.00000000000003,
+        0.2,
+        -98.4
+      ],
+      "detail": "near"
+    },
+    {
+      "id": "shuttle.0",
+      "role": "shuttle",
+      "local": [
+        -219.8,
+        0.2,
+        -96
+      ],
+      "detail": "near"
+    },
+    {
+      "id": "freight.0",
+      "role": "freight",
+      "local": [
+        -112,
+        0.2,
+        91.60000000000002
+      ],
+      "detail": "near"
+    },
+    {
+      "id": "ferry.0",
+      "role": "ferry",
+      "local": [
+        7.64492073923833,
+        85.92355835108296,
+        100.46905094113893
+      ],
+      "detail": "mid"
+    },
+    {
+      "id": "ship.0",
+      "role": "ship",
+      "local": [
+        -76.81255429879617,
+        0.5,
+        283.73223512740645
+      ],
+      "detail": "mid"
+    }
+  ],
+  "authorized": [
+    {
+      "plot": "E17",
+      "project": "job",
+      "local": [
+        226.75,
+        9.121320343559642,
+        -75
+      ],
+      "progress": 0.75
+    }
+  ],
+  "hashes": {
+    "civilization.mjs": "d122c5612dcfc91fd6ceeb2fff76486503084feb50da0d86a3c8b3f1c44267e6",
+    "motion.mjs": "51aeae2c1cbc1f68bb4f3a39e9c5e813a0e1bc3be8c1b373f52e019e0a17b939",
+    "PROMPT.md": "f158b16f82466e5d07e9c32808e90dda6af286fff2641a6f16e1a6b1c344ada0",
+    "verify.mjs": "0f0c9eb67da962c5581f46310db739c3dfcf22faa65bf94d0374802c9f66ab7a"
+  }
+}

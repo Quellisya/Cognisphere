@@ -1,0 +1,4080 @@
+{
+ "schema": "cognisphere.a9.real-time-construction/1",
+ "utc": "2026-12-24T10:48:51.878432+00:00",
+ "noAudio": true,
+ "sourceRaster": [
+  2560,
+  1600
+ ],
+ "deliveryRaster": [
+  1280,
+  800
+ ],
+ "frames": [
+  {
+   "ms": 564,
+   "sha256": "00052ee88bd49e1eb2b876d132de45fc312f46679d9d51ca1febe44a68fdb207",
+   "phase": 2,
+   "construction": [
+    {
+     "plot": "P-ML-01|E17",
+     "project": "P-ML-01|E17|foundation|1",
+     "local": [
+      231.77273333333332,
+      7.305460842540691,
+      -75
+     ],
+     "progress": 0.032466666666666665
+    }
+   ],
+   "camera": [
+    [
+     251.81221,
+     16.0943,
+     -37.63731
+    ],
+    [
+     224.82188,
+     5.01854,
+     -74.97179
+    ]
+   ],
+   "appWallMs": 1797206280968,
+   "source": "Page.captureScreenshot",
+   "world": "cognisphere.v2.a9.tidebay.shared-sphere"
+  },
+  {
+   "ms": 926,
+   "sha256": "5b2eb8b9b53f59bc7f2ab6ec14f9112a80c3af74e80bf18c81ed530a156128c6",
+   "phase": 2,
+   "construction": [
+    {
+     "plot": "P-ML-01|E17",
+     "project": "P-ML-01|E17|foundation|1",
+     "local": [
+      231.55013333333332,
+      7.601592375356253,
+      -75
+     ],
+     "progress": 0.06426666666666667
+    }
+   ],
+   "camera": [
+    [
+     252,
+     16,
+     -38
+    ],
+    [
+     225,
+     5,
+     -75
+    ]
+   ],
+   "appWallMs": 1797206281445,
+   "source": "Page.captureScreenshot",
+   "world": "cognisphere.v2.a9.tidebay.shared-sphere"
+  },
+  {
+   "ms": 1295,
+   "sha256": "ff1d9c266f382242b7f101310e6e6815c952649a72b69730c72832be7e8b0255",
+   "phase": 2,
+   "construction": [
+    {
+     "plot": "P-ML-01|E17",
+     "project": "P-ML-01|E17|foundation|1",
+     "local": [
+      231.55013333333332,
+      7.601592375356253,
+      -75
+     ],
+     "progress": 0.06426666666666667
+    }
+   ],
+   "camera": [
+    [
+     252,
+     16,
+     -38
+    ],
+    [
+     225,
+     5,
+     -75
+    ]
+   ],
+   "appWallMs": 1797206281928,
+   "source": "Page.captureScreenshot",
+   "world": "cognisphere.v2.a9.tidebay.shared-sphere"
+  },
+  {
+   "ms": 1664,
+   "sha256": "3de68d42ba85976f1e9f53edd2dd37a9b655760c38a15a1fb70d7c6ee3166f1c",
+   "phase": 2,
+   "construction": [
+    {
+     "plot": "P-ML-01|E17",
+     "project": "P-ML-01|E17|foundation|1",
+     "local": [
+      231.32473333333334,
+      7.895323499158261,
+      -75
+     ],
+     "progress": 0.09646666666666667
+    }
+   ],
+   "camera": [
+    [
+     252,
+     16,
+     -38
+    ],
+    [
+     225,
+     5,
+     -75
+    ]
+   ],
+   "appWallMs": 1797206281928,
+   "source": "Page.captureScreenshot",
+   "world": "cognisphere.v2.a9.tidebay.shared-sphere"
+  },
+  {
+   "ms": 2083,
+   "sha256": "b4412a8ff85d3e0d7d39dd419e1a06331ae7d23eaedbc14e9a179703a33331ba",
+   "phase": 2,
+   "construction": [
+    {
+     "plot": "P-ML-01|E17",
+     "project": "P-ML-01|E17|foundation|1",
+     "local": [
+      231.10213333333334,
+      8.176433383108442,
+      -75
+     ],
+     "progress": 0.12826666666666667
+    }
+   ],
+   "camera": [
+    [
+     252,
+     16,
+     -38
+    ],
+    [
+     225,
+     5,
+     -75
+    ]
+   ],
+   "appWallMs": 1797206282405,
+   "source": "Page.captureScreenshot",
+   "world": "cognisphere.v2.a9.tidebay.shared-sphere"
+  },
+  {
+   "ms": 2445,
+   "sha256": "04088e925f4070e59d613dec752c854baee30a6bbb226a196b3c813f943c3be6",
+   "phase": 2,
+   "construction": [
+    {
+     "plot": "P-ML-01|E17",
+     "project": "P-ML-01|E17|foundation|1",
+     "local": [
+      230.87766666666667,
+      8.448013227977338,
+      -75
+     ],
+     "progress": 0.16033333333333333
+    }
+   ],
+   "camera": [
+    [
+     252,
+     16,
+     -38
+    ],
+    [
+     225,
+     5,
+     -75
+    ]
+   ],
+   "appWallMs": 1797206282886,
+   "source": "Page.captureScreenshot",
+   "world": "cognisphere.v2.a9.tidebay.shared-sphere"
+  },
+  {
+   "ms": 2824,
+   "sha256": "f950ba568d82a4b99b1711f97618cd6b150560bc85769758b257451f1f3a411c",
+   "phase": 2,
+   "construction": [
+    {
+     "plot": "P-ML-01|E17",
+     "project": "P-ML-01|E17|foundation|1",
+     "local": [
+      230.65366666666668,
+      8.704393117746172,
+      -75
+     ],
+     "progress": 0.19233333333333333
+    }
+   ],
+   "camera": [
+    [
+     252,
+     16,
+     -38
+    ],
+    [
+     225,
+     5,
+     -75
+    ]
+   ],
+   "appWallMs": 1797206283366,
+   "source": "Page.captureScreenshot",
+   "world": "cognisphere.v2.a9.tidebay.shared-sphere"
+  },
+  {
+   "ms": 3196,
+   "sha256": "cadf15d25fa2aa408470f6d2fae9c36c614c1018de5eb2a1c1507c824c9c6e35",
+   "phase": 2,
+   "construction": [
+    {
+     "plot": "P-ML-01|E17",
+     "project": "P-ML-01|E17|foundation|1",
+     "local": [
+      230.65366666666668,
+      8.704393117746172,
+      -75
+     ],
+     "progress": 0.19233333333333333
+    }
+   ],
+   "camera": [
+    [
+     252,
+     16,
+     -38
+    ],
+    [
+     225,
+     5,
+     -75
+    ]
+   ],
+   "appWallMs": 1797206283366,
+   "source": "Page.captureScreenshot",
+   "world": "cognisphere.v2.a9.tidebay.shared-sphere"
+  },
+  {
+   "ms": 3617,
+   "sha256": "7442fcc94f157c1f4f1f842eb8f358e042dec16fe76d030cc9843ee6797fbfd7",
+   "phase": 2,
+   "construction": [
+    {
+     "plot": "P-ML-01|E17",
+     "project": "P-ML-01|E17|foundation|1",
+     "local": [
+      230.42873333333333,
+      8.944519194661135,
+      -75
+     ],
+     "progress": 0.22446666666666668
+    }
+   ],
+   "camera": [
+    [
+     252,
+     16,
+     -38
+    ],
+    [
+     225,
+     5,
+     -75
+    ]
+   ],
+   "appWallMs": 1797206283848,
+   "source": "Page.captureScreenshot",
+   "world": "cognisphere.v2.a9.tidebay.shared-sphere"
+  },
+  {
+   "ms": 3992,
+   "sha256": "18cd9c5ca7d3736d711fe9b58325d17303f5433b509bfa20f42e541c151fd908",
+   "phase": 2,
+   "construction": [
+    {
+     "plot": "P-ML-01|E17",
+     "project": "P-ML-01|E17|foundation|1",
+     "local": [
+      230.20333333333335,
+      9.165280684295087,
+      -75
+     ],
+     "progress": 0.25666666666666665
+    }
+   ],
+   "camera": [
+    [
+     252,
+     16,
+     -38
+    ],
+    [
+     225,
+     5,
+     -75
+    ]
+   ],
+   "appWallMs": 1797206284331,
+   "source": "Page.captureScreenshot",
+   "world": "cognisphere.v2.a9.tidebay.shared-sphere"
+  },
+  {
+   "ms": 4365,
+   "sha256": "34dbac449c58c5c64c37343248f74fa646a3cbe022aec9ea2d6659a9b1e5da17",
+   "phase": 2,
+   "construction": [
+    {
+     "plot": "P-ML-01|E17",
+     "project": "P-ML-01|E17|foundation|1",
+     "local": [
+      229.98213333333334,
+      9.360417319034129,
+      -75
+     ],
+     "progress": 0.28826666666666667
+    }
+   ],
+   "camera": [
+    [
+     252,
+     16,
+     -38
+    ],
+    [
+     225,
+     5,
+     -75
+    ]
+   ],
+   "appWallMs": 1797206284805,
+   "source": "Page.captureScreenshot",
+   "world": "cognisphere.v2.a9.tidebay.shared-sphere"
+  },
+  {
+   "ms": 4718,
+   "sha256": "83a811476ef0efd949346dd1dcfbd193f56f385d74ee7ec4250d985451dc29c4",
+   "phase": 2,
+   "construction": [
+    {
+     "plot": "P-ML-01|E17",
+     "project": "P-ML-01|E17|foundation|1",
+     "local": [
+      229.75813333333332,
+      9.534329567093922,
+      -75
+     ],
+     "progress": 0.32026666666666664
+    }
+   ],
+   "camera": [
+    [
+     252,
+     16,
+     -38
+    ],
+    [
+     225,
+     5,
+     -75
+    ]
+   ],
+   "appWallMs": 1797206285285,
+   "source": "Page.captureScreenshot",
+   "world": "cognisphere.v2.a9.tidebay.shared-sphere"
+  },
+  {
+   "ms": 5148,
+   "sha256": "454aa7b5561674a6855811142c937d40c20d874ae770bc83ed37cc0c810c7df1",
+   "phase": 2,
+   "construction": [
+    {
+     "plot": "P-ML-01|E17",
+     "project": "P-ML-01|E17|foundation|1",
+     "local": [
+      229.5332,
+      9.683212519663677,
+      -75
+     ],
+     "progress": 0.3524
+    }
+   ],
+   "camera": [
+    [
+     252,
+     16,
+     -38
+    ],
+    [
+     225,
+     5,
+     -75
+    ]
+   ],
+   "appWallMs": 1797206285767,
+   "source": "Page.captureScreenshot",
+   "world": "cognisphere.v2.a9.tidebay.shared-sphere"
+  },
+  {
+   "ms": 5519,
+   "sha256": "84552d0f159d1059ed564d6a2ca0abe57e0db43490bb4fd1e882179ebd173977",
+   "phase": 2,
+   "construction": [
+    {
+     "plot": "P-ML-01|E17",
+     "project": "P-ML-01|E17|foundation|1",
+     "local": [
+      229.5332,
+      9.683212519663677,
+      -75
+     ],
+     "progress": 0.3524
+    }
+   ],
+   "camera": [
+    [
+     252,
+     16,
+     -38
+    ],
+    [
+     225,
+     5,
+     -75
+    ]
+   ],
+   "appWallMs": 1797206285767,
+   "source": "Page.captureScreenshot",
+   "world": "cognisphere.v2.a9.tidebay.shared-sphere"
+  },
+  {
+   "ms": 5908,
+   "sha256": "f13b8182b0323b1fa1918f652b89cb442e005110d44e1f456b261227dc37a9ca",
+   "phase": 2,
+   "construction": [
+    {
+     "plot": "P-ML-01|E17",
+     "project": "P-ML-01|E17|foundation|1",
+     "local": [
+      229.3092,
+      9.804328254994587,
+      -75
+     ],
+     "progress": 0.3844
+    }
+   ],
+   "camera": [
+    [
+     252,
+     16,
+     -38
+    ],
+    [
+     225,
+     5,
+     -75
+    ]
+   ],
+   "appWallMs": 1797206286247,
+   "source": "Page.captureScreenshot",
+   "world": "cognisphere.v2.a9.tidebay.shared-sphere"
+  },
+  {
+   "ms": 6280,
+   "sha256": "e475b070c42755da999a8259d915e9fcf4b2f64e59c9e872de38116871fb1dd4",
+   "phase": 2,
+   "construction": [
+    {
+     "plot": "P-ML-01|E17",
+     "project": "P-ML-01|E17|foundation|1",
+     "local": [
+      229.08473333333333,
+      9.897289044494554,
+      -75
+     ],
+     "progress": 0.41646666666666665
+    }
+   ],
+   "camera": [
+    [
+     252,
+     16,
+     -38
+    ],
+    [
+     225,
+     5,
+     -75
+    ]
+   ],
+   "appWallMs": 1797206286728,
+   "source": "Page.captureScreenshot",
+   "world": "cognisphere.v2.a9.tidebay.shared-sphere"
+  },
+  {
+   "ms": 6679,
+   "sha256": "30332b33161b99e8cc2080764d5f45691b8d6610ebb4b535dd2e398f67464538",
+   "phase": 2,
+   "construction": [
+    {
+     "plot": "P-ML-01|E17",
+     "project": "P-ML-01|E17|foundation|1",
+     "local": [
+      228.86213333333333,
+      9.960465545613227,
+      -75
+     ],
+     "progress": 0.44826666666666665
+    }
+   ],
+   "camera": [
+    [
+     252,
+     16,
+     -38
+    ],
+    [
+     225,
+     5,
+     -75
+    ]
+   ],
+   "appWallMs": 1797206287205,
+   "source": "Page.captureScreenshot",
+   "world": "cognisphere.v2.a9.tidebay.shared-sphere"
+  },
+  {
+   "ms": 7054,
+   "sha256": "4b83746d68cd549d7c84a38678e83907a8f9e168df06e05c5ce57002a3ea9147",
+   "phase": 2,
+   "construction": [
+    {
+     "plot": "P-ML-01|E17",
+     "project": "P-ML-01|E17|foundation|1",
+     "local": [
+      228.63813333333334,
+      9.994236944373885,
+      -75
+     ],
+     "progress": 0.4802666666666667
+    }
+   ],
+   "camera": [
+    [
+     252,
+     16,
+     -38
+    ],
+    [
+     225,
+     5,
+     -75
+    ]
+   ],
+   "appWallMs": 1797206287685,
+   "source": "Page.captureScreenshot",
+   "world": "cognisphere.v2.a9.tidebay.shared-sphere"
+  },
+  {
+   "ms": 7409,
+   "sha256": "54b77e2334b8d4a4c6c17ef27dcfded0f38935276979398af0532722b5c2b461",
+   "phase": 2,
+   "construction": [
+    {
+     "plot": "P-ML-01|E17",
+     "project": "P-ML-01|E17|foundation|1",
+     "local": [
+      228.63813333333334,
+      9.994236944373885,
+      -75
+     ],
+     "progress": 0.4802666666666667
+    }
+   ],
+   "camera": [
+    [
+     252,
+     16,
+     -38
+    ],
+    [
+     225,
+     5,
+     -75
+    ]
+   ],
+   "appWallMs": 1797206287685,
+   "source": "Page.captureScreenshot",
+   "world": "cognisphere.v2.a9.tidebay.shared-sphere"
+  },
+  {
+   "ms": 7785,
+   "sha256": "b33fb2171f9610e1638328fc236bb548b0e1a816549b165c0a1e2dbd01de2be5",
+   "phase": 2,
+   "construction": [
+    {
+     "plot": "P-ML-01|E17",
+     "project": "P-ML-01|E17|foundation|1",
+     "local": [
+      228.41273333333334,
+      9.997699426120365,
+      -75
+     ],
+     "progress": 0.5124666666666666
+    }
+   ],
+   "camera": [
+    [
+     252,
+     16,
+     -38
+    ],
+    [
+     225,
+     5,
+     -75
+    ]
+   ],
+   "appWallMs": 1797206288168,
+   "source": "Page.captureScreenshot",
+   "world": "cognisphere.v2.a9.tidebay.shared-sphere"
+  },
+  {
+   "ms": 8222,
+   "sha256": "ded3acd427821eb73bc41f2b29f77a2cb8c8deed69d0aafae687d3277b35c2d5",
+   "phase": 2,
+   "construction": [
+    {
+     "plot": "P-ML-01|E17",
+     "project": "P-ML-01|E17|foundation|1",
+     "local": [
+      228.18873333333335,
+      9.970775050638961,
+      -75
+     ],
+     "progress": 0.5444666666666667
+    }
+   ],
+   "camera": [
+    [
+     252,
+     16,
+     -38
+    ],
+    [
+     225,
+     5,
+     -75
+    ]
+   ],
+   "appWallMs": 1797206288648,
+   "source": "Page.captureScreenshot",
+   "world": "cognisphere.v2.a9.tidebay.shared-sphere"
+  },
+  {
+   "ms": 8607,
+   "sha256": "3efe0c8b5b066a990ea1e6e9b82fdb4d6c028ad70b39c778f7119038b0e336ef",
+   "phase": 2,
+   "construction": [
+    {
+     "plot": "P-ML-01|E17",
+     "project": "P-ML-01|E17|foundation|1",
+     "local": [
+      227.96333333333334,
+      9.913402839728908,
+      -75
+     ],
+     "progress": 0.5766666666666667
+    }
+   ],
+   "camera": [
+    [
+     252,
+     16,
+     -38
+    ],
+    [
+     225,
+     5,
+     -75
+    ]
+   ],
+   "appWallMs": 1797206289131,
+   "source": "Page.captureScreenshot",
+   "world": "cognisphere.v2.a9.tidebay.shared-sphere"
+  },
+  {
+   "ms": 8962,
+   "sha256": "6e1352af19f861acea1a34cfd3e80b79eb5f185a675e649f97c6cda22d1014c4",
+   "phase": 2,
+   "construction": [
+    {
+     "plot": "P-ML-01|E17",
+     "project": "P-ML-01|E17|foundation|1",
+     "local": [
+      227.96333333333334,
+      9.913402839728908,
+      -75
+     ],
+     "progress": 0.5766666666666667
+    }
+   ],
+   "camera": [
+    [
+     252,
+     16,
+     -38
+    ],
+    [
+     225,
+     5,
+     -75
+    ]
+   ],
+   "appWallMs": 1797206289131,
+   "source": "Page.captureScreenshot",
+   "world": "cognisphere.v2.a9.tidebay.shared-sphere"
+  },
+  {
+   "ms": 9322,
+   "sha256": "8e829831028b923c8634e3a2c2096cfeda0ae9246abe505fdc9ba841be2ee795",
+   "phase": 2,
+   "construction": [
+    {
+     "plot": "P-ML-01|E17",
+     "project": "P-ML-01|E17|foundation|1",
+     "local": [
+      227.74166666666667,
+      9.827924473276536,
+      -75
+     ],
+     "progress": 0.6083333333333333
+    }
+   ],
+   "camera": [
+    [
+     252,
+     16,
+     -38
+    ],
+    [
+     225,
+     5,
+     -75
+    ]
+   ],
+   "appWallMs": 1797206289606,
+   "source": "Page.captureScreenshot",
+   "world": "cognisphere.v2.a9.tidebay.shared-sphere"
+  },
+  {
+   "ms": 9720,
+   "sha256": "111269fa9e5f58a67df58cf61164f356e3317d83023a0f5079829a3320515a0d",
+   "phase": 2,
+   "construction": [
+    {
+     "plot": "P-ML-01|E17",
+     "project": "P-ML-01|E17|foundation|1",
+     "local": [
+      227.51626666666667,
+      9.712337147994283,
+      -75
+     ],
+     "progress": 0.6405333333333333
+    }
+   ],
+   "camera": [
+    [
+     252,
+     16,
+     -38
+    ],
+    [
+     225,
+     5,
+     -75
+    ]
+   ],
+   "appWallMs": 1797206290089,
+   "source": "Page.captureScreenshot",
+   "world": "cognisphere.v2.a9.tidebay.shared-sphere"
+  },
+  {
+   "ms": 10110,
+   "sha256": "3025d7d53a66b717c6e1b93730c365409185903d358e16f9018a61019b7ed424",
+   "phase": 2,
+   "construction": [
+    {
+     "plot": "P-ML-01|E17",
+     "project": "P-ML-01|E17|foundation|1",
+     "local": [
+      227.29366666666667,
+      9.570962398841617,
+      -75
+     ],
+     "progress": 0.6723333333333333
+    }
+   ],
+   "camera": [
+    [
+     252,
+     16,
+     -38
+    ],
+    [
+     225,
+     5,
+     -75
+    ]
+   ],
+   "appWallMs": 1797206290566,
+   "source": "Page.captureScreenshot",
+   "world": "cognisphere.v2.a9.tidebay.shared-sphere"
+  },
+  {
+   "ms": 10497,
+   "sha256": "0c8b0503ecc5814d4a9e0bfdfb0e45f521d745ad1563cf32fec7325d029e84ea",
+   "phase": 2,
+   "construction": [
+    {
+     "plot": "P-ML-01|E17",
+     "project": "P-ML-01|E17|foundation|1",
+     "local": [
+      227.06966666666668,
+      9.402821262528903,
+      -75
+     ],
+     "progress": 0.7043333333333334
+    }
+   ],
+   "camera": [
+    [
+     252,
+     16,
+     -38
+    ],
+    [
+     225,
+     5,
+     -75
+    ]
+   ],
+   "appWallMs": 1797206291046,
+   "source": "Page.captureScreenshot",
+   "world": "cognisphere.v2.a9.tidebay.shared-sphere"
+  },
+  {
+   "ms": 10850,
+   "sha256": "d182a65c285e599d6c34f5cc37a1886a2151a9b5da7533a39d583b757918273f",
+   "phase": 2,
+   "construction": [
+    {
+     "plot": "P-ML-01|E17",
+     "project": "P-ML-01|E17|foundation|1",
+     "local": [
+      227.06966666666668,
+      9.402821262528903,
+      -75
+     ],
+     "progress": 0.7043333333333334
+    }
+   ],
+   "camera": [
+    [
+     252,
+     16,
+     -38
+    ],
+    [
+     225,
+     5,
+     -75
+    ]
+   ],
+   "appWallMs": 1797206291046,
+   "source": "Page.captureScreenshot",
+   "world": "cognisphere.v2.a9.tidebay.shared-sphere"
+  },
+  {
+   "ms": 11258,
+   "sha256": "613bb0d2297d9a2ef62375e4a7c8d6b5d3503735a19df545534f7e2e6f68ccc6",
+   "phase": 2,
+   "construction": [
+    {
+     "plot": "P-ML-01|E17",
+     "project": "P-ML-01|E17|foundation|1",
+     "local": [
+      226.84613333333334,
+      9.21084127937944,
+      -75
+     ],
+     "progress": 0.7362666666666666
+    }
+   ],
+   "camera": [
+    [
+     252,
+     16,
+     -38
+    ],
+    [
+     225,
+     5,
+     -75
+    ]
+   ],
+   "appWallMs": 1797206291525,
+   "source": "Page.captureScreenshot",
+   "world": "cognisphere.v2.a9.tidebay.shared-sphere"
+  },
+  {
+   "ms": 11649,
+   "sha256": "36b89f0e17da53ab13dd676fca97825fe434f0a0cb3c6b390e1e3ab8b537f57a",
+   "phase": 2,
+   "construction": [
+    {
+     "plot": "P-ML-01|E17",
+     "project": "P-ML-01|E17|foundation|1",
+     "local": [
+      226.62166666666667,
+      8.995691063963083,
+      -75
+     ],
+     "progress": 0.7683333333333333
+    }
+   ],
+   "camera": [
+    [
+     252,
+     16,
+     -38
+    ],
+    [
+     225,
+     5,
+     -75
+    ]
+   ],
+   "appWallMs": 1797206292006,
+   "source": "Page.captureScreenshot",
+   "world": "cognisphere.v2.a9.tidebay.shared-sphere"
+  },
+  {
+   "ms": 12019,
+   "sha256": "26f10b848e6cc9d9d402a30d3ef90d045e2afb176522af3a89c7e4bab411f6d3",
+   "phase": 2,
+   "construction": [
+    {
+     "plot": "P-ML-01|E17",
+     "project": "P-ML-01|E17|foundation|1",
+     "local": [
+      226.39766666666668,
+      8.760813188627894,
+      -75
+     ],
+     "progress": 0.8003333333333333
+    }
+   ],
+   "camera": [
+    [
+     252,
+     16,
+     -38
+    ],
+    [
+     225,
+     5,
+     -75
+    ]
+   ],
+   "appWallMs": 1797206292486,
+   "source": "Page.captureScreenshot",
+   "world": "cognisphere.v2.a9.tidebay.shared-sphere"
+  },
+  {
+   "ms": 12372,
+   "sha256": "8a3c57a7c5e1081543153526af8e67c5ba6170f9d797e2fcb0dda0b521ba554c",
+   "phase": 2,
+   "construction": [
+    {
+     "plot": "P-ML-01|E17",
+     "project": "P-ML-01|E17|foundation|1",
+     "local": [
+      226.17366666666666,
+      8.508154681515737,
+      -75
+     ],
+     "progress": 0.8323333333333334
+    }
+   ],
+   "camera": [
+    [
+     252,
+     16,
+     -38
+    ],
+    [
+     225,
+     5,
+     -75
+    ]
+   ],
+   "appWallMs": 1797206292966,
+   "source": "Page.captureScreenshot",
+   "world": "cognisphere.v2.a9.tidebay.shared-sphere"
+  },
+  {
+   "ms": 12780,
+   "sha256": "46a671ffdf483211bcc59f66d4daac4bd5eae6c3e991d7e0958eb5a924b79fe2",
+   "phase": 2,
+   "construction": [
+    {
+     "plot": "P-ML-01|E17",
+     "project": "P-ML-01|E17|foundation|1",
+     "local": [
+      226.17366666666666,
+      8.508154681515737,
+      -75
+     ],
+     "progress": 0.8323333333333334
+    }
+   ],
+   "camera": [
+    [
+     252,
+     16,
+     -38
+    ],
+    [
+     225,
+     5,
+     -75
+    ]
+   ],
+   "appWallMs": 1797206292966,
+   "source": "Page.captureScreenshot",
+   "world": "cognisphere.v2.a9.tidebay.shared-sphere"
+  },
+  {
+   "ms": 13154,
+   "sha256": "021ff169d0a1cfd727d922c0a17374c7ff3b06fabab8ce9349b5e146c88d219e",
+   "phase": 2,
+   "construction": [
+    {
+     "plot": "P-ML-01|E17",
+     "project": "P-ML-01|E17|foundation|1",
+     "local": [
+      225.94873333333334,
+      8.239122553313747,
+      -75
+     ],
+     "progress": 0.8644666666666667
+    }
+   ],
+   "camera": [
+    [
+     252,
+     16,
+     -38
+    ],
+    [
+     225,
+     5,
+     -75
+    ]
+   ],
+   "appWallMs": 1797206293448,
+   "source": "Page.captureScreenshot",
+   "world": "cognisphere.v2.a9.tidebay.shared-sphere"
+  },
+  {
+   "ms": 13542,
+   "sha256": "e4e023de913c2e331cedc96ada1130d8635ff2c76f2313d4ee9468cd15bcd839",
+   "phase": 2,
+   "construction": [
+    {
+     "plot": "P-ML-01|E17",
+     "project": "P-ML-01|E17|foundation|1",
+     "local": [
+      225.72566666666665,
+      7.959854904957216,
+      -75
+     ],
+     "progress": 0.8963333333333333
+    }
+   ],
+   "camera": [
+    [
+     252,
+     16,
+     -38
+    ],
+    [
+     225,
+     5,
+     -75
+    ]
+   ],
+   "appWallMs": 1797206293926,
+   "source": "Page.captureScreenshot",
+   "world": "cognisphere.v2.a9.tidebay.shared-sphere"
+  },
+  {
+   "ms": 13912,
+   "sha256": "f73cd2a25597342dfc8ff8ff2284549d69ab647e8484ca84ee4173c664e81def",
+   "phase": 2,
+   "construction": [
+    {
+     "plot": "P-ML-01|E17",
+     "project": "P-ML-01|E17|foundation|1",
+     "local": [
+      225.50213333333335,
+      7.670362793860443,
+      -75
+     ],
+     "progress": 0.9282666666666667
+    }
+   ],
+   "camera": [
+    [
+     252,
+     16,
+     -38
+    ],
+    [
+     225,
+     5,
+     -75
+    ]
+   ],
+   "appWallMs": 1797206294405,
+   "source": "Page.captureScreenshot",
+   "world": "cognisphere.v2.a9.tidebay.shared-sphere"
+  },
+  {
+   "ms": 14335,
+   "sha256": "1e558110553de5da4273a5ac03bc900671b7ee8e26994388ef863e6a55cbb5d5",
+   "phase": 2,
+   "construction": [
+    {
+     "plot": "P-ML-01|E17",
+     "project": "P-ML-01|E17|foundation|1",
+     "local": [
+      225.27813333333333,
+      7.373506112833313,
+      -75
+     ],
+     "progress": 0.9602666666666667
+    }
+   ],
+   "camera": [
+    [
+     252,
+     16,
+     -38
+    ],
+    [
+     225,
+     5,
+     -75
+    ]
+   ],
+   "appWallMs": 1797206294885,
+   "source": "Page.captureScreenshot",
+   "world": "cognisphere.v2.a9.tidebay.shared-sphere"
+  },
+  {
+   "ms": 14698,
+   "sha256": "516d8954eb03467a7da099468302311344943d1667d1f6faf9540493cf7848cf",
+   "phase": 2,
+   "construction": [
+    {
+     "plot": "P-ML-01|E17",
+     "project": "P-ML-01|E17|foundation|1",
+     "local": [
+      225.27813333333333,
+      7.373506112833313,
+      -75
+     ],
+     "progress": 0.9602666666666667
+    }
+   ],
+   "camera": [
+    [
+     252,
+     16,
+     -38
+    ],
+    [
+     225,
+     5,
+     -75
+    ]
+   ],
+   "appWallMs": 1797206294885,
+   "source": "Page.captureScreenshot",
+   "world": "cognisphere.v2.a9.tidebay.shared-sphere"
+  },
+  {
+   "ms": 15057,
+   "sha256": "556e40186988668def3d9d97d9eb29d6852b39cff6902aada13c087951b34827",
+   "phase": 2,
+   "construction": [
+    {
+     "plot": "P-ML-01|E17",
+     "project": "P-ML-01|E17|foundation|1",
+     "local": [
+      225.0532,
+      7.07162150719017,
+      -75
+     ],
+     "progress": 0.9924
+    }
+   ],
+   "camera": [
+    [
+     252,
+     16,
+     -38
+    ],
+    [
+     225,
+     5,
+     -75
+    ]
+   ],
+   "appWallMs": 1797206295367,
+   "source": "Page.captureScreenshot",
+   "world": "cognisphere.v2.a9.tidebay.shared-sphere"
+  },
+  {
+   "ms": 15439,
+   "sha256": "e81533a589cb544e37735e247e00059455040755f1e293a5e79b4913963d2521",
+   "phase": 3,
+   "construction": [
+    {
+     "plot": "P-ML-01|E17",
+     "project": "P-ML-01|E17|upgrade|1",
+     "local": [
+      231.85805555555555,
+      7.190984314394838,
+      -75
+     ],
+     "progress": 0.020277777777777777
+    }
+   ],
+   "camera": [
+    [
+     252,
+     16,
+     -38
+    ],
+    [
+     225,
+     5,
+     -75
+    ]
+   ],
+   "appWallMs": 1797206295846,
+   "source": "Page.captureScreenshot",
+   "world": "cognisphere.v2.a9.tidebay.shared-sphere"
+  },
+  {
+   "ms": 15845,
+   "sha256": "006ff354cd841298e341e776edba69f404528ca9b9e8c5bbff0a4ca5d244b205",
+   "phase": 3,
+   "construction": [
+    {
+     "plot": "P-ML-01|E17",
+     "project": "P-ML-01|E17|upgrade|1",
+     "local": [
+      231.67138888888888,
+      7.440838827397005,
+      -75
+     ],
+     "progress": 0.04694444444444444
+    }
+   ],
+   "camera": [
+    [
+     252,
+     16,
+     -38
+    ],
+    [
+     225,
+     5,
+     -75
+    ]
+   ],
+   "appWallMs": 1797206296326,
+   "source": "Page.captureScreenshot",
+   "world": "cognisphere.v2.a9.tidebay.shared-sphere"
+  },
+  {
+   "ms": 16221,
+   "sha256": "f7ee99be8b504a9d0382f30280be600b6d8bdcd4f571fff762280b1203783bbc",
+   "phase": 3,
+   "construction": [
+    {
+     "plot": "P-ML-01|E17",
+     "project": "P-ML-01|E17|upgrade|1",
+     "local": [
+      231.48394444444443,
+      7.688620451231329,
+      -75
+     ],
+     "progress": 0.07372222222222222
+    }
+   ],
+   "camera": [
+    [
+     252,
+     16,
+     -38
+    ],
+    [
+     225,
+     5,
+     -75
+    ]
+   ],
+   "appWallMs": 1797206296808,
+   "source": "Page.captureScreenshot",
+   "world": "cognisphere.v2.a9.tidebay.shared-sphere"
+  },
+  {
+   "ms": 16573,
+   "sha256": "19a3d9b6ac74fa4a4cd6de5684d2ced1872d31e760d20e3c9f833dabc1e8b015",
+   "phase": 3,
+   "construction": [
+    {
+     "plot": "P-ML-01|E17",
+     "project": "P-ML-01|E17|upgrade|1",
+     "local": [
+      231.48394444444443,
+      7.688620451231329,
+      -75
+     ],
+     "progress": 0.07372222222222222
+    }
+   ],
+   "camera": [
+    [
+     252,
+     16,
+     -38
+    ],
+    [
+     225,
+     5,
+     -75
+    ]
+   ],
+   "appWallMs": 1797206296808,
+   "source": "Page.captureScreenshot",
+   "world": "cognisphere.v2.a9.tidebay.shared-sphere"
+  },
+  {
+   "ms": 16921,
+   "sha256": "796386504828159951b272ab4a8503f262757456fb6dbb6de667f166a30e3f09",
+   "phase": 3,
+   "construction": [
+    {
+     "plot": "P-ML-01|E17",
+     "project": "P-ML-01|E17|upgrade|1",
+     "local": [
+      231.2968888888889,
+      7.931033854383404,
+      -75
+     ],
+     "progress": 0.10044444444444445
+    }
+   ],
+   "camera": [
+    [
+     252,
+     16,
+     -38
+    ],
+    [
+     225,
+     5,
+     -75
+    ]
+   ],
+   "appWallMs": 1797206297289,
+   "source": "Page.captureScreenshot",
+   "world": "cognisphere.v2.a9.tidebay.shared-sphere"
+  },
+  {
+   "ms": 17295,
+   "sha256": "42c83bf075796db17ac4efca87e1d85d9c990c450ba42942658fc7728b2dbae6",
+   "phase": 3,
+   "construction": [
+    {
+     "plot": "P-ML-01|E17",
+     "project": "P-ML-01|E17|upgrade|1",
+     "local": [
+      231.111,
+      8.165442239894098,
+      -75
+     ],
+     "progress": 0.127
+    }
+   ],
+   "camera": [
+    [
+     252,
+     16,
+     -38
+    ],
+    [
+     225,
+     5,
+     -75
+    ]
+   ],
+   "appWallMs": 1797206297767,
+   "source": "Page.captureScreenshot",
+   "world": "cognisphere.v2.a9.tidebay.shared-sphere"
+  },
+  {
+   "ms": 17714,
+   "sha256": "1a2fda111c1c4322e1b8da03fcdf7797b22ed967229353e3ca501afdd51ef30b",
+   "phase": 3,
+   "construction": [
+    {
+     "plot": "P-ML-01|E17",
+     "project": "P-ML-01|E17|upgrade|1",
+     "local": [
+      230.9251111111111,
+      8.391743826937592,
+      -75
+     ],
+     "progress": 0.15355555555555556
+    }
+   ],
+   "camera": [
+    [
+     252,
+     16,
+     -38
+    ],
+    [
+     225,
+     5,
+     -75
+    ]
+   ],
+   "appWallMs": 1797206298245,
+   "source": "Page.captureScreenshot",
+   "world": "cognisphere.v2.a9.tidebay.shared-sphere"
+  },
+  {
+   "ms": 18106,
+   "sha256": "a18bbb462c74a589d48863f199dd1f3c4cb7c95b8a4a12e110050956cdeb3391",
+   "phase": 3,
+   "construction": [
+    {
+     "plot": "P-ML-01|E17",
+     "project": "P-ML-01|E17|upgrade|1",
+     "local": [
+      230.7372777777778,
+      8.610573807960268,
+      -75
+     ],
+     "progress": 0.18038888888888888
+    }
+   ],
+   "camera": [
+    [
+     252,
+     16,
+     -38
+    ],
+    [
+     225,
+     5,
+     -75
+    ]
+   ],
+   "appWallMs": 1797206298728,
+   "source": "Page.captureScreenshot",
+   "world": "cognisphere.v2.a9.tidebay.shared-sphere"
+  },
+  {
+   "ms": 18484,
+   "sha256": "cf2e1a277451c68032ff36ae39a642daa0f4ab283f5ee9d77b3ad7aa6d7ce660",
+   "phase": 3,
+   "construction": [
+    {
+     "plot": "P-ML-01|E17",
+     "project": "P-ML-01|E17|upgrade|1",
+     "local": [
+      230.7372777777778,
+      8.610573807960268,
+      -75
+     ],
+     "progress": 0.18038888888888888
+    }
+   ],
+   "camera": [
+    [
+     252,
+     16,
+     -38
+    ],
+    [
+     225,
+     5,
+     -75
+    ]
+   ],
+   "appWallMs": 1797206298728,
+   "source": "Page.captureScreenshot",
+   "world": "cognisphere.v2.a9.tidebay.shared-sphere"
+  },
+  {
+   "ms": 18835,
+   "sha256": "4598c5965f791a86005fbb773ded2b5a966a217a3539d37bca1d9ebc2cf2179b",
+   "phase": 3,
+   "construction": [
+    {
+     "plot": "P-ML-01|E17",
+     "project": "P-ML-01|E17|upgrade|1",
+     "local": [
+      230.54983333333334,
+      8.817548664169458,
+      -75
+     ],
+     "progress": 0.20716666666666667
+    }
+   ],
+   "camera": [
+    [
+     252,
+     16,
+     -38
+    ],
+    [
+     225,
+     5,
+     -75
+    ]
+   ],
+   "appWallMs": 1797206299210,
+   "source": "Page.captureScreenshot",
+   "world": "cognisphere.v2.a9.tidebay.shared-sphere"
+  },
+  {
+   "ms": 19267,
+   "sha256": "9926f571a29a95c96db0f912f80b526fc85717ab1594b0323377bccb9f857f0f",
+   "phase": 3,
+   "construction": [
+    {
+     "plot": "P-ML-01|E17",
+     "project": "P-ML-01|E17|upgrade|1",
+     "local": [
+      230.3647222222222,
+      9.009336603075102,
+      -75
+     ],
+     "progress": 0.2336111111111111
+    }
+   ],
+   "camera": [
+    [
+     252,
+     16,
+     -38
+    ],
+    [
+     225,
+     5,
+     -75
+    ]
+   ],
+   "appWallMs": 1797206299686,
+   "source": "Page.captureScreenshot",
+   "world": "cognisphere.v2.a9.tidebay.shared-sphere"
+  }
+ ],
+ "gpu": [
+  {
+   "name": "NVIDIA GeForce RTX 5070 Laptop GPU",
+   "tempC": 55,
+   "utilPct": 0,
+   "vramMiB": 0,
+   "at": "2026-12-24T10:48:51.929429+00:00"
+  },
+  {
+   "name": "NVIDIA GeForce RTX 5070 Laptop GPU",
+   "tempC": 55,
+   "utilPct": 9,
+   "vramMiB": 691,
+   "at": "2026-12-24T10:48:55.626324+00:00"
+  },
+  {
+   "name": "NVIDIA GeForce RTX 5070 Laptop GPU",
+   "tempC": 59,
+   "utilPct": 22,
+   "vramMiB": 726,
+   "at": "2026-12-24T10:48:57.366055+00:00"
+  },
+  {
+   "name": "NVIDIA GeForce RTX 5070 Laptop GPU",
+   "tempC": 59,
+   "utilPct": 22,
+   "vramMiB": 582,
+   "at": "2026-12-24T10:48:58.900441+00:00"
+  },
+  {
+   "name": "NVIDIA GeForce RTX 5070 Laptop GPU",
+   "tempC": 60,
+   "utilPct": 22,
+   "vramMiB": 582,
+   "at": "2026-12-24T10:49:00.430515+00:00"
+  },
+  {
+   "name": "NVIDIA GeForce RTX 5070 Laptop GPU",
+   "tempC": 59,
+   "utilPct": 22,
+   "vramMiB": 546,
+   "at": "2026-12-24T10:49:01.982276+00:00"
+  },
+  {
+   "name": "NVIDIA GeForce RTX 5070 Laptop GPU",
+   "tempC": 60,
+   "utilPct": 22,
+   "vramMiB": 546,
+   "at": "2026-12-24T10:49:03.485443+00:00"
+  },
+  {
+   "name": "NVIDIA GeForce RTX 5070 Laptop GPU",
+   "tempC": 60,
+   "utilPct": 25,
+   "vramMiB": 546,
+   "at": "2026-12-24T10:49:05.018449+00:00"
+  },
+  {
+   "name": "NVIDIA GeForce RTX 5070 Laptop GPU",
+   "tempC": 60,
+   "utilPct": 24,
+   "vramMiB": 546,
+   "at": "2026-12-24T10:49:06.539366+00:00"
+  },
+  {
+   "name": "NVIDIA GeForce RTX 5070 Laptop GPU",
+   "tempC": 60,
+   "utilPct": 24,
+   "vramMiB": 546,
+   "at": "2026-12-24T10:49:08.064422+00:00"
+  },
+  {
+   "name": "NVIDIA GeForce RTX 5070 Laptop GPU",
+   "tempC": 61,
+   "utilPct": 22,
+   "vramMiB": 546,
+   "at": "2026-12-24T10:49:09.615008+00:00"
+  },
+  {
+   "name": "NVIDIA GeForce RTX 5070 Laptop GPU",
+   "tempC": 60,
+   "utilPct": 22,
+   "vramMiB": 550,
+   "at": "2026-12-24T10:49:11.152341+00:00"
+  },
+  {
+   "name": "NVIDIA GeForce RTX 5070 Laptop GPU",
+   "tempC": 62,
+   "utilPct": 23,
+   "vramMiB": 550,
+   "at": "2026-12-24T10:49:12.995272+00:00"
+  },
+  {
+   "name": "NVIDIA GeForce RTX 5070 Laptop GPU",
+   "tempC": 61,
+   "utilPct": 24,
+   "vramMiB": 550,
+   "at": "2026-12-24T10:49:14.535122+00:00"
+  }
+ ],
+ "network": {
+  "requests": [
+   "/docs/v2r/evidence/A5/generic/runtime/foldleaf-entry.glb",
+   "/docs/v2r/evidence/A5/generic/runtime/matrix-marker.glb",
+   "/docs/v2r/evidence/A6/common/reflection/nx.png",
+   "/docs/v2r/evidence/A6/common/reflection/ny.png",
+   "/docs/v2r/evidence/A6/common/reflection/nz.png",
+   "/docs/v2r/evidence/A6/common/reflection/px.png",
+   "/docs/v2r/evidence/A6/common/reflection/py.png",
+   "/docs/v2r/evidence/A6/common/reflection/pz.png",
+   "/docs/v2r/evidence/A6/three-webgpu/native-proof.mjs",
+   "/docs/v2r/evidence/A6/three-webgpu/vendor/three-webgpu.r187.mjs",
+   "/docs/v2r/evidence/A7/celestial/tidal-walk-far.glb",
+   "/docs/v2r/evidence/A7/celestial/tidal-walk.glb",
+   "/docs/v2r/evidence/A7/generic/foldleaf-far.glb",
+   "/docs/v2r/evidence/A7/generic/foldleaf.glb",
+   "/docs/v2r/evidence/A7/generic/generate.mjs",
+   "/docs/v2r/evidence/A7/landmark/meridian-court.glb",
+   "/docs/v2r/evidence/A7/landmark/north-exchanger.glb",
+   "/docs/v2r/evidence/A7/research/research-center-far.glb",
+   "/docs/v2r/evidence/A7/research/research-center.glb",
+   "/docs/v2r/evidence/A8/atmosphere/atmosphere.mjs",
+   "/docs/v2r/evidence/A8/atmosphere/climate.mjs",
+   "/docs/v2r/evidence/A8/city/city.mjs",
+   "/docs/v2r/evidence/A8/city/layout.mjs",
+   "/docs/v2r/evidence/A8/environment/environment.mjs",
+   "/docs/v2r/evidence/A8/runtime/backend.mjs",
+   "/docs/v2r/evidence/A8/runtime/lighting.mjs",
+   "/docs/v2r/evidence/A8/runtime/world.mjs",
+   "/docs/v2r/evidence/A8/terrain/terrain.mjs",
+   "/docs/v2r/evidence/A9/civilization/civilization.mjs",
+   "/docs/v2r/evidence/A9/civilization/motion.mjs",
+   "/docs/v2r/evidence/A9/economy/economy.mjs",
+   "/docs/v2r/evidence/A9/economy/fixture.mjs",
+   "/docs/v2r/evidence/A9/growth/growth.mjs",
+   "/docs/v2r/evidence/A9/neighborhood/district-kit.mjs",
+   "/docs/v2r/evidence/A9/neighborhood/neighborhood.mjs",
+   "/docs/v2r/evidence/A9/presentation/presentation.css",
+   "/docs/v2r/evidence/A9/presentation/presentation.mjs",
+   "/docs/v2r/evidence/A9/runtime/index.html?scope=buildings&backend=webgpu",
+   "/docs/v2r/evidence/A9/runtime/main.mjs",
+   "/docs/v2r/evidence/A9/runtime/scene.mjs",
+   "/docs/v2r/evidence/A9/runtime/session.mjs",
+   "/docs/v2r/evidence/A9/runtime/site-plan.mjs",
+   "/docs/v2r/evidence/A9/runtime/style.css",
+   "blob:<local>"
+  ],
+  "external": [],
+  "errors": [],
+  "warnings": [],
+  "failures": [],
+  "writes": [],
+  "localHashes": {
+   "/docs/v2r/evidence/A5/generic/runtime/foldleaf-entry.glb": "eeb43663b474580341a59b642ce5759cd02bc3e2e87b754c566379de453982a6",
+   "/docs/v2r/evidence/A5/generic/runtime/matrix-marker.glb": "f28d6058346454f9ce572e6e4b6678e5d814edbab5d96381f5f6a7ae6ee1834a",
+   "/docs/v2r/evidence/A6/common/reflection/nx.png": "daa868da6c20e1adf46a9121eb03a01eb389b7fb5a8f232aa045ddeccdc40ebc",
+   "/docs/v2r/evidence/A6/common/reflection/ny.png": "14f83fccab6aa82a1db6dfcfc85a0a759d4dbe89fcee62314ed4abc98a4f82b4",
+   "/docs/v2r/evidence/A6/common/reflection/nz.png": "daa868da6c20e1adf46a9121eb03a01eb389b7fb5a8f232aa045ddeccdc40ebc",
+   "/docs/v2r/evidence/A6/common/reflection/px.png": "daa868da6c20e1adf46a9121eb03a01eb389b7fb5a8f232aa045ddeccdc40ebc",
+   "/docs/v2r/evidence/A6/common/reflection/py.png": "b821d07d950903837548f44ae619a73212ef4e528085299d19df4888ff540040",
+   "/docs/v2r/evidence/A6/common/reflection/pz.png": "daa868da6c20e1adf46a9121eb03a01eb389b7fb5a8f232aa045ddeccdc40ebc",
+   "/docs/v2r/evidence/A6/three-webgpu/native-proof.mjs": "aa0f7624bf55f822ab8be5f6567ae103f4fdfd842436220457e6ea295b351f60",
+   "/docs/v2r/evidence/A6/three-webgpu/vendor/three-webgpu.r187.mjs": "38d9b7b105debbe7d5aa21b8293c2ec4719bb7974cfc935a71259e23956644af",
+   "/docs/v2r/evidence/A7/celestial/tidal-walk-far.glb": "18d341180161f949afe666146475571d573cd3329e1aef2492ff58bab7959665",
+   "/docs/v2r/evidence/A7/celestial/tidal-walk.glb": "9c82df82a6659c825208ed8e7407831f8e7ffaca82533f2c382e6ab1785cd0e4",
+   "/docs/v2r/evidence/A7/generic/foldleaf-far.glb": "5ece952af3e20ddbfc3fc4b80dc68fdf6f62ae650905eb26f696a972ec962573",
+   "/docs/v2r/evidence/A7/generic/foldleaf.glb": "466bae50ec1181317940c2b2c374915fc58d79766d772dd712eaa0bb9c64897c",
+   "/docs/v2r/evidence/A7/generic/generate.mjs": "002d2889944350c8cd18e241177ee1df25b9b0d394d4353160d4de53d7179439",
+   "/docs/v2r/evidence/A7/landmark/meridian-court.glb": "7799e8c8c430c7f362dd674f333f681bec947cf9b1d57ee611d73f61391483a1",
+   "/docs/v2r/evidence/A7/landmark/north-exchanger.glb": "e5e7a15687b260514a6d53451accdf0f7cfe824a636b8bba80d2a17faec0cc34",
+   "/docs/v2r/evidence/A7/research/research-center-far.glb": "ce42ae8a4a8d034aa04b1bd8ea900b70964805c1f982e27b4c70da4e0e6f5863",
+   "/docs/v2r/evidence/A7/research/research-center.glb": "a110153ae5599bbf2d78f81535cbfabef07b3231054ca67172e27964a9992d7b",
+   "/docs/v2r/evidence/A8/atmosphere/atmosphere.mjs": "1a348cf1ec45eccf24c6d4c4ea6ec43e689aed2596b5bda8cae50e944d6a45db",
+   "/docs/v2r/evidence/A8/atmosphere/climate.mjs": "ac888a56ac1ee2b1511762bc09c12ad2c7ddef953613bb23ea219805ad4092b8",
+   "/docs/v2r/evidence/A8/city/city.mjs": "8366d875afc15aa43976c7d15dcf6c686d190bdb7572cab4473db21a2a8b8fc4",
+   "/docs/v2r/evidence/A8/city/layout.mjs": "837bac847e24a692b08fb5266d78b426004af5ce1a4a9571322e240205132d4c",
+   "/docs/v2r/evidence/A8/environment/environment.mjs": "ab976a1556e939e45293305d9a67f4e10295a93cda721d766925ce0e25718cf5",
+   "/docs/v2r/evidence/A8/runtime/backend.mjs": "90389f18568ca64d09702e695a884b0a0db071f72b6e90736c6b891dc0a01133",
+   "/docs/v2r/evidence/A8/runtime/lighting.mjs": "21bbddbf4576cf437d8847734a97f8ed334550484e8139ca7e506687a6f912b3",
+   "/docs/v2r/evidence/A8/runtime/world.mjs": "cdaa8c9ec15c9f8d7b9bfe9174c4eadd113c790fdbe7bd3746640659c3b68412",
+   "/docs/v2r/evidence/A8/terrain/terrain.mjs": "b635712f41d2fb692fafa34aa48bae6b5d15afab6720098c2610540f6bc4a674",
+   "/docs/v2r/evidence/A9/civilization/civilization.mjs": "d122c5612dcfc91fd6ceeb2fff76486503084feb50da0d86a3c8b3f1c44267e6",
+   "/docs/v2r/evidence/A9/civilization/motion.mjs": "51aeae2c1cbc1f68bb4f3a39e9c5e813a0e1bc3be8c1b373f52e019e0a17b939",
+   "/docs/v2r/evidence/A9/economy/economy.mjs": "d7df4c88dce583723f92cf6fc55d284f947683f83d00a6b4ffe53b089c127314",
+   "/docs/v2r/evidence/A9/economy/fixture.mjs": "b5c0f82133e36b54834ebfe85e93bde9772f7c9c80be77a75820460c3cb96671",
+   "/docs/v2r/evidence/A9/growth/growth.mjs": "844a43e6d178ddd965dd969c243fa747f3e54012a469b5a194cf5d6c0d5261aa",
+   "/docs/v2r/evidence/A9/neighborhood/district-kit.mjs": "46bdfa7f81709faec013fa1a19ce595aa2ed52e14a3f8ca9ce1545fa1594675c",
+   "/docs/v2r/evidence/A9/neighborhood/neighborhood.mjs": "a8ab376585adef8408a36352e2610c9d12fbdb9a4dc701b2550bbf7fe1c0c2db",
+   "/docs/v2r/evidence/A9/presentation/presentation.css": "082be59cdd07cbdd938732f669530bbcec2f185017708ebfcb0aadc35ccce3f8",
+   "/docs/v2r/evidence/A9/presentation/presentation.mjs": "eb1ec8589ab3931f1bffbfd68d51a071699af97a8d79aaf19cd35d219f2fe4dc",
+   "/docs/v2r/evidence/A9/runtime/index.html": "2f2e430f37a20f6460891b454fb302be4c53a107758d1607ad9068e2d2b70f47",
+   "/docs/v2r/evidence/A9/runtime/main.mjs": "dd2f873e25aa159e2c72d6880518607c1d14babe30198ee63ff18484786ccdc3",
+   "/docs/v2r/evidence/A9/runtime/scene.mjs": "4523a1eef1ee3892217ca70e564e24537854097fb6727daf83aa759b3b985bd5",
+   "/docs/v2r/evidence/A9/runtime/session.mjs": "ef20eb0d10e4cbb583622376395bb388a449098d79d00b6b7aeacda06f8d9416",
+   "/docs/v2r/evidence/A9/runtime/site-plan.mjs": "09cc37f4b553f1ff7e1ad5ea1ea05bb48f36c5fb7f8232b699f32998cfadda28",
+   "/docs/v2r/evidence/A9/runtime/style.css": "b00ebe800010449222c3ee47faefa7a51cc525bff4ae89738b396a15fcbf1924"
+  }
+ },
+ "browser": "Chrome/159.0.8154.108",
+ "backend": {
+  "kind": "webgpu",
+  "version": "187",
+  "adapter": {
+   "vendor": "nvidia",
+   "architecture": "blackwell",
+   "device": null,
+   "description": null,
+   "subgroupMinSize": 32,
+   "subgroupMaxSize": 32,
+   "isFallbackAdapter": false
+  },
+  "device": "GPUDevice",
+  "queue": "GPUQueue",
+  "context": "GPUCanvasContext",
+  "actualSize": [
+   2560,
+   1600
+  ],
+  "first": {
+   "calls": 78,
+   "commandBuffers": 78,
+   "swapTexture": {
+    "width": 2560,
+    "height": 1600,
+    "format": "bgra8unorm"
+   }
+  },
+  "frames": 4,
+  "logDepth": true,
+  "errors": [],
+  "lost": false,
+  "draw": {
+   "renderCalls": 870,
+   "triangles": 924277,
+   "lines": 0,
+   "points": 710,
+   "textureCount": 41,
+   "geometryCount": 404,
+   "programCount": 37,
+   "trackerGpuBytes": 234367998
+  }
+ },
+ "last": {
+  "ready": true,
+  "fault": null,
+  "scope": "buildings",
+  "simulation": true,
+  "realWorkspaceOpens": 0,
+  "realLearningWrites": 0,
+  "externalOperationAuthorizations": 0,
+  "appRewardWrites": 0,
+  "viewport": {
+   "internal": [
+    2560,
+    1600
+   ],
+   "css": [
+    2560,
+    1600
+   ]
+  },
+  "view": {
+   "nowMs": 1797206299686,
+   "nowLabel": "2026-12-13T23:58:19.686Z",
+   "selected": "ai",
+   "selectedKnowledgeId": "K-ATTN",
+   "selectedPlotId": "P-ML-01|E17",
+   "growth": {
+    "schema": "cognisphere-v2r/a9-growth@1",
+    "simulation": true,
+    "fixtureId": "demo.a9.tidebay",
+    "wallMs": 1797206295845,
+    "observedAtMs": 1797206299686,
+    "knowledge": [
+     {
+      "id": "K-ATTN",
+      "knowledgeId": "K-ATTN",
+      "name": "注意力机制",
+      "galaxyId": "S-AI-00",
+      "weight": 2,
+      "collectedAtMs": 1797206280409,
+      "registered": true,
+      "mastery": 100,
+      "effectiveLevel": 3,
+      "builtLevel": 1,
+      "lastVerifiedAtMs": 1797206280481,
+      "maturity": 0,
+      "maintenance": false,
+      "dormant": false,
+      "neighborResponse": false,
+      "practice": {
+       "count": 0,
+       "byDomain": {}
+      },
+      "planTier": "standard",
+      "manualTier": null,
+      "recommendation": null
+     },
+     {
+      "id": "K-MATMUL",
+      "knowledgeId": "K-MATMUL",
+      "name": "矩阵乘法",
+      "galaxyId": "S-MATH-00",
+      "weight": 1,
+      "collectedAtMs": null,
+      "registered": false,
+      "mastery": null,
+      "effectiveLevel": 0,
+      "builtLevel": 0,
+      "lastVerifiedAtMs": null,
+      "maturity": 0,
+      "maintenance": false,
+      "dormant": false,
+      "neighborResponse": false,
+      "practice": {
+       "count": 0,
+       "byDomain": {}
+      },
+      "planTier": "standard",
+      "manualTier": null,
+      "recommendation": null
+     },
+     {
+      "id": "K-TRANSFORMER",
+      "knowledgeId": "K-TRANSFORMER",
+      "name": "Transformer",
+      "galaxyId": "S-AI-00",
+      "weight": 1,
+      "collectedAtMs": null,
+      "registered": false,
+      "mastery": null,
+      "effectiveLevel": 0,
+      "builtLevel": 0,
+      "lastVerifiedAtMs": null,
+      "maturity": 0,
+      "maintenance": false,
+      "dormant": false,
+      "neighborResponse": false,
+      "practice": {
+       "count": 0,
+       "byDomain": {}
+      },
+      "planTier": "standard",
+      "manualTier": null,
+      "recommendation": null
+     },
+     {
+      "id": "K-GENERIC",
+      "knowledgeId": "K-GENERIC",
+      "name": "陌生领域通用样板",
+      "galaxyId": "S-GENERIC-A9",
+      "weight": 1,
+      "collectedAtMs": null,
+      "registered": false,
+      "mastery": null,
+      "effectiveLevel": 0,
+      "builtLevel": 0,
+      "lastVerifiedAtMs": null,
+      "maturity": 0,
+      "maintenance": false,
+      "dormant": false,
+      "neighborResponse": false,
+      "practice": {
+       "count": 0,
+       "byDomain": {}
+      },
+      "planTier": "standard",
+      "manualTier": null,
+      "recommendation": null
+     }
+    ],
+    "plots": [
+     {
+      "siteId": "P-ML-01|E17",
+      "knowledgeId": "K-ATTN",
+      "planetId": "P-ML-01",
+      "galaxyId": "S-AI-00",
+      "domainId": "D-ML",
+      "template": "ai",
+      "position": [
+       225,
+       -75
+      ],
+      "phase": 3,
+      "phaseName": "established",
+      "phaseCurrent": 3,
+      "historicPhase": 3,
+      "collectedAtMs": 1797206280409,
+      "lastVerifiedAtMs": 1797206280481,
+      "mastery": 100,
+      "effectiveLevel": 3,
+      "builtLevel": 1,
+      "maturity": 0,
+      "practice": {
+       "count": 0,
+       "byDomain": {},
+       "facilities": []
+      },
+      "dormant": false,
+      "neighborResponse": false,
+      "maintenance": false,
+      "constructionStatus": "authorized",
+      "constructionProgress": 0.2336111111111111,
+      "activeProjectId": "P-ML-01|E17|upgrade|1",
+      "pendingAuditProjectId": null,
+      "projects": [
+       {
+        "id": "P-ML-01|E17|foundation|1",
+        "siteId": "P-ML-01|E17",
+        "knowledgeId": "K-ATTN",
+        "kind": "foundation",
+        "status": "completed",
+        "targetLevel": 1,
+        "authorizedAtMs": 1797206280481,
+        "startsAtMs": 1797206280481,
+        "finishAtMs": 1797206295481,
+        "completedAtMs": 1797206295481,
+        "observedAtMs": 1797206295845,
+        "evidenceId": "sample.K-ATTN.understanding-first",
+        "sourceRef": "a9.synthetic/K-ATTN/understanding-first",
+        "action": "verify",
+        "practiceProjectId": null,
+        "classification": "knowledge",
+        "completionMode": "online",
+        "stageProgress": 1,
+        "remainingMs": null
+       },
+       {
+        "id": "P-ML-01|E17|upgrade|1",
+        "siteId": "P-ML-01|E17",
+        "knowledgeId": "K-ATTN",
+        "kind": "upgrade",
+        "status": "authorized",
+        "targetLevel": 3,
+        "authorizedAtMs": 1797206280481,
+        "startsAtMs": 1797206295481,
+        "finishAtMs": 1797206313481,
+        "completedAtMs": null,
+        "observedAtMs": null,
+        "evidenceId": "sample.K-ATTN.understanding-first",
+        "sourceRef": "a9.synthetic/K-ATTN/understanding-first",
+        "action": "verify",
+        "practiceProjectId": null,
+        "classification": "knowledge",
+        "stageProgress": 0.2336111111111111,
+        "remainingMs": 13795
+       }
+      ],
+      "planTier": "standard",
+      "recommendation": null
+     },
+     {
+      "siteId": "P-ML-01|matrix",
+      "knowledgeId": "K-MATMUL",
+      "planetId": "P-ML-01",
+      "galaxyId": "S-AI-00",
+      "domainId": "D-ML",
+      "template": "ai",
+      "position": [
+       165,
+       -75
+      ],
+      "phase": 0,
+      "phaseName": "natural",
+      "phaseCurrent": 0,
+      "historicPhase": 0,
+      "collectedAtMs": null,
+      "lastVerifiedAtMs": null,
+      "mastery": null,
+      "effectiveLevel": 0,
+      "builtLevel": 0,
+      "maturity": 0,
+      "practice": {
+       "count": 0,
+       "byDomain": {},
+       "facilities": []
+      },
+      "dormant": false,
+      "neighborResponse": false,
+      "maintenance": false,
+      "constructionStatus": "natural",
+      "constructionProgress": 0,
+      "activeProjectId": null,
+      "pendingAuditProjectId": null,
+      "projects": [],
+      "planTier": "standard",
+      "recommendation": null
+     },
+     {
+      "siteId": "P-ML-01|west",
+      "knowledgeId": "K-TRANSFORMER",
+      "planetId": "P-ML-01",
+      "galaxyId": "S-AI-00",
+      "domainId": "D-ML",
+      "template": "ai",
+      "position": [
+       -294,
+       -59
+      ],
+      "phase": 0,
+      "phaseName": "natural",
+      "phaseCurrent": 0,
+      "historicPhase": 0,
+      "collectedAtMs": null,
+      "lastVerifiedAtMs": null,
+      "mastery": null,
+      "effectiveLevel": 0,
+      "builtLevel": 0,
+      "maturity": 0,
+      "practice": {
+       "count": 0,
+       "byDomain": {},
+       "facilities": []
+      },
+      "dormant": false,
+      "neighborResponse": false,
+      "maintenance": false,
+      "constructionStatus": "natural",
+      "constructionProgress": 0,
+      "activeProjectId": null,
+      "pendingAuditProjectId": null,
+      "projects": [],
+      "planTier": "standard",
+      "recommendation": null
+     },
+     {
+      "siteId": "P-GENERIC-A9|E17",
+      "knowledgeId": "K-GENERIC",
+      "planetId": "P-GENERIC-A9",
+      "galaxyId": "S-GENERIC-A9",
+      "domainId": "D-GENERIC",
+      "template": "generic",
+      "position": [
+       254,
+       -72
+      ],
+      "phase": 0,
+      "phaseName": "natural",
+      "phaseCurrent": 0,
+      "historicPhase": 0,
+      "collectedAtMs": null,
+      "lastVerifiedAtMs": null,
+      "mastery": null,
+      "effectiveLevel": 0,
+      "builtLevel": 0,
+      "maturity": 0,
+      "practice": {
+       "count": 0,
+       "byDomain": {},
+       "facilities": []
+      },
+      "dormant": false,
+      "neighborResponse": false,
+      "maintenance": false,
+      "constructionStatus": "natural",
+      "constructionProgress": 0,
+      "activeProjectId": null,
+      "pendingAuditProjectId": null,
+      "projects": [],
+      "planTier": "standard",
+      "recommendation": null
+     },
+     {
+      "siteId": "P-GENERIC-A9|matrix",
+      "knowledgeId": "K-MATMUL",
+      "planetId": "P-GENERIC-A9",
+      "galaxyId": "S-GENERIC-A9",
+      "domainId": "D-GENERIC",
+      "template": "generic",
+      "position": [
+       308,
+       39
+      ],
+      "phase": 0,
+      "phaseName": "natural",
+      "phaseCurrent": 0,
+      "historicPhase": 0,
+      "collectedAtMs": null,
+      "lastVerifiedAtMs": null,
+      "mastery": null,
+      "effectiveLevel": 0,
+      "builtLevel": 0,
+      "maturity": 0,
+      "practice": {
+       "count": 0,
+       "byDomain": {},
+       "facilities": []
+      },
+      "dormant": false,
+      "neighborResponse": false,
+      "maintenance": false,
+      "constructionStatus": "natural",
+      "constructionProgress": 0,
+      "activeProjectId": null,
+      "pendingAuditProjectId": null,
+      "projects": [],
+      "planTier": "standard",
+      "recommendation": null
+     }
+    ],
+    "projects": [
+     {
+      "id": "P-ML-01|E17|foundation|1",
+      "siteId": "P-ML-01|E17",
+      "knowledgeId": "K-ATTN",
+      "kind": "foundation",
+      "status": "completed",
+      "targetLevel": 1,
+      "authorizedAtMs": 1797206280481,
+      "startsAtMs": 1797206280481,
+      "finishAtMs": 1797206295481,
+      "completedAtMs": 1797206295481,
+      "observedAtMs": 1797206295845,
+      "evidenceId": "sample.K-ATTN.understanding-first",
+      "sourceRef": "a9.synthetic/K-ATTN/understanding-first",
+      "action": "verify",
+      "practiceProjectId": null,
+      "classification": "knowledge",
+      "completionMode": "online",
+      "stageProgress": 1,
+      "remainingMs": null
+     },
+     {
+      "id": "P-ML-01|E17|upgrade|1",
+      "siteId": "P-ML-01|E17",
+      "knowledgeId": "K-ATTN",
+      "kind": "upgrade",
+      "status": "authorized",
+      "targetLevel": 3,
+      "authorizedAtMs": 1797206280481,
+      "startsAtMs": 1797206295481,
+      "finishAtMs": 1797206313481,
+      "completedAtMs": null,
+      "observedAtMs": null,
+      "evidenceId": "sample.K-ATTN.understanding-first",
+      "sourceRef": "a9.synthetic/K-ATTN/understanding-first",
+      "action": "verify",
+      "practiceProjectId": null,
+      "classification": "knowledge",
+      "stageProgress": 0.2336111111111111,
+      "remainingMs": 13795
+     }
+    ],
+    "practiceProjects": [],
+    "contributions": [
+     {
+      "type": "contribution",
+      "contributionId": "growth-award:sample.K-ATTN.understanding-first",
+      "receiptId": "growth-award:sample.K-ATTN.understanding-first",
+      "evidenceId": "sample.K-ATTN.understanding-first",
+      "knowledgeId": "K-ATTN",
+      "galaxyId": "S-AI-00",
+      "dp": 4,
+      "newDp": 4,
+      "dimension": "understanding",
+      "atMs": 1797206280481,
+      "sourceRef": "a9.synthetic/K-ATTN/understanding-first",
+      "simulation": true,
+      "proofKeys": [
+       "verify\u0000K-ATTN\u0000sample.K-ATTN.understanding-first"
+      ],
+      "originalScore": 100,
+      "corrections": []
+     }
+    ],
+    "history": [
+     {
+      "id": "a9-buildings-growth-1",
+      "type": "collect",
+      "atMs": 1797206280409,
+      "sourceRef": null,
+      "outcomes": [
+       {
+        "action": "collect",
+        "knowledgeId": "K-ATTN",
+        "evidenceId": null,
+        "sourceRef": null,
+        "outcome": "recorded",
+        "status": "collected-not-verified"
+       }
+      ],
+      "refs": [],
+      "simulation": true
+     },
+     {
+      "id": "a9-buildings-growth-2",
+      "type": "tick",
+      "atMs": 1797206280409,
+      "sourceRef": null,
+      "outcomes": [],
+      "refs": [],
+      "simulation": true
+     },
+     {
+      "id": "a9-buildings-growth-4",
+      "type": "verify",
+      "atMs": 1797206280481,
+      "sourceRef": "a9.synthetic/K-ATTN/understanding-first",
+      "outcomes": [
+       {
+        "action": "verify",
+        "knowledgeId": "K-ATTN",
+        "evidenceId": "sample.K-ATTN.understanding-first",
+        "sourceRef": "a9.synthetic/K-ATTN/understanding-first",
+        "outcome": "pass",
+        "score": 100,
+        "independent": true
+       }
+      ],
+      "refs": [
+       "P-ML-01|E17|foundation|1",
+       "P-ML-01|E17|upgrade|1",
+       "growth-award:sample.K-ATTN.understanding-first"
+      ],
+      "simulation": true
+     },
+     {
+      "id": "a9-buildings-growth-5",
+      "type": "tick",
+      "atMs": 1797206280481,
+      "sourceRef": null,
+      "outcomes": [],
+      "refs": [],
+      "simulation": true
+     },
+     {
+      "id": "a9-buildings-growth-7",
+      "type": "tick",
+      "atMs": 1797206295845,
+      "sourceRef": null,
+      "outcomes": [],
+      "refs": [
+       "P-ML-01|E17|foundation|1"
+      ],
+      "simulation": true
+     }
+    ],
+    "coverage": {
+     "total": 1,
+     "verified": 1,
+     "pending": 0,
+     "candidates": 3,
+     "numeratorWeight": 2,
+     "weightedMastery": 100
+    },
+    "targets": [
+     {
+      "id": "target.attention",
+      "name": "注意力机制：深入理解并实践",
+      "conditions": [
+       {
+        "metric": "mastery",
+        "knowledgeId": "K-ATTN",
+        "minimum": 100,
+        "value": 100,
+        "met": true
+       },
+       {
+        "metric": "practice",
+        "knowledgeId": "K-ATTN",
+        "minimum": 1,
+        "domainId": "D-ML",
+        "value": 0,
+        "met": false
+       },
+       {
+        "metric": "maturity",
+        "knowledgeId": "K-ATTN",
+        "minimum": 2,
+        "value": 0,
+        "met": false
+       }
+      ],
+      "met": false
+     }
+    ],
+    "completedProjectCount": 1
+   },
+   "economy": {
+    "atMs": 1797206299686,
+    "clockRollback": false,
+    "simulationOnly": true,
+    "weekKey": "2026-12-07",
+    "stage": 0,
+    "historicalStage": 0,
+    "needsRecovery": false,
+    "ratePerSecond": 1,
+    "ldp": 0,
+    "initialFixtureLdp": 0,
+    "weekEstimatedDp": 4,
+    "weekSettledDp": 0,
+    "lastSettledWeek": null,
+    "settlements": [],
+    "balance": 65.615,
+    "storedEnergy": 28.795,
+    "totals": {
+     "instantResources": 8,
+     "convertedResources": 57.615,
+     "spentResources": 0,
+     "grantedEnergy": 48,
+     "convertedEnergy": 19.205
+    },
+    "core": {
+     "maxStage": 4,
+     "detailCap": 1000,
+     "details": {},
+     "historicalDetails": {},
+     "historicalAppearances": [
+      0
+     ]
+    },
+    "contributions": [
+     {
+      "galaxyId": "S-AI-00",
+      "receiptIds": [
+       "growth-award:sample.K-ATTN.understanding-first"
+      ],
+      "effectiveDp": 4,
+      "settledDp": 0,
+      "grantedEnergy": 48,
+      "instantResources": 8,
+      "convertedResources": 57.615,
+      "spentResources": 0
+     }
+    ],
+    "decorations": {
+     "ownedStyles": [],
+     "applications": [],
+     "entities": []
+    },
+    "entries": [
+     {
+      "id": "ledger.1",
+      "type": "award",
+      "atMs": 1797206280481,
+      "commandId": "accept:growth-award:sample.K-ATTN.understanding-first",
+      "receiptId": "growth-award:sample.K-ATTN.understanding-first",
+      "evidenceId": "sample.K-ATTN.understanding-first",
+      "knowledgeId": "K-ATTN",
+      "sourceRef": "a9.synthetic/K-ATTN/understanding-first",
+      "galaxyId": "S-AI-00",
+      "dimension": "understanding",
+      "dp": 4,
+      "weekKey": "2026-12-07",
+      "instantResource": 8,
+      "energy": 48
+     },
+     {
+      "id": "ledger.2",
+      "type": "conversion",
+      "atMs": 1797206295845,
+      "fromAtMs": 1797206280481,
+      "throughAtMs": 1797206295845,
+      "activityEndsAtMs": 1797206295845,
+      "stage": 0,
+      "ratePerSecond": 1,
+      "energy": 15.364,
+      "resource": 46.092,
+      "sources": [
+       {
+        "receiptId": "growth-award:sample.K-ATTN.understanding-first",
+        "galaxyId": "S-AI-00",
+        "energy": 15.364,
+        "resource": 46.092
+       }
+      ]
+     },
+     {
+      "id": "ledger.3",
+      "type": "conversion",
+      "atMs": 1797206299686,
+      "fromAtMs": 1797206295845,
+      "throughAtMs": 1797206299686,
+      "activityEndsAtMs": 1797206299686,
+      "stage": 0,
+      "ratePerSecond": 1,
+      "energy": 3.841,
+      "resource": 11.523,
+      "sources": [
+       {
+        "receiptId": "growth-award:sample.K-ATTN.understanding-first",
+        "galaxyId": "S-AI-00",
+        "energy": 3.841,
+        "resource": 11.523
+       }
+      ]
+     }
+    ]
+   },
+   "lastAction": {
+    "id": "build.verify",
+    "ok": true,
+    "label": "独立首次核验：100%",
+    "effects": 3
+   },
+   "lastError": null,
+   "comparison": null,
+   "economyComparison": null,
+   "ceremony": null,
+   "recovery": {
+    "open": false,
+    "items": []
+   },
+   "available": [
+    {
+     "id": "build.ai",
+     "label": "选择注意力机制地块",
+     "group": "观测",
+     "enabled": true
+    },
+    {
+     "id": "build.generic",
+     "label": "选择通用折页地块",
+     "group": "观测",
+     "enabled": true
+    },
+    {
+     "id": "build.collect",
+     "label": "收录选中知识",
+     "group": "五阶段",
+     "enabled": true
+    },
+    {
+     "id": "build.recommend",
+     "label": "模拟 AI 推荐建筑等级",
+     "group": "五阶段",
+     "enabled": true
+    },
+    {
+     "id": "build.plan",
+     "label": "手动设为专属地标",
+     "group": "五阶段",
+     "enabled": true
+    },
+    {
+     "id": "build.verify",
+     "label": "独立首次核验：100%",
+     "group": "五阶段",
+     "enabled": true
+    },
+    {
+     "id": "time.20s",
+     "label": "模拟时钟前进 20 秒",
+     "group": "五阶段",
+     "enabled": true
+    },
+    {
+     "id": "build.practice",
+     "label": "合成证据：领域实践核验",
+     "group": "五阶段",
+     "enabled": true
+    },
+    {
+     "id": "build.review",
+     "label": "提交新的独立复习证据",
+     "group": "五阶段",
+     "enabled": true
+    },
+    {
+     "id": "three.offline",
+     "label": "准备三种工程（离线重开）",
+     "group": "离线",
+     "enabled": true
+    },
+    {
+     "id": "time.long",
+     "label": "模拟时钟前进 45 天（观察休眠）",
+     "group": "离线",
+     "enabled": true
+    },
+    {
+     "id": "sleep.prepare",
+     "label": "准备相邻已核验投影",
+     "group": "离线",
+     "enabled": true
+    },
+    {
+     "id": "sleep.batch",
+     "label": "执行部分通过综合核验",
+     "group": "离线",
+     "enabled": true
+    },
+    {
+     "id": "build.shared.practice",
+     "label": "共享项目仅核验机器学习应用",
+     "group": "离线",
+     "enabled": true
+    },
+    {
+     "id": "economy.compare",
+     "label": "比较同量能量的快慢转化",
+     "group": "资源",
+     "enabled": true
+    },
+    {
+     "id": "economy.prepare",
+     "label": "准备合成周贡献",
+     "group": "资源",
+     "enabled": true
+    },
+    {
+     "id": "economy.next-week",
+     "label": "至下周一（校验周结）",
+     "group": "资源",
+     "enabled": true
+    },
+    {
+     "id": "economy.style.buy",
+     "label": "一次兑换晨光样式",
+     "group": "资源",
+     "enabled": true
+    },
+    {
+     "id": "economy.style.ai",
+     "label": "在人工智能星球应用",
+     "group": "资源",
+     "enabled": true
+    },
+    {
+     "id": "economy.style.generic",
+     "label": "在通用样板应用同一样式",
+     "group": "资源",
+     "enabled": true
+    },
+    {
+     "id": "economy.entity.buy",
+     "label": "兑换一件实体观景碑",
+     "group": "资源",
+     "enabled": true
+    },
+    {
+     "id": "economy.entity.move",
+     "label": "免费移动已拥有实体",
+     "group": "资源",
+     "enabled": true
+    },
+    {
+     "id": "economy.entity.duplicate",
+     "label": "尝试重复摆放同一实体",
+     "group": "资源",
+     "enabled": true
+    },
+    {
+     "id": "economy.correct",
+     "label": "确认独立纠错（保留历史建设）",
+     "group": "资源",
+     "enabled": true
+    },
+    {
+     "id": "economy.recover",
+     "label": "提交有效新成果以便恢复阶段",
+     "group": "资源",
+     "enabled": true
+    }
+   ],
+   "journal": [
+    {
+     "id": "a9-1",
+     "label": "收录选中知识",
+     "atMs": 1797206280409
+    },
+    {
+     "id": "a9-2",
+     "label": "独立首次核验：100%",
+     "atMs": 1797206280481
+    }
+   ],
+   "audition": {
+    "mode": "buildings",
+    "scenarioLabel": "独立合成学习工作台",
+    "isolated": true,
+    "realWorkspaceWrites": 0,
+    "warning": null
+   },
+   "metrics": {
+    "revision": 3,
+    "serial": 8,
+    "writes": 3,
+    "atMs": 1797206295845,
+    "offset": -903054945,
+    "persisted": true,
+    "scope": "buildings",
+    "key": "cognisphere.v2r.a9.sandbox.v1.buildings",
+    "synthetic": true,
+    "lastRecoveryAt": null,
+    "receiptCount": 1,
+    "rawBytes": 4489,
+    "offlinePrepared": false
+   }
+  },
+  "presentation": {
+   "activeTab": "plots",
+   "recoveryDismissed": false,
+   "ceremonyId": "",
+   "ceremonyState": "empty",
+   "attemptedPlots": [],
+   "selectedTraceId": null
+  },
+  "scene": {
+   "world": "cognisphere.v2.a9.tidebay.shared-sphere",
+   "terrain": {
+    "rings": 394,
+    "segments": 192,
+    "landTriangles": 150528,
+    "oceanTriangles": 71304
+   },
+   "city": {
+    "name": "P-ML-01/A8/Tidebay",
+    "anchors": {
+     "landmark": [
+      0,
+      0,
+      0
+     ],
+     "matrix": [
+      165,
+      0,
+      -75
+     ],
+     "foldleaf": [
+      100,
+      0,
+      50
+     ],
+     "eastTerrace": [
+      225,
+      0,
+      -75
+     ],
+     "tidalWalk": [
+      -80,
+      0,
+      195.256
+     ],
+     "research": [
+      165,
+      0,
+      -75
+     ],
+     "podium": [
+      0,
+      0,
+      0
+     ],
+     "ring": [
+      0,
+      0,
+      0
+     ]
+    },
+    "seed": 41717,
+    "woodland": 892
+   },
+   "activeCamera": "ai",
+   "camera": {
+    "local": [
+     [
+      252,
+      16,
+      -38
+     ],
+     [
+      225,
+      5,
+      -75
+     ]
+    ],
+    "world": [
+     252.10989,
+     15.09755,
+     -38.01657
+    ],
+    "fov": 48,
+    "stableCanvas": true,
+    "moving": false
+   },
+   "environment": {
+    "version": 1,
+    "planetId": "P-ML-01",
+    "biomeId": "civic-lowland",
+    "phase": 0.733,
+    "hhmm": "17:35",
+    "daySec": 1200,
+    "elapsedSec": 21.55190000000149,
+    "speed": 1,
+    "effectiveRate": 0,
+    "paused": true,
+    "locked": false,
+    "sunDirection": [
+     -0.9943007903969989,
+     0.10184952582695528,
+     0.031505750343828805
+    ],
+    "solarElevation": 0.10202643929661949,
+    "daylight": 0.7145744398599221,
+    "sunIntensity": 0.5138698620127455,
+    "sunColor": [
+     1,
+     0.5832221588109058,
+     0.35426347741056624
+    ],
+    "weather": "clear",
+    "weatherOverride": "clear",
+    "cloudCover": 0.13,
+    "precipitation": 0,
+    "wetness": 0.03,
+    "haze": 0.12,
+    "wind": [
+     3.356086650606891,
+     -0.48735641761112103
+    ],
+    "weatherT": 0,
+    "persistence": "unavailable",
+    "scenicTimeSec": 21.55190000000149,
+    "nightFraction": 0.2854255601400779
+   },
+   "sites": {
+    "ai": {
+     "id": "P-ML-01|E17",
+     "label": "注意力机制 · 东台",
+     "knowledgeId": "K-ATTN",
+     "asset": "ai",
+     "x": 225,
+     "z": -75,
+     "position": [
+      225,
+      0,
+      -75
+     ],
+     "world": [
+      224.99837,
+      -0.78125,
+      -74.99946
+     ]
+    },
+    "generic": {
+     "id": "P-GENERIC-A9|E17",
+     "label": "通用折页馆 · 比较站",
+     "knowledgeId": "K-GENERIC",
+     "asset": "generic",
+     "x": 254,
+     "z": -72,
+     "position": [
+      254,
+      0,
+      -72
+     ],
+     "world": [
+      253.99772,
+      -0.96805,
+      -71.99935
+     ]
+    },
+    "matrix": {
+     "id": "P-ML-01|matrix",
+     "label": "矩阵乘法 · 研究中心",
+     "knowledgeId": "K-MATMUL",
+     "asset": "ai",
+     "x": 165,
+     "z": -75,
+     "position": [
+      165,
+      0,
+      -75
+     ],
+     "world": [
+      164.9993,
+      -0.45625,
+      -74.99968
+     ]
+    },
+    "west": {
+     "id": "P-ML-01|west",
+     "label": "Transformer · 西侧投影",
+     "knowledgeId": "K-TRANSFORMER",
+     "asset": "ai",
+     "x": -294,
+     "z": -59,
+     "position": [
+      -294,
+      0.21975189647390114,
+      -59
+     ],
+     "world": [
+      -293.99839,
+      -1.0291,
+      -58.99968
+     ]
+    },
+    "genericMatrix": {
+     "id": "P-GENERIC-A9|matrix",
+     "label": "矩阵乘法 · 通用投影",
+     "knowledgeId": "K-MATMUL",
+     "asset": "generic",
+     "x": 308,
+     "z": 39,
+     "position": [
+      308,
+      0.3634895213556453,
+      39
+     ],
+     "world": [
+      307.99929,
+      -0.9752,
+      38.99991
+     ]
+    }
+   },
+   "lighting": {
+    "sky": "#6285b3",
+    "horizon": "#c2a49d",
+    "sunIntensity": 0.393394828822698,
+    "hemisphere": 1.227032310732638,
+    "sunDirection": [
+     -0.9943007903969989,
+     0.10184952582695528,
+     0.031505750343828805
+    ],
+    "fogDensity": 0.0002199754064762946,
+    "skyVisibility": 1,
+    "shadowIntensity": 0.320652860204398,
+    "reflectionIntensity": 0.6569787087271595,
+    "gradientVertices": 2967
+   },
+   "render": {
+    "kind": "webgpu",
+    "version": "187",
+    "adapter": {
+     "vendor": "nvidia",
+     "architecture": "blackwell",
+     "device": null,
+     "description": null,
+     "subgroupMinSize": 32,
+     "subgroupMaxSize": 32,
+     "isFallbackAdapter": false
+    },
+    "device": "GPUDevice",
+    "queue": "GPUQueue",
+    "context": "GPUCanvasContext",
+    "actualSize": [
+     2560,
+     1600
+    ],
+    "first": {
+     "calls": 78,
+     "commandBuffers": 78,
+     "swapTexture": {
+      "width": 2560,
+      "height": 1600,
+      "format": "bgra8unorm"
+     }
+    },
+    "frames": 2561,
+    "logDepth": true,
+    "errors": [],
+    "lost": false,
+    "draw": {
+     "renderCalls": 622,
+     "triangles": 784802,
+     "lines": 0,
+     "points": 710,
+     "textureCount": 41,
+     "geometryCount": 475,
+     "programCount": 37,
+     "trackerGpuBytes": 235412286
+    }
+   },
+   "sourceFiles": [
+    {
+     "path": "/docs/v2r/evidence/A7/landmark/north-exchanger.glb",
+     "sha256": "e5e7a15687b260514a6d53451accdf0f7cfe824a636b8bba80d2a17faec0cc34",
+     "bytes": 75604,
+     "meshCount": 1,
+     "primitiveCount": 5,
+     "triangles": 1536,
+     "materials": 5,
+     "embeddedImages": 0,
+     "uvPrimitives": 0,
+     "normalPrimitives": 5,
+     "tangentPrimitives": 0,
+     "normalMappedMaterials": 0,
+     "ormMappedMaterials": 0
+    },
+    {
+     "path": "/docs/v2r/evidence/A5/generic/runtime/matrix-marker.glb",
+     "sha256": "f28d6058346454f9ce572e6e4b6678e5d814edbab5d96381f5f6a7ae6ee1834a",
+     "bytes": 994952,
+     "meshCount": 47,
+     "primitiveCount": 47,
+     "triangles": 13124,
+     "materials": 5,
+     "embeddedImages": 0,
+     "uvPrimitives": 0,
+     "normalPrimitives": 47,
+     "tangentPrimitives": 0,
+     "normalMappedMaterials": 0,
+     "ormMappedMaterials": 0
+    },
+    {
+     "path": "/docs/v2r/evidence/A7/generic/foldleaf.glb",
+     "sha256": "466bae50ec1181317940c2b2c374915fc58d79766d772dd712eaa0bb9c64897c",
+     "bytes": 893888,
+     "meshCount": 17,
+     "primitiveCount": 71,
+     "triangles": 11742,
+     "materials": 14,
+     "embeddedImages": 0,
+     "uvPrimitives": 0,
+     "normalPrimitives": 71,
+     "tangentPrimitives": 0,
+     "normalMappedMaterials": 0,
+     "ormMappedMaterials": 0
+    },
+    {
+     "path": "/docs/v2r/evidence/A7/research/research-center.glb",
+     "sha256": "a110153ae5599bbf2d78f81535cbfabef07b3231054ca67172e27964a9992d7b",
+     "bytes": 4490332,
+     "meshCount": 13,
+     "primitiveCount": 58,
+     "triangles": 82008,
+     "materials": 20,
+     "embeddedImages": 0,
+     "uvPrimitives": 0,
+     "normalPrimitives": 58,
+     "tangentPrimitives": 0,
+     "normalMappedMaterials": 0,
+     "ormMappedMaterials": 0
+    },
+    {
+     "path": "/docs/v2r/evidence/A7/celestial/tidal-walk.glb",
+     "sha256": "9c82df82a6659c825208ed8e7407831f8e7ffaca82533f2c382e6ab1785cd0e4",
+     "bytes": 317180,
+     "meshCount": 288,
+     "primitiveCount": 288,
+     "triangles": 3214,
+     "materials": 14,
+     "embeddedImages": 0,
+     "uvPrimitives": 0,
+     "normalPrimitives": 288,
+     "tangentPrimitives": 0,
+     "normalMappedMaterials": 0,
+     "ormMappedMaterials": 0
+    },
+    {
+     "path": "/docs/v2r/evidence/A7/research/research-center-far.glb",
+     "sha256": "ce42ae8a4a8d034aa04b1bd8ea900b70964805c1f982e27b4c70da4e0e6f5863",
+     "bytes": 241068,
+     "meshCount": 14,
+     "primitiveCount": 41,
+     "triangles": 4144,
+     "materials": 15,
+     "embeddedImages": 0,
+     "uvPrimitives": 0,
+     "normalPrimitives": 41,
+     "tangentPrimitives": 0,
+     "normalMappedMaterials": 0,
+     "ormMappedMaterials": 0
+    },
+    {
+     "path": "/docs/v2r/evidence/A7/generic/foldleaf-far.glb",
+     "sha256": "5ece952af3e20ddbfc3fc4b80dc68fdf6f62ae650905eb26f696a972ec962573",
+     "bytes": 563616,
+     "meshCount": 17,
+     "primitiveCount": 64,
+     "triangles": 7198,
+     "materials": 14,
+     "embeddedImages": 0,
+     "uvPrimitives": 0,
+     "normalPrimitives": 64,
+     "tangentPrimitives": 0,
+     "normalMappedMaterials": 0,
+     "ormMappedMaterials": 0
+    },
+    {
+     "path": "/docs/v2r/evidence/A7/celestial/tidal-walk-far.glb",
+     "sha256": "18d341180161f949afe666146475571d573cd3329e1aef2492ff58bab7959665",
+     "bytes": 193824,
+     "meshCount": 151,
+     "primitiveCount": 151,
+     "triangles": 2102,
+     "materials": 13,
+     "embeddedImages": 0,
+     "uvPrimitives": 0,
+     "normalPrimitives": 151,
+     "tangentPrimitives": 0,
+     "normalMappedMaterials": 0,
+     "ormMappedMaterials": 0
+    },
+    {
+     "path": "/docs/v2r/evidence/A5/generic/runtime/foldleaf-entry.glb",
+     "sha256": "eeb43663b474580341a59b642ce5759cd02bc3e2e87b754c566379de453982a6",
+     "bytes": 6717540,
+     "meshCount": 9,
+     "primitiveCount": 44,
+     "triangles": 35280,
+     "materials": 11,
+     "embeddedImages": 18,
+     "uvPrimitives": 44,
+     "normalPrimitives": 44,
+     "tangentPrimitives": 44,
+     "normalMappedMaterials": 6,
+     "ormMappedMaterials": 6
+    },
+    {
+     "path": "/docs/v2r/evidence/A7/landmark/meridian-court.glb",
+     "sha256": "7799e8c8c430c7f362dd674f333f681bec947cf9b1d57ee611d73f61391483a1",
+     "bytes": 11107456,
+     "meshCount": 62,
+     "primitiveCount": 165,
+     "triangles": 158532,
+     "materials": 27,
+     "embeddedImages": 27,
+     "uvPrimitives": 109,
+     "normalPrimitives": 165,
+     "tangentPrimitives": 109,
+     "normalMappedMaterials": 10,
+     "ormMappedMaterials": 10
+    }
+   ],
+   "generated": [
+    {
+     "id": "generated",
+     "sha256": "0c3299f9cec2c33f45821423cde7f616300c64897429bb9843a80a7fd683f187",
+     "bytes": 885828,
+     "meshCount": 17,
+     "primitiveCount": 71,
+     "triangles": 11630,
+     "materials": 14,
+     "embeddedImages": 0,
+     "uvPrimitives": 0,
+     "normalPrimitives": 71,
+     "tangentPrimitives": 0,
+     "normalMappedMaterials": 0,
+     "ormMappedMaterials": 0
+    }
+   ],
+   "roots": {
+    "terrain": "P-ML-01.physical-globe",
+    "city": "P-ML-01/A8/Tidebay",
+    "neighborhood": "A9.ArchitecturalDistrict",
+    "dynamics": "P-ML-01/civic-motion",
+    "children": 13
+   },
+   "neighborhood": {
+    "removedDistrictParts": 548,
+    "removedE17Parts": 4,
+    "linkedPaths": 59,
+    "localApproachParts": 590,
+    "replacedLots": 59,
+    "types": {
+     "exchange": 8,
+     "cargo": 9,
+     "market": 12,
+     "observatory": 10,
+     "forum": 8,
+     "terrace": 12
+    },
+    "lotLedger": [
+     {
+      "id": "district.workshop.0.0",
+      "type": "exchange",
+      "position": [
+       -252,
+       -216
+      ],
+      "parts": 83,
+      "hasFrontRoad": true,
+      "baseY": 0.22
+     },
+     {
+      "id": "district.workshop.0.1",
+      "type": "cargo",
+      "position": [
+       -252,
+       -168
+      ],
+      "parts": 79,
+      "hasFrontRoad": true,
+      "baseY": 0.22
+     },
+     {
+      "id": "district.workshop.0.2",
+      "type": "market",
+      "position": [
+       -252,
+       -120
+      ],
+      "parts": 149,
+      "hasFrontRoad": true,
+      "baseY": 0.22
+     },
+     {
+      "id": "district.workshop.0.4",
+      "type": "observatory",
+      "position": [
+       -252,
+       -24
+      ],
+      "parts": 76,
+      "hasFrontRoad": true,
+      "baseY": 0.22
+     },
+     {
+      "id": "district.workshop.0.5",
+      "type": "exchange",
+      "position": [
+       -252,
+       24
+      ],
+      "parts": 83,
+      "hasFrontRoad": true,
+      "baseY": 0.22
+     },
+     {
+      "id": "district.harbor.0.6",
+      "type": "market",
+      "position": [
+       -252,
+       72
+      ],
+      "parts": 149,
+      "hasFrontRoad": true,
+      "baseY": 0.22
+     },
+     {
+      "id": "district.harbor.0.7",
+      "type": "cargo",
+      "position": [
+       -252,
+       120
+      ],
+      "parts": 79,
+      "hasFrontRoad": true,
+      "baseY": 0.22
+     },
+     {
+      "id": "district.workshop.1.0",
+      "type": "market",
+      "position": [
+       -196,
+       -216
+      ],
+      "parts": 149,
+      "hasFrontRoad": true,
+      "baseY": 0.22
+     },
+     {
+      "id": "district.workshop.1.1",
+      "type": "exchange",
+      "position": [
+       -196,
+       -168
+      ],
+      "parts": 83,
+      "hasFrontRoad": true,
+      "baseY": 0.22
+     },
+     {
+      "id": "district.workshop.1.2",
+      "type": "observatory",
+      "position": [
+       -196,
+       -120
+      ],
+      "parts": 76,
+      "hasFrontRoad": true,
+      "baseY": 0.22
+     },
+     {
+      "id": "district.workshop.1.3",
+      "type": "exchange",
+      "position": [
+       -196,
+       -72
+      ],
+      "parts": 83,
+      "hasFrontRoad": true,
+      "baseY": 0.22
+     },
+     {
+      "id": "district.workshop.1.5",
+      "type": "market",
+      "position": [
+       -196,
+       24
+      ],
+      "parts": 149,
+      "hasFrontRoad": true,
+      "baseY": 0.22
+     },
+     {
+      "id": "district.harbor.1.6",
+      "type": "forum",
+      "position": [
+       -196,
+       72
+      ],
+      "parts": 101,
+      "hasFrontRoad": true,
+      "baseY": 0.22
+     },
+     {
+      "id": "district.harbor.1.7",
+      "type": "market",
+      "position": [
+       -196,
+       120
+      ],
+      "parts": 149,
+      "hasFrontRoad": true,
+      "baseY": 0.22
+     },
+     {
+      "id": "district.workshop.2.0",
+      "type": "observatory",
+      "position": [
+       -140,
+       -216
+      ],
+      "parts": 76,
+      "hasFrontRoad": true,
+      "baseY": 0.22
+     },
+     {
+      "id": "district.workshop.2.1",
+      "type": "exchange",
+      "position": [
+       -140,
+       -168
+      ],
+      "parts": 83,
+      "hasFrontRoad": true,
+      "baseY": 0.22
+     },
+     {
+      "id": "district.workshop.2.2",
+      "type": "cargo",
+      "position": [
+       -140,
+       -120
+      ],
+      "parts": 79,
+      "hasFrontRoad": true,
+      "baseY": 0.22
+     },
+     {
+      "id": "district.workshop.2.3",
+      "type": "market",
+      "position": [
+       -140,
+       -72
+      ],
+      "parts": 149,
+      "hasFrontRoad": true,
+      "baseY": 0.22
+     },
+     {
+      "id": "district.workshop.2.4",
+      "type": "exchange",
+      "position": [
+       -140,
+       -24
+      ],
+      "parts": 83,
+      "hasFrontRoad": true,
+      "baseY": 0.22
+     },
+     {
+      "id": "district.workshop.2.5",
+      "type": "observatory",
+      "position": [
+       -140,
+       24
+      ],
+      "parts": 76,
+      "hasFrontRoad": true,
+      "baseY": 0.22
+     },
+     {
+      "id": "district.harbor.2.6",
+      "type": "cargo",
+      "position": [
+       -140,
+       72
+      ],
+      "parts": 79,
+      "hasFrontRoad": true,
+      "baseY": 0.22
+     },
+     {
+      "id": "district.harbor.2.7",
+      "type": "market",
+      "position": [
+       -140,
+       120
+      ],
+      "parts": 149,
+      "hasFrontRoad": true,
+      "baseY": 0.22
+     },
+     {
+      "id": "district.workshop.3.0",
+      "type": "cargo",
+      "position": [
+       -84,
+       -216
+      ],
+      "parts": 79,
+      "hasFrontRoad": true,
+      "baseY": 0.22
+     },
+     {
+      "id": "district.workshop.3.2",
+      "type": "exchange",
+      "position": [
+       -84,
+       -120
+      ],
+      "parts": 83,
+      "hasFrontRoad": true,
+      "baseY": 0.22
+     },
+     {
+      "id": "district.workshop.3.5",
+      "type": "cargo",
+      "position": [
+       -84,
+       24
+      ],
+      "parts": 79,
+      "hasFrontRoad": true,
+      "baseY": 0.22
+     },
+     {
+      "id": "district.harbor.3.6",
+      "type": "cargo",
+      "position": [
+       -84,
+       72
+      ],
+      "parts": 79,
+      "hasFrontRoad": true,
+      "baseY": 0.22
+     },
+     {
+      "id": "district.harbor.3.7",
+      "type": "forum",
+      "position": [
+       -84,
+       120
+      ],
+      "parts": 101,
+      "hasFrontRoad": true,
+      "baseY": 0.22
+     },
+     {
+      "id": "district.courtyard.4.0",
+      "type": "observatory",
+      "position": [
+       -28,
+       -216
+      ],
+      "parts": 76,
+      "hasFrontRoad": true,
+      "baseY": 0.22
+     },
+     {
+      "id": "district.courtyard.4.1",
+      "type": "terrace",
+      "position": [
+       -28,
+       -168
+      ],
+      "parts": 145,
+      "hasFrontRoad": true,
+      "baseY": 0.22
+     },
+     {
+      "id": "district.courtyard.4.2",
+      "type": "terrace",
+      "position": [
+       -28,
+       -120
+      ],
+      "parts": 145,
+      "hasFrontRoad": true,
+      "baseY": 0.22
+     },
+     {
+      "id": "district.courtyard.5.0",
+      "type": "terrace",
+      "position": [
+       28,
+       -216
+      ],
+      "parts": 145,
+      "hasFrontRoad": true,
+      "baseY": 0.22
+     },
+     {
+      "id": "district.courtyard.5.1",
+      "type": "forum",
+      "position": [
+       28,
+       -168
+      ],
+      "parts": 101,
+      "hasFrontRoad": true,
+      "baseY": 0.22
+     },
+     {
+      "id": "district.courtyard.5.2",
+      "type": "terrace",
+      "position": [
+       28,
+       -120
+      ],
+      "parts": 145,
+      "hasFrontRoad": true,
+      "baseY": 0.22
+     },
+     {
+      "id": "district.courtyard.6.0",
+      "type": "terrace",
+      "position": [
+       84,
+       -216
+      ],
+      "parts": 145,
+      "hasFrontRoad": true,
+      "baseY": 0.22
+     },
+     {
+      "id": "district.courtyard.6.1",
+      "type": "observatory",
+      "position": [
+       84,
+       -168
+      ],
+      "parts": 76,
+      "hasFrontRoad": true,
+      "baseY": 0.22
+     },
+     {
+      "id": "district.courtyard.6.2",
+      "type": "terrace",
+      "position": [
+       84,
+       -120
+      ],
+      "parts": 145,
+      "hasFrontRoad": true,
+      "baseY": 0.22
+     },
+     {
+      "id": "district.archive.6.3",
+      "type": "observatory",
+      "position": [
+       84,
+       -72
+      ],
+      "parts": 76,
+      "hasFrontRoad": true,
+      "baseY": 0.22
+     },
+     {
+      "id": "district.archive.6.4",
+      "type": "forum",
+      "position": [
+       84,
+       -24
+      ],
+      "parts": 101,
+      "hasFrontRoad": true,
+      "baseY": 0.22
+     },
+     {
+      "id": "district.harbor.6.7",
+      "type": "market",
+      "position": [
+       84,
+       120
+      ],
+      "parts": 149,
+      "hasFrontRoad": true,
+      "baseY": 0.22
+     },
+     {
+      "id": "district.courtyard.7.0",
+      "type": "terrace",
+      "position": [
+       140,
+       -216
+      ],
+      "parts": 145,
+      "hasFrontRoad": true,
+      "baseY": 0.22
+     },
+     {
+      "id": "district.courtyard.7.1",
+      "type": "terrace",
+      "position": [
+       140,
+       -168
+      ],
+      "parts": 145,
+      "hasFrontRoad": true,
+      "baseY": 0.22
+     },
+     {
+      "id": "district.courtyard.7.2",
+      "type": "forum",
+      "position": [
+       140,
+       -120
+      ],
+      "parts": 101,
+      "hasFrontRoad": true,
+      "baseY": 0.22
+     },
+     {
+      "id": "district.archive.7.4",
+      "type": "market",
+      "position": [
+       140,
+       -24
+      ],
+      "parts": 149,
+      "hasFrontRoad": true,
+      "baseY": 0.22
+     },
+     {
+      "id": "district.archive.7.5",
+      "type": "exchange",
+      "position": [
+       140,
+       24
+      ],
+      "parts": 83,
+      "hasFrontRoad": true,
+      "baseY": 0.22
+     },
+     {
+      "id": "district.harbor.7.7",
+      "type": "market",
+      "position": [
+       140,
+       120
+      ],
+      "parts": 149,
+      "hasFrontRoad": true,
+      "baseY": 0.22
+     },
+     {
+      "id": "district.courtyard.8.0",
+      "type": "forum",
+      "position": [
+       196,
+       -216
+      ],
+      "parts": 101,
+      "hasFrontRoad": true,
+      "baseY": 0.22
+     },
+     {
+      "id": "district.courtyard.8.1",
+      "type": "terrace",
+      "position": [
+       196,
+       -168
+      ],
+      "parts": 145,
+      "hasFrontRoad": true,
+      "baseY": 0.22
+     },
+     {
+      "id": "district.courtyard.8.2",
+      "type": "observatory",
+      "position": [
+       196,
+       -120
+      ],
+      "parts": 76,
+      "hasFrontRoad": true,
+      "baseY": 0.22
+     },
+     {
+      "id": "district.archive.8.4",
+      "type": "observatory",
+      "position": [
+       196,
+       -24
+      ],
+      "parts": 76,
+      "hasFrontRoad": true,
+      "baseY": 0.22
+     },
+     {
+      "id": "district.archive.8.5",
+      "type": "forum",
+      "position": [
+       196,
+       24
+      ],
+      "parts": 101,
+      "hasFrontRoad": true,
+      "baseY": 0.22
+     },
+     {
+      "id": "district.harbor.8.6",
+      "type": "cargo",
+      "position": [
+       196,
+       72
+      ],
+      "parts": 79,
+      "hasFrontRoad": true,
+      "baseY": 0.22
+     },
+     {
+      "id": "district.harbor.8.7",
+      "type": "forum",
+      "position": [
+       196,
+       120
+      ],
+      "parts": 101,
+      "hasFrontRoad": true,
+      "baseY": 0.22
+     },
+     {
+      "id": "district.courtyard.9.0",
+      "type": "observatory",
+      "position": [
+       252,
+       -216
+      ],
+      "parts": 76,
+      "hasFrontRoad": true,
+      "baseY": 0.22
+     },
+     {
+      "id": "district.courtyard.9.1",
+      "type": "terrace",
+      "position": [
+       252,
+       -168
+      ],
+      "parts": 145,
+      "hasFrontRoad": true,
+      "baseY": 0.22
+     },
+     {
+      "id": "district.courtyard.9.2",
+      "type": "terrace",
+      "position": [
+       252,
+       -120
+      ],
+      "parts": 145,
+      "hasFrontRoad": true,
+      "baseY": 0.22
+     },
+     {
+      "id": "district.archive.9.4",
+      "type": "terrace",
+      "position": [
+       252,
+       -24
+      ],
+      "parts": 145,
+      "hasFrontRoad": true,
+      "baseY": 0.22
+     },
+     {
+      "id": "district.archive.9.5",
+      "type": "market",
+      "position": [
+       252,
+       24
+      ],
+      "parts": 149,
+      "hasFrontRoad": true,
+      "baseY": 0.22
+     },
+     {
+      "id": "district.harbor.9.6",
+      "type": "market",
+      "position": [
+       252,
+       72
+      ],
+      "parts": 149,
+      "hasFrontRoad": true,
+      "baseY": 0.22
+     },
+     {
+      "id": "district.harbor.9.7",
+      "type": "cargo",
+      "position": [
+       252,
+       120
+      ],
+      "parts": 79,
+      "hasFrontRoad": true,
+      "baseY": 0.22
+     }
+    ],
+    "baseParts": 2362,
+    "smallParts": 4109,
+    "geometryBins": 235,
+    "generic": {
+     "seed": "41",
+     "domain": "潮汐声学",
+     "choices": {
+      "window": 1,
+      "canopy": 2,
+      "interior": 2,
+      "plant": 1,
+      "service": 0,
+      "garden": 0
+     },
+     "purpose": "instrument",
+     "triangles": 11630,
+     "bytes": 885828,
+     "slots": 17,
+     "generated": true
+    },
+    "genericGenerations": 1,
+    "plots": [
+     {
+      "siteId": "P-ML-01|E17",
+      "knowledgeId": "K-ATTN",
+      "template": "ai",
+      "position": [
+       225,
+       -75
+      ],
+      "phase": 3,
+      "phaseName": "established",
+      "visibleLayers": [
+       "natural.landmark-rocks",
+       "survey.waiting-stakes",
+       "attention.footings-and-uprights",
+       "attention.terrace-access-path",
+       "attention.lab-window-and-reading-rail"
+      ],
+      "practiceVisible": false,
+      "dormant": false,
+      "neighborResponse": false,
+      "constructionStatus": "authorized",
+      "constructionProgress": 0.2336111111111111,
+      "visibleScaffold": 3,
+      "modules": true
+     },
+     {
+      "siteId": "P-GENERIC-A9|E17",
+      "knowledgeId": "K-GENERIC",
+      "template": "generic",
+      "position": [
+       254,
+       -72
+      ],
+      "phase": 0,
+      "phaseName": "natural",
+      "visibleLayers": [
+       "natural.landmark-rocks"
+      ],
+      "practiceVisible": false,
+      "dormant": false,
+      "neighborResponse": false,
+      "constructionStatus": "natural",
+      "constructionProgress": 0,
+      "visibleScaffold": 0,
+      "modules": true
+     }
+    ],
+    "learningWrites": 0,
+    "rewards": 0
+   },
+   "civilization": {
+    "schema": 1,
+    "seed": 41717,
+    "scenicTimeSec": 21.55190000000149,
+    "verifiedGrowthStage": 3,
+    "renderedInstances": 101,
+    "samples": [
+     {
+      "id": "resident.0",
+      "role": "resident",
+      "local": [
+       -214.93987500000188,
+       0.2,
+       -98.4
+      ],
+      "detail": "mid"
+     },
+     {
+      "id": "shuttle.0",
+      "role": "shuttle",
+      "local": [
+       -168,
+       0.2,
+       -143.37821999999073
+      ],
+      "detail": "mid"
+     },
+     {
+      "id": "freight.0",
+      "role": "freight",
+      "local": [
+       -131.58684000000537,
+       0.2,
+       48
+      ],
+      "detail": "mid"
+     },
+     {
+      "id": "ferry.0",
+      "role": "ferry",
+      "local": [
+       248.94197146979354,
+       86.05450636881676,
+       59.185266451562136
+      ],
+      "detail": "near"
+     },
+     {
+      "id": "ship.0",
+      "role": "ship",
+      "local": [
+       -6.639934697894603,
+       0.5,
+       285.94821258848754
+      ],
+      "detail": "mid"
+     }
+    ],
+    "construction": [
+     {
+      "plot": "P-ML-01|E17",
+      "project": "P-ML-01|E17|upgrade|1",
+      "local": [
+       230.3647222222222,
+       9.009336603075102,
+       -75
+      ],
+      "progress": 0.2336111111111111
+     }
+    ],
+    "energyPulseX": 0.7751374368315227,
+    "formalEntitiesCreated": 0
+   },
+   "decorations": {
+    "styles": [],
+    "entities": []
+   },
+   "observedProjections": [
+    {
+     "siteId": "P-ML-01|matrix",
+     "waitingStakes": false,
+     "foundation": false,
+     "full": false,
+     "pendingAuditMarker": false,
+     "verifiedFacility": false,
+     "position": [
+      164.9993,
+      -0.45625,
+      -74.99968
+     ]
+    },
+    {
+     "siteId": "P-ML-01|west",
+     "waitingStakes": false,
+     "foundation": false,
+     "full": false,
+     "pendingAuditMarker": false,
+     "verifiedFacility": false,
+     "position": [
+      -293.99839,
+      -1.0291,
+      -58.99968
+     ]
+    },
+    {
+     "siteId": "P-GENERIC-A9|matrix",
+     "waitingStakes": false,
+     "foundation": false,
+     "full": false,
+     "pendingAuditMarker": false,
+     "verifiedFacility": false,
+     "position": [
+      307.99929,
+      -0.9752,
+      38.99991
+     ]
+    }
+   ],
+   "renderFrames": 2561,
+   "transitionSerial": 0,
+   "degraded": false,
+   "fault": null
+  }
+ },
+ "durationMs": 18869,
+ "capturedFrameCount": 50,
+ "previewSHA256": "2b98f69bce5f4250e47dd777c0198db37954a459394551d6b24d6e328df817a6",
+ "bytes": 650546,
+ "phases": [
+  2,
+  3
+ ],
+ "distinctConstructionPoints": 40,
+ "durationPerFrameMs": [
+  362,
+  369,
+  369,
+  419,
+  362,
+  379,
+  372,
+  421,
+  375,
+  373,
+  353,
+  430,
+  371,
+  389,
+  372,
+  399,
+  375,
+  355,
+  376,
+  437,
+  385,
+  355,
+  360,
+  398,
+  390,
+  387,
+  353,
+  408,
+  391,
+  370,
+  353,
+  408,
+  374,
+  388,
+  370,
+  423,
+  363,
+  359,
+  382,
+  406,
+  376,
+  352,
+  348,
+  374,
+  419,
+  392,
+  378,
+  351,
+  432,
+  166
+ ]
+}
