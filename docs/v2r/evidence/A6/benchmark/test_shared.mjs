@@ -1,0 +1,6 @@
+import assert from 'node:assert/strict';import {stats,quantile,qualityDecision,validateRoute,poseAt,orbitPose,descriptors} from './shared.mjs';
+assert.equal(quantile([1,2,3,100],.99),100);
+const st=stats([16,2001,16]);assert.equal(st.worstMs,2001);assert.deepEqual(st.windows.map(w=>w.frames),[1,0]);assert.equal(st.oneSecondWindowMinFPS,0);assert.equal(st.over100ms,1);
+assert.equal(qualityDecision(0,Array(12).fill(40),1100),1);assert.equal(qualityDecision(2,Array(12).fill(40),250),2);assert.equal(qualityDecision(3,Array(12).fill(100),2000),3);assert.equal(qualityDecision(0,[250,...Array(30).fill(16)],1500),0);assert.equal(qualityDecision(0,Array(20).fill(16.66),3500),0);
+const p={id:'x',t:0,eye:[0,2,9],target:[0,0,0],up:[0,1,0],fovY:48,near:.1,far:500}; const q={...p,id:'y',t:3,eye:[0,1,10]};let r=[p,q];assert.doesNotThrow(()=>validateRoute(r));assert.equal(poseAt(r,3).id,'y');assert.equal(poseAt(r,1.5).eye[2],9.5);assert.equal(poseAt([p,{...q,transition:'cut'}],2.9).eye[2],9);assert.throws(()=>validateRoute([p,{...q,t:90}]));assert.ok(Math.abs(orbitPose(p,0,0,0).eye[1]-2)<1e-6);
+const u='/docs/test.glb',h='a'.repeat(64);assert.deepEqual([...descriptors({a:{url:u,sha256:h},b:[{url:u,sha256:h}]})],[[u,h]]);assert.throws(()=>descriptors({url:'https://unrelated/',sha256:h}));console.log('A6 timing/camera/quality/asset invariants pass');

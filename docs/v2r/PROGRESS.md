@@ -10,7 +10,7 @@ G0 美术范围已获批准，尚未放行。A3 参考收集可与 A1 并行，A
 |A3|通过|G0.01 收集六景作品与构件参考图|六景及 V01–V12 原作索引与三专题已独立复核，10 张 UI 原图及门窗目录三页复验；[参考](evidence/A3/references.md) · [报告](evidence/A3/report.md) · [复核](evidence/A3/review.md)。未回收的创作者附件注明代参，第三方仅链接；不代表原创概念或 G0 通过。|
 |A4|通过|G0.02 原创概念与三视图|原创滨海城/地标/通用建筑三份 Blender 母件、同尺度三视与切面、同星系两期成长、九页图册；[交接](evidence/A4/README.md) · [报告](evidence/A4/report.md) · [复核](evidence/A4/review.md)。独立源/像素复核通过，仍是概念，不代表实时或 G0 通过。|
 |A5|通过|G0.03 制作可复现的 Blender 样件|高模、原创 PBR、GLB 独立重导逐字节一致；RTX 与独立 Intel 实测地标 1 m 正斜、研究入口 4.28/4.60 m；1m 精修去折面并恢复实体接缝。[交接](evidence/A5/README.md) · [报告](evidence/A5/report.md) · [复核](evidence/A5/review.md)。未证明整城或 G0 画质/性能。|
-|A6|未开始|G0.04 同场景验证 Web 渲染方案|等待 A5|
+|A6|通过|G0.04 同场景验证 Web 渲染方案|RTX 5070 Chrome 原生 2560×1600，12/12 有效串行实测、同素材雨夜航线，Three r187 WebGPU 优先和明确 WebGL2 兼容；Babylon 首轮着色器回退已排除。仍有47次帧间隔>33.4ms，整城/G0 未通过。[报告](evidence/A6/report.md) · [独立复核](evidence/A6/review.md) · [实机画面对照](evidence/A6/real-render-comparison.jpg)。|
 |A7|未开始|G0.05 组装高精度地标与通用建筑库|等待 A6|
 |A8|未开始|G0.06 打通轨道、云层与滨海山谷|等待 A7|
 |A9|未开始|G0.07 验证动态城市与离线施工|等待 A8|

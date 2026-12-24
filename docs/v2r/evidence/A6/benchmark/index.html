@@ -1,0 +1,9 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>知穹 · 同场景引擎试验</title><link rel="icon" href="data:,"><link rel="stylesheet" href="style.css">
+<main><canvas id="stage" width="2560" height="1600" tabindex="0" aria-label="可环绕的知穹三维雨夜场景"></canvas></main>
+<aside id="console"><small>知穹 / A6 · 真实本地引擎试验</small><h1>雨夜的滨海城</h1><p id="status" role="status">检查离线资源…</p>
+<div class="field"><label>渲染路径 <select id="engine"><option value="three-webgl">Three.js · WebGL 2</option><option value="three-webgpu">Three.js · 原生 WebGPU</option><option value="babylon">Babylon.js · WebGL 2</option></select></label></div>
+<div class="field"><label>机位 <select id="pose"></select></label><button id="reset">复位机位</button></div>
+<div class="field"><label>档位 <select id="mode"><option value="locked">锁定极致</option><option value="adaptive">自动适配</option></select></label><label>节点 <select id="nodes"><option>100</option><option>1000</option><option selected>10000</option></select></label></div>
+<div class="field"><button id="run" disabled>开始航线</button><button id="stop" disabled>停止</button><button id="clean">隐藏面板</button></div>
+<p id="readout">画布 2560 × 1600 · 1 像素比</p><p class="hint">拖动环绕；滚轮拉近；按 H 收展面板。每段航线自动停止，不作长时间压测。</p></aside>
+<script type="module" src="benchmark.js"></script></html>

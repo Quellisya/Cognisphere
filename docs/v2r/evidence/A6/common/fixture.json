@@ -1,0 +1,658 @@
+{
+  "schema": "cognisphere.a6.fixture/1",
+  "title": "潮弧海湾 · 三引擎雨夜共同试验场",
+  "units": "metres",
+  "coordinates": "right-handed +Y up, +X east, -Z north; glTF [x,z,-y] from Blender",
+  "resolution": {
+    "width": 2560,
+    "height": 1600,
+    "dpr": 1,
+    "renderScale": 1
+  },
+  "scene": {
+    "url": "/docs/v2r/evidence/A6/common/arclight-tidebay.glb",
+    "sha256": "2bd5cf670c90b97975d496ec2762ee6192164fe43be400a4706575d644555f6f",
+    "bytes": 5823692,
+    "id": "a6.arclight.tidebay",
+    "buildingCount": 293,
+    "sourceTriangles": 110990,
+    "protectedNodes": [
+      "A6_COAST_TERRAIN",
+      "A6_WATER_SURFACE",
+      "A6_WET_STREETS",
+      "A6_QUAY_AND_PIERS",
+      "A6_BEACON_HOUSINGS",
+      "A6_STRUCTURE_WEST",
+      "A6_STRUCTURE_NORTH",
+      "A6_STRUCTURE_EAST",
+      "A6_STRUCTURE_WATERFRONT",
+      "A6_RIDGE_CEDARS",
+      "A6_FOLDLEAF_SHELL"
+    ]
+  },
+  "assets": [
+    {
+      "url": "/docs/v2r/evidence/A5/landmark/landmark-junction.glb",
+      "sha256": "9ef4b25d42c9d16a037ae932186da6c0ccb2c5b0d172551aeb464862056b8ea3",
+      "bytes": 10112236,
+      "id": "landmark.ai.core.ring-bay",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "sourceTriangles": 139608
+    },
+    {
+      "url": "/docs/v2r/evidence/A5/generic/runtime/foldleaf-entry.glb",
+      "sha256": "eeb43663b474580341a59b642ce5759cd02bc3e2e87b754c566379de453982a6",
+      "bytes": 6717540,
+      "id": "generic.foldleaf.library.entry",
+      "position": [
+        100,
+        0.91,
+        57.18
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "sourceTriangles": 35280
+    },
+    {
+      "url": "/docs/v2r/evidence/A5/generic/runtime/matrix-marker.glb",
+      "sha256": "f28d6058346454f9ce572e6e4b6678e5d814edbab5d96381f5f6a7ae6ee1834a",
+      "bytes": 994952,
+      "id": "matrix-research.identity",
+      "position": [
+        101.12,
+        3.82,
+        57.294
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "sourceTriangles": 13124
+    }
+  ],
+  "probe": {
+    "url": "/docs/v2r/evidence/A6/common/probe-f32le.bin",
+    "sha256": "3a7fb71601b0e9d3e83a96806204ed1ce961229f6c86a6acec68938213307edf",
+    "bytes": 160000,
+    "count": 10000,
+    "counts": [
+      100,
+      1000,
+      10000
+    ],
+    "strideFloats": 4,
+    "littleEndian": true,
+    "format": "float32-le x, y, z, radius",
+    "triangleCountPerProbe": 8,
+    "material": {
+      "colorLinear": [
+        0.16,
+        0.36,
+        0.4
+      ],
+      "emissiveLinear": [
+        0.018,
+        0.043,
+        0.051
+      ],
+      "metalness": 0.22,
+      "roughness": 0.48
+    }
+  },
+  "weather": {
+    "id": "rainy-night",
+    "seed": 620118,
+    "skyLinear": [
+      0.026,
+      0.042,
+      0.074
+    ],
+    "fog": {
+      "colorLinear": [
+        0.035,
+        0.064,
+        0.096
+      ],
+      "near": 44,
+      "far": 830
+    },
+    "rain": {
+      "seed": 620118,
+      "maxCount": 2048,
+      "colorLinear": [
+        0.56,
+        0.73,
+        0.91
+      ],
+      "opacity": 0.31
+    },
+    "water": "A6_WATER_SURFACE geometry and normal map, common environment specular; no SSR"
+  },
+  "environment": {
+    "kind": "direction-dependent cube reflection",
+    "faces": [
+      {
+        "url": "/docs/v2r/evidence/A6/common/reflection/px.png",
+        "sha256": "daa868da6c20e1adf46a9121eb03a01eb389b7fb5a8f232aa045ddeccdc40ebc",
+        "bytes": 6314,
+        "axis": "px"
+      },
+      {
+        "url": "/docs/v2r/evidence/A6/common/reflection/nx.png",
+        "sha256": "daa868da6c20e1adf46a9121eb03a01eb389b7fb5a8f232aa045ddeccdc40ebc",
+        "bytes": 6314,
+        "axis": "nx"
+      },
+      {
+        "url": "/docs/v2r/evidence/A6/common/reflection/py.png",
+        "sha256": "b821d07d950903837548f44ae619a73212ef4e528085299d19df4888ff540040",
+        "bytes": 2093,
+        "axis": "py"
+      },
+      {
+        "url": "/docs/v2r/evidence/A6/common/reflection/ny.png",
+        "sha256": "14f83fccab6aa82a1db6dfcfc85a0a759d4dbe89fcee62314ed4abc98a4f82b4",
+        "bytes": 271,
+        "axis": "ny"
+      },
+      {
+        "url": "/docs/v2r/evidence/A6/common/reflection/pz.png",
+        "sha256": "daa868da6c20e1adf46a9121eb03a01eb389b7fb5a8f232aa045ddeccdc40ebc",
+        "bytes": 6314,
+        "axis": "pz"
+      },
+      {
+        "url": "/docs/v2r/evidence/A6/common/reflection/nz.png",
+        "sha256": "daa868da6c20e1adf46a9121eb03a01eb389b7fb5a8f232aa045ddeccdc40ebc",
+        "bytes": 6314,
+        "axis": "nz"
+      }
+    ],
+    "intensity": 0.74,
+    "reflectionSize": 128,
+    "colorSpace": "sRGB",
+    "toneMapping": "none",
+    "exposureEV": 0
+  },
+  "lights": {
+    "directional": {
+      "id": "moon",
+      "toLight": [
+        -5,
+        9,
+        7
+      ],
+      "colorLinear": [
+        0.56,
+        0.72,
+        1
+      ],
+      "intensity": 1.22
+    },
+    "hemisphere": {
+      "skyLinear": [
+        0.31,
+        0.46,
+        0.66
+      ],
+      "groundLinear": [
+        0.135,
+        0.115,
+        0.095
+      ],
+      "intensity": 0.62
+    },
+    "points": [
+      {
+        "id": "entrance-warm",
+        "position": [
+          98.55,
+          5.35,
+          59.05
+        ],
+        "colorLinear": [
+          1,
+          0.54,
+          0.26
+        ],
+        "range": 14,
+        "intensity": 72,
+        "tier": "subject"
+      },
+      {
+        "id": "entrance-window",
+        "position": [
+          107.15,
+          4.95,
+          58.52
+        ],
+        "colorLinear": [
+          0.42,
+          0.69,
+          1
+        ],
+        "range": 16,
+        "intensity": 72,
+        "tier": "subject"
+      },
+      {
+        "id": "landmark-e1",
+        "position": [
+          33.1,
+          18.5,
+          8.8
+        ],
+        "colorLinear": [
+          0.73,
+          0.87,
+          1
+        ],
+        "range": 15,
+        "intensity": 72,
+        "tier": "subject"
+      },
+      {
+        "id": "landmark-lower-ring",
+        "position": [
+          1,
+          25,
+          16
+        ],
+        "colorLinear": [
+          1,
+          0.53,
+          0.27
+        ],
+        "range": 39,
+        "intensity": 529,
+        "tier": "subject"
+      },
+      {
+        "id": "quay-approach",
+        "position": [
+          -12,
+          4.25,
+          165.0
+        ],
+        "colorLinear": [
+          1,
+          0.56,
+          0.31
+        ],
+        "range": 31,
+        "intensity": 360,
+        "tier": "subject"
+      },
+      {
+        "id": "quay-west",
+        "position": [
+          -103,
+          4.8,
+          198
+        ],
+        "colorLinear": [
+          1,
+          0.5,
+          0.24
+        ],
+        "range": 35,
+        "intensity": 450,
+        "tier": "peripheral"
+      },
+      {
+        "id": "quay-east",
+        "position": [
+          143,
+          4.8,
+          198
+        ],
+        "colorLinear": [
+          1,
+          0.56,
+          0.32
+        ],
+        "range": 34,
+        "intensity": 460,
+        "tier": "peripheral"
+      },
+      {
+        "id": "branch-east",
+        "position": [
+          158,
+          6.8,
+          116
+        ],
+        "colorLinear": [
+          0.36,
+          0.69,
+          1
+        ],
+        "range": 35,
+        "intensity": 408,
+        "tier": "peripheral"
+      },
+      {
+        "id": "future-terminal",
+        "position": [
+          224,
+          5.65,
+          -70
+        ],
+        "colorLinear": [
+          0.43,
+          0.75,
+          1
+        ],
+        "range": 30,
+        "intensity": 340,
+        "tier": "peripheral"
+      },
+      {
+        "id": "quay-south",
+        "position": [
+          52,
+          4.6,
+          175
+        ],
+        "colorLinear": [
+          0.66,
+          0.82,
+          1
+        ],
+        "range": 30,
+        "intensity": 315,
+        "tier": "peripheral"
+      },
+      {
+        "id": "plaza-east",
+        "position": [
+          78,
+          9.6,
+          61
+        ],
+        "colorLinear": [
+          1,
+          0.59,
+          0.32
+        ],
+        "range": 39,
+        "intensity": 470,
+        "tier": "peripheral"
+      },
+      {
+        "id": "plaza-west",
+        "position": [
+          -75,
+          10.4,
+          45
+        ],
+        "colorLinear": [
+          1,
+          0.58,
+          0.28
+        ],
+        "range": 45,
+        "intensity": 530,
+        "tier": "peripheral"
+      }
+    ]
+  },
+  "shadow": {
+    "directional": {
+      "center": [
+        43,
+        10,
+        42
+      ],
+      "extent": 152,
+      "lightDistance": 260,
+      "near": 20,
+      "far": 550,
+      "bias": -0.00035,
+      "normalBias": 0.04
+    }
+  },
+  "quality": {
+    "fixedGeometry": true,
+    "fixedInternalResolution": true,
+    "levels": [
+      {
+        "level": 0,
+        "rainCount": 2048,
+        "shadowMapSize": 2048,
+        "pointLightCount": 12,
+        "reflectionSize": 128,
+        "farSetCount": 4,
+        "drop": "none"
+      },
+      {
+        "level": 1,
+        "rainCount": 1024,
+        "shadowMapSize": 2048,
+        "pointLightCount": 12,
+        "reflectionSize": 128,
+        "farSetCount": 4,
+        "drop": "rain only"
+      },
+      {
+        "level": 2,
+        "rainCount": 1024,
+        "shadowMapSize": 1024,
+        "pointLightCount": 12,
+        "reflectionSize": 128,
+        "farSetCount": 4,
+        "drop": "directional shadow resolution after rain"
+      },
+      {
+        "level": 3,
+        "rainCount": 1024,
+        "shadowMapSize": 1024,
+        "pointLightCount": 5,
+        "reflectionSize": 128,
+        "farSetCount": 4,
+        "drop": "peripheral point lights after rain and shadow"
+      }
+    ]
+  },
+  "route": [
+    {
+      "id": "coast",
+      "label": "01 滨海山谷 · 雨夜总览",
+      "t": 0,
+      "eye": [
+        -213,
+        114,
+        360
+      ],
+      "target": [
+        10,
+        30,
+        -10
+      ],
+      "up": [
+        0,
+        1,
+        0
+      ],
+      "fovY": 44,
+      "near": 0.1,
+      "far": 2200
+    },
+    {
+      "id": "quay",
+      "label": "02 海堤与积水街面 · 航向街区",
+      "t": 3.6,
+      "eye": [
+        -52,
+        46,
+        178
+      ],
+      "target": [
+        12,
+        27,
+        -32
+      ],
+      "up": [
+        0,
+        1,
+        0
+      ],
+      "fovY": 51,
+      "near": 0.1,
+      "far": 2200
+    },
+    {
+      "id": "dense",
+      "label": "03 密集滨海街区 · 核心受力场景",
+      "t": 7.6,
+      "eye": [
+        126,
+        54,
+        120
+      ],
+      "target": [
+        93,
+        11,
+        20
+      ],
+      "up": [
+        0,
+        1,
+        0
+      ],
+      "fovY": 62,
+      "near": 0.1,
+      "far": 2200
+    },
+    {
+      "id": "e1-1m",
+      "label": "04 地标轴盖 · A5 原始 1 米",
+      "t": 10.9,
+      "eye": [
+        30.4550915,
+        16.3863449,
+        5.4759998
+      ],
+      "target": [
+        30.4550915,
+        16.3863449,
+        4.4759998
+      ],
+      "up": [
+        0.0,
+        0.9999999,
+        -0.0
+      ],
+      "fovY": 51.0,
+      "near": 0.035,
+      "far": 600,
+      "transition": "cut",
+      "hold": true,
+      "inspection": {
+        "assetId": "landmark.ai.core.ring-bay",
+        "sourcePose": "v08-front",
+        "sourceSurfaceDistanceM": 1.0,
+        "expectedRuntimeNode": "LM.RT.E1.Front.Index"
+      }
+    },
+    {
+      "id": "foldleaf-front",
+      "label": "05 折页馆入口 · 雨夜正面",
+      "t": 12.8,
+      "eye": [
+        99.35,
+        3.03,
+        61.38
+      ],
+      "target": [
+        100.0,
+        3.05,
+        57.08
+      ],
+      "up": [
+        -0.0006873831152915955,
+        0.9999895095825195,
+        0.004547251388430595
+      ],
+      "fovY": 44.4433546936895,
+      "near": 0.06,
+      "far": 125,
+      "transition": "cut",
+      "inspection": {
+        "assetId": "generic.foldleaf.library.entry",
+        "sourcePose": "CAM_front",
+        "sourceSurfaceDistanceM": 4.27292
+      }
+    },
+    {
+      "id": "foldleaf-oblique",
+      "label": "06 折页馆入口 · 同一门窗斜侧",
+      "t": 16.5,
+      "eye": [
+        105.05,
+        3.49,
+        61.63
+      ],
+      "target": [
+        107.02,
+        3.54,
+        57.41
+      ],
+      "up": [
+        -0.0045412033796310425,
+        0.999942421913147,
+        0.009727783501148224
+      ],
+      "fovY": 44.4433546936895,
+      "near": 0.06,
+      "far": 125,
+      "transition": "smooth",
+      "inspection": {
+        "assetId": "generic.foldleaf.library.entry",
+        "sourcePose": "CAM_oblique",
+        "sourceSurfaceDistanceM": 4.60307
+      }
+    }
+  ],
+  "provenance": {
+    "a5Commit": "6929414261bf1a97e1eb3319489970c2215ee7f9",
+    "a4Source": "docs/v2r/evidence/A4/city/city_layout.py",
+    "a4SourceSHA256": "471a078766b3bc2c3b33f0c22ba76293a7d93fe214ed9f55c5ff0e36b1885a5f",
+    "entryContractSHA256": "a9f09a0339dc85149e3296f6320374338517f00d7bc6af826657338e243e9f01",
+    "landmarkCameraSHA256": "f9c7ab4b90bb84c4177b6d634677b1c2fde06baddaa31bc11d2a26a1285b4e60",
+    "matrixPresetSHA256": "603806257670fe7e77d9d099bd0c933670e3de52112b75a7e57975ac37b9f513",
+    "layoutSHA256": "04404660215b18fcfddee7b07cb86237f0bb77513b16cd0ee23fdfcc373c2327",
+    "rainSourceSHA256": "ddec1be1505b2939929cbe83665ad3f01e2afc128905483e80532e335d3a8e8c"
+  }
+}

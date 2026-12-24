@@ -1,0 +1,1396 @@
+{
+ "start": "2026-12-24T09:43:10.331772+00:00",
+ "engine": "babylon",
+ "nodes": 100,
+ "mode": "locked",
+ "host": "Windows 11",
+ "hardware": [
+  {
+   "name": "NVIDIA GeForce RTX 5070 Laptop GPU",
+   "tempC": 64,
+   "utilPct": 0,
+   "at": "2026-12-24T09:43:10.400393+00:00"
+  },
+  {
+   "name": "NVIDIA GeForce RTX 5070 Laptop GPU",
+   "tempC": 64,
+   "utilPct": 0,
+   "at": "2026-12-24T09:43:12.985597+00:00"
+  },
+  {
+   "name": "NVIDIA GeForce RTX 5070 Laptop GPU",
+   "tempC": 63,
+   "utilPct": 0,
+   "at": "2026-12-24T09:43:16.063394+00:00"
+  },
+  {
+   "name": "NVIDIA GeForce RTX 5070 Laptop GPU",
+   "tempC": 72,
+   "utilPct": 42,
+   "at": "2026-12-24T09:43:20.886738+00:00"
+  },
+  {
+   "name": "NVIDIA GeForce RTX 5070 Laptop GPU",
+   "tempC": 75,
+   "utilPct": 63,
+   "at": "2026-12-24T09:43:24.065717+00:00"
+  },
+  {
+   "name": "NVIDIA GeForce RTX 5070 Laptop GPU",
+   "tempC": 73,
+   "utilPct": 39,
+   "at": "2026-12-24T09:43:27.133085+00:00"
+  },
+  {
+   "name": "NVIDIA GeForce RTX 5070 Laptop GPU",
+   "tempC": 78,
+   "utilPct": 89,
+   "at": "2026-12-24T09:43:30.192232+00:00"
+  },
+  {
+   "name": "NVIDIA GeForce RTX 5070 Laptop GPU",
+   "tempC": 74,
+   "utilPct": 44,
+   "at": "2026-12-24T09:43:33.309535+00:00"
+  },
+  {
+   "name": "NVIDIA GeForce RTX 5070 Laptop GPU",
+   "tempC": 68,
+   "utilPct": 0,
+   "at": "2026-12-24T09:43:36.517974+00:00"
+  }
+ ],
+ "passed": true,
+ "notes": "Headless hardware Chrome; requestAnimationFrame cadence is not physical presentation or GPU time.",
+ "chrome": "Chrome/159.0.8154.108",
+ "cdpGPU": {
+  "devices": [
+   {
+    "deviceString": "NVIDIA GeForce RTX 5070 Laptop GPU",
+    "vendorId": 4318,
+    "deviceId": 11608,
+    "driverVersion": "32.0.15.9621"
+   },
+   {
+    "deviceString": "Intel(R) UHD Graphics",
+    "vendorId": 32902,
+    "deviceId": 42891,
+    "driverVersion": "32.0.101.6651"
+   },
+   {
+    "deviceString": "Intel(R) UHD Graphics",
+    "vendorId": 32902,
+    "deviceId": 42891,
+    "driverVersion": "32.0.101.6651"
+   },
+   {
+    "deviceString": "Intel(R) UHD Graphics",
+    "vendorId": 32902,
+    "deviceId": 42891,
+    "driverVersion": "32.0.101.6651"
+   },
+   {
+    "deviceString": "Microsoft Basic Render Driver",
+    "vendorId": 5140,
+    "deviceId": 140,
+    "driverVersion": "10.0.26100.10248"
+   }
+  ],
+  "webgl": "enabled"
+ },
+ "setup": {
+  "navigationTimeOrigin": 1798105390810.4,
+  "fixtureFetchMs": 21.8,
+  "fixtureSHA256": "5cbc6891c3474b7d4210ab6ac15e2eaafd899a4a706c9501cf8fad9c92834479",
+  "importMs": 101.1,
+  "assetsMs": 139.4,
+  "resources": [
+   {
+    "url": "/docs/v2r/evidence/A6/common/arclight-tidebay.glb",
+    "sha256": "2bd5cf670c90b97975d496ec2762ee6192164fe43be400a4706575d644555f6f",
+    "bytes": 5823692,
+    "fetchMs": 30.7,
+    "digestMs": 5.7
+   },
+   {
+    "url": "/docs/v2r/evidence/A5/landmark/landmark-junction.glb",
+    "sha256": "9ef4b25d42c9d16a037ae932186da6c0ccb2c5b0d172551aeb464862056b8ea3",
+    "bytes": 10112236,
+    "fetchMs": 23.6,
+    "digestMs": 7.3
+   },
+   {
+    "url": "/docs/v2r/evidence/A5/generic/runtime/foldleaf-entry.glb",
+    "sha256": "eeb43663b474580341a59b642ce5759cd02bc3e2e87b754c566379de453982a6",
+    "bytes": 6717540,
+    "fetchMs": 22.5,
+    "digestMs": 6.3
+   },
+   {
+    "url": "/docs/v2r/evidence/A5/generic/runtime/matrix-marker.glb",
+    "sha256": "f28d6058346454f9ce572e6e4b6678e5d814edbab5d96381f5f6a7ae6ee1834a",
+    "bytes": 994952,
+    "fetchMs": 8.6,
+    "digestMs": 0.9
+   },
+   {
+    "url": "/docs/v2r/evidence/A6/common/probe-f32le.bin",
+    "sha256": "3a7fb71601b0e9d3e83a96806204ed1ce961229f6c86a6acec68938213307edf",
+    "bytes": 160000,
+    "fetchMs": 4.3,
+    "digestMs": 0.2
+   },
+   {
+    "url": "/docs/v2r/evidence/A6/common/reflection/px.png",
+    "sha256": "daa868da6c20e1adf46a9121eb03a01eb389b7fb5a8f232aa045ddeccdc40ebc",
+    "bytes": 6314,
+    "fetchMs": 9.9,
+    "digestMs": 0.1
+   },
+   {
+    "url": "/docs/v2r/evidence/A6/common/reflection/nx.png",
+    "sha256": "daa868da6c20e1adf46a9121eb03a01eb389b7fb5a8f232aa045ddeccdc40ebc",
+    "bytes": 6314,
+    "fetchMs": 4.1,
+    "digestMs": 0
+   },
+   {
+    "url": "/docs/v2r/evidence/A6/common/reflection/py.png",
+    "sha256": "b821d07d950903837548f44ae619a73212ef4e528085299d19df4888ff540040",
+    "bytes": 2093,
+    "fetchMs": 3.9,
+    "digestMs": 0.1
+   },
+   {
+    "url": "/docs/v2r/evidence/A6/common/reflection/ny.png",
+    "sha256": "14f83fccab6aa82a1db6dfcfc85a0a759d4dbe89fcee62314ed4abc98a4f82b4",
+    "bytes": 271,
+    "fetchMs": 3.8,
+    "digestMs": 0.1
+   },
+   {
+    "url": "/docs/v2r/evidence/A6/common/reflection/pz.png",
+    "sha256": "daa868da6c20e1adf46a9121eb03a01eb389b7fb5a8f232aa045ddeccdc40ebc",
+    "bytes": 6314,
+    "fetchMs": 3.7,
+    "digestMs": 0.1
+   },
+   {
+    "url": "/docs/v2r/evidence/A6/common/reflection/nz.png",
+    "sha256": "daa868da6c20e1adf46a9121eb03a01eb389b7fb5a8f232aa045ddeccdc40ebc",
+    "bytes": 6314,
+    "fetchMs": 3.4,
+    "digestMs": 0.1
+   }
+  ],
+  "configuredMode": "locked",
+  "adapterMs": 7361.9,
+  "firstReadyFrameMs": 73.2,
+  "navigationToFirstReadyMs": 7724.3,
+  "actual": {
+   "backend": "webgl2",
+   "version": "Babylon.js 9.40.0",
+   "rendererString": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Laptop GPU (0x00002D58) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+   "apiVersion": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+   "glsl": "WebGL GLSL ES 3.00 (OpenGL ES GLSL ES 3.0 Chromium)",
+   "hardwareInfoExposed": true,
+   "actualMSAA": false,
+   "defaultFramebufferSamples": 0,
+   "lightUniformBinding": "native individual WebGL2 uniforms",
+   "usesUniformBuffers": false,
+   "vertexUniformBlockLimit": 12,
+   "fragmentUniformBlockLimit": 12,
+   "width": 2560,
+   "height": 1600,
+   "requestedWidth": 2560,
+   "requestedHeight": 1600,
+   "pixelRatio": 1,
+   "rightHanded": true,
+   "assets": [
+    {
+     "id": "a6.arclight.tidebay",
+     "url": "/docs/v2r/evidence/A6/common/arclight-tidebay.glb",
+     "sha256": "2bd5cf670c90b97975d496ec2762ee6192164fe43be400a4706575d644555f6f",
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ],
+     "gltf": {
+      "nodes": 17,
+      "meshes": 17,
+      "materials": 18,
+      "embeddedImages": 4,
+      "bytes": 5823692,
+      "extensions": []
+     },
+     "shadowParts": {
+      "both": 46,
+      "receive": 3,
+      "cast": 0,
+      "none": 3
+     },
+     "meshes": 52,
+     "geometryCount": 52,
+     "materialCount": 15,
+     "textureCount": 5,
+     "sourceTriangles": 110990,
+     "bounds": {
+      "min": [
+       -1250,
+       -36,
+       -1056
+      ],
+      "max": [
+       1250,
+       356.93332,
+       1300
+      ]
+     }
+    },
+    {
+     "id": "landmark.ai.core.ring-bay",
+     "url": "/docs/v2r/evidence/A5/landmark/landmark-junction.glb",
+     "sha256": "9ef4b25d42c9d16a037ae932186da6c0ccb2c5b0d172551aeb464862056b8ea3",
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ],
+     "gltf": {
+      "nodes": 70,
+      "meshes": 44,
+      "materials": 14,
+      "embeddedImages": 27,
+      "bytes": 10112236,
+      "extensions": [
+       "KHR_materials_transmission",
+       "KHR_materials_ior"
+      ]
+     },
+     "shadowParts": {
+      "both": 98,
+      "receive": 11,
+      "cast": 0,
+      "none": 0
+     },
+     "meshes": 109,
+     "geometryCount": 109,
+     "materialCount": 14,
+     "textureCount": 40,
+     "sourceTriangles": 139608,
+     "bounds": {
+      "min": [
+       -60,
+       0,
+       -60
+      ],
+      "max": [
+       60,
+       103,
+       60
+      ]
+     }
+    },
+    {
+     "id": "generic.foldleaf.library.entry",
+     "url": "/docs/v2r/evidence/A5/generic/runtime/foldleaf-entry.glb",
+     "sha256": "eeb43663b474580341a59b642ce5759cd02bc3e2e87b754c566379de453982a6",
+     "position": [
+      100,
+      0.91,
+      57.18
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ],
+     "gltf": {
+      "nodes": 27,
+      "meshes": 9,
+      "materials": 11,
+      "embeddedImages": 18,
+      "bytes": 6717540,
+      "extensions": [
+       "KHR_materials_transmission",
+       "KHR_materials_ior"
+      ]
+     },
+     "shadowParts": {
+      "both": 38,
+      "receive": 6,
+      "cast": 0,
+      "none": 0
+     },
+     "meshes": 44,
+     "geometryCount": 44,
+     "materialCount": 11,
+     "textureCount": 24,
+     "sourceTriangles": 35280,
+     "bounds": {
+      "min": [
+       95.71,
+       0.765,
+       55.785
+      ],
+      "max": [
+       110.71,
+       7.175,
+       58.6
+      ]
+     }
+    },
+    {
+     "id": "matrix-research.identity",
+     "url": "/docs/v2r/evidence/A5/generic/runtime/matrix-marker.glb",
+     "sha256": "f28d6058346454f9ce572e6e4b6678e5d814edbab5d96381f5f6a7ae6ee1834a",
+     "position": [
+      101.12,
+      3.82,
+      57.294
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ],
+     "gltf": {
+      "nodes": 48,
+      "meshes": 47,
+      "materials": 5,
+      "embeddedImages": 0,
+      "bytes": 994952,
+      "extensions": []
+     },
+     "shadowParts": {
+      "both": 47,
+      "receive": 0,
+      "cast": 0,
+      "none": 0
+     },
+     "meshes": 47,
+     "geometryCount": 47,
+     "materialCount": 5,
+     "textureCount": 0,
+     "sourceTriangles": 13124,
+     "bounds": {
+      "min": [
+       100.64,
+       3.6005,
+       57.254
+      ],
+      "max": [
+       101.6,
+       4.0155,
+       57.375
+      ]
+     }
+    }
+   ],
+   "assetDecodeTimings": [
+    {
+     "id": "a6.arclight.tidebay",
+     "decodeMs": 33.7
+    },
+    {
+     "id": "landmark.ai.core.ring-bay",
+     "decodeMs": 121.1
+    },
+    {
+     "id": "generic.foldleaf.library.entry",
+     "decodeMs": 68.9
+    },
+    {
+     "id": "matrix-research.identity",
+     "decodeMs": 3.5
+    }
+   ],
+   "meshCount": 254,
+   "sourceGeometries": 252,
+   "materialCount": 47,
+   "originalTextureObjects": 69,
+   "nodeCount": 100,
+   "qualityLevel": 0,
+   "timeSec": 0,
+   "lastPoseId": "coast",
+   "frameCount": 1,
+   "submitCount": 1,
+   "renderCalls": 730,
+   "activeIndices": 2526794,
+   "activeMeshes": 258,
+   "probeGeometryActive": true,
+   "counterScope": "Babylon drawCallsCounter and main-scene active mesh/index counters; active indices are not total shadow/cube/draw triangles; probes are one native thin-instance batch.",
+   "lastSubmitCpuMs": 71.80000000074506,
+   "timings": {
+    "mode": "locked",
+    "contextMs": 181.89999999850988,
+    "reflectionReadyMs": 331,
+    "sceneReadyMs": 572.1999999992549,
+    "pipelineReadyMs": 7361.5,
+    "firstDrawSubmitMs": 71.80000000074506,
+    "firstRequestedFenceMs": 0
+   },
+   "formats": {
+    "scene": "embedded GLB 2.0, official Babylon glTF plugin",
+    "probe": "frozen little-endian prefix / thin instances",
+    "weatherSeed": 620118,
+    "cubeAxes": [
+     "px",
+     "nx",
+     "py",
+     "ny",
+     "pz",
+     "nz"
+    ]
+   },
+   "actualSettings": {
+    "sunDirection": [
+     -0.40161,
+     0.7229,
+     0.56225
+    ],
+    "sunIntensity": 1.22,
+    "skyIntensity": 0.62,
+    "pointLightCount": 12,
+    "shadowMapSize": 2048,
+    "shadowKernel": "native PCF medium (3×3 taps); native BRDF/shadow implementation differs by engine",
+    "shadowBias": 0.00035,
+    "shadowNormalBiasM": 0.04,
+    "reflectionSize": 128,
+    "environmentIntensity": 0.74,
+    "rainCount": 2048,
+    "farSetCount": 4,
+    "colorOut": "Babylon native sRGB output",
+    "tone": "None",
+    "exposureEV": 0
+   },
+   "protection": {
+    "fullGeometryIdentityAndCountsUnchanged": true,
+    "sourceDigests": [
+     "2bd5cf670c90b97975d496ec2762ee6192164fe43be400a4706575d644555f6f",
+     "9ef4b25d42c9d16a037ae932186da6c0ccb2c5b0d172551aeb464862056b8ea3",
+     "eeb43663b474580341a59b642ce5759cd02bc3e2e87b754c566379de453982a6",
+     "f28d6058346454f9ce572e6e4b6678e5d814edbab5d96381f5f6a7ae6ee1834a"
+    ],
+    "allFourFarSets": 4,
+    "terrainAndNearMaterialsNotSwapped": true,
+    "waterMesh": "A6_WATER_SURFACE",
+    "sourceMeshPrimitives": 252,
+    "probePrefix": 100,
+    "probeTriangleCount": 800,
+    "reflectionFaces128": true,
+    "renderScaleUnchanged": true
+   }
+  }
+ },
+ "initial": {
+  "backend": "webgl2",
+  "version": "Babylon.js 9.40.0",
+  "rendererString": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Laptop GPU (0x00002D58) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "apiVersion": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+  "glsl": "WebGL GLSL ES 3.00 (OpenGL ES GLSL ES 3.0 Chromium)",
+  "hardwareInfoExposed": true,
+  "actualMSAA": false,
+  "defaultFramebufferSamples": 0,
+  "lightUniformBinding": "native individual WebGL2 uniforms",
+  "usesUniformBuffers": false,
+  "vertexUniformBlockLimit": 12,
+  "fragmentUniformBlockLimit": 12,
+  "width": 2560,
+  "height": 1600,
+  "requestedWidth": 2560,
+  "requestedHeight": 1600,
+  "pixelRatio": 1,
+  "rightHanded": true,
+  "assets": [
+   {
+    "id": "a6.arclight.tidebay",
+    "url": "/docs/v2r/evidence/A6/common/arclight-tidebay.glb",
+    "sha256": "2bd5cf670c90b97975d496ec2762ee6192164fe43be400a4706575d644555f6f",
+    "position": [
+     0,
+     0,
+     0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1,
+     1,
+     1
+    ],
+    "gltf": {
+     "nodes": 17,
+     "meshes": 17,
+     "materials": 18,
+     "embeddedImages": 4,
+     "bytes": 5823692,
+     "extensions": []
+    },
+    "shadowParts": {
+     "both": 46,
+     "receive": 3,
+     "cast": 0,
+     "none": 3
+    },
+    "meshes": 52,
+    "geometryCount": 52,
+    "materialCount": 15,
+    "textureCount": 5,
+    "sourceTriangles": 110990,
+    "bounds": {
+     "min": [
+      -1250,
+      -36,
+      -1056
+     ],
+     "max": [
+      1250,
+      356.93332,
+      1300
+     ]
+    }
+   },
+   {
+    "id": "landmark.ai.core.ring-bay",
+    "url": "/docs/v2r/evidence/A5/landmark/landmark-junction.glb",
+    "sha256": "9ef4b25d42c9d16a037ae932186da6c0ccb2c5b0d172551aeb464862056b8ea3",
+    "position": [
+     0,
+     0,
+     0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1,
+     1,
+     1
+    ],
+    "gltf": {
+     "nodes": 70,
+     "meshes": 44,
+     "materials": 14,
+     "embeddedImages": 27,
+     "bytes": 10112236,
+     "extensions": [
+      "KHR_materials_transmission",
+      "KHR_materials_ior"
+     ]
+    },
+    "shadowParts": {
+     "both": 98,
+     "receive": 11,
+     "cast": 0,
+     "none": 0
+    },
+    "meshes": 109,
+    "geometryCount": 109,
+    "materialCount": 14,
+    "textureCount": 40,
+    "sourceTriangles": 139608,
+    "bounds": {
+     "min": [
+      -60,
+      0,
+      -60
+     ],
+     "max": [
+      60,
+      103,
+      60
+     ]
+    }
+   },
+   {
+    "id": "generic.foldleaf.library.entry",
+    "url": "/docs/v2r/evidence/A5/generic/runtime/foldleaf-entry.glb",
+    "sha256": "eeb43663b474580341a59b642ce5759cd02bc3e2e87b754c566379de453982a6",
+    "position": [
+     100,
+     0.91,
+     57.18
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1,
+     1,
+     1
+    ],
+    "gltf": {
+     "nodes": 27,
+     "meshes": 9,
+     "materials": 11,
+     "embeddedImages": 18,
+     "bytes": 6717540,
+     "extensions": [
+      "KHR_materials_transmission",
+      "KHR_materials_ior"
+     ]
+    },
+    "shadowParts": {
+     "both": 38,
+     "receive": 6,
+     "cast": 0,
+     "none": 0
+    },
+    "meshes": 44,
+    "geometryCount": 44,
+    "materialCount": 11,
+    "textureCount": 24,
+    "sourceTriangles": 35280,
+    "bounds": {
+     "min": [
+      95.71,
+      0.765,
+      55.785
+     ],
+     "max": [
+      110.71,
+      7.175,
+      58.6
+     ]
+    }
+   },
+   {
+    "id": "matrix-research.identity",
+    "url": "/docs/v2r/evidence/A5/generic/runtime/matrix-marker.glb",
+    "sha256": "f28d6058346454f9ce572e6e4b6678e5d814edbab5d96381f5f6a7ae6ee1834a",
+    "position": [
+     101.12,
+     3.82,
+     57.294
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1,
+     1,
+     1
+    ],
+    "gltf": {
+     "nodes": 48,
+     "meshes": 47,
+     "materials": 5,
+     "embeddedImages": 0,
+     "bytes": 994952,
+     "extensions": []
+    },
+    "shadowParts": {
+     "both": 47,
+     "receive": 0,
+     "cast": 0,
+     "none": 0
+    },
+    "meshes": 47,
+    "geometryCount": 47,
+    "materialCount": 5,
+    "textureCount": 0,
+    "sourceTriangles": 13124,
+    "bounds": {
+     "min": [
+      100.64,
+      3.6005,
+      57.254
+     ],
+     "max": [
+      101.6,
+      4.0155,
+      57.375
+     ]
+    }
+   }
+  ],
+  "assetDecodeTimings": [
+   {
+    "id": "a6.arclight.tidebay",
+    "decodeMs": 33.7
+   },
+   {
+    "id": "landmark.ai.core.ring-bay",
+    "decodeMs": 121.1
+   },
+   {
+    "id": "generic.foldleaf.library.entry",
+    "decodeMs": 68.9
+   },
+   {
+    "id": "matrix-research.identity",
+    "decodeMs": 3.5
+   }
+  ],
+  "meshCount": 254,
+  "sourceGeometries": 252,
+  "materialCount": 47,
+  "originalTextureObjects": 69,
+  "nodeCount": 100,
+  "qualityLevel": 0,
+  "timeSec": 0,
+  "lastPoseId": "coast",
+  "frameCount": 1,
+  "submitCount": 1,
+  "renderCalls": 730,
+  "activeIndices": 2526794,
+  "activeMeshes": 258,
+  "probeGeometryActive": true,
+  "counterScope": "Babylon drawCallsCounter and main-scene active mesh/index counters; active indices are not total shadow/cube/draw triangles; probes are one native thin-instance batch.",
+  "lastSubmitCpuMs": 71.80000000074506,
+  "timings": {
+   "mode": "locked",
+   "contextMs": 181.89999999850988,
+   "reflectionReadyMs": 331,
+   "sceneReadyMs": 572.1999999992549,
+   "pipelineReadyMs": 7361.5,
+   "firstDrawSubmitMs": 71.80000000074506,
+   "firstRequestedFenceMs": 0
+  },
+  "formats": {
+   "scene": "embedded GLB 2.0, official Babylon glTF plugin",
+   "probe": "frozen little-endian prefix / thin instances",
+   "weatherSeed": 620118,
+   "cubeAxes": [
+    "px",
+    "nx",
+    "py",
+    "ny",
+    "pz",
+    "nz"
+   ]
+  },
+  "actualSettings": {
+   "sunDirection": [
+    -0.40161,
+    0.7229,
+    0.56225
+   ],
+   "sunIntensity": 1.22,
+   "skyIntensity": 0.62,
+   "pointLightCount": 12,
+   "shadowMapSize": 2048,
+   "shadowKernel": "native PCF medium (3×3 taps); native BRDF/shadow implementation differs by engine",
+   "shadowBias": 0.00035,
+   "shadowNormalBiasM": 0.04,
+   "reflectionSize": 128,
+   "environmentIntensity": 0.74,
+   "rainCount": 2048,
+   "farSetCount": 4,
+   "colorOut": "Babylon native sRGB output",
+   "tone": "None",
+   "exposureEV": 0
+  },
+  "protection": {
+   "fullGeometryIdentityAndCountsUnchanged": true,
+   "sourceDigests": [
+    "2bd5cf670c90b97975d496ec2762ee6192164fe43be400a4706575d644555f6f",
+    "9ef4b25d42c9d16a037ae932186da6c0ccb2c5b0d172551aeb464862056b8ea3",
+    "eeb43663b474580341a59b642ce5759cd02bc3e2e87b754c566379de453982a6",
+    "f28d6058346454f9ce572e6e4b6678e5d814edbab5d96381f5f6a7ae6ee1834a"
+   ],
+   "allFourFarSets": 4,
+   "terrainAndNearMaterialsNotSwapped": true,
+   "waterMesh": "A6_WATER_SURFACE",
+   "sourceMeshPrimitives": 252,
+   "probePrefix": 100,
+   "probeTriangleCount": 800,
+   "reflectionFaces128": true,
+   "renderScaleUnchanged": true
+  }
+ },
+ "runtimeInputs": {
+  "benchmark/benchmark.js": "51b39d29ed01de294871292634d874c52fc3bcfdccf834db11844880f4ab4cf5",
+  "benchmark/shared.mjs": "5f364aaa4d5ea64934c7aeb875ba88eab793af398dfccd7a9a054174356b8b8c",
+  "benchmark/index.html": "9fb00c488ef59f3c381d3b8b474164ddac0983d7a993cffb31d192a3175a535e",
+  "common/fixture.json": "5cbc6891c3474b7d4210ab6ac15e2eaafd899a4a706c9501cf8fad9c92834479",
+  "common/shared-fx.mjs": "ddec1be1505b2939929cbe83665ad3f01e2afc128905483e80532e335d3a8e8c",
+  "babylon/adapter.js": "e5f14683d9f1e0792148f22e00474f1f86f6d674a16997a715deb072444aa96f",
+  "babylon/vendor/babylon.9.40.0.mjs": "582ab0aecebef57575b7af8603ac383ab224b216d671be96e1a9814b80f18bbd",
+  "babylon/fixture-contract.mjs": "847ce369c70e8956446bf36440d77cc95133d4002631e1252404843991a6183c"
+ },
+ "duringRunControls": {
+  "disabled": true,
+  "preserved": true,
+  "stopEnabled": true
+ },
+ "stats": {
+  "count": 2060,
+  "elapsedMs": 16501.700000000277,
+  "effectiveFPS": 124.83562299641645,
+  "meanMs": 8.01053398058266,
+  "medianMs": 6.1,
+  "p95Ms": 12.4,
+  "p99Ms": 20.8,
+  "worstMs": 48.6,
+  "over33_4ms": 3,
+  "over50ms": 0,
+  "over100ms": 0,
+  "oneSecondWindowMinFPS": 76,
+  "windows": [
+   {
+    "startMs": 0,
+    "elapsedMs": 1000,
+    "frames": 81,
+    "fps": 81
+   },
+   {
+    "startMs": 1000,
+    "elapsedMs": 1000,
+    "frames": 149,
+    "fps": 149
+   },
+   {
+    "startMs": 2000,
+    "elapsedMs": 1000,
+    "frames": 161,
+    "fps": 161
+   },
+   {
+    "startMs": 3000,
+    "elapsedMs": 1000,
+    "frames": 160,
+    "fps": 160
+   },
+   {
+    "startMs": 4000,
+    "elapsedMs": 1000,
+    "frames": 160,
+    "fps": 160
+   },
+   {
+    "startMs": 5000,
+    "elapsedMs": 1000,
+    "frames": 153,
+    "fps": 153
+   },
+   {
+    "startMs": 6000,
+    "elapsedMs": 1000,
+    "frames": 148,
+    "fps": 148
+   },
+   {
+    "startMs": 7000,
+    "elapsedMs": 1000,
+    "frames": 147,
+    "fps": 147
+   },
+   {
+    "startMs": 8000,
+    "elapsedMs": 1000,
+    "frames": 87,
+    "fps": 87
+   },
+   {
+    "startMs": 9000,
+    "elapsedMs": 1000,
+    "frames": 124,
+    "fps": 124
+   },
+   {
+    "startMs": 10000,
+    "elapsedMs": 1000,
+    "frames": 126,
+    "fps": 126
+   },
+   {
+    "startMs": 11000,
+    "elapsedMs": 1000,
+    "frames": 144,
+    "fps": 144
+   },
+   {
+    "startMs": 12000,
+    "elapsedMs": 1000,
+    "frames": 110,
+    "fps": 110
+   },
+   {
+    "startMs": 13000,
+    "elapsedMs": 1000,
+    "frames": 76,
+    "fps": 76
+   },
+   {
+    "startMs": 14000,
+    "elapsedMs": 1000,
+    "frames": 78,
+    "fps": 78
+   },
+   {
+    "startMs": 15000,
+    "elapsedMs": 1000,
+    "frames": 99,
+    "fps": 99
+   }
+  ]
+ },
+ "transitions": [],
+ "final": {
+  "backend": "webgl2",
+  "version": "Babylon.js 9.40.0",
+  "rendererString": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Laptop GPU (0x00002D58) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "apiVersion": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+  "glsl": "WebGL GLSL ES 3.00 (OpenGL ES GLSL ES 3.0 Chromium)",
+  "hardwareInfoExposed": true,
+  "actualMSAA": false,
+  "defaultFramebufferSamples": 0,
+  "lightUniformBinding": "native individual WebGL2 uniforms",
+  "usesUniformBuffers": false,
+  "vertexUniformBlockLimit": 12,
+  "fragmentUniformBlockLimit": 12,
+  "width": 2560,
+  "height": 1600,
+  "requestedWidth": 2560,
+  "requestedHeight": 1600,
+  "pixelRatio": 1,
+  "rightHanded": true,
+  "assets": [
+   {
+    "id": "a6.arclight.tidebay",
+    "url": "/docs/v2r/evidence/A6/common/arclight-tidebay.glb",
+    "sha256": "2bd5cf670c90b97975d496ec2762ee6192164fe43be400a4706575d644555f6f",
+    "position": [
+     0,
+     0,
+     0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1,
+     1,
+     1
+    ],
+    "gltf": {
+     "nodes": 17,
+     "meshes": 17,
+     "materials": 18,
+     "embeddedImages": 4,
+     "bytes": 5823692,
+     "extensions": []
+    },
+    "shadowParts": {
+     "both": 46,
+     "receive": 3,
+     "cast": 0,
+     "none": 3
+    },
+    "meshes": 52,
+    "geometryCount": 52,
+    "materialCount": 15,
+    "textureCount": 5,
+    "sourceTriangles": 110990,
+    "bounds": {
+     "min": [
+      -1250,
+      -36,
+      -1056
+     ],
+     "max": [
+      1250,
+      356.93332,
+      1300
+     ]
+    }
+   },
+   {
+    "id": "landmark.ai.core.ring-bay",
+    "url": "/docs/v2r/evidence/A5/landmark/landmark-junction.glb",
+    "sha256": "9ef4b25d42c9d16a037ae932186da6c0ccb2c5b0d172551aeb464862056b8ea3",
+    "position": [
+     0,
+     0,
+     0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1,
+     1,
+     1
+    ],
+    "gltf": {
+     "nodes": 70,
+     "meshes": 44,
+     "materials": 14,
+     "embeddedImages": 27,
+     "bytes": 10112236,
+     "extensions": [
+      "KHR_materials_transmission",
+      "KHR_materials_ior"
+     ]
+    },
+    "shadowParts": {
+     "both": 98,
+     "receive": 11,
+     "cast": 0,
+     "none": 0
+    },
+    "meshes": 109,
+    "geometryCount": 109,
+    "materialCount": 14,
+    "textureCount": 40,
+    "sourceTriangles": 139608,
+    "bounds": {
+     "min": [
+      -60,
+      0,
+      -60
+     ],
+     "max": [
+      60,
+      103,
+      60
+     ]
+    }
+   },
+   {
+    "id": "generic.foldleaf.library.entry",
+    "url": "/docs/v2r/evidence/A5/generic/runtime/foldleaf-entry.glb",
+    "sha256": "eeb43663b474580341a59b642ce5759cd02bc3e2e87b754c566379de453982a6",
+    "position": [
+     100,
+     0.91,
+     57.18
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1,
+     1,
+     1
+    ],
+    "gltf": {
+     "nodes": 27,
+     "meshes": 9,
+     "materials": 11,
+     "embeddedImages": 18,
+     "bytes": 6717540,
+     "extensions": [
+      "KHR_materials_transmission",
+      "KHR_materials_ior"
+     ]
+    },
+    "shadowParts": {
+     "both": 38,
+     "receive": 6,
+     "cast": 0,
+     "none": 0
+    },
+    "meshes": 44,
+    "geometryCount": 44,
+    "materialCount": 11,
+    "textureCount": 24,
+    "sourceTriangles": 35280,
+    "bounds": {
+     "min": [
+      95.71,
+      0.765,
+      55.785
+     ],
+     "max": [
+      110.71,
+      7.175,
+      58.6
+     ]
+    }
+   },
+   {
+    "id": "matrix-research.identity",
+    "url": "/docs/v2r/evidence/A5/generic/runtime/matrix-marker.glb",
+    "sha256": "f28d6058346454f9ce572e6e4b6678e5d814edbab5d96381f5f6a7ae6ee1834a",
+    "position": [
+     101.12,
+     3.82,
+     57.294
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1,
+     1,
+     1
+    ],
+    "gltf": {
+     "nodes": 48,
+     "meshes": 47,
+     "materials": 5,
+     "embeddedImages": 0,
+     "bytes": 994952,
+     "extensions": []
+    },
+    "shadowParts": {
+     "both": 47,
+     "receive": 0,
+     "cast": 0,
+     "none": 0
+    },
+    "meshes": 47,
+    "geometryCount": 47,
+    "materialCount": 5,
+    "textureCount": 0,
+    "sourceTriangles": 13124,
+    "bounds": {
+     "min": [
+      100.64,
+      3.6005,
+      57.254
+     ],
+     "max": [
+      101.6,
+      4.0155,
+      57.375
+     ]
+    }
+   }
+  ],
+  "assetDecodeTimings": [
+   {
+    "id": "a6.arclight.tidebay",
+    "decodeMs": 33.7
+   },
+   {
+    "id": "landmark.ai.core.ring-bay",
+    "decodeMs": 121.1
+   },
+   {
+    "id": "generic.foldleaf.library.entry",
+    "decodeMs": 68.9
+   },
+   {
+    "id": "matrix-research.identity",
+    "decodeMs": 3.5
+   }
+  ],
+  "meshCount": 254,
+  "sourceGeometries": 252,
+  "materialCount": 47,
+  "originalTextureObjects": 69,
+  "nodeCount": 100,
+  "qualityLevel": 0,
+  "timeSec": 16.5,
+  "lastPoseId": "foldleaf-oblique",
+  "frameCount": 2063,
+  "submitCount": 2063,
+  "renderCalls": 541,
+  "activeIndices": 1974782,
+  "activeMeshes": 65,
+  "probeGeometryActive": true,
+  "counterScope": "Babylon drawCallsCounter and main-scene active mesh/index counters; active indices are not total shadow/cube/draw triangles; probes are one native thin-instance batch.",
+  "lastSubmitCpuMs": 7.699999999254942,
+  "timings": {
+   "mode": "locked",
+   "contextMs": 181.89999999850988,
+   "reflectionReadyMs": 331,
+   "sceneReadyMs": 572.1999999992549,
+   "pipelineReadyMs": 7361.5,
+   "firstDrawSubmitMs": 71.80000000074506,
+   "firstRequestedFenceMs": 0
+  },
+  "formats": {
+   "scene": "embedded GLB 2.0, official Babylon glTF plugin",
+   "probe": "frozen little-endian prefix / thin instances",
+   "weatherSeed": 620118,
+   "cubeAxes": [
+    "px",
+    "nx",
+    "py",
+    "ny",
+    "pz",
+    "nz"
+   ]
+  },
+  "actualSettings": {
+   "sunDirection": [
+    -0.40161,
+    0.7229,
+    0.56225
+   ],
+   "sunIntensity": 1.22,
+   "skyIntensity": 0.62,
+   "pointLightCount": 12,
+   "shadowMapSize": 2048,
+   "shadowKernel": "native PCF medium (3×3 taps); native BRDF/shadow implementation differs by engine",
+   "shadowBias": 0.00035,
+   "shadowNormalBiasM": 0.04,
+   "reflectionSize": 128,
+   "environmentIntensity": 0.74,
+   "rainCount": 2048,
+   "farSetCount": 4,
+   "colorOut": "Babylon native sRGB output",
+   "tone": "None",
+   "exposureEV": 0
+  },
+  "protection": {
+   "fullGeometryIdentityAndCountsUnchanged": true,
+   "sourceDigests": [
+    "2bd5cf670c90b97975d496ec2762ee6192164fe43be400a4706575d644555f6f",
+    "9ef4b25d42c9d16a037ae932186da6c0ccb2c5b0d172551aeb464862056b8ea3",
+    "eeb43663b474580341a59b642ce5759cd02bc3e2e87b754c566379de453982a6",
+    "f28d6058346454f9ce572e6e4b6678e5d814edbab5d96381f5f6a7ae6ee1834a"
+   ],
+   "allFourFarSets": 4,
+   "terrainAndNearMaterialsNotSwapped": true,
+   "waterMesh": "A6_WATER_SURFACE",
+   "sourceMeshPrimitives": 252,
+   "probePrefix": 100,
+   "probeTriangleCount": 800,
+   "reflectionFaces128": true,
+   "renderScaleUnchanged": true
+  }
+ },
+ "routeSHA256": "b42ffd1db391f62ab6bd89d3d26d30e8a61da63331e6f09f7e3d0352d8e779ec",
+ "network": {
+  "requests": [
+   "/docs/v2r/evidence/A6/benchmark/index.html?engine=babylon&mode=locked&nodes=100",
+   "/docs/v2r/evidence/A6/benchmark/style.css",
+   "/docs/v2r/evidence/A6/benchmark/benchmark.js",
+   "/docs/v2r/evidence/A6/benchmark/shared.mjs",
+   "/docs/v2r/evidence/A6/common/fixture.json",
+   "/docs/v2r/evidence/A6/common/arclight-tidebay.glb",
+   "/docs/v2r/evidence/A5/landmark/landmark-junction.glb",
+   "/docs/v2r/evidence/A5/generic/runtime/foldleaf-entry.glb",
+   "/docs/v2r/evidence/A5/generic/runtime/matrix-marker.glb",
+   "/docs/v2r/evidence/A6/common/probe-f32le.bin",
+   "/docs/v2r/evidence/A6/common/reflection/px.png",
+   "/docs/v2r/evidence/A6/common/reflection/nx.png",
+   "/docs/v2r/evidence/A6/common/reflection/py.png",
+   "/docs/v2r/evidence/A6/common/reflection/ny.png",
+   "/docs/v2r/evidence/A6/common/reflection/pz.png",
+   "/docs/v2r/evidence/A6/common/reflection/nz.png",
+   "/docs/v2r/evidence/A6/babylon/adapter.js",
+   "/docs/v2r/evidence/A6/babylon/vendor/babylon.9.40.0.mjs",
+   "/docs/v2r/evidence/A6/common/shared-fx.mjs",
+   "/docs/v2r/evidence/A6/babylon/fixture-contract.mjs",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "data:<embedded>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>"
+  ],
+  "external": [],
+  "badResponses": [],
+  "errors": [],
+  "warnings": []
+ },
+ "backgroundProxyDenials": 10,
+ "end": "2026-12-24T09:43:36.518050+00:00"
+}

@@ -1,0 +1,1456 @@
+{
+ "start": "2026-12-24T09:40:11.569576+00:00",
+ "engine": "three-webgl",
+ "nodes": 1000,
+ "mode": "locked",
+ "host": "Windows 11",
+ "hardware": [
+  {
+   "name": "NVIDIA GeForce RTX 5070 Laptop GPU",
+   "tempC": 60,
+   "utilPct": 0,
+   "at": "2026-12-24T09:40:11.663147+00:00"
+  },
+  {
+   "name": "NVIDIA GeForce RTX 5070 Laptop GPU",
+   "tempC": 61,
+   "utilPct": 0,
+   "at": "2026-12-24T09:40:18.064049+00:00"
+  },
+  {
+   "name": "NVIDIA GeForce RTX 5070 Laptop GPU",
+   "tempC": 67,
+   "utilPct": 19,
+   "at": "2026-12-24T09:40:20.343520+00:00"
+  },
+  {
+   "name": "NVIDIA GeForce RTX 5070 Laptop GPU",
+   "tempC": 74,
+   "utilPct": 74,
+   "at": "2026-12-24T09:40:23.439891+00:00"
+  },
+  {
+   "name": "NVIDIA GeForce RTX 5070 Laptop GPU",
+   "tempC": 75,
+   "utilPct": 82,
+   "at": "2026-12-24T09:40:26.517492+00:00"
+  },
+  {
+   "name": "NVIDIA GeForce RTX 5070 Laptop GPU",
+   "tempC": 76,
+   "utilPct": 100,
+   "at": "2026-12-24T09:40:29.612037+00:00"
+  },
+  {
+   "name": "NVIDIA GeForce RTX 5070 Laptop GPU",
+   "tempC": 79,
+   "utilPct": 100,
+   "at": "2026-12-24T09:40:32.718325+00:00"
+  },
+  {
+   "name": "NVIDIA GeForce RTX 5070 Laptop GPU",
+   "tempC": 66,
+   "utilPct": 0,
+   "at": "2026-12-24T09:40:36.917633+00:00"
+  }
+ ],
+ "passed": true,
+ "notes": "Headless hardware Chrome; requestAnimationFrame cadence is not physical presentation or GPU time.",
+ "chrome": "Chrome/159.0.8154.108",
+ "cdpGPU": {
+  "devices": [
+   {
+    "deviceString": "NVIDIA GeForce RTX 5070 Laptop GPU",
+    "vendorId": 4318,
+    "deviceId": 11608,
+    "driverVersion": "32.0.15.9621"
+   },
+   {
+    "deviceString": "Intel(R) UHD Graphics",
+    "vendorId": 32902,
+    "deviceId": 42891,
+    "driverVersion": "32.0.101.6651"
+   },
+   {
+    "deviceString": "Intel(R) UHD Graphics",
+    "vendorId": 32902,
+    "deviceId": 42891,
+    "driverVersion": "32.0.101.6651"
+   },
+   {
+    "deviceString": "Intel(R) UHD Graphics",
+    "vendorId": 32902,
+    "deviceId": 42891,
+    "driverVersion": "32.0.101.6651"
+   },
+   {
+    "deviceString": "Microsoft Basic Render Driver",
+    "vendorId": 5140,
+    "deviceId": 140,
+    "driverVersion": "10.0.26100.10248"
+   }
+  ],
+  "webgl": "enabled"
+ },
+ "setup": {
+  "navigationTimeOrigin": 1798105212163.7,
+  "fixtureFetchMs": 6.5,
+  "fixtureSHA256": "5cbc6891c3474b7d4210ab6ac15e2eaafd899a4a706c9501cf8fad9c92834479",
+  "importMs": 26.5,
+  "assetsMs": 134.9,
+  "resources": [
+   {
+    "url": "/docs/v2r/evidence/A6/common/arclight-tidebay.glb",
+    "sha256": "2bd5cf670c90b97975d496ec2762ee6192164fe43be400a4706575d644555f6f",
+    "bytes": 5823692,
+    "fetchMs": 21.7,
+    "digestMs": 4.9
+   },
+   {
+    "url": "/docs/v2r/evidence/A5/landmark/landmark-junction.glb",
+    "sha256": "9ef4b25d42c9d16a037ae932186da6c0ccb2c5b0d172551aeb464862056b8ea3",
+    "bytes": 10112236,
+    "fetchMs": 32.7,
+    "digestMs": 7.9
+   },
+   {
+    "url": "/docs/v2r/evidence/A5/generic/runtime/foldleaf-entry.glb",
+    "sha256": "eeb43663b474580341a59b642ce5759cd02bc3e2e87b754c566379de453982a6",
+    "bytes": 6717540,
+    "fetchMs": 22,
+    "digestMs": 5.2
+   },
+   {
+    "url": "/docs/v2r/evidence/A5/generic/runtime/matrix-marker.glb",
+    "sha256": "f28d6058346454f9ce572e6e4b6678e5d814edbab5d96381f5f6a7ae6ee1834a",
+    "bytes": 994952,
+    "fetchMs": 6.9,
+    "digestMs": 0.9
+   },
+   {
+    "url": "/docs/v2r/evidence/A6/common/probe-f32le.bin",
+    "sha256": "3a7fb71601b0e9d3e83a96806204ed1ce961229f6c86a6acec68938213307edf",
+    "bytes": 160000,
+    "fetchMs": 7.3,
+    "digestMs": 0.3
+   },
+   {
+    "url": "/docs/v2r/evidence/A6/common/reflection/px.png",
+    "sha256": "daa868da6c20e1adf46a9121eb03a01eb389b7fb5a8f232aa045ddeccdc40ebc",
+    "bytes": 6314,
+    "fetchMs": 4.6,
+    "digestMs": 0
+   },
+   {
+    "url": "/docs/v2r/evidence/A6/common/reflection/nx.png",
+    "sha256": "daa868da6c20e1adf46a9121eb03a01eb389b7fb5a8f232aa045ddeccdc40ebc",
+    "bytes": 6314,
+    "fetchMs": 4.4,
+    "digestMs": 0.1
+   },
+   {
+    "url": "/docs/v2r/evidence/A6/common/reflection/py.png",
+    "sha256": "b821d07d950903837548f44ae619a73212ef4e528085299d19df4888ff540040",
+    "bytes": 2093,
+    "fetchMs": 3.3,
+    "digestMs": 0.2
+   },
+   {
+    "url": "/docs/v2r/evidence/A6/common/reflection/ny.png",
+    "sha256": "14f83fccab6aa82a1db6dfcfc85a0a759d4dbe89fcee62314ed4abc98a4f82b4",
+    "bytes": 271,
+    "fetchMs": 4.4,
+    "digestMs": 0.1
+   },
+   {
+    "url": "/docs/v2r/evidence/A6/common/reflection/pz.png",
+    "sha256": "daa868da6c20e1adf46a9121eb03a01eb389b7fb5a8f232aa045ddeccdc40ebc",
+    "bytes": 6314,
+    "fetchMs": 4,
+    "digestMs": 0
+   },
+   {
+    "url": "/docs/v2r/evidence/A6/common/reflection/nz.png",
+    "sha256": "daa868da6c20e1adf46a9121eb03a01eb389b7fb5a8f232aa045ddeccdc40ebc",
+    "bytes": 6314,
+    "fetchMs": 3.9,
+    "digestMs": 0
+   }
+  ],
+  "configuredMode": "locked",
+  "adapterMs": 501.7,
+  "firstReadyFrameMs": 5013,
+  "navigationToFirstReadyMs": 5737.4,
+  "actual": {
+   "formats": {
+    "scene": "embedded GLB 2.0",
+    "probe": "indexed by input prefix; implementation uses one in-memory 8-triangle instanced base",
+    "weatherSeed": 620118,
+    "cubeAxes": [
+     "px",
+     "nx",
+     "py",
+     "ny",
+     "pz",
+     "nz"
+    ]
+   },
+   "assets": [
+    {
+     "id": "a6.arclight.tidebay",
+     "url": "/docs/v2r/evidence/A6/common/arclight-tidebay.glb",
+     "sha256": "2bd5cf670c90b97975d496ec2762ee6192164fe43be400a4706575d644555f6f",
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "worldRotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ],
+     "gltf": {
+      "nodes": 17,
+      "meshes": 17,
+      "materials": 18,
+      "embeddedImages": 4,
+      "bytes": 5823692
+     },
+     "shadowParts": {
+      "both": 46,
+      "cast": 0,
+      "receive": 3,
+      "none": 3
+     },
+     "meshes": 52,
+     "geometryCount": 52,
+     "materialCount": 15,
+     "textureCount": 4,
+     "sourceTriangles": 110990,
+     "vertices": 139902,
+     "bounds": {
+      "min": [
+       -1250,
+       -36,
+       -1056
+      ],
+      "max": [
+       1250,
+       356.93332,
+       1300
+      ]
+     }
+    },
+    {
+     "id": "landmark.ai.core.ring-bay",
+     "url": "/docs/v2r/evidence/A5/landmark/landmark-junction.glb",
+     "sha256": "9ef4b25d42c9d16a037ae932186da6c0ccb2c5b0d172551aeb464862056b8ea3",
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "worldRotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ],
+     "gltf": {
+      "nodes": 70,
+      "meshes": 44,
+      "materials": 14,
+      "embeddedImages": 27,
+      "bytes": 10112236
+     },
+     "shadowParts": {
+      "both": 98,
+      "cast": 0,
+      "receive": 11,
+      "none": 0
+     },
+     "meshes": 109,
+     "geometryCount": 109,
+     "materialCount": 14,
+     "textureCount": 27,
+     "sourceTriangles": 139608,
+     "vertices": 137369,
+     "bounds": {
+      "min": [
+       -60,
+       0,
+       -60
+      ],
+      "max": [
+       60,
+       103,
+       60
+      ]
+     }
+    },
+    {
+     "id": "generic.foldleaf.library.entry",
+     "url": "/docs/v2r/evidence/A5/generic/runtime/foldleaf-entry.glb",
+     "sha256": "eeb43663b474580341a59b642ce5759cd02bc3e2e87b754c566379de453982a6",
+     "position": [
+      100,
+      0.91,
+      57.18
+     ],
+     "worldRotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ],
+     "gltf": {
+      "nodes": 27,
+      "meshes": 9,
+      "materials": 11,
+      "embeddedImages": 18,
+      "bytes": 6717540
+     },
+     "shadowParts": {
+      "both": 38,
+      "cast": 0,
+      "receive": 6,
+      "none": 0
+     },
+     "meshes": 44,
+     "geometryCount": 44,
+     "materialCount": 11,
+     "textureCount": 18,
+     "sourceTriangles": 35280,
+     "vertices": 90899,
+     "bounds": {
+      "min": [
+       95.71,
+       0.765,
+       55.785
+      ],
+      "max": [
+       110.71,
+       7.175,
+       58.6
+      ]
+     }
+    },
+    {
+     "id": "matrix-research.identity",
+     "url": "/docs/v2r/evidence/A5/generic/runtime/matrix-marker.glb",
+     "sha256": "f28d6058346454f9ce572e6e4b6678e5d814edbab5d96381f5f6a7ae6ee1834a",
+     "position": [
+      101.12,
+      3.82,
+      57.294
+     ],
+     "worldRotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ],
+     "gltf": {
+      "nodes": 48,
+      "meshes": 47,
+      "materials": 5,
+      "embeddedImages": 0,
+      "bytes": 994952
+     },
+     "shadowParts": {
+      "both": 47,
+      "cast": 0,
+      "receive": 0,
+      "none": 0
+     },
+     "meshes": 47,
+     "geometryCount": 47,
+     "materialCount": 5,
+     "textureCount": 0,
+     "sourceTriangles": 13124,
+     "vertices": 36719,
+     "bounds": {
+      "min": [
+       100.64,
+       3.6005,
+       57.254
+      ],
+      "max": [
+       101.6,
+       4.0155,
+       57.375
+      ]
+     }
+    }
+   ],
+   "assetDecodeTimings": [
+    {
+     "id": "a6.arclight.tidebay",
+     "decodeMs": 23.6
+    },
+    {
+     "id": "landmark.ai.core.ring-bay",
+     "decodeMs": 60
+    },
+    {
+     "id": "generic.foldleaf.library.entry",
+     "decodeMs": 39.9
+    },
+    {
+     "id": "matrix-research.identity",
+     "decodeMs": 4.9
+    }
+   ],
+   "timeSinceConstructionMs": 5160.6,
+   "materialCount": 47,
+   "meshCount": 253,
+   "sourceGeometries": 252,
+   "originalTextureObjects": 49,
+   "frameCount": 1,
+   "timeSec": 0,
+   "lastPoseId": "coast",
+   "nodeCount": 1000,
+   "qualityLevel": 0,
+   "scaleProbe": {
+    "logicalNodePrefix": 1000,
+    "allocatedInstances": 10000,
+    "observedMainCameraDraws": 2,
+    "instancesAcrossThoseDraws": 2000,
+    "trianglesAcrossThoseDraws": 16000,
+    "note": "Observed main-camera mesh draw hook; not per-node visibility, GPU timing or pixel coverage."
+   },
+   "actualSettings": {
+    "sunDirection": [
+     -0.40161,
+     0.7229,
+     0.56225
+    ],
+    "sunIntensity": 1.22,
+    "skyIntensity": 0.62,
+    "pointLightCount": 12,
+    "shadowMapSize": 2048,
+    "shadowRadius": 1,
+    "shadowBias": -0.00035,
+    "shadowNormalBiasM": 0.04,
+    "shadowKernel": "Three r187 native 5 Vogel-disk comparison taps; not literal square 3x3",
+    "reflectionSize": 128,
+    "environmentIntensity": 0.74,
+    "rainCount": 2048,
+    "farSetCount": 4,
+    "colorOut": "sRGB",
+    "tone": "None",
+    "exposureEV": 0
+   },
+   "protection": {
+    "fullGeometryIdentityAndCountsUnchanged": true,
+    "sourceDigests": [
+     "2bd5cf670c90b97975d496ec2762ee6192164fe43be400a4706575d644555f6f",
+     "9ef4b25d42c9d16a037ae932186da6c0ccb2c5b0d172551aeb464862056b8ea3",
+     "eeb43663b474580341a59b642ce5759cd02bc3e2e87b754c566379de453982a6",
+     "f28d6058346454f9ce572e6e4b6678e5d814edbab5d96381f5f6a7ae6ee1834a"
+    ],
+    "allFourFarSets": 4,
+    "actualFarGroupNames": [
+     "A6_FAR_DECOR_0",
+     "A6_FAR_DECOR_1",
+     "A6_FAR_DECOR_2",
+     "A6_FAR_DECOR_3"
+    ],
+    "terrainAndNearMaterialsNotSwapped": true,
+    "sourceMeshVisibilityUnchanged": true,
+    "waterMesh": "A6_WATER_SURFACE",
+    "sourceMeshPrimitives": 252,
+    "probePrefix": 1000,
+    "probeTriangleCount": 8000,
+    "reflectionFaces128": true,
+    "renderScaleUnchanged": true
+   },
+   "backend": "webgl2",
+   "rendererString": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Laptop GPU (0x00002D58) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+   "rendererVendor": "Google Inc. (NVIDIA)",
+   "version": "Three.js r187",
+   "apiVersion": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+   "glsl": "WebGL GLSL ES 3.00 (OpenGL ES GLSL ES 3.0 Chromium)",
+   "width": 2560,
+   "height": 1600,
+   "pixelRatio": 1,
+   "requestedWidth": 2560,
+   "requestedHeight": 1600,
+   "actualMSAA": false,
+   "defaultFramebufferSamples": 0,
+   "hardwareInfoExposed": true,
+   "contextLost": false,
+   "maxTextureSize": 16384,
+   "renderCalls": 778,
+   "triangles": 855498,
+   "lineSegments": 2048,
+   "textureCount": 56,
+   "allocatedGeometries": 255,
+   "programCount": 23,
+   "submitCount": 1,
+   "lastSubmitCpuMs": 5009.699999999255,
+   "timings": {
+    "start": 222.89999999850988,
+    "mode": "locked",
+    "contextMs": 353.6000000014901,
+    "sceneReadyMs": 501.4000000022352,
+    "firstDrawSubmitCostMs": 5009.699999999255,
+    "firstDrawSubmitMs": 5511.800000000745,
+    "firstRequestedFenceMs": 0,
+    "lastRequestedFenceMs": 0,
+    "syncFences": 1
+   },
+   "counterScope": "renderer.info manually reset once before each measured scene render; counters include any Three GPU submission subpasses. CPU submission is not presented frame time."
+  }
+ },
+ "initial": {
+  "formats": {
+   "scene": "embedded GLB 2.0",
+   "probe": "indexed by input prefix; implementation uses one in-memory 8-triangle instanced base",
+   "weatherSeed": 620118,
+   "cubeAxes": [
+    "px",
+    "nx",
+    "py",
+    "ny",
+    "pz",
+    "nz"
+   ]
+  },
+  "assets": [
+   {
+    "id": "a6.arclight.tidebay",
+    "url": "/docs/v2r/evidence/A6/common/arclight-tidebay.glb",
+    "sha256": "2bd5cf670c90b97975d496ec2762ee6192164fe43be400a4706575d644555f6f",
+    "position": [
+     0,
+     0,
+     0
+    ],
+    "worldRotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1,
+     1,
+     1
+    ],
+    "gltf": {
+     "nodes": 17,
+     "meshes": 17,
+     "materials": 18,
+     "embeddedImages": 4,
+     "bytes": 5823692
+    },
+    "shadowParts": {
+     "both": 46,
+     "cast": 0,
+     "receive": 3,
+     "none": 3
+    },
+    "meshes": 52,
+    "geometryCount": 52,
+    "materialCount": 15,
+    "textureCount": 4,
+    "sourceTriangles": 110990,
+    "vertices": 139902,
+    "bounds": {
+     "min": [
+      -1250,
+      -36,
+      -1056
+     ],
+     "max": [
+      1250,
+      356.93332,
+      1300
+     ]
+    }
+   },
+   {
+    "id": "landmark.ai.core.ring-bay",
+    "url": "/docs/v2r/evidence/A5/landmark/landmark-junction.glb",
+    "sha256": "9ef4b25d42c9d16a037ae932186da6c0ccb2c5b0d172551aeb464862056b8ea3",
+    "position": [
+     0,
+     0,
+     0
+    ],
+    "worldRotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1,
+     1,
+     1
+    ],
+    "gltf": {
+     "nodes": 70,
+     "meshes": 44,
+     "materials": 14,
+     "embeddedImages": 27,
+     "bytes": 10112236
+    },
+    "shadowParts": {
+     "both": 98,
+     "cast": 0,
+     "receive": 11,
+     "none": 0
+    },
+    "meshes": 109,
+    "geometryCount": 109,
+    "materialCount": 14,
+    "textureCount": 27,
+    "sourceTriangles": 139608,
+    "vertices": 137369,
+    "bounds": {
+     "min": [
+      -60,
+      0,
+      -60
+     ],
+     "max": [
+      60,
+      103,
+      60
+     ]
+    }
+   },
+   {
+    "id": "generic.foldleaf.library.entry",
+    "url": "/docs/v2r/evidence/A5/generic/runtime/foldleaf-entry.glb",
+    "sha256": "eeb43663b474580341a59b642ce5759cd02bc3e2e87b754c566379de453982a6",
+    "position": [
+     100,
+     0.91,
+     57.18
+    ],
+    "worldRotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1,
+     1,
+     1
+    ],
+    "gltf": {
+     "nodes": 27,
+     "meshes": 9,
+     "materials": 11,
+     "embeddedImages": 18,
+     "bytes": 6717540
+    },
+    "shadowParts": {
+     "both": 38,
+     "cast": 0,
+     "receive": 6,
+     "none": 0
+    },
+    "meshes": 44,
+    "geometryCount": 44,
+    "materialCount": 11,
+    "textureCount": 18,
+    "sourceTriangles": 35280,
+    "vertices": 90899,
+    "bounds": {
+     "min": [
+      95.71,
+      0.765,
+      55.785
+     ],
+     "max": [
+      110.71,
+      7.175,
+      58.6
+     ]
+    }
+   },
+   {
+    "id": "matrix-research.identity",
+    "url": "/docs/v2r/evidence/A5/generic/runtime/matrix-marker.glb",
+    "sha256": "f28d6058346454f9ce572e6e4b6678e5d814edbab5d96381f5f6a7ae6ee1834a",
+    "position": [
+     101.12,
+     3.82,
+     57.294
+    ],
+    "worldRotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1,
+     1,
+     1
+    ],
+    "gltf": {
+     "nodes": 48,
+     "meshes": 47,
+     "materials": 5,
+     "embeddedImages": 0,
+     "bytes": 994952
+    },
+    "shadowParts": {
+     "both": 47,
+     "cast": 0,
+     "receive": 0,
+     "none": 0
+    },
+    "meshes": 47,
+    "geometryCount": 47,
+    "materialCount": 5,
+    "textureCount": 0,
+    "sourceTriangles": 13124,
+    "vertices": 36719,
+    "bounds": {
+     "min": [
+      100.64,
+      3.6005,
+      57.254
+     ],
+     "max": [
+      101.6,
+      4.0155,
+      57.375
+     ]
+    }
+   }
+  ],
+  "assetDecodeTimings": [
+   {
+    "id": "a6.arclight.tidebay",
+    "decodeMs": 23.6
+   },
+   {
+    "id": "landmark.ai.core.ring-bay",
+    "decodeMs": 60
+   },
+   {
+    "id": "generic.foldleaf.library.entry",
+    "decodeMs": 39.9
+   },
+   {
+    "id": "matrix-research.identity",
+    "decodeMs": 4.9
+   }
+  ],
+  "timeSinceConstructionMs": 5327,
+  "materialCount": 47,
+  "meshCount": 253,
+  "sourceGeometries": 252,
+  "originalTextureObjects": 49,
+  "frameCount": 1,
+  "timeSec": 0,
+  "lastPoseId": "coast",
+  "nodeCount": 1000,
+  "qualityLevel": 0,
+  "scaleProbe": {
+   "logicalNodePrefix": 1000,
+   "allocatedInstances": 10000,
+   "observedMainCameraDraws": 2,
+   "instancesAcrossThoseDraws": 2000,
+   "trianglesAcrossThoseDraws": 16000,
+   "note": "Observed main-camera mesh draw hook; not per-node visibility, GPU timing or pixel coverage."
+  },
+  "actualSettings": {
+   "sunDirection": [
+    -0.40161,
+    0.7229,
+    0.56225
+   ],
+   "sunIntensity": 1.22,
+   "skyIntensity": 0.62,
+   "pointLightCount": 12,
+   "shadowMapSize": 2048,
+   "shadowRadius": 1,
+   "shadowBias": -0.00035,
+   "shadowNormalBiasM": 0.04,
+   "shadowKernel": "Three r187 native 5 Vogel-disk comparison taps; not literal square 3x3",
+   "reflectionSize": 128,
+   "environmentIntensity": 0.74,
+   "rainCount": 2048,
+   "farSetCount": 4,
+   "colorOut": "sRGB",
+   "tone": "None",
+   "exposureEV": 0
+  },
+  "protection": {
+   "fullGeometryIdentityAndCountsUnchanged": true,
+   "sourceDigests": [
+    "2bd5cf670c90b97975d496ec2762ee6192164fe43be400a4706575d644555f6f",
+    "9ef4b25d42c9d16a037ae932186da6c0ccb2c5b0d172551aeb464862056b8ea3",
+    "eeb43663b474580341a59b642ce5759cd02bc3e2e87b754c566379de453982a6",
+    "f28d6058346454f9ce572e6e4b6678e5d814edbab5d96381f5f6a7ae6ee1834a"
+   ],
+   "allFourFarSets": 4,
+   "actualFarGroupNames": [
+    "A6_FAR_DECOR_0",
+    "A6_FAR_DECOR_1",
+    "A6_FAR_DECOR_2",
+    "A6_FAR_DECOR_3"
+   ],
+   "terrainAndNearMaterialsNotSwapped": true,
+   "sourceMeshVisibilityUnchanged": true,
+   "waterMesh": "A6_WATER_SURFACE",
+   "sourceMeshPrimitives": 252,
+   "probePrefix": 1000,
+   "probeTriangleCount": 8000,
+   "reflectionFaces128": true,
+   "renderScaleUnchanged": true
+  },
+  "backend": "webgl2",
+  "rendererString": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Laptop GPU (0x00002D58) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "rendererVendor": "Google Inc. (NVIDIA)",
+  "version": "Three.js r187",
+  "apiVersion": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+  "glsl": "WebGL GLSL ES 3.00 (OpenGL ES GLSL ES 3.0 Chromium)",
+  "width": 2560,
+  "height": 1600,
+  "pixelRatio": 1,
+  "requestedWidth": 2560,
+  "requestedHeight": 1600,
+  "actualMSAA": false,
+  "defaultFramebufferSamples": 0,
+  "hardwareInfoExposed": true,
+  "contextLost": false,
+  "maxTextureSize": 16384,
+  "renderCalls": 778,
+  "triangles": 855498,
+  "lineSegments": 2048,
+  "textureCount": 56,
+  "allocatedGeometries": 255,
+  "programCount": 23,
+  "submitCount": 1,
+  "lastSubmitCpuMs": 5009.699999999255,
+  "timings": {
+   "start": 222.89999999850988,
+   "mode": "locked",
+   "contextMs": 353.6000000014901,
+   "sceneReadyMs": 501.4000000022352,
+   "firstDrawSubmitCostMs": 5009.699999999255,
+   "firstDrawSubmitMs": 5511.800000000745,
+   "firstRequestedFenceMs": 0,
+   "lastRequestedFenceMs": 0,
+   "syncFences": 1
+  },
+  "counterScope": "renderer.info manually reset once before each measured scene render; counters include any Three GPU submission subpasses. CPU submission is not presented frame time."
+ },
+ "runtimeInputs": {
+  "benchmark/benchmark.js": "51b39d29ed01de294871292634d874c52fc3bcfdccf834db11844880f4ab4cf5",
+  "benchmark/shared.mjs": "5f364aaa4d5ea64934c7aeb875ba88eab793af398dfccd7a9a054174356b8b8c",
+  "benchmark/index.html": "9fb00c488ef59f3c381d3b8b474164ddac0983d7a993cffb31d192a3175a535e",
+  "common/fixture.json": "5cbc6891c3474b7d4210ab6ac15e2eaafd899a4a706c9501cf8fad9c92834479",
+  "common/shared-fx.mjs": "ddec1be1505b2939929cbe83665ad3f01e2afc128905483e80532e335d3a8e8c",
+  "three-webgl/adapter.js": "7e9f76deaff305af1fc71a803c611882662df040ead67bda1f76a961924a0ea5",
+  "three-webgl/vendor/three.r187.js": "938be065778bc656022d277ffb4aa1ea5b5085b9a8f6548ea6f9c9b83072e0a7",
+  "three-webgl/three-scene.js": "aa6fbf4bf7ef490cd4d8c6e9fea57320efd9da967a572eaebce8452e1df721a0",
+  "three-webgl/integrity.mjs": "98fea8b864cb3b53d4f0f4d69dc88f8b3228f4744270dd0b58da3920aa44b13f"
+ },
+ "duringRunControls": {
+  "disabled": true,
+  "preserved": true,
+  "stopEnabled": true
+ },
+ "stats": {
+  "count": 2209,
+  "elapsedMs": 16500.600000000206,
+  "effectiveFPS": 133.87391973625034,
+  "meanMs": 7.469714803078409,
+  "medianMs": 6.1,
+  "p95Ms": 13.5,
+  "p99Ms": 20.9,
+  "worstMs": 61.4,
+  "over33_4ms": 2,
+  "over50ms": 2,
+  "over100ms": 0,
+  "oneSecondWindowMinFPS": 97,
+  "windows": [
+   {
+    "startMs": 0,
+    "elapsedMs": 1000,
+    "frames": 105,
+    "fps": 105
+   },
+   {
+    "startMs": 1000,
+    "elapsedMs": 1000,
+    "frames": 117,
+    "fps": 117
+   },
+   {
+    "startMs": 2000,
+    "elapsedMs": 1000,
+    "frames": 163,
+    "fps": 163
+   },
+   {
+    "startMs": 3000,
+    "elapsedMs": 1000,
+    "frames": 153,
+    "fps": 153
+   },
+   {
+    "startMs": 4000,
+    "elapsedMs": 1000,
+    "frames": 162,
+    "fps": 162
+   },
+   {
+    "startMs": 5000,
+    "elapsedMs": 1000,
+    "frames": 158,
+    "fps": 158
+   },
+   {
+    "startMs": 6000,
+    "elapsedMs": 1000,
+    "frames": 149,
+    "fps": 149
+   },
+   {
+    "startMs": 7000,
+    "elapsedMs": 1000,
+    "frames": 146,
+    "fps": 146
+   },
+   {
+    "startMs": 8000,
+    "elapsedMs": 1000,
+    "frames": 157,
+    "fps": 157
+   },
+   {
+    "startMs": 9000,
+    "elapsedMs": 1000,
+    "frames": 159,
+    "fps": 159
+   },
+   {
+    "startMs": 10000,
+    "elapsedMs": 1000,
+    "frames": 159,
+    "fps": 159
+   },
+   {
+    "startMs": 11000,
+    "elapsedMs": 1000,
+    "frames": 110,
+    "fps": 110
+   },
+   {
+    "startMs": 12000,
+    "elapsedMs": 1000,
+    "frames": 113,
+    "fps": 113
+   },
+   {
+    "startMs": 13000,
+    "elapsedMs": 1000,
+    "frames": 105,
+    "fps": 105
+   },
+   {
+    "startMs": 14000,
+    "elapsedMs": 1000,
+    "frames": 103,
+    "fps": 103
+   },
+   {
+    "startMs": 15000,
+    "elapsedMs": 1000,
+    "frames": 97,
+    "fps": 97
+   }
+  ]
+ },
+ "transitions": [],
+ "final": {
+  "formats": {
+   "scene": "embedded GLB 2.0",
+   "probe": "indexed by input prefix; implementation uses one in-memory 8-triangle instanced base",
+   "weatherSeed": 620118,
+   "cubeAxes": [
+    "px",
+    "nx",
+    "py",
+    "ny",
+    "pz",
+    "nz"
+   ]
+  },
+  "assets": [
+   {
+    "id": "a6.arclight.tidebay",
+    "url": "/docs/v2r/evidence/A6/common/arclight-tidebay.glb",
+    "sha256": "2bd5cf670c90b97975d496ec2762ee6192164fe43be400a4706575d644555f6f",
+    "position": [
+     0,
+     0,
+     0
+    ],
+    "worldRotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1,
+     1,
+     1
+    ],
+    "gltf": {
+     "nodes": 17,
+     "meshes": 17,
+     "materials": 18,
+     "embeddedImages": 4,
+     "bytes": 5823692
+    },
+    "shadowParts": {
+     "both": 46,
+     "cast": 0,
+     "receive": 3,
+     "none": 3
+    },
+    "meshes": 52,
+    "geometryCount": 52,
+    "materialCount": 15,
+    "textureCount": 4,
+    "sourceTriangles": 110990,
+    "vertices": 139902,
+    "bounds": {
+     "min": [
+      -1250,
+      -36,
+      -1056
+     ],
+     "max": [
+      1250,
+      356.93332,
+      1300
+     ]
+    }
+   },
+   {
+    "id": "landmark.ai.core.ring-bay",
+    "url": "/docs/v2r/evidence/A5/landmark/landmark-junction.glb",
+    "sha256": "9ef4b25d42c9d16a037ae932186da6c0ccb2c5b0d172551aeb464862056b8ea3",
+    "position": [
+     0,
+     0,
+     0
+    ],
+    "worldRotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1,
+     1,
+     1
+    ],
+    "gltf": {
+     "nodes": 70,
+     "meshes": 44,
+     "materials": 14,
+     "embeddedImages": 27,
+     "bytes": 10112236
+    },
+    "shadowParts": {
+     "both": 98,
+     "cast": 0,
+     "receive": 11,
+     "none": 0
+    },
+    "meshes": 109,
+    "geometryCount": 109,
+    "materialCount": 14,
+    "textureCount": 27,
+    "sourceTriangles": 139608,
+    "vertices": 137369,
+    "bounds": {
+     "min": [
+      -60,
+      0,
+      -60
+     ],
+     "max": [
+      60,
+      103,
+      60
+     ]
+    }
+   },
+   {
+    "id": "generic.foldleaf.library.entry",
+    "url": "/docs/v2r/evidence/A5/generic/runtime/foldleaf-entry.glb",
+    "sha256": "eeb43663b474580341a59b642ce5759cd02bc3e2e87b754c566379de453982a6",
+    "position": [
+     100,
+     0.91,
+     57.18
+    ],
+    "worldRotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1,
+     1,
+     1
+    ],
+    "gltf": {
+     "nodes": 27,
+     "meshes": 9,
+     "materials": 11,
+     "embeddedImages": 18,
+     "bytes": 6717540
+    },
+    "shadowParts": {
+     "both": 38,
+     "cast": 0,
+     "receive": 6,
+     "none": 0
+    },
+    "meshes": 44,
+    "geometryCount": 44,
+    "materialCount": 11,
+    "textureCount": 18,
+    "sourceTriangles": 35280,
+    "vertices": 90899,
+    "bounds": {
+     "min": [
+      95.71,
+      0.765,
+      55.785
+     ],
+     "max": [
+      110.71,
+      7.175,
+      58.6
+     ]
+    }
+   },
+   {
+    "id": "matrix-research.identity",
+    "url": "/docs/v2r/evidence/A5/generic/runtime/matrix-marker.glb",
+    "sha256": "f28d6058346454f9ce572e6e4b6678e5d814edbab5d96381f5f6a7ae6ee1834a",
+    "position": [
+     101.12,
+     3.82,
+     57.294
+    ],
+    "worldRotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1,
+     1,
+     1
+    ],
+    "gltf": {
+     "nodes": 48,
+     "meshes": 47,
+     "materials": 5,
+     "embeddedImages": 0,
+     "bytes": 994952
+    },
+    "shadowParts": {
+     "both": 47,
+     "cast": 0,
+     "receive": 0,
+     "none": 0
+    },
+    "meshes": 47,
+    "geometryCount": 47,
+    "materialCount": 5,
+    "textureCount": 0,
+    "sourceTriangles": 13124,
+    "vertices": 36719,
+    "bounds": {
+     "min": [
+      100.64,
+      3.6005,
+      57.254
+     ],
+     "max": [
+      101.6,
+      4.0155,
+      57.375
+     ]
+    }
+   }
+  ],
+  "assetDecodeTimings": [
+   {
+    "id": "a6.arclight.tidebay",
+    "decodeMs": 23.6
+   },
+   {
+    "id": "landmark.ai.core.ring-bay",
+    "decodeMs": 60
+   },
+   {
+    "id": "generic.foldleaf.library.entry",
+    "decodeMs": 39.9
+   },
+   {
+    "id": "matrix-research.identity",
+    "decodeMs": 4.9
+   }
+  ],
+  "timeSinceConstructionMs": 21849.5,
+  "materialCount": 47,
+  "meshCount": 253,
+  "sourceGeometries": 252,
+  "originalTextureObjects": 49,
+  "frameCount": 2212,
+  "timeSec": 16.5,
+  "lastPoseId": "foldleaf-oblique",
+  "nodeCount": 1000,
+  "qualityLevel": 0,
+  "scaleProbe": {
+   "logicalNodePrefix": 1000,
+   "allocatedInstances": 10000,
+   "observedMainCameraDraws": 2,
+   "instancesAcrossThoseDraws": 2000,
+   "trianglesAcrossThoseDraws": 16000,
+   "note": "Observed main-camera mesh draw hook; not per-node visibility, GPU timing or pixel coverage."
+  },
+  "actualSettings": {
+   "sunDirection": [
+    -0.40161,
+    0.7229,
+    0.56225
+   ],
+   "sunIntensity": 1.22,
+   "skyIntensity": 0.62,
+   "pointLightCount": 12,
+   "shadowMapSize": 2048,
+   "shadowRadius": 1,
+   "shadowBias": -0.00035,
+   "shadowNormalBiasM": 0.04,
+   "shadowKernel": "Three r187 native 5 Vogel-disk comparison taps; not literal square 3x3",
+   "reflectionSize": 128,
+   "environmentIntensity": 0.74,
+   "rainCount": 2048,
+   "farSetCount": 4,
+   "colorOut": "sRGB",
+   "tone": "None",
+   "exposureEV": 0
+  },
+  "protection": {
+   "fullGeometryIdentityAndCountsUnchanged": true,
+   "sourceDigests": [
+    "2bd5cf670c90b97975d496ec2762ee6192164fe43be400a4706575d644555f6f",
+    "9ef4b25d42c9d16a037ae932186da6c0ccb2c5b0d172551aeb464862056b8ea3",
+    "eeb43663b474580341a59b642ce5759cd02bc3e2e87b754c566379de453982a6",
+    "f28d6058346454f9ce572e6e4b6678e5d814edbab5d96381f5f6a7ae6ee1834a"
+   ],
+   "allFourFarSets": 4,
+   "actualFarGroupNames": [
+    "A6_FAR_DECOR_0",
+    "A6_FAR_DECOR_1",
+    "A6_FAR_DECOR_2",
+    "A6_FAR_DECOR_3"
+   ],
+   "terrainAndNearMaterialsNotSwapped": true,
+   "sourceMeshVisibilityUnchanged": true,
+   "waterMesh": "A6_WATER_SURFACE",
+   "sourceMeshPrimitives": 252,
+   "probePrefix": 1000,
+   "probeTriangleCount": 8000,
+   "reflectionFaces128": true,
+   "renderScaleUnchanged": true
+  },
+  "backend": "webgl2",
+  "rendererString": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Laptop GPU (0x00002D58) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "rendererVendor": "Google Inc. (NVIDIA)",
+  "version": "Three.js r187",
+  "apiVersion": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+  "glsl": "WebGL GLSL ES 3.00 (OpenGL ES GLSL ES 3.0 Chromium)",
+  "width": 2560,
+  "height": 1600,
+  "pixelRatio": 1,
+  "requestedWidth": 2560,
+  "requestedHeight": 1600,
+  "actualMSAA": false,
+  "defaultFramebufferSamples": 0,
+  "hardwareInfoExposed": true,
+  "contextLost": false,
+  "maxTextureSize": 16384,
+  "renderCalls": 358,
+  "triangles": 486986,
+  "lineSegments": 2048,
+  "textureCount": 56,
+  "allocatedGeometries": 255,
+  "programCount": 23,
+  "submitCount": 2212,
+  "lastSubmitCpuMs": 2.899999998509884,
+  "timings": {
+   "start": 222.89999999850988,
+   "mode": "locked",
+   "contextMs": 353.6000000014901,
+   "sceneReadyMs": 501.4000000022352,
+   "firstDrawSubmitCostMs": 5009.699999999255,
+   "firstDrawSubmitMs": 5511.800000000745,
+   "firstRequestedFenceMs": 0,
+   "lastRequestedFenceMs": 0,
+   "syncFences": 3
+  },
+  "counterScope": "renderer.info manually reset once before each measured scene render; counters include any Three GPU submission subpasses. CPU submission is not presented frame time."
+ },
+ "routeSHA256": "f1d8b56aa203d80350b7328d95f2b23448aa5715f5859fd0b2486305715afe6c",
+ "guiPick": {
+  "events": [
+   {
+    "kind": "机位",
+    "id": "e1-1m"
+   },
+   {
+    "kind": "选取",
+    "object": {
+     "id": "landmark.ai.core.ring-bay",
+     "mesh": "LMRTE1FrontIndex_6",
+     "point": [
+      30.45509,
+      16.38634,
+      4.476
+     ],
+     "distance": 1,
+     "kind": "actual-triangle",
+     "ignoresDecorativeScaleProbe": true
+    }
+   }
+  ],
+  "workbench": {
+   "filename": "workbench.png",
+   "sha256": "f2664aa55a60e4f64e85914f4c12b1899a4c8a70e4d57d24a8323df07a99306e",
+   "pixels": [
+    2560,
+    1600
+   ],
+   "lumaStdDev": 54.32378891875573
+  }
+ },
+ "network": {
+  "requests": [
+   "/docs/v2r/evidence/A6/benchmark/index.html?engine=three-webgl&mode=locked&nodes=1000",
+   "/docs/v2r/evidence/A6/benchmark/style.css",
+   "/docs/v2r/evidence/A6/benchmark/benchmark.js",
+   "/docs/v2r/evidence/A6/benchmark/shared.mjs",
+   "/docs/v2r/evidence/A6/common/fixture.json",
+   "/docs/v2r/evidence/A6/common/arclight-tidebay.glb",
+   "/docs/v2r/evidence/A5/landmark/landmark-junction.glb",
+   "/docs/v2r/evidence/A5/generic/runtime/foldleaf-entry.glb",
+   "/docs/v2r/evidence/A5/generic/runtime/matrix-marker.glb",
+   "/docs/v2r/evidence/A6/common/probe-f32le.bin",
+   "/docs/v2r/evidence/A6/common/reflection/px.png",
+   "/docs/v2r/evidence/A6/common/reflection/nx.png",
+   "/docs/v2r/evidence/A6/common/reflection/py.png",
+   "/docs/v2r/evidence/A6/common/reflection/ny.png",
+   "/docs/v2r/evidence/A6/common/reflection/pz.png",
+   "/docs/v2r/evidence/A6/common/reflection/nz.png",
+   "/docs/v2r/evidence/A6/three-webgl/adapter.js",
+   "/docs/v2r/evidence/A6/three-webgl/vendor/three.r187.js",
+   "/docs/v2r/evidence/A6/three-webgl/three-scene.js",
+   "/docs/v2r/evidence/A6/common/shared-fx.mjs",
+   "/docs/v2r/evidence/A6/three-webgl/integrity.mjs",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>"
+  ],
+  "external": [],
+  "badResponses": [],
+  "errors": [],
+  "warnings": []
+ },
+ "backgroundProxyDenials": 10,
+ "end": "2026-12-24T09:40:36.917719+00:00"
+}
