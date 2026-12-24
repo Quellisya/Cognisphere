@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark"><meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:,"><link rel="stylesheet" href="../../A2/runtime/style.css"><link rel="stylesheet" href="../../A2/controls/controls.css">
+<link rel="stylesheet" href="../../A2/space/relations.css"><link rel="stylesheet" href="../../A10/panels/panels.css">
+<title>知穹 · G0 规模化补验</title><link rel="stylesheet" href="../learning/learning.css"><link rel="stylesheet" href="scale.css"></head>
+<body>
+<main aria-label="知穹三维探索与轻量学习"><div id="scale-scene">
+<div id="viewport" class="viewport"><canvas id="stage" width="2560" height="1600" tabindex="0" aria-label="可操控的实时三维视图"></canvas>
+<div id="labels" class="labels"></div><div id="relation-labels"></div><div id="crosshair" hidden aria-hidden="true"></div></div>
+<div class="chrome" aria-label="探索控件"><header class="bar">
+<div class="title"><span class="title-mark" aria-hidden="true">✧</span><div><strong>知穹</strong><span>认知宇宙 · G0 规模化补验</span></div></div>
+<nav id="breadcrumb" aria-label="实际访问路径"></nav>
+<div class="actions"><button type="button" id="guide-toggle" disabled>向导</button><button type="button" id="control-toggle" disabled>验收控制</button><button type="button" id="back" disabled>返回上层</button><span id="backend-label">检测硬件</span></div>
+</header>
+<div id="state-chip" aria-live="polite">载入本地三维素材…</div>
+<div id="fault" hidden aria-live="assertive"></div>
+<div id="notice" class="notice" aria-live="polite"></div>
+<section id="planet-controls" hidden aria-label="飞行操作">
+<div id="telemetry"></div>
+<label for="speed">油门 <select id="speed"><option value=".72">近航</option><option value=".4">精细</option><option value="1">巡航</option><option value="2.2">快速</option></select></label>
+<button type="button" id="pause" aria-pressed="false">冻结镜头</button>
+<span class="touchset"><button data-drive="forward" aria-label="向前">↑</button><button data-drive="strafe-" aria-label="左移">←</button><button data-drive="strafe" aria-label="右移">→</button><button data-drive="rise-" aria-label="降高">降</button><button data-drive="rise" aria-label="升高">升</button></span>
+</section>
+<footer><span id="hint">拖动平移 · 滚轮缩放 · 选择天体深入</span><span>隔离合成数据 · 不访问个人知识库</span></footer>
+</div>
+<section id="layers" hidden aria-label="显示层与备考"><div id="relation-controls"></div></section>
+<div id="guide-panel"></div><aside id="control-panel" aria-label="折叠验收控制"></aside><section id="core-panel" class="core-panel" hidden></section><section id="offline-panel" class="benchmark-panel" hidden></section><section id="benchmark-panel" class="benchmark-panel" hidden></section><aside id="data-panel" aria-label="知识详情"></aside>
+<div id="scale-tools" aria-label="快捷学习与规模复验">
+ <div class="scale-quick"><button type="button" data-scale-learning="search" title="Ctrl+K">搜索</button><button type="button" data-scale-learning="today">今日复习</button><button type="button" data-scale-learning="index">主题索引</button></div>
+ <details id="scale-panel"><summary>程序化城市</summary>
+  <div class="scale-panel-body">
+   <p><strong>规模化补验</strong> · 隔离合成数据，不是正式知识库</p>
+   <label>建筑配方 <select id="scale-count"><option value="100">100</option><option value="1000">1,000</option><option value="10000">10,000</option></select></label>
+   <label>样板星球 <select id="scale-planet"><option value="P-ML-01">机器学习</option><option value="G0S:P-CSAPP">计算机系统试验</option><option value="G0S:P-GENERIC">潮汐声学试验</option></select></label>
+   <button type="button" id="scale-locate" disabled>定位一栋代表建筑</button>
+   <div id="scale-observations"><button type="button" id="scale-near" disabled>近景</button><button type="button" id="scale-side" disabled>斜侧机位</button><button type="button" id="scale-overview" disabled>街区全景</button><button type="button" id="scale-hybrid" disabled>旧城与新街区</button></div>
+   <div id="scale-style-controls"><label>建筑变体 <select id="scale-style"><option value="jade">玉绿</option><option value="copper">铜色</option><option value="slate">青岩</option></select></label><label>艺术资源 <select id="scale-art-revision"><option value="1">版本 1</option><option value="2">版本 2</option></select></label><button type="button" id="scale-recipe-preview" disabled>预览</button><button type="button" id="scale-recipe-confirm" disabled>确认变体</button><button type="button" id="scale-recipe-cancel" disabled>取消</button><small id="scale-recipe-status" role="status">只修改本次隔离外观，不改变知识、位置或成长。</small></div>
+   <div id="scale-growth-controls"><button type="button" id="scale-replay" disabled>复看施工</button><button type="button" id="scale-skip" disabled>跳过</button><small id="scale-growth-status" role="status">已有核验阶段的分件演出，不作奖励或核验。</small></div>
+   <div id="scale-pressure-controls"><label>雨夜路线 <select id="scale-pressure-mode"><option value="locked">锁最高 18秒</option><option value="adaptive">自动适配 18秒</option></select></label><button type="button" id="scale-pressure-start" disabled>开始实测</button><button type="button" id="scale-pressure-stop" disabled>停止</button><span id="scale-pressure-status" role="status">先定位万级配方中的建筑。</span></div>
+   <p id="scale-status" aria-live="polite">正在构建隔离配方。</p><small>显式跳到地块，可返回来处。不同星球采用同一地形模板；不计作自由飞行。</small>
+  </div>
+ </details>
+ <div id="scale-selection" role="status" hidden><strong id="scale-focused-name"></strong><span id="scale-focused-meta"></span><button type="button" id="scale-open-focused">阅读／复习</button><button type="button" id="scale-clear-focused">收起</button></div>
+</div>
+<div id="scale-scope-badge" hidden></div></div><div id='scale-learning-host'></div></main><script type="module" src="main.mjs"></script></body></html>
