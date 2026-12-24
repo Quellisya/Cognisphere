@@ -1,0 +1,27 @@
+{
+  "fixture": "isolated G0 S-E CPU index; not geometry",
+  "engine": "v26.4.0",
+  "checks": [
+    "100000 independent IDs / 10000 real registry projections / 90000 index-only",
+    "exact title, FTS aliases, NFKC case, ranking, ID, bounded pages",
+    "same topic names across multiple planets still filter correctly",
+    "missing, archived, denied, deleted, candidate do not surface; duplicate cannot replace",
+    "today uses authorized due tasks, stable order, active-goal deduplication; no writeback"
+  ],
+  "count": {
+    "records": 100000,
+    "mapped": 10000,
+    "indexOnly": 90000,
+    "ignored": 0,
+    "duplicates": 0,
+    "revision": 100000
+  },
+  "buildMs": 362.541,
+  "search": {
+    "runs": 42,
+    "p50Ms": 8.748,
+    "p95Ms": 23.071,
+    "maxMs": 24.857
+  },
+  "persistedWrites": 0
+}

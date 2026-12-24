@@ -1,0 +1,1510 @@
+{
+  "schema": "cognisphere-g0-scale-telemetry-v1",
+  "timeOriginMs": 1798120730139.4,
+  "startMs": 12087,
+  "stopMs": 15340.799999998882,
+  "fixture": "G0-programmatic-1000",
+  "mode": "isolated-browser",
+  "backend": "webgpu",
+  "quality": "candidate",
+  "nativeSize": [
+    2560,
+    1600
+  ],
+  "frames": [
+    {
+      "rafMs": 12088.1,
+      "submitStartMs": 12089.299999998882,
+      "submitEndMs": 12099.099999999627,
+      "phase": "surface"
+    },
+    {
+      "rafMs": 12106.3,
+      "submitStartMs": 12107.699999999255,
+      "submitEndMs": 12112,
+      "phase": "surface"
+    },
+    {
+      "rafMs": 12124.4,
+      "submitStartMs": 12125.799999998882,
+      "submitEndMs": 12129.199999999255,
+      "phase": "surface"
+    },
+    {
+      "rafMs": 12142.6,
+      "submitStartMs": 12143.400000000373,
+      "submitEndMs": 12147.299999998882,
+      "phase": "surface"
+    },
+    {
+      "rafMs": 12154.8,
+      "submitStartMs": 12155.900000000373,
+      "submitEndMs": 12171.599999999627,
+      "phase": "surface"
+    },
+    {
+      "rafMs": 12173.1,
+      "submitStartMs": 12175,
+      "submitEndMs": 12180,
+      "phase": "surface"
+    },
+    {
+      "rafMs": 12251.8,
+      "submitStartMs": 12256.299999998882,
+      "submitEndMs": 12260.599999999627,
+      "phase": "surface"
+    },
+    {
+      "rafMs": 12269.9,
+      "submitStartMs": 12270.900000000373,
+      "submitEndMs": 12275,
+      "phase": "surface"
+    },
+    {
+      "rafMs": 12288,
+      "submitStartMs": 12289.199999999255,
+      "submitEndMs": 12293.199999999255,
+      "phase": "surface"
+    },
+    {
+      "rafMs": 12306.3,
+      "submitStartMs": 12307.099999999627,
+      "submitEndMs": 12311.299999998882,
+      "phase": "surface"
+    },
+    {
+      "rafMs": 12318.3,
+      "submitStartMs": 12319.099999999627,
+      "submitEndMs": 12323.599999999627,
+      "phase": "surface"
+    },
+    {
+      "rafMs": 12336.5,
+      "submitStartMs": 12339,
+      "submitEndMs": 12343.199999999255,
+      "phase": "surface"
+    },
+    {
+      "rafMs": 12354.8,
+      "submitStartMs": 12356.900000000373,
+      "submitEndMs": 12361.5,
+      "phase": "surface"
+    },
+    {
+      "rafMs": 12373.4,
+      "submitStartMs": 12374.099999999627,
+      "submitEndMs": 12379.099999999627,
+      "phase": "surface"
+    },
+    {
+      "rafMs": 12385,
+      "submitStartMs": 12385.799999998882,
+      "submitEndMs": 12390.099999999627,
+      "phase": "surface"
+    },
+    {
+      "rafMs": 12403.3,
+      "submitStartMs": 12404.099999999627,
+      "submitEndMs": 12408.199999999255,
+      "phase": "surface"
+    },
+    {
+      "rafMs": 12421.3,
+      "submitStartMs": 12422.900000000373,
+      "submitEndMs": 12428.199999999255,
+      "phase": "surface"
+    },
+    {
+      "rafMs": 12439.5,
+      "submitStartMs": 12440.599999999627,
+      "submitEndMs": 12445.099999999627,
+      "phase": "surface"
+    },
+    {
+      "rafMs": 12451.6,
+      "submitStartMs": 12452.400000000373,
+      "submitEndMs": 12458.599999999627,
+      "phase": "surface"
+    },
+    {
+      "rafMs": 12469.8,
+      "submitStartMs": 12470.699999999255,
+      "submitEndMs": 12475.5,
+      "phase": "surface"
+    },
+    {
+      "rafMs": 12488,
+      "submitStartMs": 12490.799999998882,
+      "submitEndMs": 12496.299999998882,
+      "phase": "surface"
+    },
+    {
+      "rafMs": 12506.3,
+      "submitStartMs": 12507,
+      "submitEndMs": 12511.400000000373,
+      "phase": "surface"
+    },
+    {
+      "rafMs": 12518.3,
+      "submitStartMs": 12519.099999999627,
+      "submitEndMs": 12523.400000000373,
+      "phase": "surface"
+    },
+    {
+      "rafMs": 12536.7,
+      "submitStartMs": 12537.5,
+      "submitEndMs": 12542.199999999255,
+      "phase": "surface"
+    },
+    {
+      "rafMs": 12554.7,
+      "submitStartMs": 12556.5,
+      "submitEndMs": 12560.900000000373,
+      "phase": "surface"
+    },
+    {
+      "rafMs": 12572.8,
+      "submitStartMs": 12573.599999999627,
+      "submitEndMs": 12579.400000000373,
+      "phase": "surface"
+    },
+    {
+      "rafMs": 12585.2,
+      "submitStartMs": 12586.299999998882,
+      "submitEndMs": 12590.299999998882,
+      "phase": "surface"
+    },
+    {
+      "rafMs": 12603.1,
+      "submitStartMs": 12605.099999999627,
+      "submitEndMs": 12609.599999999627,
+      "phase": "surface"
+    },
+    {
+      "rafMs": 12621.6,
+      "submitStartMs": 12622.5,
+      "submitEndMs": 12627.5,
+      "phase": "surface"
+    },
+    {
+      "rafMs": 12639.6,
+      "submitStartMs": 12640.199999999255,
+      "submitEndMs": 12645.199999999255,
+      "phase": "surface"
+    },
+    {
+      "rafMs": 12657.6,
+      "submitStartMs": 12658.5,
+      "submitEndMs": 12662.900000000373,
+      "phase": "surface"
+    },
+    {
+      "rafMs": 12669.8,
+      "submitStartMs": 12670.699999999255,
+      "submitEndMs": 12675.599999999627,
+      "phase": "surface"
+    },
+    {
+      "rafMs": 12687.9,
+      "submitStartMs": 12688.900000000373,
+      "submitEndMs": 12692.799999998882,
+      "phase": "surface"
+    },
+    {
+      "rafMs": 12706.3,
+      "submitStartMs": 12707.199999999255,
+      "submitEndMs": 12712.299999998882,
+      "phase": "surface"
+    },
+    {
+      "rafMs": 12718.3,
+      "submitStartMs": 12719.400000000373,
+      "submitEndMs": 12725,
+      "phase": "surface"
+    },
+    {
+      "rafMs": 12736.5,
+      "submitStartMs": 12737.400000000373,
+      "submitEndMs": 12741.799999998882,
+      "phase": "surface"
+    },
+    {
+      "rafMs": 12754.5,
+      "submitStartMs": 12756.5,
+      "submitEndMs": 12760.5,
+      "phase": "surface"
+    },
+    {
+      "rafMs": 12772.7,
+      "submitStartMs": 12773.400000000373,
+      "submitEndMs": 12778.299999998882,
+      "phase": "surface"
+    },
+    {
+      "rafMs": 12791.1,
+      "submitStartMs": 12791.699999999255,
+      "submitEndMs": 12796.199999999255,
+      "phase": "surface"
+    },
+    {
+      "rafMs": 12803,
+      "submitStartMs": 12803.799999998882,
+      "submitEndMs": 12808.099999999627,
+      "phase": "surface"
+    },
+    {
+      "rafMs": 12821.2,
+      "submitStartMs": 12822.099999999627,
+      "submitEndMs": 12827,
+      "phase": "surface"
+    },
+    {
+      "rafMs": 12839.5,
+      "submitStartMs": 12840.900000000373,
+      "submitEndMs": 12845.900000000373,
+      "phase": "surface"
+    },
+    {
+      "rafMs": 12851.6,
+      "submitStartMs": 12852.400000000373,
+      "submitEndMs": 12856.599999999627,
+      "phase": "surface"
+    },
+    {
+      "rafMs": 12869.9,
+      "submitStartMs": 12872.5,
+      "submitEndMs": 12876.900000000373,
+      "phase": "surface"
+    },
+    {
+      "rafMs": 12888,
+      "submitStartMs": 12889,
+      "submitEndMs": 12893.599999999627,
+      "phase": "surface"
+    },
+    {
+      "rafMs": 12906,
+      "submitStartMs": 12906.900000000373,
+      "submitEndMs": 12911.299999998882,
+      "phase": "surface"
+    },
+    {
+      "rafMs": 12924.3,
+      "submitStartMs": 12925.299999998882,
+      "submitEndMs": 12930.400000000373,
+      "phase": "surface"
+    },
+    {
+      "rafMs": 12936.6,
+      "submitStartMs": 12937.5,
+      "submitEndMs": 12942.199999999255,
+      "phase": "surface"
+    },
+    {
+      "rafMs": 12954.5,
+      "submitStartMs": 12955.5,
+      "submitEndMs": 12960.199999999255,
+      "phase": "surface"
+    },
+    {
+      "rafMs": 12972.6,
+      "submitStartMs": 12973.400000000373,
+      "submitEndMs": 12978.299999998882,
+      "phase": "surface"
+    },
+    {
+      "rafMs": 12984.9,
+      "submitStartMs": 12985.599999999627,
+      "submitEndMs": 12989.599999999627,
+      "phase": "surface"
+    },
+    {
+      "rafMs": 13002.9,
+      "submitStartMs": 13003.5,
+      "submitEndMs": 13008.400000000373,
+      "phase": "surface"
+    },
+    {
+      "rafMs": 13021.2,
+      "submitStartMs": 13023.199999999255,
+      "submitEndMs": 13027.199999999255,
+      "phase": "surface"
+    },
+    {
+      "rafMs": 13039.3,
+      "submitStartMs": 13040.5,
+      "submitEndMs": 13044.400000000373,
+      "phase": "surface"
+    },
+    {
+      "rafMs": 13057.5,
+      "submitStartMs": 13058.199999999255,
+      "submitEndMs": 13062.099999999627,
+      "phase": "surface"
+    },
+    {
+      "rafMs": 13069.6,
+      "submitStartMs": 13070.299999998882,
+      "submitEndMs": 13074.099999999627,
+      "phase": "surface"
+    },
+    {
+      "rafMs": 13087.9,
+      "submitStartMs": 13088.400000000373,
+      "submitEndMs": 13093.099999999627,
+      "phase": "surface"
+    },
+    {
+      "rafMs": 13106,
+      "submitStartMs": 13108.900000000373,
+      "submitEndMs": 13113.5,
+      "phase": "surface"
+    },
+    {
+      "rafMs": 13124.3,
+      "submitStartMs": 13124.799999998882,
+      "submitEndMs": 13128.799999998882,
+      "phase": "surface"
+    },
+    {
+      "rafMs": 13136.2,
+      "submitStartMs": 13136.900000000373,
+      "submitEndMs": 13142.299999998882,
+      "phase": "surface"
+    },
+    {
+      "rafMs": 13154.4,
+      "submitStartMs": 13155,
+      "submitEndMs": 13160.900000000373,
+      "phase": "surface"
+    },
+    {
+      "rafMs": 13172.6,
+      "submitStartMs": 13173.299999998882,
+      "submitEndMs": 13179.099999999627,
+      "phase": "surface"
+    },
+    {
+      "rafMs": 13190.8,
+      "submitStartMs": 13191.299999998882,
+      "submitEndMs": 13195.099999999627,
+      "phase": "surface"
+    },
+    {
+      "rafMs": 13202.9,
+      "submitStartMs": 13203.299999998882,
+      "submitEndMs": 13208.5,
+      "phase": "surface"
+    },
+    {
+      "rafMs": 13221.1,
+      "submitStartMs": 13222.900000000373,
+      "submitEndMs": 13227.900000000373,
+      "phase": "surface"
+    },
+    {
+      "rafMs": 13239.3,
+      "submitStartMs": 13239.900000000373,
+      "submitEndMs": 13244.599999999627,
+      "phase": "surface"
+    },
+    {
+      "rafMs": 13257.5,
+      "submitStartMs": 13258.199999999255,
+      "submitEndMs": 13262.900000000373,
+      "phase": "surface"
+    },
+    {
+      "rafMs": 13269.7,
+      "submitStartMs": 13270.5,
+      "submitEndMs": 13274.799999998882,
+      "phase": "surface"
+    },
+    {
+      "rafMs": 13287.8,
+      "submitStartMs": 13288.599999999627,
+      "submitEndMs": 13292.900000000373,
+      "phase": "surface"
+    },
+    {
+      "rafMs": 13305.9,
+      "submitStartMs": 13306.799999998882,
+      "submitEndMs": 13312,
+      "phase": "surface"
+    },
+    {
+      "rafMs": 13324.1,
+      "submitStartMs": 13324.699999999255,
+      "submitEndMs": 13329.900000000373,
+      "phase": "surface"
+    },
+    {
+      "rafMs": 13336.3,
+      "submitStartMs": 13336.799999998882,
+      "submitEndMs": 13341.599999999627,
+      "phase": "surface"
+    },
+    {
+      "rafMs": 13354.5,
+      "submitStartMs": 13355.199999999255,
+      "submitEndMs": 13359.699999999255,
+      "phase": "surface"
+    },
+    {
+      "rafMs": 13372.7,
+      "submitStartMs": 13373.299999998882,
+      "submitEndMs": 13377.400000000373,
+      "phase": "surface"
+    },
+    {
+      "rafMs": 13390.8,
+      "submitStartMs": 13391.400000000373,
+      "submitEndMs": 13396,
+      "phase": "surface"
+    },
+    {
+      "rafMs": 13402.9,
+      "submitStartMs": 13403.699999999255,
+      "submitEndMs": 13407.5,
+      "phase": "surface"
+    },
+    {
+      "rafMs": 13421.1,
+      "submitStartMs": 13421.699999999255,
+      "submitEndMs": 13426.299999998882,
+      "phase": "surface"
+    },
+    {
+      "rafMs": 13439.2,
+      "submitStartMs": 13439.900000000373,
+      "submitEndMs": 13444.599999999627,
+      "phase": "surface"
+    },
+    {
+      "rafMs": 13457.5,
+      "submitStartMs": 13458.099999999627,
+      "submitEndMs": 13462.900000000373,
+      "phase": "surface"
+    },
+    {
+      "rafMs": 13469.5,
+      "submitStartMs": 13470.199999999255,
+      "submitEndMs": 13475,
+      "phase": "surface"
+    },
+    {
+      "rafMs": 13487.8,
+      "submitStartMs": 13488.5,
+      "submitEndMs": 13492.599999999627,
+      "phase": "surface"
+    },
+    {
+      "rafMs": 13505.9,
+      "submitStartMs": 13506.699999999255,
+      "submitEndMs": 13510.900000000373,
+      "phase": "surface"
+    },
+    {
+      "rafMs": 13524.1,
+      "submitStartMs": 13524.599999999627,
+      "submitEndMs": 13529.400000000373,
+      "phase": "surface"
+    },
+    {
+      "rafMs": 13536.2,
+      "submitStartMs": 13536.799999998882,
+      "submitEndMs": 13540.5,
+      "phase": "surface"
+    },
+    {
+      "rafMs": 13554.3,
+      "submitStartMs": 13555.099999999627,
+      "submitEndMs": 13558.900000000373,
+      "phase": "surface"
+    },
+    {
+      "rafMs": 13572.6,
+      "submitStartMs": 13573.5,
+      "submitEndMs": 13577.799999998882,
+      "phase": "surface"
+    },
+    {
+      "rafMs": 13590.7,
+      "submitStartMs": 13592.5,
+      "submitEndMs": 13597.699999999255,
+      "phase": "surface"
+    },
+    {
+      "rafMs": 13602.7,
+      "submitStartMs": 13603.299999998882,
+      "submitEndMs": 13607.099999999627,
+      "phase": "surface"
+    },
+    {
+      "rafMs": 13620.9,
+      "submitStartMs": 13621.599999999627,
+      "submitEndMs": 13625.799999998882,
+      "phase": "surface"
+    },
+    {
+      "rafMs": 13639.1,
+      "submitStartMs": 13641.199999999255,
+      "submitEndMs": 13645.799999998882,
+      "phase": "surface"
+    },
+    {
+      "rafMs": 13657.3,
+      "submitStartMs": 13658.099999999627,
+      "submitEndMs": 13663.799999998882,
+      "phase": "surface"
+    },
+    {
+      "rafMs": 13669.4,
+      "submitStartMs": 13669.900000000373,
+      "submitEndMs": 13674,
+      "phase": "surface"
+    },
+    {
+      "rafMs": 13687.6,
+      "submitStartMs": 13688.400000000373,
+      "submitEndMs": 13693.099999999627,
+      "phase": "surface"
+    },
+    {
+      "rafMs": 13705.8,
+      "submitStartMs": 13706.400000000373,
+      "submitEndMs": 13711.299999998882,
+      "phase": "surface"
+    },
+    {
+      "rafMs": 13724,
+      "submitStartMs": 13724.699999999255,
+      "submitEndMs": 13729.199999999255,
+      "phase": "surface"
+    },
+    {
+      "rafMs": 13736.1,
+      "submitStartMs": 13736.599999999627,
+      "submitEndMs": 13740.699999999255,
+      "phase": "surface"
+    },
+    {
+      "rafMs": 13754.3,
+      "submitStartMs": 13755.299999998882,
+      "submitEndMs": 13759.400000000373,
+      "phase": "surface"
+    },
+    {
+      "rafMs": 13772.5,
+      "submitStartMs": 13773.099999999627,
+      "submitEndMs": 13777.400000000373,
+      "phase": "surface"
+    },
+    {
+      "rafMs": 13790.7,
+      "submitStartMs": 13791.400000000373,
+      "submitEndMs": 13796,
+      "phase": "surface"
+    },
+    {
+      "rafMs": 13802.9,
+      "submitStartMs": 13803.400000000373,
+      "submitEndMs": 13808,
+      "phase": "surface"
+    },
+    {
+      "rafMs": 13821,
+      "submitStartMs": 13821.699999999255,
+      "submitEndMs": 13825.400000000373,
+      "phase": "surface"
+    },
+    {
+      "rafMs": 13839.1,
+      "submitStartMs": 13839.799999998882,
+      "submitEndMs": 13844.900000000373,
+      "phase": "surface"
+    },
+    {
+      "rafMs": 13857.3,
+      "submitStartMs": 13858,
+      "submitEndMs": 13863.400000000373,
+      "phase": "surface"
+    },
+    {
+      "rafMs": 13869.7,
+      "submitStartMs": 13870.299999998882,
+      "submitEndMs": 13875.299999998882,
+      "phase": "surface"
+    },
+    {
+      "rafMs": 13887.6,
+      "submitStartMs": 13888.299999998882,
+      "submitEndMs": 13892,
+      "phase": "surface"
+    },
+    {
+      "rafMs": 13905.8,
+      "submitStartMs": 13906.299999998882,
+      "submitEndMs": 13911,
+      "phase": "surface"
+    },
+    {
+      "rafMs": 13924,
+      "submitStartMs": 13924.900000000373,
+      "submitEndMs": 13929.799999998882,
+      "phase": "surface"
+    },
+    {
+      "rafMs": 13936.1,
+      "submitStartMs": 13936.799999998882,
+      "submitEndMs": 13941.199999999255,
+      "phase": "surface"
+    },
+    {
+      "rafMs": 13954.2,
+      "submitStartMs": 13954.900000000373,
+      "submitEndMs": 13961,
+      "phase": "surface"
+    },
+    {
+      "rafMs": 13972.5,
+      "submitStartMs": 13973.5,
+      "submitEndMs": 13979.799999998882,
+      "phase": "surface"
+    },
+    {
+      "rafMs": 13990.6,
+      "submitStartMs": 13991.5,
+      "submitEndMs": 13995.699999999255,
+      "phase": "surface"
+    },
+    {
+      "rafMs": 14002.6,
+      "submitStartMs": 14003.400000000373,
+      "submitEndMs": 14007.299999998882,
+      "phase": "surface"
+    },
+    {
+      "rafMs": 14020.8,
+      "submitStartMs": 14021.400000000373,
+      "submitEndMs": 14025.199999999255,
+      "phase": "surface"
+    },
+    {
+      "rafMs": 14039,
+      "submitStartMs": 14039.5,
+      "submitEndMs": 14043.599999999627,
+      "phase": "surface"
+    },
+    {
+      "rafMs": 14057.2,
+      "submitStartMs": 14058.799999998882,
+      "submitEndMs": 14062.799999998882,
+      "phase": "surface"
+    },
+    {
+      "rafMs": 14069.3,
+      "submitStartMs": 14069.900000000373,
+      "submitEndMs": 14073.900000000373,
+      "phase": "surface"
+    },
+    {
+      "rafMs": 14087.7,
+      "submitStartMs": 14088.799999998882,
+      "submitEndMs": 14093.099999999627,
+      "phase": "surface"
+    },
+    {
+      "rafMs": 14105.6,
+      "submitStartMs": 14106.299999998882,
+      "submitEndMs": 14111.099999999627,
+      "phase": "surface"
+    },
+    {
+      "rafMs": 14123.9,
+      "submitStartMs": 14124.799999998882,
+      "submitEndMs": 14129,
+      "phase": "surface"
+    },
+    {
+      "rafMs": 14136,
+      "submitStartMs": 14136.699999999255,
+      "submitEndMs": 14140.599999999627,
+      "phase": "surface"
+    },
+    {
+      "rafMs": 14154.2,
+      "submitStartMs": 14154.799999998882,
+      "submitEndMs": 14158.5,
+      "phase": "surface"
+    },
+    {
+      "rafMs": 14172.4,
+      "submitStartMs": 14173.299999998882,
+      "submitEndMs": 14178.099999999627,
+      "phase": "surface"
+    },
+    {
+      "rafMs": 14190.8,
+      "submitStartMs": 14191.400000000373,
+      "submitEndMs": 14195.299999998882,
+      "phase": "surface"
+    },
+    {
+      "rafMs": 14202.7,
+      "submitStartMs": 14203.199999999255,
+      "submitEndMs": 14206.799999998882,
+      "phase": "surface"
+    },
+    {
+      "rafMs": 14220.8,
+      "submitStartMs": 14221.299999998882,
+      "submitEndMs": 14225.599999999627,
+      "phase": "surface"
+    },
+    {
+      "rafMs": 14239,
+      "submitStartMs": 14239.599999999627,
+      "submitEndMs": 14243.099999999627,
+      "phase": "surface"
+    },
+    {
+      "rafMs": 14257.1,
+      "submitStartMs": 14257.799999998882,
+      "submitEndMs": 14261.900000000373,
+      "phase": "surface"
+    },
+    {
+      "rafMs": 14269.4,
+      "submitStartMs": 14270.099999999627,
+      "submitEndMs": 14274.199999999255,
+      "phase": "surface"
+    },
+    {
+      "rafMs": 14287.6,
+      "submitStartMs": 14288.199999999255,
+      "submitEndMs": 14292.299999998882,
+      "phase": "surface"
+    },
+    {
+      "rafMs": 14305.7,
+      "submitStartMs": 14306.400000000373,
+      "submitEndMs": 14310.599999999627,
+      "phase": "surface"
+    },
+    {
+      "rafMs": 14323.8,
+      "submitStartMs": 14324.5,
+      "submitEndMs": 14329,
+      "phase": "surface"
+    },
+    {
+      "rafMs": 14336,
+      "submitStartMs": 14336.699999999255,
+      "submitEndMs": 14341,
+      "phase": "surface"
+    },
+    {
+      "rafMs": 14354.2,
+      "submitStartMs": 14355,
+      "submitEndMs": 14359,
+      "phase": "surface"
+    },
+    {
+      "rafMs": 14372.3,
+      "submitStartMs": 14372.900000000373,
+      "submitEndMs": 14377.900000000373,
+      "phase": "surface"
+    },
+    {
+      "rafMs": 14390.4,
+      "submitStartMs": 14391,
+      "submitEndMs": 14395.099999999627,
+      "phase": "surface"
+    },
+    {
+      "rafMs": 14402.6,
+      "submitStartMs": 14403.199999999255,
+      "submitEndMs": 14407.199999999255,
+      "phase": "surface"
+    },
+    {
+      "rafMs": 14420.7,
+      "submitStartMs": 14421.299999998882,
+      "submitEndMs": 14426.099999999627,
+      "phase": "surface"
+    },
+    {
+      "rafMs": 14438.9,
+      "submitStartMs": 14439.699999999255,
+      "submitEndMs": 14444.5,
+      "phase": "surface"
+    },
+    {
+      "rafMs": 14457.1,
+      "submitStartMs": 14457.699999999255,
+      "submitEndMs": 14462,
+      "phase": "surface"
+    },
+    {
+      "rafMs": 14469.2,
+      "submitStartMs": 14469.699999999255,
+      "submitEndMs": 14474.099999999627,
+      "phase": "surface"
+    },
+    {
+      "rafMs": 14487.5,
+      "submitStartMs": 14488.400000000373,
+      "submitEndMs": 14493.199999999255,
+      "phase": "surface"
+    },
+    {
+      "rafMs": 14505.6,
+      "submitStartMs": 14506.400000000373,
+      "submitEndMs": 14510.599999999627,
+      "phase": "surface"
+    },
+    {
+      "rafMs": 14523.8,
+      "submitStartMs": 14524.400000000373,
+      "submitEndMs": 14528.5,
+      "phase": "surface"
+    },
+    {
+      "rafMs": 14535.9,
+      "submitStartMs": 14536.5,
+      "submitEndMs": 14540.5,
+      "phase": "surface"
+    },
+    {
+      "rafMs": 14554,
+      "submitStartMs": 14554.599999999627,
+      "submitEndMs": 14558.5,
+      "phase": "surface"
+    },
+    {
+      "rafMs": 14572.2,
+      "submitStartMs": 14572.699999999255,
+      "submitEndMs": 14577,
+      "phase": "surface"
+    },
+    {
+      "rafMs": 14590.4,
+      "submitStartMs": 14591.199999999255,
+      "submitEndMs": 14595.699999999255,
+      "phase": "surface"
+    },
+    {
+      "rafMs": 14602.5,
+      "submitStartMs": 14603.199999999255,
+      "submitEndMs": 14607.5,
+      "phase": "surface"
+    },
+    {
+      "rafMs": 14620.7,
+      "submitStartMs": 14621.400000000373,
+      "submitEndMs": 14625.299999998882,
+      "phase": "surface"
+    },
+    {
+      "rafMs": 14638.8,
+      "submitStartMs": 14639.599999999627,
+      "submitEndMs": 14643.599999999627,
+      "phase": "surface"
+    },
+    {
+      "rafMs": 14657,
+      "submitStartMs": 14657.599999999627,
+      "submitEndMs": 14661.799999998882,
+      "phase": "surface"
+    },
+    {
+      "rafMs": 14669.2,
+      "submitStartMs": 14669.699999999255,
+      "submitEndMs": 14674.299999998882,
+      "phase": "surface"
+    },
+    {
+      "rafMs": 14687.3,
+      "submitStartMs": 14688,
+      "submitEndMs": 14692,
+      "phase": "surface"
+    },
+    {
+      "rafMs": 14705.6,
+      "submitStartMs": 14706.199999999255,
+      "submitEndMs": 14710.199999999255,
+      "phase": "surface"
+    },
+    {
+      "rafMs": 14723.7,
+      "submitStartMs": 14724.5,
+      "submitEndMs": 14728.299999998882,
+      "phase": "surface"
+    },
+    {
+      "rafMs": 14735.8,
+      "submitStartMs": 14736.5,
+      "submitEndMs": 14741.299999998882,
+      "phase": "surface"
+    },
+    {
+      "rafMs": 14754,
+      "submitStartMs": 14754.799999998882,
+      "submitEndMs": 14758.699999999255,
+      "phase": "surface"
+    },
+    {
+      "rafMs": 14772.2,
+      "submitStartMs": 14772.799999998882,
+      "submitEndMs": 14777,
+      "phase": "surface"
+    },
+    {
+      "rafMs": 14790.3,
+      "submitStartMs": 14790.900000000373,
+      "submitEndMs": 14794.900000000373,
+      "phase": "surface"
+    },
+    {
+      "rafMs": 14802.5,
+      "submitStartMs": 14803.199999999255,
+      "submitEndMs": 14807.5,
+      "phase": "surface"
+    },
+    {
+      "rafMs": 14820.6,
+      "submitStartMs": 14822.299999998882,
+      "submitEndMs": 14826.299999998882,
+      "phase": "surface"
+    },
+    {
+      "rafMs": 14838.8,
+      "submitStartMs": 14839.5,
+      "submitEndMs": 14843.699999999255,
+      "phase": "surface"
+    },
+    {
+      "rafMs": 14857,
+      "submitStartMs": 14857.599999999627,
+      "submitEndMs": 14861.900000000373,
+      "phase": "surface"
+    },
+    {
+      "rafMs": 14869.1,
+      "submitStartMs": 14869.799999998882,
+      "submitEndMs": 14874.699999999255,
+      "phase": "surface"
+    },
+    {
+      "rafMs": 14887.3,
+      "submitStartMs": 14888,
+      "submitEndMs": 14892.099999999627,
+      "phase": "surface"
+    },
+    {
+      "rafMs": 14905.5,
+      "submitStartMs": 14906.599999999627,
+      "submitEndMs": 14912,
+      "phase": "surface"
+    },
+    {
+      "rafMs": 14923.6,
+      "submitStartMs": 14924.799999998882,
+      "submitEndMs": 14928.799999998882,
+      "phase": "surface"
+    },
+    {
+      "rafMs": 14935.8,
+      "submitStartMs": 14936.400000000373,
+      "submitEndMs": 14940.599999999627,
+      "phase": "surface"
+    },
+    {
+      "rafMs": 14954,
+      "submitStartMs": 14955,
+      "submitEndMs": 14960,
+      "phase": "surface"
+    },
+    {
+      "rafMs": 14972.1,
+      "submitStartMs": 14972.699999999255,
+      "submitEndMs": 14976.400000000373,
+      "phase": "surface"
+    },
+    {
+      "rafMs": 14990.3,
+      "submitStartMs": 14992.599999999627,
+      "submitEndMs": 14998.599999999627,
+      "phase": "surface"
+    },
+    {
+      "rafMs": 15002.5,
+      "submitStartMs": 15003.199999999255,
+      "submitEndMs": 15007.599999999627,
+      "phase": "surface"
+    },
+    {
+      "rafMs": 15020.6,
+      "submitStartMs": 15021.299999998882,
+      "submitEndMs": 15025.900000000373,
+      "phase": "surface"
+    },
+    {
+      "rafMs": 15038.8,
+      "submitStartMs": 15040.199999999255,
+      "submitEndMs": 15045,
+      "phase": "surface"
+    },
+    {
+      "rafMs": 15056.9,
+      "submitStartMs": 15057.599999999627,
+      "submitEndMs": 15062,
+      "phase": "surface"
+    },
+    {
+      "rafMs": 15069.3,
+      "submitStartMs": 15070.099999999627,
+      "submitEndMs": 15074.199999999255,
+      "phase": "surface"
+    },
+    {
+      "rafMs": 15087.3,
+      "submitStartMs": 15088,
+      "submitEndMs": 15093,
+      "phase": "surface"
+    },
+    {
+      "rafMs": 15105.5,
+      "submitStartMs": 15106.199999999255,
+      "submitEndMs": 15110.699999999255,
+      "phase": "surface"
+    },
+    {
+      "rafMs": 15123.7,
+      "submitStartMs": 15125.299999998882,
+      "submitEndMs": 15129.5,
+      "phase": "surface"
+    },
+    {
+      "rafMs": 15135.7,
+      "submitStartMs": 15136.400000000373,
+      "submitEndMs": 15140.5,
+      "phase": "surface"
+    },
+    {
+      "rafMs": 15154,
+      "submitStartMs": 15154.900000000373,
+      "submitEndMs": 15159.099999999627,
+      "phase": "surface"
+    },
+    {
+      "rafMs": 15172.1,
+      "submitStartMs": 15174.599999999627,
+      "submitEndMs": 15179.799999998882,
+      "phase": "surface"
+    },
+    {
+      "rafMs": 15190.2,
+      "submitStartMs": 15191,
+      "submitEndMs": 15195.099999999627,
+      "phase": "surface"
+    },
+    {
+      "rafMs": 15202.3,
+      "submitStartMs": 15203,
+      "submitEndMs": 15206.799999998882,
+      "phase": "surface"
+    },
+    {
+      "rafMs": 15220.5,
+      "submitStartMs": 15222.5,
+      "submitEndMs": 15226.699999999255,
+      "phase": "surface"
+    },
+    {
+      "rafMs": 15238.7,
+      "submitStartMs": 15239.299999998882,
+      "submitEndMs": 15243.799999998882,
+      "phase": "surface"
+    },
+    {
+      "rafMs": 15256.9,
+      "submitStartMs": 15257.5,
+      "submitEndMs": 15261.5,
+      "phase": "surface"
+    },
+    {
+      "rafMs": 15269,
+      "submitStartMs": 15269.599999999627,
+      "submitEndMs": 15273.400000000373,
+      "phase": "surface"
+    },
+    {
+      "rafMs": 15287.2,
+      "submitStartMs": 15288.799999998882,
+      "submitEndMs": 15293.199999999255,
+      "phase": "surface"
+    },
+    {
+      "rafMs": 15305.3,
+      "submitStartMs": 15307.099999999627,
+      "submitEndMs": 15312.799999998882,
+      "phase": "surface"
+    },
+    {
+      "rafMs": 15323.6,
+      "submitStartMs": 15324.099999999627,
+      "submitEndMs": 15328.099999999627,
+      "phase": "surface"
+    },
+    {
+      "rafMs": 15335.7,
+      "submitStartMs": 15336.5,
+      "submitEndMs": 15340.599999999627,
+      "phase": "surface"
+    }
+  ],
+  "windows": [
+    {
+      "id": 1,
+      "phase": "tier-1000-native",
+      "startMs": 12087,
+      "endMs": 15340.799999998882,
+      "startFrameIndex": 0,
+      "endFrameIndex": 192
+    }
+  ],
+  "interactions": [],
+  "longTasks": [],
+  "counts": [
+    {
+      "atMs": 12087.099999999627,
+      "phase": "tier-1000-native",
+      "logicalKnowledge": 100000,
+      "recipeCount": 1000,
+      "assembledBuildings": 26,
+      "aggregatedBuildings": 0,
+      "aggregateProxies": 0,
+      "queuedBuilds": 38,
+      "drawCalls": 606,
+      "triangles": 643152,
+      "textures": 61,
+      "geometries": 1065,
+      "indexRecords": 100000
+    },
+    {
+      "atMs": 12089.299999998882,
+      "phase": "surface",
+      "logicalKnowledge": 100000,
+      "recipeCount": 1000,
+      "assembledBuildings": 28,
+      "aggregatedBuildings": 0,
+      "aggregateProxies": 0,
+      "queuedBuilds": 37,
+      "drawCalls": 606,
+      "triangles": 643152,
+      "textures": 61,
+      "geometries": 1065,
+      "indexRecords": 100000
+    },
+    {
+      "atMs": 12338.799999998882,
+      "phase": "surface",
+      "logicalKnowledge": 100000,
+      "recipeCount": 1000,
+      "assembledBuildings": 49,
+      "aggregatedBuildings": 0,
+      "aggregateProxies": 0,
+      "queuedBuilds": 28,
+      "drawCalls": 705,
+      "triangles": 648262,
+      "textures": 61,
+      "geometries": 1066,
+      "indexRecords": 100000
+    },
+    {
+      "atMs": 12586.099999999627,
+      "phase": "surface",
+      "logicalKnowledge": 100000,
+      "recipeCount": 1000,
+      "assembledBuildings": 77,
+      "aggregatedBuildings": 20,
+      "aggregateProxies": 20,
+      "queuedBuilds": 17,
+      "drawCalls": 735,
+      "triangles": 650110,
+      "textures": 61,
+      "geometries": 1066,
+      "indexRecords": 100000
+    },
+    {
+      "atMs": 12840.699999999255,
+      "phase": "surface",
+      "logicalKnowledge": 100000,
+      "recipeCount": 1000,
+      "assembledBuildings": 105,
+      "aggregatedBuildings": 56,
+      "aggregateProxies": 56,
+      "queuedBuilds": 5,
+      "drawCalls": 739,
+      "triangles": 650206,
+      "textures": 61,
+      "geometries": 1066,
+      "indexRecords": 100000
+    },
+    {
+      "atMs": 13088.299999998882,
+      "phase": "surface",
+      "logicalKnowledge": 100000,
+      "recipeCount": 1000,
+      "assembledBuildings": 121,
+      "aggregatedBuildings": 74,
+      "aggregateProxies": 74,
+      "queuedBuilds": 0,
+      "drawCalls": 746,
+      "triangles": 650578,
+      "textures": 61,
+      "geometries": 1066,
+      "indexRecords": 100000
+    },
+    {
+      "atMs": 13336.699999999255,
+      "phase": "surface",
+      "logicalKnowledge": 100000,
+      "recipeCount": 1000,
+      "assembledBuildings": 121,
+      "aggregatedBuildings": 74,
+      "aggregateProxies": 74,
+      "queuedBuilds": 0,
+      "drawCalls": 746,
+      "triangles": 650578,
+      "textures": 61,
+      "geometries": 1066,
+      "indexRecords": 100000
+    },
+    {
+      "atMs": 13592.299999998882,
+      "phase": "surface",
+      "logicalKnowledge": 100000,
+      "recipeCount": 1000,
+      "assembledBuildings": 121,
+      "aggregatedBuildings": 74,
+      "aggregateProxies": 74,
+      "queuedBuilds": 0,
+      "drawCalls": 746,
+      "triangles": 650578,
+      "textures": 61,
+      "geometries": 1066,
+      "indexRecords": 100000
+    },
+    {
+      "atMs": 13839.699999999255,
+      "phase": "surface",
+      "logicalKnowledge": 100000,
+      "recipeCount": 1000,
+      "assembledBuildings": 121,
+      "aggregatedBuildings": 74,
+      "aggregateProxies": 74,
+      "queuedBuilds": 0,
+      "drawCalls": 746,
+      "triangles": 650578,
+      "textures": 61,
+      "geometries": 1066,
+      "indexRecords": 100000
+    },
+    {
+      "atMs": 14088.599999999627,
+      "phase": "surface",
+      "logicalKnowledge": 100000,
+      "recipeCount": 1000,
+      "assembledBuildings": 121,
+      "aggregatedBuildings": 74,
+      "aggregateProxies": 74,
+      "queuedBuilds": 0,
+      "drawCalls": 746,
+      "triangles": 650578,
+      "textures": 61,
+      "geometries": 1066,
+      "indexRecords": 100000
+    },
+    {
+      "atMs": 14336.599999999627,
+      "phase": "surface",
+      "logicalKnowledge": 100000,
+      "recipeCount": 1000,
+      "assembledBuildings": 121,
+      "aggregatedBuildings": 74,
+      "aggregateProxies": 74,
+      "queuedBuilds": 0,
+      "drawCalls": 746,
+      "triangles": 650578,
+      "textures": 61,
+      "geometries": 1066,
+      "indexRecords": 100000
+    },
+    {
+      "atMs": 14591.099999999627,
+      "phase": "surface",
+      "logicalKnowledge": 100000,
+      "recipeCount": 1000,
+      "assembledBuildings": 121,
+      "aggregatedBuildings": 74,
+      "aggregateProxies": 74,
+      "queuedBuilds": 0,
+      "drawCalls": 746,
+      "triangles": 650578,
+      "textures": 61,
+      "geometries": 1066,
+      "indexRecords": 100000
+    },
+    {
+      "atMs": 14839.400000000373,
+      "phase": "surface",
+      "logicalKnowledge": 100000,
+      "recipeCount": 1000,
+      "assembledBuildings": 121,
+      "aggregatedBuildings": 74,
+      "aggregateProxies": 74,
+      "queuedBuilds": 0,
+      "drawCalls": 746,
+      "triangles": 650578,
+      "textures": 61,
+      "geometries": 1066,
+      "indexRecords": 100000
+    },
+    {
+      "atMs": 15087.900000000373,
+      "phase": "surface",
+      "logicalKnowledge": 100000,
+      "recipeCount": 1000,
+      "assembledBuildings": 121,
+      "aggregatedBuildings": 74,
+      "aggregateProxies": 74,
+      "queuedBuilds": 0,
+      "drawCalls": 746,
+      "triangles": 650578,
+      "textures": 61,
+      "geometries": 1066,
+      "indexRecords": 100000
+    },
+    {
+      "atMs": 15336.400000000373,
+      "phase": "surface",
+      "logicalKnowledge": 100000,
+      "recipeCount": 1000,
+      "assembledBuildings": 121,
+      "aggregatedBuildings": 74,
+      "aggregateProxies": 74,
+      "queuedBuilds": 0,
+      "drawCalls": 746,
+      "triangles": 650578,
+      "textures": 61,
+      "geometries": 1066,
+      "indexRecords": 100000
+    },
+    {
+      "atMs": 15340.799999998882,
+      "phase": "tier-1000-native",
+      "logicalKnowledge": 100000,
+      "recipeCount": 1000,
+      "assembledBuildings": 121,
+      "aggregatedBuildings": 74,
+      "aggregateProxies": 74,
+      "queuedBuilds": 0,
+      "drawCalls": 746,
+      "triangles": 650578,
+      "textures": 61,
+      "geometries": 1066,
+      "indexRecords": 100000
+    }
+  ],
+  "checkpoints": [],
+  "visibility": [
+    {
+      "atMs": 12087,
+      "hidden": false
+    }
+  ],
+  "longTaskObserver": "observed",
+  "invalidReasons": [],
+  "sampleIntegrityOk": true,
+  "summary": {
+    "frames": {
+      "frameCount": 192,
+      "intervalCount": 191,
+      "elapsedMs": 3247.6000000000004,
+      "p50Ms": 18.100000000000364,
+      "p95Ms": 18.30000000000109,
+      "p99Ms": 18.600000000000364,
+      "maxMs": 78.69999999999891,
+      "meanSubmittedFps": 58.81266165783963,
+      "fullSeconds": 3,
+      "perFullSecond": [
+        56,
+        60,
+        60
+      ],
+      "minimumFullSecondFps": 56,
+      "over16_7": 144,
+      "over33_4": 1,
+      "over50": 1,
+      "fractionOver33_4": 0.005235602094240838,
+      "cpuSubmit": {
+        "count": 192,
+        "p50Ms": 4.300000000745058,
+        "p95Ms": 5.699999999254942,
+        "p99Ms": 9.800000000745058,
+        "maxMs": 15.699999999254942
+      }
+    },
+    "windows": [
+      {
+        "id": 1,
+        "phase": "tier-1000-native",
+        "firstFrameIndex": 0,
+        "endFrameIndex": 192,
+        "complete": true,
+        "frames": {
+          "frameCount": 192,
+          "intervalCount": 191,
+          "elapsedMs": 3247.6000000000004,
+          "p50Ms": 18.100000000000364,
+          "p95Ms": 18.30000000000109,
+          "p99Ms": 18.600000000000364,
+          "maxMs": 78.69999999999891,
+          "meanSubmittedFps": 58.81266165783963,
+          "fullSeconds": 3,
+          "perFullSecond": [
+            56,
+            60,
+            60
+          ],
+          "minimumFullSecondFps": 56,
+          "over16_7": 144,
+          "over33_4": 1,
+          "over50": 1,
+          "fractionOver33_4": 0.005235602094240838,
+          "cpuSubmit": {
+            "count": 192,
+            "p50Ms": 4.300000000745058,
+            "p95Ms": 5.699999999254942,
+            "p99Ms": 9.800000000745058,
+            "maxMs": 15.699999999254942
+          }
+        },
+        "intersectingLongTasks": 0
+      }
+    ],
+    "longTasks": {
+      "status": "observed",
+      "count": 0,
+      "p50Ms": null,
+      "p95Ms": null,
+      "p99Ms": null,
+      "maxMs": null
+    },
+    "interactions": [],
+    "interactionGroups": {}
+  }
+}

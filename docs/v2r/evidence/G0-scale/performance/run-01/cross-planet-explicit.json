@@ -1,0 +1,266 @@
+{
+  "schema": "cognisphere-g0-scale-telemetry-v1",
+  "timeOriginMs": 1798120730139.4,
+  "startMs": 20986.199999999255,
+  "stopMs": 21116.199999999255,
+  "fixture": "G0-programmatic-10000",
+  "mode": "isolated-browser",
+  "backend": "webgpu",
+  "quality": "candidate",
+  "nativeSize": [
+    2560,
+    1600
+  ],
+  "frames": [
+    {
+      "rafMs": 20988.6,
+      "submitStartMs": 20989.599999999627,
+      "submitEndMs": 20993.599999999627,
+      "phase": "surface"
+    },
+    {
+      "rafMs": 21025,
+      "submitStartMs": 21029.799999998882,
+      "submitEndMs": 21033.5,
+      "phase": "surface"
+    },
+    {
+      "rafMs": 21043.3,
+      "submitStartMs": 21044.599999999627,
+      "submitEndMs": 21048.799999998882,
+      "phase": "surface"
+    },
+    {
+      "rafMs": 21061.4,
+      "submitStartMs": 21065.199999999255,
+      "submitEndMs": 21067.699999999255,
+      "phase": "surface"
+    },
+    {
+      "rafMs": 21079.6,
+      "submitStartMs": 21081.199999999255,
+      "submitEndMs": 21083.5,
+      "phase": "surface"
+    },
+    {
+      "rafMs": 21091.7,
+      "submitStartMs": 21093.199999999255,
+      "submitEndMs": 21095.699999999255,
+      "phase": "surface"
+    },
+    {
+      "rafMs": 21109.9,
+      "submitStartMs": 21111.199999999255,
+      "submitEndMs": 21114.400000000373,
+      "phase": "surface"
+    }
+  ],
+  "windows": [
+    {
+      "id": 1,
+      "phase": "cross-planet-explicit",
+      "startMs": 20986.199999999255,
+      "endMs": 21116.199999999255,
+      "startFrameIndex": 0,
+      "endFrameIndex": 7
+    }
+  ],
+  "interactions": [
+    {
+      "id": 2,
+      "kind": "locate-building",
+      "receivedAtMs": 20994.799999998882,
+      "eventAtMs": 20994.599999999627,
+      "trusted": true,
+      "status": "complete",
+      "marks": {
+        "input": 20994.799999998882,
+        "dom-ready": 21026.400000000373,
+        "destination-submit": 21048.799999998882,
+        "complete": 21048.799999998882
+      }
+    }
+  ],
+  "longTasks": [],
+  "counts": [
+    {
+      "atMs": 20986.199999999255,
+      "phase": "cross-planet-explicit",
+      "logicalKnowledge": 100000,
+      "recipeCount": 10000,
+      "assembledBuildings": 25,
+      "aggregatedBuildings": 0,
+      "aggregateProxies": 0,
+      "queuedBuilds": 35,
+      "drawCalls": 781,
+      "triangles": 647540,
+      "textures": 61,
+      "geometries": 1067,
+      "indexRecords": 100000
+    },
+    {
+      "atMs": 20989.400000000373,
+      "phase": "surface",
+      "logicalKnowledge": 100000,
+      "recipeCount": 10000,
+      "assembledBuildings": 27,
+      "aggregatedBuildings": 0,
+      "aggregateProxies": 0,
+      "queuedBuilds": 34,
+      "drawCalls": 781,
+      "triangles": 647540,
+      "textures": 61,
+      "geometries": 1067,
+      "indexRecords": 100000
+    },
+    {
+      "atMs": 21116.099999999627,
+      "phase": "cross-planet-explicit",
+      "logicalKnowledge": 100000,
+      "recipeCount": 10000,
+      "assembledBuildings": 14,
+      "aggregatedBuildings": 0,
+      "aggregateProxies": 0,
+      "queuedBuilds": 42,
+      "drawCalls": 320,
+      "triangles": 477360,
+      "textures": 61,
+      "geometries": 1065,
+      "indexRecords": 100000
+    }
+  ],
+  "checkpoints": [],
+  "visibility": [
+    {
+      "atMs": 20986.199999999255,
+      "hidden": false
+    }
+  ],
+  "longTaskObserver": "observed",
+  "invalidReasons": [],
+  "sampleIntegrityOk": true,
+  "summary": {
+    "frames": {
+      "frameCount": 7,
+      "intervalCount": 6,
+      "elapsedMs": 121.30000000000291,
+      "p50Ms": 18.19999999999709,
+      "p95Ms": 36.400000000001455,
+      "p99Ms": 36.400000000001455,
+      "maxMs": 36.400000000001455,
+      "meanSubmittedFps": 49.46413849958661,
+      "fullSeconds": 0,
+      "perFullSecond": [],
+      "minimumFullSecondFps": null,
+      "over16_7": 5,
+      "over33_4": 1,
+      "over50": 0,
+      "fractionOver33_4": 0.16666666666666666,
+      "cpuSubmit": {
+        "count": 7,
+        "p50Ms": 3.200000001117587,
+        "p95Ms": 4.199999999254942,
+        "p99Ms": 4.199999999254942,
+        "maxMs": 4.199999999254942
+      }
+    },
+    "windows": [
+      {
+        "id": 1,
+        "phase": "cross-planet-explicit",
+        "firstFrameIndex": 0,
+        "endFrameIndex": 7,
+        "complete": true,
+        "frames": {
+          "frameCount": 7,
+          "intervalCount": 6,
+          "elapsedMs": 121.30000000000291,
+          "p50Ms": 18.19999999999709,
+          "p95Ms": 36.400000000001455,
+          "p99Ms": 36.400000000001455,
+          "maxMs": 36.400000000001455,
+          "meanSubmittedFps": 49.46413849958661,
+          "fullSeconds": 0,
+          "perFullSecond": [],
+          "minimumFullSecondFps": null,
+          "over16_7": 5,
+          "over33_4": 1,
+          "over50": 0,
+          "fractionOver33_4": 0.16666666666666666,
+          "cpuSubmit": {
+            "count": 7,
+            "p50Ms": 3.200000001117587,
+            "p95Ms": 4.199999999254942,
+            "p99Ms": 4.199999999254942,
+            "maxMs": 4.199999999254942
+          }
+        },
+        "intersectingLongTasks": 0
+      }
+    ],
+    "longTasks": {
+      "status": "observed",
+      "count": 0,
+      "p50Ms": null,
+      "p95Ms": null,
+      "p99Ms": null,
+      "maxMs": null
+    },
+    "interactions": [
+      {
+        "id": 2,
+        "kind": "locate-building",
+        "status": "complete",
+        "trusted": true,
+        "eventToHandlerMs": 0.19999999925494194,
+        "inputToDomReadyMs": 31.800000000745058,
+        "inputToFirstSubmitMs": null,
+        "inputToDestinationSubmitMs": 54.19999999925494,
+        "inputToCompleteMs": 54.19999999925494
+      }
+    ],
+    "interactionGroups": {
+      "locate-building": {
+        "completedTrusted": 1,
+        "untrusted": 0,
+        "cancelled": 0,
+        "incomplete": 0,
+        "eventToHandlerMs": {
+          "count": 1,
+          "p50Ms": 0.19999999925494194,
+          "p95Ms": 0.19999999925494194,
+          "p99Ms": 0.19999999925494194,
+          "maxMs": 0.19999999925494194
+        },
+        "inputToDomReadyMs": {
+          "count": 1,
+          "p50Ms": 31.800000000745058,
+          "p95Ms": 31.800000000745058,
+          "p99Ms": 31.800000000745058,
+          "maxMs": 31.800000000745058
+        },
+        "inputToFirstSubmitMs": {
+          "count": 0,
+          "p50Ms": null,
+          "p95Ms": null,
+          "p99Ms": null,
+          "maxMs": null
+        },
+        "inputToDestinationSubmitMs": {
+          "count": 1,
+          "p50Ms": 54.19999999925494,
+          "p95Ms": 54.19999999925494,
+          "p99Ms": 54.19999999925494,
+          "maxMs": 54.19999999925494
+        },
+        "inputToCompleteMs": {
+          "count": 1,
+          "p50Ms": 54.19999999925494,
+          "p95Ms": 54.19999999925494,
+          "p99Ms": 54.19999999925494,
+          "maxMs": 54.19999999925494
+        }
+      }
+    }
+  }
+}

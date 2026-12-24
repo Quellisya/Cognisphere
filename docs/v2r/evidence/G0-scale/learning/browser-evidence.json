@@ -1,0 +1,231 @@
+{
+  "fixture": "CPU/no-3D browser harness; mocked camera adapter only",
+  "browser": "159.0.8154.113",
+  "checks": [
+    "Original entry and dialog both usable during partial index build",
+    "100000 records; 10000 actual registry projections; 12 result DOM rows",
+    "NFKC alias, direct read below 1s, Escape real adapter snapshot and focus restore",
+    "10 consecutive authorized due tasks, duplicate goals collapsed; no mastery writes",
+    "planet, topic and district facets; explicit location failure recovers panel; same registry ID to the adapter",
+    "390x844 layout without horizontal overflow"
+  ],
+  "timings": {
+    "coldToIndexReadyMs": 1031.04,
+    "warmAliasInputToVisibleMs": 75.17,
+    "warmReadToVisibleMs": 27.26,
+    "todayToFirstPromptMs": 30.38
+  },
+  "narrowViewport": {
+    "oneColumn": true,
+    "dialogInside": true,
+    "width": 390,
+    "height": 844
+  },
+  "reviewVisited": [
+    "G0S:k1",
+    "G0S:k2",
+    "G0S:k3",
+    "G0S:k4",
+    "G0S:k5",
+    "G0S:k6",
+    "G0S:k7",
+    "G0S:k8",
+    "G0S:k9",
+    "G0S:k10"
+  ],
+  "moduleRequests": 7,
+  "externalRequests": [],
+  "pageErrors": [],
+  "instrumented": {
+    "graphics": 0,
+    "writes": 0
+  },
+  "finalIndex": {
+    "records": 100000,
+    "mapped": 10000,
+    "indexOnly": 90000,
+    "ignored": 0,
+    "duplicates": 0,
+    "revision": 100000,
+    "done": true,
+    "error": ""
+  },
+  "indexTiming": {
+    "slices": 73,
+    "cpuMs": 278.99999999813735,
+    "maxSliceMs": 7.099999999627471,
+    "readySinceMountMs": 744.9000000003725
+  },
+  "firstOpenIndex": {
+    "records": 16800,
+    "mapped": 10000,
+    "indexOnly": 6800,
+    "ignored": 0,
+    "duplicates": 0,
+    "revision": 16800,
+    "done": false,
+    "error": ""
+  },
+  "originalControlIndex": {
+    "records": 12600,
+    "mapped": 10000,
+    "indexOnly": 2600,
+    "ignored": 0,
+    "duplicates": 0,
+    "revision": 12600,
+    "done": false,
+    "error": ""
+  },
+  "fixturePreparationMs": 158.2999999988824,
+  "trustedReceipts": [
+    {
+      "type": "interaction",
+      "kind": "search",
+      "phase": "committed",
+      "trusted": true,
+      "id": 1,
+      "elapsedMs": 58,
+      "results": 1,
+      "indexed": 100000
+    },
+    {
+      "type": "interaction",
+      "kind": "read",
+      "phase": "committed",
+      "trusted": true,
+      "id": 2,
+      "elapsedMs": 0.7999999988824129,
+      "knowledgeId": "G0-IDX-000001",
+      "contentError": null
+    },
+    {
+      "type": "interaction",
+      "kind": "review-first",
+      "phase": "committed",
+      "trusted": true,
+      "id": 3,
+      "elapsedMs": 0.30000000074505806,
+      "knowledgeId": "G0S:k1",
+      "contentError": null
+    },
+    {
+      "type": "interaction",
+      "kind": "review-step",
+      "phase": "committed",
+      "trusted": true,
+      "id": 4,
+      "elapsedMs": 0.40000000037252903,
+      "knowledgeId": "G0S:k2",
+      "cursor": 1,
+      "contentError": null
+    },
+    {
+      "type": "interaction",
+      "kind": "review-step",
+      "phase": "committed",
+      "trusted": true,
+      "id": 5,
+      "elapsedMs": 0.2000000011175871,
+      "knowledgeId": "G0S:k3",
+      "cursor": 2,
+      "contentError": null
+    },
+    {
+      "type": "interaction",
+      "kind": "review-step",
+      "phase": "committed",
+      "trusted": true,
+      "id": 6,
+      "elapsedMs": 0.09999999962747097,
+      "knowledgeId": "G0S:k4",
+      "cursor": 3,
+      "contentError": null
+    },
+    {
+      "type": "interaction",
+      "kind": "review-step",
+      "phase": "committed",
+      "trusted": true,
+      "id": 7,
+      "elapsedMs": 0.09999999962747097,
+      "knowledgeId": "G0S:k5",
+      "cursor": 4,
+      "contentError": null
+    },
+    {
+      "type": "interaction",
+      "kind": "review-step",
+      "phase": "committed",
+      "trusted": true,
+      "id": 8,
+      "elapsedMs": 0.10000000149011612,
+      "knowledgeId": "G0S:k6",
+      "cursor": 5,
+      "contentError": null
+    },
+    {
+      "type": "interaction",
+      "kind": "review-step",
+      "phase": "committed",
+      "trusted": true,
+      "id": 9,
+      "elapsedMs": 0.19999999925494194,
+      "knowledgeId": "G0S:k7",
+      "cursor": 6,
+      "contentError": null
+    },
+    {
+      "type": "interaction",
+      "kind": "review-step",
+      "phase": "committed",
+      "trusted": true,
+      "id": 10,
+      "elapsedMs": 0.19999999925494194,
+      "knowledgeId": "G0S:k8",
+      "cursor": 7,
+      "contentError": null
+    },
+    {
+      "type": "interaction",
+      "kind": "review-step",
+      "phase": "committed",
+      "trusted": true,
+      "id": 11,
+      "elapsedMs": 0.19999999925494194,
+      "knowledgeId": "G0S:k9",
+      "cursor": 8,
+      "contentError": null
+    },
+    {
+      "type": "interaction",
+      "kind": "review-step",
+      "phase": "committed",
+      "trusted": true,
+      "id": 12,
+      "elapsedMs": 0.2000000011175871,
+      "knowledgeId": "G0S:k10",
+      "cursor": 9,
+      "contentError": null
+    },
+    {
+      "type": "interaction",
+      "kind": "search",
+      "phase": "committed",
+      "trusted": true,
+      "id": 13,
+      "elapsedMs": 48.29999999888241,
+      "results": 1,
+      "indexed": 100000
+    }
+  ],
+  "longTasks": {
+    "count": 1,
+    "maxMs": 160,
+    "raw": [
+      {
+        "start": 102.09999999962747,
+        "duration": 160
+      }
+    ]
+  }
+}

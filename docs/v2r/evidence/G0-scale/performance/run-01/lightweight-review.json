@@ -1,0 +1,1146 @@
+{
+  "schema": "cognisphere-g0-scale-telemetry-v1",
+  "timeOriginMs": 1798120730139.4,
+  "startMs": 20253.699999999255,
+  "stopMs": 20417.400000000373,
+  "fixture": "G0-programmatic-10000",
+  "mode": "isolated-browser",
+  "backend": "webgpu",
+  "quality": "candidate",
+  "nativeSize": [
+    2560,
+    1600
+  ],
+  "frames": [
+    {
+      "rafMs": 20261.6,
+      "submitStartMs": 20262.199999999255,
+      "submitEndMs": 20266.799999998882,
+      "phase": "surface"
+    }
+  ],
+  "windows": [
+    {
+      "id": 1,
+      "phase": "lightweight-review",
+      "startMs": 20253.699999999255,
+      "endMs": 20254.199999999255,
+      "startFrameIndex": 0,
+      "endFrameIndex": 0
+    },
+    {
+      "id": 2,
+      "phase": "return-from-reading",
+      "startMs": 20254.299999998882,
+      "endMs": 20259.799999998882,
+      "startFrameIndex": 0,
+      "endFrameIndex": 0
+    },
+    {
+      "id": 3,
+      "phase": "today-open",
+      "startMs": 20259.799999998882,
+      "endMs": 20279.900000000373,
+      "startFrameIndex": 0,
+      "endFrameIndex": 1
+    },
+    {
+      "id": 4,
+      "phase": "today-start-first-prompt",
+      "startMs": 20279.900000000373,
+      "endMs": 20306.599999999627,
+      "startFrameIndex": 1,
+      "endFrameIndex": 1
+    },
+    {
+      "id": 7,
+      "phase": "review-item-2",
+      "startMs": 20306.599999999627,
+      "endMs": 20318.400000000373,
+      "startFrameIndex": 1,
+      "endFrameIndex": 1
+    },
+    {
+      "id": 9,
+      "phase": "review-item-3",
+      "startMs": 20318.400000000373,
+      "endMs": 20330.599999999627,
+      "startFrameIndex": 1,
+      "endFrameIndex": 1
+    },
+    {
+      "id": 11,
+      "phase": "review-item-4",
+      "startMs": 20330.599999999627,
+      "endMs": 20342.699999999255,
+      "startFrameIndex": 1,
+      "endFrameIndex": 1
+    },
+    {
+      "id": 13,
+      "phase": "review-item-5",
+      "startMs": 20342.799999998882,
+      "endMs": 20355.900000000373,
+      "startFrameIndex": 1,
+      "endFrameIndex": 1
+    },
+    {
+      "id": 15,
+      "phase": "review-item-6",
+      "startMs": 20355.900000000373,
+      "endMs": 20367.699999999255,
+      "startFrameIndex": 1,
+      "endFrameIndex": 1
+    },
+    {
+      "id": 17,
+      "phase": "review-item-7",
+      "startMs": 20367.699999999255,
+      "endMs": 20379.400000000373,
+      "startFrameIndex": 1,
+      "endFrameIndex": 1
+    },
+    {
+      "id": 19,
+      "phase": "review-item-8",
+      "startMs": 20379.400000000373,
+      "endMs": 20392.199999999255,
+      "startFrameIndex": 1,
+      "endFrameIndex": 1
+    },
+    {
+      "id": 21,
+      "phase": "review-item-9",
+      "startMs": 20392.199999999255,
+      "endMs": 20403.299999998882,
+      "startFrameIndex": 1,
+      "endFrameIndex": 1
+    },
+    {
+      "id": 23,
+      "phase": "review-item-10",
+      "startMs": 20403.299999998882,
+      "endMs": 20417.400000000373,
+      "startFrameIndex": 1,
+      "endFrameIndex": 1
+    }
+  ],
+  "interactions": [
+    {
+      "id": 5,
+      "kind": "start-review",
+      "receivedAtMs": 20287.299999998882,
+      "eventAtMs": 20287.199999999255,
+      "trusted": true,
+      "status": "complete",
+      "marks": {
+        "input": 20287.299999998882,
+        "dom-ready": 20287.599999999627,
+        "complete": 20287.599999999627
+      }
+    },
+    {
+      "id": 6,
+      "kind": "next-review",
+      "receivedAtMs": 20305.299999998882,
+      "eventAtMs": 20304.900000000373,
+      "trusted": true,
+      "status": "complete",
+      "marks": {
+        "input": 20305.299999998882,
+        "dom-ready": 20305.699999999255,
+        "complete": 20305.699999999255
+      }
+    },
+    {
+      "id": 8,
+      "kind": "next-review",
+      "receivedAtMs": 20317.299999998882,
+      "eventAtMs": 20317.099999999627,
+      "trusted": true,
+      "status": "complete",
+      "marks": {
+        "input": 20317.299999998882,
+        "dom-ready": 20317.5,
+        "complete": 20317.5
+      }
+    },
+    {
+      "id": 10,
+      "kind": "next-review",
+      "receivedAtMs": 20329.599999999627,
+      "eventAtMs": 20329.5,
+      "trusted": true,
+      "status": "complete",
+      "marks": {
+        "input": 20329.599999999627,
+        "dom-ready": 20329.799999998882,
+        "complete": 20329.799999998882
+      }
+    },
+    {
+      "id": 12,
+      "kind": "next-review",
+      "receivedAtMs": 20341.5,
+      "eventAtMs": 20341.299999998882,
+      "trusted": true,
+      "status": "complete",
+      "marks": {
+        "input": 20341.5,
+        "dom-ready": 20341.5,
+        "complete": 20341.5
+      }
+    },
+    {
+      "id": 14,
+      "kind": "next-review",
+      "receivedAtMs": 20354,
+      "eventAtMs": 20353.900000000373,
+      "trusted": true,
+      "status": "complete",
+      "marks": {
+        "input": 20354,
+        "dom-ready": 20354.199999999255,
+        "complete": 20354.199999999255
+      }
+    },
+    {
+      "id": 16,
+      "kind": "next-review",
+      "receivedAtMs": 20366,
+      "eventAtMs": 20365.900000000373,
+      "trusted": true,
+      "status": "complete",
+      "marks": {
+        "input": 20366,
+        "dom-ready": 20366.199999999255,
+        "complete": 20366.199999999255
+      }
+    },
+    {
+      "id": 18,
+      "kind": "next-review",
+      "receivedAtMs": 20378,
+      "eventAtMs": 20377.900000000373,
+      "trusted": true,
+      "status": "complete",
+      "marks": {
+        "input": 20378,
+        "dom-ready": 20378.199999999255,
+        "complete": 20378.199999999255
+      }
+    },
+    {
+      "id": 20,
+      "kind": "next-review",
+      "receivedAtMs": 20390.5,
+      "eventAtMs": 20390.299999998882,
+      "trusted": true,
+      "status": "complete",
+      "marks": {
+        "input": 20390.5,
+        "dom-ready": 20390.699999999255,
+        "complete": 20390.699999999255
+      }
+    },
+    {
+      "id": 22,
+      "kind": "next-review",
+      "receivedAtMs": 20402,
+      "eventAtMs": 20401.900000000373,
+      "trusted": true,
+      "status": "complete",
+      "marks": {
+        "input": 20402,
+        "dom-ready": 20402.199999999255,
+        "complete": 20402.199999999255
+      }
+    }
+  ],
+  "longTasks": [],
+  "counts": [
+    {
+      "atMs": 20253.699999999255,
+      "phase": "lightweight-review",
+      "logicalKnowledge": 100000,
+      "recipeCount": 10000,
+      "assembledBuildings": 123,
+      "aggregatedBuildings": 77,
+      "aggregateProxies": 77,
+      "queuedBuilds": 0,
+      "drawCalls": 749,
+      "triangles": 650974,
+      "textures": 61,
+      "geometries": 1066,
+      "indexRecords": 100000
+    },
+    {
+      "atMs": 20254.299999998882,
+      "phase": "return-from-reading",
+      "logicalKnowledge": 100000,
+      "recipeCount": 10000,
+      "assembledBuildings": 123,
+      "aggregatedBuildings": 77,
+      "aggregateProxies": 77,
+      "queuedBuilds": 0,
+      "drawCalls": 749,
+      "triangles": 650974,
+      "textures": 61,
+      "geometries": 1066,
+      "indexRecords": 100000
+    },
+    {
+      "atMs": 20259.799999998882,
+      "phase": "today-open",
+      "logicalKnowledge": 100000,
+      "recipeCount": 10000,
+      "assembledBuildings": 123,
+      "aggregatedBuildings": 77,
+      "aggregateProxies": 77,
+      "queuedBuilds": 0,
+      "drawCalls": 749,
+      "triangles": 650974,
+      "textures": 61,
+      "geometries": 1066,
+      "indexRecords": 100000
+    },
+    {
+      "atMs": 20262.099999999627,
+      "phase": "surface",
+      "logicalKnowledge": 100000,
+      "recipeCount": 10000,
+      "assembledBuildings": 123,
+      "aggregatedBuildings": 77,
+      "aggregateProxies": 77,
+      "queuedBuilds": 0,
+      "drawCalls": 749,
+      "triangles": 650974,
+      "textures": 61,
+      "geometries": 1066,
+      "indexRecords": 100000
+    },
+    {
+      "atMs": 20280,
+      "phase": "today-start-first-prompt",
+      "logicalKnowledge": 100000,
+      "recipeCount": 10000,
+      "assembledBuildings": 123,
+      "aggregatedBuildings": 77,
+      "aggregateProxies": 77,
+      "queuedBuilds": 0,
+      "drawCalls": 749,
+      "triangles": 650974,
+      "textures": 61,
+      "geometries": 1066,
+      "indexRecords": 100000
+    },
+    {
+      "atMs": 20306.599999999627,
+      "phase": "review-item-2",
+      "logicalKnowledge": 100000,
+      "recipeCount": 10000,
+      "assembledBuildings": 123,
+      "aggregatedBuildings": 77,
+      "aggregateProxies": 77,
+      "queuedBuilds": 0,
+      "drawCalls": 749,
+      "triangles": 650974,
+      "textures": 61,
+      "geometries": 1066,
+      "indexRecords": 100000
+    },
+    {
+      "atMs": 20318.5,
+      "phase": "review-item-3",
+      "logicalKnowledge": 100000,
+      "recipeCount": 10000,
+      "assembledBuildings": 123,
+      "aggregatedBuildings": 77,
+      "aggregateProxies": 77,
+      "queuedBuilds": 0,
+      "drawCalls": 749,
+      "triangles": 650974,
+      "textures": 61,
+      "geometries": 1066,
+      "indexRecords": 100000
+    },
+    {
+      "atMs": 20330.699999999255,
+      "phase": "review-item-4",
+      "logicalKnowledge": 100000,
+      "recipeCount": 10000,
+      "assembledBuildings": 123,
+      "aggregatedBuildings": 77,
+      "aggregateProxies": 77,
+      "queuedBuilds": 0,
+      "drawCalls": 749,
+      "triangles": 650974,
+      "textures": 61,
+      "geometries": 1066,
+      "indexRecords": 100000
+    },
+    {
+      "atMs": 20342.799999998882,
+      "phase": "review-item-5",
+      "logicalKnowledge": 100000,
+      "recipeCount": 10000,
+      "assembledBuildings": 123,
+      "aggregatedBuildings": 77,
+      "aggregateProxies": 77,
+      "queuedBuilds": 0,
+      "drawCalls": 749,
+      "triangles": 650974,
+      "textures": 61,
+      "geometries": 1066,
+      "indexRecords": 100000
+    },
+    {
+      "atMs": 20355.900000000373,
+      "phase": "review-item-6",
+      "logicalKnowledge": 100000,
+      "recipeCount": 10000,
+      "assembledBuildings": 123,
+      "aggregatedBuildings": 77,
+      "aggregateProxies": 77,
+      "queuedBuilds": 0,
+      "drawCalls": 749,
+      "triangles": 650974,
+      "textures": 61,
+      "geometries": 1066,
+      "indexRecords": 100000
+    },
+    {
+      "atMs": 20367.799999998882,
+      "phase": "review-item-7",
+      "logicalKnowledge": 100000,
+      "recipeCount": 10000,
+      "assembledBuildings": 123,
+      "aggregatedBuildings": 77,
+      "aggregateProxies": 77,
+      "queuedBuilds": 0,
+      "drawCalls": 749,
+      "triangles": 650974,
+      "textures": 61,
+      "geometries": 1066,
+      "indexRecords": 100000
+    },
+    {
+      "atMs": 20379.400000000373,
+      "phase": "review-item-8",
+      "logicalKnowledge": 100000,
+      "recipeCount": 10000,
+      "assembledBuildings": 123,
+      "aggregatedBuildings": 77,
+      "aggregateProxies": 77,
+      "queuedBuilds": 0,
+      "drawCalls": 749,
+      "triangles": 650974,
+      "textures": 61,
+      "geometries": 1066,
+      "indexRecords": 100000
+    },
+    {
+      "atMs": 20392.199999999255,
+      "phase": "review-item-9",
+      "logicalKnowledge": 100000,
+      "recipeCount": 10000,
+      "assembledBuildings": 123,
+      "aggregatedBuildings": 77,
+      "aggregateProxies": 77,
+      "queuedBuilds": 0,
+      "drawCalls": 749,
+      "triangles": 650974,
+      "textures": 61,
+      "geometries": 1066,
+      "indexRecords": 100000
+    },
+    {
+      "atMs": 20403.400000000373,
+      "phase": "review-item-10",
+      "logicalKnowledge": 100000,
+      "recipeCount": 10000,
+      "assembledBuildings": 123,
+      "aggregatedBuildings": 77,
+      "aggregateProxies": 77,
+      "queuedBuilds": 0,
+      "drawCalls": 749,
+      "triangles": 650974,
+      "textures": 61,
+      "geometries": 1066,
+      "indexRecords": 100000
+    },
+    {
+      "atMs": 20417.400000000373,
+      "phase": "review-item-10",
+      "logicalKnowledge": 100000,
+      "recipeCount": 10000,
+      "assembledBuildings": 123,
+      "aggregatedBuildings": 77,
+      "aggregateProxies": 77,
+      "queuedBuilds": 0,
+      "drawCalls": 749,
+      "triangles": 650974,
+      "textures": 61,
+      "geometries": 1066,
+      "indexRecords": 100000
+    }
+  ],
+  "checkpoints": [],
+  "visibility": [
+    {
+      "atMs": 20253.699999999255,
+      "hidden": false
+    }
+  ],
+  "longTaskObserver": "observed",
+  "invalidReasons": [],
+  "sampleIntegrityOk": true,
+  "summary": {
+    "frames": {
+      "frameCount": 1,
+      "intervalCount": 0,
+      "elapsedMs": 0,
+      "p50Ms": null,
+      "p95Ms": null,
+      "p99Ms": null,
+      "maxMs": null,
+      "meanSubmittedFps": null,
+      "fullSeconds": 0,
+      "perFullSecond": [],
+      "minimumFullSecondFps": null,
+      "over16_7": 0,
+      "over33_4": 0,
+      "over50": 0,
+      "fractionOver33_4": null,
+      "cpuSubmit": {
+        "count": 1,
+        "p50Ms": 4.599999999627471,
+        "p95Ms": 4.599999999627471,
+        "p99Ms": 4.599999999627471,
+        "maxMs": 4.599999999627471
+      }
+    },
+    "windows": [
+      {
+        "id": 1,
+        "phase": "lightweight-review",
+        "firstFrameIndex": 0,
+        "endFrameIndex": 0,
+        "complete": true,
+        "frames": {
+          "frameCount": 0,
+          "intervalCount": 0,
+          "elapsedMs": 0,
+          "p50Ms": null,
+          "p95Ms": null,
+          "p99Ms": null,
+          "maxMs": null,
+          "meanSubmittedFps": null,
+          "fullSeconds": 0,
+          "perFullSecond": [],
+          "minimumFullSecondFps": null,
+          "over16_7": 0,
+          "over33_4": 0,
+          "over50": 0,
+          "fractionOver33_4": null,
+          "cpuSubmit": {
+            "count": 0,
+            "p50Ms": null,
+            "p95Ms": null,
+            "p99Ms": null,
+            "maxMs": null
+          }
+        },
+        "intersectingLongTasks": 0
+      },
+      {
+        "id": 2,
+        "phase": "return-from-reading",
+        "firstFrameIndex": 0,
+        "endFrameIndex": 0,
+        "complete": true,
+        "frames": {
+          "frameCount": 0,
+          "intervalCount": 0,
+          "elapsedMs": 0,
+          "p50Ms": null,
+          "p95Ms": null,
+          "p99Ms": null,
+          "maxMs": null,
+          "meanSubmittedFps": null,
+          "fullSeconds": 0,
+          "perFullSecond": [],
+          "minimumFullSecondFps": null,
+          "over16_7": 0,
+          "over33_4": 0,
+          "over50": 0,
+          "fractionOver33_4": null,
+          "cpuSubmit": {
+            "count": 0,
+            "p50Ms": null,
+            "p95Ms": null,
+            "p99Ms": null,
+            "maxMs": null
+          }
+        },
+        "intersectingLongTasks": 0
+      },
+      {
+        "id": 3,
+        "phase": "today-open",
+        "firstFrameIndex": 0,
+        "endFrameIndex": 1,
+        "complete": true,
+        "frames": {
+          "frameCount": 1,
+          "intervalCount": 0,
+          "elapsedMs": 0,
+          "p50Ms": null,
+          "p95Ms": null,
+          "p99Ms": null,
+          "maxMs": null,
+          "meanSubmittedFps": null,
+          "fullSeconds": 0,
+          "perFullSecond": [],
+          "minimumFullSecondFps": null,
+          "over16_7": 0,
+          "over33_4": 0,
+          "over50": 0,
+          "fractionOver33_4": null,
+          "cpuSubmit": {
+            "count": 1,
+            "p50Ms": 4.599999999627471,
+            "p95Ms": 4.599999999627471,
+            "p99Ms": 4.599999999627471,
+            "maxMs": 4.599999999627471
+          }
+        },
+        "intersectingLongTasks": 0
+      },
+      {
+        "id": 4,
+        "phase": "today-start-first-prompt",
+        "firstFrameIndex": 1,
+        "endFrameIndex": 1,
+        "complete": true,
+        "frames": {
+          "frameCount": 0,
+          "intervalCount": 0,
+          "elapsedMs": 0,
+          "p50Ms": null,
+          "p95Ms": null,
+          "p99Ms": null,
+          "maxMs": null,
+          "meanSubmittedFps": null,
+          "fullSeconds": 0,
+          "perFullSecond": [],
+          "minimumFullSecondFps": null,
+          "over16_7": 0,
+          "over33_4": 0,
+          "over50": 0,
+          "fractionOver33_4": null,
+          "cpuSubmit": {
+            "count": 0,
+            "p50Ms": null,
+            "p95Ms": null,
+            "p99Ms": null,
+            "maxMs": null
+          }
+        },
+        "intersectingLongTasks": 0
+      },
+      {
+        "id": 7,
+        "phase": "review-item-2",
+        "firstFrameIndex": 1,
+        "endFrameIndex": 1,
+        "complete": true,
+        "frames": {
+          "frameCount": 0,
+          "intervalCount": 0,
+          "elapsedMs": 0,
+          "p50Ms": null,
+          "p95Ms": null,
+          "p99Ms": null,
+          "maxMs": null,
+          "meanSubmittedFps": null,
+          "fullSeconds": 0,
+          "perFullSecond": [],
+          "minimumFullSecondFps": null,
+          "over16_7": 0,
+          "over33_4": 0,
+          "over50": 0,
+          "fractionOver33_4": null,
+          "cpuSubmit": {
+            "count": 0,
+            "p50Ms": null,
+            "p95Ms": null,
+            "p99Ms": null,
+            "maxMs": null
+          }
+        },
+        "intersectingLongTasks": 0
+      },
+      {
+        "id": 9,
+        "phase": "review-item-3",
+        "firstFrameIndex": 1,
+        "endFrameIndex": 1,
+        "complete": true,
+        "frames": {
+          "frameCount": 0,
+          "intervalCount": 0,
+          "elapsedMs": 0,
+          "p50Ms": null,
+          "p95Ms": null,
+          "p99Ms": null,
+          "maxMs": null,
+          "meanSubmittedFps": null,
+          "fullSeconds": 0,
+          "perFullSecond": [],
+          "minimumFullSecondFps": null,
+          "over16_7": 0,
+          "over33_4": 0,
+          "over50": 0,
+          "fractionOver33_4": null,
+          "cpuSubmit": {
+            "count": 0,
+            "p50Ms": null,
+            "p95Ms": null,
+            "p99Ms": null,
+            "maxMs": null
+          }
+        },
+        "intersectingLongTasks": 0
+      },
+      {
+        "id": 11,
+        "phase": "review-item-4",
+        "firstFrameIndex": 1,
+        "endFrameIndex": 1,
+        "complete": true,
+        "frames": {
+          "frameCount": 0,
+          "intervalCount": 0,
+          "elapsedMs": 0,
+          "p50Ms": null,
+          "p95Ms": null,
+          "p99Ms": null,
+          "maxMs": null,
+          "meanSubmittedFps": null,
+          "fullSeconds": 0,
+          "perFullSecond": [],
+          "minimumFullSecondFps": null,
+          "over16_7": 0,
+          "over33_4": 0,
+          "over50": 0,
+          "fractionOver33_4": null,
+          "cpuSubmit": {
+            "count": 0,
+            "p50Ms": null,
+            "p95Ms": null,
+            "p99Ms": null,
+            "maxMs": null
+          }
+        },
+        "intersectingLongTasks": 0
+      },
+      {
+        "id": 13,
+        "phase": "review-item-5",
+        "firstFrameIndex": 1,
+        "endFrameIndex": 1,
+        "complete": true,
+        "frames": {
+          "frameCount": 0,
+          "intervalCount": 0,
+          "elapsedMs": 0,
+          "p50Ms": null,
+          "p95Ms": null,
+          "p99Ms": null,
+          "maxMs": null,
+          "meanSubmittedFps": null,
+          "fullSeconds": 0,
+          "perFullSecond": [],
+          "minimumFullSecondFps": null,
+          "over16_7": 0,
+          "over33_4": 0,
+          "over50": 0,
+          "fractionOver33_4": null,
+          "cpuSubmit": {
+            "count": 0,
+            "p50Ms": null,
+            "p95Ms": null,
+            "p99Ms": null,
+            "maxMs": null
+          }
+        },
+        "intersectingLongTasks": 0
+      },
+      {
+        "id": 15,
+        "phase": "review-item-6",
+        "firstFrameIndex": 1,
+        "endFrameIndex": 1,
+        "complete": true,
+        "frames": {
+          "frameCount": 0,
+          "intervalCount": 0,
+          "elapsedMs": 0,
+          "p50Ms": null,
+          "p95Ms": null,
+          "p99Ms": null,
+          "maxMs": null,
+          "meanSubmittedFps": null,
+          "fullSeconds": 0,
+          "perFullSecond": [],
+          "minimumFullSecondFps": null,
+          "over16_7": 0,
+          "over33_4": 0,
+          "over50": 0,
+          "fractionOver33_4": null,
+          "cpuSubmit": {
+            "count": 0,
+            "p50Ms": null,
+            "p95Ms": null,
+            "p99Ms": null,
+            "maxMs": null
+          }
+        },
+        "intersectingLongTasks": 0
+      },
+      {
+        "id": 17,
+        "phase": "review-item-7",
+        "firstFrameIndex": 1,
+        "endFrameIndex": 1,
+        "complete": true,
+        "frames": {
+          "frameCount": 0,
+          "intervalCount": 0,
+          "elapsedMs": 0,
+          "p50Ms": null,
+          "p95Ms": null,
+          "p99Ms": null,
+          "maxMs": null,
+          "meanSubmittedFps": null,
+          "fullSeconds": 0,
+          "perFullSecond": [],
+          "minimumFullSecondFps": null,
+          "over16_7": 0,
+          "over33_4": 0,
+          "over50": 0,
+          "fractionOver33_4": null,
+          "cpuSubmit": {
+            "count": 0,
+            "p50Ms": null,
+            "p95Ms": null,
+            "p99Ms": null,
+            "maxMs": null
+          }
+        },
+        "intersectingLongTasks": 0
+      },
+      {
+        "id": 19,
+        "phase": "review-item-8",
+        "firstFrameIndex": 1,
+        "endFrameIndex": 1,
+        "complete": true,
+        "frames": {
+          "frameCount": 0,
+          "intervalCount": 0,
+          "elapsedMs": 0,
+          "p50Ms": null,
+          "p95Ms": null,
+          "p99Ms": null,
+          "maxMs": null,
+          "meanSubmittedFps": null,
+          "fullSeconds": 0,
+          "perFullSecond": [],
+          "minimumFullSecondFps": null,
+          "over16_7": 0,
+          "over33_4": 0,
+          "over50": 0,
+          "fractionOver33_4": null,
+          "cpuSubmit": {
+            "count": 0,
+            "p50Ms": null,
+            "p95Ms": null,
+            "p99Ms": null,
+            "maxMs": null
+          }
+        },
+        "intersectingLongTasks": 0
+      },
+      {
+        "id": 21,
+        "phase": "review-item-9",
+        "firstFrameIndex": 1,
+        "endFrameIndex": 1,
+        "complete": true,
+        "frames": {
+          "frameCount": 0,
+          "intervalCount": 0,
+          "elapsedMs": 0,
+          "p50Ms": null,
+          "p95Ms": null,
+          "p99Ms": null,
+          "maxMs": null,
+          "meanSubmittedFps": null,
+          "fullSeconds": 0,
+          "perFullSecond": [],
+          "minimumFullSecondFps": null,
+          "over16_7": 0,
+          "over33_4": 0,
+          "over50": 0,
+          "fractionOver33_4": null,
+          "cpuSubmit": {
+            "count": 0,
+            "p50Ms": null,
+            "p95Ms": null,
+            "p99Ms": null,
+            "maxMs": null
+          }
+        },
+        "intersectingLongTasks": 0
+      },
+      {
+        "id": 23,
+        "phase": "review-item-10",
+        "firstFrameIndex": 1,
+        "endFrameIndex": 1,
+        "complete": true,
+        "frames": {
+          "frameCount": 0,
+          "intervalCount": 0,
+          "elapsedMs": 0,
+          "p50Ms": null,
+          "p95Ms": null,
+          "p99Ms": null,
+          "maxMs": null,
+          "meanSubmittedFps": null,
+          "fullSeconds": 0,
+          "perFullSecond": [],
+          "minimumFullSecondFps": null,
+          "over16_7": 0,
+          "over33_4": 0,
+          "over50": 0,
+          "fractionOver33_4": null,
+          "cpuSubmit": {
+            "count": 0,
+            "p50Ms": null,
+            "p95Ms": null,
+            "p99Ms": null,
+            "maxMs": null
+          }
+        },
+        "intersectingLongTasks": 0
+      }
+    ],
+    "longTasks": {
+      "status": "observed",
+      "count": 0,
+      "p50Ms": null,
+      "p95Ms": null,
+      "p99Ms": null,
+      "maxMs": null
+    },
+    "interactions": [
+      {
+        "id": 5,
+        "kind": "start-review",
+        "status": "complete",
+        "trusted": true,
+        "eventToHandlerMs": 0.09999999962747097,
+        "inputToDomReadyMs": 0.40000000037252903,
+        "inputToFirstSubmitMs": null,
+        "inputToDestinationSubmitMs": null,
+        "inputToCompleteMs": 0.40000000037252903
+      },
+      {
+        "id": 6,
+        "kind": "next-review",
+        "status": "complete",
+        "trusted": true,
+        "eventToHandlerMs": 0.3999999985098839,
+        "inputToDomReadyMs": 0.7999999988824129,
+        "inputToFirstSubmitMs": null,
+        "inputToDestinationSubmitMs": null,
+        "inputToCompleteMs": 0.7999999988824129
+      },
+      {
+        "id": 8,
+        "kind": "next-review",
+        "status": "complete",
+        "trusted": true,
+        "eventToHandlerMs": 0.19999999925494194,
+        "inputToDomReadyMs": 0.40000000037252903,
+        "inputToFirstSubmitMs": null,
+        "inputToDestinationSubmitMs": null,
+        "inputToCompleteMs": 0.40000000037252903
+      },
+      {
+        "id": 10,
+        "kind": "next-review",
+        "status": "complete",
+        "trusted": true,
+        "eventToHandlerMs": 0.09999999962747097,
+        "inputToDomReadyMs": 0.2999999988824129,
+        "inputToFirstSubmitMs": null,
+        "inputToDestinationSubmitMs": null,
+        "inputToCompleteMs": 0.2999999988824129
+      },
+      {
+        "id": 12,
+        "kind": "next-review",
+        "status": "complete",
+        "trusted": true,
+        "eventToHandlerMs": 0.2000000011175871,
+        "inputToDomReadyMs": 0.2000000011175871,
+        "inputToFirstSubmitMs": null,
+        "inputToDestinationSubmitMs": null,
+        "inputToCompleteMs": 0.2000000011175871
+      },
+      {
+        "id": 14,
+        "kind": "next-review",
+        "status": "complete",
+        "trusted": true,
+        "eventToHandlerMs": 0.09999999962747097,
+        "inputToDomReadyMs": 0.2999999988824129,
+        "inputToFirstSubmitMs": null,
+        "inputToDestinationSubmitMs": null,
+        "inputToCompleteMs": 0.2999999988824129
+      },
+      {
+        "id": 16,
+        "kind": "next-review",
+        "status": "complete",
+        "trusted": true,
+        "eventToHandlerMs": 0.09999999962747097,
+        "inputToDomReadyMs": 0.2999999988824129,
+        "inputToFirstSubmitMs": null,
+        "inputToDestinationSubmitMs": null,
+        "inputToCompleteMs": 0.2999999988824129
+      },
+      {
+        "id": 18,
+        "kind": "next-review",
+        "status": "complete",
+        "trusted": true,
+        "eventToHandlerMs": 0.09999999962747097,
+        "inputToDomReadyMs": 0.2999999988824129,
+        "inputToFirstSubmitMs": null,
+        "inputToDestinationSubmitMs": null,
+        "inputToCompleteMs": 0.2999999988824129
+      },
+      {
+        "id": 20,
+        "kind": "next-review",
+        "status": "complete",
+        "trusted": true,
+        "eventToHandlerMs": 0.2000000011175871,
+        "inputToDomReadyMs": 0.40000000037252903,
+        "inputToFirstSubmitMs": null,
+        "inputToDestinationSubmitMs": null,
+        "inputToCompleteMs": 0.40000000037252903
+      },
+      {
+        "id": 22,
+        "kind": "next-review",
+        "status": "complete",
+        "trusted": true,
+        "eventToHandlerMs": 0.09999999962747097,
+        "inputToDomReadyMs": 0.2999999988824129,
+        "inputToFirstSubmitMs": null,
+        "inputToDestinationSubmitMs": null,
+        "inputToCompleteMs": 0.2999999988824129
+      }
+    ],
+    "interactionGroups": {
+      "start-review": {
+        "completedTrusted": 1,
+        "untrusted": 0,
+        "cancelled": 0,
+        "incomplete": 0,
+        "eventToHandlerMs": {
+          "count": 1,
+          "p50Ms": 0.09999999962747097,
+          "p95Ms": 0.09999999962747097,
+          "p99Ms": 0.09999999962747097,
+          "maxMs": 0.09999999962747097
+        },
+        "inputToDomReadyMs": {
+          "count": 1,
+          "p50Ms": 0.40000000037252903,
+          "p95Ms": 0.40000000037252903,
+          "p99Ms": 0.40000000037252903,
+          "maxMs": 0.40000000037252903
+        },
+        "inputToFirstSubmitMs": {
+          "count": 0,
+          "p50Ms": null,
+          "p95Ms": null,
+          "p99Ms": null,
+          "maxMs": null
+        },
+        "inputToDestinationSubmitMs": {
+          "count": 0,
+          "p50Ms": null,
+          "p95Ms": null,
+          "p99Ms": null,
+          "maxMs": null
+        },
+        "inputToCompleteMs": {
+          "count": 1,
+          "p50Ms": 0.40000000037252903,
+          "p95Ms": 0.40000000037252903,
+          "p99Ms": 0.40000000037252903,
+          "maxMs": 0.40000000037252903
+        }
+      },
+      "next-review": {
+        "completedTrusted": 9,
+        "untrusted": 0,
+        "cancelled": 0,
+        "incomplete": 0,
+        "eventToHandlerMs": {
+          "count": 9,
+          "p50Ms": 0.09999999962747097,
+          "p95Ms": 0.3999999985098839,
+          "p99Ms": 0.3999999985098839,
+          "maxMs": 0.3999999985098839
+        },
+        "inputToDomReadyMs": {
+          "count": 9,
+          "p50Ms": 0.2999999988824129,
+          "p95Ms": 0.7999999988824129,
+          "p99Ms": 0.7999999988824129,
+          "maxMs": 0.7999999988824129
+        },
+        "inputToFirstSubmitMs": {
+          "count": 0,
+          "p50Ms": null,
+          "p95Ms": null,
+          "p99Ms": null,
+          "maxMs": null
+        },
+        "inputToDestinationSubmitMs": {
+          "count": 0,
+          "p50Ms": null,
+          "p95Ms": null,
+          "p99Ms": null,
+          "maxMs": null
+        },
+        "inputToCompleteMs": {
+          "count": 9,
+          "p50Ms": 0.2999999988824129,
+          "p95Ms": 0.7999999988824129,
+          "p99Ms": 0.7999999988824129,
+          "maxMs": 0.7999999988824129
+        }
+      }
+    }
+  }
+}
