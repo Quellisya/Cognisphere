@@ -1,0 +1,22 @@
+{
+  "installed_plaque_world_m": [
+    1.119999990463257,
+    3.8200000000000003,
+    7.293999999284744
+  ],
+  "shell_triangles": {
+    "near": 82008,
+    "far": 4144
+  },
+  "triangles_with_A5_near": 130412,
+  "near": {
+    "distance_m": 4.281578,
+    "model": "entry",
+    "mesh": "P01_LeftLeaf.surface"
+  },
+  "oblique": {
+    "distance_m": 4.60307,
+    "model": "entry",
+    "mesh": "W01_FixedCassette.surface"
+  }
+}

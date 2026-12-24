@@ -1,0 +1,501 @@
+{
+  "schema": "a7.asset.v1",
+  "entries": [
+    {
+      "id": "math.matrix-multiplication.research-center",
+      "label": "矩阵乘法研究中心",
+      "kind": "research",
+      "models": [
+        {
+          "id": "shell",
+          "src": "./research-center.glb",
+          "lod": "near",
+          "sha256": "a110153ae5599bbf2d78f81535cbfabef07b3231054ca67172e27964a9992d7b"
+        },
+        {
+          "id": "far-shell",
+          "src": "./research-center-far.glb",
+          "lod": "far",
+          "sha256": "ce42ae8a4a8d034aa04b1bd8ea900b70964805c1f982e27b4c70da4e0e6f5863"
+        },
+        {
+          "id": "entry",
+          "src": "../../A5/generic/runtime/foldleaf-entry.glb",
+          "position": [
+            0,
+            0.91,
+            7.18
+          ],
+          "lod": "near",
+          "sha256": "eeb43663b474580341a59b642ce5759cd02bc3e2e87b754c566379de453982a6"
+        },
+        {
+          "id": "plaque",
+          "src": "../../A5/generic/runtime/matrix-marker.glb",
+          "parent": "entry:P01_RightLeaf",
+          "position": [
+            -1.015,
+            2.91,
+            -0.018
+          ],
+          "lod": "near",
+          "sha256": "f28d6058346454f9ce572e6e4b6678e5d814edbab5d96381f5f6a7ae6ee1834a"
+        }
+      ],
+      "parts": [
+        {
+          "id": "shell.R00_Terrain",
+          "label": "地块与市政铺装",
+          "model": "shell",
+          "node": "R00_Terrain",
+          "stage": 0,
+          "explode": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "lod": "near"
+        },
+        {
+          "id": "far-shell.R00_Terrain",
+          "label": "地块与市政铺装",
+          "model": "far-shell",
+          "node": "R00_Terrain",
+          "stage": 0,
+          "explode": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "lod": "far"
+        },
+        {
+          "id": "shell.R01_Plinth",
+          "label": "基座、台阶与无障碍侧坡",
+          "model": "shell",
+          "node": "R01_Plinth",
+          "stage": 1,
+          "explode": [
+            0.0,
+            -0.5060000000000001,
+            0.0
+          ],
+          "lod": "near"
+        },
+        {
+          "id": "far-shell.R01_Plinth",
+          "label": "基座、台阶与无障碍侧坡",
+          "model": "far-shell",
+          "node": "R01_Plinth",
+          "stage": 1,
+          "explode": [
+            0.0,
+            -0.5060000000000001,
+            0.0
+          ],
+          "lod": "far"
+        },
+        {
+          "id": "shell.R02_Structure",
+          "label": "框架与支承",
+          "model": "shell",
+          "node": "R02_Structure",
+          "stage": 2,
+          "explode": [
+            0.0,
+            -2.7600000000000002,
+            0.0
+          ],
+          "lod": "near"
+        },
+        {
+          "id": "far-shell.R02_Structure",
+          "label": "框架与支承",
+          "model": "far-shell",
+          "node": "R02_Structure",
+          "stage": 2,
+          "explode": [
+            0.0,
+            -2.7600000000000002,
+            0.0
+          ],
+          "lod": "far"
+        },
+        {
+          "id": "shell.R03_Fold_West",
+          "label": "西翼折板",
+          "model": "shell",
+          "node": "R03_Fold_West",
+          "stage": 3,
+          "explode": [
+            -2.99,
+            1.748,
+            0.0
+          ],
+          "lod": "near"
+        },
+        {
+          "id": "far-shell.R03_Fold_West",
+          "label": "西翼折板",
+          "model": "far-shell",
+          "node": "R03_Fold_West",
+          "stage": 3,
+          "explode": [
+            -2.99,
+            1.748,
+            0.0
+          ],
+          "lod": "far"
+        },
+        {
+          "id": "shell.R03_Fold_Nave",
+          "label": "中厅折脊",
+          "model": "shell",
+          "node": "R03_Fold_Nave",
+          "stage": 3,
+          "explode": [
+            0.0,
+            1.748,
+            0.0
+          ],
+          "lod": "near"
+        },
+        {
+          "id": "far-shell.R03_Fold_Nave",
+          "label": "中厅折脊",
+          "model": "far-shell",
+          "node": "R03_Fold_Nave",
+          "stage": 3,
+          "explode": [
+            0.0,
+            1.748,
+            0.0
+          ],
+          "lod": "far"
+        },
+        {
+          "id": "shell.R03_Fold_East",
+          "label": "东翼折板",
+          "model": "shell",
+          "node": "R03_Fold_East",
+          "stage": 3,
+          "explode": [
+            2.99,
+            1.748,
+            0.0
+          ],
+          "lod": "near"
+        },
+        {
+          "id": "far-shell.R03_Fold_East",
+          "label": "东翼折板",
+          "model": "far-shell",
+          "node": "R03_Fold_East",
+          "stage": 3,
+          "explode": [
+            2.99,
+            1.748,
+            0.0
+          ],
+          "lod": "far"
+        },
+        {
+          "id": "shell.R04_Envelope",
+          "label": "可替换墙体与立面",
+          "model": "shell",
+          "node": "R04_Envelope",
+          "stage": 4,
+          "explode": [
+            0.0,
+            1.4720000000000002,
+            -1.104
+          ],
+          "lod": "near"
+        },
+        {
+          "id": "far-shell.R04_Envelope",
+          "label": "可替换墙体与立面",
+          "model": "far-shell",
+          "node": "R04_Envelope",
+          "stage": 4,
+          "explode": [
+            0.0,
+            1.4720000000000002,
+            -1.104
+          ],
+          "lod": "far"
+        },
+        {
+          "id": "shell.R04_Glazing",
+          "label": "采光廊及侧窗",
+          "model": "shell",
+          "node": "R04_Glazing",
+          "stage": 4,
+          "explode": [
+            -0.92,
+            0.644,
+            0.0
+          ],
+          "lod": "near"
+        },
+        {
+          "id": "far-shell.R04_Glazing",
+          "label": "采光廊及侧窗",
+          "model": "far-shell",
+          "node": "R04_Glazing",
+          "stage": 4,
+          "explode": [
+            -0.92,
+            0.644,
+            0.0
+          ],
+          "lod": "far"
+        },
+        {
+          "id": "shell.R05_Service",
+          "label": "后部热交换及雨水设备",
+          "model": "shell",
+          "node": "R05_Service",
+          "stage": 5,
+          "explode": [
+            0.0,
+            0.5980000000000001,
+            -1.4720000000000002
+          ],
+          "lod": "near"
+        },
+        {
+          "id": "far-shell.R05_Service",
+          "label": "后部热交换及雨水设备",
+          "model": "far-shell",
+          "node": "R05_Service",
+          "stage": 5,
+          "explode": [
+            0.0,
+            0.5980000000000001,
+            -1.4720000000000002
+          ],
+          "lod": "far"
+        },
+        {
+          "id": "shell.R05_Research_Array",
+          "label": "输入阵列与乘积计算台",
+          "model": "shell",
+          "node": "R05_Research_Array",
+          "stage": 5,
+          "explode": [
+            -1.564,
+            0.29900000000000004,
+            0.0
+          ],
+          "lod": "near"
+        },
+        {
+          "id": "far-shell.R05_Research_Array",
+          "label": "输入阵列与乘积计算台",
+          "model": "far-shell",
+          "node": "R05_Research_Array",
+          "stage": 5,
+          "explode": [
+            -1.564,
+            0.29900000000000004,
+            0.0
+          ],
+          "lod": "far"
+        },
+        {
+          "id": "shell.R06_Landscape",
+          "label": "庭院与耐风植物",
+          "model": "shell",
+          "node": "R06_Landscape",
+          "stage": 5,
+          "explode": [
+            -0.46,
+            0.552,
+            0.0
+          ],
+          "lod": "near"
+        },
+        {
+          "id": "far-shell.R06_Landscape",
+          "label": "庭院与耐风植物",
+          "model": "far-shell",
+          "node": "R06_Landscape",
+          "stage": 5,
+          "explode": [
+            -0.46,
+            0.552,
+            0.0
+          ],
+          "lod": "far"
+        },
+        {
+          "id": "shell.R06_Services_Online",
+          "label": "控制台与照明",
+          "model": "shell",
+          "node": "R06_Services_Online",
+          "stage": 5,
+          "explode": [
+            0.0,
+            0.36800000000000005,
+            0.0
+          ],
+          "lod": "near"
+        },
+        {
+          "id": "far-shell.R06_Services_Online",
+          "label": "控制台与照明",
+          "model": "far-shell",
+          "node": "R06_Services_Online",
+          "stage": 5,
+          "explode": [
+            0.0,
+            0.36800000000000005,
+            0.0
+          ],
+          "lod": "far"
+        },
+        {
+          "id": "A5_ENTRY",
+          "label": "原版入口/右窗总成",
+          "model": "entry",
+          "node": "$root",
+          "stage": 4,
+          "explode": [
+            0,
+            0.4,
+            1.8
+          ],
+          "lod": "near"
+        },
+        {
+          "id": "matrix-research.identity",
+          "label": "可拆卸 12 格矩阵观察牌",
+          "model": "plaque",
+          "node": "$root",
+          "stage": 5,
+          "explode": [
+            0,
+            0.0,
+            1.15
+          ],
+          "lod": "near"
+        }
+      ],
+      "anchors": {
+        "EntryInstall": [
+          0,
+          0.91,
+          7.18
+        ],
+        "EntryReturn": [
+          0,
+          1.0,
+          7.85
+        ],
+        "MainRoadPort": [
+          0,
+          0.32,
+          10
+        ],
+        "BackServicePort": [
+          0,
+          0.32,
+          -10
+        ],
+        "LeftDaylight": [
+          -6.88,
+          3.6,
+          7.17
+        ],
+        "RightDaylight": [
+          7.03,
+          3.6,
+          7.17
+        ]
+      },
+      "cameras": {
+        "overview": {
+          "position": [
+            24,
+            21,
+            32
+          ],
+          "target": [
+            0,
+            5.4,
+            0
+          ]
+        },
+        "back": {
+          "position": [
+            -22,
+            17,
+            -31
+          ],
+          "target": [
+            0,
+            6,
+            -1
+          ]
+        },
+        "near": {
+          "position": [
+            -0.65,
+            3.03,
+            11.38
+          ],
+          "target": [
+            0,
+            3.05,
+            7.08
+          ],
+          "meters": 4.281578
+        },
+        "oblique": {
+          "position": [
+            5.05,
+            3.49,
+            11.63
+          ],
+          "target": [
+            7.02,
+            3.54,
+            7.41
+          ],
+          "meters": 4.60307
+        },
+        "window": {
+          "position": [
+            -7,
+            4.1,
+            11.4
+          ],
+          "target": [
+            -6.88,
+            3.38,
+            5.93
+          ]
+        }
+      },
+      "loops": [
+        {
+          "model": "shell",
+          "node": "R_FanRotor",
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "radiansPerSecond": 0.54
+        }
+      ],
+      "identity": {
+        "id": "math.matrix-multiplication.research-center",
+        "kind": "knowledge-building"
+      },
+      "a5Preset": "../../A5/generic/runtime/matrix-research-entry.json"
+    }
+  ],
+  "validatedSurfaceDistances": "Same A5 near camera reinstalled; A7 whole-scene distance must be ray-tested with final geometry."
+}

@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="icon" href="data:,"><title>知穹｜A7 构件景观评审</title><link rel="stylesheet" href="./style.css"><script type="module" src="./main.mjs"></script></head>
+<body><main><canvas id="stage" width="2560" height="1600" tabindex="0" aria-label="可拖拽旋转缩放的三维场景"></canvas></main>
+<aside id="panel" aria-label="评审控制台"><header><strong>知穹 · A7 景观装配</strong><span id="backend">初始化</span></header>
+<p id="notice">隔离模拟 · 仅查看构件与表现 · 不写个人宇宙</p>
+<label>样件 <select id="asset" disabled></select></label>
+<div class="row"><label>机位 <select id="camera"></select></label><button id="reset" type="button">复位</button></div>
+<div class="row"><label>细节 <select id="lod"><option value="near">近景</option><option value="far">远景</option></select></label><label>灯光 <select id="light"><option value="day">日间</option><option value="night">夜间</option><option value="overcast">阴天</option></select></label></div>
+<div class="row"><button id="explode" type="button" aria-pressed="false">拆解看构件</button><button id="assemble" type="button">播放逐层装配</button><button id="motion" type="button" aria-pressed="false">运行设备</button></div>
+<label class="row">装配 <input id="phase" aria-label="装配阶段" type="range" min="0" max="5" step="0.05" value="5"><output id="phaseName">投入运行</output></label>
+<div id="extra"></div>
+<details id="generation"><summary>组合未预设领域 · 本地即时生成</summary>
+<form id="form"><label>领域名称 <input id="domain" maxlength="36" required placeholder="如：潮间带微生物"></label><label>复现种子 <input id="seed" type="number" min="-2147483647" max="2147483647" value="73" required></label><button type="submit">生成模块组合</button></form></details>
+<p id="selection" role="status">点击模型识别构件；拖拽环绕，滚轮缩放，Shift+拖拽平移</p><p id="info"></p><p id="error" role="alert"></p>
+<footer><button id="hide" type="button">隐藏评审面板</button><a href="?backend=webgl2">显式 WebGL2</a><a href="?backend=webgpu">原生 WebGPU</a></footer></aside>
+<button id="restore" hidden type="button">恢复评审面板</button>
+</body></html>

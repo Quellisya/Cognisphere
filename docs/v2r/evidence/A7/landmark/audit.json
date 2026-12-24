@@ -1,0 +1,59 @@
+{
+  "status": "passed CPU geometry/bytes; see A7 browser receipts for visual checks",
+  "assetId": "landmark.ai.core",
+  "glbSHA256": "7799e8c8c430c7f362dd674f333f681bec947cf9b1d57ee611d73f61391483a1",
+  "blendSHA256": "96be9cca595cd2154f1db6a6c610cfdadd9df1e09b44aef2e642b4e2a6f7b931",
+  "manifestSHA256": "e4e9596b1ec5acfb51aa46d488185a9cd8f8f59d24339017b618de9ec574fb1c",
+  "triangles": 158532,
+  "meshes": 62,
+  "nodes": 89,
+  "replaceableParts": 31,
+  "addedSiteNodes": 18,
+  "unchangedA5BinaryPrefixBytes": 9985168,
+  "distanceToSurface": {
+    "overview": {
+      "node": "LM.RT.Core.Scalework",
+      "distance": 188.02643531419957
+    },
+    "back": {
+      "node": "LM.RT.Core.Scalework",
+      "distance": 180.719083412084
+    },
+    "frontcourt": {
+      "node": "TC.04.SouthGallery.glazing",
+      "distance": 11.727058410727864
+    },
+    "service": {
+      "node": "TC.11.North.exchange",
+      "distance": 10.264990905081154
+    },
+    "near": {
+      "node": "LM.RT.E1.Front.Index",
+      "distance": 0.9999999678466799
+    },
+    "nearOblique": {
+      "node": "LM.RT.E1.Front.Index",
+      "distance": 1.0000002718909466
+    },
+    "socket": {
+      "node": "LM.RT.Context.Plinth",
+      "distance": 12.61942946412396
+    }
+  },
+  "boundsYup": [
+    [
+      -60.0,
+      0.0,
+      -60.0
+    ],
+    [
+      60.0,
+      103.0,
+      60.0
+    ]
+  ],
+  "clips": [
+    "assemble",
+    "operate"
+  ]
+}

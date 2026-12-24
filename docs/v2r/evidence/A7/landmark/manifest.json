@@ -1,0 +1,633 @@
+{
+  "schema": "a7.asset.v1",
+  "entries": [
+    {
+      "id": "landmark.ai.core",
+      "label": "潮汐经纬仪 · 潮庭",
+      "kind": "landmark",
+      "models": [
+        {
+          "id": "court",
+          "src": "./meridian-court.glb",
+          "lod": "both"
+        },
+        {
+          "id": "bypass",
+          "src": "./north-bypass.glb",
+          "position": [
+            0,
+            3,
+            -32.5
+          ],
+          "lod": "both"
+        },
+        {
+          "id": "exchanger",
+          "src": "./north-exchanger.glb",
+          "position": [
+            0,
+            3,
+            -32.5
+          ],
+          "lod": "both"
+        }
+      ],
+      "parts": [
+        {
+          "id": "LM.RT.Bearing.E1",
+          "label": "LM.RT.Bearing.E1",
+          "model": "court",
+          "node": "LM.RT.Bearing.E1",
+          "stage": 2,
+          "explode": [
+            6,
+            3,
+            2
+          ]
+        },
+        {
+          "id": "LM.RT.Bearing.E2",
+          "label": "LM.RT.Bearing.E2",
+          "model": "court",
+          "node": "LM.RT.Bearing.E2",
+          "stage": 2,
+          "explode": [
+            6,
+            3,
+            2
+          ]
+        },
+        {
+          "id": "LM.RT.Bearing.W1",
+          "label": "LM.RT.Bearing.W1",
+          "model": "court",
+          "node": "LM.RT.Bearing.W1",
+          "stage": 2,
+          "explode": [
+            -6,
+            3,
+            2
+          ]
+        },
+        {
+          "id": "LM.RT.Bearing.W2",
+          "label": "LM.RT.Bearing.W2",
+          "model": "court",
+          "node": "LM.RT.Bearing.W2",
+          "stage": 2,
+          "explode": [
+            -6,
+            3,
+            2
+          ]
+        },
+        {
+          "id": "LM.RT.Context.Plinth",
+          "label": "LM.RT.Context.Plinth",
+          "model": "court",
+          "node": "LM.RT.Context.Plinth",
+          "stage": 0,
+          "explode": [
+            0,
+            -1,
+            0
+          ]
+        },
+        {
+          "id": "LM.RT.Context.RearRunners",
+          "label": "LM.RT.Context.RearRunners",
+          "model": "court",
+          "node": "LM.RT.Context.RearRunners",
+          "stage": 1,
+          "explode": [
+            0,
+            0,
+            -14
+          ]
+        },
+        {
+          "id": "LM.RT.Core.Frame",
+          "label": "LM.RT.Core.Frame",
+          "model": "court",
+          "node": "LM.RT.Core.Frame",
+          "stage": 4,
+          "explode": [
+            0,
+            20,
+            0
+          ]
+        },
+        {
+          "id": "LM.RT.Frame.SaddleStruts",
+          "label": "LM.RT.Frame.SaddleStruts",
+          "model": "court",
+          "node": "LM.RT.Frame.SaddleStruts",
+          "stage": 1,
+          "explode": [
+            0,
+            8,
+            2
+          ]
+        },
+        {
+          "id": "LM.RT.R01.plane",
+          "label": "LM.RT.R01.plane",
+          "model": "court",
+          "node": "LM.RT.R01.plane",
+          "stage": 3,
+          "explode": [
+            0,
+            8,
+            -8
+          ]
+        },
+        {
+          "id": "LM.RT.R02.plane",
+          "label": "LM.RT.R02.plane",
+          "model": "court",
+          "node": "LM.RT.R02.plane",
+          "stage": 3,
+          "explode": [
+            0,
+            16,
+            2
+          ]
+        },
+        {
+          "id": "LM.RT.R03.plane",
+          "label": "LM.RT.R03.plane",
+          "model": "court",
+          "node": "LM.RT.R03.plane",
+          "stage": 3,
+          "explode": [
+            0,
+            24,
+            12
+          ]
+        },
+        {
+          "id": "TC.01.Arrival",
+          "label": "TC.01.Arrival",
+          "model": "court",
+          "node": "TC.01.Arrival",
+          "stage": 0,
+          "explode": [
+            -4,
+            1.8,
+            0
+          ]
+        },
+        {
+          "id": "TC.02.SouthGallery.frame",
+          "label": "TC.02.SouthGallery.frame",
+          "model": "court",
+          "node": "TC.02.SouthGallery.frame",
+          "stage": 1,
+          "explode": [
+            0,
+            3.3,
+            0
+          ]
+        },
+        {
+          "id": "TC.03.SouthGallery.interior",
+          "label": "TC.03.SouthGallery.interior",
+          "model": "court",
+          "node": "TC.03.SouthGallery.interior",
+          "stage": 2,
+          "explode": [
+            0,
+            4.6,
+            0
+          ]
+        },
+        {
+          "id": "TC.04.SouthGallery.glazing",
+          "label": "TC.04.SouthGallery.glazing",
+          "model": "court",
+          "node": "TC.04.SouthGallery.glazing",
+          "stage": 3,
+          "explode": [
+            0,
+            5.9,
+            0
+          ]
+        },
+        {
+          "id": "TC.05.SouthGallery.canopy",
+          "label": "TC.05.SouthGallery.canopy",
+          "model": "court",
+          "node": "TC.05.SouthGallery.canopy",
+          "stage": 3,
+          "explode": [
+            0,
+            5.9,
+            0
+          ]
+        },
+        {
+          "id": "TC.06.SouthGallery.lamps",
+          "label": "TC.06.SouthGallery.lamps",
+          "model": "court",
+          "node": "TC.06.SouthGallery.lamps",
+          "stage": 4,
+          "explode": [
+            0,
+            7.2,
+            0
+          ]
+        },
+        {
+          "id": "TC.07.EastPromenade",
+          "label": "TC.07.EastPromenade",
+          "model": "court",
+          "node": "TC.07.EastPromenade",
+          "stage": 1,
+          "explode": [
+            4,
+            1.8,
+            0
+          ]
+        },
+        {
+          "id": "TC.07.WestPromenade",
+          "label": "TC.07.WestPromenade",
+          "model": "court",
+          "node": "TC.07.WestPromenade",
+          "stage": 1,
+          "explode": [
+            -4,
+            1.8,
+            0
+          ]
+        },
+        {
+          "id": "TC.08.EastBeacons",
+          "label": "TC.08.EastBeacons",
+          "model": "court",
+          "node": "TC.08.EastBeacons",
+          "stage": 4,
+          "explode": [
+            4,
+            1.8,
+            0
+          ]
+        },
+        {
+          "id": "TC.08.WestBeacons",
+          "label": "TC.08.WestBeacons",
+          "model": "court",
+          "node": "TC.08.WestBeacons",
+          "stage": 4,
+          "explode": [
+            -4,
+            1.8,
+            0
+          ]
+        },
+        {
+          "id": "TC.11.North.exchange",
+          "label": "TC.11.North.exchange",
+          "model": "court",
+          "node": "TC.11.North.exchange",
+          "stage": 2,
+          "explode": [
+            0,
+            2,
+            -5
+          ]
+        },
+        {
+          "id": "TC.12.North.pipes",
+          "label": "TC.12.North.pipes",
+          "model": "court",
+          "node": "TC.12.North.pipes",
+          "stage": 2,
+          "explode": [
+            0,
+            2,
+            -5
+          ]
+        },
+        {
+          "id": "TC.13.North.beacons",
+          "label": "TC.13.North.beacons",
+          "model": "court",
+          "node": "TC.13.North.beacons",
+          "stage": 4,
+          "explode": [
+            0,
+            2,
+            -5
+          ]
+        },
+        {
+          "id": "TC.14.Fan.EA",
+          "label": "TC.14.Fan.EA",
+          "model": "court",
+          "node": "TC.14.Fan.EA",
+          "stage": 4,
+          "explode": [
+            -4,
+            1.8,
+            0
+          ]
+        },
+        {
+          "id": "TC.14.Fan.EB",
+          "label": "TC.14.Fan.EB",
+          "model": "court",
+          "node": "TC.14.Fan.EB",
+          "stage": 4,
+          "explode": [
+            -4,
+            1.8,
+            0
+          ]
+        },
+        {
+          "id": "TC.14.Fan.WA",
+          "label": "TC.14.Fan.WA",
+          "model": "court",
+          "node": "TC.14.Fan.WA",
+          "stage": 4,
+          "explode": [
+            -4,
+            1.8,
+            0
+          ]
+        },
+        {
+          "id": "TC.14.Fan.WB",
+          "label": "TC.14.Fan.WB",
+          "model": "court",
+          "node": "TC.14.Fan.WB",
+          "stage": 4,
+          "explode": [
+            -4,
+            1.8,
+            0
+          ]
+        },
+        {
+          "id": "TC.15.NearServiceTrim",
+          "label": "TC.15.NearServiceTrim",
+          "model": "court",
+          "node": "TC.15.NearServiceTrim",
+          "stage": 3,
+          "explode": [
+            -4,
+            1.8,
+            0
+          ],
+          "lod": "near"
+        },
+        {
+          "id": "module.north.bypass",
+          "label": "黄铜双路旁通匣",
+          "model": "bypass",
+          "node": "$root",
+          "stage": 3,
+          "explode": [
+            0,
+            4,
+            -4
+          ]
+        },
+        {
+          "id": "module.north.exchanger",
+          "label": "青瓷竖片换热匣",
+          "model": "exchanger",
+          "node": "$root",
+          "stage": 3,
+          "explode": [
+            0,
+            4,
+            -4
+          ]
+        }
+      ],
+      "anchors": {
+        "root": [
+          0,
+          0,
+          0
+        ],
+        "approach": [
+          0,
+          3.1,
+          47
+        ],
+        "focus": [
+          0,
+          55,
+          0
+        ],
+        "serviceGate": [
+          0,
+          3,
+          -45
+        ],
+        "moduleSlot.east": [
+          13.5,
+          3,
+          -35
+        ],
+        "moduleSlot.north": [
+          0,
+          3,
+          -32.5
+        ]
+      },
+      "cameras": {
+        "overview": {
+          "position": [
+            108,
+            72,
+            157
+          ],
+          "target": [
+            0,
+            39,
+            0
+          ]
+        },
+        "back": {
+          "position": [
+            -105,
+            77,
+            -150
+          ],
+          "target": [
+            0,
+            39,
+            0
+          ]
+        },
+        "frontcourt": {
+          "position": [
+            11,
+            8,
+            42
+          ],
+          "target": [
+            11,
+            5,
+            24
+          ]
+        },
+        "service": {
+          "position": [
+            13.5,
+            11,
+            -47
+          ],
+          "target": [
+            13.5,
+            5.1,
+            -38.6
+          ]
+        },
+        "near": {
+          "position": [
+            30.4550915,
+            16.3863449,
+            5.4759998
+          ],
+          "target": [
+            30.4550915,
+            16.3863449,
+            4.4759998
+          ],
+          "meters": 1
+        },
+        "nearOblique": {
+          "position": [
+            30.6910496,
+            16.9013424,
+            5.3019476
+          ],
+          "target": [
+            30.4562302,
+            16.3888283,
+            4.4759998
+          ],
+          "meters": 1
+        },
+        "socket": {
+          "position": [
+            0,
+            10,
+            -43
+          ],
+          "target": [
+            0,
+            3,
+            -32.5
+          ]
+        }
+      },
+      "loops": [
+        {
+          "model": "court",
+          "node": "LM.RT.R01.rotor",
+          "axis": [
+            0,
+            0,
+            -1
+          ],
+          "radiansPerSecond": 0.05235987755982988
+        },
+        {
+          "model": "court",
+          "node": "LM.RT.R02.rotor",
+          "axis": [
+            0,
+            0,
+            -1
+          ],
+          "radiansPerSecond": -0.05235987755982988
+        },
+        {
+          "model": "court",
+          "node": "LM.RT.R03.rotor",
+          "axis": [
+            0,
+            0,
+            -1
+          ],
+          "radiansPerSecond": 0.10471975511965977
+        },
+        {
+          "model": "court",
+          "node": "TC.14.Fan.EA",
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "radiansPerSecond": 0.6283185307179586
+        },
+        {
+          "model": "court",
+          "node": "TC.14.Fan.EB",
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "radiansPerSecond": 0.6283185307179586
+        },
+        {
+          "model": "court",
+          "node": "TC.14.Fan.WA",
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "radiansPerSecond": 0.6283185307179586
+        },
+        {
+          "model": "court",
+          "node": "TC.14.Fan.WB",
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "radiansPerSecond": 0.6283185307179586
+        }
+      ],
+      "identity": {
+        "id": "landmark.ai.core",
+        "kind": "civic-landmark",
+        "isManagementStar": false,
+        "isCognitionCore": false
+      },
+      "variants": [
+        {
+          "id": "north-feed",
+          "label": "北站能源插槽",
+          "defaultId": "bypass",
+          "options": [
+            {
+              "id": "bypass",
+              "label": "黄铜双路旁通匣",
+              "visibleParts": [
+                "module.north.bypass"
+              ]
+            },
+            {
+              "id": "exchanger",
+              "label": "青瓷竖片换热匣",
+              "visibleParts": [
+                "module.north.exchanger"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "variantId": "north-feed",
+  "stableLandmarkId": "landmark.ai.core",
+  "socketYup": [
+    0,
+    3,
+    -32.5
+  ],
+  "options": {
+    "bypass": {
+      "triangles": 1480,
+      "bytes": 71112,
+      "sha256": "9ebd59b69e6a45ebb1928dcc72c0d817e1de0c37d0436e39dba58e21235a9d60",
+      "verifiedFourPortFaces": true
+    },
+    "exchanger": {
+      "triangles": 1536,
+      "bytes": 75604,
+      "sha256": "e5e7a15687b260514a6d53451accdf0f7cfe824a636b8bba80d2a17faec0cc34",
+      "verifiedFourPortFaces": true
+    }
+  },
+  "blendSHA256": "09ecaa29dba4b7778aaf0928a2608d0bdb6be67245522e94395ed342e92643ef"
+}

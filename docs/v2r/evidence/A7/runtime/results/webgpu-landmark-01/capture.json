@@ -1,0 +1,2262 @@
+{
+ "backendRequested": "webgpu",
+ "group": "landmark",
+ "utc": "2026-12-24T10:03:53.265612+00:00",
+ "hardware": [
+  {
+   "name": "NVIDIA GeForce RTX 5070 Laptop GPU",
+   "tempC": 56,
+   "utilPct": 0,
+   "at": "2026-12-24T10:03:55.713802+00:00"
+  },
+  {
+   "name": "NVIDIA GeForce RTX 5070 Laptop GPU",
+   "tempC": 56,
+   "utilPct": 0,
+   "at": "2026-12-24T10:03:59.214150+00:00"
+  },
+  {
+   "name": "NVIDIA GeForce RTX 5070 Laptop GPU",
+   "tempC": 56,
+   "utilPct": 0,
+   "at": "2026-12-24T10:03:59.662431+00:00"
+  },
+  {
+   "name": "NVIDIA GeForce RTX 5070 Laptop GPU",
+   "tempC": 56,
+   "utilPct": 2,
+   "at": "2026-12-24T10:04:00.050680+00:00"
+  },
+  {
+   "name": "NVIDIA GeForce RTX 5070 Laptop GPU",
+   "tempC": 56,
+   "utilPct": 0,
+   "at": "2026-12-24T10:04:01.299933+00:00"
+  }
+ ],
+ "images": {
+  "landmark-back": {
+   "file": "landmark-back.png",
+   "sha256": "944359fed416d12e161165770db8f22544e390426028f4c54909433660a7f393",
+   "bytes": 786946,
+   "width": 2560,
+   "height": 1600,
+   "lumaStd256": 43.09375173467061
+  },
+  "landmark-back-exploded": {
+   "file": "landmark-back-exploded.png",
+   "sha256": "94fe8a3f0b644909f782daf2110f8344c2497bc61e96e6d3168aced2f11c2d25",
+   "bytes": 831549,
+   "width": 2560,
+   "height": 1600,
+   "lumaStd256": 44.42511677540833
+  },
+  "landmark-back-restored": {
+   "file": "landmark-back-restored.png",
+   "sha256": "944359fed416d12e161165770db8f22544e390426028f4c54909433660a7f393",
+   "bytes": 786946,
+   "width": 2560,
+   "height": 1600,
+   "lumaStd256": 43.09375173467061
+  }
+ },
+ "checks": {
+  "landmarkFullBackExplodeAndExactRestore": true
+ },
+ "states": {
+  "landmark-back": {
+   "world": {
+    "simulation": true,
+    "persistentWrites": 0,
+    "evidenceWrites": 0,
+    "rewards": 0,
+    "authorizedOperation": false,
+    "guide": {
+     "id": "guide.workspace",
+     "personalityId": "guide.default",
+     "conversationScope": "模拟工作区"
+    },
+    "star": {
+     "id": "S-AI-00",
+     "kind": "star",
+     "managerOf": "AI",
+     "count": 1
+    },
+    "planet": {
+     "id": "P-ML-01",
+     "kind": "planet",
+     "manager": "S-AI-00",
+     "position": [
+      225,
+      0,
+      75
+     ]
+    }
+   },
+   "asset": {
+    "id": "landmark.ai.core",
+    "label": "潮汐经纬仪 · 潮庭",
+    "kind": "landmark",
+    "identity": {
+     "id": "landmark.ai.core",
+     "kind": "civic-landmark",
+     "isManagementStar": false,
+     "isCognitionCore": false
+    },
+    "form": null,
+    "anchors": {
+     "root": [
+      0,
+      0,
+      0
+     ],
+     "approach": [
+      0,
+      3.1,
+      47
+     ],
+     "focus": [
+      0,
+      55,
+      0
+     ],
+     "serviceGate": [
+      0,
+      3,
+      -45
+     ],
+     "moduleSlot.east": [
+      13.5,
+      3,
+      -35
+     ],
+     "moduleSlot.north": [
+      0,
+      3,
+      -32.5
+     ]
+    },
+    "source": [
+     {
+      "id": "court",
+      "path": "/docs/v2r/evidence/A7/landmark/meridian-court.glb",
+      "sha256": "7799e8c8c430c7f362dd674f333f681bec947cf9b1d57ee611d73f61391483a1",
+      "meshCount": 62,
+      "primitiveCount": 165,
+      "triangles": 158532,
+      "materials": 27,
+      "embeddedImages": 27,
+      "uvPrimitives": 109,
+      "normalPrimitives": 165,
+      "tangentPrimitives": 109,
+      "normalMappedMaterials": 10,
+      "ormMappedMaterials": 10,
+      "bytes": 11107456,
+      "clips": [
+       "assemble",
+       "operate"
+      ]
+     },
+     {
+      "id": "bypass",
+      "path": "/docs/v2r/evidence/A7/landmark/north-bypass.glb",
+      "sha256": "9ebd59b69e6a45ebb1928dcc72c0d817e1de0c37d0436e39dba58e21235a9d60",
+      "meshCount": 1,
+      "primitiveCount": 6,
+      "triangles": 1480,
+      "materials": 6,
+      "embeddedImages": 0,
+      "uvPrimitives": 0,
+      "normalPrimitives": 6,
+      "tangentPrimitives": 0,
+      "normalMappedMaterials": 0,
+      "ormMappedMaterials": 0,
+      "bytes": 71112,
+      "clips": []
+     },
+     {
+      "id": "exchanger",
+      "path": "/docs/v2r/evidence/A7/landmark/north-exchanger.glb",
+      "sha256": "e5e7a15687b260514a6d53451accdf0f7cfe824a636b8bba80d2a17faec0cc34",
+      "meshCount": 1,
+      "primitiveCount": 5,
+      "triangles": 1536,
+      "materials": 5,
+      "embeddedImages": 0,
+      "uvPrimitives": 0,
+      "normalPrimitives": 5,
+      "tangentPrimitives": 0,
+      "normalMappedMaterials": 0,
+      "ormMappedMaterials": 0,
+      "bytes": 75604,
+      "clips": []
+     }
+    ],
+    "parts": [
+     {
+      "id": "LM.RT.Bearing.E1",
+      "label": "LM.RT.Bearing.E1",
+      "role": null,
+      "stage": 2,
+      "visible": true,
+      "position": [
+       30.8077,
+       15.5679,
+       0
+      ],
+      "detached": false
+     },
+     {
+      "id": "LM.RT.Bearing.E2",
+      "label": "LM.RT.Bearing.E2",
+      "role": null,
+      "stage": 2,
+      "visible": true,
+      "position": [
+       17.9327,
+       8.2836,
+       0
+      ],
+      "detached": false
+     },
+     {
+      "id": "LM.RT.Bearing.W1",
+      "label": "LM.RT.Bearing.W1",
+      "role": null,
+      "stage": 2,
+      "visible": true,
+      "position": [
+       -30.8077,
+       15.5679,
+       0
+      ],
+      "detached": false
+     },
+     {
+      "id": "LM.RT.Bearing.W2",
+      "label": "LM.RT.Bearing.W2",
+      "role": null,
+      "stage": 2,
+      "visible": true,
+      "position": [
+       -17.9327,
+       8.2836,
+       0
+      ],
+      "detached": false
+     },
+     {
+      "id": "LM.RT.Context.Plinth",
+      "label": "LM.RT.Context.Plinth",
+      "role": null,
+      "stage": 0,
+      "visible": true,
+      "position": [
+       0,
+       0,
+       0
+      ],
+      "detached": false
+     },
+     {
+      "id": "LM.RT.Context.RearRunners",
+      "label": "LM.RT.Context.RearRunners",
+      "role": null,
+      "stage": 1,
+      "visible": true,
+      "position": [
+       0,
+       0,
+       0
+      ],
+      "detached": false
+     },
+     {
+      "id": "LM.RT.Core.Frame",
+      "label": "LM.RT.Core.Frame",
+      "role": null,
+      "stage": 4,
+      "visible": true,
+      "position": [
+       0,
+       55,
+       0
+      ],
+      "detached": false
+     },
+     {
+      "id": "LM.RT.Frame.SaddleStruts",
+      "label": "LM.RT.Frame.SaddleStruts",
+      "role": null,
+      "stage": 1,
+      "visible": true,
+      "position": [
+       0,
+       0,
+       0
+      ],
+      "detached": false
+     },
+     {
+      "id": "LM.RT.R01.plane",
+      "label": "LM.RT.R01.plane",
+      "role": null,
+      "stage": 3,
+      "visible": true,
+      "position": [
+       0,
+       55,
+       0
+      ],
+      "detached": false
+     },
+     {
+      "id": "LM.RT.R02.plane",
+      "label": "LM.RT.R02.plane",
+      "role": null,
+      "stage": 3,
+      "visible": true,
+      "position": [
+       0,
+       55,
+       0
+      ],
+      "detached": false
+     },
+     {
+      "id": "LM.RT.R03.plane",
+      "label": "LM.RT.R03.plane",
+      "role": null,
+      "stage": 3,
+      "visible": true,
+      "position": [
+       0,
+       55,
+       0
+      ],
+      "detached": false
+     },
+     {
+      "id": "TC.01.Arrival",
+      "label": "TC.01.Arrival",
+      "role": null,
+      "stage": 0,
+      "visible": true,
+      "position": [
+       0,
+       0,
+       0
+      ],
+      "detached": false
+     },
+     {
+      "id": "TC.02.SouthGallery.frame",
+      "label": "TC.02.SouthGallery.frame",
+      "role": null,
+      "stage": 1,
+      "visible": true,
+      "position": [
+       0,
+       0,
+       0
+      ],
+      "detached": false
+     },
+     {
+      "id": "TC.03.SouthGallery.interior",
+      "label": "TC.03.SouthGallery.interior",
+      "role": null,
+      "stage": 2,
+      "visible": true,
+      "position": [
+       0,
+       0,
+       0
+      ],
+      "detached": false
+     },
+     {
+      "id": "TC.04.SouthGallery.glazing",
+      "label": "TC.04.SouthGallery.glazing",
+      "role": null,
+      "stage": 3,
+      "visible": true,
+      "position": [
+       0,
+       0,
+       0
+      ],
+      "detached": false
+     },
+     {
+      "id": "TC.05.SouthGallery.canopy",
+      "label": "TC.05.SouthGallery.canopy",
+      "role": null,
+      "stage": 3,
+      "visible": true,
+      "position": [
+       0,
+       0,
+       0
+      ],
+      "detached": false
+     },
+     {
+      "id": "TC.06.SouthGallery.lamps",
+      "label": "TC.06.SouthGallery.lamps",
+      "role": null,
+      "stage": 4,
+      "visible": true,
+      "position": [
+       0,
+       0,
+       0
+      ],
+      "detached": false
+     },
+     {
+      "id": "TC.07.EastPromenade",
+      "label": "TC.07.EastPromenade",
+      "role": null,
+      "stage": 1,
+      "visible": true,
+      "position": [
+       0,
+       0,
+       0
+      ],
+      "detached": false
+     },
+     {
+      "id": "TC.07.WestPromenade",
+      "label": "TC.07.WestPromenade",
+      "role": null,
+      "stage": 1,
+      "visible": true,
+      "position": [
+       0,
+       0,
+       0
+      ],
+      "detached": false
+     },
+     {
+      "id": "TC.08.EastBeacons",
+      "label": "TC.08.EastBeacons",
+      "role": null,
+      "stage": 4,
+      "visible": true,
+      "position": [
+       0,
+       0,
+       0
+      ],
+      "detached": false
+     },
+     {
+      "id": "TC.08.WestBeacons",
+      "label": "TC.08.WestBeacons",
+      "role": null,
+      "stage": 4,
+      "visible": true,
+      "position": [
+       0,
+       0,
+       0
+      ],
+      "detached": false
+     },
+     {
+      "id": "TC.11.North.exchange",
+      "label": "TC.11.North.exchange",
+      "role": null,
+      "stage": 2,
+      "visible": true,
+      "position": [
+       0,
+       0,
+       0
+      ],
+      "detached": false
+     },
+     {
+      "id": "TC.12.North.pipes",
+      "label": "TC.12.North.pipes",
+      "role": null,
+      "stage": 2,
+      "visible": true,
+      "position": [
+       0,
+       0,
+       0
+      ],
+      "detached": false
+     },
+     {
+      "id": "TC.13.North.beacons",
+      "label": "TC.13.North.beacons",
+      "role": null,
+      "stage": 4,
+      "visible": true,
+      "position": [
+       0,
+       0,
+       0
+      ],
+      "detached": false
+     },
+     {
+      "id": "TC.14.Fan.EA",
+      "label": "TC.14.Fan.EA",
+      "role": null,
+      "stage": 4,
+      "visible": true,
+      "position": [
+       15.6,
+       7.5,
+       -35
+      ],
+      "detached": false
+     },
+     {
+      "id": "TC.14.Fan.EB",
+      "label": "TC.14.Fan.EB",
+      "role": null,
+      "stage": 4,
+      "visible": true,
+      "position": [
+       11.4,
+       7.5,
+       -35
+      ],
+      "detached": false
+     },
+     {
+      "id": "TC.14.Fan.WA",
+      "label": "TC.14.Fan.WA",
+      "role": null,
+      "stage": 4,
+      "visible": true,
+      "position": [
+       -11.4,
+       7.5,
+       -35
+      ],
+      "detached": false
+     },
+     {
+      "id": "TC.14.Fan.WB",
+      "label": "TC.14.Fan.WB",
+      "role": null,
+      "stage": 4,
+      "visible": true,
+      "position": [
+       -15.6,
+       7.5,
+       -35
+      ],
+      "detached": false
+     },
+     {
+      "id": "TC.15.NearServiceTrim",
+      "label": "TC.15.NearServiceTrim",
+      "role": null,
+      "stage": 3,
+      "visible": true,
+      "position": [
+       0,
+       0,
+       0
+      ],
+      "detached": false
+     },
+     {
+      "id": "module.north.bypass",
+      "label": "黄铜双路旁通匣",
+      "role": null,
+      "stage": 3,
+      "visible": true,
+      "position": [
+       0,
+       3,
+       -32.5
+      ],
+      "detached": false
+     },
+     {
+      "id": "module.north.exchanger",
+      "label": "青瓷竖片换热匣",
+      "role": null,
+      "stage": 3,
+      "visible": false,
+      "position": [
+       0,
+       3,
+       -32.5
+      ],
+      "detached": false
+     }
+    ],
+    "bounds": {
+     "min": [
+      -60,
+      0,
+      -60
+     ],
+     "max": [
+      60,
+      103,
+      60
+     ]
+    },
+    "camera": {
+     "view": "back",
+     "eye": [
+      -105,
+      77,
+      -150
+     ],
+     "target": [
+      0,
+      39,
+      0
+     ],
+     "referenceMeters": null,
+     "fov": 42
+    },
+    "centerPick": {
+     "id": "LM.RT.Core.Frame",
+     "label": "LM.RT.Core.Frame",
+     "object": "LMRTCoreScalework_2",
+     "meters": 180.719083,
+     "point": [
+      -3.5267,
+      40.2763,
+      -5.0382
+     ],
+     "face": 33,
+     "asset": "landmark.ai.core"
+    },
+    "lod": "near",
+    "phase": 5,
+    "light": "day",
+    "exploded": false,
+    "growth": null,
+    "variants": {
+     "north-feed": "bypass"
+    },
+    "orbitEvents": 0,
+    "motionTime": 0,
+    "clips": [
+     "operate"
+    ],
+    "visibleMeshes": 171
+   },
+   "guide": {
+    "draft": "",
+    "switchCount": 0
+   },
+   "backend": {
+    "kind": "webgpu",
+    "version": "187",
+    "adapter": {
+     "vendor": "nvidia",
+     "architecture": "blackwell",
+     "device": null,
+     "description": null,
+     "subgroupMinSize": 32,
+     "subgroupMaxSize": 32,
+     "isFallbackAdapter": false
+    },
+    "device": "GPUDevice",
+    "queue": "GPUQueue",
+    "context": "GPUCanvasContext",
+    "actualSize": [
+     2560,
+     1600
+    ],
+    "first": {
+     "calls": 74,
+     "commandBuffers": 74,
+     "swapTexture": {
+      "width": 2560,
+      "height": 1600,
+      "format": "bgra8unorm"
+     }
+    },
+    "frames": 2,
+    "errors": [],
+    "lost": false,
+    "draw": {
+     "renderCalls": 349,
+     "triangles": 321793,
+     "lines": 0,
+     "points": 0,
+     "textureCount": 37,
+     "geometryCount": 173,
+     "programCount": 22,
+     "trackerGpuBytes": 220045783
+    }
+   },
+   "generation": null,
+   "loadingMs": 120.1,
+   "selectedPart": null,
+   "sceneEpoch": 1
+  },
+  "landmark-back-exploded": {
+   "world": {
+    "simulation": true,
+    "persistentWrites": 0,
+    "evidenceWrites": 0,
+    "rewards": 0,
+    "authorizedOperation": false,
+    "guide": {
+     "id": "guide.workspace",
+     "personalityId": "guide.default",
+     "conversationScope": "模拟工作区"
+    },
+    "star": {
+     "id": "S-AI-00",
+     "kind": "star",
+     "managerOf": "AI",
+     "count": 1
+    },
+    "planet": {
+     "id": "P-ML-01",
+     "kind": "planet",
+     "manager": "S-AI-00",
+     "position": [
+      225,
+      0,
+      75
+     ]
+    }
+   },
+   "asset": {
+    "id": "landmark.ai.core",
+    "label": "潮汐经纬仪 · 潮庭",
+    "kind": "landmark",
+    "identity": {
+     "id": "landmark.ai.core",
+     "kind": "civic-landmark",
+     "isManagementStar": false,
+     "isCognitionCore": false
+    },
+    "form": null,
+    "anchors": {
+     "root": [
+      0,
+      0,
+      0
+     ],
+     "approach": [
+      0,
+      3.1,
+      47
+     ],
+     "focus": [
+      0,
+      55,
+      0
+     ],
+     "serviceGate": [
+      0,
+      3,
+      -45
+     ],
+     "moduleSlot.east": [
+      13.5,
+      3,
+      -35
+     ],
+     "moduleSlot.north": [
+      0,
+      3,
+      -32.5
+     ]
+    },
+    "source": [
+     {
+      "id": "court",
+      "path": "/docs/v2r/evidence/A7/landmark/meridian-court.glb",
+      "sha256": "7799e8c8c430c7f362dd674f333f681bec947cf9b1d57ee611d73f61391483a1",
+      "meshCount": 62,
+      "primitiveCount": 165,
+      "triangles": 158532,
+      "materials": 27,
+      "embeddedImages": 27,
+      "uvPrimitives": 109,
+      "normalPrimitives": 165,
+      "tangentPrimitives": 109,
+      "normalMappedMaterials": 10,
+      "ormMappedMaterials": 10,
+      "bytes": 11107456,
+      "clips": [
+       "assemble",
+       "operate"
+      ]
+     },
+     {
+      "id": "bypass",
+      "path": "/docs/v2r/evidence/A7/landmark/north-bypass.glb",
+      "sha256": "9ebd59b69e6a45ebb1928dcc72c0d817e1de0c37d0436e39dba58e21235a9d60",
+      "meshCount": 1,
+      "primitiveCount": 6,
+      "triangles": 1480,
+      "materials": 6,
+      "embeddedImages": 0,
+      "uvPrimitives": 0,
+      "normalPrimitives": 6,
+      "tangentPrimitives": 0,
+      "normalMappedMaterials": 0,
+      "ormMappedMaterials": 0,
+      "bytes": 71112,
+      "clips": []
+     },
+     {
+      "id": "exchanger",
+      "path": "/docs/v2r/evidence/A7/landmark/north-exchanger.glb",
+      "sha256": "e5e7a15687b260514a6d53451accdf0f7cfe824a636b8bba80d2a17faec0cc34",
+      "meshCount": 1,
+      "primitiveCount": 5,
+      "triangles": 1536,
+      "materials": 5,
+      "embeddedImages": 0,
+      "uvPrimitives": 0,
+      "normalPrimitives": 5,
+      "tangentPrimitives": 0,
+      "normalMappedMaterials": 0,
+      "ormMappedMaterials": 0,
+      "bytes": 75604,
+      "clips": []
+     }
+    ],
+    "parts": [
+     {
+      "id": "LM.RT.Bearing.E1",
+      "label": "LM.RT.Bearing.E1",
+      "role": null,
+      "stage": 2,
+      "visible": true,
+      "position": [
+       36.8077,
+       18.5679,
+       2
+      ],
+      "detached": false
+     },
+     {
+      "id": "LM.RT.Bearing.E2",
+      "label": "LM.RT.Bearing.E2",
+      "role": null,
+      "stage": 2,
+      "visible": true,
+      "position": [
+       23.9327,
+       11.2836,
+       2
+      ],
+      "detached": false
+     },
+     {
+      "id": "LM.RT.Bearing.W1",
+      "label": "LM.RT.Bearing.W1",
+      "role": null,
+      "stage": 2,
+      "visible": true,
+      "position": [
+       -36.8077,
+       18.5679,
+       2
+      ],
+      "detached": false
+     },
+     {
+      "id": "LM.RT.Bearing.W2",
+      "label": "LM.RT.Bearing.W2",
+      "role": null,
+      "stage": 2,
+      "visible": true,
+      "position": [
+       -23.9327,
+       11.2836,
+       2
+      ],
+      "detached": false
+     },
+     {
+      "id": "LM.RT.Context.Plinth",
+      "label": "LM.RT.Context.Plinth",
+      "role": null,
+      "stage": 0,
+      "visible": true,
+      "position": [
+       0,
+       -1,
+       0
+      ],
+      "detached": false
+     },
+     {
+      "id": "LM.RT.Context.RearRunners",
+      "label": "LM.RT.Context.RearRunners",
+      "role": null,
+      "stage": 1,
+      "visible": true,
+      "position": [
+       0,
+       0,
+       -14
+      ],
+      "detached": false
+     },
+     {
+      "id": "LM.RT.Core.Frame",
+      "label": "LM.RT.Core.Frame",
+      "role": null,
+      "stage": 4,
+      "visible": true,
+      "position": [
+       0,
+       75,
+       0
+      ],
+      "detached": false
+     },
+     {
+      "id": "LM.RT.Frame.SaddleStruts",
+      "label": "LM.RT.Frame.SaddleStruts",
+      "role": null,
+      "stage": 1,
+      "visible": true,
+      "position": [
+       0,
+       8,
+       2
+      ],
+      "detached": false
+     },
+     {
+      "id": "LM.RT.R01.plane",
+      "label": "LM.RT.R01.plane",
+      "role": null,
+      "stage": 3,
+      "visible": true,
+      "position": [
+       0,
+       63,
+       -8
+      ],
+      "detached": false
+     },
+     {
+      "id": "LM.RT.R02.plane",
+      "label": "LM.RT.R02.plane",
+      "role": null,
+      "stage": 3,
+      "visible": true,
+      "position": [
+       0,
+       71,
+       2
+      ],
+      "detached": false
+     },
+     {
+      "id": "LM.RT.R03.plane",
+      "label": "LM.RT.R03.plane",
+      "role": null,
+      "stage": 3,
+      "visible": true,
+      "position": [
+       0,
+       79,
+       12
+      ],
+      "detached": false
+     },
+     {
+      "id": "TC.01.Arrival",
+      "label": "TC.01.Arrival",
+      "role": null,
+      "stage": 0,
+      "visible": true,
+      "position": [
+       -4,
+       1.8,
+       0
+      ],
+      "detached": false
+     },
+     {
+      "id": "TC.02.SouthGallery.frame",
+      "label": "TC.02.SouthGallery.frame",
+      "role": null,
+      "stage": 1,
+      "visible": true,
+      "position": [
+       0,
+       3.3,
+       0
+      ],
+      "detached": false
+     },
+     {
+      "id": "TC.03.SouthGallery.interior",
+      "label": "TC.03.SouthGallery.interior",
+      "role": null,
+      "stage": 2,
+      "visible": true,
+      "position": [
+       0,
+       4.6,
+       0
+      ],
+      "detached": false
+     },
+     {
+      "id": "TC.04.SouthGallery.glazing",
+      "label": "TC.04.SouthGallery.glazing",
+      "role": null,
+      "stage": 3,
+      "visible": true,
+      "position": [
+       0,
+       5.9,
+       0
+      ],
+      "detached": false
+     },
+     {
+      "id": "TC.05.SouthGallery.canopy",
+      "label": "TC.05.SouthGallery.canopy",
+      "role": null,
+      "stage": 3,
+      "visible": true,
+      "position": [
+       0,
+       5.9,
+       0
+      ],
+      "detached": false
+     },
+     {
+      "id": "TC.06.SouthGallery.lamps",
+      "label": "TC.06.SouthGallery.lamps",
+      "role": null,
+      "stage": 4,
+      "visible": true,
+      "position": [
+       0,
+       7.2,
+       0
+      ],
+      "detached": false
+     },
+     {
+      "id": "TC.07.EastPromenade",
+      "label": "TC.07.EastPromenade",
+      "role": null,
+      "stage": 1,
+      "visible": true,
+      "position": [
+       4,
+       1.8,
+       0
+      ],
+      "detached": false
+     },
+     {
+      "id": "TC.07.WestPromenade",
+      "label": "TC.07.WestPromenade",
+      "role": null,
+      "stage": 1,
+      "visible": true,
+      "position": [
+       -4,
+       1.8,
+       0
+      ],
+      "detached": false
+     },
+     {
+      "id": "TC.08.EastBeacons",
+      "label": "TC.08.EastBeacons",
+      "role": null,
+      "stage": 4,
+      "visible": true,
+      "position": [
+       4,
+       1.8,
+       0
+      ],
+      "detached": false
+     },
+     {
+      "id": "TC.08.WestBeacons",
+      "label": "TC.08.WestBeacons",
+      "role": null,
+      "stage": 4,
+      "visible": true,
+      "position": [
+       -4,
+       1.8,
+       0
+      ],
+      "detached": false
+     },
+     {
+      "id": "TC.11.North.exchange",
+      "label": "TC.11.North.exchange",
+      "role": null,
+      "stage": 2,
+      "visible": true,
+      "position": [
+       0,
+       2,
+       -5
+      ],
+      "detached": false
+     },
+     {
+      "id": "TC.12.North.pipes",
+      "label": "TC.12.North.pipes",
+      "role": null,
+      "stage": 2,
+      "visible": true,
+      "position": [
+       0,
+       2,
+       -5
+      ],
+      "detached": false
+     },
+     {
+      "id": "TC.13.North.beacons",
+      "label": "TC.13.North.beacons",
+      "role": null,
+      "stage": 4,
+      "visible": true,
+      "position": [
+       0,
+       2,
+       -5
+      ],
+      "detached": false
+     },
+     {
+      "id": "TC.14.Fan.EA",
+      "label": "TC.14.Fan.EA",
+      "role": null,
+      "stage": 4,
+      "visible": true,
+      "position": [
+       11.6,
+       9.3,
+       -35
+      ],
+      "detached": false
+     },
+     {
+      "id": "TC.14.Fan.EB",
+      "label": "TC.14.Fan.EB",
+      "role": null,
+      "stage": 4,
+      "visible": true,
+      "position": [
+       7.4,
+       9.3,
+       -35
+      ],
+      "detached": false
+     },
+     {
+      "id": "TC.14.Fan.WA",
+      "label": "TC.14.Fan.WA",
+      "role": null,
+      "stage": 4,
+      "visible": true,
+      "position": [
+       -15.4,
+       9.3,
+       -35
+      ],
+      "detached": false
+     },
+     {
+      "id": "TC.14.Fan.WB",
+      "label": "TC.14.Fan.WB",
+      "role": null,
+      "stage": 4,
+      "visible": true,
+      "position": [
+       -19.6,
+       9.3,
+       -35
+      ],
+      "detached": false
+     },
+     {
+      "id": "TC.15.NearServiceTrim",
+      "label": "TC.15.NearServiceTrim",
+      "role": null,
+      "stage": 3,
+      "visible": true,
+      "position": [
+       -4,
+       1.8,
+       0
+      ],
+      "detached": false
+     },
+     {
+      "id": "module.north.bypass",
+      "label": "黄铜双路旁通匣",
+      "role": null,
+      "stage": 3,
+      "visible": true,
+      "position": [
+       0,
+       7,
+       -36.5
+      ],
+      "detached": false
+     },
+     {
+      "id": "module.north.exchanger",
+      "label": "青瓷竖片换热匣",
+      "role": null,
+      "stage": 3,
+      "visible": false,
+      "position": [
+       0,
+       7,
+       -36.5
+      ],
+      "detached": false
+     }
+    ],
+    "bounds": {
+     "min": [
+      -60,
+      0,
+      -60
+     ],
+     "max": [
+      60,
+      103,
+      60
+     ]
+    },
+    "camera": {
+     "view": "back",
+     "eye": [
+      -105,
+      77,
+      -150
+     ],
+     "target": [
+      0,
+      39,
+      0
+     ],
+     "referenceMeters": null,
+     "fov": 42
+    },
+    "centerPick": null,
+    "lod": "near",
+    "phase": 5,
+    "light": "day",
+    "exploded": true,
+    "growth": null,
+    "variants": {
+     "north-feed": "bypass"
+    },
+    "orbitEvents": 0,
+    "motionTime": 0,
+    "clips": [
+     "operate"
+    ],
+    "visibleMeshes": 171
+   },
+   "guide": {
+    "draft": "",
+    "switchCount": 0
+   },
+   "backend": {
+    "kind": "webgpu",
+    "version": "187",
+    "adapter": {
+     "vendor": "nvidia",
+     "architecture": "blackwell",
+     "device": null,
+     "description": null,
+     "subgroupMinSize": 32,
+     "subgroupMaxSize": 32,
+     "isFallbackAdapter": false
+    },
+    "device": "GPUDevice",
+    "queue": "GPUQueue",
+    "context": "GPUCanvasContext",
+    "actualSize": [
+     2560,
+     1600
+    ],
+    "first": {
+     "calls": 74,
+     "commandBuffers": 74,
+     "swapTexture": {
+      "width": 2560,
+      "height": 1600,
+      "format": "bgra8unorm"
+     }
+    },
+    "frames": 3,
+    "errors": [],
+    "lost": false,
+    "draw": {
+     "renderCalls": 349,
+     "triangles": 321793,
+     "lines": 0,
+     "points": 0,
+     "textureCount": 37,
+     "geometryCount": 173,
+     "programCount": 22,
+     "trackerGpuBytes": 220045783
+    }
+   },
+   "generation": null,
+   "loadingMs": 120.1,
+   "selectedPart": null,
+   "sceneEpoch": 1
+  },
+  "landmark-back-restored": {
+   "world": {
+    "simulation": true,
+    "persistentWrites": 0,
+    "evidenceWrites": 0,
+    "rewards": 0,
+    "authorizedOperation": false,
+    "guide": {
+     "id": "guide.workspace",
+     "personalityId": "guide.default",
+     "conversationScope": "模拟工作区"
+    },
+    "star": {
+     "id": "S-AI-00",
+     "kind": "star",
+     "managerOf": "AI",
+     "count": 1
+    },
+    "planet": {
+     "id": "P-ML-01",
+     "kind": "planet",
+     "manager": "S-AI-00",
+     "position": [
+      225,
+      0,
+      75
+     ]
+    }
+   },
+   "asset": {
+    "id": "landmark.ai.core",
+    "label": "潮汐经纬仪 · 潮庭",
+    "kind": "landmark",
+    "identity": {
+     "id": "landmark.ai.core",
+     "kind": "civic-landmark",
+     "isManagementStar": false,
+     "isCognitionCore": false
+    },
+    "form": null,
+    "anchors": {
+     "root": [
+      0,
+      0,
+      0
+     ],
+     "approach": [
+      0,
+      3.1,
+      47
+     ],
+     "focus": [
+      0,
+      55,
+      0
+     ],
+     "serviceGate": [
+      0,
+      3,
+      -45
+     ],
+     "moduleSlot.east": [
+      13.5,
+      3,
+      -35
+     ],
+     "moduleSlot.north": [
+      0,
+      3,
+      -32.5
+     ]
+    },
+    "source": [
+     {
+      "id": "court",
+      "path": "/docs/v2r/evidence/A7/landmark/meridian-court.glb",
+      "sha256": "7799e8c8c430c7f362dd674f333f681bec947cf9b1d57ee611d73f61391483a1",
+      "meshCount": 62,
+      "primitiveCount": 165,
+      "triangles": 158532,
+      "materials": 27,
+      "embeddedImages": 27,
+      "uvPrimitives": 109,
+      "normalPrimitives": 165,
+      "tangentPrimitives": 109,
+      "normalMappedMaterials": 10,
+      "ormMappedMaterials": 10,
+      "bytes": 11107456,
+      "clips": [
+       "assemble",
+       "operate"
+      ]
+     },
+     {
+      "id": "bypass",
+      "path": "/docs/v2r/evidence/A7/landmark/north-bypass.glb",
+      "sha256": "9ebd59b69e6a45ebb1928dcc72c0d817e1de0c37d0436e39dba58e21235a9d60",
+      "meshCount": 1,
+      "primitiveCount": 6,
+      "triangles": 1480,
+      "materials": 6,
+      "embeddedImages": 0,
+      "uvPrimitives": 0,
+      "normalPrimitives": 6,
+      "tangentPrimitives": 0,
+      "normalMappedMaterials": 0,
+      "ormMappedMaterials": 0,
+      "bytes": 71112,
+      "clips": []
+     },
+     {
+      "id": "exchanger",
+      "path": "/docs/v2r/evidence/A7/landmark/north-exchanger.glb",
+      "sha256": "e5e7a15687b260514a6d53451accdf0f7cfe824a636b8bba80d2a17faec0cc34",
+      "meshCount": 1,
+      "primitiveCount": 5,
+      "triangles": 1536,
+      "materials": 5,
+      "embeddedImages": 0,
+      "uvPrimitives": 0,
+      "normalPrimitives": 5,
+      "tangentPrimitives": 0,
+      "normalMappedMaterials": 0,
+      "ormMappedMaterials": 0,
+      "bytes": 75604,
+      "clips": []
+     }
+    ],
+    "parts": [
+     {
+      "id": "LM.RT.Bearing.E1",
+      "label": "LM.RT.Bearing.E1",
+      "role": null,
+      "stage": 2,
+      "visible": true,
+      "position": [
+       30.8077,
+       15.5679,
+       0
+      ],
+      "detached": false
+     },
+     {
+      "id": "LM.RT.Bearing.E2",
+      "label": "LM.RT.Bearing.E2",
+      "role": null,
+      "stage": 2,
+      "visible": true,
+      "position": [
+       17.9327,
+       8.2836,
+       0
+      ],
+      "detached": false
+     },
+     {
+      "id": "LM.RT.Bearing.W1",
+      "label": "LM.RT.Bearing.W1",
+      "role": null,
+      "stage": 2,
+      "visible": true,
+      "position": [
+       -30.8077,
+       15.5679,
+       0
+      ],
+      "detached": false
+     },
+     {
+      "id": "LM.RT.Bearing.W2",
+      "label": "LM.RT.Bearing.W2",
+      "role": null,
+      "stage": 2,
+      "visible": true,
+      "position": [
+       -17.9327,
+       8.2836,
+       0
+      ],
+      "detached": false
+     },
+     {
+      "id": "LM.RT.Context.Plinth",
+      "label": "LM.RT.Context.Plinth",
+      "role": null,
+      "stage": 0,
+      "visible": true,
+      "position": [
+       0,
+       0,
+       0
+      ],
+      "detached": false
+     },
+     {
+      "id": "LM.RT.Context.RearRunners",
+      "label": "LM.RT.Context.RearRunners",
+      "role": null,
+      "stage": 1,
+      "visible": true,
+      "position": [
+       0,
+       0,
+       0
+      ],
+      "detached": false
+     },
+     {
+      "id": "LM.RT.Core.Frame",
+      "label": "LM.RT.Core.Frame",
+      "role": null,
+      "stage": 4,
+      "visible": true,
+      "position": [
+       0,
+       55,
+       0
+      ],
+      "detached": false
+     },
+     {
+      "id": "LM.RT.Frame.SaddleStruts",
+      "label": "LM.RT.Frame.SaddleStruts",
+      "role": null,
+      "stage": 1,
+      "visible": true,
+      "position": [
+       0,
+       0,
+       0
+      ],
+      "detached": false
+     },
+     {
+      "id": "LM.RT.R01.plane",
+      "label": "LM.RT.R01.plane",
+      "role": null,
+      "stage": 3,
+      "visible": true,
+      "position": [
+       0,
+       55,
+       0
+      ],
+      "detached": false
+     },
+     {
+      "id": "LM.RT.R02.plane",
+      "label": "LM.RT.R02.plane",
+      "role": null,
+      "stage": 3,
+      "visible": true,
+      "position": [
+       0,
+       55,
+       0
+      ],
+      "detached": false
+     },
+     {
+      "id": "LM.RT.R03.plane",
+      "label": "LM.RT.R03.plane",
+      "role": null,
+      "stage": 3,
+      "visible": true,
+      "position": [
+       0,
+       55,
+       0
+      ],
+      "detached": false
+     },
+     {
+      "id": "TC.01.Arrival",
+      "label": "TC.01.Arrival",
+      "role": null,
+      "stage": 0,
+      "visible": true,
+      "position": [
+       0,
+       0,
+       0
+      ],
+      "detached": false
+     },
+     {
+      "id": "TC.02.SouthGallery.frame",
+      "label": "TC.02.SouthGallery.frame",
+      "role": null,
+      "stage": 1,
+      "visible": true,
+      "position": [
+       0,
+       0,
+       0
+      ],
+      "detached": false
+     },
+     {
+      "id": "TC.03.SouthGallery.interior",
+      "label": "TC.03.SouthGallery.interior",
+      "role": null,
+      "stage": 2,
+      "visible": true,
+      "position": [
+       0,
+       0,
+       0
+      ],
+      "detached": false
+     },
+     {
+      "id": "TC.04.SouthGallery.glazing",
+      "label": "TC.04.SouthGallery.glazing",
+      "role": null,
+      "stage": 3,
+      "visible": true,
+      "position": [
+       0,
+       0,
+       0
+      ],
+      "detached": false
+     },
+     {
+      "id": "TC.05.SouthGallery.canopy",
+      "label": "TC.05.SouthGallery.canopy",
+      "role": null,
+      "stage": 3,
+      "visible": true,
+      "position": [
+       0,
+       0,
+       0
+      ],
+      "detached": false
+     },
+     {
+      "id": "TC.06.SouthGallery.lamps",
+      "label": "TC.06.SouthGallery.lamps",
+      "role": null,
+      "stage": 4,
+      "visible": true,
+      "position": [
+       0,
+       0,
+       0
+      ],
+      "detached": false
+     },
+     {
+      "id": "TC.07.EastPromenade",
+      "label": "TC.07.EastPromenade",
+      "role": null,
+      "stage": 1,
+      "visible": true,
+      "position": [
+       0,
+       0,
+       0
+      ],
+      "detached": false
+     },
+     {
+      "id": "TC.07.WestPromenade",
+      "label": "TC.07.WestPromenade",
+      "role": null,
+      "stage": 1,
+      "visible": true,
+      "position": [
+       0,
+       0,
+       0
+      ],
+      "detached": false
+     },
+     {
+      "id": "TC.08.EastBeacons",
+      "label": "TC.08.EastBeacons",
+      "role": null,
+      "stage": 4,
+      "visible": true,
+      "position": [
+       0,
+       0,
+       0
+      ],
+      "detached": false
+     },
+     {
+      "id": "TC.08.WestBeacons",
+      "label": "TC.08.WestBeacons",
+      "role": null,
+      "stage": 4,
+      "visible": true,
+      "position": [
+       0,
+       0,
+       0
+      ],
+      "detached": false
+     },
+     {
+      "id": "TC.11.North.exchange",
+      "label": "TC.11.North.exchange",
+      "role": null,
+      "stage": 2,
+      "visible": true,
+      "position": [
+       0,
+       0,
+       0
+      ],
+      "detached": false
+     },
+     {
+      "id": "TC.12.North.pipes",
+      "label": "TC.12.North.pipes",
+      "role": null,
+      "stage": 2,
+      "visible": true,
+      "position": [
+       0,
+       0,
+       0
+      ],
+      "detached": false
+     },
+     {
+      "id": "TC.13.North.beacons",
+      "label": "TC.13.North.beacons",
+      "role": null,
+      "stage": 4,
+      "visible": true,
+      "position": [
+       0,
+       0,
+       0
+      ],
+      "detached": false
+     },
+     {
+      "id": "TC.14.Fan.EA",
+      "label": "TC.14.Fan.EA",
+      "role": null,
+      "stage": 4,
+      "visible": true,
+      "position": [
+       15.6,
+       7.5,
+       -35
+      ],
+      "detached": false
+     },
+     {
+      "id": "TC.14.Fan.EB",
+      "label": "TC.14.Fan.EB",
+      "role": null,
+      "stage": 4,
+      "visible": true,
+      "position": [
+       11.4,
+       7.5,
+       -35
+      ],
+      "detached": false
+     },
+     {
+      "id": "TC.14.Fan.WA",
+      "label": "TC.14.Fan.WA",
+      "role": null,
+      "stage": 4,
+      "visible": true,
+      "position": [
+       -11.4,
+       7.5,
+       -35
+      ],
+      "detached": false
+     },
+     {
+      "id": "TC.14.Fan.WB",
+      "label": "TC.14.Fan.WB",
+      "role": null,
+      "stage": 4,
+      "visible": true,
+      "position": [
+       -15.6,
+       7.5,
+       -35
+      ],
+      "detached": false
+     },
+     {
+      "id": "TC.15.NearServiceTrim",
+      "label": "TC.15.NearServiceTrim",
+      "role": null,
+      "stage": 3,
+      "visible": true,
+      "position": [
+       0,
+       0,
+       0
+      ],
+      "detached": false
+     },
+     {
+      "id": "module.north.bypass",
+      "label": "黄铜双路旁通匣",
+      "role": null,
+      "stage": 3,
+      "visible": true,
+      "position": [
+       0,
+       3,
+       -32.5
+      ],
+      "detached": false
+     },
+     {
+      "id": "module.north.exchanger",
+      "label": "青瓷竖片换热匣",
+      "role": null,
+      "stage": 3,
+      "visible": false,
+      "position": [
+       0,
+       3,
+       -32.5
+      ],
+      "detached": false
+     }
+    ],
+    "bounds": {
+     "min": [
+      -60,
+      0,
+      -60
+     ],
+     "max": [
+      60,
+      103,
+      60
+     ]
+    },
+    "camera": {
+     "view": "back",
+     "eye": [
+      -105,
+      77,
+      -150
+     ],
+     "target": [
+      0,
+      39,
+      0
+     ],
+     "referenceMeters": null,
+     "fov": 42
+    },
+    "centerPick": {
+     "id": "LM.RT.Core.Frame",
+     "label": "LM.RT.Core.Frame",
+     "object": "LMRTCoreScalework_2",
+     "meters": 180.719083,
+     "point": [
+      -3.5267,
+      40.2763,
+      -5.0382
+     ],
+     "face": 33,
+     "asset": "landmark.ai.core"
+    },
+    "lod": "near",
+    "phase": 5,
+    "light": "day",
+    "exploded": false,
+    "growth": null,
+    "variants": {
+     "north-feed": "bypass"
+    },
+    "orbitEvents": 0,
+    "motionTime": 0,
+    "clips": [
+     "operate"
+    ],
+    "visibleMeshes": 171
+   },
+   "guide": {
+    "draft": "",
+    "switchCount": 0
+   },
+   "backend": {
+    "kind": "webgpu",
+    "version": "187",
+    "adapter": {
+     "vendor": "nvidia",
+     "architecture": "blackwell",
+     "device": null,
+     "description": null,
+     "subgroupMinSize": 32,
+     "subgroupMaxSize": 32,
+     "isFallbackAdapter": false
+    },
+    "device": "GPUDevice",
+    "queue": "GPUQueue",
+    "context": "GPUCanvasContext",
+    "actualSize": [
+     2560,
+     1600
+    ],
+    "first": {
+     "calls": 74,
+     "commandBuffers": 74,
+     "swapTexture": {
+      "width": 2560,
+      "height": 1600,
+      "format": "bgra8unorm"
+     }
+    },
+    "frames": 4,
+    "errors": [],
+    "lost": false,
+    "draw": {
+     "renderCalls": 349,
+     "triangles": 321793,
+     "lines": 0,
+     "points": 0,
+     "textureCount": 37,
+     "geometryCount": 173,
+     "programCount": 22,
+     "trackerGpuBytes": 220045783
+    }
+   },
+   "generation": null,
+   "loadingMs": 120.1,
+   "selectedPart": null,
+   "sceneEpoch": 1
+  }
+ },
+ "browser": "Chrome/159.0.8154.108",
+ "cdpHardware": {
+  "devices": [
+   {
+    "deviceString": "NVIDIA GeForce RTX 5070 Laptop GPU",
+    "vendorId": 4318,
+    "deviceId": 11608,
+    "driverVersion": "32.0.15.9621"
+   },
+   {
+    "deviceString": "Intel(R) UHD Graphics",
+    "vendorId": 32902,
+    "deviceId": 42891,
+    "driverVersion": "32.0.101.6651"
+   },
+   {
+    "deviceString": "Intel(R) UHD Graphics",
+    "vendorId": 32902,
+    "deviceId": 42891,
+    "driverVersion": "32.0.101.6651"
+   },
+   {
+    "deviceString": "Intel(R) UHD Graphics",
+    "vendorId": 32902,
+    "deviceId": 42891,
+    "driverVersion": "32.0.101.6651"
+   },
+   {
+    "deviceString": "Microsoft Basic Render Driver",
+    "vendorId": 5140,
+    "deviceId": 140,
+    "driverVersion": "10.0.26100.10248"
+   }
+  ],
+  "webgl": "enabled"
+ },
+ "urlPath": "/docs/v2r/evidence/A7/runtime/index.html?backend=webgpu",
+ "version": "A7 native Three r187",
+ "catalog": [
+  {
+   "id": "landmark.ai.core",
+   "label": "潮汐经纬仪 · 潮庭",
+   "kind": "landmark"
+  },
+  {
+   "id": "math.matrix-multiplication.research-center",
+   "label": "矩阵乘法研究中心",
+   "kind": "research"
+  },
+  {
+   "id": "generic.foldleaf.library",
+   "label": "折页馆 · 潮汐声学",
+   "kind": "generic"
+  },
+  {
+   "id": "guide.solid",
+   "label": "向导 · 实体",
+   "kind": "guide"
+  },
+  {
+   "id": "guide.hologram",
+   "label": "向导 · 全息投影",
+   "kind": "guide"
+  },
+  {
+   "id": "guide.icon",
+   "label": "向导 · 简化图标",
+   "kind": "guide"
+  },
+  {
+   "id": "S-AI-00",
+   "label": "人工智能领域管理恒星",
+   "kind": "star"
+  },
+  {
+   "id": "P-ML-01",
+   "label": "机器学习行星",
+   "kind": "planet"
+  },
+  {
+   "id": "surface.ai.tidal-walk",
+   "label": "潮尺栈桥 · 公共环境模块",
+   "kind": "surface"
+  }
+ ],
+ "firstRenderer": {
+  "kind": "webgpu",
+  "version": "187",
+  "adapter": {
+   "vendor": "nvidia",
+   "architecture": "blackwell",
+   "device": null,
+   "description": null,
+   "subgroupMinSize": 32,
+   "subgroupMaxSize": 32,
+   "isFallbackAdapter": false
+  },
+  "device": "GPUDevice",
+  "queue": "GPUQueue",
+  "context": "GPUCanvasContext",
+  "actualSize": [
+   2560,
+   1600
+  ],
+  "first": {
+   "calls": 74,
+   "commandBuffers": 74,
+   "swapTexture": {
+    "width": 2560,
+    "height": 1600,
+    "format": "bgra8unorm"
+   }
+  },
+  "frames": 1,
+  "errors": [],
+  "lost": false,
+  "draw": {
+   "renderCalls": 391,
+   "triangles": 322297,
+   "lines": 0,
+   "points": 0,
+   "textureCount": 37,
+   "geometryCount": 173,
+   "programCount": 22,
+   "trackerGpuBytes": 220045783
+  }
+ },
+ "landmarkRestore": {
+  "movedParts": [
+   "LM.RT.Bearing.E1",
+   "LM.RT.Bearing.E2",
+   "LM.RT.Bearing.W1",
+   "LM.RT.Bearing.W2",
+   "LM.RT.Context.Plinth",
+   "LM.RT.Context.RearRunners",
+   "LM.RT.Core.Frame",
+   "LM.RT.Frame.SaddleStruts",
+   "LM.RT.R01.plane",
+   "LM.RT.R02.plane",
+   "LM.RT.R03.plane",
+   "TC.01.Arrival",
+   "TC.02.SouthGallery.frame",
+   "TC.03.SouthGallery.interior",
+   "TC.04.SouthGallery.glazing",
+   "TC.05.SouthGallery.canopy",
+   "TC.06.SouthGallery.lamps",
+   "TC.07.EastPromenade",
+   "TC.07.WestPromenade",
+   "TC.08.EastBeacons",
+   "TC.08.WestBeacons",
+   "TC.11.North.exchange",
+   "TC.12.North.pipes",
+   "TC.13.North.beacons",
+   "TC.14.Fan.EA",
+   "TC.14.Fan.EB",
+   "TC.14.Fan.WA",
+   "TC.14.Fan.WB",
+   "TC.15.NearServiceTrim",
+   "module.north.bypass"
+  ],
+  "sameExactWorldPositions": true,
+  "camera": {
+   "view": "back",
+   "eye": [
+    -105,
+    77,
+    -150
+   ],
+   "target": [
+    0,
+    39,
+    0
+   ],
+   "referenceMeters": null,
+   "fov": 42
+  }
+ },
+ "interactions": [
+  {
+   "type": "asset-loaded",
+   "at": 705.1,
+   "id": "landmark.ai.core",
+   "kind": "landmark"
+  },
+  {
+   "type": "camera",
+   "at": 2141.3,
+   "name": "back"
+  },
+  {
+   "type": "explode",
+   "at": 2618.2,
+   "on": true
+  },
+  {
+   "type": "explode",
+   "at": 3010.2,
+   "on": false
+  }
+ ],
+ "worldFinal": {
+  "simulation": true,
+  "persistentWrites": 0,
+  "evidenceWrites": 0,
+  "rewards": 0,
+  "authorizedOperation": false,
+  "guide": {
+   "id": "guide.workspace",
+   "personalityId": "guide.default",
+   "conversationScope": "模拟工作区"
+  },
+  "star": {
+   "id": "S-AI-00",
+   "kind": "star",
+   "managerOf": "AI",
+   "count": 1
+  },
+  "planet": {
+   "id": "P-ML-01",
+   "kind": "planet",
+   "manager": "S-AI-00",
+   "position": [
+    225,
+    0,
+    75
+   ]
+  }
+ },
+ "passed": true,
+ "network": {
+  "requests": [
+   "/docs/v2r/evidence/A7/runtime/index.html?backend=webgpu",
+   "/docs/v2r/evidence/A7/runtime/style.css",
+   "/docs/v2r/evidence/A7/runtime/main.mjs",
+   "/docs/v2r/evidence/A7/runtime/core.mjs",
+   "/docs/v2r/evidence/A7/runtime/backend.mjs",
+   "/docs/v2r/evidence/A7/runtime/scene.mjs",
+   "/docs/v2r/evidence/A6/three-webgpu/native-proof.mjs",
+   "/docs/v2r/evidence/A6/three-webgpu/vendor/three-webgpu.r187.mjs",
+   "/docs/v2r/evidence/A6/common/reflection/px.png",
+   "/docs/v2r/evidence/A6/common/reflection/nx.png",
+   "/docs/v2r/evidence/A6/common/reflection/py.png",
+   "/docs/v2r/evidence/A6/common/reflection/ny.png",
+   "/docs/v2r/evidence/A6/common/reflection/pz.png",
+   "/docs/v2r/evidence/A6/common/reflection/nz.png",
+   "/docs/v2r/evidence/A7/landmark/manifest.json",
+   "/docs/v2r/evidence/A7/research/manifest.json",
+   "/docs/v2r/evidence/A7/generic/manifest.json",
+   "/docs/v2r/evidence/A7/guide/manifest.json",
+   "/docs/v2r/evidence/A7/celestial/manifest.json",
+   "/docs/v2r/evidence/A7/landmark/meridian-court.glb",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "/docs/v2r/evidence/A7/landmark/north-bypass.glb",
+   "/docs/v2r/evidence/A7/landmark/north-exchanger.glb"
+  ],
+  "external": [],
+  "writes": [],
+  "badResponses": [],
+  "errors": [],
+  "warnings": []
+ },
+ "proxyBackgroundDenials": 9,
+ "end": "2026-12-24T10:04:01.299991+00:00"
+}

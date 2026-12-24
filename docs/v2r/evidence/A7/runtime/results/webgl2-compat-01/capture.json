@@ -1,0 +1,1751 @@
+{
+ "backendRequested": "webgl2",
+ "group": "compat",
+ "utc": "2026-12-24T09:59:25.443992+00:00",
+ "hardware": [
+  {
+   "name": "NVIDIA GeForce RTX 5070 Laptop GPU",
+   "tempC": 56,
+   "utilPct": 0,
+   "at": "2026-12-24T09:59:26.202239+00:00"
+  },
+  {
+   "name": "NVIDIA GeForce RTX 5070 Laptop GPU",
+   "tempC": 56,
+   "utilPct": 0,
+   "at": "2026-12-24T09:59:28.327628+00:00"
+  },
+  {
+   "name": "NVIDIA GeForce RTX 5070 Laptop GPU",
+   "tempC": 57,
+   "utilPct": 1,
+   "at": "2026-12-24T09:59:29.945666+00:00"
+  },
+  {
+   "name": "NVIDIA GeForce RTX 5070 Laptop GPU",
+   "tempC": 57,
+   "utilPct": 1,
+   "at": "2026-12-24T09:59:31.957135+00:00"
+  },
+  {
+   "name": "NVIDIA GeForce RTX 5070 Laptop GPU",
+   "tempC": 58,
+   "utilPct": 0,
+   "at": "2026-12-24T09:59:33.647584+00:00"
+  }
+ ],
+ "images": {
+  "webgl-landmark": {
+   "file": "webgl-landmark.png",
+   "sha256": "a8d5dc32ae3de3ad3014b3eedab55341db741658fbf1e29efd6b9cb6031594fd",
+   "bytes": 990628,
+   "width": 2560,
+   "height": 1600,
+   "lumaStd256": 42.07343941487116
+  },
+  "webgl-research-entry": {
+   "file": "webgl-research-entry.png",
+   "sha256": "229008a05530c382d90e0c3df4353c9d9e5580d4630774e10269d95b811d3c59",
+   "bytes": 3106286,
+   "width": 2560,
+   "height": 1600,
+   "lumaStd256": 30.143660746194506
+  },
+  "webgl-guide": {
+   "file": "webgl-guide.png",
+   "sha256": "447b9de9075e5524869f48bb483925d4b76df7f5c2e9411a6ba61f676a167008",
+   "bytes": 164483,
+   "width": 2560,
+   "height": 1600,
+   "lumaStd256": 30.641351205642092
+  }
+ },
+ "checks": {
+  "explicitWebGLCompatibility": true
+ },
+ "states": {
+  "webgl-landmark": {
+   "world": {
+    "simulation": true,
+    "persistentWrites": 0,
+    "evidenceWrites": 0,
+    "rewards": 0,
+    "authorizedOperation": false,
+    "guide": {
+     "id": "guide.workspace",
+     "personalityId": "guide.default",
+     "conversationScope": "模拟工作区"
+    },
+    "star": {
+     "id": "S-AI-00",
+     "kind": "star",
+     "managerOf": "AI",
+     "count": 1
+    },
+    "planet": {
+     "id": "P-ML-01",
+     "kind": "planet",
+     "manager": "S-AI-00",
+     "position": [
+      225,
+      0,
+      75
+     ]
+    }
+   },
+   "asset": {
+    "id": "landmark.ai.core",
+    "label": "潮汐经纬仪 · 潮庭",
+    "kind": "landmark",
+    "identity": {
+     "id": "landmark.ai.core",
+     "kind": "civic-landmark",
+     "isManagementStar": false,
+     "isCognitionCore": false
+    },
+    "form": null,
+    "anchors": {
+     "root": [
+      0,
+      0,
+      0
+     ],
+     "approach": [
+      0,
+      3.1,
+      47
+     ],
+     "focus": [
+      0,
+      55,
+      0
+     ],
+     "serviceGate": [
+      0,
+      3,
+      -45
+     ],
+     "moduleSlot.east": [
+      13.5,
+      3,
+      -35
+     ],
+     "moduleSlot.north": [
+      0,
+      3,
+      -32.5
+     ]
+    },
+    "source": [
+     {
+      "id": "court",
+      "path": "/docs/v2r/evidence/A7/landmark/meridian-court.glb",
+      "sha256": "7799e8c8c430c7f362dd674f333f681bec947cf9b1d57ee611d73f61391483a1",
+      "meshCount": 62,
+      "primitiveCount": 165,
+      "triangles": 158532,
+      "materials": 27,
+      "embeddedImages": 27,
+      "uvPrimitives": 109,
+      "normalPrimitives": 165,
+      "tangentPrimitives": 109,
+      "normalMappedMaterials": 10,
+      "ormMappedMaterials": 10,
+      "bytes": 11107456,
+      "clips": [
+       "assemble",
+       "operate"
+      ]
+     },
+     {
+      "id": "bypass",
+      "path": "/docs/v2r/evidence/A7/landmark/north-bypass.glb",
+      "sha256": "9ebd59b69e6a45ebb1928dcc72c0d817e1de0c37d0436e39dba58e21235a9d60",
+      "meshCount": 1,
+      "primitiveCount": 6,
+      "triangles": 1480,
+      "materials": 6,
+      "embeddedImages": 0,
+      "uvPrimitives": 0,
+      "normalPrimitives": 6,
+      "tangentPrimitives": 0,
+      "normalMappedMaterials": 0,
+      "ormMappedMaterials": 0,
+      "bytes": 71112,
+      "clips": []
+     },
+     {
+      "id": "exchanger",
+      "path": "/docs/v2r/evidence/A7/landmark/north-exchanger.glb",
+      "sha256": "e5e7a15687b260514a6d53451accdf0f7cfe824a636b8bba80d2a17faec0cc34",
+      "meshCount": 1,
+      "primitiveCount": 5,
+      "triangles": 1536,
+      "materials": 5,
+      "embeddedImages": 0,
+      "uvPrimitives": 0,
+      "normalPrimitives": 5,
+      "tangentPrimitives": 0,
+      "normalMappedMaterials": 0,
+      "ormMappedMaterials": 0,
+      "bytes": 75604,
+      "clips": []
+     }
+    ],
+    "parts": [
+     {
+      "id": "LM.RT.Bearing.E1",
+      "label": "LM.RT.Bearing.E1",
+      "role": null,
+      "stage": 2,
+      "visible": true,
+      "position": [
+       30.8077,
+       15.5679,
+       0
+      ],
+      "detached": false
+     },
+     {
+      "id": "LM.RT.Bearing.E2",
+      "label": "LM.RT.Bearing.E2",
+      "role": null,
+      "stage": 2,
+      "visible": true,
+      "position": [
+       17.9327,
+       8.2836,
+       0
+      ],
+      "detached": false
+     },
+     {
+      "id": "LM.RT.Bearing.W1",
+      "label": "LM.RT.Bearing.W1",
+      "role": null,
+      "stage": 2,
+      "visible": true,
+      "position": [
+       -30.8077,
+       15.5679,
+       0
+      ],
+      "detached": false
+     },
+     {
+      "id": "LM.RT.Bearing.W2",
+      "label": "LM.RT.Bearing.W2",
+      "role": null,
+      "stage": 2,
+      "visible": true,
+      "position": [
+       -17.9327,
+       8.2836,
+       0
+      ],
+      "detached": false
+     },
+     {
+      "id": "LM.RT.Context.Plinth",
+      "label": "LM.RT.Context.Plinth",
+      "role": null,
+      "stage": 0,
+      "visible": true,
+      "position": [
+       0,
+       0,
+       0
+      ],
+      "detached": false
+     },
+     {
+      "id": "LM.RT.Context.RearRunners",
+      "label": "LM.RT.Context.RearRunners",
+      "role": null,
+      "stage": 1,
+      "visible": true,
+      "position": [
+       0,
+       0,
+       0
+      ],
+      "detached": false
+     },
+     {
+      "id": "LM.RT.Core.Frame",
+      "label": "LM.RT.Core.Frame",
+      "role": null,
+      "stage": 4,
+      "visible": true,
+      "position": [
+       0,
+       55,
+       0
+      ],
+      "detached": false
+     },
+     {
+      "id": "LM.RT.Frame.SaddleStruts",
+      "label": "LM.RT.Frame.SaddleStruts",
+      "role": null,
+      "stage": 1,
+      "visible": true,
+      "position": [
+       0,
+       0,
+       0
+      ],
+      "detached": false
+     },
+     {
+      "id": "LM.RT.R01.plane",
+      "label": "LM.RT.R01.plane",
+      "role": null,
+      "stage": 3,
+      "visible": true,
+      "position": [
+       0,
+       55,
+       0
+      ],
+      "detached": false
+     },
+     {
+      "id": "LM.RT.R02.plane",
+      "label": "LM.RT.R02.plane",
+      "role": null,
+      "stage": 3,
+      "visible": true,
+      "position": [
+       0,
+       55,
+       0
+      ],
+      "detached": false
+     },
+     {
+      "id": "LM.RT.R03.plane",
+      "label": "LM.RT.R03.plane",
+      "role": null,
+      "stage": 3,
+      "visible": true,
+      "position": [
+       0,
+       55,
+       0
+      ],
+      "detached": false
+     },
+     {
+      "id": "TC.01.Arrival",
+      "label": "TC.01.Arrival",
+      "role": null,
+      "stage": 0,
+      "visible": true,
+      "position": [
+       0,
+       0,
+       0
+      ],
+      "detached": false
+     },
+     {
+      "id": "TC.02.SouthGallery.frame",
+      "label": "TC.02.SouthGallery.frame",
+      "role": null,
+      "stage": 1,
+      "visible": true,
+      "position": [
+       0,
+       0,
+       0
+      ],
+      "detached": false
+     },
+     {
+      "id": "TC.03.SouthGallery.interior",
+      "label": "TC.03.SouthGallery.interior",
+      "role": null,
+      "stage": 2,
+      "visible": true,
+      "position": [
+       0,
+       0,
+       0
+      ],
+      "detached": false
+     },
+     {
+      "id": "TC.04.SouthGallery.glazing",
+      "label": "TC.04.SouthGallery.glazing",
+      "role": null,
+      "stage": 3,
+      "visible": true,
+      "position": [
+       0,
+       0,
+       0
+      ],
+      "detached": false
+     },
+     {
+      "id": "TC.05.SouthGallery.canopy",
+      "label": "TC.05.SouthGallery.canopy",
+      "role": null,
+      "stage": 3,
+      "visible": true,
+      "position": [
+       0,
+       0,
+       0
+      ],
+      "detached": false
+     },
+     {
+      "id": "TC.06.SouthGallery.lamps",
+      "label": "TC.06.SouthGallery.lamps",
+      "role": null,
+      "stage": 4,
+      "visible": true,
+      "position": [
+       0,
+       0,
+       0
+      ],
+      "detached": false
+     },
+     {
+      "id": "TC.07.EastPromenade",
+      "label": "TC.07.EastPromenade",
+      "role": null,
+      "stage": 1,
+      "visible": true,
+      "position": [
+       0,
+       0,
+       0
+      ],
+      "detached": false
+     },
+     {
+      "id": "TC.07.WestPromenade",
+      "label": "TC.07.WestPromenade",
+      "role": null,
+      "stage": 1,
+      "visible": true,
+      "position": [
+       0,
+       0,
+       0
+      ],
+      "detached": false
+     },
+     {
+      "id": "TC.08.EastBeacons",
+      "label": "TC.08.EastBeacons",
+      "role": null,
+      "stage": 4,
+      "visible": true,
+      "position": [
+       0,
+       0,
+       0
+      ],
+      "detached": false
+     },
+     {
+      "id": "TC.08.WestBeacons",
+      "label": "TC.08.WestBeacons",
+      "role": null,
+      "stage": 4,
+      "visible": true,
+      "position": [
+       0,
+       0,
+       0
+      ],
+      "detached": false
+     },
+     {
+      "id": "TC.11.North.exchange",
+      "label": "TC.11.North.exchange",
+      "role": null,
+      "stage": 2,
+      "visible": true,
+      "position": [
+       0,
+       0,
+       0
+      ],
+      "detached": false
+     },
+     {
+      "id": "TC.12.North.pipes",
+      "label": "TC.12.North.pipes",
+      "role": null,
+      "stage": 2,
+      "visible": true,
+      "position": [
+       0,
+       0,
+       0
+      ],
+      "detached": false
+     },
+     {
+      "id": "TC.13.North.beacons",
+      "label": "TC.13.North.beacons",
+      "role": null,
+      "stage": 4,
+      "visible": true,
+      "position": [
+       0,
+       0,
+       0
+      ],
+      "detached": false
+     },
+     {
+      "id": "TC.14.Fan.EA",
+      "label": "TC.14.Fan.EA",
+      "role": null,
+      "stage": 4,
+      "visible": true,
+      "position": [
+       15.6,
+       7.5,
+       -35
+      ],
+      "detached": false
+     },
+     {
+      "id": "TC.14.Fan.EB",
+      "label": "TC.14.Fan.EB",
+      "role": null,
+      "stage": 4,
+      "visible": true,
+      "position": [
+       11.4,
+       7.5,
+       -35
+      ],
+      "detached": false
+     },
+     {
+      "id": "TC.14.Fan.WA",
+      "label": "TC.14.Fan.WA",
+      "role": null,
+      "stage": 4,
+      "visible": true,
+      "position": [
+       -11.4,
+       7.5,
+       -35
+      ],
+      "detached": false
+     },
+     {
+      "id": "TC.14.Fan.WB",
+      "label": "TC.14.Fan.WB",
+      "role": null,
+      "stage": 4,
+      "visible": true,
+      "position": [
+       -15.6,
+       7.5,
+       -35
+      ],
+      "detached": false
+     },
+     {
+      "id": "TC.15.NearServiceTrim",
+      "label": "TC.15.NearServiceTrim",
+      "role": null,
+      "stage": 3,
+      "visible": true,
+      "position": [
+       0,
+       0,
+       0
+      ],
+      "detached": false
+     },
+     {
+      "id": "module.north.bypass",
+      "label": "黄铜双路旁通匣",
+      "role": null,
+      "stage": 3,
+      "visible": true,
+      "position": [
+       0,
+       3,
+       -32.5
+      ],
+      "detached": false
+     },
+     {
+      "id": "module.north.exchanger",
+      "label": "青瓷竖片换热匣",
+      "role": null,
+      "stage": 3,
+      "visible": false,
+      "position": [
+       0,
+       3,
+       -32.5
+      ],
+      "detached": false
+     }
+    ],
+    "bounds": {
+     "min": [
+      -60,
+      0,
+      -60
+     ],
+     "max": [
+      60,
+      103,
+      60
+     ]
+    },
+    "camera": {
+     "view": "overview",
+     "eye": [
+      108,
+      72,
+      157
+     ],
+     "target": [
+      0,
+      39,
+      0
+     ],
+     "referenceMeters": null,
+     "fov": 42
+    },
+    "centerPick": {
+     "id": "LM.RT.Core.Frame",
+     "label": "LM.RT.Core.Frame",
+     "object": "LMRTCoreScalework_2",
+     "meters": 188.026435,
+     "point": [
+      2.9986,
+      39.9162,
+      4.359
+     ],
+     "face": 1123,
+     "asset": "landmark.ai.core"
+    },
+    "lod": "near",
+    "phase": 5,
+    "light": "day",
+    "exploded": false,
+    "growth": null,
+    "variants": {
+     "north-feed": "bypass"
+    },
+    "orbitEvents": 0,
+    "motionTime": 0,
+    "clips": [
+     "operate"
+    ],
+    "visibleMeshes": 171
+   },
+   "guide": {
+    "draft": "",
+    "switchCount": 0
+   },
+   "backend": {
+    "kind": "webgl2",
+    "version": "187",
+    "hardware": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Laptop GPU (0x00002D58) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "debugInfoExposed": true,
+    "context": "WebGL2RenderingContext",
+    "actualSize": [
+     2560,
+     1600
+    ],
+    "first": {
+     "drawingBuffer": [
+      2560,
+      1600
+     ]
+    },
+    "frames": 1,
+    "errors": [],
+    "lost": false,
+    "draw": {
+     "renderCalls": 554,
+     "triangles": 480180,
+     "textureCount": 34
+    }
+   },
+   "generation": null,
+   "loadingMs": 108.3,
+   "selectedPart": null,
+   "sceneEpoch": 1
+  },
+  "webgl-research-entry": {
+   "world": {
+    "simulation": true,
+    "persistentWrites": 0,
+    "evidenceWrites": 0,
+    "rewards": 0,
+    "authorizedOperation": false,
+    "guide": {
+     "id": "guide.workspace",
+     "personalityId": "guide.default",
+     "conversationScope": "模拟工作区"
+    },
+    "star": {
+     "id": "S-AI-00",
+     "kind": "star",
+     "managerOf": "AI",
+     "count": 1
+    },
+    "planet": {
+     "id": "P-ML-01",
+     "kind": "planet",
+     "manager": "S-AI-00",
+     "position": [
+      225,
+      0,
+      75
+     ]
+    }
+   },
+   "asset": {
+    "id": "math.matrix-multiplication.research-center",
+    "label": "矩阵乘法研究中心",
+    "kind": "research",
+    "identity": {
+     "id": "math.matrix-multiplication.research-center",
+     "kind": "knowledge-building"
+    },
+    "form": null,
+    "anchors": {
+     "EntryInstall": [
+      0,
+      0.91,
+      7.18
+     ],
+     "EntryReturn": [
+      0,
+      1,
+      7.85
+     ],
+     "MainRoadPort": [
+      0,
+      0.32,
+      10
+     ],
+     "BackServicePort": [
+      0,
+      0.32,
+      -10
+     ],
+     "LeftDaylight": [
+      -6.88,
+      3.6,
+      7.17
+     ],
+     "RightDaylight": [
+      7.03,
+      3.6,
+      7.17
+     ]
+    },
+    "source": [
+     {
+      "id": "shell",
+      "path": "/docs/v2r/evidence/A7/research/research-center.glb",
+      "sha256": "a110153ae5599bbf2d78f81535cbfabef07b3231054ca67172e27964a9992d7b",
+      "meshCount": 13,
+      "primitiveCount": 58,
+      "triangles": 82008,
+      "materials": 20,
+      "embeddedImages": 0,
+      "uvPrimitives": 0,
+      "normalPrimitives": 58,
+      "tangentPrimitives": 0,
+      "normalMappedMaterials": 0,
+      "ormMappedMaterials": 0,
+      "bytes": 4490332,
+      "clips": [
+       "Research_Assembly"
+      ]
+     },
+     {
+      "id": "far-shell",
+      "path": "/docs/v2r/evidence/A7/research/research-center-far.glb",
+      "sha256": "ce42ae8a4a8d034aa04b1bd8ea900b70964805c1f982e27b4c70da4e0e6f5863",
+      "meshCount": 14,
+      "primitiveCount": 41,
+      "triangles": 4144,
+      "materials": 15,
+      "embeddedImages": 0,
+      "uvPrimitives": 0,
+      "normalPrimitives": 41,
+      "tangentPrimitives": 0,
+      "normalMappedMaterials": 0,
+      "ormMappedMaterials": 0,
+      "bytes": 241068,
+      "clips": []
+     },
+     {
+      "id": "entry",
+      "path": "/docs/v2r/evidence/A5/generic/runtime/foldleaf-entry.glb",
+      "sha256": "eeb43663b474580341a59b642ce5759cd02bc3e2e87b754c566379de453982a6",
+      "meshCount": 9,
+      "primitiveCount": 44,
+      "triangles": 35280,
+      "materials": 11,
+      "embeddedImages": 18,
+      "uvPrimitives": 44,
+      "normalPrimitives": 44,
+      "tangentPrimitives": 44,
+      "normalMappedMaterials": 6,
+      "ormMappedMaterials": 6,
+      "bytes": 6717540,
+      "clips": []
+     },
+     {
+      "id": "plaque",
+      "path": "/docs/v2r/evidence/A5/generic/runtime/matrix-marker.glb",
+      "sha256": "f28d6058346454f9ce572e6e4b6678e5d814edbab5d96381f5f6a7ae6ee1834a",
+      "meshCount": 47,
+      "primitiveCount": 47,
+      "triangles": 13124,
+      "materials": 5,
+      "embeddedImages": 0,
+      "uvPrimitives": 0,
+      "normalPrimitives": 47,
+      "tangentPrimitives": 0,
+      "normalMappedMaterials": 0,
+      "ormMappedMaterials": 0,
+      "bytes": 994952,
+      "clips": []
+     }
+    ],
+    "parts": [
+     {
+      "id": "shell.R00_Terrain",
+      "label": "地块与市政铺装",
+      "role": null,
+      "stage": 0,
+      "visible": true,
+      "position": [
+       0,
+       0,
+       0
+      ],
+      "detached": false
+     },
+     {
+      "id": "far-shell.R00_Terrain",
+      "label": "地块与市政铺装",
+      "role": null,
+      "stage": 0,
+      "visible": false,
+      "position": [
+       0,
+       0,
+       0
+      ],
+      "detached": false
+     },
+     {
+      "id": "shell.R01_Plinth",
+      "label": "基座、台阶与无障碍侧坡",
+      "role": null,
+      "stage": 1,
+      "visible": true,
+      "position": [
+       0,
+       0,
+       0
+      ],
+      "detached": false
+     },
+     {
+      "id": "far-shell.R01_Plinth",
+      "label": "基座、台阶与无障碍侧坡",
+      "role": null,
+      "stage": 1,
+      "visible": false,
+      "position": [
+       0,
+       0,
+       0
+      ],
+      "detached": false
+     },
+     {
+      "id": "shell.R02_Structure",
+      "label": "框架与支承",
+      "role": null,
+      "stage": 2,
+      "visible": true,
+      "position": [
+       0,
+       0,
+       0
+      ],
+      "detached": false
+     },
+     {
+      "id": "far-shell.R02_Structure",
+      "label": "框架与支承",
+      "role": null,
+      "stage": 2,
+      "visible": false,
+      "position": [
+       0,
+       0,
+       0
+      ],
+      "detached": false
+     },
+     {
+      "id": "shell.R03_Fold_West",
+      "label": "西翼折板",
+      "role": null,
+      "stage": 3,
+      "visible": true,
+      "position": [
+       0,
+       0,
+       0
+      ],
+      "detached": false
+     },
+     {
+      "id": "far-shell.R03_Fold_West",
+      "label": "西翼折板",
+      "role": null,
+      "stage": 3,
+      "visible": false,
+      "position": [
+       0,
+       0,
+       0
+      ],
+      "detached": false
+     },
+     {
+      "id": "shell.R03_Fold_Nave",
+      "label": "中厅折脊",
+      "role": null,
+      "stage": 3,
+      "visible": true,
+      "position": [
+       0,
+       0,
+       0
+      ],
+      "detached": false
+     },
+     {
+      "id": "far-shell.R03_Fold_Nave",
+      "label": "中厅折脊",
+      "role": null,
+      "stage": 3,
+      "visible": false,
+      "position": [
+       0,
+       0,
+       0
+      ],
+      "detached": false
+     },
+     {
+      "id": "shell.R03_Fold_East",
+      "label": "东翼折板",
+      "role": null,
+      "stage": 3,
+      "visible": true,
+      "position": [
+       0,
+       0,
+       0
+      ],
+      "detached": false
+     },
+     {
+      "id": "far-shell.R03_Fold_East",
+      "label": "东翼折板",
+      "role": null,
+      "stage": 3,
+      "visible": false,
+      "position": [
+       0,
+       0,
+       0
+      ],
+      "detached": false
+     },
+     {
+      "id": "shell.R04_Envelope",
+      "label": "可替换墙体与立面",
+      "role": null,
+      "stage": 4,
+      "visible": true,
+      "position": [
+       0,
+       0,
+       0
+      ],
+      "detached": false
+     },
+     {
+      "id": "far-shell.R04_Envelope",
+      "label": "可替换墙体与立面",
+      "role": null,
+      "stage": 4,
+      "visible": false,
+      "position": [
+       0,
+       0,
+       0
+      ],
+      "detached": false
+     },
+     {
+      "id": "shell.R04_Glazing",
+      "label": "采光廊及侧窗",
+      "role": null,
+      "stage": 4,
+      "visible": true,
+      "position": [
+       0,
+       0,
+       0
+      ],
+      "detached": false
+     },
+     {
+      "id": "far-shell.R04_Glazing",
+      "label": "采光廊及侧窗",
+      "role": null,
+      "stage": 4,
+      "visible": false,
+      "position": [
+       0,
+       0,
+       0
+      ],
+      "detached": false
+     },
+     {
+      "id": "shell.R05_Service",
+      "label": "后部热交换及雨水设备",
+      "role": null,
+      "stage": 5,
+      "visible": true,
+      "position": [
+       0,
+       0,
+       0
+      ],
+      "detached": false
+     },
+     {
+      "id": "far-shell.R05_Service",
+      "label": "后部热交换及雨水设备",
+      "role": null,
+      "stage": 5,
+      "visible": false,
+      "position": [
+       0,
+       0,
+       0
+      ],
+      "detached": false
+     },
+     {
+      "id": "shell.R05_Research_Array",
+      "label": "输入阵列与乘积计算台",
+      "role": null,
+      "stage": 5,
+      "visible": true,
+      "position": [
+       0,
+       0,
+       0
+      ],
+      "detached": false
+     },
+     {
+      "id": "far-shell.R05_Research_Array",
+      "label": "输入阵列与乘积计算台",
+      "role": null,
+      "stage": 5,
+      "visible": false,
+      "position": [
+       0,
+       0,
+       0
+      ],
+      "detached": false
+     },
+     {
+      "id": "shell.R06_Landscape",
+      "label": "庭院与耐风植物",
+      "role": null,
+      "stage": 5,
+      "visible": true,
+      "position": [
+       0,
+       0,
+       0
+      ],
+      "detached": false
+     },
+     {
+      "id": "far-shell.R06_Landscape",
+      "label": "庭院与耐风植物",
+      "role": null,
+      "stage": 5,
+      "visible": false,
+      "position": [
+       0,
+       0,
+       0
+      ],
+      "detached": false
+     },
+     {
+      "id": "shell.R06_Services_Online",
+      "label": "控制台与照明",
+      "role": null,
+      "stage": 5,
+      "visible": true,
+      "position": [
+       0,
+       0,
+       0
+      ],
+      "detached": false
+     },
+     {
+      "id": "far-shell.R06_Services_Online",
+      "label": "控制台与照明",
+      "role": null,
+      "stage": 5,
+      "visible": false,
+      "position": [
+       0,
+       0,
+       0
+      ],
+      "detached": false
+     },
+     {
+      "id": "A5_ENTRY",
+      "label": "原版入口/右窗总成",
+      "role": null,
+      "stage": 4,
+      "visible": true,
+      "position": [
+       0,
+       0.91,
+       7.18
+      ],
+      "detached": false
+     },
+     {
+      "id": "matrix-research.identity",
+      "label": "可拆卸 12 格矩阵观察牌",
+      "role": null,
+      "stage": 5,
+      "visible": true,
+      "position": [
+       1.12,
+       3.82,
+       7.294
+      ],
+      "detached": false
+     }
+    ],
+    "bounds": {
+     "min": [
+      -12,
+      0,
+      -10
+     ],
+     "max": [
+      12,
+      18,
+      10.055
+     ]
+    },
+    "camera": {
+     "view": "near",
+     "eye": [
+      -0.65,
+      3.03,
+      11.38
+     ],
+     "target": [
+      0,
+      3.05,
+      7.08
+     ],
+     "referenceMeters": 4.281578,
+     "fov": 42
+    },
+    "centerPick": {
+     "id": "A5_ENTRY",
+     "label": "原版入口/右窗总成",
+     "object": "P01_LeftLeafbatched-mesh_1",
+     "meters": 4.281578,
+     "point": [
+      -0.0101,
+      3.0497,
+      7.1466
+     ],
+     "face": 79,
+     "asset": "math.matrix-multiplication.research-center"
+    },
+    "lod": "near",
+    "phase": 5,
+    "light": "day",
+    "exploded": false,
+    "growth": null,
+    "variants": {},
+    "orbitEvents": 0,
+    "motionTime": 0,
+    "clips": [
+     "R_FanRotor"
+    ],
+    "visibleMeshes": 149
+   },
+   "guide": {
+    "draft": "",
+    "switchCount": 0
+   },
+   "backend": {
+    "kind": "webgl2",
+    "version": "187",
+    "hardware": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Laptop GPU (0x00002D58) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "debugInfoExposed": true,
+    "context": "WebGL2RenderingContext",
+    "actualSize": [
+     2560,
+     1600
+    ],
+    "first": {
+     "drawingBuffer": [
+      2560,
+      1600
+     ]
+    },
+    "frames": 3,
+    "errors": [],
+    "lost": false,
+    "draw": {
+     "renderCalls": 418,
+     "triangles": 375516,
+     "textureCount": 25
+    }
+   },
+   "generation": null,
+   "loadingMs": 118.8,
+   "selectedPart": null,
+   "sceneEpoch": 2
+  },
+  "webgl-guide": {
+   "world": {
+    "simulation": true,
+    "persistentWrites": 0,
+    "evidenceWrites": 0,
+    "rewards": 0,
+    "authorizedOperation": false,
+    "guide": {
+     "id": "guide.workspace",
+     "personalityId": "guide.default",
+     "conversationScope": "模拟工作区"
+    },
+    "star": {
+     "id": "S-AI-00",
+     "kind": "star",
+     "managerOf": "AI",
+     "count": 1
+    },
+    "planet": {
+     "id": "P-ML-01",
+     "kind": "planet",
+     "manager": "S-AI-00",
+     "position": [
+      225,
+      0,
+      75
+     ]
+    }
+   },
+   "asset": {
+    "id": "guide.solid",
+    "label": "向导 · 实体",
+    "kind": "guide",
+    "identity": {
+     "id": "guide.workspace",
+     "kind": "guide",
+     "profileId": "same-id"
+    },
+    "form": "solid",
+    "anchors": {
+     "origin": [
+      0,
+      0,
+      0
+     ],
+     "eye": [
+      0,
+      0.016,
+      0.15
+     ],
+     "focus": [
+      0,
+      0.025,
+      0
+     ]
+    },
+    "source": [
+     {
+      "id": "solid",
+      "path": "/docs/v2r/evidence/A7/guide/guide-solid.glb",
+      "sha256": "4fd15c50eb2a289fbc3b644600fe2dfe882ca66de6073c657c22043084c5d043",
+      "meshCount": 33,
+      "primitiveCount": 33,
+      "triangles": 7472,
+      "materials": 6,
+      "embeddedImages": 0,
+      "uvPrimitives": 8,
+      "normalPrimitives": 33,
+      "tangentPrimitives": 0,
+      "normalMappedMaterials": 0,
+      "ormMappedMaterials": 0,
+      "bytes": 210988,
+      "clips": [
+       "solid_pulse",
+       "solid_wing_L",
+       "solid_wing_R"
+      ]
+     }
+    ],
+    "parts": [
+     {
+      "id": "chassis",
+      "label": "主体",
+      "role": null,
+      "stage": 0,
+      "visible": true,
+      "position": [
+       0,
+       0,
+       0
+      ],
+      "detached": false
+     },
+     {
+      "id": "head",
+      "label": "灯眼与护架",
+      "role": null,
+      "stage": 1,
+      "visible": true,
+      "position": [
+       0,
+       0,
+       0
+      ],
+      "detached": false
+     },
+     {
+      "id": "wing_L",
+      "label": "左翼",
+      "role": null,
+      "stage": 2,
+      "visible": true,
+      "position": [
+       -0.076,
+       0.016,
+       0
+      ],
+      "detached": false
+     },
+     {
+      "id": "wing_R",
+      "label": "右翼",
+      "role": null,
+      "stage": 2,
+      "visible": true,
+      "position": [
+       0.076,
+       0.016,
+       0
+      ],
+      "detached": false
+     },
+     {
+      "id": "tail",
+      "label": "尾部导管",
+      "role": null,
+      "stage": 3,
+      "visible": true,
+      "position": [
+       0,
+       0,
+       0
+      ],
+      "detached": false
+     }
+    ],
+    "bounds": {
+     "min": [
+      -0.4632,
+      -0.093,
+      -0.378
+     ],
+     "max": [
+      0.4632,
+      0.212,
+      0.186
+     ]
+    },
+    "camera": {
+     "view": "overview",
+     "eye": [
+      0.53,
+      0.42,
+      0.95
+     ],
+     "target": [
+      0,
+      0.012,
+      0
+     ],
+     "referenceMeters": null,
+     "fov": 42
+    },
+    "centerPick": {
+     "id": "head",
+     "label": "灯眼与护架",
+     "object": "eye-housing",
+     "meters": 0.998728,
+     "point": [
+      0.0744,
+      0.0693,
+      0.1334
+     ],
+     "face": 90,
+     "asset": "guide.solid"
+    },
+    "lod": "near",
+    "phase": 5,
+    "light": "day",
+    "exploded": false,
+    "growth": null,
+    "variants": {},
+    "orbitEvents": 0,
+    "motionTime": 0.35,
+    "clips": [
+     "solid_pulse",
+     "solid_wing_L",
+     "solid_wing_R"
+    ],
+    "visibleMeshes": 33
+   },
+   "guide": {
+    "draft": "",
+    "switchCount": 0
+   },
+   "backend": {
+    "kind": "webgl2",
+    "version": "187",
+    "hardware": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Laptop GPU (0x00002D58) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "debugInfoExposed": true,
+    "context": "WebGL2RenderingContext",
+    "actualSize": [
+     2560,
+     1600
+    ],
+    "first": {
+     "drawingBuffer": [
+      2560,
+      1600
+     ]
+    },
+    "frames": 14,
+    "errors": [],
+    "lost": false,
+    "draw": {
+     "renderCalls": 33,
+     "triangles": 7472,
+     "textureCount": 7
+    }
+   },
+   "generation": null,
+   "loadingMs": 64.3,
+   "selectedPart": null,
+   "sceneEpoch": 3
+  }
+ },
+ "browser": "Chrome/159.0.8154.108",
+ "cdpHardware": {
+  "devices": [
+   {
+    "deviceString": "NVIDIA GeForce RTX 5070 Laptop GPU",
+    "vendorId": 4318,
+    "deviceId": 11608,
+    "driverVersion": "32.0.15.9621"
+   },
+   {
+    "deviceString": "Intel(R) UHD Graphics",
+    "vendorId": 32902,
+    "deviceId": 42891,
+    "driverVersion": "32.0.101.6651"
+   },
+   {
+    "deviceString": "Intel(R) UHD Graphics",
+    "vendorId": 32902,
+    "deviceId": 42891,
+    "driverVersion": "32.0.101.6651"
+   },
+   {
+    "deviceString": "Intel(R) UHD Graphics",
+    "vendorId": 32902,
+    "deviceId": 42891,
+    "driverVersion": "32.0.101.6651"
+   },
+   {
+    "deviceString": "Microsoft Basic Render Driver",
+    "vendorId": 5140,
+    "deviceId": 140,
+    "driverVersion": "10.0.26100.10248"
+   }
+  ],
+  "webgl": "enabled"
+ },
+ "urlPath": "/docs/v2r/evidence/A7/runtime/index.html?backend=webgl2",
+ "version": "A7 native Three r187",
+ "catalog": [
+  {
+   "id": "landmark.ai.core",
+   "label": "潮汐经纬仪 · 潮庭",
+   "kind": "landmark"
+  },
+  {
+   "id": "math.matrix-multiplication.research-center",
+   "label": "矩阵乘法研究中心",
+   "kind": "research"
+  },
+  {
+   "id": "generic.foldleaf.library",
+   "label": "折页馆 · 潮汐声学",
+   "kind": "generic"
+  },
+  {
+   "id": "guide.solid",
+   "label": "向导 · 实体",
+   "kind": "guide"
+  },
+  {
+   "id": "guide.hologram",
+   "label": "向导 · 全息投影",
+   "kind": "guide"
+  },
+  {
+   "id": "guide.icon",
+   "label": "向导 · 简化图标",
+   "kind": "guide"
+  },
+  {
+   "id": "S-AI-00",
+   "label": "人工智能领域管理恒星",
+   "kind": "star"
+  },
+  {
+   "id": "P-ML-01",
+   "label": "机器学习行星",
+   "kind": "planet"
+  },
+  {
+   "id": "surface.ai.tidal-walk",
+   "label": "潮尺栈桥 · 公共环境模块",
+   "kind": "surface"
+  }
+ ],
+ "firstRenderer": {
+  "kind": "webgl2",
+  "version": "187",
+  "hardware": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Laptop GPU (0x00002D58) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "debugInfoExposed": true,
+  "context": "WebGL2RenderingContext",
+  "actualSize": [
+   2560,
+   1600
+  ],
+  "first": {
+   "drawingBuffer": [
+    2560,
+    1600
+   ]
+  },
+  "frames": 1,
+  "errors": [],
+  "lost": false,
+  "draw": {
+   "renderCalls": 554,
+   "triangles": 480180,
+   "textureCount": 34
+  }
+ },
+ "interactions": [
+  {
+   "type": "asset-loaded",
+   "at": 409.7,
+   "id": "landmark.ai.core",
+   "kind": "landmark"
+  },
+  {
+   "type": "asset-loaded",
+   "at": 2108.9,
+   "id": "math.matrix-multiplication.research-center",
+   "kind": "research"
+  },
+  {
+   "type": "camera",
+   "at": 3139.8,
+   "name": "near"
+  },
+  {
+   "type": "asset-loaded",
+   "at": 4813.4,
+   "id": "guide.solid",
+   "kind": "guide"
+  },
+  {
+   "type": "motion",
+   "at": 4897.6,
+   "on": true
+  },
+  {
+   "type": "motion",
+   "at": 5424.1,
+   "on": false
+  }
+ ],
+ "worldFinal": {
+  "simulation": true,
+  "persistentWrites": 0,
+  "evidenceWrites": 0,
+  "rewards": 0,
+  "authorizedOperation": false,
+  "guide": {
+   "id": "guide.workspace",
+   "personalityId": "guide.default",
+   "conversationScope": "模拟工作区"
+  },
+  "star": {
+   "id": "S-AI-00",
+   "kind": "star",
+   "managerOf": "AI",
+   "count": 1
+  },
+  "planet": {
+   "id": "P-ML-01",
+   "kind": "planet",
+   "manager": "S-AI-00",
+   "position": [
+    225,
+    0,
+    75
+   ]
+  }
+ },
+ "passed": true,
+ "network": {
+  "requests": [
+   "/docs/v2r/evidence/A7/runtime/index.html?backend=webgl2",
+   "/docs/v2r/evidence/A7/runtime/style.css",
+   "/docs/v2r/evidence/A7/runtime/main.mjs",
+   "/docs/v2r/evidence/A7/runtime/core.mjs",
+   "/docs/v2r/evidence/A7/runtime/backend.mjs",
+   "/docs/v2r/evidence/A7/runtime/scene.mjs",
+   "/docs/v2r/evidence/A6/three-webgpu/native-proof.mjs",
+   "/docs/v2r/evidence/A7/runtime/vendor/three.r187.js",
+   "/docs/v2r/evidence/A6/common/reflection/px.png",
+   "/docs/v2r/evidence/A6/common/reflection/nx.png",
+   "/docs/v2r/evidence/A6/common/reflection/py.png",
+   "/docs/v2r/evidence/A6/common/reflection/ny.png",
+   "/docs/v2r/evidence/A6/common/reflection/pz.png",
+   "/docs/v2r/evidence/A6/common/reflection/nz.png",
+   "/docs/v2r/evidence/A7/landmark/manifest.json",
+   "/docs/v2r/evidence/A7/research/manifest.json",
+   "/docs/v2r/evidence/A7/generic/manifest.json",
+   "/docs/v2r/evidence/A7/guide/manifest.json",
+   "/docs/v2r/evidence/A7/celestial/manifest.json",
+   "/docs/v2r/evidence/A7/landmark/meridian-court.glb",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "/docs/v2r/evidence/A7/landmark/north-bypass.glb",
+   "/docs/v2r/evidence/A7/landmark/north-exchanger.glb",
+   "/docs/v2r/evidence/A7/research/research-center.glb",
+   "/docs/v2r/evidence/A7/research/research-center-far.glb",
+   "/docs/v2r/evidence/A5/generic/runtime/foldleaf-entry.glb",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "/docs/v2r/evidence/A5/generic/runtime/matrix-marker.glb",
+   "/docs/v2r/evidence/A7/guide/guide-solid.glb"
+  ],
+  "external": [],
+  "writes": [],
+  "badResponses": [],
+  "errors": [],
+  "warnings": []
+ },
+ "proxyBackgroundDenials": 9,
+ "end": "2026-12-24T09:59:33.647648+00:00"
+}

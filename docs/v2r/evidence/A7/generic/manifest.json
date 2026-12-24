@@ -1,0 +1,812 @@
+{
+  "schema": "a7.asset.v1",
+  "entries": [
+    {
+      "schema": "a7-generic/1",
+      "assetId": "generic.foldleaf.library",
+      "domain": "潮汐声学",
+      "seed": "41",
+      "profile": {
+        "purpose": "exhibit"
+      },
+      "lod": "near",
+      "source": "A4 three-fold roof / 24x20m site; original A7 surfaces",
+      "axis": "glTF Y-up; outside +Z; metres",
+      "bounds": [
+        [
+          -12,
+          -0.32,
+          -10
+        ],
+        [
+          12,
+          18,
+          10
+        ]
+      ],
+      "entranceAnchor": [
+        0,
+        1,
+        7.85
+      ],
+      "entryInspection": {
+        "eye": [
+          0.824,
+          1.2,
+          11.17
+        ],
+        "target": [
+          0.824,
+          1.2,
+          7.16
+        ],
+        "surfaceDistanceM": 4.01
+      },
+      "streetSocket": [
+        0,
+        0,
+        10
+      ],
+      "stageClip": "assemble.detached-preview",
+      "duration": 4.95,
+      "grantsMastery": false,
+      "slots": [
+        {
+          "id": "plot.base",
+          "stage": 0,
+          "kind": "environment",
+          "variant": "terraced-plinth",
+          "mount": [
+            0,
+            0,
+            0
+          ],
+          "node": 1,
+          "mesh": 0
+        },
+        {
+          "id": "street.apron",
+          "stage": 0,
+          "kind": "decoration",
+          "variant": "walk-drains",
+          "mount": [
+            0,
+            0,
+            9.05
+          ],
+          "node": 2,
+          "mesh": 1
+        },
+        {
+          "id": "frame.primary",
+          "stage": 1,
+          "kind": "knowledge",
+          "variant": "three-nave-frame",
+          "mount": [
+            0,
+            0.6,
+            0
+          ],
+          "node": 3,
+          "mesh": 2
+        },
+        {
+          "id": "envelope.west",
+          "stage": 2,
+          "kind": "knowledge",
+          "variant": "fins",
+          "mount": [
+            -9.98,
+            0.6,
+            0
+          ],
+          "node": 4,
+          "mesh": 3
+        },
+        {
+          "id": "envelope.east",
+          "stage": 2,
+          "kind": "knowledge",
+          "variant": "fins",
+          "mount": [
+            9.98,
+            0.6,
+            0
+          ],
+          "node": 5,
+          "mesh": 4
+        },
+        {
+          "id": "envelope.rear",
+          "stage": 2,
+          "kind": "knowledge",
+          "variant": "service-facade",
+          "mount": [
+            0,
+            0.6,
+            -6.95
+          ],
+          "node": 6,
+          "mesh": 5
+        },
+        {
+          "id": "envelope.front",
+          "stage": 2,
+          "kind": "knowledge",
+          "variant": "paired-glazed-bays",
+          "mount": [
+            0,
+            0.6,
+            6.92
+          ],
+          "node": 7,
+          "mesh": 6
+        },
+        {
+          "id": "entry.portal",
+          "stage": 2,
+          "kind": "knowledge",
+          "variant": "double-reveal",
+          "mount": [
+            0,
+            0.6,
+            7.075
+          ],
+          "node": 8,
+          "mesh": 7
+        },
+        {
+          "id": "entry.canopy",
+          "stage": 3,
+          "kind": "functional",
+          "variant": "louver",
+          "mount": [
+            0,
+            5.5,
+            7.1
+          ],
+          "node": 9,
+          "mesh": 8
+        },
+        {
+          "id": "roof.west",
+          "stage": 3,
+          "kind": "knowledge",
+          "variant": "folded-bay-0",
+          "mount": [
+            -7,
+            6.37,
+            0
+          ],
+          "node": 10,
+          "mesh": 9
+        },
+        {
+          "id": "roof.nave",
+          "stage": 3,
+          "kind": "knowledge",
+          "variant": "folded-bay-1",
+          "mount": [
+            0.12,
+            8,
+            0
+          ],
+          "node": 11,
+          "mesh": 10
+        },
+        {
+          "id": "roof.east",
+          "stage": 3,
+          "kind": "knowledge",
+          "variant": "folded-bay-2",
+          "mount": [
+            7.3,
+            6.51,
+            0
+          ],
+          "node": 12,
+          "mesh": 11
+        },
+        {
+          "id": "annex.east",
+          "stage": 3,
+          "kind": "functional",
+          "variant": "sawtooth",
+          "mount": [
+            10.04,
+            0.3,
+            0
+          ],
+          "node": 13,
+          "mesh": 12
+        },
+        {
+          "id": "exhaust.twins",
+          "stage": 4,
+          "kind": "functional",
+          "variant": "offset-wind-catchers",
+          "mount": [
+            -1.12,
+            10,
+            -5.13
+          ],
+          "node": 14,
+          "mesh": 13
+        },
+        {
+          "id": "interior.furniture",
+          "stage": 4,
+          "kind": "decoration",
+          "variant": "exhibit",
+          "mount": [
+            0,
+            0.67,
+            0
+          ],
+          "node": 15,
+          "mesh": 14
+        },
+        {
+          "id": "service.rear",
+          "stage": 4,
+          "kind": "functional",
+          "variant": "radiator",
+          "mount": [
+            4.2,
+            0.31,
+            -8.23
+          ],
+          "node": 16,
+          "mesh": 15
+        },
+        {
+          "id": "garden.edges",
+          "stage": 4,
+          "kind": "decoration",
+          "variant": "columnar",
+          "mount": [
+            0,
+            0.19,
+            8.45
+          ],
+          "node": 17,
+          "mesh": 16
+        }
+      ],
+      "choices": {
+        "window": 1,
+        "canopy": 2,
+        "interior": 2,
+        "plant": 1,
+        "service": 0,
+        "garden": 0
+      },
+      "triangles": 11742,
+      "id": "generic.foldleaf.library",
+      "label": "折页馆 · 潮汐声学",
+      "kind": "generic",
+      "identity": {
+        "id": "generic.foldleaf.library",
+        "kind": "knowledge",
+        "grantsMastery": false
+      },
+      "models": [
+        {
+          "id": "building",
+          "src": "./foldleaf.glb",
+          "lod": "near"
+        },
+        {
+          "id": "building.far",
+          "src": "./foldleaf-far.glb",
+          "lod": "far"
+        }
+      ],
+      "parts": [
+        {
+          "id": "plot.base",
+          "label": "plot.base",
+          "model": "building",
+          "node": "plot.base",
+          "stage": 0,
+          "explode": [
+            0,
+            1.2,
+            0
+          ],
+          "lod": "near"
+        },
+        {
+          "id": "street.apron",
+          "label": "street.apron",
+          "model": "building",
+          "node": "street.apron",
+          "stage": 0,
+          "explode": [
+            0,
+            1.2,
+            0
+          ],
+          "lod": "near"
+        },
+        {
+          "id": "frame.primary",
+          "label": "frame.primary",
+          "model": "building",
+          "node": "frame.primary",
+          "stage": 1,
+          "explode": [
+            0,
+            2.1,
+            0
+          ],
+          "lod": "near"
+        },
+        {
+          "id": "envelope.west",
+          "label": "envelope.west",
+          "model": "building",
+          "node": "envelope.west",
+          "stage": 2,
+          "explode": [
+            -4,
+            3,
+            0
+          ],
+          "lod": "near"
+        },
+        {
+          "id": "envelope.east",
+          "label": "envelope.east",
+          "model": "building",
+          "node": "envelope.east",
+          "stage": 2,
+          "explode": [
+            4,
+            3,
+            0
+          ],
+          "lod": "near"
+        },
+        {
+          "id": "envelope.rear",
+          "label": "envelope.rear",
+          "model": "building",
+          "node": "envelope.rear",
+          "stage": 2,
+          "explode": [
+            0,
+            3,
+            -3
+          ],
+          "lod": "near"
+        },
+        {
+          "id": "envelope.front",
+          "label": "envelope.front",
+          "model": "building",
+          "node": "envelope.front",
+          "stage": 2,
+          "explode": [
+            0,
+            3,
+            3
+          ],
+          "lod": "near"
+        },
+        {
+          "id": "entry.portal",
+          "label": "entry.portal",
+          "model": "building",
+          "node": "entry.portal",
+          "stage": 2,
+          "explode": [
+            0,
+            3,
+            3
+          ],
+          "lod": "near"
+        },
+        {
+          "id": "entry.canopy",
+          "label": "entry.canopy",
+          "model": "building",
+          "node": "entry.canopy",
+          "stage": 3,
+          "explode": [
+            0,
+            3.9000000000000004,
+            3
+          ],
+          "lod": "near"
+        },
+        {
+          "id": "roof.west",
+          "label": "roof.west",
+          "model": "building",
+          "node": "roof.west",
+          "stage": 3,
+          "explode": [
+            -4,
+            3.9000000000000004,
+            0
+          ],
+          "lod": "near"
+        },
+        {
+          "id": "roof.nave",
+          "label": "roof.nave",
+          "model": "building",
+          "node": "roof.nave",
+          "stage": 3,
+          "explode": [
+            0,
+            3.9000000000000004,
+            0
+          ],
+          "lod": "near"
+        },
+        {
+          "id": "roof.east",
+          "label": "roof.east",
+          "model": "building",
+          "node": "roof.east",
+          "stage": 3,
+          "explode": [
+            4,
+            3.9000000000000004,
+            0
+          ],
+          "lod": "near"
+        },
+        {
+          "id": "annex.east",
+          "label": "annex.east",
+          "model": "building",
+          "node": "annex.east",
+          "stage": 3,
+          "explode": [
+            4,
+            3.9000000000000004,
+            0
+          ],
+          "lod": "near"
+        },
+        {
+          "id": "exhaust.twins",
+          "label": "exhaust.twins",
+          "model": "building",
+          "node": "exhaust.twins",
+          "stage": 4,
+          "explode": [
+            0,
+            4.8,
+            0
+          ],
+          "lod": "near"
+        },
+        {
+          "id": "interior.furniture",
+          "label": "interior.furniture",
+          "model": "building",
+          "node": "interior.furniture",
+          "stage": 4,
+          "explode": [
+            0,
+            4.8,
+            0
+          ],
+          "lod": "near"
+        },
+        {
+          "id": "service.rear",
+          "label": "service.rear",
+          "model": "building",
+          "node": "service.rear",
+          "stage": 4,
+          "explode": [
+            0,
+            4.8,
+            -3
+          ],
+          "lod": "near"
+        },
+        {
+          "id": "garden.edges",
+          "label": "garden.edges",
+          "model": "building",
+          "node": "garden.edges",
+          "stage": 4,
+          "explode": [
+            0,
+            4.8,
+            0
+          ],
+          "lod": "near"
+        },
+        {
+          "id": "plot.base.far",
+          "label": "plot.base",
+          "model": "building.far",
+          "node": "plot.base",
+          "stage": 0,
+          "explode": [
+            0,
+            1.2,
+            0
+          ],
+          "lod": "far"
+        },
+        {
+          "id": "street.apron.far",
+          "label": "street.apron",
+          "model": "building.far",
+          "node": "street.apron",
+          "stage": 0,
+          "explode": [
+            0,
+            1.2,
+            0
+          ],
+          "lod": "far"
+        },
+        {
+          "id": "frame.primary.far",
+          "label": "frame.primary",
+          "model": "building.far",
+          "node": "frame.primary",
+          "stage": 1,
+          "explode": [
+            0,
+            2.1,
+            0
+          ],
+          "lod": "far"
+        },
+        {
+          "id": "envelope.west.far",
+          "label": "envelope.west",
+          "model": "building.far",
+          "node": "envelope.west",
+          "stage": 2,
+          "explode": [
+            -4,
+            3,
+            0
+          ],
+          "lod": "far"
+        },
+        {
+          "id": "envelope.east.far",
+          "label": "envelope.east",
+          "model": "building.far",
+          "node": "envelope.east",
+          "stage": 2,
+          "explode": [
+            4,
+            3,
+            0
+          ],
+          "lod": "far"
+        },
+        {
+          "id": "envelope.rear.far",
+          "label": "envelope.rear",
+          "model": "building.far",
+          "node": "envelope.rear",
+          "stage": 2,
+          "explode": [
+            0,
+            3,
+            -3
+          ],
+          "lod": "far"
+        },
+        {
+          "id": "envelope.front.far",
+          "label": "envelope.front",
+          "model": "building.far",
+          "node": "envelope.front",
+          "stage": 2,
+          "explode": [
+            0,
+            3,
+            3
+          ],
+          "lod": "far"
+        },
+        {
+          "id": "entry.portal.far",
+          "label": "entry.portal",
+          "model": "building.far",
+          "node": "entry.portal",
+          "stage": 2,
+          "explode": [
+            0,
+            3,
+            3
+          ],
+          "lod": "far"
+        },
+        {
+          "id": "entry.canopy.far",
+          "label": "entry.canopy",
+          "model": "building.far",
+          "node": "entry.canopy",
+          "stage": 3,
+          "explode": [
+            0,
+            3.9000000000000004,
+            3
+          ],
+          "lod": "far"
+        },
+        {
+          "id": "roof.west.far",
+          "label": "roof.west",
+          "model": "building.far",
+          "node": "roof.west",
+          "stage": 3,
+          "explode": [
+            -4,
+            3.9000000000000004,
+            0
+          ],
+          "lod": "far"
+        },
+        {
+          "id": "roof.nave.far",
+          "label": "roof.nave",
+          "model": "building.far",
+          "node": "roof.nave",
+          "stage": 3,
+          "explode": [
+            0,
+            3.9000000000000004,
+            0
+          ],
+          "lod": "far"
+        },
+        {
+          "id": "roof.east.far",
+          "label": "roof.east",
+          "model": "building.far",
+          "node": "roof.east",
+          "stage": 3,
+          "explode": [
+            4,
+            3.9000000000000004,
+            0
+          ],
+          "lod": "far"
+        },
+        {
+          "id": "annex.east.far",
+          "label": "annex.east",
+          "model": "building.far",
+          "node": "annex.east",
+          "stage": 3,
+          "explode": [
+            4,
+            3.9000000000000004,
+            0
+          ],
+          "lod": "far"
+        },
+        {
+          "id": "exhaust.twins.far",
+          "label": "exhaust.twins",
+          "model": "building.far",
+          "node": "exhaust.twins",
+          "stage": 4,
+          "explode": [
+            0,
+            4.8,
+            0
+          ],
+          "lod": "far"
+        },
+        {
+          "id": "interior.furniture.far",
+          "label": "interior.furniture",
+          "model": "building.far",
+          "node": "interior.furniture",
+          "stage": 4,
+          "explode": [
+            0,
+            4.8,
+            0
+          ],
+          "lod": "far"
+        },
+        {
+          "id": "service.rear.far",
+          "label": "service.rear",
+          "model": "building.far",
+          "node": "service.rear",
+          "stage": 4,
+          "explode": [
+            0,
+            4.8,
+            -3
+          ],
+          "lod": "far"
+        },
+        {
+          "id": "garden.edges.far",
+          "label": "garden.edges",
+          "model": "building.far",
+          "node": "garden.edges",
+          "stage": 4,
+          "explode": [
+            0,
+            4.8,
+            0
+          ],
+          "lod": "far"
+        }
+      ],
+      "anchors": {
+        "entrance": [
+          0,
+          1,
+          7.85
+        ],
+        "road": [
+          0,
+          0,
+          10
+        ],
+        "focus": [
+          0,
+          5.4,
+          0
+        ]
+      },
+      "cameras": {
+        "overview": {
+          "position": [
+            26,
+            22,
+            34
+          ],
+          "target": [
+            0,
+            5,
+            0
+          ]
+        },
+        "back": {
+          "position": [
+            -24,
+            15,
+            -30
+          ],
+          "target": [
+            0,
+            5,
+            0
+          ]
+        },
+        "near": {
+          "position": [
+            0.824,
+            1.2,
+            11.17
+          ],
+          "target": [
+            0.824,
+            1.2,
+            7.16
+          ],
+          "meters": 4.01
+        }
+      },
+      "loops": []
+    }
+  ],
+  "checksums": {
+    "foldleaf.glb": "466bae50ec1181317940c2b2c374915fc58d79766d772dd712eaa0bb9c64897c",
+    "foldleaf-far.glb": "5ece952af3e20ddbfc3fc4b80dc68fdf6f62ae650905eb26f696a972ec962573"
+  }
+}

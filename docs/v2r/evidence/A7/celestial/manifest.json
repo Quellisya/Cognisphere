@@ -1,0 +1,553 @@
+{
+  "schema": "a7.asset.v1",
+  "seed": 20261224,
+  "units": "metres",
+  "axes": "glTF Y-up; Blender +Z up",
+  "entries": [
+    {
+      "id": "S-AI-00",
+      "label": "人工智能领域管理恒星",
+      "kind": "star",
+      "models": [
+        {
+          "id": "star",
+          "src": "./management-star.glb",
+          "lod": "both"
+        }
+      ],
+      "parts": [
+        {
+          "id": "S00_photosphere",
+          "label": "光球表面",
+          "model": "star",
+          "node": "S00_photosphere",
+          "stage": 0,
+          "explode": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "S00_coronal_arc",
+          "label": "低拱日珥",
+          "model": "star",
+          "node": "S00_coronal_arc",
+          "stage": 0,
+          "explode": [
+            0,
+            1.4,
+            0
+          ]
+        },
+        {
+          "id": "S00_high_corona",
+          "label": "极区磁弧",
+          "model": "star",
+          "node": "S00_high_corona",
+          "stage": 0,
+          "explode": [
+            0,
+            -1.4,
+            0
+          ]
+        }
+      ],
+      "anchors": {
+        "center": [
+          0,
+          0,
+          0
+        ]
+      },
+      "cameras": {
+        "overview": {
+          "position": [
+            12,
+            8,
+            17
+          ],
+          "target": [
+            0,
+            0,
+            0
+          ]
+        },
+        "back": {
+          "position": [
+            -13,
+            6,
+            -16
+          ],
+          "target": [
+            0,
+            0,
+            0
+          ]
+        },
+        "near": {
+          "position": [
+            6,
+            4,
+            7
+          ],
+          "target": [
+            1,
+            1,
+            2
+          ]
+        }
+      },
+      "loops": [
+        {
+          "model": "star",
+          "node": "S00_coronal_arc",
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "radiansPerSecond": 0.015
+        },
+        {
+          "model": "star",
+          "node": "S00_high_corona",
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "radiansPerSecond": 0.011
+        }
+      ],
+      "identity": {
+        "id": "S-AI-00",
+        "kind": "star",
+        "role": "domain-management"
+      },
+      "growth": [],
+      "metadata": {
+        "scope": "demo-scale metres; not Universe cognition core",
+        "defaultStarCount": 1
+      }
+    },
+    {
+      "id": "P-ML-01",
+      "label": "机器学习行星",
+      "kind": "planet",
+      "models": [
+        {
+          "id": "planet",
+          "src": "./ml-planet.glb",
+          "lod": "both"
+        }
+      ],
+      "parts": [
+        {
+          "id": "P01_topography",
+          "label": "海洋、双岬与山脊",
+          "model": "planet",
+          "node": "P01_topography",
+          "stage": 0,
+          "explode": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "P01_cloud_deck",
+          "label": "可分离云带",
+          "model": "planet",
+          "node": "P01_cloud_deck",
+          "stage": 0,
+          "explode": [
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "id": "P01_coastal_settlement",
+          "label": "滨海文明灯群",
+          "model": "planet",
+          "node": "P01_coastal_settlement",
+          "stage": 5,
+          "explode": [
+            0,
+            -0.8,
+            0
+          ]
+        }
+      ],
+      "anchors": {
+        "center": [
+          0,
+          0,
+          0
+        ],
+        "bay24E17N": [
+          4.368139266967773,
+          1.4618585109710693,
+          -1.9448208808898926
+        ]
+      },
+      "cameras": {
+        "overview": {
+          "position": [
+            13,
+            6,
+            -8
+          ],
+          "target": [
+            0,
+            0,
+            0
+          ]
+        },
+        "back": {
+          "position": [
+            -13,
+            5,
+            9
+          ],
+          "target": [
+            0,
+            0,
+            0
+          ]
+        },
+        "near": {
+          "position": [
+            8.3,
+            3.8,
+            -4.5
+          ],
+          "target": [
+            3,
+            1.2,
+            -1.2
+          ]
+        }
+      },
+      "loops": [
+        {
+          "model": "planet",
+          "node": "P01_cloud_deck",
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "radiansPerSecond": 0.009
+        }
+      ],
+      "identity": {
+        "id": "P-ML-01",
+        "kind": "planet",
+        "role": "primary-branch"
+      },
+      "growth": [
+        {
+          "id": "initial",
+          "visibleParts": [
+            "P01_topography",
+            "P01_cloud_deck"
+          ]
+        },
+        {
+          "id": "mature",
+          "visibleParts": [
+            "P01_topography",
+            "P01_cloud_deck",
+            "P01_coastal_settlement"
+          ]
+        }
+      ],
+      "metadata": {
+        "managedBy": "S-AI-00",
+        "formalRoutes": [],
+        "positionPolicy": "fixed; display growth only",
+        "geographicSite": {
+          "lat": 17,
+          "lon": 24
+        }
+      }
+    },
+    {
+      "id": "surface.ai.tidal-walk",
+      "label": "潮尺栈桥 · 公共环境模块",
+      "kind": "surface",
+      "models": [
+        {
+          "id": "walk",
+          "src": "./tidal-walk.glb",
+          "lod": "near"
+        },
+        {
+          "id": "walkFar",
+          "src": "./tidal-walk-far.glb",
+          "lod": "far"
+        }
+      ],
+      "parts": [
+        {
+          "id": "TW00_intertidal_ground",
+          "label": "潮池与岩基",
+          "model": "walk",
+          "node": "TW00_intertidal_ground",
+          "stage": 0,
+          "explode": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "TW01_deck_and_edges",
+          "label": "东西步道与亲水台阶",
+          "model": "walk",
+          "node": "TW01_deck_and_edges",
+          "stage": 1,
+          "explode": [
+            0,
+            0.45,
+            0
+          ]
+        },
+        {
+          "id": "TW02_shelter_frame",
+          "label": "遮棚承重与栏杆",
+          "model": "walk",
+          "node": "TW02_shelter_frame",
+          "stage": 2,
+          "explode": [
+            0,
+            0.8,
+            0
+          ]
+        },
+        {
+          "id": "TW03_seam_canopy",
+          "label": "双坡薄棚与雨槽",
+          "model": "walk",
+          "node": "TW03_seam_canopy",
+          "stage": 3,
+          "explode": [
+            0,
+            1.35,
+            0
+          ]
+        },
+        {
+          "id": "TW04_instruments",
+          "label": "潮位尺、坐凳、生态设备",
+          "model": "walk",
+          "node": "TW04_instruments",
+          "stage": 4,
+          "explode": [
+            0.75,
+            0.6,
+            0
+          ]
+        },
+        {
+          "id": "TW05_lights_and_wind",
+          "label": "照明与风杯",
+          "model": "walk",
+          "node": "TW05_lights_and_wind",
+          "stage": 5,
+          "explode": [
+            -0.65,
+            0.85,
+            0
+          ]
+        },
+        {
+          "id": "TW00_intertidal_ground_far",
+          "label": "潮池与岩基",
+          "model": "walkFar",
+          "node": "TW00_intertidal_ground",
+          "stage": 0,
+          "explode": [
+            0,
+            0,
+            0
+          ],
+          "lod": "far"
+        },
+        {
+          "id": "TW01_deck_and_edges_far",
+          "label": "东西步道与亲水台阶",
+          "model": "walkFar",
+          "node": "TW01_deck_and_edges",
+          "stage": 1,
+          "explode": [
+            0,
+            0.45,
+            0
+          ],
+          "lod": "far"
+        },
+        {
+          "id": "TW02_shelter_frame_far",
+          "label": "遮棚承重与栏杆",
+          "model": "walkFar",
+          "node": "TW02_shelter_frame",
+          "stage": 2,
+          "explode": [
+            0,
+            0.8,
+            0
+          ],
+          "lod": "far"
+        },
+        {
+          "id": "TW03_seam_canopy_far",
+          "label": "双坡薄棚与雨槽",
+          "model": "walkFar",
+          "node": "TW03_seam_canopy",
+          "stage": 3,
+          "explode": [
+            0,
+            1.35,
+            0
+          ],
+          "lod": "far"
+        },
+        {
+          "id": "TW04_instruments_far",
+          "label": "潮位尺、坐凳、生态设备",
+          "model": "walkFar",
+          "node": "TW04_instruments",
+          "stage": 4,
+          "explode": [
+            0.75,
+            0.6,
+            0
+          ],
+          "lod": "far"
+        },
+        {
+          "id": "TW05_lights_and_wind_far",
+          "label": "照明与风杯",
+          "model": "walkFar",
+          "node": "TW05_lights_and_wind",
+          "stage": 5,
+          "explode": [
+            -0.65,
+            0.85,
+            0
+          ],
+          "lod": "far"
+        }
+      ],
+      "anchors": {
+        "road.west": [
+          -8,
+          0.55,
+          0.33
+        ],
+        "road.east": [
+          8,
+          0.55,
+          0.33
+        ],
+        "tideGauge": [
+          5.32,
+          1.07,
+          3.48
+        ],
+        "windPivot": [
+          3.05,
+          3.24,
+          -2.22
+        ]
+      },
+      "cameras": {
+        "overview": {
+          "position": [
+            14,
+            12,
+            18
+          ],
+          "target": [
+            0,
+            1,
+            0
+          ]
+        },
+        "back": {
+          "position": [
+            -13,
+            8,
+            -14
+          ],
+          "target": [
+            0,
+            1,
+            0
+          ]
+        },
+        "near": {
+          "position": [
+            6,
+            3.1,
+            2
+          ],
+          "target": [
+            3.7,
+            1.2,
+            -2.3
+          ]
+        }
+      },
+      "loops": [
+        {
+          "model": "walk",
+          "node": "TW05_wind_rotor",
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "radiansPerSecond": 0.73
+        },
+        {
+          "model": "walkFar",
+          "node": "TW05_wind_rotor",
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "radiansPerSecond": 0.73
+        }
+      ],
+      "identity": {
+        "id": "surface.ai.tidal-walk",
+        "kind": "surface",
+        "role": "public-environment"
+      },
+      "growth": [],
+      "metadata": {
+        "cellSizeM": [
+          16,
+          12
+        ],
+        "connectorFamily": "boardwalk.4m",
+        "semantic": "no learning or relation writes",
+        "stagePolicy": "staged review only; production needs authorized construction state",
+        "lodPolicy": "Near uses individual reeds, water glints, gauge ticks and drains. Far keeps folded sedge clusters, ground, road, canopy, equipment, benches, lights, operative rotor and all anchors."
+      }
+    }
+  ],
+  "source": "tidal-atlas.blend",
+  "sha256": {
+    "management-star.glb": "7deb424c5664a6aeb0e885c075c890ba8e9a3ab03ffbc1c2982bd6ee943fef41",
+    "ml-planet.glb": "1a4498db77a2ae7d95f516ad95f565ed12181d0eb5bfb9061e05a5d25012f701",
+    "tidal-walk.glb": "9c82df82a6659c825208ed8e7407831f8e7ffaca82533f2c382e6ab1785cd0e4",
+    "tidal-walk-far.glb": "18d341180161f949afe666146475571d573cd3329e1aef2492ff58bab7959665",
+    "tidal-atlas.blend": "78b029a810528f06f4ef395ac97298f539255192a704450b5c5132231621bc62"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "source_objects": 1069,
+  "a4_sha256": "abef3947d9e3e5e7a226b56d92965583ed8126f1749e203bf9569f2e97481c67",
+  "a5_entry_sha256": "eeb43663b474580341a59b642ce5759cd02bc3e2e87b754c566379de453982a6",
+  "a5_marker_sha256": "f28d6058346454f9ce572e6e4b6678e5d814edbab5d96381f5f6a7ae6ee1834a",
+  "sha256": {
+    "research-center.blend": "5d95c0892b941489a8187ab9be9ccf1f5239532c6d5d24c079562cb38ef0bd4a",
+    "research-center.glb": "a110153ae5599bbf2d78f81535cbfabef07b3231054ca67172e27964a9992d7b",
+    "research-center-far.glb": "ce42ae8a4a8d034aa04b1bd8ea900b70964805c1f982e27b4c70da4e0e6f5863",
+    "manifest.json": "b3106696e5ae3ae75aa65a94af874d09319118e3ee0f42c072d14115a35bbf45"
+  },
+  "marker_world_gltf_m": [
+    1.12,
+    3.82,
+    7.294
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "status": "passed",
+  "assets": {
+    "management-star.glb": {
+      "nodes": 22,
+      "meshes": 19,
+      "triangles": 15216,
+      "packedImages": 1,
+      "materials": [
+        "Prominence_sunlit",
+        "Prominence_copper",
+        "Photosphere_amber_granulation"
+      ]
+    },
+    "ml-planet.glb": {
+      "nodes": 39,
+      "meshes": 36,
+      "triangles": 25560,
+      "packedImages": 2,
+      "materials": [
+        "Isolated_thin_cloud_canopy",
+        "Settlement_amber",
+        "Seamless_tidal_sphere"
+      ]
+    },
+    "tidal-walk.glb": {
+      "nodes": 295,
+      "meshes": 288,
+      "triangles": 3214,
+      "packedImages": 0,
+      "materials": [
+        "Tidal_water",
+        "Basalt_waterline",
+        "Glancing_waterline",
+        "Weathered_wood_warm",
+        "Weathered_wood",
+        "Edge_calcium",
+        "Wet_blue_black_metal",
+        "Satin_bronze",
+        "Bone_enamel",
+        "Pale_cyan_roof",
+        "Soil",
+        "Beach_sedge",
+        "Sea_reed",
+        "Settlement_amber"
+      ]
+    },
+    "tidal-walk-far.glb": {
+      "nodes": 158,
+      "meshes": 151,
+      "triangles": 2102,
+      "packedImages": 0,
+      "materials": [
+        "Tidal_water",
+        "Basalt_waterline",
+        "Weathered_wood_warm",
+        "Weathered_wood",
+        "Edge_calcium",
+        "Wet_blue_black_metal",
+        "Satin_bronze",
+        "Bone_enamel",
+        "Pale_cyan_roof",
+        "Sea_reed",
+        "Beach_sedge",
+        "Soil",
+        "Settlement_amber"
+      ]
+    }
+  },
+  "initialAndMatureIdentity": "P-ML-01/planet/S-AI-00",
+  "generatedFormalRoutes": 0,
+  "connectorPitchM": 16
+}

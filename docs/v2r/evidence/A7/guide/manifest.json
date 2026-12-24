@@ -1,0 +1,544 @@
+{
+  "schema": "a7.asset.v1",
+  "source": "guide-editable.blend",
+  "sourceSHA256": "cefcf0997443fe99b4b9bf9abbbf6382b5af58904222b19cd254238fddbfa24a",
+  "forms": [
+    "solid",
+    "hologram",
+    "icon"
+  ],
+  "axis": "glTF +Y up +Z forward; meters",
+  "entries": [
+    {
+      "id": "guide.solid",
+      "label": "向导 · 实体",
+      "kind": "guide",
+      "form": "solid",
+      "models": [
+        {
+          "id": "solid",
+          "src": "./guide-solid.glb",
+          "lod": "both",
+          "sha256": "4fd15c50eb2a289fbc3b644600fe2dfe882ca66de6073c657c22043084c5d043",
+          "bytes": 210988
+        }
+      ],
+      "parts": [
+        {
+          "id": "chassis",
+          "label": "主体",
+          "model": "solid",
+          "node": "solid_chassis",
+          "stage": 0,
+          "explode": [
+            0,
+            -0.18,
+            0
+          ],
+          "lod": "both"
+        },
+        {
+          "id": "head",
+          "label": "灯眼与护架",
+          "model": "solid",
+          "node": "solid_head",
+          "stage": 1,
+          "explode": [
+            0,
+            0.03,
+            0.24
+          ],
+          "lod": "both"
+        },
+        {
+          "id": "wing_L",
+          "label": "左翼",
+          "model": "solid",
+          "node": "solid_wing_L",
+          "stage": 2,
+          "explode": [
+            -0.26,
+            0.06,
+            0
+          ],
+          "lod": "both"
+        },
+        {
+          "id": "wing_R",
+          "label": "右翼",
+          "model": "solid",
+          "node": "solid_wing_R",
+          "stage": 2,
+          "explode": [
+            0.26,
+            0.06,
+            0
+          ],
+          "lod": "both"
+        },
+        {
+          "id": "tail",
+          "label": "尾部导管",
+          "model": "solid",
+          "node": "solid_tail",
+          "stage": 3,
+          "explode": [
+            0,
+            -0.04,
+            -0.24
+          ],
+          "lod": "both"
+        }
+      ],
+      "anchors": {
+        "origin": [
+          0,
+          0,
+          0
+        ],
+        "eye": [
+          0,
+          0.016,
+          0.15
+        ],
+        "focus": [
+          0,
+          0.025,
+          0
+        ]
+      },
+      "cameras": {
+        "overview": {
+          "position": [
+            0.53,
+            0.42,
+            0.95
+          ],
+          "target": [
+            0,
+            0.012,
+            0
+          ]
+        },
+        "back": {
+          "position": [
+            -0.48,
+            0.36,
+            -0.91
+          ],
+          "target": [
+            0,
+            0.012,
+            0
+          ]
+        },
+        "near": {
+          "position": [
+            0.2,
+            0.155,
+            0.54
+          ],
+          "target": [
+            0,
+            0.025,
+            0.035
+          ]
+        },
+        "front": {
+          "position": [
+            0,
+            0.064,
+            1.02
+          ],
+          "target": [
+            0,
+            0.02,
+            0
+          ]
+        }
+      },
+      "loops": [],
+      "clips": [
+        {
+          "model": "solid",
+          "name": "solid_pulse",
+          "mode": "loop"
+        },
+        {
+          "model": "solid",
+          "name": "solid_wing_L",
+          "mode": "loop"
+        },
+        {
+          "model": "solid",
+          "name": "solid_wing_R",
+          "mode": "loop"
+        }
+      ],
+      "identity": {
+        "id": "guide.workspace",
+        "kind": "guide",
+        "profileId": "same-id"
+      },
+      "metrics": {
+        "meshes": 33,
+        "triangles": 7472,
+        "materials": [
+          "Tide-graphite",
+          "Eye-honey",
+          "Nacre-ceramic",
+          "Glazed-teal",
+          "Pivot-bronze",
+          "Pulse-mint"
+        ]
+      }
+    },
+    {
+      "id": "guide.hologram",
+      "label": "向导 · 全息投影",
+      "kind": "guide",
+      "form": "hologram",
+      "models": [
+        {
+          "id": "hologram",
+          "src": "./guide-hologram.glb",
+          "lod": "both",
+          "sha256": "26b4e291907b73519eb134f38f3b48db80a279b3cea318543379830d4624b2f6",
+          "bytes": 115876
+        }
+      ],
+      "parts": [
+        {
+          "id": "chassis",
+          "label": "主体",
+          "model": "hologram",
+          "node": "hologram_chassis",
+          "stage": 0,
+          "explode": [
+            0,
+            -0.18,
+            0
+          ],
+          "lod": "both"
+        },
+        {
+          "id": "head",
+          "label": "灯眼与护架",
+          "model": "hologram",
+          "node": "hologram_head",
+          "stage": 1,
+          "explode": [
+            0,
+            0.03,
+            0.24
+          ],
+          "lod": "both"
+        },
+        {
+          "id": "wing_L",
+          "label": "左翼",
+          "model": "hologram",
+          "node": "hologram_wing_L",
+          "stage": 2,
+          "explode": [
+            -0.26,
+            0.06,
+            0
+          ],
+          "lod": "both"
+        },
+        {
+          "id": "wing_R",
+          "label": "右翼",
+          "model": "hologram",
+          "node": "hologram_wing_R",
+          "stage": 2,
+          "explode": [
+            0.26,
+            0.06,
+            0
+          ],
+          "lod": "both"
+        },
+        {
+          "id": "tail",
+          "label": "尾部导管",
+          "model": "hologram",
+          "node": "hologram_tail",
+          "stage": 3,
+          "explode": [
+            0,
+            -0.04,
+            -0.24
+          ],
+          "lod": "both"
+        }
+      ],
+      "anchors": {
+        "origin": [
+          0,
+          0,
+          0
+        ],
+        "eye": [
+          0,
+          0.016,
+          0.15
+        ],
+        "focus": [
+          0,
+          0.025,
+          0
+        ]
+      },
+      "cameras": {
+        "overview": {
+          "position": [
+            0.53,
+            0.42,
+            0.95
+          ],
+          "target": [
+            0,
+            0.012,
+            0
+          ]
+        },
+        "back": {
+          "position": [
+            -0.48,
+            0.36,
+            -0.91
+          ],
+          "target": [
+            0,
+            0.012,
+            0
+          ]
+        },
+        "near": {
+          "position": [
+            0.2,
+            0.155,
+            0.54
+          ],
+          "target": [
+            0,
+            0.025,
+            0.035
+          ]
+        },
+        "front": {
+          "position": [
+            0,
+            0.064,
+            1.02
+          ],
+          "target": [
+            0,
+            0.02,
+            0
+          ]
+        }
+      },
+      "loops": [],
+      "clips": [
+        {
+          "model": "hologram",
+          "name": "hologram_pulse",
+          "mode": "loop"
+        },
+        {
+          "model": "hologram",
+          "name": "sweep-arc",
+          "mode": "loop"
+        },
+        {
+          "model": "hologram",
+          "name": "hologram_wing_L",
+          "mode": "loop"
+        },
+        {
+          "model": "hologram",
+          "name": "hologram_wing_R",
+          "mode": "loop"
+        }
+      ],
+      "identity": {
+        "id": "guide.workspace",
+        "kind": "guide",
+        "profileId": "same-id"
+      },
+      "metrics": {
+        "meshes": 21,
+        "triangles": 4828,
+        "materials": [
+          "Volume-cyan",
+          "Eye-honey",
+          "Pulse-mint",
+          "Volume-teal"
+        ]
+      }
+    },
+    {
+      "id": "guide.icon",
+      "label": "向导 · 简化图标",
+      "kind": "guide",
+      "form": "icon",
+      "models": [
+        {
+          "id": "icon",
+          "src": "./guide-icon.glb",
+          "lod": "both",
+          "sha256": "eada7a24de7b9acd51dbd95a5f76f2ec01d736d9f384289e493cec421cee2a33",
+          "bytes": 58896
+        }
+      ],
+      "parts": [
+        {
+          "id": "head",
+          "label": "灯眼与护架",
+          "model": "icon",
+          "node": "icon_head",
+          "stage": 1,
+          "explode": [
+            0,
+            0.03,
+            0.24
+          ],
+          "lod": "both"
+        },
+        {
+          "id": "wing_L",
+          "label": "左翼",
+          "model": "icon",
+          "node": "icon_wing_L",
+          "stage": 2,
+          "explode": [
+            -0.26,
+            0.06,
+            0
+          ],
+          "lod": "both"
+        },
+        {
+          "id": "wing_R",
+          "label": "右翼",
+          "model": "icon",
+          "node": "icon_wing_R",
+          "stage": 2,
+          "explode": [
+            0.26,
+            0.06,
+            0
+          ],
+          "lod": "both"
+        },
+        {
+          "id": "tail",
+          "label": "尾部导管",
+          "model": "icon",
+          "node": "icon_tail",
+          "stage": 3,
+          "explode": [
+            0,
+            -0.04,
+            -0.24
+          ],
+          "lod": "both"
+        }
+      ],
+      "anchors": {
+        "origin": [
+          0,
+          0,
+          0
+        ],
+        "eye": [
+          0,
+          0.016,
+          0.15
+        ],
+        "focus": [
+          0,
+          0.025,
+          0
+        ]
+      },
+      "cameras": {
+        "overview": {
+          "position": [
+            0.53,
+            0.42,
+            0.95
+          ],
+          "target": [
+            0,
+            0.012,
+            0
+          ]
+        },
+        "back": {
+          "position": [
+            -0.48,
+            0.36,
+            -0.91
+          ],
+          "target": [
+            0,
+            0.012,
+            0
+          ]
+        },
+        "near": {
+          "position": [
+            0.2,
+            0.155,
+            0.54
+          ],
+          "target": [
+            0,
+            0.025,
+            0.035
+          ]
+        },
+        "front": {
+          "position": [
+            0,
+            0.064,
+            1.02
+          ],
+          "target": [
+            0,
+            0.02,
+            0
+          ]
+        }
+      },
+      "loops": [],
+      "clips": [
+        {
+          "model": "icon",
+          "name": "icon_pulse",
+          "mode": "loop"
+        }
+      ],
+      "identity": {
+        "id": "guide.workspace",
+        "kind": "guide",
+        "profileId": "same-id"
+      },
+      "metrics": {
+        "meshes": 6,
+        "triangles": 1932,
+        "materials": [
+          "Tide-graphite",
+          "Pulse-mint",
+          "Eye-honey",
+          "Volume-cyan",
+          "Glazed-teal"
+        ]
+      }
+    }
+  ]
+}

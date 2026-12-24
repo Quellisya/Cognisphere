@@ -1,0 +1,219 @@
+{
+  "records": [
+    {
+      "sha256": "466bae50ec1181317940c2b2c374915fc58d79766d772dd712eaa0bb9c64897c",
+      "bytes": 893888,
+      "triangles": 11742,
+      "site": [
+        [
+          -12,
+          -0.32,
+          -10
+        ],
+        [
+          12,
+          18,
+          10
+        ]
+      ],
+      "slots": 17,
+      "hit": {
+        "node": "entry.portal",
+        "meters": 4.01
+      },
+      "geometryDigest": "aaae145c2ed3d4745b2e1c123942263152e1816f34382723bcf713d4c6c89608",
+      "domain": "潮汐声学",
+      "seed": "41",
+      "lod": "near",
+      "choices": {
+        "window": 1,
+        "canopy": 2,
+        "interior": 2,
+        "plant": 1,
+        "service": 0,
+        "garden": 0
+      },
+      "purpose": "exhibit"
+    },
+    {
+      "sha256": "5ece952af3e20ddbfc3fc4b80dc68fdf6f62ae650905eb26f696a972ec962573",
+      "bytes": 563616,
+      "triangles": 7198,
+      "site": [
+        [
+          -12,
+          -0.32,
+          -10
+        ],
+        [
+          12,
+          18,
+          10
+        ]
+      ],
+      "slots": 17,
+      "hit": {
+        "node": "entry.portal",
+        "meters": 4.01
+      },
+      "geometryDigest": "1aec83f9402e45e56c1338fc96df34732f140c75cc4a267c99e3fc674e7cc2ed",
+      "domain": "潮汐声学",
+      "seed": "41",
+      "lod": "far",
+      "choices": {
+        "window": 1,
+        "canopy": 2,
+        "interior": 2,
+        "plant": 1,
+        "service": 0,
+        "garden": 0
+      },
+      "purpose": "exhibit"
+    },
+    {
+      "sha256": "a8b38c0a68939f3aa37908f6710e1f1a4e3c9df8e799440bfc6cfebf0e5b8271",
+      "bytes": 885100,
+      "triangles": 11614,
+      "site": [
+        [
+          -12,
+          -0.32,
+          -10
+        ],
+        [
+          12,
+          18,
+          10
+        ]
+      ],
+      "slots": 17,
+      "hit": {
+        "node": "entry.portal",
+        "meters": 4.01
+      },
+      "geometryDigest": "d470876c224343319799511b5b1c9685710edb182ff6de17b4db63f58decbc41",
+      "domain": "古文字修复",
+      "seed": "927",
+      "lod": "near",
+      "choices": {
+        "window": 0,
+        "canopy": 1,
+        "interior": 2,
+        "plant": 2,
+        "service": 0,
+        "garden": 2
+      },
+      "purpose": "exhibit"
+    },
+    {
+      "sha256": "f18a296f08ae06b5ad512e4d20a55d7fb967cd7a10db249896d5fe6f60f54c15",
+      "bytes": 903540,
+      "triangles": 11870,
+      "site": [
+        [
+          -12,
+          -0.32,
+          -10
+        ],
+        [
+          12,
+          18,
+          10
+        ]
+      ],
+      "slots": 17,
+      "hit": {
+        "node": "entry.portal",
+        "meters": 4.01
+      },
+      "geometryDigest": "2e8859eb209788fccf1ece6ce665fe290cd211f7b966b402a38e0fe7410d8cec",
+      "domain": "Geothermal hydrology",
+      "seed": "3",
+      "lod": "near",
+      "choices": {
+        "window": 1,
+        "canopy": 1,
+        "interior": 2,
+        "plant": 2,
+        "service": 0,
+        "garden": 1
+      },
+      "purpose": "exhibit"
+    },
+    {
+      "sha256": "b0fc793a2e2d61872528b5b472ac745eb5dde65c211991ec2783f0424f54fbf8",
+      "bytes": 885828,
+      "triangles": 11630,
+      "site": [
+        [
+          -12,
+          -0.32,
+          -10
+        ],
+        [
+          12,
+          18,
+          10
+        ]
+      ],
+      "slots": 17,
+      "hit": {
+        "node": "entry.portal",
+        "meters": 4.01
+      },
+      "geometryDigest": "c63ed3a9a62f37e26362a376da97911703eb58135117de6f87a65d2b9dded61e",
+      "domain": "未预设领域/沉积花粉",
+      "seed": "513",
+      "lod": "near",
+      "choices": {
+        "window": 1,
+        "canopy": 2,
+        "interior": 1,
+        "plant": 1,
+        "service": 0,
+        "garden": 1
+      },
+      "purpose": "instrument"
+    },
+    {
+      "sha256": "80155a2d36dfb14eddd029cf1b76937ff31bc204cec73ce9137f58784fe8d9a4",
+      "bytes": 880064,
+      "triangles": 11550,
+      "site": [
+        [
+          -12,
+          -0.32,
+          -10
+        ],
+        [
+          12,
+          18,
+          10
+        ]
+      ],
+      "slots": 17,
+      "hit": {
+        "node": "entry.portal",
+        "meters": 4.01
+      },
+      "geometryDigest": "596737ffbbeaa342f0499a286de528c4e8f221fea6d311691f0fb4329a7a4ca7",
+      "domain": "潮汐声学",
+      "seed": "41",
+      "lod": "near",
+      "choices": {
+        "window": 2,
+        "canopy": 2,
+        "interior": 2,
+        "plant": 1,
+        "service": 0,
+        "garden": 0
+      },
+      "purpose": "exhibit"
+    }
+  ],
+  "deterministicBytes": true,
+  "sameSlotIDs": true,
+  "samePlacement": true,
+  "windowSwapOnly": true,
+  "noMastery": true
+}
