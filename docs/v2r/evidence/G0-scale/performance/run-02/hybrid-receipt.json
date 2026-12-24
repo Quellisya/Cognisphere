@@ -1,0 +1,366 @@
+{
+  "beforeScreenshot": {
+    "sameScene": true,
+    "legacy": {
+      "cityRoot": "P-ML-01/A8/Tidebay",
+      "landmarkId": "landmark.ai.core",
+      "landmarkSceneEnabled": true,
+      "matrixId": "math.matrix-multiplication.research-center",
+      "matrixSceneEnabled": true,
+      "landmarkScreenProjection": {
+        "ndc": [
+          -0.08280888635896033,
+          0.20821849387983113,
+          0.9998205778225175
+        ],
+        "insideFrustum": true
+      }
+    },
+    "procedural": {
+      "root": "G0 scale · 程序化建筑隔离层",
+      "sceneEnabled": true,
+      "targetId": "G0S:k9762",
+      "screenProjection": {
+        "ndc": [
+          0.23044245614272676,
+          -0.7438201610442792,
+          0.9993891537882919
+        ],
+        "insideFrustum": true
+      },
+      "stream": {
+        "planetId": "P-ML-01",
+        "targetId": "G0S:k9762",
+        "totalRecords": 10000,
+        "planetRecords": 6000,
+        "indexedTiles": 3374,
+        "residentByLOD": {
+          "near": 1,
+          "mid": 0,
+          "far": 14
+        },
+        "visibleByLOD": {
+          "near": {
+            "tiles": 0,
+            "representedRecords": 0,
+            "assembledRecipes": 0,
+            "stageZeroPlots": 0,
+            "structures": 0,
+            "renderObjects": 0,
+            "instancedParts": 0,
+            "transparentParts": 0,
+            "expandedParts": 0,
+            "assembledParts": 0,
+            "presentedParts": 0
+          },
+          "mid": {
+            "tiles": 0,
+            "representedRecords": 0,
+            "assembledRecipes": 0,
+            "stageZeroPlots": 0,
+            "structures": 0,
+            "renderObjects": 0,
+            "instancedParts": 0,
+            "transparentParts": 0,
+            "expandedParts": 0,
+            "assembledParts": 0,
+            "presentedParts": 0
+          },
+          "far": {
+            "tiles": 14,
+            "representedRecords": 48,
+            "assembledRecipes": 48,
+            "stageZeroPlots": 6,
+            "structures": 42,
+            "renderObjects": 163,
+            "instancedParts": 574,
+            "transparentParts": 0,
+            "expandedParts": 0,
+            "assembledParts": 574,
+            "presentedParts": 574
+          }
+        },
+        "queued": 10,
+        "inFlight": null,
+        "retiring": 0,
+        "budget": {
+          "maxSteps": 4,
+          "softSliceMs": 3.5,
+          "maxRetired": 48
+        },
+        "frame": {
+          "planned": false,
+          "scannedCells": 0,
+          "scannedTiles": 0,
+          "buildSteps": 4,
+          "released": 0,
+          "sliceMs": 0.09999999962747097
+        },
+        "total": {
+          "plans": 2,
+          "scannedCells": 924,
+          "scannedTiles": 512,
+          "buildSteps": 92,
+          "buildsFinished": 17,
+          "cancelled": 44,
+          "released": 2,
+          "failed": 0,
+          "lodReplacements": 0,
+          "budgetSliceExceeded": 0,
+          "retireHighWater": 2,
+          "lastError": null
+        },
+        "countingBasis": "scene-eligible tiles and submitted scene objects; not a GPU visibility or FPS measurement"
+      }
+    },
+    "renderer": {
+      "kind": "webgpu",
+      "version": "187",
+      "adapter": {
+        "vendor": "nvidia",
+        "architecture": "blackwell",
+        "device": null,
+        "description": null,
+        "subgroupMinSize": 32,
+        "subgroupMaxSize": 32,
+        "isFallbackAdapter": false
+      },
+      "device": "GPUDevice",
+      "queue": "GPUQueue",
+      "context": "GPUCanvasContext",
+      "actualSize": [
+        2560,
+        1600
+      ],
+      "first": {
+        "calls": 2,
+        "commandBuffers": 2,
+        "swapTexture": {
+          "width": 2560,
+          "height": 1600,
+          "format": "bgra8unorm"
+        }
+      },
+      "frames": 77,
+      "logDepth": true,
+      "errors": [],
+      "lost": false,
+      "draw": {
+        "renderCalls": 1033,
+        "triangles": 976681,
+        "lines": 0,
+        "points": 0,
+        "textureCount": 61,
+        "geometryCount": 1068,
+        "programCount": 125,
+        "trackerGpuBytes": 191968592
+      }
+    },
+    "disclosure": "Same scene/Frustum coordinates are geometric witnesses, not proof of pixel visibility; real screenshots and actual free route separately required"
+  },
+  "afterScreenshot": {
+    "sameScene": true,
+    "legacy": {
+      "cityRoot": "P-ML-01/A8/Tidebay",
+      "landmarkId": "landmark.ai.core",
+      "landmarkSceneEnabled": true,
+      "matrixId": "math.matrix-multiplication.research-center",
+      "matrixSceneEnabled": true,
+      "landmarkScreenProjection": {
+        "ndc": [
+          -0.08280888635896033,
+          0.20821849387983113,
+          0.9998205778225175
+        ],
+        "insideFrustum": true
+      }
+    },
+    "procedural": {
+      "root": "G0 scale · 程序化建筑隔离层",
+      "sceneEnabled": true,
+      "targetId": "G0S:k9762",
+      "screenProjection": {
+        "ndc": [
+          0.23044245614272676,
+          -0.7438201610442792,
+          0.9993891537882919
+        ],
+        "insideFrustum": true
+      },
+      "stream": {
+        "planetId": "P-ML-01",
+        "targetId": "G0S:k9762",
+        "totalRecords": 10000,
+        "planetRecords": 6000,
+        "indexedTiles": 3374,
+        "residentByLOD": {
+          "near": 1,
+          "mid": 0,
+          "far": 24
+        },
+        "visibleByLOD": {
+          "near": {
+            "tiles": 0,
+            "representedRecords": 0,
+            "assembledRecipes": 0,
+            "stageZeroPlots": 0,
+            "structures": 0,
+            "renderObjects": 0,
+            "instancedParts": 0,
+            "transparentParts": 0,
+            "expandedParts": 0,
+            "assembledParts": 0,
+            "presentedParts": 0
+          },
+          "mid": {
+            "tiles": 0,
+            "representedRecords": 0,
+            "assembledRecipes": 0,
+            "stageZeroPlots": 0,
+            "structures": 0,
+            "renderObjects": 0,
+            "instancedParts": 0,
+            "transparentParts": 0,
+            "expandedParts": 0,
+            "assembledParts": 0,
+            "presentedParts": 0
+          },
+          "far": {
+            "tiles": 24,
+            "representedRecords": 86,
+            "assembledRecipes": 86,
+            "stageZeroPlots": 10,
+            "structures": 76,
+            "renderObjects": 281,
+            "instancedParts": 1027,
+            "transparentParts": 0,
+            "expandedParts": 0,
+            "assembledParts": 1027,
+            "presentedParts": 1027
+          }
+        },
+        "queued": 0,
+        "inFlight": null,
+        "retiring": 0,
+        "budget": {
+          "maxSteps": 4,
+          "softSliceMs": 3.5,
+          "maxRetired": 48
+        },
+        "frame": {
+          "planned": false,
+          "scannedCells": 0,
+          "scannedTiles": 0,
+          "buildSteps": 0,
+          "released": 0,
+          "sliceMs": 0
+        },
+        "total": {
+          "plans": 2,
+          "scannedCells": 924,
+          "scannedTiles": 512,
+          "buildSteps": 150,
+          "buildsFinished": 27,
+          "cancelled": 44,
+          "released": 2,
+          "failed": 0,
+          "lodReplacements": 0,
+          "budgetSliceExceeded": 0,
+          "retireHighWater": 2,
+          "lastError": null
+        },
+        "countingBasis": "scene-eligible tiles and submitted scene objects; not a GPU visibility or FPS measurement"
+      }
+    },
+    "renderer": {
+      "kind": "webgpu",
+      "version": "187",
+      "adapter": {
+        "vendor": "nvidia",
+        "architecture": "blackwell",
+        "device": null,
+        "description": null,
+        "subgroupMinSize": 32,
+        "subgroupMaxSize": 32,
+        "isFallbackAdapter": false
+      },
+      "device": "GPUDevice",
+      "queue": "GPUQueue",
+      "context": "GPUCanvasContext",
+      "actualSize": [
+        2560,
+        1600
+      ],
+      "first": {
+        "calls": 2,
+        "commandBuffers": 2,
+        "swapTexture": {
+          "width": 2560,
+          "height": 1600,
+          "format": "bgra8unorm"
+        }
+      },
+      "frames": 116,
+      "logDepth": true,
+      "errors": [],
+      "lost": false,
+      "draw": {
+        "renderCalls": 1033,
+        "triangles": 976681,
+        "lines": 0,
+        "points": 0,
+        "textureCount": 61,
+        "geometryCount": 1068,
+        "programCount": 125,
+        "trackerGpuBytes": 191968592
+      }
+    },
+    "disclosure": "Same scene/Frustum coordinates are geometric witnesses, not proof of pixel visibility; real screenshots and actual free route separately required"
+  },
+  "identity": {
+    "knowledgeId": "G0S:k9762",
+    "buildingId": "building:G0S:k9762",
+    "planetId": "P-ML-01",
+    "districtId": "district:P-ML-01:0:9",
+    "plot": {
+      "x": 0,
+      "z": -1002
+    }
+  },
+  "inspection": {
+    "name": "scale-hybrid",
+    "knowledgeId": "G0S:k9762",
+    "plot": [
+      0,
+      -1002
+    ],
+    "lookAtPart": null,
+    "fixtureOnly": true,
+    "manualFlight": false,
+    "fov": 58,
+    "mixedLegacyAndProcedural": true
+  },
+  "actualCamera": {
+    "position": [
+      131.38681670731066,
+      368.74096059566364,
+      -1285.5694680899935
+    ],
+    "quaternion": [
+      -0.018751848111091797,
+      0.9767999304004025,
+      0.19474970972850353,
+      0.08707935876458418
+    ],
+    "up": [
+      0.003610351932174045,
+      0.9993693240192327,
+      -0.03532590505942604
+    ],
+    "fov": 58,
+    "near": 0.24,
+    "far": 288000,
+    "zoom": 1
+  },
+  "source": "native CDP click on #scale-hybrid, not a generated composite"
+}

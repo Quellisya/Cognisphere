@@ -1,0 +1,529 @@
+{
+  "before": {
+    "knowledgeId": "G0S:k3",
+    "buildingId": "building:G0S:k3",
+    "planetId": "P-ML-01",
+    "districtId": "district:P-ML-01:0:0",
+    "stage": 3,
+    "plot": {
+      "x": 48,
+      "z": -2100
+    },
+    "name": "系统结构条目 3",
+    "topicName": "系统结构",
+    "recipe": {
+      "version": 1,
+      "artRevision": 2,
+      "seed": 1229390879,
+      "archetype": "rotunda",
+      "style": "copper",
+      "components": {
+        "equipment": 2,
+        "roof": 0,
+        "window": 1
+      }
+    }
+  },
+  "events": {},
+  "screenshotReview": "pending separate visual review",
+  "preview-cancel": {
+    "draft": {
+      "knowledgeId": "G0S:k3",
+      "from": {
+        "version": 1,
+        "artRevision": 2,
+        "seed": 1229390879,
+        "archetype": "rotunda",
+        "style": "copper",
+        "components": {
+          "equipment": 2,
+          "roof": 0,
+          "window": 1
+        }
+      },
+      "to": {
+        "version": 1,
+        "artRevision": 1,
+        "seed": 1229390879,
+        "archetype": "rotunda",
+        "style": "jade",
+        "components": {
+          "equipment": 2,
+          "roof": 0,
+          "window": 1
+        }
+      },
+      "visual": true
+    },
+    "committed": {
+      "knowledgeId": "G0S:k3",
+      "buildingId": "building:G0S:k3",
+      "planetId": "P-ML-01",
+      "districtId": "district:P-ML-01:0:0",
+      "stage": 3,
+      "plot": {
+        "x": 48,
+        "z": -2100
+      },
+      "name": "系统结构条目 3",
+      "topicName": "系统结构",
+      "recipe": {
+        "version": 1,
+        "artRevision": 2,
+        "seed": 1229390879,
+        "archetype": "rotunda",
+        "style": "copper",
+        "components": {
+          "equipment": 2,
+          "roof": 0,
+          "window": 1
+        }
+      }
+    },
+    "event": {
+      "type": "recipe-previewed",
+      "atMs": 9241.5,
+      "id": "G0S:k3",
+      "from": {
+        "version": 1,
+        "artRevision": 2,
+        "seed": 1229390879,
+        "archetype": "rotunda",
+        "style": "copper",
+        "components": {
+          "equipment": 2,
+          "roof": 0,
+          "window": 1
+        }
+      },
+      "to": {
+        "version": 1,
+        "artRevision": 1,
+        "seed": 1229390879,
+        "archetype": "rotunda",
+        "style": "jade",
+        "components": {
+          "equipment": 2,
+          "roof": 0,
+          "window": 1
+        }
+      },
+      "visual": true,
+      "authoritativeWrites": 0
+    }
+  },
+  "cancel": {
+    "focused": {
+      "knowledgeId": "G0S:k3",
+      "buildingId": "building:G0S:k3",
+      "planetId": "P-ML-01",
+      "districtId": "district:P-ML-01:0:0",
+      "stage": 3,
+      "plot": {
+        "x": 48,
+        "z": -2100
+      },
+      "name": "系统结构条目 3",
+      "topicName": "系统结构",
+      "recipe": {
+        "version": 1,
+        "artRevision": 2,
+        "seed": 1229390879,
+        "archetype": "rotunda",
+        "style": "copper",
+        "components": {
+          "equipment": 2,
+          "roof": 0,
+          "window": 1
+        }
+      }
+    },
+    "event": {
+      "type": "recipe-preview-cancelled",
+      "atMs": 9701,
+      "id": "G0S:k3",
+      "reason": "用户取消",
+      "authoritativeWrites": 0
+    }
+  },
+  "preview-confirm": {
+    "draft": {
+      "knowledgeId": "G0S:k3",
+      "from": {
+        "version": 1,
+        "artRevision": 2,
+        "seed": 1229390879,
+        "archetype": "rotunda",
+        "style": "copper",
+        "components": {
+          "equipment": 2,
+          "roof": 0,
+          "window": 1
+        }
+      },
+      "to": {
+        "version": 1,
+        "artRevision": 1,
+        "seed": 1229390879,
+        "archetype": "rotunda",
+        "style": "jade",
+        "components": {
+          "equipment": 2,
+          "roof": 0,
+          "window": 1
+        }
+      },
+      "visual": true
+    },
+    "committed": {
+      "knowledgeId": "G0S:k3",
+      "buildingId": "building:G0S:k3",
+      "planetId": "P-ML-01",
+      "districtId": "district:P-ML-01:0:0",
+      "stage": 3,
+      "plot": {
+        "x": 48,
+        "z": -2100
+      },
+      "name": "系统结构条目 3",
+      "topicName": "系统结构",
+      "recipe": {
+        "version": 1,
+        "artRevision": 2,
+        "seed": 1229390879,
+        "archetype": "rotunda",
+        "style": "copper",
+        "components": {
+          "equipment": 2,
+          "roof": 0,
+          "window": 1
+        }
+      }
+    },
+    "event": {
+      "type": "recipe-previewed",
+      "atMs": 9719.800000000745,
+      "id": "G0S:k3",
+      "from": {
+        "version": 1,
+        "artRevision": 2,
+        "seed": 1229390879,
+        "archetype": "rotunda",
+        "style": "copper",
+        "components": {
+          "equipment": 2,
+          "roof": 0,
+          "window": 1
+        }
+      },
+      "to": {
+        "version": 1,
+        "artRevision": 1,
+        "seed": 1229390879,
+        "archetype": "rotunda",
+        "style": "jade",
+        "components": {
+          "equipment": 2,
+          "roof": 0,
+          "window": 1
+        }
+      },
+      "visual": true,
+      "authoritativeWrites": 0
+    }
+  },
+  "confirmed": {
+    "focused": {
+      "knowledgeId": "G0S:k3",
+      "buildingId": "building:G0S:k3",
+      "planetId": "P-ML-01",
+      "districtId": "district:P-ML-01:0:0",
+      "stage": 3,
+      "plot": {
+        "x": 48,
+        "z": -2100
+      },
+      "name": "系统结构条目 3",
+      "topicName": "系统结构",
+      "recipe": {
+        "version": 1,
+        "artRevision": 1,
+        "seed": 1229390879,
+        "archetype": "rotunda",
+        "style": "jade",
+        "components": {
+          "equipment": 2,
+          "roof": 0,
+          "window": 1
+        }
+      }
+    },
+    "event": {
+      "type": "recipe-confirmed",
+      "atMs": 10719.400000000373,
+      "id": "G0S:k3",
+      "buildingId": "building:G0S:k3",
+      "plot": {
+        "x": 48,
+        "z": -2100
+      },
+      "stage": 3,
+      "recipe": {
+        "version": 1,
+        "artRevision": 1,
+        "seed": 1229390879,
+        "archetype": "rotunda",
+        "style": "jade",
+        "components": {
+          "equipment": 2,
+          "roof": 0,
+          "window": 1
+        }
+      },
+      "contractReceipt": {
+        "kind": "recipe",
+        "idempotencyKey": "scale-ui-recipe:4",
+        "revision": 15012,
+        "knowledgeId": "G0S:k3",
+        "from": {
+          "version": 1,
+          "artRevision": 2,
+          "seed": 1229390879,
+          "archetype": "rotunda",
+          "style": "copper",
+          "components": {
+            "equipment": 2,
+            "roof": 0,
+            "window": 1
+          }
+        },
+        "to": {
+          "version": 1,
+          "artRevision": 1,
+          "seed": 1229390879,
+          "archetype": "rotunda",
+          "style": "jade",
+          "components": {
+            "equipment": 2,
+            "roof": 0,
+            "window": 1
+          }
+        }
+      },
+      "authoritativeWrites": 0
+    }
+  },
+  "preview-restore": {
+    "draft": {
+      "knowledgeId": "G0S:k3",
+      "from": {
+        "version": 1,
+        "artRevision": 1,
+        "seed": 1229390879,
+        "archetype": "rotunda",
+        "style": "jade",
+        "components": {
+          "equipment": 2,
+          "roof": 0,
+          "window": 1
+        }
+      },
+      "to": {
+        "version": 1,
+        "artRevision": 2,
+        "seed": 1229390879,
+        "archetype": "rotunda",
+        "style": "copper",
+        "components": {
+          "equipment": 2,
+          "roof": 0,
+          "window": 1
+        }
+      },
+      "visual": true
+    },
+    "committed": {
+      "knowledgeId": "G0S:k3",
+      "buildingId": "building:G0S:k3",
+      "planetId": "P-ML-01",
+      "districtId": "district:P-ML-01:0:0",
+      "stage": 3,
+      "plot": {
+        "x": 48,
+        "z": -2100
+      },
+      "name": "系统结构条目 3",
+      "topicName": "系统结构",
+      "recipe": {
+        "version": 1,
+        "artRevision": 1,
+        "seed": 1229390879,
+        "archetype": "rotunda",
+        "style": "jade",
+        "components": {
+          "equipment": 2,
+          "roof": 0,
+          "window": 1
+        }
+      }
+    },
+    "event": {
+      "type": "recipe-previewed",
+      "atMs": 11451.200000001118,
+      "id": "G0S:k3",
+      "from": {
+        "version": 1,
+        "artRevision": 1,
+        "seed": 1229390879,
+        "archetype": "rotunda",
+        "style": "jade",
+        "components": {
+          "equipment": 2,
+          "roof": 0,
+          "window": 1
+        }
+      },
+      "to": {
+        "version": 1,
+        "artRevision": 2,
+        "seed": 1229390879,
+        "archetype": "rotunda",
+        "style": "copper",
+        "components": {
+          "equipment": 2,
+          "roof": 0,
+          "window": 1
+        }
+      },
+      "visual": true,
+      "authoritativeWrites": 0
+    }
+  },
+  "restored": {
+    "focused": {
+      "knowledgeId": "G0S:k3",
+      "buildingId": "building:G0S:k3",
+      "planetId": "P-ML-01",
+      "districtId": "district:P-ML-01:0:0",
+      "stage": 3,
+      "plot": {
+        "x": 48,
+        "z": -2100
+      },
+      "name": "系统结构条目 3",
+      "topicName": "系统结构",
+      "recipe": {
+        "version": 1,
+        "artRevision": 2,
+        "seed": 1229390879,
+        "archetype": "rotunda",
+        "style": "copper",
+        "components": {
+          "equipment": 2,
+          "roof": 0,
+          "window": 1
+        }
+      }
+    },
+    "event": {
+      "type": "recipe-confirmed",
+      "atMs": 12510,
+      "id": "G0S:k3",
+      "buildingId": "building:G0S:k3",
+      "plot": {
+        "x": 48,
+        "z": -2100
+      },
+      "stage": 3,
+      "recipe": {
+        "version": 1,
+        "artRevision": 2,
+        "seed": 1229390879,
+        "archetype": "rotunda",
+        "style": "copper",
+        "components": {
+          "equipment": 2,
+          "roof": 0,
+          "window": 1
+        }
+      },
+      "contractReceipt": {
+        "kind": "recipe",
+        "idempotencyKey": "scale-ui-recipe:6",
+        "revision": 15013,
+        "knowledgeId": "G0S:k3",
+        "from": {
+          "version": 1,
+          "artRevision": 1,
+          "seed": 1229390879,
+          "archetype": "rotunda",
+          "style": "jade",
+          "components": {
+            "equipment": 2,
+            "roof": 0,
+            "window": 1
+          }
+        },
+        "to": {
+          "version": 1,
+          "artRevision": 2,
+          "seed": 1229390879,
+          "archetype": "rotunda",
+          "style": "copper",
+          "components": {
+            "equipment": 2,
+            "roof": 0,
+            "window": 1
+          }
+        }
+      },
+      "authoritativeWrites": 0
+    }
+  },
+  "replayProgress": {
+    "knowledgeId": "G0S:k3",
+    "progress": 0.12105999999977649
+  },
+  "replayStart": {
+    "type": "growth-replay-start",
+    "atMs": 13096.10000000149,
+    "id": "G0S:k3",
+    "stage": 3,
+    "realLearningWrites": 0
+  },
+  "replaySkip": {
+    "type": "growth-replay-end",
+    "atMs": 13851.900000000373,
+    "id": "G0S:k3",
+    "stage": 3,
+    "reason": "skip",
+    "progress": 0.14985999999977648,
+    "realLearningWrites": 0
+  },
+  "final": {
+    "knowledgeId": "G0S:k3",
+    "buildingId": "building:G0S:k3",
+    "planetId": "P-ML-01",
+    "districtId": "district:P-ML-01:0:0",
+    "stage": 3,
+    "plot": {
+      "x": 48,
+      "z": -2100
+    },
+    "name": "系统结构条目 3",
+    "topicName": "系统结构",
+    "recipe": {
+      "version": 1,
+      "artRevision": 2,
+      "seed": 1229390879,
+      "archetype": "rotunda",
+      "style": "copper",
+      "components": {
+        "equipment": 2,
+        "roof": 0,
+        "window": 1
+      }
+    }
+  },
+  "completed": true
+}

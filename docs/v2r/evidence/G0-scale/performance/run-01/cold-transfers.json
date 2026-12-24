@@ -1,0 +1,1837 @@
+{
+  "schema": "cognisphere-g0-scale-telemetry-v1",
+  "timeOriginMs": 1798120730139.4,
+  "startMs": 4174.699999999255,
+  "stopMs": 8295.400000000373,
+  "fixture": "G0-programmatic-100",
+  "mode": "isolated-browser",
+  "backend": "webgpu",
+  "quality": "candidate",
+  "nativeSize": [
+    2560,
+    1600
+  ],
+  "frames": [
+    {
+      "rafMs": 4205.4,
+      "submitStartMs": 4210.299999998882,
+      "submitEndMs": 4211.199999999255,
+      "phase": "universe"
+    },
+    {
+      "rafMs": 4223.7,
+      "submitStartMs": 4224.4000000003725,
+      "submitEndMs": 4248.0999999996275,
+      "phase": "transfer"
+    },
+    {
+      "rafMs": 4247.8,
+      "submitStartMs": 4248.799999998882,
+      "submitEndMs": 4253.9000000003725,
+      "phase": "transfer"
+    },
+    {
+      "rafMs": 4314.6,
+      "submitStartMs": 4319.199999999255,
+      "submitEndMs": 4324.0999999996275,
+      "phase": "transfer"
+    },
+    {
+      "rafMs": 4332.8,
+      "submitStartMs": 4333.4000000003725,
+      "submitEndMs": 4338.5,
+      "phase": "transfer"
+    },
+    {
+      "rafMs": 4350.8,
+      "submitStartMs": 4351.299999998882,
+      "submitEndMs": 4355.4000000003725,
+      "phase": "transfer"
+    },
+    {
+      "rafMs": 4368.9,
+      "submitStartMs": 4369.4000000003725,
+      "submitEndMs": 4373.199999999255,
+      "phase": "transfer"
+    },
+    {
+      "rafMs": 4381.2,
+      "submitStartMs": 4381.699999999255,
+      "submitEndMs": 4386.299999998882,
+      "phase": "transfer"
+    },
+    {
+      "rafMs": 4399.3,
+      "submitStartMs": 4399.699999999255,
+      "submitEndMs": 4404,
+      "phase": "transfer"
+    },
+    {
+      "rafMs": 4417.5,
+      "submitStartMs": 4418,
+      "submitEndMs": 4422.5,
+      "phase": "transfer"
+    },
+    {
+      "rafMs": 4435.7,
+      "submitStartMs": 4436.199999999255,
+      "submitEndMs": 4441.299999998882,
+      "phase": "transfer"
+    },
+    {
+      "rafMs": 4447.9,
+      "submitStartMs": 4448.5,
+      "submitEndMs": 4453.699999999255,
+      "phase": "transfer"
+    },
+    {
+      "rafMs": 4466.1,
+      "submitStartMs": 4467,
+      "submitEndMs": 4471.0999999996275,
+      "phase": "transfer"
+    },
+    {
+      "rafMs": 4484.3,
+      "submitStartMs": 4484.9000000003725,
+      "submitEndMs": 4489.5999999996275,
+      "phase": "transfer"
+    },
+    {
+      "rafMs": 4502.3,
+      "submitStartMs": 4502.699999999255,
+      "submitEndMs": 4509.5999999996275,
+      "phase": "transfer"
+    },
+    {
+      "rafMs": 4514.6,
+      "submitStartMs": 4515.0999999996275,
+      "submitEndMs": 4519.199999999255,
+      "phase": "transfer"
+    },
+    {
+      "rafMs": 4532.6,
+      "submitStartMs": 4533,
+      "submitEndMs": 4538,
+      "phase": "transfer"
+    },
+    {
+      "rafMs": 4550.8,
+      "submitStartMs": 4551.199999999255,
+      "submitEndMs": 4555.699999999255,
+      "phase": "transfer"
+    },
+    {
+      "rafMs": 4569,
+      "submitStartMs": 4569.9000000003725,
+      "submitEndMs": 4574.299999998882,
+      "phase": "transfer"
+    },
+    {
+      "rafMs": 4581.1,
+      "submitStartMs": 4581.5999999996275,
+      "submitEndMs": 4585.9000000003725,
+      "phase": "transfer"
+    },
+    {
+      "rafMs": 4599.2,
+      "submitStartMs": 4599.5999999996275,
+      "submitEndMs": 4604.4000000003725,
+      "phase": "transfer"
+    },
+    {
+      "rafMs": 4617.4,
+      "submitStartMs": 4617.9000000003725,
+      "submitEndMs": 4622.199999999255,
+      "phase": "transfer"
+    },
+    {
+      "rafMs": 4635.6,
+      "submitStartMs": 4638,
+      "submitEndMs": 4642.5,
+      "phase": "transfer"
+    },
+    {
+      "rafMs": 4647.7,
+      "submitStartMs": 4648.4000000003725,
+      "submitEndMs": 4653.4000000003725,
+      "phase": "transfer"
+    },
+    {
+      "rafMs": 4665.8,
+      "submitStartMs": 4668,
+      "submitEndMs": 4672.199999999255,
+      "phase": "transfer"
+    },
+    {
+      "rafMs": 4684,
+      "submitStartMs": 4686.199999999255,
+      "submitEndMs": 4691.0999999996275,
+      "phase": "transfer"
+    },
+    {
+      "rafMs": 4702.2,
+      "submitStartMs": 4704.4000000003725,
+      "submitEndMs": 4708.4000000003725,
+      "phase": "transfer"
+    },
+    {
+      "rafMs": 4714.4,
+      "submitStartMs": 4714.799999998882,
+      "submitEndMs": 4719.9000000003725,
+      "phase": "transfer"
+    },
+    {
+      "rafMs": 4732.6,
+      "submitStartMs": 4733.5,
+      "submitEndMs": 4738,
+      "phase": "transfer"
+    },
+    {
+      "rafMs": 4750.8,
+      "submitStartMs": 4751.299999998882,
+      "submitEndMs": 4756.4000000003725,
+      "phase": "transfer"
+    },
+    {
+      "rafMs": 4769,
+      "submitStartMs": 4770.4000000003725,
+      "submitEndMs": 4774.699999999255,
+      "phase": "transfer"
+    },
+    {
+      "rafMs": 4787,
+      "submitStartMs": 4787.5,
+      "submitEndMs": 4792.799999998882,
+      "phase": "transfer"
+    },
+    {
+      "rafMs": 4799.1,
+      "submitStartMs": 4799.5999999996275,
+      "submitEndMs": 4804,
+      "phase": "transfer"
+    },
+    {
+      "rafMs": 4818.1,
+      "submitStartMs": 4818.4000000003725,
+      "submitEndMs": 4822.9000000003725,
+      "phase": "transfer"
+    },
+    {
+      "rafMs": 4835.5,
+      "submitStartMs": 4836.199999999255,
+      "submitEndMs": 4840.699999999255,
+      "phase": "transfer"
+    },
+    {
+      "rafMs": 4847.9,
+      "submitStartMs": 4848.4000000003725,
+      "submitEndMs": 4852.699999999255,
+      "phase": "transfer"
+    },
+    {
+      "rafMs": 4865.9,
+      "submitStartMs": 4866.299999998882,
+      "submitEndMs": 4870.9000000003725,
+      "phase": "transfer"
+    },
+    {
+      "rafMs": 4884,
+      "submitStartMs": 4886.199999999255,
+      "submitEndMs": 4891.0999999996275,
+      "phase": "transfer"
+    },
+    {
+      "rafMs": 4902.3,
+      "submitStartMs": 4902.9000000003725,
+      "submitEndMs": 4906.699999999255,
+      "phase": "transfer"
+    },
+    {
+      "rafMs": 4920.4,
+      "submitStartMs": 4920.699999999255,
+      "submitEndMs": 4926.9000000003725,
+      "phase": "transfer"
+    },
+    {
+      "rafMs": 4932.8,
+      "submitStartMs": 4933.299999998882,
+      "submitEndMs": 4938.0999999996275,
+      "phase": "transfer"
+    },
+    {
+      "rafMs": 4951,
+      "submitStartMs": 4951.5,
+      "submitEndMs": 4955.299999998882,
+      "phase": "transfer"
+    },
+    {
+      "rafMs": 4968.8,
+      "submitStartMs": 4970.9000000003725,
+      "submitEndMs": 4975.4000000003725,
+      "phase": "transfer"
+    },
+    {
+      "rafMs": 4987.1,
+      "submitStartMs": 4987.5,
+      "submitEndMs": 4992.0999999996275,
+      "phase": "transfer"
+    },
+    {
+      "rafMs": 4999.2,
+      "submitStartMs": 4999.5999999996275,
+      "submitEndMs": 5003.5999999996275,
+      "phase": "transfer"
+    },
+    {
+      "rafMs": 5017.3,
+      "submitStartMs": 5017.799999998882,
+      "submitEndMs": 5021.5999999996275,
+      "phase": "transfer"
+    },
+    {
+      "rafMs": 5035.5,
+      "submitStartMs": 5036,
+      "submitEndMs": 5039.699999999255,
+      "phase": "transfer"
+    },
+    {
+      "rafMs": 5053.6,
+      "submitStartMs": 5054.0999999996275,
+      "submitEndMs": 5057.799999998882,
+      "phase": "transfer"
+    },
+    {
+      "rafMs": 5065.9,
+      "submitStartMs": 5066.199999999255,
+      "submitEndMs": 5070.0999999996275,
+      "phase": "transfer"
+    },
+    {
+      "rafMs": 5084,
+      "submitStartMs": 5084.4000000003725,
+      "submitEndMs": 5088.799999998882,
+      "phase": "transfer"
+    },
+    {
+      "rafMs": 5102.2,
+      "submitStartMs": 5102.5999999996275,
+      "submitEndMs": 5107,
+      "phase": "transfer"
+    },
+    {
+      "rafMs": 5120.4,
+      "submitStartMs": 5120.799999998882,
+      "submitEndMs": 5124.9000000003725,
+      "phase": "transfer"
+    },
+    {
+      "rafMs": 5132.5,
+      "submitStartMs": 5134.4000000003725,
+      "submitEndMs": 5138.199999999255,
+      "phase": "transfer"
+    },
+    {
+      "rafMs": 5150.7,
+      "submitStartMs": 5151.299999998882,
+      "submitEndMs": 5155.299999998882,
+      "phase": "transfer"
+    },
+    {
+      "rafMs": 5169.3,
+      "submitStartMs": 5169.699999999255,
+      "submitEndMs": 5174.799999998882,
+      "phase": "transfer"
+    },
+    {
+      "rafMs": 5187,
+      "submitStartMs": 5187.4000000003725,
+      "submitEndMs": 5191.5999999996275,
+      "phase": "transfer"
+    },
+    {
+      "rafMs": 5199.2,
+      "submitStartMs": 5200.799999998882,
+      "submitEndMs": 5205.799999998882,
+      "phase": "transfer"
+    },
+    {
+      "rafMs": 5217.3,
+      "submitStartMs": 5217.699999999255,
+      "submitEndMs": 5221.5999999996275,
+      "phase": "transfer"
+    },
+    {
+      "rafMs": 5235.5,
+      "submitStartMs": 5235.799999998882,
+      "submitEndMs": 5240.299999998882,
+      "phase": "transfer"
+    },
+    {
+      "rafMs": 5247.7,
+      "submitStartMs": 5248.199999999255,
+      "submitEndMs": 5252.4000000003725,
+      "phase": "transfer"
+    },
+    {
+      "rafMs": 5266.2,
+      "submitStartMs": 5268.199999999255,
+      "submitEndMs": 5272.4000000003725,
+      "phase": "transfer"
+    },
+    {
+      "rafMs": 5284.1,
+      "submitStartMs": 5284.699999999255,
+      "submitEndMs": 5288.9000000003725,
+      "phase": "transfer"
+    },
+    {
+      "rafMs": 5302.4,
+      "submitStartMs": 5302.799999998882,
+      "submitEndMs": 5306.699999999255,
+      "phase": "transfer"
+    },
+    {
+      "rafMs": 5320.3,
+      "submitStartMs": 5320.5999999996275,
+      "submitEndMs": 5324.4000000003725,
+      "phase": "transfer"
+    },
+    {
+      "rafMs": 5332.4,
+      "submitStartMs": 5332.9000000003725,
+      "submitEndMs": 5336.5,
+      "phase": "transfer"
+    },
+    {
+      "rafMs": 5350.7,
+      "submitStartMs": 5351.299999998882,
+      "submitEndMs": 5354.9000000003725,
+      "phase": "transfer"
+    },
+    {
+      "rafMs": 5369.3,
+      "submitStartMs": 5369.9000000003725,
+      "submitEndMs": 5373.5,
+      "phase": "transfer"
+    },
+    {
+      "rafMs": 5386.9,
+      "submitStartMs": 5388.5999999996275,
+      "submitEndMs": 5392.799999998882,
+      "phase": "transfer"
+    },
+    {
+      "rafMs": 5399,
+      "submitStartMs": 5399.5,
+      "submitEndMs": 5403.699999999255,
+      "phase": "transfer"
+    },
+    {
+      "rafMs": 5417.3,
+      "submitStartMs": 5417.699999999255,
+      "submitEndMs": 5421.5999999996275,
+      "phase": "transfer"
+    },
+    {
+      "rafMs": 5435.3,
+      "submitStartMs": 5435.699999999255,
+      "submitEndMs": 5439.5,
+      "phase": "transfer"
+    },
+    {
+      "rafMs": 5453.6,
+      "submitStartMs": 5453.9000000003725,
+      "submitEndMs": 5458.199999999255,
+      "phase": "transfer"
+    },
+    {
+      "rafMs": 5465.6,
+      "submitStartMs": 5467.0999999996275,
+      "submitEndMs": 5470.9000000003725,
+      "phase": "transfer"
+    },
+    {
+      "rafMs": 5483.9,
+      "submitStartMs": 5484.299999998882,
+      "submitEndMs": 5488.4000000003725,
+      "phase": "transfer"
+    },
+    {
+      "rafMs": 5502.1,
+      "submitStartMs": 5502.5999999996275,
+      "submitEndMs": 5509.699999999255,
+      "phase": "galaxy"
+    },
+    {
+      "rafMs": 5520.3,
+      "submitStartMs": 5520.699999999255,
+      "submitEndMs": 5525.4000000003725,
+      "phase": "galaxy"
+    },
+    {
+      "rafMs": 5532.3,
+      "submitStartMs": 5532.799999998882,
+      "submitEndMs": 5537.199999999255,
+      "phase": "galaxy"
+    },
+    {
+      "rafMs": 5653.6,
+      "submitStartMs": 5660,
+      "submitEndMs": 5664.4000000003725,
+      "phase": "galaxy"
+    },
+    {
+      "rafMs": 5671.8,
+      "submitStartMs": 5672.4000000003725,
+      "submitEndMs": 5677,
+      "phase": "transfer"
+    },
+    {
+      "rafMs": 5689.9,
+      "submitStartMs": 5692.5,
+      "submitEndMs": 5696.4000000003725,
+      "phase": "transfer"
+    },
+    {
+      "rafMs": 5708.3,
+      "submitStartMs": 5708.699999999255,
+      "submitEndMs": 5712.199999999255,
+      "phase": "transfer"
+    },
+    {
+      "rafMs": 5720.3,
+      "submitStartMs": 5721.199999999255,
+      "submitEndMs": 5724.4000000003725,
+      "phase": "transfer"
+    },
+    {
+      "rafMs": 5738.3,
+      "submitStartMs": 5738.799999998882,
+      "submitEndMs": 5743.4000000003725,
+      "phase": "transfer"
+    },
+    {
+      "rafMs": 5756.5,
+      "submitStartMs": 5757.199999999255,
+      "submitEndMs": 5761.799999998882,
+      "phase": "transfer"
+    },
+    {
+      "rafMs": 5774.7,
+      "submitStartMs": 5775.299999998882,
+      "submitEndMs": 5780.0999999996275,
+      "phase": "transfer"
+    },
+    {
+      "rafMs": 5786.7,
+      "submitStartMs": 5787.299999998882,
+      "submitEndMs": 5791.199999999255,
+      "phase": "transfer"
+    },
+    {
+      "rafMs": 5804.9,
+      "submitStartMs": 5805.299999998882,
+      "submitEndMs": 5808.5999999996275,
+      "phase": "transfer"
+    },
+    {
+      "rafMs": 5823.1,
+      "submitStartMs": 5823.5,
+      "submitEndMs": 5826.799999998882,
+      "phase": "transfer"
+    },
+    {
+      "rafMs": 5841.3,
+      "submitStartMs": 5841.799999998882,
+      "submitEndMs": 5845.9000000003725,
+      "phase": "transfer"
+    },
+    {
+      "rafMs": 5853.5,
+      "submitStartMs": 5854.199999999255,
+      "submitEndMs": 5857.5999999996275,
+      "phase": "transfer"
+    },
+    {
+      "rafMs": 5871.8,
+      "submitStartMs": 5872.199999999255,
+      "submitEndMs": 5876.199999999255,
+      "phase": "transfer"
+    },
+    {
+      "rafMs": 5889.8,
+      "submitStartMs": 5890.4000000003725,
+      "submitEndMs": 5894.9000000003725,
+      "phase": "transfer"
+    },
+    {
+      "rafMs": 5908,
+      "submitStartMs": 5908.299999998882,
+      "submitEndMs": 5912.5,
+      "phase": "transfer"
+    },
+    {
+      "rafMs": 5920.2,
+      "submitStartMs": 5920.5999999996275,
+      "submitEndMs": 5924.5999999996275,
+      "phase": "transfer"
+    },
+    {
+      "rafMs": 5938.3,
+      "submitStartMs": 5939.0999999996275,
+      "submitEndMs": 5943.299999998882,
+      "phase": "transfer"
+    },
+    {
+      "rafMs": 5956.5,
+      "submitStartMs": 5957.0999999996275,
+      "submitEndMs": 5960.799999998882,
+      "phase": "transfer"
+    },
+    {
+      "rafMs": 5974.5,
+      "submitStartMs": 5976.199999999255,
+      "submitEndMs": 5981.0999999996275,
+      "phase": "transfer"
+    },
+    {
+      "rafMs": 5986.9,
+      "submitStartMs": 5987.199999999255,
+      "submitEndMs": 5990.9000000003725,
+      "phase": "transfer"
+    },
+    {
+      "rafMs": 6004.9,
+      "submitStartMs": 6005.4000000003725,
+      "submitEndMs": 6010.799999998882,
+      "phase": "transfer"
+    },
+    {
+      "rafMs": 6023.1,
+      "submitStartMs": 6023.699999999255,
+      "submitEndMs": 6027.5,
+      "phase": "transfer"
+    },
+    {
+      "rafMs": 6041.3,
+      "submitStartMs": 6041.9000000003725,
+      "submitEndMs": 6046.4000000003725,
+      "phase": "transfer"
+    },
+    {
+      "rafMs": 6053.6,
+      "submitStartMs": 6054,
+      "submitEndMs": 6059.699999999255,
+      "phase": "transfer"
+    },
+    {
+      "rafMs": 6071.6,
+      "submitStartMs": 6072,
+      "submitEndMs": 6076.199999999255,
+      "phase": "transfer"
+    },
+    {
+      "rafMs": 6089.8,
+      "submitStartMs": 6090.5,
+      "submitEndMs": 6095.0999999996275,
+      "phase": "transfer"
+    },
+    {
+      "rafMs": 6107.9,
+      "submitStartMs": 6108.299999998882,
+      "submitEndMs": 6112.4000000003725,
+      "phase": "transfer"
+    },
+    {
+      "rafMs": 6126.6,
+      "submitStartMs": 6127.0999999996275,
+      "submitEndMs": 6131,
+      "phase": "transfer"
+    },
+    {
+      "rafMs": 6138.2,
+      "submitStartMs": 6138.699999999255,
+      "submitEndMs": 6143.0999999996275,
+      "phase": "transfer"
+    },
+    {
+      "rafMs": 6156.5,
+      "submitStartMs": 6157.199999999255,
+      "submitEndMs": 6161.5,
+      "phase": "transfer"
+    },
+    {
+      "rafMs": 6174.6,
+      "submitStartMs": 6175,
+      "submitEndMs": 6179.699999999255,
+      "phase": "transfer"
+    },
+    {
+      "rafMs": 6186.7,
+      "submitStartMs": 6187.0999999996275,
+      "submitEndMs": 6191,
+      "phase": "transfer"
+    },
+    {
+      "rafMs": 6204.8,
+      "submitStartMs": 6206.4000000003725,
+      "submitEndMs": 6210.5999999996275,
+      "phase": "transfer"
+    },
+    {
+      "rafMs": 6223,
+      "submitStartMs": 6224.799999998882,
+      "submitEndMs": 6228.5,
+      "phase": "transfer"
+    },
+    {
+      "rafMs": 6241.2,
+      "submitStartMs": 6241.5999999996275,
+      "submitEndMs": 6245.199999999255,
+      "phase": "transfer"
+    },
+    {
+      "rafMs": 6259.3,
+      "submitStartMs": 6259.799999998882,
+      "submitEndMs": 6263.699999999255,
+      "phase": "transfer"
+    },
+    {
+      "rafMs": 6271.5,
+      "submitStartMs": 6271.9000000003725,
+      "submitEndMs": 6275.799999998882,
+      "phase": "transfer"
+    },
+    {
+      "rafMs": 6289.8,
+      "submitStartMs": 6290.0999999996275,
+      "submitEndMs": 6295.9000000003725,
+      "phase": "transfer"
+    },
+    {
+      "rafMs": 6308,
+      "submitStartMs": 6310.699999999255,
+      "submitEndMs": 6314.5999999996275,
+      "phase": "transfer"
+    },
+    {
+      "rafMs": 6326.2,
+      "submitStartMs": 6327,
+      "submitEndMs": 6331.0999999996275,
+      "phase": "transfer"
+    },
+    {
+      "rafMs": 6338.2,
+      "submitStartMs": 6339,
+      "submitEndMs": 6342.699999999255,
+      "phase": "transfer"
+    },
+    {
+      "rafMs": 6356.5,
+      "submitStartMs": 6358.299999998882,
+      "submitEndMs": 6362.0999999996275,
+      "phase": "transfer"
+    },
+    {
+      "rafMs": 6374.5,
+      "submitStartMs": 6376.199999999255,
+      "submitEndMs": 6380.5,
+      "phase": "transfer"
+    },
+    {
+      "rafMs": 6392.8,
+      "submitStartMs": 6393.4000000003725,
+      "submitEndMs": 6397.0999999996275,
+      "phase": "transfer"
+    },
+    {
+      "rafMs": 6404.8,
+      "submitStartMs": 6406.4000000003725,
+      "submitEndMs": 6411.299999998882,
+      "phase": "transfer"
+    },
+    {
+      "rafMs": 6423,
+      "submitStartMs": 6423.5,
+      "submitEndMs": 6429.5999999996275,
+      "phase": "transfer"
+    },
+    {
+      "rafMs": 6441.1,
+      "submitStartMs": 6442.5,
+      "submitEndMs": 6446.9000000003725,
+      "phase": "transfer"
+    },
+    {
+      "rafMs": 6459.4,
+      "submitStartMs": 6460,
+      "submitEndMs": 6464.199999999255,
+      "phase": "transfer"
+    },
+    {
+      "rafMs": 6471.9,
+      "submitStartMs": 6472.4000000003725,
+      "submitEndMs": 6476.9000000003725,
+      "phase": "transfer"
+    },
+    {
+      "rafMs": 6489.7,
+      "submitStartMs": 6490.199999999255,
+      "submitEndMs": 6494.4000000003725,
+      "phase": "transfer"
+    },
+    {
+      "rafMs": 6507.8,
+      "submitStartMs": 6510.4000000003725,
+      "submitEndMs": 6514.699999999255,
+      "phase": "transfer"
+    },
+    {
+      "rafMs": 6526,
+      "submitStartMs": 6526.699999999255,
+      "submitEndMs": 6530.5999999996275,
+      "phase": "transfer"
+    },
+    {
+      "rafMs": 6538.1,
+      "submitStartMs": 6538.799999998882,
+      "submitEndMs": 6543.4000000003725,
+      "phase": "transfer"
+    },
+    {
+      "rafMs": 6556.3,
+      "submitStartMs": 6558.299999998882,
+      "submitEndMs": 6562.299999998882,
+      "phase": "transfer"
+    },
+    {
+      "rafMs": 6574.4,
+      "submitStartMs": 6574.9000000003725,
+      "submitEndMs": 6578.699999999255,
+      "phase": "transfer"
+    },
+    {
+      "rafMs": 6586.7,
+      "submitStartMs": 6587.0999999996275,
+      "submitEndMs": 6590.699999999255,
+      "phase": "transfer"
+    },
+    {
+      "rafMs": 6604.8,
+      "submitStartMs": 6605.199999999255,
+      "submitEndMs": 6609.0999999996275,
+      "phase": "transfer"
+    },
+    {
+      "rafMs": 6622.9,
+      "submitStartMs": 6624.5,
+      "submitEndMs": 6630.0999999996275,
+      "phase": "transfer"
+    },
+    {
+      "rafMs": 6641.2,
+      "submitStartMs": 6641.5999999996275,
+      "submitEndMs": 6646.4000000003725,
+      "phase": "transfer"
+    },
+    {
+      "rafMs": 6659.3,
+      "submitStartMs": 6660.0999999996275,
+      "submitEndMs": 6663.9000000003725,
+      "phase": "transfer"
+    },
+    {
+      "rafMs": 6671.4,
+      "submitStartMs": 6671.699999999255,
+      "submitEndMs": 6675.4000000003725,
+      "phase": "transfer"
+    },
+    {
+      "rafMs": 6689.7,
+      "submitStartMs": 6690.0999999996275,
+      "submitEndMs": 6693.9000000003725,
+      "phase": "transfer"
+    },
+    {
+      "rafMs": 6707.9,
+      "submitStartMs": 6708.4000000003725,
+      "submitEndMs": 6712,
+      "phase": "transfer"
+    },
+    {
+      "rafMs": 6726.1,
+      "submitStartMs": 6726.799999998882,
+      "submitEndMs": 6730.4000000003725,
+      "phase": "transfer"
+    },
+    {
+      "rafMs": 6738.1,
+      "submitStartMs": 6738.5,
+      "submitEndMs": 6742.0999999996275,
+      "phase": "transfer"
+    },
+    {
+      "rafMs": 6756.3,
+      "submitStartMs": 6756.799999998882,
+      "submitEndMs": 6760.5,
+      "phase": "transfer"
+    },
+    {
+      "rafMs": 6774.4,
+      "submitStartMs": 6774.799999998882,
+      "submitEndMs": 6778.699999999255,
+      "phase": "transfer"
+    },
+    {
+      "rafMs": 6792.5,
+      "submitStartMs": 6793.0999999996275,
+      "submitEndMs": 6797,
+      "phase": "transfer"
+    },
+    {
+      "rafMs": 6804.9,
+      "submitStartMs": 6805.5,
+      "submitEndMs": 6809.9000000003725,
+      "phase": "transfer"
+    },
+    {
+      "rafMs": 6822.9,
+      "submitStartMs": 6823.4000000003725,
+      "submitEndMs": 6827.699999999255,
+      "phase": "transfer"
+    },
+    {
+      "rafMs": 6841.1,
+      "submitStartMs": 6841.4000000003725,
+      "submitEndMs": 6845.9000000003725,
+      "phase": "transfer"
+    },
+    {
+      "rafMs": 6859.3,
+      "submitStartMs": 6859.799999998882,
+      "submitEndMs": 6863.799999998882,
+      "phase": "transfer"
+    },
+    {
+      "rafMs": 6871.6,
+      "submitStartMs": 6872,
+      "submitEndMs": 6876.199999999255,
+      "phase": "transfer"
+    },
+    {
+      "rafMs": 6889.6,
+      "submitStartMs": 6889.9000000003725,
+      "submitEndMs": 6894.199999999255,
+      "phase": "transfer"
+    },
+    {
+      "rafMs": 6907.7,
+      "submitStartMs": 6910.299999998882,
+      "submitEndMs": 6914.5,
+      "phase": "transfer"
+    },
+    {
+      "rafMs": 6920.3,
+      "submitStartMs": 6921.199999999255,
+      "submitEndMs": 6925.5,
+      "phase": "transfer"
+    },
+    {
+      "rafMs": 6938.5,
+      "submitStartMs": 6938.799999998882,
+      "submitEndMs": 6951.9000000003725,
+      "phase": "universe"
+    },
+    {
+      "rafMs": 6956.2,
+      "submitStartMs": 6956.5999999996275,
+      "submitEndMs": 6957.4000000003725,
+      "phase": "universe"
+    },
+    {
+      "rafMs": 6974.3,
+      "submitStartMs": 6975.5,
+      "submitEndMs": 6976.0999999996275,
+      "phase": "universe"
+    },
+    {
+      "rafMs": 6992.6,
+      "submitStartMs": 6992.9000000003725,
+      "submitEndMs": 7011.0999999996275,
+      "phase": "transfer"
+    },
+    {
+      "rafMs": 7010.6,
+      "submitStartMs": 7011.5999999996275,
+      "submitEndMs": 7015.199999999255,
+      "phase": "transfer"
+    },
+    {
+      "rafMs": 7022.9,
+      "submitStartMs": 7023.5999999996275,
+      "submitEndMs": 7027.699999999255,
+      "phase": "transfer"
+    },
+    {
+      "rafMs": 7041.4,
+      "submitStartMs": 7041.799999998882,
+      "submitEndMs": 7047,
+      "phase": "transfer"
+    },
+    {
+      "rafMs": 7059.2,
+      "submitStartMs": 7059.5999999996275,
+      "submitEndMs": 7065.699999999255,
+      "phase": "transfer"
+    },
+    {
+      "rafMs": 7071.3,
+      "submitStartMs": 7071.5999999996275,
+      "submitEndMs": 7076.0999999996275,
+      "phase": "transfer"
+    },
+    {
+      "rafMs": 7089.4,
+      "submitStartMs": 7089.799999998882,
+      "submitEndMs": 7093.5,
+      "phase": "transfer"
+    },
+    {
+      "rafMs": 7107.7,
+      "submitStartMs": 7108.199999999255,
+      "submitEndMs": 7112.199999999255,
+      "phase": "transfer"
+    },
+    {
+      "rafMs": 7125.7,
+      "submitStartMs": 7127.0999999996275,
+      "submitEndMs": 7131.4000000003725,
+      "phase": "transfer"
+    },
+    {
+      "rafMs": 7137.9,
+      "submitStartMs": 7138.299999998882,
+      "submitEndMs": 7142.299999998882,
+      "phase": "transfer"
+    },
+    {
+      "rafMs": 7156.1,
+      "submitStartMs": 7158,
+      "submitEndMs": 7162.5,
+      "phase": "transfer"
+    },
+    {
+      "rafMs": 7174.3,
+      "submitStartMs": 7176.699999999255,
+      "submitEndMs": 7181.4000000003725,
+      "phase": "transfer"
+    },
+    {
+      "rafMs": 7192.5,
+      "submitStartMs": 7193,
+      "submitEndMs": 7196.799999998882,
+      "phase": "transfer"
+    },
+    {
+      "rafMs": 7204.6,
+      "submitStartMs": 7206,
+      "submitEndMs": 7209.9000000003725,
+      "phase": "transfer"
+    },
+    {
+      "rafMs": 7222.7,
+      "submitStartMs": 7223.0999999996275,
+      "submitEndMs": 7227.4000000003725,
+      "phase": "transfer"
+    },
+    {
+      "rafMs": 7240.9,
+      "submitStartMs": 7241.299999998882,
+      "submitEndMs": 7246,
+      "phase": "transfer"
+    },
+    {
+      "rafMs": 7259.1,
+      "submitStartMs": 7259.5999999996275,
+      "submitEndMs": 7263.5,
+      "phase": "transfer"
+    },
+    {
+      "rafMs": 7271.3,
+      "submitStartMs": 7271.699999999255,
+      "submitEndMs": 7275.799999998882,
+      "phase": "transfer"
+    },
+    {
+      "rafMs": 7289.4,
+      "submitStartMs": 7289.699999999255,
+      "submitEndMs": 7293.799999998882,
+      "phase": "transfer"
+    },
+    {
+      "rafMs": 7307.6,
+      "submitStartMs": 7308.0999999996275,
+      "submitEndMs": 7312.199999999255,
+      "phase": "transfer"
+    },
+    {
+      "rafMs": 7325.8,
+      "submitStartMs": 7326.5,
+      "submitEndMs": 7331.4000000003725,
+      "phase": "transfer"
+    },
+    {
+      "rafMs": 7338.1,
+      "submitStartMs": 7339,
+      "submitEndMs": 7342.9000000003725,
+      "phase": "transfer"
+    },
+    {
+      "rafMs": 7356.1,
+      "submitStartMs": 7356.5,
+      "submitEndMs": 7363,
+      "phase": "transfer"
+    },
+    {
+      "rafMs": 7374.2,
+      "submitStartMs": 7374.799999998882,
+      "submitEndMs": 7379.199999999255,
+      "phase": "transfer"
+    },
+    {
+      "rafMs": 7392.3,
+      "submitStartMs": 7394.299999998882,
+      "submitEndMs": 7398.199999999255,
+      "phase": "transfer"
+    },
+    {
+      "rafMs": 7405.1,
+      "submitStartMs": 7405.5999999996275,
+      "submitEndMs": 7409.699999999255,
+      "phase": "transfer"
+    },
+    {
+      "rafMs": 7422.7,
+      "submitStartMs": 7424.699999999255,
+      "submitEndMs": 7429.4000000003725,
+      "phase": "transfer"
+    },
+    {
+      "rafMs": 7440.8,
+      "submitStartMs": 7442.4000000003725,
+      "submitEndMs": 7446.199999999255,
+      "phase": "transfer"
+    },
+    {
+      "rafMs": 7459,
+      "submitStartMs": 7459.5,
+      "submitEndMs": 7463.9000000003725,
+      "phase": "transfer"
+    },
+    {
+      "rafMs": 7471.2,
+      "submitStartMs": 7471.5999999996275,
+      "submitEndMs": 7476.199999999255,
+      "phase": "transfer"
+    },
+    {
+      "rafMs": 7489.3,
+      "submitStartMs": 7489.799999998882,
+      "submitEndMs": 7494.5,
+      "phase": "transfer"
+    },
+    {
+      "rafMs": 7507.5,
+      "submitStartMs": 7507.799999998882,
+      "submitEndMs": 7512,
+      "phase": "transfer"
+    },
+    {
+      "rafMs": 7525.7,
+      "submitStartMs": 7526.199999999255,
+      "submitEndMs": 7530,
+      "phase": "transfer"
+    },
+    {
+      "rafMs": 7537.9,
+      "submitStartMs": 7538.4000000003725,
+      "submitEndMs": 7542.799999998882,
+      "phase": "transfer"
+    },
+    {
+      "rafMs": 7556.1,
+      "submitStartMs": 7556.5999999996275,
+      "submitEndMs": 7560.5999999996275,
+      "phase": "transfer"
+    },
+    {
+      "rafMs": 7574.1,
+      "submitStartMs": 7576.199999999255,
+      "submitEndMs": 7580.5,
+      "phase": "transfer"
+    },
+    {
+      "rafMs": 7592.3,
+      "submitStartMs": 7593.199999999255,
+      "submitEndMs": 7597.299999998882,
+      "phase": "transfer"
+    },
+    {
+      "rafMs": 7604.5,
+      "submitStartMs": 7604.799999998882,
+      "submitEndMs": 7608.5,
+      "phase": "transfer"
+    },
+    {
+      "rafMs": 7622.7,
+      "submitStartMs": 7623.0999999996275,
+      "submitEndMs": 7627.699999999255,
+      "phase": "transfer"
+    },
+    {
+      "rafMs": 7640.8,
+      "submitStartMs": 7642.199999999255,
+      "submitEndMs": 7646.299999998882,
+      "phase": "transfer"
+    },
+    {
+      "rafMs": 7659.1,
+      "submitStartMs": 7659.5,
+      "submitEndMs": 7663.5999999996275,
+      "phase": "transfer"
+    },
+    {
+      "rafMs": 7671.1,
+      "submitStartMs": 7671.5,
+      "submitEndMs": 7675.0999999996275,
+      "phase": "transfer"
+    },
+    {
+      "rafMs": 7689.3,
+      "submitStartMs": 7689.699999999255,
+      "submitEndMs": 7694.0999999996275,
+      "phase": "transfer"
+    },
+    {
+      "rafMs": 7707.4,
+      "submitStartMs": 7707.9000000003725,
+      "submitEndMs": 7712,
+      "phase": "transfer"
+    },
+    {
+      "rafMs": 7725.6,
+      "submitStartMs": 7726.699999999255,
+      "submitEndMs": 7731.4000000003725,
+      "phase": "transfer"
+    },
+    {
+      "rafMs": 7737.9,
+      "submitStartMs": 7738.4000000003725,
+      "submitEndMs": 7742.5,
+      "phase": "transfer"
+    },
+    {
+      "rafMs": 7755.9,
+      "submitStartMs": 7756.299999998882,
+      "submitEndMs": 7760.299999998882,
+      "phase": "transfer"
+    },
+    {
+      "rafMs": 7774.1,
+      "submitStartMs": 7774.5999999996275,
+      "submitEndMs": 7779.699999999255,
+      "phase": "transfer"
+    },
+    {
+      "rafMs": 7792.3,
+      "submitStartMs": 7792.799999998882,
+      "submitEndMs": 7798.0999999996275,
+      "phase": "transfer"
+    },
+    {
+      "rafMs": 7804.4,
+      "submitStartMs": 7804.9000000003725,
+      "submitEndMs": 7809.4000000003725,
+      "phase": "transfer"
+    },
+    {
+      "rafMs": 7822.5,
+      "submitStartMs": 7823,
+      "submitEndMs": 7827.199999999255,
+      "phase": "transfer"
+    },
+    {
+      "rafMs": 7840.8,
+      "submitStartMs": 7841.299999998882,
+      "submitEndMs": 7846.0999999996275,
+      "phase": "transfer"
+    },
+    {
+      "rafMs": 7859,
+      "submitStartMs": 7859.5,
+      "submitEndMs": 7863.9000000003725,
+      "phase": "transfer"
+    },
+    {
+      "rafMs": 7872,
+      "submitStartMs": 7872.9000000003725,
+      "submitEndMs": 7877.9000000003725,
+      "phase": "transfer"
+    },
+    {
+      "rafMs": 7889.3,
+      "submitStartMs": 7890.799999998882,
+      "submitEndMs": 7894.5999999996275,
+      "phase": "transfer"
+    },
+    {
+      "rafMs": 7907.5,
+      "submitStartMs": 7909.199999999255,
+      "submitEndMs": 7913.199999999255,
+      "phase": "transfer"
+    },
+    {
+      "rafMs": 7925.6,
+      "submitStartMs": 7927.199999999255,
+      "submitEndMs": 7930.9000000003725,
+      "phase": "transfer"
+    },
+    {
+      "rafMs": 7937.7,
+      "submitStartMs": 7938.0999999996275,
+      "submitEndMs": 7942,
+      "phase": "transfer"
+    },
+    {
+      "rafMs": 7955.9,
+      "submitStartMs": 7958,
+      "submitEndMs": 7962.4000000003725,
+      "phase": "transfer"
+    },
+    {
+      "rafMs": 7974.1,
+      "submitStartMs": 7974.799999998882,
+      "submitEndMs": 7979.199999999255,
+      "phase": "transfer"
+    },
+    {
+      "rafMs": 7992.3,
+      "submitStartMs": 7992.9000000003725,
+      "submitEndMs": 7996.5999999996275,
+      "phase": "transfer"
+    },
+    {
+      "rafMs": 8004.4,
+      "submitStartMs": 8004.699999999255,
+      "submitEndMs": 8008.299999998882,
+      "phase": "transfer"
+    },
+    {
+      "rafMs": 8022.5,
+      "submitStartMs": 8022.9000000003725,
+      "submitEndMs": 8026.199999999255,
+      "phase": "transfer"
+    },
+    {
+      "rafMs": 8040.8,
+      "submitStartMs": 8041.199999999255,
+      "submitEndMs": 8045.0999999996275,
+      "phase": "transfer"
+    },
+    {
+      "rafMs": 8058.9,
+      "submitStartMs": 8059.299999998882,
+      "submitEndMs": 8063,
+      "phase": "transfer"
+    },
+    {
+      "rafMs": 8071,
+      "submitStartMs": 8071.4000000003725,
+      "submitEndMs": 8075.299999998882,
+      "phase": "transfer"
+    },
+    {
+      "rafMs": 8089.2,
+      "submitStartMs": 8089.5999999996275,
+      "submitEndMs": 8093.199999999255,
+      "phase": "transfer"
+    },
+    {
+      "rafMs": 8107.3,
+      "submitStartMs": 8108,
+      "submitEndMs": 8111.699999999255,
+      "phase": "transfer"
+    },
+    {
+      "rafMs": 8125.6,
+      "submitStartMs": 8126,
+      "submitEndMs": 8129.9000000003725,
+      "phase": "transfer"
+    },
+    {
+      "rafMs": 8137.7,
+      "submitStartMs": 8138,
+      "submitEndMs": 8141.699999999255,
+      "phase": "transfer"
+    },
+    {
+      "rafMs": 8155.9,
+      "submitStartMs": 8156.299999998882,
+      "submitEndMs": 8161.0999999996275,
+      "phase": "transfer"
+    },
+    {
+      "rafMs": 8174.1,
+      "submitStartMs": 8174.799999998882,
+      "submitEndMs": 8178.199999999255,
+      "phase": "transfer"
+    },
+    {
+      "rafMs": 8192.2,
+      "submitStartMs": 8192.799999998882,
+      "submitEndMs": 8197.299999998882,
+      "phase": "transfer"
+    },
+    {
+      "rafMs": 8204.3,
+      "submitStartMs": 8204.699999999255,
+      "submitEndMs": 8208.799999998882,
+      "phase": "transfer"
+    },
+    {
+      "rafMs": 8222.5,
+      "submitStartMs": 8224,
+      "submitEndMs": 8227.900000000373,
+      "phase": "transfer"
+    },
+    {
+      "rafMs": 8241.5,
+      "submitStartMs": 8242.099999999627,
+      "submitEndMs": 8246.099999999627,
+      "phase": "transfer"
+    },
+    {
+      "rafMs": 8258.8,
+      "submitStartMs": 8259.900000000373,
+      "submitEndMs": 8263.900000000373,
+      "phase": "galaxy"
+    },
+    {
+      "rafMs": 8271.1,
+      "submitStartMs": 8271.400000000373,
+      "submitEndMs": 8274.799999998882,
+      "phase": "galaxy"
+    },
+    {
+      "rafMs": 8289.1,
+      "submitStartMs": 8289.5,
+      "submitEndMs": 8293.199999999255,
+      "phase": "galaxy"
+    }
+  ],
+  "windows": [
+    {
+      "id": 1,
+      "phase": "cold-transfers",
+      "startMs": 4175,
+      "endMs": 5532.4000000003725,
+      "startFrameIndex": 0,
+      "endFrameIndex": 76
+    },
+    {
+      "id": 3,
+      "phase": "cold-return",
+      "startMs": 5532.4000000003725,
+      "endMs": 6974.4000000003725,
+      "startFrameIndex": 76,
+      "endFrameIndex": 156
+    },
+    {
+      "id": 5,
+      "phase": "warm-enter",
+      "startMs": 6974.4000000003725,
+      "endMs": 8295.400000000373,
+      "startFrameIndex": 156,
+      "endFrameIndex": 236
+    }
+  ],
+  "interactions": [
+    {
+      "id": 2,
+      "kind": "enter-galaxy",
+      "receivedAtMs": 4216.5,
+      "eventAtMs": 4214.699999999255,
+      "trusted": true,
+      "status": "complete",
+      "marks": {
+        "input": 4216.5,
+        "first-submit": 4248.0999999996275,
+        "destination-submit": 5509.799999998882,
+        "complete": 5509.799999998882
+      }
+    },
+    {
+      "id": 4,
+      "kind": "return-universe",
+      "receivedAtMs": 5667.0999999996275,
+      "eventAtMs": 5666.4000000003725,
+      "trusted": true,
+      "status": "complete",
+      "marks": {
+        "input": 5667.0999999996275,
+        "first-submit": 5677,
+        "destination-submit": 6951.9000000003725,
+        "complete": 6951.9000000003725
+      }
+    },
+    {
+      "id": 6,
+      "kind": "enter-galaxy",
+      "receivedAtMs": 6982.199999999255,
+      "eventAtMs": 6981.799999998882,
+      "trusted": true,
+      "status": "complete",
+      "marks": {
+        "input": 6982.199999999255,
+        "first-submit": 7011.0999999996275,
+        "destination-submit": 8263.900000000373,
+        "complete": 8263.900000000373
+      }
+    }
+  ],
+  "longTasks": [],
+  "counts": [
+    {
+      "atMs": 4175,
+      "phase": "cold-transfers",
+      "logicalKnowledge": 100000,
+      "recipeCount": 100,
+      "assembledBuildings": 0,
+      "aggregatedBuildings": 0,
+      "aggregateProxies": 0,
+      "queuedBuilds": 0,
+      "drawCalls": 57,
+      "triangles": 106279,
+      "textures": 61,
+      "geometries": 1061,
+      "indexRecords": 100000
+    },
+    {
+      "atMs": 5532.5,
+      "phase": "cold-return",
+      "logicalKnowledge": 100000,
+      "recipeCount": 100,
+      "assembledBuildings": 0,
+      "aggregatedBuildings": 0,
+      "aggregateProxies": 0,
+      "queuedBuilds": 0,
+      "drawCalls": 762,
+      "triangles": 715538,
+      "textures": 61,
+      "geometries": 1061,
+      "indexRecords": 100000
+    },
+    {
+      "atMs": 6974.4000000003725,
+      "phase": "warm-enter",
+      "logicalKnowledge": 100000,
+      "recipeCount": 100,
+      "assembledBuildings": 0,
+      "aggregatedBuildings": 0,
+      "aggregateProxies": 0,
+      "queuedBuilds": 0,
+      "drawCalls": 57,
+      "triangles": 106279,
+      "textures": 61,
+      "geometries": 1061,
+      "indexRecords": 100000
+    },
+    {
+      "atMs": 8295.400000000373,
+      "phase": "warm-enter",
+      "logicalKnowledge": 100000,
+      "recipeCount": 100,
+      "assembledBuildings": 0,
+      "aggregatedBuildings": 0,
+      "aggregateProxies": 0,
+      "queuedBuilds": 0,
+      "drawCalls": 762,
+      "triangles": 715538,
+      "textures": 61,
+      "geometries": 1061,
+      "indexRecords": 100000
+    }
+  ],
+  "checkpoints": [],
+  "visibility": [
+    {
+      "atMs": 4174.9000000003725,
+      "hidden": false
+    }
+  ],
+  "longTaskObserver": "observed",
+  "invalidReasons": [],
+  "sampleIntegrityOk": true,
+  "summary": {
+    "frames": {
+      "frameCount": 236,
+      "intervalCount": 235,
+      "elapsedMs": 4083.7000000000007,
+      "p50Ms": 18.100000000000364,
+      "p95Ms": 18.300000000000182,
+      "p99Ms": 24.100000000000364,
+      "maxMs": 121.30000000000018,
+      "meanSubmittedFps": 57.545853025442604,
+      "fullSeconds": 4,
+      "perFullSecond": [
+        56,
+        54,
+        60,
+        60
+      ],
+      "minimumFullSecondFps": 54,
+      "over16_7": 178,
+      "over33_4": 2,
+      "over50": 2,
+      "fractionOver33_4": 0.00851063829787234,
+      "cpuSubmit": {
+        "count": 236,
+        "p50Ms": 4.199999999254942,
+        "p95Ms": 5.599999999627471,
+        "p99Ms": 13.100000001490116,
+        "maxMs": 23.699999999254942
+      }
+    },
+    "windows": [
+      {
+        "id": 1,
+        "phase": "cold-transfers",
+        "firstFrameIndex": 0,
+        "endFrameIndex": 76,
+        "complete": true,
+        "frames": {
+          "frameCount": 76,
+          "intervalCount": 75,
+          "elapsedMs": 1314.9000000000005,
+          "p50Ms": 18.100000000000364,
+          "p95Ms": 18.600000000000364,
+          "p99Ms": 66.80000000000018,
+          "maxMs": 66.80000000000018,
+          "meanSubmittedFps": 57.03855806525209,
+          "fullSeconds": 1,
+          "perFullSecond": [
+            56
+          ],
+          "minimumFullSecondFps": 56,
+          "over16_7": 58,
+          "over33_4": 1,
+          "over50": 1,
+          "fractionOver33_4": 0.013333333333333334,
+          "cpuSubmit": {
+            "count": 76,
+            "p50Ms": 4.300000000745058,
+            "p95Ms": 6.200000001117587,
+            "p99Ms": 23.699999999254942,
+            "maxMs": 23.699999999254942
+          }
+        },
+        "intersectingLongTasks": 0
+      },
+      {
+        "id": 3,
+        "phase": "cold-return",
+        "firstFrameIndex": 76,
+        "endFrameIndex": 156,
+        "complete": true,
+        "frames": {
+          "frameCount": 80,
+          "intervalCount": 79,
+          "elapsedMs": 1423.8999999999996,
+          "p50Ms": 18.100000000000364,
+          "p95Ms": 18.300000000000182,
+          "p99Ms": 121.30000000000018,
+          "maxMs": 121.30000000000018,
+          "meanSubmittedFps": 55.48142425732146,
+          "fullSeconds": 1,
+          "perFullSecond": [
+            53
+          ],
+          "minimumFullSecondFps": 53,
+          "over16_7": 60,
+          "over33_4": 1,
+          "over50": 1,
+          "fractionOver33_4": 0.012658227848101266,
+          "cpuSubmit": {
+            "count": 80,
+            "p50Ms": 4.100000001490116,
+            "p95Ms": 5.599999999627471,
+            "p99Ms": 13.100000001490116,
+            "maxMs": 13.100000001490116
+          }
+        },
+        "intersectingLongTasks": 0
+      },
+      {
+        "id": 5,
+        "phase": "warm-enter",
+        "firstFrameIndex": 156,
+        "endFrameIndex": 236,
+        "complete": true,
+        "frames": {
+          "frameCount": 80,
+          "intervalCount": 79,
+          "elapsedMs": 1314.8000000000002,
+          "p50Ms": 18.100000000000364,
+          "p95Ms": 18.300000000000182,
+          "p99Ms": 19,
+          "maxMs": 19,
+          "meanSubmittedFps": 60.08518405841192,
+          "fullSeconds": 1,
+          "perFullSecond": [
+            60
+          ],
+          "minimumFullSecondFps": 60,
+          "over16_7": 59,
+          "over33_4": 0,
+          "over50": 0,
+          "fractionOver33_4": 0,
+          "cpuSubmit": {
+            "count": 80,
+            "p50Ms": 4.099999999627471,
+            "p95Ms": 5.200000001117587,
+            "p99Ms": 18.199999999254942,
+            "maxMs": 18.199999999254942
+          }
+        },
+        "intersectingLongTasks": 0
+      }
+    ],
+    "longTasks": {
+      "status": "observed",
+      "count": 0,
+      "p50Ms": null,
+      "p95Ms": null,
+      "p99Ms": null,
+      "maxMs": null
+    },
+    "interactions": [
+      {
+        "id": 2,
+        "kind": "enter-galaxy",
+        "status": "complete",
+        "trusted": true,
+        "eventToHandlerMs": 1.800000000745058,
+        "inputToDomReadyMs": null,
+        "inputToFirstSubmitMs": 33.40000000037253,
+        "inputToDestinationSubmitMs": 1295.0999999996275,
+        "inputToCompleteMs": 1295.0999999996275
+      },
+      {
+        "id": 4,
+        "kind": "return-universe",
+        "status": "complete",
+        "trusted": true,
+        "eventToHandlerMs": 0.6999999992549419,
+        "inputToDomReadyMs": null,
+        "inputToFirstSubmitMs": 10.599999999627471,
+        "inputToDestinationSubmitMs": 1285.5,
+        "inputToCompleteMs": 1285.5
+      },
+      {
+        "id": 6,
+        "kind": "enter-galaxy",
+        "status": "complete",
+        "trusted": true,
+        "eventToHandlerMs": 0.40000000037252903,
+        "inputToDomReadyMs": null,
+        "inputToFirstSubmitMs": 29.300000000745058,
+        "inputToDestinationSubmitMs": 1282.1000000014901,
+        "inputToCompleteMs": 1282.1000000014901
+      }
+    ],
+    "interactionGroups": {
+      "enter-galaxy": {
+        "completedTrusted": 2,
+        "untrusted": 0,
+        "cancelled": 0,
+        "incomplete": 0,
+        "eventToHandlerMs": {
+          "count": 2,
+          "p50Ms": 0.40000000037252903,
+          "p95Ms": 1.800000000745058,
+          "p99Ms": 1.800000000745058,
+          "maxMs": 1.800000000745058
+        },
+        "inputToDomReadyMs": {
+          "count": 0,
+          "p50Ms": null,
+          "p95Ms": null,
+          "p99Ms": null,
+          "maxMs": null
+        },
+        "inputToFirstSubmitMs": {
+          "count": 2,
+          "p50Ms": 29.300000000745058,
+          "p95Ms": 33.40000000037253,
+          "p99Ms": 33.40000000037253,
+          "maxMs": 33.40000000037253
+        },
+        "inputToDestinationSubmitMs": {
+          "count": 2,
+          "p50Ms": 1282.1000000014901,
+          "p95Ms": 1295.0999999996275,
+          "p99Ms": 1295.0999999996275,
+          "maxMs": 1295.0999999996275
+        },
+        "inputToCompleteMs": {
+          "count": 2,
+          "p50Ms": 1282.1000000014901,
+          "p95Ms": 1295.0999999996275,
+          "p99Ms": 1295.0999999996275,
+          "maxMs": 1295.0999999996275
+        }
+      },
+      "return-universe": {
+        "completedTrusted": 1,
+        "untrusted": 0,
+        "cancelled": 0,
+        "incomplete": 0,
+        "eventToHandlerMs": {
+          "count": 1,
+          "p50Ms": 0.6999999992549419,
+          "p95Ms": 0.6999999992549419,
+          "p99Ms": 0.6999999992549419,
+          "maxMs": 0.6999999992549419
+        },
+        "inputToDomReadyMs": {
+          "count": 0,
+          "p50Ms": null,
+          "p95Ms": null,
+          "p99Ms": null,
+          "maxMs": null
+        },
+        "inputToFirstSubmitMs": {
+          "count": 1,
+          "p50Ms": 10.599999999627471,
+          "p95Ms": 10.599999999627471,
+          "p99Ms": 10.599999999627471,
+          "maxMs": 10.599999999627471
+        },
+        "inputToDestinationSubmitMs": {
+          "count": 1,
+          "p50Ms": 1285.5,
+          "p95Ms": 1285.5,
+          "p99Ms": 1285.5,
+          "maxMs": 1285.5
+        },
+        "inputToCompleteMs": {
+          "count": 1,
+          "p50Ms": 1285.5,
+          "p95Ms": 1285.5,
+          "p99Ms": 1285.5,
+          "maxMs": 1285.5
+        }
+      }
+    }
+  }
+}
