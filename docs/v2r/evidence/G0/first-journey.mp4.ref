@@ -1,0 +1,11 @@
+<!-- G0 已存在的连续操作录像归档；不以引用伪造新实测 -->
+原始静音录像版本（完整实际连续画面，已在远端 865fa6af）：../A2/runtime/results/walk/continuous.webp
+原始 SHA256: b5aa3e1731c3018c5402d400bce039cd38b4c4f9c4c739476ad2cb4234458f09
+原始编码帧 289；完整时长 53.648s。
+实际生成并解码抽验的 MP4：E:/codex/Knowverse/g0-evidence-20261224/first-journey.mp4
+SHA256: e73116a4fbe9adf5fa61e374ba3149e14c098f60bf6ea168fd7db976245feba1
+7,426,842 bytes；682x426；20 fps；1073帧；53.65s；静音。仅格式转换。
+本地备份 WebM：E:/codex/Knowverse/g0-evidence-20261224/first-journey.webm
+SHA256: 30eb5a18c7f04734c8345f7b4fdb8149745f8b2db513ad7d6cb9db9f9c9889a5
+8,020,070 bytes；12.5 fps；671帧；53.68s；静音。
+在可用机器上运行 python -B docs/v2r/evidence/G0/transcode.py <新的输出路径.mp4> 可从已同步的原始录像重建兼容版本；编码器不同可能产生不同文件字节，原始画面仍以源录像为准。
