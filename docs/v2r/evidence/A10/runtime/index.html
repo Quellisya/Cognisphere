@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark"><meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:,"><link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../relations/relations.css"><link rel="stylesheet" href="../panels/panels.css">
+<title>知穹 · 双向探索工作台</title></head>
+<body>
+<main aria-label="知穹三维探索">
+<div id="viewport" class="viewport"><canvas id="stage" width="2560" height="1600" tabindex="0" aria-label="可操控的实时三维视图"></canvas>
+<div id="labels" class="labels"></div><div id="relation-labels"></div><div id="crosshair" hidden aria-hidden="true"></div></div>
+<div class="chrome" aria-label="探索控件"><header class="bar">
+<div class="title"><span class="title-mark" aria-hidden="true">✧</span><div><strong>知穹</strong><span>认知宇宙 · 独立样板</span></div></div>
+<nav id="breadcrumb" aria-label="实际访问路径"></nav>
+<div class="actions"><button type="button" id="back" disabled>返回上层</button><span id="backend-label">检测硬件</span></div>
+</header>
+<div id="state-chip" aria-live="polite">载入本地三维素材…</div>
+<div id="fault" hidden aria-live="assertive"></div>
+<div id="notice" class="notice" aria-live="polite"></div>
+<section id="planet-controls" hidden aria-label="飞行操作">
+<div id="telemetry"></div>
+<label for="speed">油门 <select id="speed"><option value=".72">近航</option><option value=".4">精细</option><option value="1">巡航</option><option value="2.2">快速</option></select></label>
+<button type="button" id="pause" aria-pressed="false">冻结镜头</button>
+<span class="touchset"><button data-drive="forward" aria-label="向前">↑</button><button data-drive="strafe-" aria-label="左移">←</button><button data-drive="strafe" aria-label="右移">→</button><button data-drive="rise-" aria-label="降高">降</button><button data-drive="rise" aria-label="升高">升</button></span>
+</section>
+<footer><span id="hint">拖动平移 · 滚轮缩放 · 选择天体深入</span><span>隔离合成数据 · 不访问个人知识库</span></footer>
+</div>
+<section id="layers" hidden aria-label="显示层与备考"><div id="relation-controls"></div></section>
+<aside id="data-panel" aria-label="知识详情"></aside>
+</main><script type="module" src="main.mjs"></script></body></html>

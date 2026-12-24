@@ -1,0 +1,66 @@
+/* Original A10 route overlays; noninteractive labels and grayscale-readable legend. */
+.a10-relation-label-layer {
+  position: absolute;
+  top: 0; right: 0; bottom: 0; left: 0;
+  z-index: 2;
+  pointer-events: none;
+  overflow: hidden;
+  color: #f5f8ff;
+}
+.a10-relation-label {
+  --a10-line: #d8e4ff;
+  position: absolute;
+  transform: translate(-50%, -100%);
+  white-space: nowrap;
+  max-width: min(32vw, 20rem);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  box-sizing: border-box;
+  padding: .13rem .35rem;
+  border: 1px solid var(--a10-line);
+  border-radius: .25rem;
+  color: var(--a10-line);
+  font-size: .72rem;
+  font-weight: 650;
+  line-height: 1.4;
+  letter-spacing: .01em;
+  background: #081220ed;
+  box-shadow: 0 1px 4px #0308129c;
+}
+.a10-relation-label[hidden] { display: none !important; }
+.a10-relation-label-formal { --a10-line: #efd084; border-top: 3px double var(--a10-line); }
+.a10-relation-label-jump { --a10-line: #b1c5fb; border-style: dashed; }
+.a10-relation-label-study { --a10-line: #ddf9e9; border-left-width: 3px; font-variant-numeric: tabular-nums; }
+.a10-relation-label-review { --a10-line: #eac597; border-style: dotted; }
+.a10-relation-label-candidate { --a10-line: #cbc1d9; border-style: dotted; }
+
+.a10-relation-controls {
+  display: grid;
+  gap: .35rem;
+  margin: 0;
+  padding: .55rem .65rem .5rem;
+  min-width: 0;
+  color: #e8eefb;
+  background: #121e32e8;
+  border: 1px solid #657087;
+  border-radius: .55rem;
+  font-size: .78rem;
+}
+.a10-relation-controls legend { padding: 0 .3rem; font-weight: 650; }
+.a10-relation-controls label { display: flex; align-items: center; gap: .35rem; cursor: pointer; }
+.a10-relation-controls button {
+  background: #26374f;
+  color: #fff;
+  border: 1px solid #7083a5;
+  border-radius: .29rem;
+  padding: .35rem .55rem;
+  text-align: left;
+  cursor: pointer;
+}
+.a10-relation-controls button[hidden] { display: none; }
+.a10-relation-controls p { margin: 0; line-height: 1.45; color: #cad3e4; }
+.a10-line-swatch { display: inline-block; width: 2.6em; text-align: right; border-bottom: 3px solid; }
+.a10-line-swatch-formal { color: #efd084; border-bottom-style: double; }
+.a10-line-swatch-jump { color: #b1c5fb; border-bottom-style: dashed; }
+.a10-line-swatch-study { color: #ddf9e9; border-bottom-style: solid; font-variant-numeric: tabular-nums; }
+.a10-relation-label-gray, .a10-color-neutral-view { filter: grayscale(1); }

@@ -1,0 +1,13 @@
+import {readFileSync} from 'node:fs';
+import {resolve} from 'node:path';
+import {fileURLToPath} from 'node:url';
+import {verifyFlightTrace,verifyFlightPair} from '../navigation/navigation.mjs';
+const root=process.argv[2]?resolve(process.argv[2]):fileURLToPath(new URL('./results/',import.meta.url));
+const records=Object.fromEntries(['east','west'].map(k=>[k,JSON.parse(readFileSync(resolve(root,k,'capture.json'),'utf8'))]));
+const read=(k,seq)=>records[k].trace.slice(0,records[k].checks.descent.traceCount).filter(x=>x.entryId===records[k].checks.descent.flightEntry&&x.transitionSerial===0);
+const a=read('east'),b=read('west'),pair=verifyFlightPair(a,b,{requireCloud:true,minSeparationM:35});
+const flown=records.east.trace.filter(x=>x.entryId===records.east.checks.descent.flightEntry&&x.transitionSerial===0);
+const last=flown.at(-1);
+if(!last||last.coordinate[1]<22500||last.mode!=='manual'||!flown.some(x=>x.coordinate[1]<100))throw Error('No actual climb to orbit');
+const full=verifyFlightTrace(flown,{requireDescent:true,requireCloud:true});
+console.log(JSON.stringify({pair,roundTrip:full,returnedAltitudeM:last.coordinate[1]},null,2));

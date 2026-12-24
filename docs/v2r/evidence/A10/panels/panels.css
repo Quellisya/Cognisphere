@@ -1,0 +1,105 @@
+/* Scoped to A10 knowledge UI. The canvas remains interactive outside the panel. */
+.a10-panels {
+  --panel-fg:#f1f7ff; --panel-muted:#b9c9d9; --panel-surface:#0b1c2bed;
+  --panel-border:#8cabbf5e; --panel-bright:#adf1df; --panel-tint:#173042;
+  position:fixed; z-index:30; inset-block-start:clamp(.65rem,2.5dvh,1.5rem); inset-inline-end:clamp(.65rem,2vw,1.5rem);
+  width:min(22rem,calc(100vw - 2rem)); max-height:calc(100dvh - 3rem);
+  margin:0; padding:0; background:none; border:0; border-radius:0; box-shadow:none;
+  font-family:system-ui,"Microsoft YaHei",sans-serif; color:var(--panel-fg);
+  font-size:.875rem; line-height:1.5; text-align:start; letter-spacing:normal;
+  overflow:auto; overscroll-behavior:contain; pointer-events:auto;
+}
+.a10-panels[hidden] {display:none!important}
+.a10-panels *, .a10-panels *::before, .a10-panels *::after {box-sizing:border-box}
+.a10-panels p {margin:0}
+.a10-panel-card {padding:1rem;background:var(--panel-surface);border:1px solid var(--panel-border);border-radius:1rem;box-shadow:0 12px 34px #02071169;overflow-wrap:anywhere}
+.a10-panel-heading {display:flex;align-items:flex-start;justify-content:space-between;gap:.65rem;margin-bottom:.45rem}
+.a10-panel-overline {color:var(--panel-bright);font-size:.69rem;font-weight:700;letter-spacing:.1em}
+.a10-panel-title {margin:.15rem 0 0;color:var(--panel-fg);font-size:1.32rem;line-height:1.2;font-weight:680;letter-spacing:.02em}
+.a10-panel-meta,.a10-panel-caption {font-size:.76rem;color:var(--panel-muted)}
+.a10-panel-definition {margin:.5rem 0 .8rem!important;color:var(--panel-fg);line-height:1.65}
+.a10-panel-button {
+  appearance:none; border:1px solid var(--panel-border); border-radius:.5rem; background:var(--panel-tint); color:var(--panel-fg);
+  cursor:pointer; font:inherit; font-weight:570; padding:.38rem .55rem; min-height:2.1rem; max-width:100%; white-space:normal;
+  text-align:start; overflow-wrap:anywhere; touch-action:manipulation
+}
+.a10-panel-button:hover {background:#28465b}
+.a10-panel-button:disabled {opacity:.58;cursor:not-allowed}
+.a10-panel-button:focus-visible,.a10-panels summary:focus-visible,.a10-panel-editor:focus-visible,.a10-panel-title:focus-visible {outline:2px solid var(--panel-bright);outline-offset:3px}
+.a10-panel-button[aria-pressed="true"] {color:#d9fff3;background:#254c4b;border-color:#6eaeaa}
+.a10-panel-primary {color:#091f25;background:#a5e8d7;border-color:#a5e8d7;font-weight:690}
+.a10-panel-primary:hover {background:#ddfff4}
+.a10-panel-icon {font-size:1.18rem;line-height:1;display:grid;place-items:center;width:2rem;height:2rem;min-height:2rem;padding:0;flex:0 0 auto}
+.a10-panel-fold {margin-top:.65rem;padding:.55rem .1rem 0;border-top:1px solid var(--panel-border)}
+.a10-panel-fold summary {cursor:pointer;color:var(--panel-muted);padding:.14rem 0;font-size:.79rem;font-weight:680}
+.a10-panel-section-title {margin:.3rem 0;font-size:.8rem;line-height:1.4;color:var(--panel-bright);font-weight:680}
+.a10-panel-note-group {margin:.3rem 0 .65rem}
+.a10-panel-note-row,.a10-panel-relation {display:flex;align-items:center;justify-content:flex-start;gap:.4rem;margin:.33rem 0;flex-wrap:wrap}
+.a10-panel-note-row .a10-panel-button,.a10-panel-relation .a10-panel-button {font-size:.79rem}
+.a10-panel-tabs,.a10-panel-goals,.a10-panel-focus {display:flex;gap:.35rem;flex-wrap:wrap;align-items:center;margin:.4rem 0}
+.a10-panel-tabs .a10-panel-button {flex:1 1 auto;text-align:center;font-size:.75rem}
+.a10-panel-layer-list {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.32rem;margin:.55rem 0}
+.a10-panel-layer-list .a10-panel-button {font-size:.76rem;padding:.28rem .35rem;min-height:2.3rem}
+.a10-panel-layer-list .a10-panel-caption {display:block;font-size:.65rem;font-weight:450}
+.a10-panel-legend {display:inline-flex;width:.88rem;height:.58rem;margin-inline-end:.28rem;align-items:center;color:currentColor}
+.a10-panel-legend-formal {border-block-start:2px solid currentColor}
+.a10-panel-legend-free {border-block-start:2px dashed currentColor}
+.a10-panel-legend-study {border:1px dotted currentColor;border-radius:.2rem;height:.85rem;justify-content:center;font-size:.57rem}
+.a10-panel-status {margin-top:.55rem!important;color:var(--panel-bright);font-size:.75rem}
+.a10-panel-hologram {margin:.65rem 0;padding:.62rem;border:1px solid var(--panel-border);border-radius:.6rem;background:#122c3c}
+.a10-panel-hologram .a10-panel-definition {margin:.24rem 0!important}
+.a10-panels[data-panel-mode="reading"],.a10-panels[data-panel-mode="cold-note"] {
+  z-index:60; inset:0; width:100%; max-width:none; max-height:none; height:100%;
+  padding:clamp(1rem,4dvh,2.6rem) clamp(.9rem,4vw,3rem);border-radius:0; background:#0a1421;
+  overflow:auto; overscroll-behavior:contain
+}
+.a10-panel-reader {max-width:48rem;margin:0 auto;padding:clamp(1rem,3vw,2rem);background:#112234;border:1px solid var(--panel-border);border-radius:1rem}
+.a10-panel-reader-actions,.a10-panel-note-metadata,.a10-panel-note-references {display:flex;align-items:center;flex-wrap:wrap;gap:.45rem}
+.a10-panel-reader-actions {margin:0 0 .85rem}
+.a10-panel-reader-actions:empty {display:none}
+.a10-panel-reader .a10-panel-title {font-size:clamp(1.4rem,4vw,2.1rem)}
+.a10-panel-note-metadata {margin:.7rem 0 1rem;border-block-end:1px solid var(--panel-border);padding-bottom:.65rem}
+.a10-panel-chip {border:1px solid var(--panel-border);color:var(--panel-bright);padding:.13rem .38rem;border-radius:.35rem;font-size:.72rem}
+.a10-panel-reading-body {font-size:1.05rem;line-height:1.85;margin:.85rem 0 1.1rem;white-space:pre-wrap;overflow-wrap:anywhere;max-width:66ch}
+.a10-panel-reading-body p {margin:0 0 .85rem}
+.a10-panel-editor-label {display:block;color:var(--panel-muted);font-size:.8rem;margin-bottom:.35rem}
+.a10-panel-editor {
+  display:block;color:var(--panel-fg);background:#091726;border:1px solid var(--panel-border);border-radius:.55rem;
+  width:100%;min-height:15rem;max-height:45dvh;resize:vertical;padding:.7rem;font:inherit;line-height:1.65;margin-bottom:.75rem
+}
+.a10-panel-note-references {margin-top:1.1rem;padding-top:.75rem;border-top:1px solid var(--panel-border)}
+.a10-panel-note-references .a10-panel-section-title {flex-basis:100%}
+@media(max-width:680px) {
+  .a10-panels:not([data-panel-mode="reading"]):not([data-panel-mode="cold-note"]) {
+    inset-block-start:auto;inset-block-end:.7rem;inset-inline-end:.7rem;width:min(21rem,calc(100vw - 1.4rem));max-height:47dvh
+  }
+  .a10-panel-card {padding:.75rem}
+}
+@media(prefers-reduced-motion:reduce) {.a10-panels * {transition:none!important}}
+
+/* A10 runtime's #data-panel has older absolute inset defaults; compact chrome keeps the viewport intact. */
+#data-panel.a10-panels {
+  position:fixed; z-index:30; top:calc(4.6rem + .55rem); right:clamp(.65rem,2vw,1.5rem);
+  bottom:auto; left:auto; transform:none; width:min(22rem,calc(100vw - 2rem)); max-width:none;
+  max-height:calc(100dvh - 7rem)
+}
+body #data-panel.a10-panels:is([data-panel-mode="reading"],[data-panel-mode="cold-note"]) {
+  inset:0; transform:none; width:100%; max-width:none; height:100%; max-height:none; z-index:60
+}
+@media(max-width:680px) {
+  #data-panel.a10-panels:not([data-panel-mode="reading"]):not([data-panel-mode="cold-note"]) {
+    top:auto;bottom:2.35rem;right:.65rem;width:min(21rem,calc(100vw - 1.3rem));max-height:44dvh
+  }
+}
+
+.a10-panel-projection-tree,.a10-panel-projection-tree ul {list-style:none;padding-inline-start:.6rem;margin:.36rem 0}
+.a10-panel-projection-tree ul {border-inline-start:1px solid #739bb6;padding-inline-start:.55rem}
+.a10-panel-projection-root {font-size:.8rem;font-weight:660;color:var(--panel-bright)}
+.a10-panel-projection-branch {font-size:.73rem;font-weight:550;color:var(--panel-muted);margin:.3rem 0}
+.a10-panel-projection-network {padding:.45rem 0;display:grid;justify-items:center;gap:.42rem}
+.a10-panel-projection-center {color:var(--panel-bright);border:1px solid #7ea9ae;background:#173642;border-radius:.6rem;padding:.28rem .55rem;font-size:.75rem}
+.a10-panel-projection-leaves {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.32rem;border-block-start:1px solid #739bb6;padding-top:.3rem}
+.a10-panel-projection-leaves .a10-panel-relation {justify-content:center;align-content:start}
+.a10-panel-projection-list {padding-inline-start:1.3rem;margin:.35rem 0}
+.a10-panel-projection-list .a10-panel-relation {display:list-item}
+.a10-panel-projection-list small {margin-inline-start:.25rem}

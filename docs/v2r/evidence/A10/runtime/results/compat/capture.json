@@ -1,0 +1,7372 @@
+{
+ "schema": "cognisphere.a10.hardware/1",
+ "backend": "webgl2",
+ "group": "compat",
+ "utc": "2026-12-24T11:17:53.127650+00:00",
+ "hardware": [
+  {
+   "name": "NVIDIA GeForce RTX 5070 Laptop GPU",
+   "tempC": 54,
+   "utilPct": 0,
+   "memoryMB": 0,
+   "at": "2026-12-24T11:17:55.591517+00:00"
+  },
+  {
+   "name": "NVIDIA GeForce RTX 5070 Laptop GPU",
+   "tempC": 54,
+   "utilPct": 0,
+   "memoryMB": 108,
+   "at": "2026-12-24T11:17:57.112569+00:00"
+  },
+  {
+   "name": "NVIDIA GeForce RTX 5070 Laptop GPU",
+   "tempC": 55,
+   "utilPct": 0,
+   "memoryMB": 1260,
+   "at": "2026-12-24T11:18:04.765315+00:00"
+  }
+ ],
+ "images": {
+  "compatibility-chart": {
+   "file": "compatibility-chart.png",
+   "sha256": "ba5691a423202a6000e82c9ea0ae4dff44650cbce0e93068219b01925cda5a64",
+   "size": [
+    2560,
+    1600
+   ],
+   "bytes": 994967,
+   "lumaStd": 19.91821635858265
+  },
+  "compatibility-actual-orbit": {
+   "file": "compatibility-actual-orbit.png",
+   "sha256": "a48dfb17895e498d0110414a9f3f020ac2797c33f2ff13e150320c238663180e",
+   "size": [
+    2560,
+    1600
+   ],
+   "bytes": 1501014,
+   "lumaStd": 41.36791397922898
+  }
+ },
+ "observations": {
+  "compatibility-chart": {
+   "ready": true,
+   "fault": null,
+   "display": "universe",
+   "transition": null,
+   "frames": 11,
+   "selected": null,
+   "noteId": null,
+   "holo": null,
+   "study": null,
+   "projection": "map",
+   "layers": {
+    "formal": true,
+    "free": false,
+    "study": false
+   },
+   "render": {
+    "kind": "webgl2",
+    "version": "187",
+    "hardware": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Laptop GPU (0x00002D58) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "debugInfoExposed": true,
+    "context": "WebGL2RenderingContext",
+    "actualSize": [
+     2560,
+     1600
+    ],
+    "first": {
+     "drawingBuffer": [
+      2560,
+      1600
+     ]
+    },
+    "frames": 11,
+    "logDepth": true,
+    "errors": [],
+    "lost": false,
+    "draw": {
+     "renderCalls": 22,
+     "triangles": 98806,
+     "textureCount": 2
+    }
+   },
+   "viewport": [
+    2560,
+    1600
+   ],
+   "camera": {
+    "position": [
+     0,
+     0,
+     64
+    ],
+    "quaternion": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "up": [
+     0,
+     1,
+     0
+    ],
+    "fov": 36,
+    "near": 0.02,
+    "far": 600,
+    "zoom": 1
+   },
+   "world": {
+    "identity": {
+     "terrainId": "P-ML-01.physical-globe",
+     "sceneId": "cognisphere.v2.a8.tidal-arc",
+     "planetId": "P-ML-01",
+     "identity": [
+      {
+       "name": "terrain/solid/coast-ridge-valley",
+       "positionCount": 75266,
+       "indexCount": 451584
+      },
+      {
+       "name": "terrain/sea/clipped-at-physical-shore",
+       "positionCount": 37922,
+       "indexCount": 213912
+      }
+     ],
+     "landmarkLocal": [
+      0,
+      0,
+      0
+     ],
+     "landmarkWorld": [
+      0,
+      0,
+      0
+     ],
+     "radius": 36000,
+     "center": [
+      0,
+      -36000,
+      0
+     ],
+     "plotAnchors": {
+      "P-ML-01|E17": [
+       225.0346221371409,
+       5.018626958102686,
+       -75.0115407123803
+      ],
+      "P-ML-01|matrix": [
+       165.0258861733035,
+       5.343677456934529,
+       -75.01176644241067
+      ],
+      "P-ML-01|west": [
+       -294.04576111081747,
+       4.77070306949463,
+       -59.009183352170865
+      ]
+     },
+     "replacedLots": 59
+    },
+    "state": null,
+    "environment": null,
+    "atmosphere": {},
+    "lighting": null,
+    "highlight": null,
+    "previewFixture": {
+     "certified": [
+      {
+       "id": "P-ML-01|E17",
+       "mastery": 70,
+       "phase": 3
+      },
+      {
+       "id": "P-ML-01|matrix",
+       "mastery": 70,
+       "phase": 3
+      },
+      {
+       "id": "P-ML-01|west",
+       "mastery": 70,
+       "phase": 3
+      },
+      {
+       "id": "P-GENERIC-A9|matrix",
+       "mastery": 70,
+       "phase": 3
+      }
+     ],
+     "formalWorkspaceReads": 0,
+     "formalWorkspaceWrites": 0
+    },
+    "collisionBoxes": 66
+   },
+   "planet": null,
+   "bridge": null,
+   "room": null,
+   "nav": {
+    "workspaceId": "a10.isolated-review",
+    "current": {
+     "layer": "universe",
+     "entityId": null,
+     "display": "universe",
+     "galaxyId": "G-AI",
+     "camera": {
+      "position": [
+       0,
+       0,
+       64
+      ],
+      "quaternion": [
+       0,
+       0,
+       0,
+       1
+      ],
+      "up": [
+       0,
+       1,
+       0
+      ],
+      "fov": 36,
+      "near": 0.02,
+      "far": 600,
+      "zoom": 1
+     },
+     "pivot": [
+      0,
+      0,
+      0
+     ],
+     "flight": null,
+     "view": {
+      "selected": null,
+      "projection": "map",
+      "layers": {
+       "formal": true,
+       "free": false,
+       "study": false
+      },
+      "noteId": null,
+      "holo": null,
+      "study": null,
+      "draft": null,
+      "editing": false,
+      "readerScrollTop": 0
+     },
+     "workspaceId": "a10.isolated-review"
+    },
+    "entryId": "v1",
+    "trail": [
+     {
+      "entryId": "v1",
+      "layer": "universe",
+      "entityId": null,
+      "via": "boot",
+      "fromEntryId": null
+     }
+    ],
+    "canBack": false,
+    "historyDepth": 0,
+    "hasActualOrigin": false,
+    "coldStart": false,
+    "events": [
+     {
+      "seq": 1,
+      "kind": "arrive",
+      "causeId": "start-workbench",
+      "from": null,
+      "to": {
+       "entryId": "v1",
+       "layer": "universe",
+       "entityId": null,
+       "via": "boot",
+       "fromEntryId": null
+      },
+      "depth": 0
+     }
+    ]
+   },
+   "relation": {
+    "active": "universe",
+    "layerVisibility": {
+     "formal": true,
+     "free": false,
+     "study": false
+    },
+    "gray": false,
+    "selection": null,
+    "relatedIds": [],
+    "focus": null,
+    "jump": null,
+    "goals": [
+     {
+      "id": "exam-review",
+      "title": "机器学习期末复习"
+     }
+    ],
+    "visible": [
+     {
+      "id": "R0-AI-MATH",
+      "kind": "formal",
+      "style": "double-solid",
+      "sourceId": "G-AI",
+      "targetId": "G-MATH",
+      "highlight": false,
+      "confirmed": true,
+      "segments": 56,
+      "vertices": 1344,
+      "markers": [
+       {
+        "position": [
+         -1.3169844865053366,
+         -3.059306128528097,
+         -0.4246794787251495
+        ],
+        "text": "◆ 正式航道",
+        "kind": "formal",
+        "id": "R0-AI-MATH"
+       }
+      ]
+     }
+    ],
+    "renderedRoots": [
+     "universe"
+    ],
+    "pendingIds": [
+     "R2-TRANSFORMER-REVIEW"
+    ],
+    "candidateIds": [
+     "R1-REASON-CANDIDATE"
+    ],
+    "labelProof": [
+     {
+      "id": "R0-AI-MATH",
+      "kind": "formal",
+      "text": "◆ 正式航道",
+      "x": 1230,
+      "y": 907
+     }
+    ]
+   },
+   "hits": [],
+   "assets": [
+    {
+     "path": "/docs/v2r/evidence/A7/celestial/management-star.glb",
+     "sha256": "7deb424c5664a6aeb0e885c075c890ba8e9a3ab03ffbc1c2982bd6ee943fef41",
+     "bytes": 1137032,
+     "meshCount": 19,
+     "primitiveCount": 19,
+     "triangles": 15216,
+     "materials": 3,
+     "embeddedImages": 1,
+     "uvPrimitives": 1,
+     "normalPrimitives": 19,
+     "tangentPrimitives": 0,
+     "normalMappedMaterials": 0,
+     "ormMappedMaterials": 0
+    },
+    {
+     "path": "/docs/v2r/evidence/A7/celestial/ml-planet.glb",
+     "sha256": "1a4498db77a2ae7d95f516ad95f565ed12181d0eb5bfb9061e05a5d25012f701",
+     "bytes": 1337056,
+     "meshCount": 36,
+     "primitiveCount": 36,
+     "triangles": 25560,
+     "materials": 3,
+     "embeddedImages": 2,
+     "uvPrimitives": 2,
+     "normalPrimitives": 36,
+     "tangentPrimitives": 0,
+     "normalMappedMaterials": 0,
+     "ormMappedMaterials": 0
+    },
+    {
+     "path": "/docs/v2r/evidence/A5/generic/runtime/matrix-marker.glb",
+     "sha256": "f28d6058346454f9ce572e6e4b6678e5d814edbab5d96381f5f6a7ae6ee1834a",
+     "bytes": 994952,
+     "meshCount": 47,
+     "primitiveCount": 47,
+     "triangles": 13124,
+     "materials": 5,
+     "embeddedImages": 0,
+     "uvPrimitives": 0,
+     "normalPrimitives": 47,
+     "tangentPrimitives": 0,
+     "normalMappedMaterials": 0,
+     "ormMappedMaterials": 0
+    },
+    {
+     "path": "/docs/v2r/evidence/A7/landmark/north-exchanger.glb",
+     "sha256": "e5e7a15687b260514a6d53451accdf0f7cfe824a636b8bba80d2a17faec0cc34",
+     "bytes": 75604,
+     "meshCount": 1,
+     "primitiveCount": 5,
+     "triangles": 1536,
+     "materials": 5,
+     "embeddedImages": 0,
+     "uvPrimitives": 0,
+     "normalPrimitives": 5,
+     "tangentPrimitives": 0,
+     "normalMappedMaterials": 0,
+     "ormMappedMaterials": 0
+    },
+    {
+     "path": "/docs/v2r/evidence/A7/generic/foldleaf.glb",
+     "sha256": "466bae50ec1181317940c2b2c374915fc58d79766d772dd712eaa0bb9c64897c",
+     "bytes": 893888,
+     "meshCount": 17,
+     "primitiveCount": 71,
+     "triangles": 11742,
+     "materials": 14,
+     "embeddedImages": 0,
+     "uvPrimitives": 0,
+     "normalPrimitives": 71,
+     "tangentPrimitives": 0,
+     "normalMappedMaterials": 0,
+     "ormMappedMaterials": 0
+    },
+    {
+     "path": "/docs/v2r/evidence/A7/celestial/tidal-walk.glb",
+     "sha256": "9c82df82a6659c825208ed8e7407831f8e7ffaca82533f2c382e6ab1785cd0e4",
+     "bytes": 317180,
+     "meshCount": 288,
+     "primitiveCount": 288,
+     "triangles": 3214,
+     "materials": 14,
+     "embeddedImages": 0,
+     "uvPrimitives": 0,
+     "normalPrimitives": 288,
+     "tangentPrimitives": 0,
+     "normalMappedMaterials": 0,
+     "ormMappedMaterials": 0
+    },
+    {
+     "path": "/docs/v2r/evidence/A5/generic/runtime/foldleaf-entry.glb",
+     "sha256": "eeb43663b474580341a59b642ce5759cd02bc3e2e87b754c566379de453982a6",
+     "bytes": 6717540,
+     "meshCount": 9,
+     "primitiveCount": 44,
+     "triangles": 35280,
+     "materials": 11,
+     "embeddedImages": 18,
+     "uvPrimitives": 44,
+     "normalPrimitives": 44,
+     "tangentPrimitives": 44,
+     "normalMappedMaterials": 6,
+     "ormMappedMaterials": 6
+    },
+    {
+     "path": "/docs/v2r/evidence/A7/generic/foldleaf-far.glb",
+     "sha256": "5ece952af3e20ddbfc3fc4b80dc68fdf6f62ae650905eb26f696a972ec962573",
+     "bytes": 563616,
+     "meshCount": 17,
+     "primitiveCount": 64,
+     "triangles": 7198,
+     "materials": 14,
+     "embeddedImages": 0,
+     "uvPrimitives": 0,
+     "normalPrimitives": 64,
+     "tangentPrimitives": 0,
+     "normalMappedMaterials": 0,
+     "ormMappedMaterials": 0
+    },
+    {
+     "path": "/docs/v2r/evidence/A7/research/research-center-far.glb",
+     "sha256": "ce42ae8a4a8d034aa04b1bd8ea900b70964805c1f982e27b4c70da4e0e6f5863",
+     "bytes": 241068,
+     "meshCount": 14,
+     "primitiveCount": 41,
+     "triangles": 4144,
+     "materials": 15,
+     "embeddedImages": 0,
+     "uvPrimitives": 0,
+     "normalPrimitives": 41,
+     "tangentPrimitives": 0,
+     "normalMappedMaterials": 0,
+     "ormMappedMaterials": 0
+    },
+    {
+     "path": "/docs/v2r/evidence/A7/celestial/tidal-walk-far.glb",
+     "sha256": "18d341180161f949afe666146475571d573cd3329e1aef2492ff58bab7959665",
+     "bytes": 193824,
+     "meshCount": 151,
+     "primitiveCount": 151,
+     "triangles": 2102,
+     "materials": 13,
+     "embeddedImages": 0,
+     "uvPrimitives": 0,
+     "normalPrimitives": 151,
+     "tangentPrimitives": 0,
+     "normalMappedMaterials": 0,
+     "ormMappedMaterials": 0
+    },
+    {
+     "path": "/docs/v2r/evidence/A7/research/research-center.glb",
+     "sha256": "a110153ae5599bbf2d78f81535cbfabef07b3231054ca67172e27964a9992d7b",
+     "bytes": 4490332,
+     "meshCount": 13,
+     "primitiveCount": 58,
+     "triangles": 82008,
+     "materials": 20,
+     "embeddedImages": 0,
+     "uvPrimitives": 0,
+     "normalPrimitives": 58,
+     "tangentPrimitives": 0,
+     "normalMappedMaterials": 0,
+     "ormMappedMaterials": 0
+    },
+    {
+     "path": "/docs/v2r/evidence/A7/landmark/meridian-court.glb",
+     "sha256": "7799e8c8c430c7f362dd674f333f681bec947cf9b1d57ee611d73f61391483a1",
+     "bytes": 11107456,
+     "meshCount": 62,
+     "primitiveCount": 165,
+     "triangles": 158532,
+     "materials": 27,
+     "embeddedImages": 27,
+     "uvPrimitives": 109,
+     "normalPrimitives": 165,
+     "tangentPrimitives": 109,
+     "normalMappedMaterials": 10,
+     "ormMappedMaterials": 10
+    }
+   ],
+   "panel": {
+    "mode": "hidden",
+    "buildingId": null,
+    "noteId": null,
+    "noteKind": null,
+    "historyDepth": 0,
+    "projection": "map",
+    "layerVisibility": {
+     "formal": true,
+     "free": false,
+     "study": false
+    },
+    "focusId": null,
+    "canEdit": false,
+    "editing": false,
+    "holoNodeId": null
+   },
+   "draft": null,
+   "authority": {
+    "realWorkspaceOpens": 0,
+    "realLearningWrites": 0,
+    "formalGraphWrites": 0,
+    "realRewardWrites": 0,
+    "modelCalls": 0,
+    "syntheticNoteStorage": "memory-only"
+   }
+  },
+  "compatibility-actual-orbit": {
+   "ready": true,
+   "fault": null,
+   "display": "surface",
+   "transition": null,
+   "frames": 308,
+   "selected": null,
+   "noteId": null,
+   "holo": null,
+   "study": null,
+   "projection": "map",
+   "layers": {
+    "formal": true,
+    "free": false,
+    "study": false
+   },
+   "render": {
+    "kind": "webgl2",
+    "version": "187",
+    "hardware": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Laptop GPU (0x00002D58) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "debugInfoExposed": true,
+    "context": "WebGL2RenderingContext",
+    "actualSize": [
+     2560,
+     1600
+    ],
+    "first": {
+     "drawingBuffer": [
+      2560,
+      1600
+     ]
+    },
+    "frames": 308,
+    "logDepth": true,
+    "errors": [],
+    "lost": false,
+    "draw": {
+     "renderCalls": 1560,
+     "triangles": 1458445,
+     "textureCount": 60
+    }
+   },
+   "viewport": [
+    2560,
+    1600
+   ],
+   "camera": {
+    "position": [
+     -284.7199575582017,
+     45998.04333339892,
+     489.71832700010697
+    ],
+    "quaternion": [
+     -0.6969000960679841,
+     -0.001213607967212102,
+     0.0012414610364878437,
+     0.7171661188529694
+    ],
+    "up": [
+     -8.914056861237296e-05,
+     0.02865742974985895,
+     -0.999589287544685
+    ],
+    "fov": 56,
+    "near": 14.72,
+    "far": 288000,
+    "zoom": 1
+   },
+   "world": {
+    "identity": {
+     "terrainId": "P-ML-01.physical-globe",
+     "sceneId": "cognisphere.v2.a8.tidal-arc",
+     "planetId": "P-ML-01",
+     "identity": [
+      {
+       "name": "terrain/solid/coast-ridge-valley",
+       "positionCount": 75266,
+       "indexCount": 451584
+      },
+      {
+       "name": "terrain/sea/clipped-at-physical-shore",
+       "positionCount": 37922,
+       "indexCount": 213912
+      }
+     ],
+     "landmarkLocal": [
+      0,
+      0,
+      0
+     ],
+     "landmarkWorld": [
+      0,
+      0,
+      0
+     ],
+     "radius": 36000,
+     "center": [
+      0,
+      -36000,
+      0
+     ],
+     "plotAnchors": {
+      "P-ML-01|E17": [
+       225.0346221371409,
+       5.018626958102686,
+       -75.0115407123803
+      ],
+      "P-ML-01|matrix": [
+       165.0258861733035,
+       5.343677456934529,
+       -75.01176644241067
+      ],
+      "P-ML-01|west": [
+       -294.04576111081747,
+       4.77070306949463,
+       -59.009183352170865
+      ]
+     },
+     "replacedLots": 59
+    },
+    "state": {
+     "local": [
+      -125,
+      46000,
+      215
+     ],
+     "phase": "orbit"
+    },
+    "environment": {
+     "version": 1,
+     "planetId": "P-ML-01",
+     "biomeId": "tidal-shallows",
+     "phase": 0.5,
+     "hhmm": "12:00",
+     "daySec": 1200,
+     "elapsedSec": 7.73879999999702,
+     "speed": 1,
+     "effectiveRate": 0,
+     "paused": true,
+     "locked": false,
+     "sunDirection": [
+      6.123233995736766e-17,
+      0.955336489125606,
+      0.29552020666133955
+     ],
+     "solarElevation": 1.2707963267948965,
+     "daylight": 1,
+     "sunIntensity": 1,
+     "sunColor": [
+      1,
+      0.96,
+      0.88
+     ],
+     "weather": "rain",
+     "weatherOverride": "auto",
+     "cloudCover": 0.93,
+     "precipitation": 0.79,
+     "wetness": 0.96,
+     "haze": 0.76,
+     "wind": [
+      -1.5025530093290007,
+      -3.291643837326202
+     ],
+     "weatherT": 0,
+     "persistence": "unavailable",
+     "scenicTimeSec": 7.73879999999702,
+     "nightFraction": 0
+    },
+    "atmosphere": {
+     "altitude": 46000,
+     "insideCloud": 0,
+     "cloudCover": 0.93,
+     "rain": 0,
+     "wetness": 0.96,
+     "windDriftMetres": [
+      7.54824470135558,
+      6.6318738977609835
+     ],
+     "cloudBanks": 155
+    },
+    "lighting": {
+     "sky": "#5587b4",
+     "horizon": "#859aa5",
+     "sunIntensity": 0.80223,
+     "hemisphere": 1.4753,
+     "sunDirection": [
+      6.123233995736766e-17,
+      0.955336489125606,
+      0.29552020666133955
+     ],
+     "fogDensity": 7.333038282805931e-07,
+     "skyVisibility": 0,
+     "shadowIntensity": 0,
+     "reflectionIntensity": 0.9728,
+     "gradientVertices": 2967
+    },
+    "highlight": null,
+    "previewFixture": {
+     "certified": [
+      {
+       "id": "P-ML-01|E17",
+       "mastery": 70,
+       "phase": 3
+      },
+      {
+       "id": "P-ML-01|matrix",
+       "mastery": 70,
+       "phase": 3
+      },
+      {
+       "id": "P-ML-01|west",
+       "mastery": 70,
+       "phase": 3
+      },
+      {
+       "id": "P-GENERIC-A9|matrix",
+       "mastery": 70,
+       "phase": 3
+      }
+     ],
+     "formalWorkspaceReads": 0,
+     "formalWorkspaceWrites": 0
+    },
+    "collisionBoxes": 66
+   },
+   "planet": {
+    "position": [
+     -284.7199575582017,
+     45998.04333339892,
+     489.71832700010697
+    ],
+    "target": [
+     -263.89356358323073,
+     40000.54376765893,
+     317.7729279264688
+    ],
+    "forward": [
+     0.0034710656624951657,
+     -0.9995832609566657,
+     -0.02865756651227303
+    ],
+    "up": [
+     -8.914056861237296e-05,
+     0.02865742974985895,
+     -0.999589287544685
+    ],
+    "right": [
+     0.9999939718603936,
+     0.0034721946043683133,
+     1.036840012301567e-05
+    ],
+    "radialUp": [
+     -0.0034721946043683133,
+     0.999976138212182,
+     0.005972174719513499
+    ],
+    "coordinate": [
+     -125,
+     46000,
+     215
+    ],
+    "headingDeg": 0,
+    "pitchDeg": -88.7,
+    "altitude": 46000,
+    "phase": "orbit",
+    "phaseLabel": "行星轨道",
+    "planetId": "P-ML-01",
+    "worldId": "cognisphere.v2.a8.tidal-arc",
+    "mode": "manual",
+    "paused": false,
+    "routeId": null,
+    "routeSeconds": null,
+    "routeComplete": false,
+    "elapsed": 0.16559999999999853,
+    "speedMps": 0,
+    "speedMultiplier": 1,
+    "clearance": 46000,
+    "biome": "tidal-shallows",
+    "biomeLabel": "潮间浅湾",
+    "groundHeight": 0,
+    "blockedBy": null,
+    "transitionSerial": 0,
+    "manualFrame": 11,
+    "effectiveDt": 0.007299999999999272,
+    "substeps": 0,
+    "input": {
+     "forward": 0,
+     "strafe": 0,
+     "rise": 0,
+     "yaw": 0,
+     "pitch": 0,
+     "fast": false,
+     "fine": false
+    }
+   },
+   "bridge": {
+    "planetId": "P-ML-01",
+    "terrainShared": true,
+    "firstPosition": [
+     -125,
+     46000,
+     215
+    ],
+    "maxNdcError": 1.542841314385759e-15
+   },
+   "room": null,
+   "nav": {
+    "workspaceId": "a10.isolated-review",
+    "current": {
+     "layer": "surface",
+     "entityId": "P-ML-01",
+     "display": "surface",
+     "galaxyId": "G-AI",
+     "camera": {
+      "position": [
+       -284.7199575582017,
+       45998.04333339892,
+       489.71832700010697
+      ],
+      "quaternion": [
+       -0.6969000960679841,
+       -0.001213607967212102,
+       0.0012414610364878437,
+       0.7171661188529694
+      ],
+      "up": [
+       -8.914056861237296e-05,
+       0.02865742974985895,
+       -0.999589287544685
+      ],
+      "fov": 56,
+      "near": 14.72,
+      "far": 288000,
+      "zoom": 1
+     },
+     "pivot": [
+      1,
+      0,
+      0
+     ],
+     "flight": {
+      "format": "cog.v2.a10.manual-flight.v1",
+      "planetId": "P-ML-01",
+      "worldId": "cognisphere.v2.a8.tidal-arc",
+      "coordinate": [
+       -125,
+       46000,
+       215
+      ],
+      "heading": 0,
+      "pitch": -1.5481070465189704,
+      "velocity": [
+       0,
+       0,
+       0
+      ],
+      "speedMultiplier": 1,
+      "elapsed": 0,
+      "speed": 0,
+      "blockedBy": null,
+      "paused": false
+     },
+     "view": {
+      "selected": null,
+      "projection": "map",
+      "layers": {
+       "formal": true,
+       "free": false,
+       "study": false
+      },
+      "noteId": null,
+      "holo": null,
+      "study": null,
+      "draft": null,
+      "editing": false,
+      "readerScrollTop": 0
+     },
+     "workspaceId": "a10.isolated-review"
+    },
+    "entryId": "v3",
+    "trail": [
+     {
+      "entryId": "v1",
+      "layer": "universe",
+      "entityId": null,
+      "via": "boot",
+      "fromEntryId": null
+     },
+     {
+      "entryId": "v2",
+      "layer": "galaxy",
+      "entityId": "G-AI",
+      "via": "user.pick.G-AI",
+      "fromEntryId": "v1"
+     },
+     {
+      "entryId": "v3",
+      "layer": "surface",
+      "entityId": "P-ML-01",
+      "via": "user.pick.P-ML-01",
+      "fromEntryId": "v2"
+     }
+    ],
+    "canBack": true,
+    "historyDepth": 2,
+    "hasActualOrigin": true,
+    "coldStart": false,
+    "events": [
+     {
+      "seq": 1,
+      "kind": "arrive",
+      "causeId": "start-workbench",
+      "from": null,
+      "to": {
+       "entryId": "v1",
+       "layer": "universe",
+       "entityId": null,
+       "via": "boot",
+       "fromEntryId": null
+      },
+      "depth": 0
+     },
+     {
+      "seq": 2,
+      "kind": "enter",
+      "causeId": "user.pick.G-AI",
+      "from": {
+       "entryId": "v1",
+       "layer": "universe",
+       "entityId": null,
+       "via": "boot",
+       "fromEntryId": null
+      },
+      "to": {
+       "entryId": "v2",
+       "layer": "galaxy",
+       "entityId": "G-AI",
+       "via": "user.pick.G-AI",
+       "fromEntryId": "v1"
+      },
+      "depth": 1
+     },
+     {
+      "seq": 3,
+      "kind": "enter",
+      "causeId": "user.pick.P-ML-01",
+      "from": {
+       "entryId": "v2",
+       "layer": "galaxy",
+       "entityId": "G-AI",
+       "via": "user.pick.G-AI",
+       "fromEntryId": "v1"
+      },
+      "to": {
+       "entryId": "v3",
+       "layer": "surface",
+       "entityId": "P-ML-01",
+       "via": "user.pick.P-ML-01",
+       "fromEntryId": "v2"
+      },
+      "depth": 2
+     }
+    ]
+   },
+   "relation": {
+    "active": "surface",
+    "layerVisibility": {
+     "formal": true,
+     "free": false,
+     "study": false
+    },
+    "gray": false,
+    "selection": null,
+    "relatedIds": [],
+    "focus": null,
+    "jump": null,
+    "goals": [
+     {
+      "id": "exam-review",
+      "title": "机器学习期末复习"
+     }
+    ],
+    "visible": [
+     {
+      "id": "R2-MATRIX-ATTENTION",
+      "kind": "formal",
+      "style": "double-solid",
+      "sourceId": "P-ML-01|matrix",
+      "targetId": "P-ML-01|E17",
+      "highlight": false,
+      "confirmed": true,
+      "segments": 56,
+      "vertices": 1344,
+      "markers": [
+       {
+        "position": [
+         190.83068133969854,
+         23.92419926017182,
+         -69.35176882366021
+        ],
+        "text": "◆ 正式航道",
+        "kind": "formal",
+        "id": "R2-MATRIX-ATTENTION"
+       }
+      ]
+     },
+     {
+      "id": "R2-TRANSFER",
+      "kind": "formal",
+      "style": "double-solid",
+      "sourceId": "P-ML-01|matrix",
+      "targetId": "P-GENERIC-A9|E17",
+      "highlight": false,
+      "confirmed": true,
+      "segments": 56,
+      "vertices": 1344,
+      "markers": [
+       {
+        "position": [
+         203.11178865057607,
+         31.64164899668046,
+         -68.06472335988957
+        ],
+        "text": "◆ 正式航道",
+        "kind": "formal",
+        "id": "R2-TRANSFER"
+       }
+      ]
+     }
+    ],
+    "renderedRoots": [
+     "surface"
+    ],
+    "pendingIds": [
+     "R2-TRANSFORMER-REVIEW"
+    ],
+    "candidateIds": [
+     "R1-REASON-CANDIDATE"
+    ],
+    "labelProof": []
+   },
+   "hits": [],
+   "assets": [
+    {
+     "path": "/docs/v2r/evidence/A7/celestial/management-star.glb",
+     "sha256": "7deb424c5664a6aeb0e885c075c890ba8e9a3ab03ffbc1c2982bd6ee943fef41",
+     "bytes": 1137032,
+     "meshCount": 19,
+     "primitiveCount": 19,
+     "triangles": 15216,
+     "materials": 3,
+     "embeddedImages": 1,
+     "uvPrimitives": 1,
+     "normalPrimitives": 19,
+     "tangentPrimitives": 0,
+     "normalMappedMaterials": 0,
+     "ormMappedMaterials": 0
+    },
+    {
+     "path": "/docs/v2r/evidence/A7/celestial/ml-planet.glb",
+     "sha256": "1a4498db77a2ae7d95f516ad95f565ed12181d0eb5bfb9061e05a5d25012f701",
+     "bytes": 1337056,
+     "meshCount": 36,
+     "primitiveCount": 36,
+     "triangles": 25560,
+     "materials": 3,
+     "embeddedImages": 2,
+     "uvPrimitives": 2,
+     "normalPrimitives": 36,
+     "tangentPrimitives": 0,
+     "normalMappedMaterials": 0,
+     "ormMappedMaterials": 0
+    },
+    {
+     "path": "/docs/v2r/evidence/A5/generic/runtime/matrix-marker.glb",
+     "sha256": "f28d6058346454f9ce572e6e4b6678e5d814edbab5d96381f5f6a7ae6ee1834a",
+     "bytes": 994952,
+     "meshCount": 47,
+     "primitiveCount": 47,
+     "triangles": 13124,
+     "materials": 5,
+     "embeddedImages": 0,
+     "uvPrimitives": 0,
+     "normalPrimitives": 47,
+     "tangentPrimitives": 0,
+     "normalMappedMaterials": 0,
+     "ormMappedMaterials": 0
+    },
+    {
+     "path": "/docs/v2r/evidence/A7/landmark/north-exchanger.glb",
+     "sha256": "e5e7a15687b260514a6d53451accdf0f7cfe824a636b8bba80d2a17faec0cc34",
+     "bytes": 75604,
+     "meshCount": 1,
+     "primitiveCount": 5,
+     "triangles": 1536,
+     "materials": 5,
+     "embeddedImages": 0,
+     "uvPrimitives": 0,
+     "normalPrimitives": 5,
+     "tangentPrimitives": 0,
+     "normalMappedMaterials": 0,
+     "ormMappedMaterials": 0
+    },
+    {
+     "path": "/docs/v2r/evidence/A7/generic/foldleaf.glb",
+     "sha256": "466bae50ec1181317940c2b2c374915fc58d79766d772dd712eaa0bb9c64897c",
+     "bytes": 893888,
+     "meshCount": 17,
+     "primitiveCount": 71,
+     "triangles": 11742,
+     "materials": 14,
+     "embeddedImages": 0,
+     "uvPrimitives": 0,
+     "normalPrimitives": 71,
+     "tangentPrimitives": 0,
+     "normalMappedMaterials": 0,
+     "ormMappedMaterials": 0
+    },
+    {
+     "path": "/docs/v2r/evidence/A7/celestial/tidal-walk.glb",
+     "sha256": "9c82df82a6659c825208ed8e7407831f8e7ffaca82533f2c382e6ab1785cd0e4",
+     "bytes": 317180,
+     "meshCount": 288,
+     "primitiveCount": 288,
+     "triangles": 3214,
+     "materials": 14,
+     "embeddedImages": 0,
+     "uvPrimitives": 0,
+     "normalPrimitives": 288,
+     "tangentPrimitives": 0,
+     "normalMappedMaterials": 0,
+     "ormMappedMaterials": 0
+    },
+    {
+     "path": "/docs/v2r/evidence/A5/generic/runtime/foldleaf-entry.glb",
+     "sha256": "eeb43663b474580341a59b642ce5759cd02bc3e2e87b754c566379de453982a6",
+     "bytes": 6717540,
+     "meshCount": 9,
+     "primitiveCount": 44,
+     "triangles": 35280,
+     "materials": 11,
+     "embeddedImages": 18,
+     "uvPrimitives": 44,
+     "normalPrimitives": 44,
+     "tangentPrimitives": 44,
+     "normalMappedMaterials": 6,
+     "ormMappedMaterials": 6
+    },
+    {
+     "path": "/docs/v2r/evidence/A7/generic/foldleaf-far.glb",
+     "sha256": "5ece952af3e20ddbfc3fc4b80dc68fdf6f62ae650905eb26f696a972ec962573",
+     "bytes": 563616,
+     "meshCount": 17,
+     "primitiveCount": 64,
+     "triangles": 7198,
+     "materials": 14,
+     "embeddedImages": 0,
+     "uvPrimitives": 0,
+     "normalPrimitives": 64,
+     "tangentPrimitives": 0,
+     "normalMappedMaterials": 0,
+     "ormMappedMaterials": 0
+    },
+    {
+     "path": "/docs/v2r/evidence/A7/research/research-center-far.glb",
+     "sha256": "ce42ae8a4a8d034aa04b1bd8ea900b70964805c1f982e27b4c70da4e0e6f5863",
+     "bytes": 241068,
+     "meshCount": 14,
+     "primitiveCount": 41,
+     "triangles": 4144,
+     "materials": 15,
+     "embeddedImages": 0,
+     "uvPrimitives": 0,
+     "normalPrimitives": 41,
+     "tangentPrimitives": 0,
+     "normalMappedMaterials": 0,
+     "ormMappedMaterials": 0
+    },
+    {
+     "path": "/docs/v2r/evidence/A7/celestial/tidal-walk-far.glb",
+     "sha256": "18d341180161f949afe666146475571d573cd3329e1aef2492ff58bab7959665",
+     "bytes": 193824,
+     "meshCount": 151,
+     "primitiveCount": 151,
+     "triangles": 2102,
+     "materials": 13,
+     "embeddedImages": 0,
+     "uvPrimitives": 0,
+     "normalPrimitives": 151,
+     "tangentPrimitives": 0,
+     "normalMappedMaterials": 0,
+     "ormMappedMaterials": 0
+    },
+    {
+     "path": "/docs/v2r/evidence/A7/research/research-center.glb",
+     "sha256": "a110153ae5599bbf2d78f81535cbfabef07b3231054ca67172e27964a9992d7b",
+     "bytes": 4490332,
+     "meshCount": 13,
+     "primitiveCount": 58,
+     "triangles": 82008,
+     "materials": 20,
+     "embeddedImages": 0,
+     "uvPrimitives": 0,
+     "normalPrimitives": 58,
+     "tangentPrimitives": 0,
+     "normalMappedMaterials": 0,
+     "ormMappedMaterials": 0
+    },
+    {
+     "path": "/docs/v2r/evidence/A7/landmark/meridian-court.glb",
+     "sha256": "7799e8c8c430c7f362dd674f333f681bec947cf9b1d57ee611d73f61391483a1",
+     "bytes": 11107456,
+     "meshCount": 62,
+     "primitiveCount": 165,
+     "triangles": 158532,
+     "materials": 27,
+     "embeddedImages": 27,
+     "uvPrimitives": 109,
+     "normalPrimitives": 165,
+     "tangentPrimitives": 109,
+     "normalMappedMaterials": 10,
+     "ormMappedMaterials": 10
+    }
+   ],
+   "panel": {
+    "mode": "hidden",
+    "buildingId": null,
+    "noteId": null,
+    "noteKind": null,
+    "historyDepth": 2,
+    "projection": "map",
+    "layerVisibility": {
+     "formal": true,
+     "free": false,
+     "study": false
+    },
+    "focusId": null,
+    "canEdit": false,
+    "editing": false,
+    "holoNodeId": null
+   },
+   "draft": null,
+   "authority": {
+    "realWorkspaceOpens": 0,
+    "realLearningWrites": 0,
+    "formalGraphWrites": 0,
+    "realRewardWrites": 0,
+    "modelCalls": 0,
+    "syntheticNoteStorage": "memory-only"
+   }
+  }
+ },
+ "checks": {},
+ "chrome": "Chrome/159.0.8154.108",
+ "devices": {
+  "devices": [
+   {
+    "deviceString": "NVIDIA GeForce RTX 5070 Laptop GPU",
+    "vendorId": 4318,
+    "deviceId": 11608,
+    "driverVersion": "32.0.15.9621"
+   },
+   {
+    "deviceString": "Intel(R) UHD Graphics",
+    "vendorId": 32902,
+    "deviceId": 42891,
+    "driverVersion": "32.0.101.6651"
+   },
+   {
+    "deviceString": "Intel(R) UHD Graphics",
+    "vendorId": 32902,
+    "deviceId": 42891,
+    "driverVersion": "32.0.101.6651"
+   },
+   {
+    "deviceString": "Intel(R) UHD Graphics",
+    "vendorId": 32902,
+    "deviceId": 42891,
+    "driverVersion": "32.0.101.6651"
+   },
+   {
+    "deviceString": "Microsoft Basic Render Driver",
+    "vendorId": 5140,
+    "deviceId": 140,
+    "driverVersion": "10.0.26100.10248"
+   }
+  ],
+  "webgl": "enabled"
+ },
+ "events": [
+  {
+   "type": "atlas-selection",
+   "ms": 1112.5,
+   "id": "G-AI",
+   "via": "actual-3d-ray",
+   "trusted": true,
+   "display": "universe"
+  },
+  {
+   "type": "transition-start",
+   "ms": 1112.8999999985099,
+   "label": "chart-to-3d-galaxy",
+   "id": 1
+  },
+  {
+   "type": "drag",
+   "ms": 4373,
+   "layer": "galaxy",
+   "dx": 14.2857666015625,
+   "dy": -18.28570556640625,
+   "trusted": true
+  },
+  {
+   "type": "drag",
+   "ms": 4403.39999999851,
+   "layer": "galaxy",
+   "dx": 14.28564453125,
+   "dy": -18.28570556640625,
+   "trusted": true
+  },
+  {
+   "type": "drag",
+   "ms": 4433.89999999851,
+   "layer": "galaxy",
+   "dx": 14.2857666015625,
+   "dy": -18.28570556640625,
+   "trusted": true
+  },
+  {
+   "type": "drag",
+   "ms": 4464,
+   "layer": "galaxy",
+   "dx": 14.28564453125,
+   "dy": -18.2857666015625,
+   "trusted": true
+  },
+  {
+   "type": "drag",
+   "ms": 4494.5999999940395,
+   "layer": "galaxy",
+   "dx": 14.2857666015625,
+   "dy": -18.28570556640625,
+   "trusted": true
+  },
+  {
+   "type": "drag",
+   "ms": 4525.5,
+   "layer": "galaxy",
+   "dx": 14.28564453125,
+   "dy": -18.28570556640625,
+   "trusted": true
+  },
+  {
+   "type": "drag",
+   "ms": 4556.19999999553,
+   "layer": "galaxy",
+   "dx": 14.2857666015625,
+   "dy": -18.28570556640625,
+   "trusted": true
+  },
+  {
+   "type": "atlas-selection",
+   "ms": 4622.79999999702,
+   "id": "P-ML-01",
+   "via": "actual-3d-ray",
+   "trusted": true,
+   "display": "galaxy"
+  },
+  {
+   "type": "transition-start",
+   "ms": 4632.0999999940395,
+   "label": "matched-planet-orbital-entry",
+   "id": 2
+  }
+ ],
+ "transfers": [
+  {
+   "id": 1,
+   "name": "chart-to-3d-galaxy",
+   "durationMs": 1250,
+   "samples": [
+    {
+     "u": 0.0034400000011919475,
+     "p": [
+      0.00043282488294663963,
+      8.288136056425015e-05,
+      63.99804272479283
+     ],
+     "q": [
+      -8.319475889179291e-06,
+      5.101711031784898e-06,
+      1.2301016358631115e-06,
+      0.9999999999516227
+     ],
+     "fov": 36.000247935694
+    },
+    {
+     "u": 1,
+     "p": [
+      12.219999999999999,
+      2.34,
+      8.739999999999995
+     ],
+     "q": [
+      -0.23187724275601174,
+      0.14219293416389825,
+      0.03428492124180383,
+      0.9616853216833323
+     ],
+     "fov": 43
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "name": "matched-planet-orbital-entry",
+   "durationMs": 1550,
+   "samples": [
+    {
+     "u": 0,
+     "p": [
+      -8.290937533893814,
+      -5.821147467581634,
+      49.26248797921146
+     ],
+     "q": [
+      0.05751761263644944,
+      -0.09291518811125096,
+      0.0053765363656232525,
+      0.9939967730891097
+     ],
+     "fov": 43
+    },
+    {
+     "u": 0.024516129035142043,
+     "p": [
+      -8.215510011067439,
+      -5.654092481753455,
+      49.115027199298325
+     ],
+     "q": [
+      0.056048920060111876,
+      -0.09279268422649016,
+      0.005371786047587085,
+      0.9940921387018392
+     ],
+     "fov": 43.02305746783124
+    },
+    {
+     "u": 0.03980645161578709,
+     "p": [
+      -8.094273953275556,
+      -5.387675608637443,
+      48.87801244544748
+     ],
+     "q": [
+      0.05368549421687181,
+      -0.09259514706585749,
+      0.005364118053486968,
+      0.9942410334964306
+     ],
+     "fov": 43.06015762816797
+    },
+    {
+     "u": 0.05477419355127143,
+     "p": [
+      -7.9227416311767325,
+      -5.015105390896058,
+      48.5426727574105
+     ],
+     "q": [
+      0.050335555614533734,
+      -0.09231430411672338,
+      0.005353199179108691,
+      0.994442428879103
+     ],
+     "fov": 43.11273558947853
+    },
+    {
+     "u": 0.07458064516417454,
+     "p": [
+      -7.6188656527086405,
+      -4.367496137417771,
+      47.948615903144315
+     ],
+     "q": [
+      0.04438284602354444,
+      -0.09181279300916864,
+      0.005333651615789179,
+      0.99477239918443
+     ],
+     "fov": 43.20614284777062
+    },
+    {
+     "u": 0.09451612903514205,
+     "p": [
+      -7.229227464569517,
+      -3.5599009312589125,
+      47.18691821863351
+     ],
+     "q": [
+      0.03671380299343489,
+      -0.09116203718235533,
+      0.005308194331978112,
+      0.9951449154366694
+     ],
+     "fov": 43.32644578626342
+    },
+    {
+     "u": 0.11393548387385195,
+     "p": [
+      -6.77406786958244,
+      -2.648163267922703,
+      46.29715938529978
+     ],
+     "q": [
+      0.02769903522318355,
+      -0.09039040867704691,
+      0.005277876373426897,
+      0.9955071478838753
+     ],
+     "fov": 43.4678157031556
+    },
+    {
+     "u": 0.1290967741964326,
+     "p": [
+      -6.370369669320352,
+      -1.8673652279253143,
+      45.50802129697516
+     ],
+     "q": [
+      0.019648535657224096,
+      -0.08969521951192647,
+      0.005250442176989463,
+      0.9957615856720825
+     ],
+     "fov": 43.594033486238985
+    },
+    {
+     "u": 0.14451612903514205,
+     "p": [
+      -5.9194254521615495,
+      -1.0254081242284945,
+      44.62655247106853
+     ],
+     "q": [
+      0.010589596787516392,
+      -0.08890607247027209,
+      0.005219166457998278,
+      0.9959700452419601
+     ],
+     "fov": 43.73603817961225
+    },
+    {
+     "u": 0.1595483870996583,
+     "p": [
+      -5.443514775391657,
+      -0.17063310523222003,
+      43.6963086218038
+     ],
+     "q": [
+      0.0009471412077758576,
+      -0.08805809759376007,
+      0.005185405153498251,
+      0.9961013934058593
+     ],
+     "fov": 43.88717506290365
+    },
+    {
+     "u": 0.17470967742223895,
+     "p": [
+      -4.930283923732764,
+      0.7131729089731889,
+      42.6931472671283
+     ],
+     "q": [
+      -0.00955361846869393,
+      -0.0871252640571992,
+      0.0051480862578970115,
+      0.9961382504175809
+     ],
+     "fov": 44.05176399218792
+    },
+    {
+     "u": 0.1897419354867552,
+     "p": [
+      -4.39160429136866,
+      1.5993471003548414,
+      41.640277278283364
+     ],
+     "q": [
+      -0.02069864327763036,
+      -0.0861245000588227,
+      0.00510784757953608,
+      0.996056246679467
+     ],
+     "fov": 44.2264697527395
+    },
+    {
+     "u": 0.20477419355127144,
+     "p": [
+      -3.8264756527944446,
+      2.484392211059675,
+      40.53574784052882
+     ],
+     "q": [
+      -0.032538497746527624,
+      -0.08504927054396834,
+      0.00506438906506395,
+      0.9958324255153251
+     ],
+     "fov": 44.41211246067938
+    },
+    {
+     "u": 0.22490322580933583,
+     "p": [
+      -3.0341317063337616,
+      3.6500623210927174,
+      38.98719281433334
+     ],
+     "q": [
+      -0.04941782286522118,
+      -0.08349485353865164,
+      0.005001164773172981,
+      0.9952695497033615
+     ],
+     "fov": 44.676902700947274
+    },
+    {
+     "u": 0.23974193548675518,
+     "p": [
+      -2.4282748985250837,
+      4.483364467796842,
+      37.8031547626993
+     ],
+     "q": [
+      -0.06256558935019174,
+      -0.08226651033790866,
+      0.004950882970945907,
+      0.994632222011681
+     ],
+     "fov": 44.88330581559711
+    },
+    {
+     "u": 0.2552258064544971,
+     "p": [
+      -1.780410645508061,
+      5.3198357725593235,
+      36.53706494195168
+     ],
+     "q": [
+      -0.07687909684727584,
+      -0.08091172435970743,
+      0.004895110230076482,
+      0.9937398730175423
+     ],
+     "fov": 45.108206235424994
+    },
+    {
+     "u": 0.27006451613191645,
+     "p": [
+      -1.1479879351245756,
+      6.0826832405623295,
+      35.30119525556778
+     ],
+     "q": [
+      -0.09112755760573485,
+      -0.07954488922262576,
+      0.004838518540479208,
+      0.9926454390071547
+     ],
+     "fov": 45.3323339327741
+    },
+    {
+     "u": 0.2898709677448196,
+     "p": [
+      -0.2920316736138808,
+      7.031694693344764,
+      33.628567701346924
+     ],
+     "q": [
+      -0.11089110713063402,
+      -0.07761880160625836,
+      0.0047582433865352314,
+      0.9907854677559742
+     ],
+     "fov": 45.64371398894711
+    },
+    {
+     "u": 0.3096129032286908,
+     "p": [
+      0.5675554599315227,
+      7.888933838009687,
+      31.948922618556917
+     ],
+     "q": [
+      -0.13135583298260015,
+      -0.07558718458783277,
+      0.004672929256888294,
+      0.9884383574101585
+     ],
+     "fov": 45.96687782224298
+    },
+    {
+     "u": 0.32451612903514204,
+     "p": [
+      1.2162162103416847,
+      8.4725012400531,
+      30.681481864775968
+     ],
+     "q": [
+      -0.147255825028071,
+      -0.0739824232843052,
+      0.004605095342053307,
+      0.9863169450725129
+     ],
+     "fov": 46.21856731178775
+    },
+    {
+     "u": 0.34006451613191646,
+     "p": [
+      1.8891222807903816,
+      9.020241929964167,
+      29.366714012240084
+     ],
+     "q": [
+      -0.16421060969476822,
+      -0.07224566863420935,
+      0.0045312572734216485,
+      0.9837656767415656
+     ],
+     "fov": 46.48762529069907
+    },
+    {
+     "u": 0.3595483870996583,
+     "p": [
+      2.7219626075293846,
+      9.616361328013182,
+      27.73952240207039
+     ],
+     "q": [
+      -0.18591677173303273,
+      -0.06998339858024706,
+      0.0044344408582371354,
+      0.9800600051250945
+     ],
+     "fov": 46.833230203820186
+    },
+    {
+     "u": 0.37464516129320646,
+     "p": [
+      3.355871486238847,
+      10.008741297314133,
+      26.501049911009712
+     ],
+     "q": [
+      -0.20303432376994232,
+      -0.06816831593620329,
+      0.004356262196900489,
+      0.9767861419232851
+     ],
+     "fov": 47.10679558368051
+    },
+    {
+     "u": 0.3896129032286908,
+     "p": [
+      3.971838260720471,
+      10.338377122990156,
+      25.297672856844336
+     ],
+     "q": [
+      -0.2202179215662476,
+      -0.06631837799108421,
+      0.00427614128994809,
+      0.9731842859280775
+     ],
+     "fov": 47.38242424206109
+    },
+    {
+     "u": 0.40483870968030333,
+     "p": [
+      4.583370003209886,
+      10.614290727107747,
+      24.103001836636874
+     ],
+     "q": [
+      -0.23787238592156626,
+      -0.06438834504538524,
+      0.004192092951207048,
+      0.969150811481364
+     ],
+     "fov": 47.6667603219635
+    },
+    {
+     "u": 0.42019354838998085,
+     "p": [
+      5.182642699390145,
+      10.833816879977494,
+      22.932320921929467
+     ],
+     "q": [
+      -0.25581136335186294,
+      -0.062396288132647644,
+      0.004104868785982368,
+      0.9647022336760596
+     ],
+     "fov": 47.95698980781634
+    },
+    {
+     "u": 0.4393548387125614,
+     "p": [
+      5.903168617984514,
+      11.028953960475032,
+      21.524827209377918
+     ],
+     "q": [
+      -0.2783208974659729,
+      -0.059851908673534404,
+      0.00399278365330066,
+      0.9586132091415015
+     ],
+     "fov": 48.32321847113728
+    },
+    {
+     "u": 0.45438709677707767,
+     "p": [
+      6.44542755095055,
+      11.12439170876581,
+      20.46560641247553
+     ],
+     "q": [
+      -0.29602479631536777,
+      -0.05781512706607277,
+      0.0039025303577997993,
+      0.9534209465422843
+     ],
+     "fov": 48.61301576973601
+    },
+    {
+     "u": 0.47367741935772256,
+     "p": [
+      7.109681505371634,
+      11.178272491644014,
+      19.168137833051183
+     ],
+     "q": [
+      -0.3187312318069134,
+      -0.055156000675485976,
+      0.003784016707685206,
+      0.9462314191982262
+     ],
+     "fov": 48.98718387441062
+    },
+    {
+     "u": 0.48877419355127133,
+     "p": [
+      7.603668578798452,
+      11.171115080468445,
+      18.203285009105958
+     ],
+     "q": [
+      -0.33644185182900554,
+      -0.05304467128651921,
+      0.0036893835155180077,
+      0.9402018568558826
+     ],
+     "fov": 49.28113355545858
+    },
+    {
+     "u": 0.5040645161319164,
+     "p": [
+      8.080151648186572,
+      11.123922893051843,
+      17.27265353298413
+     ],
+     "q": [
+      -0.3542820555538908,
+      -0.050884165832193046,
+      0.003592071193197109,
+      0.9337462844930706
+     ],
+     "fov": 49.57925631875061
+    },
+    {
+     "u": 0.5196129032286908,
+     "p": [
+      8.539677927887386,
+      11.03882555679913,
+      16.37517285773612
+     ],
+     "q": [
+      -0.3722816675772309,
+      -0.048669314232165,
+      0.0034918252713965993,
+      0.926836266551089
+     ],
+     "fov": 49.88225545813034
+    },
+    {
+     "u": 0.5351612903254647,
+     "p": [
+      8.973820427864705,
+      10.920519256695464,
+      15.527298829869025
+     ],
+     "q": [
+      -0.39009763832081373,
+      -0.046441604525528396,
+      0.0033905136507537095,
+      0.9195952992283085
+     ],
+     "fov": 50.18451492892709
+    },
+    {
+     "u": 0.5503225806480453,
+     "p": [
+      9.372745200607977,
+      10.777184820248284,
+      14.748232552254212
+     ],
+     "q": [
+      -0.4072552371482554,
+      -0.04426207108262355,
+      0.003290934524019527,
+      0.9122352824950116
+     ],
+     "fov": 50.4779770127105
+    },
+    {
+     "u": 0.565419354841594,
+     "p": [
+      9.74623627276404,
+      10.610820989052412,
+      14.018862184787402
+     ],
+     "q": [
+      -0.42409339993913786,
+      -0.04208972441821875,
+      0.0031912424513062406,
+      0.9046342129270137
+     ],
+     "fov": 50.7683980775031
+    },
+    {
+     "u": 0.5802580645190134,
+     "p": [
+      10.090614177518773,
+      10.427836028532191,
+      13.346369295765477
+     ],
+     "q": [
+      -0.44037121789078476,
+      -0.03995741297461142,
+      0.003092967901020899,
+      0.8969208600268626
+     ],
+     "fov": 51.0515910162989
+    },
+    {
+     "u": 0.5953548387125616,
+     "p": [
+      10.418348589919594,
+      10.225290017111547,
+      12.706400419064433
+     ],
+     "q": [
+      -0.456622822276873,
+      -0.03779605164656512,
+      0.002992938181365658,
+      0.888852124358645
+     ],
+     "fov": 51.336876882024725
+    },
+    {
+     "u": 0.6102580645190133,
+     "p": [
+      10.720086516023324,
+      10.012335113736484,
+      12.117216469518798
+     ],
+     "q": [
+      -0.47232989435936057,
+      -0.03567540998799677,
+      0.002894392847571735,
+      0.8806948157600949
+     ],
+     "fov": 51.615182124976066
+    },
+    {
+     "u": 0.6253548387125615,
+     "p": [
+      11.004368235341236,
+      9.786500382856651,
+      11.562138521004591
+     ],
+     "q": [
+      -0.48787113978800356,
+      -0.03354560518756221,
+      0.0027950293716891726,
+      0.872266376255193
+     ],
+     "fov": 51.893204416424894
+    },
+    {
+     "u": 0.6406451612932066,
+     "p": [
+      11.271171711475688,
+      9.550328643549664,
+      11.041207556085826
+     ],
+     "q": [
+      -0.5032036638927548,
+      -0.03141273254272381,
+      0.002695134779866511,
+      0.8635925249373255
+     ],
+     "fov": 52.17024577038511
+    },
+    {
+     "u": 0.6558064516157872,
+     "p": [
+      11.515603098800648,
+      9.311460932288002,
+      10.563976077052107
+     ],
+     "q": [
+      -0.5179744622871,
+      -0.029327335657901986,
+      0.002597093671530143,
+      0.8548892436485909
+     ],
+     "fov": 52.4398859299625
+    },
+    {
+     "u": 0.6756774193577229,
+     "p": [
+      11.807156838242301,
+      8.995414617277323,
+      9.99476742310135
+     ],
+     "q": [
+      -0.5366397817064966,
+      -0.026647559204323986,
+      0.0024705793122214237,
+      0.8433869506438416
+     ],
+     "fov": 52.78474146995846
+    },
+    {
+     "u": 0.6909032258093359,
+     "p": [
+      12.009656210634942,
+      8.753786081277022,
+      9.599440051646983
+     ],
+     "q": [
+      -0.5503791920764655,
+      -0.024642096996270398,
+      0.002375515173604801,
+      0.8345477031976922
+     ],
+     "fov": 53.041723490483676
+    },
+    {
+     "u": 0.7060000000028841,
+     "p": [
+      12.193594158401321,
+      8.516817420223175,
+      9.2403631966829
+     ],
+     "q": [
+      -0.5634964709331158,
+      -0.022700477075671164,
+      0.002283167165455057,
+      0.8258033680811405
+     ],
+     "fov": 53.28971278404669
+    },
+    {
+     "u": 0.721483870970626,
+     "p": [
+      12.365825257431945,
+      8.27826799497973,
+      8.904153511408808
+     ],
+     "q": [
+      -0.576406309841628,
+      -0.02076299332330524,
+      0.0021907145394560287,
+      0.8168964835600776
+     ],
+     "fov": 53.53644770514755
+    },
+    {
+     "u": 0.7363870967770779,
+     "p": [
+      12.516832017431865,
+      8.054469346052297,
+      8.609387392403018
+     ],
+     "q": [
+      -0.5882937343201009,
+      -0.01895487614283621,
+      0.0021041656964571895,
+      0.808422394121317
+     ],
+     "fov": 53.76611331143463
+    },
+    {
+     "u": 0.7557419354867553,
+     "p": [
+      12.692801024771347,
+      7.774418599421051,
+      8.265910407377639
+     ],
+     "q": [
+      -0.6029169491588074,
+      -0.01669783783785775,
+      0.0019957664136695066,
+      0.7976266993681937
+     ],
+     "fov": 54.05207797286715
+    },
+    {
+     "u": 0.7758064516157872,
+     "p": [
+      12.853049020701128,
+      7.499070867575835,
+      7.953135991174892
+     ],
+     "q": [
+      -0.6170721547067386,
+      -0.014477231437657598,
+      0.0018887274180913382,
+      0.7867711219689141
+     ],
+     "fov": 54.33273603609028
+    },
+    {
+     "u": 0.7907096774222391,
+     "p": [
+      12.958633009920385,
+      7.305717730080852,
+      7.747065256698528
+     ],
+     "q": [
+      -0.6269051221395725,
+      -0.012913148856361542,
+      0.0018131041704519243,
+      0.7789864768242438
+     ],
+     "fov": 54.53005796610322
+    },
+    {
+     "u": 0.8099354838738521,
+     "p": [
+      13.079293550516741,
+      7.071702492923751,
+      7.511579834846357
+     ],
+     "q": [
+      -0.6387101922531496,
+      -0.011011186254354793,
+      0.0017208891756060512,
+      0.7693666763186862
+     ],
+     "fov": 54.769659434880325
+    },
+    {
+     "u": 0.8251612903254646,
+     "p": [
+      13.163356806423531,
+      6.899530265459387,
+      7.347526378946535
+     ],
+     "q": [
+      -0.6473405160697207,
+      -0.009603471288618538,
+      0.0016524576133573562,
+      0.7621386350117889
+     ],
+     "fov": 54.94678442109922
+    },
+    {
+     "u": 0.840709677422239,
+     "p": [
+      13.239517817930897,
+      6.736359767577273,
+      7.1989003466737245
+     ],
+     "q": [
+      -0.6554847030190045,
+      -0.008261260986103842,
+      0.0015870684139774188,
+      0.7551615965400098
+     ],
+     "fov": 55.115522324472806
+    },
+    {
+     "u": 0.8604516129061097,
+     "p": [
+      13.323191521989777,
+      6.54840407436142,
+      7.035620546629173
+     ],
+     "q": [
+      -0.6648322258784108,
+      -0.0067037263350128,
+      0.0015110158899472685,
+      0.7469611022789362
+     ],
+     "fov": 55.31117945769463
+    },
+    {
+     "u": 0.8800645161319165,
+     "p": [
+      13.393035482640196,
+      6.383804968566466,
+      6.899334174146759
+     ],
+     "q": [
+      -0.6729953122940441,
+      -0.0053282206392674105,
+      0.0014436971796878994,
+      0.739626145720603
+     ],
+     "fov": 55.48385928309689
+    },
+    {
+     "u": 0.8958064516157872,
+     "p": [
+      13.440244960821406,
+      6.268176478852154,
+      6.807217959110958
+     ],
+     "q": [
+      -0.6787202899835619,
+      -0.0043547720987016725,
+      0.0013959681785908956,
+      0.7343826354138845
+     ],
+     "fov": 55.60601452930837
+    },
+    {
+     "u": 0.9106451612932066,
+     "p": [
+      13.477990683002991,
+      6.172981249445573,
+      6.733569865099171
+     ],
+     "q": [
+      -0.6834292817074168,
+      -0.0035485282227161637,
+      0.0013563825768309425,
+      0.7300068390629242
+     ],
+     "fov": 55.707162101256934
+    },
+    {
+     "u": 0.926193548389981,
+     "p": [
+      13.510873069651144,
+      6.087930578888392,
+      6.669412653630684
+     ],
+     "q": [
+      -0.6876340902646194,
+      -0.0028242940503347327,
+      0.0013207812581790682,
+      0.7260507122825063
+     ],
+     "fov": 55.798005070428324
+    },
+    {
+     "u": 0.9458709677448197,
+     "p": [
+      13.543158425368214,
+      6.002385588334867,
+      6.606421966963544
+     ],
+     "q": [
+      -0.6918618531981753,
+      -0.00209193210243902,
+      0.0012847397155109988,
+      0.7220257262405052
+     ],
+     "fov": 55.889855349128766
+    },
+    {
+     "u": 0.9608387096803035,
+     "p": [
+      13.560978636988473,
+      5.954258920693535,
+      6.571654389845082
+     ],
+     "q": [
+      -0.6942399656259945,
+      -0.0016781132306862901,
+      0.0012643564680044994,
+      0.71974054732683
+     ],
+     "fov": 55.941750848685714
+    },
+    {
+     "u": 0.9757419354867553,
+     "p": [
+      13.573053190725702,
+      5.921267367055364,
+      6.548097011627481
+     ],
+     "q": [
+      -0.6958701249809579,
+      -0.0013936619738093806,
+      0.0012503378379468994,
+      0.718165206286534
+     ],
+     "fov": 55.97742144937621
+    },
+    {
+     "u": 0.990709677422239,
+     "p": [
+      13.579505196876948,
+      5.903508929049545,
+      6.535509293156496
+     ],
+     "q": [
+      -0.6967475871359512,
+      -0.0012402849981181464,
+      0.0012427763906521087,
+      0.7173142386849689
+     ],
+     "fov": 55.996654754413534
+    },
+    {
+     "u": 1,
+     "p": [
+      13.580623225110624,
+      5.900422393522982,
+      6.533328052809729
+     ],
+     "q": [
+      -0.6969000960679841,
+      -0.001213607967212102,
+      0.0012414610364878437,
+      0.7171661188529694
+     ],
+     "fov": 56
+    }
+   ]
+  }
+ ],
+ "trace": [
+  {
+   "worldId": "cognisphere.v2.a8.tidal-arc",
+   "planetId": "P-ML-01",
+   "mode": "manual",
+   "routeId": null,
+   "phase": "orbit",
+   "coordinate": [
+    -125,
+    46000,
+    215
+   ],
+   "position": [
+    -284.7199575582017,
+    45998.04333339892,
+    489.71832700010697
+   ],
+   "forward": [
+    0.0034710656624951657,
+    -0.9995832609566657,
+    -0.02865756651227303
+   ],
+   "up": [
+    -8.914056861237296e-05,
+    0.02865742974985895,
+    -0.999589287544685
+   ],
+   "clearance": 46000,
+   "elapsed": 0.007399999999999636,
+   "headingDeg": 0,
+   "pitchDeg": -88.7,
+   "manualFrame": 1,
+   "effectiveDt": 0.007399999999999636,
+   "transitionSerial": 0,
+   "speedMps": 0,
+   "speedMultiplier": 1,
+   "input": {
+    "forward": 0,
+    "strafe": 0,
+    "rise": 0,
+    "yaw": 0,
+    "pitch": 0,
+    "fast": false,
+    "fine": false
+   },
+   "blockedBy": null,
+   "insideCloud": 0,
+   "ms": 6191.19999999553,
+   "entryId": "v3",
+   "drawFrame": 296
+  },
+  {
+   "worldId": "cognisphere.v2.a8.tidal-arc",
+   "planetId": "P-ML-01",
+   "mode": "manual",
+   "routeId": null,
+   "phase": "orbit",
+   "coordinate": [
+    -125,
+    46000,
+    215
+   ],
+   "position": [
+    -284.7199575582017,
+    45998.04333339892,
+    489.71832700010697
+   ],
+   "forward": [
+    0.0034710656624951657,
+    -0.9995832609566657,
+    -0.02865756651227303
+   ],
+   "up": [
+    -8.914056861237296e-05,
+    0.02865742974985895,
+    -0.999589287544685
+   ],
+   "clearance": 46000,
+   "elapsed": 0.08239999999999964,
+   "headingDeg": 0,
+   "pitchDeg": -88.7,
+   "manualFrame": 2,
+   "effectiveDt": 0.075,
+   "transitionSerial": 0,
+   "speedMps": 0,
+   "speedMultiplier": 1,
+   "input": {
+    "forward": 0,
+    "strafe": 0,
+    "rise": 0,
+    "yaw": 0,
+    "pitch": 0,
+    "fast": false,
+    "fine": false
+   },
+   "blockedBy": null,
+   "insideCloud": 0,
+   "ms": 7655.39999999851,
+   "entryId": "v3",
+   "drawFrame": 297
+  },
+  {
+   "worldId": "cognisphere.v2.a8.tidal-arc",
+   "planetId": "P-ML-01",
+   "mode": "manual",
+   "routeId": null,
+   "phase": "orbit",
+   "coordinate": [
+    -125,
+    46000,
+    215
+   ],
+   "position": [
+    -284.7199575582017,
+    45998.04333339892,
+    489.71832700010697
+   ],
+   "forward": [
+    0.0034710656624951657,
+    -0.9995832609566657,
+    -0.02865756651227303
+   ],
+   "up": [
+    -8.914056861237296e-05,
+    0.02865742974985895,
+    -0.999589287544685
+   ],
+   "clearance": 46000,
+   "elapsed": 0.10599999999999818,
+   "headingDeg": 0,
+   "pitchDeg": -88.7,
+   "manualFrame": 3,
+   "effectiveDt": 0.023599999999998546,
+   "transitionSerial": 0,
+   "speedMps": 0,
+   "speedMultiplier": 1,
+   "input": {
+    "forward": 0,
+    "strafe": 0,
+    "rise": 0,
+    "yaw": 0,
+    "pitch": 0,
+    "fast": false,
+    "fine": false
+   },
+   "blockedBy": null,
+   "insideCloud": 0,
+   "ms": 7679.19999999553,
+   "entryId": "v3",
+   "drawFrame": 298
+  },
+  {
+   "worldId": "cognisphere.v2.a8.tidal-arc",
+   "planetId": "P-ML-01",
+   "mode": "manual",
+   "routeId": null,
+   "phase": "orbit",
+   "coordinate": [
+    -125,
+    46000,
+    215
+   ],
+   "position": [
+    -284.7199575582017,
+    45998.04333339892,
+    489.71832700010697
+   ],
+   "forward": [
+    0.0034710656624951657,
+    -0.9995832609566657,
+    -0.02865756651227303
+   ],
+   "up": [
+    -8.914056861237296e-05,
+    0.02865742974985895,
+    -0.999589287544685
+   ],
+   "clearance": 46000,
+   "elapsed": 0.11349999999999819,
+   "headingDeg": 0,
+   "pitchDeg": -88.7,
+   "manualFrame": 4,
+   "effectiveDt": 0.0075,
+   "transitionSerial": 0,
+   "speedMps": 0,
+   "speedMultiplier": 1,
+   "input": {
+    "forward": 0,
+    "strafe": 0,
+    "rise": 0,
+    "yaw": 0,
+    "pitch": 0,
+    "fast": false,
+    "fine": false
+   },
+   "blockedBy": null,
+   "insideCloud": 0,
+   "ms": 7686.29999999702,
+   "entryId": "v3",
+   "drawFrame": 299
+  },
+  {
+   "worldId": "cognisphere.v2.a8.tidal-arc",
+   "planetId": "P-ML-01",
+   "mode": "manual",
+   "routeId": null,
+   "phase": "orbit",
+   "coordinate": [
+    -125,
+    46000,
+    215
+   ],
+   "position": [
+    -284.7199575582017,
+    45998.04333339892,
+    489.71832700010697
+   ],
+   "forward": [
+    0.0034710656624951657,
+    -0.9995832609566657,
+    -0.02865756651227303
+   ],
+   "up": [
+    -8.914056861237296e-05,
+    0.02865742974985895,
+    -0.999589287544685
+   ],
+   "clearance": 46000,
+   "elapsed": 0.12159999999999854,
+   "headingDeg": 0,
+   "pitchDeg": -88.7,
+   "manualFrame": 5,
+   "effectiveDt": 0.008100000000000364,
+   "transitionSerial": 0,
+   "speedMps": 0,
+   "speedMultiplier": 1,
+   "input": {
+    "forward": 0,
+    "strafe": 0,
+    "rise": 0,
+    "yaw": 0,
+    "pitch": 0,
+    "fast": false,
+    "fine": false
+   },
+   "blockedBy": null,
+   "insideCloud": 0,
+   "ms": 7693.5999999940395,
+   "entryId": "v3",
+   "drawFrame": 300
+  },
+  {
+   "worldId": "cognisphere.v2.a8.tidal-arc",
+   "planetId": "P-ML-01",
+   "mode": "manual",
+   "routeId": null,
+   "phase": "orbit",
+   "coordinate": [
+    -125,
+    46000,
+    215
+   ],
+   "position": [
+    -284.7199575582017,
+    45998.04333339892,
+    489.71832700010697
+   ],
+   "forward": [
+    0.0034710656624951657,
+    -0.9995832609566657,
+    -0.02865756651227303
+   ],
+   "up": [
+    -8.914056861237296e-05,
+    0.02865742974985895,
+    -0.999589287544685
+   ],
+   "clearance": 46000,
+   "elapsed": 0.1286999999999989,
+   "headingDeg": 0,
+   "pitchDeg": -88.7,
+   "manualFrame": 6,
+   "effectiveDt": 0.007100000000000364,
+   "transitionSerial": 0,
+   "speedMps": 0,
+   "speedMultiplier": 1,
+   "input": {
+    "forward": 0,
+    "strafe": 0,
+    "rise": 0,
+    "yaw": 0,
+    "pitch": 0,
+    "fast": false,
+    "fine": false
+   },
+   "blockedBy": null,
+   "insideCloud": 0,
+   "ms": 7699.0999999940395,
+   "entryId": "v3",
+   "drawFrame": 301
+  },
+  {
+   "worldId": "cognisphere.v2.a8.tidal-arc",
+   "planetId": "P-ML-01",
+   "mode": "manual",
+   "routeId": null,
+   "phase": "orbit",
+   "coordinate": [
+    -125,
+    46000,
+    215
+   ],
+   "position": [
+    -284.7199575582017,
+    45998.04333339892,
+    489.71832700010697
+   ],
+   "forward": [
+    0.0034710656624951657,
+    -0.9995832609566657,
+    -0.02865756651227303
+   ],
+   "up": [
+    -8.914056861237296e-05,
+    0.02865742974985895,
+    -0.999589287544685
+   ],
+   "clearance": 46000,
+   "elapsed": 0.13599999999999818,
+   "headingDeg": 0,
+   "pitchDeg": -88.7,
+   "manualFrame": 7,
+   "effectiveDt": 0.007299999999999272,
+   "transitionSerial": 0,
+   "speedMps": 0,
+   "speedMultiplier": 1,
+   "input": {
+    "forward": 0,
+    "strafe": 0,
+    "rise": 0,
+    "yaw": 0,
+    "pitch": 0,
+    "fast": false,
+    "fine": false
+   },
+   "blockedBy": null,
+   "insideCloud": 0,
+   "ms": 7703.79999999702,
+   "entryId": "v3",
+   "drawFrame": 302
+  },
+  {
+   "worldId": "cognisphere.v2.a8.tidal-arc",
+   "planetId": "P-ML-01",
+   "mode": "manual",
+   "routeId": null,
+   "phase": "orbit",
+   "coordinate": [
+    -125,
+    46000,
+    215
+   ],
+   "position": [
+    -284.7199575582017,
+    45998.04333339892,
+    489.71832700010697
+   ],
+   "forward": [
+    0.0034710656624951657,
+    -0.9995832609566657,
+    -0.02865756651227303
+   ],
+   "up": [
+    -8.914056861237296e-05,
+    0.02865742974985895,
+    -0.999589287544685
+   ],
+   "clearance": 46000,
+   "elapsed": 0.14379999999999926,
+   "headingDeg": 0,
+   "pitchDeg": -88.7,
+   "manualFrame": 8,
+   "effectiveDt": 0.007800000000001092,
+   "transitionSerial": 0,
+   "speedMps": 0,
+   "speedMultiplier": 1,
+   "input": {
+    "forward": 0,
+    "strafe": 0,
+    "rise": 0,
+    "yaw": 0,
+    "pitch": 0,
+    "fast": false,
+    "fine": false
+   },
+   "blockedBy": null,
+   "insideCloud": 0,
+   "ms": 7711.69999999553,
+   "entryId": "v3",
+   "drawFrame": 303
+  },
+  {
+   "worldId": "cognisphere.v2.a8.tidal-arc",
+   "planetId": "P-ML-01",
+   "mode": "manual",
+   "routeId": null,
+   "phase": "orbit",
+   "coordinate": [
+    -125,
+    46000,
+    215
+   ],
+   "position": [
+    -284.7199575582017,
+    45998.04333339892,
+    489.71832700010697
+   ],
+   "forward": [
+    0.0034710656624951657,
+    -0.9995832609566657,
+    -0.02865756651227303
+   ],
+   "up": [
+    -8.914056861237296e-05,
+    0.02865742974985895,
+    -0.999589287544685
+   ],
+   "clearance": 46000,
+   "elapsed": 0.15099999999999816,
+   "headingDeg": 0,
+   "pitchDeg": -88.7,
+   "manualFrame": 9,
+   "effectiveDt": 0.007199999999998909,
+   "transitionSerial": 0,
+   "speedMps": 0,
+   "speedMultiplier": 1,
+   "input": {
+    "forward": 0,
+    "strafe": 0,
+    "rise": 0,
+    "yaw": 0,
+    "pitch": 0,
+    "fast": false,
+    "fine": false
+   },
+   "blockedBy": null,
+   "insideCloud": 0,
+   "ms": 7719,
+   "entryId": "v3",
+   "drawFrame": 304
+  },
+  {
+   "worldId": "cognisphere.v2.a8.tidal-arc",
+   "planetId": "P-ML-01",
+   "mode": "manual",
+   "routeId": null,
+   "phase": "orbit",
+   "coordinate": [
+    -125,
+    46000,
+    215
+   ],
+   "position": [
+    -284.7199575582017,
+    45998.04333339892,
+    489.71832700010697
+   ],
+   "forward": [
+    0.0034710656624951657,
+    -0.9995832609566657,
+    -0.02865756651227303
+   ],
+   "up": [
+    -8.914056861237296e-05,
+    0.02865742974985895,
+    -0.999589287544685
+   ],
+   "clearance": 46000,
+   "elapsed": 0.15829999999999925,
+   "headingDeg": 0,
+   "pitchDeg": -88.7,
+   "manualFrame": 10,
+   "effectiveDt": 0.007300000000001091,
+   "transitionSerial": 0,
+   "speedMps": 0,
+   "speedMultiplier": 1,
+   "input": {
+    "forward": 0,
+    "strafe": 0,
+    "rise": 0,
+    "yaw": 0,
+    "pitch": 0,
+    "fast": false,
+    "fine": false
+   },
+   "blockedBy": null,
+   "insideCloud": 0,
+   "ms": 7726.29999999702,
+   "entryId": "v3",
+   "drawFrame": 305
+  },
+  {
+   "worldId": "cognisphere.v2.a8.tidal-arc",
+   "planetId": "P-ML-01",
+   "mode": "manual",
+   "routeId": null,
+   "phase": "orbit",
+   "coordinate": [
+    -125,
+    46000,
+    215
+   ],
+   "position": [
+    -284.7199575582017,
+    45998.04333339892,
+    489.71832700010697
+   ],
+   "forward": [
+    0.0034710656624951657,
+    -0.9995832609566657,
+    -0.02865756651227303
+   ],
+   "up": [
+    -8.914056861237296e-05,
+    0.02865742974985895,
+    -0.999589287544685
+   ],
+   "clearance": 46000,
+   "elapsed": 0.16559999999999853,
+   "headingDeg": 0,
+   "pitchDeg": -88.7,
+   "manualFrame": 11,
+   "effectiveDt": 0.007299999999999272,
+   "transitionSerial": 0,
+   "speedMps": 0,
+   "speedMultiplier": 1,
+   "input": {
+    "forward": 0,
+    "strafe": 0,
+    "rise": 0,
+    "yaw": 0,
+    "pitch": 0,
+    "fast": false,
+    "fine": false
+   },
+   "blockedBy": null,
+   "insideCloud": 0,
+   "ms": 7733.5,
+   "entryId": "v3",
+   "drawFrame": 306
+  },
+  {
+   "worldId": "cognisphere.v2.a8.tidal-arc",
+   "planetId": "P-ML-01",
+   "mode": "manual",
+   "routeId": null,
+   "phase": "orbit",
+   "coordinate": [
+    -125,
+    46000,
+    215
+   ],
+   "position": [
+    -284.7199575582017,
+    45998.04333339892,
+    489.71832700010697
+   ],
+   "forward": [
+    0.0034710656624951657,
+    -0.9995832609566657,
+    -0.02865756651227303
+   ],
+   "up": [
+    -8.914056861237296e-05,
+    0.02865742974985895,
+    -0.999589287544685
+   ],
+   "clearance": 46000,
+   "elapsed": 0.17359999999999853,
+   "headingDeg": 0,
+   "pitchDeg": -88.7,
+   "manualFrame": 12,
+   "effectiveDt": 0.008,
+   "transitionSerial": 0,
+   "speedMps": 0,
+   "speedMultiplier": 1,
+   "input": {
+    "forward": 0,
+    "strafe": 0,
+    "rise": 0,
+    "yaw": 0,
+    "pitch": 0,
+    "fast": false,
+    "fine": false
+   },
+   "blockedBy": null,
+   "insideCloud": 0,
+   "ms": 7744.5,
+   "entryId": "v3",
+   "drawFrame": 308
+  },
+  {
+   "worldId": "cognisphere.v2.a8.tidal-arc",
+   "planetId": "P-ML-01",
+   "mode": "manual",
+   "routeId": null,
+   "phase": "orbit",
+   "coordinate": [
+    -125,
+    46000,
+    215
+   ],
+   "position": [
+    -284.7199575582017,
+    45998.04333339892,
+    489.71832700010697
+   ],
+   "forward": [
+    0.0034710656624951657,
+    -0.9995832609566657,
+    -0.02865756651227303
+   ],
+   "up": [
+    -8.914056861237296e-05,
+    0.02865742974985895,
+    -0.999589287544685
+   ],
+   "clearance": 46000,
+   "elapsed": 0.18159999999999854,
+   "headingDeg": 0,
+   "pitchDeg": -88.7,
+   "manualFrame": 13,
+   "effectiveDt": 0.008,
+   "transitionSerial": 0,
+   "speedMps": 0,
+   "speedMultiplier": 1,
+   "input": {
+    "forward": 0,
+    "strafe": 0,
+    "rise": 0,
+    "yaw": 0,
+    "pitch": 0,
+    "fast": false,
+    "fine": false
+   },
+   "blockedBy": null,
+   "insideCloud": 0,
+   "ms": 7749.19999999553,
+   "entryId": "v3",
+   "drawFrame": 309
+  },
+  {
+   "worldId": "cognisphere.v2.a8.tidal-arc",
+   "planetId": "P-ML-01",
+   "mode": "manual",
+   "routeId": null,
+   "phase": "orbit",
+   "coordinate": [
+    -125,
+    46000,
+    215
+   ],
+   "position": [
+    -284.7199575582017,
+    45998.04333339892,
+    489.71832700010697
+   ],
+   "forward": [
+    0.0034710656624951657,
+    -0.9995832609566657,
+    -0.02865756651227303
+   ],
+   "up": [
+    -8.914056861237296e-05,
+    0.02865742974985895,
+    -0.999589287544685
+   ],
+   "clearance": 46000,
+   "elapsed": 0.18899999999999817,
+   "headingDeg": 0,
+   "pitchDeg": -88.7,
+   "manualFrame": 14,
+   "effectiveDt": 0.007399999999999636,
+   "transitionSerial": 0,
+   "speedMps": 0,
+   "speedMultiplier": 1,
+   "input": {
+    "forward": 0,
+    "strafe": 0,
+    "rise": 0,
+    "yaw": 0,
+    "pitch": 0,
+    "fast": false,
+    "fine": false
+   },
+   "blockedBy": null,
+   "insideCloud": 0,
+   "ms": 7756.69999999553,
+   "entryId": "v3",
+   "drawFrame": 310
+  },
+  {
+   "worldId": "cognisphere.v2.a8.tidal-arc",
+   "planetId": "P-ML-01",
+   "mode": "manual",
+   "routeId": null,
+   "phase": "orbit",
+   "coordinate": [
+    -125,
+    46000,
+    215
+   ],
+   "position": [
+    -284.7199575582017,
+    45998.04333339892,
+    489.71832700010697
+   ],
+   "forward": [
+    0.0034710656624951657,
+    -0.9995832609566657,
+    -0.02865756651227303
+   ],
+   "up": [
+    -8.914056861237296e-05,
+    0.02865742974985895,
+    -0.999589287544685
+   ],
+   "clearance": 46000,
+   "elapsed": 0.19689999999999963,
+   "headingDeg": 0,
+   "pitchDeg": -88.7,
+   "manualFrame": 15,
+   "effectiveDt": 0.007900000000001454,
+   "transitionSerial": 0,
+   "speedMps": 0,
+   "speedMultiplier": 1,
+   "input": {
+    "forward": 0,
+    "strafe": 0,
+    "rise": 0,
+    "yaw": 0,
+    "pitch": 0,
+    "fast": false,
+    "fine": false
+   },
+   "blockedBy": null,
+   "insideCloud": 0,
+   "ms": 7764.79999999702,
+   "entryId": "v3",
+   "drawFrame": 311
+  },
+  {
+   "worldId": "cognisphere.v2.a8.tidal-arc",
+   "planetId": "P-ML-01",
+   "mode": "manual",
+   "routeId": null,
+   "phase": "orbit",
+   "coordinate": [
+    -125,
+    46000,
+    215
+   ],
+   "position": [
+    -284.7199575582017,
+    45998.04333339892,
+    489.71832700010697
+   ],
+   "forward": [
+    0.0034710656624951657,
+    -0.9995832609566657,
+    -0.02865756651227303
+   ],
+   "up": [
+    -8.914056861237296e-05,
+    0.02865742974985895,
+    -0.999589287544685
+   ],
+   "clearance": 46000,
+   "elapsed": 0.20509999999999853,
+   "headingDeg": 0,
+   "pitchDeg": -88.7,
+   "manualFrame": 16,
+   "effectiveDt": 0.008199999999998908,
+   "transitionSerial": 0,
+   "speedMps": 0,
+   "speedMultiplier": 1,
+   "input": {
+    "forward": 0,
+    "strafe": 0,
+    "rise": 0,
+    "yaw": 0,
+    "pitch": 0,
+    "fast": false,
+    "fine": false
+   },
+   "blockedBy": null,
+   "insideCloud": 0,
+   "ms": 7773,
+   "entryId": "v3",
+   "drawFrame": 312
+  },
+  {
+   "worldId": "cognisphere.v2.a8.tidal-arc",
+   "planetId": "P-ML-01",
+   "mode": "manual",
+   "routeId": null,
+   "phase": "orbit",
+   "coordinate": [
+    -125,
+    46000,
+    215
+   ],
+   "position": [
+    -284.7199575582017,
+    45998.04333339892,
+    489.71832700010697
+   ],
+   "forward": [
+    0.0034710656624951657,
+    -0.9995832609566657,
+    -0.02865756651227303
+   ],
+   "up": [
+    -8.914056861237296e-05,
+    0.02865742974985895,
+    -0.999589287544685
+   ],
+   "clearance": 46000,
+   "elapsed": 0.21289999999999962,
+   "headingDeg": 0,
+   "pitchDeg": -88.7,
+   "manualFrame": 17,
+   "effectiveDt": 0.007800000000001092,
+   "transitionSerial": 0,
+   "speedMps": 0,
+   "speedMultiplier": 1,
+   "input": {
+    "forward": 0,
+    "strafe": 0,
+    "rise": 0,
+    "yaw": 0,
+    "pitch": 0,
+    "fast": false,
+    "fine": false
+   },
+   "blockedBy": null,
+   "insideCloud": 0,
+   "ms": 7780.69999999553,
+   "entryId": "v3",
+   "drawFrame": 313
+  },
+  {
+   "worldId": "cognisphere.v2.a8.tidal-arc",
+   "planetId": "P-ML-01",
+   "mode": "manual",
+   "routeId": null,
+   "phase": "orbit",
+   "coordinate": [
+    -125,
+    46000,
+    215
+   ],
+   "position": [
+    -284.7199575582017,
+    45998.04333339892,
+    489.71832700010697
+   ],
+   "forward": [
+    0.0034710656624951657,
+    -0.9995832609566657,
+    -0.02865756651227303
+   ],
+   "up": [
+    -8.914056861237296e-05,
+    0.02865742974985895,
+    -0.999589287544685
+   ],
+   "clearance": 46000,
+   "elapsed": 0.22089999999999962,
+   "headingDeg": 0,
+   "pitchDeg": -88.7,
+   "manualFrame": 18,
+   "effectiveDt": 0.008,
+   "transitionSerial": 0,
+   "speedMps": 0,
+   "speedMultiplier": 1,
+   "input": {
+    "forward": 0,
+    "strafe": 0,
+    "rise": 0,
+    "yaw": 0,
+    "pitch": 0,
+    "fast": false,
+    "fine": false
+   },
+   "blockedBy": null,
+   "insideCloud": 0,
+   "ms": 7788.5999999940395,
+   "entryId": "v3",
+   "drawFrame": 314
+  },
+  {
+   "worldId": "cognisphere.v2.a8.tidal-arc",
+   "planetId": "P-ML-01",
+   "mode": "manual",
+   "routeId": null,
+   "phase": "orbit",
+   "coordinate": [
+    -125,
+    46000,
+    215
+   ],
+   "position": [
+    -284.7199575582017,
+    45998.04333339892,
+    489.71832700010697
+   ],
+   "forward": [
+    0.0034710656624951657,
+    -0.9995832609566657,
+    -0.02865756651227303
+   ],
+   "up": [
+    -8.914056861237296e-05,
+    0.02865742974985895,
+    -0.999589287544685
+   ],
+   "clearance": 46000,
+   "elapsed": 0.22889999999999963,
+   "headingDeg": 0,
+   "pitchDeg": -88.7,
+   "manualFrame": 19,
+   "effectiveDt": 0.008,
+   "transitionSerial": 0,
+   "speedMps": 0,
+   "speedMultiplier": 1,
+   "input": {
+    "forward": 0,
+    "strafe": 0,
+    "rise": 0,
+    "yaw": 0,
+    "pitch": 0,
+    "fast": false,
+    "fine": false
+   },
+   "blockedBy": null,
+   "insideCloud": 0,
+   "ms": 7796.5,
+   "entryId": "v3",
+   "drawFrame": 315
+  },
+  {
+   "worldId": "cognisphere.v2.a8.tidal-arc",
+   "planetId": "P-ML-01",
+   "mode": "manual",
+   "routeId": null,
+   "phase": "orbit",
+   "coordinate": [
+    -125,
+    46000,
+    215
+   ],
+   "position": [
+    -284.7199575582017,
+    45998.04333339892,
+    489.71832700010697
+   ],
+   "forward": [
+    0.0034710656624951657,
+    -0.9995832609566657,
+    -0.02865756651227303
+   ],
+   "up": [
+    -8.914056861237296e-05,
+    0.02865742974985895,
+    -0.999589287544685
+   ],
+   "clearance": 46000,
+   "elapsed": 0.23659999999999853,
+   "headingDeg": 0,
+   "pitchDeg": -88.7,
+   "manualFrame": 20,
+   "effectiveDt": 0.007699999999998908,
+   "transitionSerial": 0,
+   "speedMps": 0,
+   "speedMultiplier": 1,
+   "input": {
+    "forward": 0,
+    "strafe": 0,
+    "rise": 0,
+    "yaw": 0,
+    "pitch": 0,
+    "fast": false,
+    "fine": false
+   },
+   "blockedBy": null,
+   "insideCloud": 0,
+   "ms": 7804.29999999702,
+   "entryId": "v3",
+   "drawFrame": 316
+  },
+  {
+   "worldId": "cognisphere.v2.a8.tidal-arc",
+   "planetId": "P-ML-01",
+   "mode": "manual",
+   "routeId": null,
+   "phase": "orbit",
+   "coordinate": [
+    -125,
+    46000,
+    215
+   ],
+   "position": [
+    -284.7199575582017,
+    45998.04333339892,
+    489.71832700010697
+   ],
+   "forward": [
+    0.0034710656624951657,
+    -0.9995832609566657,
+    -0.02865756651227303
+   ],
+   "up": [
+    -8.914056861237296e-05,
+    0.02865742974985895,
+    -0.999589287544685
+   ],
+   "clearance": 46000,
+   "elapsed": 0.2446999999999989,
+   "headingDeg": 0,
+   "pitchDeg": -88.7,
+   "manualFrame": 21,
+   "effectiveDt": 0.008100000000000364,
+   "transitionSerial": 0,
+   "speedMps": 0,
+   "speedMultiplier": 1,
+   "input": {
+    "forward": 0,
+    "strafe": 0,
+    "rise": 0,
+    "yaw": 0,
+    "pitch": 0,
+    "fast": false,
+    "fine": false
+   },
+   "blockedBy": null,
+   "insideCloud": 0,
+   "ms": 7812.5,
+   "entryId": "v3",
+   "drawFrame": 317
+  },
+  {
+   "worldId": "cognisphere.v2.a8.tidal-arc",
+   "planetId": "P-ML-01",
+   "mode": "manual",
+   "routeId": null,
+   "phase": "orbit",
+   "coordinate": [
+    -125,
+    46000,
+    215
+   ],
+   "position": [
+    -284.7199575582017,
+    45998.04333339892,
+    489.71832700010697
+   ],
+   "forward": [
+    0.0034710656624951657,
+    -0.9995832609566657,
+    -0.02865756651227303
+   ],
+   "up": [
+    -8.914056861237296e-05,
+    0.02865742974985895,
+    -0.999589287544685
+   ],
+   "clearance": 46000,
+   "elapsed": 0.25279999999999925,
+   "headingDeg": 0,
+   "pitchDeg": -88.7,
+   "manualFrame": 22,
+   "effectiveDt": 0.008100000000000364,
+   "transitionSerial": 0,
+   "speedMps": 0,
+   "speedMultiplier": 1,
+   "input": {
+    "forward": 0,
+    "strafe": 0,
+    "rise": 0,
+    "yaw": 0,
+    "pitch": 0,
+    "fast": false,
+    "fine": false
+   },
+   "blockedBy": null,
+   "insideCloud": 0,
+   "ms": 7820.69999999553,
+   "entryId": "v3",
+   "drawFrame": 318
+  },
+  {
+   "worldId": "cognisphere.v2.a8.tidal-arc",
+   "planetId": "P-ML-01",
+   "mode": "manual",
+   "routeId": null,
+   "phase": "orbit",
+   "coordinate": [
+    -125,
+    46000,
+    215
+   ],
+   "position": [
+    -284.7199575582017,
+    45998.04333339892,
+    489.71832700010697
+   ],
+   "forward": [
+    0.0034710656624951657,
+    -0.9995832609566657,
+    -0.02865756651227303
+   ],
+   "up": [
+    -8.914056861237296e-05,
+    0.02865742974985895,
+    -0.999589287544685
+   ],
+   "clearance": 46000,
+   "elapsed": 0.26079999999999925,
+   "headingDeg": 0,
+   "pitchDeg": -88.7,
+   "manualFrame": 23,
+   "effectiveDt": 0.008,
+   "transitionSerial": 0,
+   "speedMps": 0,
+   "speedMultiplier": 1,
+   "input": {
+    "forward": 0,
+    "strafe": 0,
+    "rise": 0,
+    "yaw": 0,
+    "pitch": 0,
+    "fast": false,
+    "fine": false
+   },
+   "blockedBy": null,
+   "insideCloud": 0,
+   "ms": 7829.5,
+   "entryId": "v3",
+   "drawFrame": 319
+  },
+  {
+   "worldId": "cognisphere.v2.a8.tidal-arc",
+   "planetId": "P-ML-01",
+   "mode": "manual",
+   "routeId": null,
+   "phase": "orbit",
+   "coordinate": [
+    -125,
+    46000,
+    215
+   ],
+   "position": [
+    -284.7199575582017,
+    45998.04333339892,
+    489.71832700010697
+   ],
+   "forward": [
+    0.0034710656624951657,
+    -0.9995832609566657,
+    -0.02865756651227303
+   ],
+   "up": [
+    -8.914056861237296e-05,
+    0.02865742974985895,
+    -0.999589287544685
+   ],
+   "clearance": 46000,
+   "elapsed": 0.2681999999999989,
+   "headingDeg": 0,
+   "pitchDeg": -88.7,
+   "manualFrame": 24,
+   "effectiveDt": 0.007399999999999636,
+   "transitionSerial": 0,
+   "speedMps": 0,
+   "speedMultiplier": 1,
+   "input": {
+    "forward": 0,
+    "strafe": 0,
+    "rise": 0,
+    "yaw": 0,
+    "pitch": 0,
+    "fast": false,
+    "fine": false
+   },
+   "blockedBy": null,
+   "insideCloud": 0,
+   "ms": 7836,
+   "entryId": "v3",
+   "drawFrame": 320
+  },
+  {
+   "worldId": "cognisphere.v2.a8.tidal-arc",
+   "planetId": "P-ML-01",
+   "mode": "manual",
+   "routeId": null,
+   "phase": "orbit",
+   "coordinate": [
+    -125,
+    46000,
+    215
+   ],
+   "position": [
+    -284.7199575582017,
+    45998.04333339892,
+    489.71832700010697
+   ],
+   "forward": [
+    0.0034710656624951657,
+    -0.9995832609566657,
+    -0.02865756651227303
+   ],
+   "up": [
+    -8.914056861237296e-05,
+    0.02865742974985895,
+    -0.999589287544685
+   ],
+   "clearance": 46000,
+   "elapsed": 0.27629999999999927,
+   "headingDeg": 0,
+   "pitchDeg": -88.7,
+   "manualFrame": 25,
+   "effectiveDt": 0.008100000000000364,
+   "transitionSerial": 0,
+   "speedMps": 0,
+   "speedMultiplier": 1,
+   "input": {
+    "forward": 0,
+    "strafe": 0,
+    "rise": 0,
+    "yaw": 0,
+    "pitch": 0,
+    "fast": false,
+    "fine": false
+   },
+   "blockedBy": null,
+   "insideCloud": 0,
+   "ms": 7844,
+   "entryId": "v3",
+   "drawFrame": 321
+  },
+  {
+   "worldId": "cognisphere.v2.a8.tidal-arc",
+   "planetId": "P-ML-01",
+   "mode": "manual",
+   "routeId": null,
+   "phase": "orbit",
+   "coordinate": [
+    -125,
+    46000,
+    215
+   ],
+   "position": [
+    -284.7199575582017,
+    45998.04333339892,
+    489.71832700010697
+   ],
+   "forward": [
+    0.0034710656624951657,
+    -0.9995832609566657,
+    -0.02865756651227303
+   ],
+   "up": [
+    -8.914056861237296e-05,
+    0.02865742974985895,
+    -0.999589287544685
+   ],
+   "clearance": 46000,
+   "elapsed": 0.28439999999999965,
+   "headingDeg": 0,
+   "pitchDeg": -88.7,
+   "manualFrame": 26,
+   "effectiveDt": 0.008100000000000364,
+   "transitionSerial": 0,
+   "speedMps": 0,
+   "speedMultiplier": 1,
+   "input": {
+    "forward": 0,
+    "strafe": 0,
+    "rise": 0,
+    "yaw": 0,
+    "pitch": 0,
+    "fast": false,
+    "fine": false
+   },
+   "blockedBy": null,
+   "insideCloud": 0,
+   "ms": 7852,
+   "entryId": "v3",
+   "drawFrame": 322
+  },
+  {
+   "worldId": "cognisphere.v2.a8.tidal-arc",
+   "planetId": "P-ML-01",
+   "mode": "manual",
+   "routeId": null,
+   "phase": "orbit",
+   "coordinate": [
+    -125,
+    46000,
+    215
+   ],
+   "position": [
+    -284.7199575582017,
+    45998.04333339892,
+    489.71832700010697
+   ],
+   "forward": [
+    0.0034710656624951657,
+    -0.9995832609566657,
+    -0.02865756651227303
+   ],
+   "up": [
+    -8.914056861237296e-05,
+    0.02865742974985895,
+    -0.999589287544685
+   ],
+   "clearance": 46000,
+   "elapsed": 0.2919999999999982,
+   "headingDeg": 0,
+   "pitchDeg": -88.7,
+   "manualFrame": 27,
+   "effectiveDt": 0.0075999999999985446,
+   "transitionSerial": 0,
+   "speedMps": 0,
+   "speedMultiplier": 1,
+   "input": {
+    "forward": 0,
+    "strafe": 0,
+    "rise": 0,
+    "yaw": 0,
+    "pitch": 0,
+    "fast": false,
+    "fine": false
+   },
+   "blockedBy": null,
+   "insideCloud": 0,
+   "ms": 7859.69999999553,
+   "entryId": "v3",
+   "drawFrame": 323
+  },
+  {
+   "worldId": "cognisphere.v2.a8.tidal-arc",
+   "planetId": "P-ML-01",
+   "mode": "manual",
+   "routeId": null,
+   "phase": "orbit",
+   "coordinate": [
+    -125,
+    46000,
+    215
+   ],
+   "position": [
+    -284.7199575582017,
+    45998.04333339892,
+    489.71832700010697
+   ],
+   "forward": [
+    0.0034710656624951657,
+    -0.9995832609566657,
+    -0.02865756651227303
+   ],
+   "up": [
+    -8.914056861237296e-05,
+    0.02865742974985895,
+    -0.999589287544685
+   ],
+   "clearance": 46000,
+   "elapsed": 0.3004999999999982,
+   "headingDeg": 0,
+   "pitchDeg": -88.7,
+   "manualFrame": 28,
+   "effectiveDt": 0.0085,
+   "transitionSerial": 0,
+   "speedMps": 0,
+   "speedMultiplier": 1,
+   "input": {
+    "forward": 0,
+    "strafe": 0,
+    "rise": 0,
+    "yaw": 0,
+    "pitch": 0,
+    "fast": false,
+    "fine": false
+   },
+   "blockedBy": null,
+   "insideCloud": 0,
+   "ms": 7868.0999999940395,
+   "entryId": "v3",
+   "drawFrame": 324
+  },
+  {
+   "worldId": "cognisphere.v2.a8.tidal-arc",
+   "planetId": "P-ML-01",
+   "mode": "manual",
+   "routeId": null,
+   "phase": "orbit",
+   "coordinate": [
+    -125,
+    46000,
+    215
+   ],
+   "position": [
+    -284.7199575582017,
+    45998.04333339892,
+    489.71832700010697
+   ],
+   "forward": [
+    0.0034710656624951657,
+    -0.9995832609566657,
+    -0.02865756651227303
+   ],
+   "up": [
+    -8.914056861237296e-05,
+    0.02865742974985895,
+    -0.999589287544685
+   ],
+   "clearance": 46000,
+   "elapsed": 0.3083999999999997,
+   "headingDeg": 0,
+   "pitchDeg": -88.7,
+   "manualFrame": 29,
+   "effectiveDt": 0.007900000000001454,
+   "transitionSerial": 0,
+   "speedMps": 0,
+   "speedMultiplier": 1,
+   "input": {
+    "forward": 0,
+    "strafe": 0,
+    "rise": 0,
+    "yaw": 0,
+    "pitch": 0,
+    "fast": false,
+    "fine": false
+   },
+   "blockedBy": null,
+   "insideCloud": 0,
+   "ms": 7876,
+   "entryId": "v3",
+   "drawFrame": 325
+  },
+  {
+   "worldId": "cognisphere.v2.a8.tidal-arc",
+   "planetId": "P-ML-01",
+   "mode": "manual",
+   "routeId": null,
+   "phase": "orbit",
+   "coordinate": [
+    -125,
+    46000,
+    215
+   ],
+   "position": [
+    -284.7199575582017,
+    45998.04333339892,
+    489.71832700010697
+   ],
+   "forward": [
+    0.0034710656624951657,
+    -0.9995832609566657,
+    -0.02865756651227303
+   ],
+   "up": [
+    -8.914056861237296e-05,
+    0.02865742974985895,
+    -0.999589287544685
+   ],
+   "clearance": 46000,
+   "elapsed": 0.3165999999999986,
+   "headingDeg": 0,
+   "pitchDeg": -88.7,
+   "manualFrame": 30,
+   "effectiveDt": 0.008199999999998908,
+   "transitionSerial": 0,
+   "speedMps": 0,
+   "speedMultiplier": 1,
+   "input": {
+    "forward": 0,
+    "strafe": 0,
+    "rise": 0,
+    "yaw": 0,
+    "pitch": 0,
+    "fast": false,
+    "fine": false
+   },
+   "blockedBy": null,
+   "insideCloud": 0,
+   "ms": 7884.39999999851,
+   "entryId": "v3",
+   "drawFrame": 326
+  },
+  {
+   "worldId": "cognisphere.v2.a8.tidal-arc",
+   "planetId": "P-ML-01",
+   "mode": "manual",
+   "routeId": null,
+   "phase": "orbit",
+   "coordinate": [
+    -125,
+    46000,
+    215
+   ],
+   "position": [
+    -284.7199575582017,
+    45998.04333339892,
+    489.71832700010697
+   ],
+   "forward": [
+    0.0034710656624951657,
+    -0.9995832609566657,
+    -0.02865756651227303
+   ],
+   "up": [
+    -8.914056861237296e-05,
+    0.02865742974985895,
+    -0.999589287544685
+   ],
+   "clearance": 46000,
+   "elapsed": 0.3245999999999986,
+   "headingDeg": 0,
+   "pitchDeg": -88.7,
+   "manualFrame": 31,
+   "effectiveDt": 0.008,
+   "transitionSerial": 0,
+   "speedMps": 0,
+   "speedMultiplier": 1,
+   "input": {
+    "forward": 0,
+    "strafe": 0,
+    "rise": 0,
+    "yaw": 0,
+    "pitch": 0,
+    "fast": false,
+    "fine": false
+   },
+   "blockedBy": null,
+   "insideCloud": 0,
+   "ms": 7892.29999999702,
+   "entryId": "v3",
+   "drawFrame": 327
+  },
+  {
+   "worldId": "cognisphere.v2.a8.tidal-arc",
+   "planetId": "P-ML-01",
+   "mode": "manual",
+   "routeId": null,
+   "phase": "orbit",
+   "coordinate": [
+    -125,
+    46000,
+    215
+   ],
+   "position": [
+    -284.7199575582017,
+    45998.04333339892,
+    489.71832700010697
+   ],
+   "forward": [
+    0.0034710656624951657,
+    -0.9995832609566657,
+    -0.02865756651227303
+   ],
+   "up": [
+    -8.914056861237296e-05,
+    0.02865742974985895,
+    -0.999589287544685
+   ],
+   "clearance": 46000,
+   "elapsed": 0.3318999999999997,
+   "headingDeg": 0,
+   "pitchDeg": -88.7,
+   "manualFrame": 32,
+   "effectiveDt": 0.007300000000001091,
+   "transitionSerial": 0,
+   "speedMps": 0,
+   "speedMultiplier": 1,
+   "input": {
+    "forward": 0,
+    "strafe": 0,
+    "rise": 0,
+    "yaw": 0,
+    "pitch": 0,
+    "fast": false,
+    "fine": false
+   },
+   "blockedBy": null,
+   "insideCloud": 0,
+   "ms": 7901.19999999553,
+   "entryId": "v3",
+   "drawFrame": 328
+  },
+  {
+   "worldId": "cognisphere.v2.a8.tidal-arc",
+   "planetId": "P-ML-01",
+   "mode": "manual",
+   "routeId": null,
+   "phase": "orbit",
+   "coordinate": [
+    -125,
+    46000,
+    215
+   ],
+   "position": [
+    -284.7199575582017,
+    45998.04333339892,
+    489.71832700010697
+   ],
+   "forward": [
+    0.0034710656624951657,
+    -0.9995832609566657,
+    -0.02865756651227303
+   ],
+   "up": [
+    -8.914056861237296e-05,
+    0.02865742974985895,
+    -0.999589287544685
+   ],
+   "clearance": 46000,
+   "elapsed": 0.3393999999999997,
+   "headingDeg": 0,
+   "pitchDeg": -88.7,
+   "manualFrame": 33,
+   "effectiveDt": 0.0075,
+   "transitionSerial": 0,
+   "speedMps": 0,
+   "speedMultiplier": 1,
+   "input": {
+    "forward": 0,
+    "strafe": 0,
+    "rise": 0,
+    "yaw": 0,
+    "pitch": 0,
+    "fast": false,
+    "fine": false
+   },
+   "blockedBy": null,
+   "insideCloud": 0,
+   "ms": 7908.69999999553,
+   "entryId": "v3",
+   "drawFrame": 329
+  },
+  {
+   "worldId": "cognisphere.v2.a8.tidal-arc",
+   "planetId": "P-ML-01",
+   "mode": "manual",
+   "routeId": null,
+   "phase": "orbit",
+   "coordinate": [
+    -125,
+    46000,
+    215
+   ],
+   "position": [
+    -284.7199575582017,
+    45998.04333339892,
+    489.71832700010697
+   ],
+   "forward": [
+    0.0034710656624951657,
+    -0.9995832609566657,
+    -0.02865756651227303
+   ],
+   "up": [
+    -8.914056861237296e-05,
+    0.02865742974985895,
+    -0.999589287544685
+   ],
+   "clearance": 46000,
+   "elapsed": 0.3468999999999997,
+   "headingDeg": 0,
+   "pitchDeg": -88.7,
+   "manualFrame": 34,
+   "effectiveDt": 0.0075,
+   "transitionSerial": 0,
+   "speedMps": 0,
+   "speedMultiplier": 1,
+   "input": {
+    "forward": 0,
+    "strafe": 0,
+    "rise": 0,
+    "yaw": 0,
+    "pitch": 0,
+    "fast": false,
+    "fine": false
+   },
+   "blockedBy": null,
+   "insideCloud": 0,
+   "ms": 7915.69999999553,
+   "entryId": "v3",
+   "drawFrame": 330
+  },
+  {
+   "worldId": "cognisphere.v2.a8.tidal-arc",
+   "planetId": "P-ML-01",
+   "mode": "manual",
+   "routeId": null,
+   "phase": "orbit",
+   "coordinate": [
+    -125,
+    46000,
+    215
+   ],
+   "position": [
+    -284.7199575582017,
+    45998.04333339892,
+    489.71832700010697
+   ],
+   "forward": [
+    0.0034710656624951657,
+    -0.9995832609566657,
+    -0.02865756651227303
+   ],
+   "up": [
+    -8.914056861237296e-05,
+    0.02865742974985895,
+    -0.999589287544685
+   ],
+   "clearance": 46000,
+   "elapsed": 0.3548999999999997,
+   "headingDeg": 0,
+   "pitchDeg": -88.7,
+   "manualFrame": 35,
+   "effectiveDt": 0.008,
+   "transitionSerial": 0,
+   "speedMps": 0,
+   "speedMultiplier": 1,
+   "input": {
+    "forward": 0,
+    "strafe": 0,
+    "rise": 0,
+    "yaw": 0,
+    "pitch": 0,
+    "fast": false,
+    "fine": false
+   },
+   "blockedBy": null,
+   "insideCloud": 0,
+   "ms": 7923.19999999553,
+   "entryId": "v3",
+   "drawFrame": 331
+  },
+  {
+   "worldId": "cognisphere.v2.a8.tidal-arc",
+   "planetId": "P-ML-01",
+   "mode": "manual",
+   "routeId": null,
+   "phase": "orbit",
+   "coordinate": [
+    -125,
+    46000,
+    215
+   ],
+   "position": [
+    -284.7199575582017,
+    45998.04333339892,
+    489.71832700010697
+   ],
+   "forward": [
+    0.0034710656624951657,
+    -0.9995832609566657,
+    -0.02865756651227303
+   ],
+   "up": [
+    -8.914056861237296e-05,
+    0.02865742974985895,
+    -0.999589287544685
+   ],
+   "clearance": 46000,
+   "elapsed": 0.36259999999999865,
+   "headingDeg": 0,
+   "pitchDeg": -88.7,
+   "manualFrame": 36,
+   "effectiveDt": 0.007699999999998908,
+   "transitionSerial": 0,
+   "speedMps": 0,
+   "speedMultiplier": 1,
+   "input": {
+    "forward": 0,
+    "strafe": 0,
+    "rise": 0,
+    "yaw": 0,
+    "pitch": 0,
+    "fast": false,
+    "fine": false
+   },
+   "blockedBy": null,
+   "insideCloud": 0,
+   "ms": 7935.0999999940395,
+   "entryId": "v3",
+   "drawFrame": 332
+  },
+  {
+   "worldId": "cognisphere.v2.a8.tidal-arc",
+   "planetId": "P-ML-01",
+   "mode": "manual",
+   "routeId": null,
+   "phase": "orbit",
+   "coordinate": [
+    -125,
+    46000,
+    215
+   ],
+   "position": [
+    -284.7199575582017,
+    45998.04333339892,
+    489.71832700010697
+   ],
+   "forward": [
+    0.0034710656624951657,
+    -0.9995832609566657,
+    -0.02865756651227303
+   ],
+   "up": [
+    -8.914056861237296e-05,
+    0.02865742974985895,
+    -0.999589287544685
+   ],
+   "clearance": 46000,
+   "elapsed": 0.37059999999999865,
+   "headingDeg": 0,
+   "pitchDeg": -88.7,
+   "manualFrame": 37,
+   "effectiveDt": 0.008,
+   "transitionSerial": 0,
+   "speedMps": 0,
+   "speedMultiplier": 1,
+   "input": {
+    "forward": 0,
+    "strafe": 0,
+    "rise": 0,
+    "yaw": 0,
+    "pitch": 0,
+    "fast": false,
+    "fine": false
+   },
+   "blockedBy": null,
+   "insideCloud": 0,
+   "ms": 7940.5,
+   "entryId": "v3",
+   "drawFrame": 333
+  },
+  {
+   "worldId": "cognisphere.v2.a8.tidal-arc",
+   "planetId": "P-ML-01",
+   "mode": "manual",
+   "routeId": null,
+   "phase": "orbit",
+   "coordinate": [
+    -125,
+    46000,
+    215
+   ],
+   "position": [
+    -284.7199575582017,
+    45998.04333339892,
+    489.71832700010697
+   ],
+   "forward": [
+    0.0034710656624951657,
+    -0.9995832609566657,
+    -0.02865756651227303
+   ],
+   "up": [
+    -8.914056861237296e-05,
+    0.02865742974985895,
+    -0.999589287544685
+   ],
+   "clearance": 46000,
+   "elapsed": 0.37809999999999866,
+   "headingDeg": 0,
+   "pitchDeg": -88.7,
+   "manualFrame": 38,
+   "effectiveDt": 0.0075,
+   "transitionSerial": 0,
+   "speedMps": 0,
+   "speedMultiplier": 1,
+   "input": {
+    "forward": 0,
+    "strafe": 0,
+    "rise": 0,
+    "yaw": 0,
+    "pitch": 0,
+    "fast": false,
+    "fine": false
+   },
+   "blockedBy": null,
+   "insideCloud": 0,
+   "ms": 7945.89999999851,
+   "entryId": "v3",
+   "drawFrame": 334
+  },
+  {
+   "worldId": "cognisphere.v2.a8.tidal-arc",
+   "planetId": "P-ML-01",
+   "mode": "manual",
+   "routeId": null,
+   "phase": "orbit",
+   "coordinate": [
+    -125,
+    46000,
+    215
+   ],
+   "position": [
+    -284.7199575582017,
+    45998.04333339892,
+    489.71832700010697
+   ],
+   "forward": [
+    0.0034710656624951657,
+    -0.9995832609566657,
+    -0.02865756651227303
+   ],
+   "up": [
+    -8.914056861237296e-05,
+    0.02865742974985895,
+    -0.999589287544685
+   ],
+   "clearance": 46000,
+   "elapsed": 0.38619999999999904,
+   "headingDeg": 0,
+   "pitchDeg": -88.7,
+   "manualFrame": 39,
+   "effectiveDt": 0.008100000000000364,
+   "transitionSerial": 0,
+   "speedMps": 0,
+   "speedMultiplier": 1,
+   "input": {
+    "forward": 0,
+    "strafe": 0,
+    "rise": 0,
+    "yaw": 0,
+    "pitch": 0,
+    "fast": false,
+    "fine": false
+   },
+   "blockedBy": null,
+   "insideCloud": 0,
+   "ms": 7953.79999999702,
+   "entryId": "v3",
+   "drawFrame": 335
+  },
+  {
+   "worldId": "cognisphere.v2.a8.tidal-arc",
+   "planetId": "P-ML-01",
+   "mode": "manual",
+   "routeId": null,
+   "phase": "orbit",
+   "coordinate": [
+    -125,
+    46000,
+    215
+   ],
+   "position": [
+    -284.7199575582017,
+    45998.04333339892,
+    489.71832700010697
+   ],
+   "forward": [
+    0.0034710656624951657,
+    -0.9995832609566657,
+    -0.02865756651227303
+   ],
+   "up": [
+    -8.914056861237296e-05,
+    0.02865742974985895,
+    -0.999589287544685
+   ],
+   "clearance": 46000,
+   "elapsed": 0.39339999999999975,
+   "headingDeg": 0,
+   "pitchDeg": -88.7,
+   "manualFrame": 40,
+   "effectiveDt": 0.0072000000000007275,
+   "transitionSerial": 0,
+   "speedMps": 0,
+   "speedMultiplier": 1,
+   "input": {
+    "forward": 0,
+    "strafe": 0,
+    "rise": 0,
+    "yaw": 0,
+    "pitch": 0,
+    "fast": false,
+    "fine": false
+   },
+   "blockedBy": null,
+   "insideCloud": 0,
+   "ms": 7961.29999999702,
+   "entryId": "v3",
+   "drawFrame": 336
+  },
+  {
+   "worldId": "cognisphere.v2.a8.tidal-arc",
+   "planetId": "P-ML-01",
+   "mode": "manual",
+   "routeId": null,
+   "phase": "orbit",
+   "coordinate": [
+    -125,
+    46000,
+    215
+   ],
+   "position": [
+    -284.7199575582017,
+    45998.04333339892,
+    489.71832700010697
+   ],
+   "forward": [
+    0.0034710656624951657,
+    -0.9995832609566657,
+    -0.02865756651227303
+   ],
+   "up": [
+    -8.914056861237296e-05,
+    0.02865742974985895,
+    -0.999589287544685
+   ],
+   "clearance": 46000,
+   "elapsed": 0.40089999999999976,
+   "headingDeg": 0,
+   "pitchDeg": -88.7,
+   "manualFrame": 41,
+   "effectiveDt": 0.0075,
+   "transitionSerial": 0,
+   "speedMps": 0,
+   "speedMultiplier": 1,
+   "input": {
+    "forward": 0,
+    "strafe": 0,
+    "rise": 0,
+    "yaw": 0,
+    "pitch": 0,
+    "fast": false,
+    "fine": false
+   },
+   "blockedBy": null,
+   "insideCloud": 0,
+   "ms": 7969.89999999851,
+   "entryId": "v3",
+   "drawFrame": 337
+  },
+  {
+   "worldId": "cognisphere.v2.a8.tidal-arc",
+   "planetId": "P-ML-01",
+   "mode": "manual",
+   "routeId": null,
+   "phase": "orbit",
+   "coordinate": [
+    -125,
+    46000,
+    215
+   ],
+   "position": [
+    -284.7199575582017,
+    45998.04333339892,
+    489.71832700010697
+   ],
+   "forward": [
+    0.0034710656624951657,
+    -0.9995832609566657,
+    -0.02865756651227303
+   ],
+   "up": [
+    -8.914056861237296e-05,
+    0.02865742974985895,
+    -0.999589287544685
+   ],
+   "clearance": 46000,
+   "elapsed": 0.40889999999999976,
+   "headingDeg": 0,
+   "pitchDeg": -88.7,
+   "manualFrame": 42,
+   "effectiveDt": 0.008,
+   "transitionSerial": 0,
+   "speedMps": 0,
+   "speedMultiplier": 1,
+   "input": {
+    "forward": 0,
+    "strafe": 0,
+    "rise": 0,
+    "yaw": 0,
+    "pitch": 0,
+    "fast": false,
+    "fine": false
+   },
+   "blockedBy": null,
+   "insideCloud": 0,
+   "ms": 7978.79999999702,
+   "entryId": "v3",
+   "drawFrame": 338
+  },
+  {
+   "worldId": "cognisphere.v2.a8.tidal-arc",
+   "planetId": "P-ML-01",
+   "mode": "manual",
+   "routeId": null,
+   "phase": "orbit",
+   "coordinate": [
+    -125,
+    46000,
+    215
+   ],
+   "position": [
+    -284.7199575582017,
+    45998.04333339892,
+    489.71832700010697
+   ],
+   "forward": [
+    0.0034710656624951657,
+    -0.9995832609566657,
+    -0.02865756651227303
+   ],
+   "up": [
+    -8.914056861237296e-05,
+    0.02865742974985895,
+    -0.999589287544685
+   ],
+   "clearance": 46000,
+   "elapsed": 0.4169999999999983,
+   "headingDeg": 0,
+   "pitchDeg": -88.7,
+   "manualFrame": 43,
+   "effectiveDt": 0.008099999999998544,
+   "transitionSerial": 0,
+   "speedMps": 0,
+   "speedMultiplier": 1,
+   "input": {
+    "forward": 0,
+    "strafe": 0,
+    "rise": 0,
+    "yaw": 0,
+    "pitch": 0,
+    "fast": false,
+    "fine": false
+   },
+   "blockedBy": null,
+   "insideCloud": 0,
+   "ms": 7989.5999999940395,
+   "entryId": "v3",
+   "drawFrame": 339
+  },
+  {
+   "worldId": "cognisphere.v2.a8.tidal-arc",
+   "planetId": "P-ML-01",
+   "mode": "manual",
+   "routeId": null,
+   "phase": "orbit",
+   "coordinate": [
+    -125,
+    46000,
+    215
+   ],
+   "position": [
+    -284.7199575582017,
+    45998.04333339892,
+    489.71832700010697
+   ],
+   "forward": [
+    0.0034710656624951657,
+    -0.9995832609566657,
+    -0.02865756651227303
+   ],
+   "up": [
+    -8.914056861237296e-05,
+    0.02865742974985895,
+    -0.999589287544685
+   ],
+   "clearance": 46000,
+   "elapsed": 0.4323999999999998,
+   "headingDeg": 0,
+   "pitchDeg": -88.7,
+   "manualFrame": 44,
+   "effectiveDt": 0.015400000000001456,
+   "transitionSerial": 0,
+   "speedMps": 0,
+   "speedMultiplier": 1,
+   "input": {
+    "forward": 0,
+    "strafe": 0,
+    "rise": 0,
+    "yaw": 0,
+    "pitch": 0,
+    "fast": false,
+    "fine": false
+   },
+   "blockedBy": null,
+   "insideCloud": 0,
+   "ms": 8000.39999999851,
+   "entryId": "v3",
+   "drawFrame": 340
+  },
+  {
+   "worldId": "cognisphere.v2.a8.tidal-arc",
+   "planetId": "P-ML-01",
+   "mode": "manual",
+   "routeId": null,
+   "phase": "orbit",
+   "coordinate": [
+    -125,
+    46000,
+    215
+   ],
+   "position": [
+    -284.7199575582017,
+    45998.04333339892,
+    489.71832700010697
+   ],
+   "forward": [
+    0.0034710656624951657,
+    -0.9995832609566657,
+    -0.02865756651227303
+   ],
+   "up": [
+    -8.914056861237296e-05,
+    0.02865742974985895,
+    -0.999589287544685
+   ],
+   "clearance": 46000,
+   "elapsed": 0.43999999999999834,
+   "headingDeg": 0,
+   "pitchDeg": -88.7,
+   "manualFrame": 45,
+   "effectiveDt": 0.0075999999999985446,
+   "transitionSerial": 0,
+   "speedMps": 0,
+   "speedMultiplier": 1,
+   "input": {
+    "forward": 0,
+    "strafe": 0,
+    "rise": 0,
+    "yaw": 0,
+    "pitch": 0,
+    "fast": false,
+    "fine": false
+   },
+   "blockedBy": null,
+   "insideCloud": 0,
+   "ms": 8010.39999999851,
+   "entryId": "v3",
+   "drawFrame": 341
+  },
+  {
+   "worldId": "cognisphere.v2.a8.tidal-arc",
+   "planetId": "P-ML-01",
+   "mode": "manual",
+   "routeId": null,
+   "phase": "orbit",
+   "coordinate": [
+    -125,
+    46000,
+    215
+   ],
+   "position": [
+    -284.7199575582017,
+    45998.04333339892,
+    489.71832700010697
+   ],
+   "forward": [
+    0.0034710656624951657,
+    -0.9995832609566657,
+    -0.02865756651227303
+   ],
+   "up": [
+    -8.914056861237296e-05,
+    0.02865742974985895,
+    -0.999589287544685
+   ],
+   "clearance": 46000,
+   "elapsed": 0.4480999999999987,
+   "headingDeg": 0,
+   "pitchDeg": -88.7,
+   "manualFrame": 46,
+   "effectiveDt": 0.008100000000000364,
+   "transitionSerial": 0,
+   "speedMps": 0,
+   "speedMultiplier": 1,
+   "input": {
+    "forward": 0,
+    "strafe": 0,
+    "rise": 0,
+    "yaw": 0,
+    "pitch": 0,
+    "fast": false,
+    "fine": false
+   },
+   "blockedBy": null,
+   "insideCloud": 0,
+   "ms": 8018.5999999940395,
+   "entryId": "v3",
+   "drawFrame": 342
+  },
+  {
+   "worldId": "cognisphere.v2.a8.tidal-arc",
+   "planetId": "P-ML-01",
+   "mode": "manual",
+   "routeId": null,
+   "phase": "orbit",
+   "coordinate": [
+    -125,
+    46000,
+    215
+   ],
+   "position": [
+    -284.7199575582017,
+    45998.04333339892,
+    489.71832700010697
+   ],
+   "forward": [
+    0.0034710656624951657,
+    -0.9995832609566657,
+    -0.02865756651227303
+   ],
+   "up": [
+    -8.914056861237296e-05,
+    0.02865742974985895,
+    -0.999589287544685
+   ],
+   "clearance": 46000,
+   "elapsed": 0.45599999999999835,
+   "headingDeg": 0,
+   "pitchDeg": -88.7,
+   "manualFrame": 47,
+   "effectiveDt": 0.007899999999999636,
+   "transitionSerial": 0,
+   "speedMps": 0,
+   "speedMultiplier": 1,
+   "input": {
+    "forward": 0,
+    "strafe": 0,
+    "rise": 0,
+    "yaw": 0,
+    "pitch": 0,
+    "fast": false,
+    "fine": false
+   },
+   "blockedBy": null,
+   "insideCloud": 0,
+   "ms": 8027.69999999553,
+   "entryId": "v3",
+   "drawFrame": 343
+  },
+  {
+   "worldId": "cognisphere.v2.a8.tidal-arc",
+   "planetId": "P-ML-01",
+   "mode": "manual",
+   "routeId": null,
+   "phase": "orbit",
+   "coordinate": [
+    -125,
+    46000,
+    215
+   ],
+   "position": [
+    -284.7199575582017,
+    45998.04333339892,
+    489.71832700010697
+   ],
+   "forward": [
+    0.0034710656624951657,
+    -0.9995832609566657,
+    -0.02865756651227303
+   ],
+   "up": [
+    -8.914056861237296e-05,
+    0.02865742974985895,
+    -0.999589287544685
+   ],
+   "clearance": 46000,
+   "elapsed": 0.46399999999999836,
+   "headingDeg": 0,
+   "pitchDeg": -88.7,
+   "manualFrame": 48,
+   "effectiveDt": 0.008,
+   "transitionSerial": 0,
+   "speedMps": 0,
+   "speedMultiplier": 1,
+   "input": {
+    "forward": 0,
+    "strafe": 0,
+    "rise": 0,
+    "yaw": 0,
+    "pitch": 0,
+    "fast": false,
+    "fine": false
+   },
+   "blockedBy": null,
+   "insideCloud": 0,
+   "ms": 8036.5,
+   "entryId": "v3",
+   "drawFrame": 344
+  },
+  {
+   "worldId": "cognisphere.v2.a8.tidal-arc",
+   "planetId": "P-ML-01",
+   "mode": "manual",
+   "routeId": null,
+   "phase": "orbit",
+   "coordinate": [
+    -125,
+    46000,
+    215
+   ],
+   "position": [
+    -284.7199575582017,
+    45998.04333339892,
+    489.71832700010697
+   ],
+   "forward": [
+    0.0034710656624951657,
+    -0.9995832609566657,
+    -0.02865756651227303
+   ],
+   "up": [
+    -8.914056861237296e-05,
+    0.02865742974985895,
+    -0.999589287544685
+   ],
+   "clearance": 46000,
+   "elapsed": 0.4723999999999998,
+   "headingDeg": 0,
+   "pitchDeg": -88.7,
+   "manualFrame": 49,
+   "effectiveDt": 0.008400000000001455,
+   "transitionSerial": 0,
+   "speedMps": 0,
+   "speedMultiplier": 1,
+   "input": {
+    "forward": 0,
+    "strafe": 0,
+    "rise": 0,
+    "yaw": 0,
+    "pitch": 0,
+    "fast": false,
+    "fine": false
+   },
+   "blockedBy": null,
+   "insideCloud": 0,
+   "ms": 8041.0999999940395,
+   "entryId": "v3",
+   "drawFrame": 345
+  },
+  {
+   "worldId": "cognisphere.v2.a8.tidal-arc",
+   "planetId": "P-ML-01",
+   "mode": "manual",
+   "routeId": null,
+   "phase": "orbit",
+   "coordinate": [
+    -125,
+    46000,
+    215
+   ],
+   "position": [
+    -284.7199575582017,
+    45998.04333339892,
+    489.71832700010697
+   ],
+   "forward": [
+    0.0034710656624951657,
+    -0.9995832609566657,
+    -0.02865756651227303
+   ],
+   "up": [
+    -8.914056861237296e-05,
+    0.02865742974985895,
+    -0.999589287544685
+   ],
+   "clearance": 46000,
+   "elapsed": 0.4799999999999984,
+   "headingDeg": 0,
+   "pitchDeg": -88.7,
+   "manualFrame": 50,
+   "effectiveDt": 0.0075999999999985446,
+   "transitionSerial": 0,
+   "speedMps": 0,
+   "speedMultiplier": 1,
+   "input": {
+    "forward": 0,
+    "strafe": 0,
+    "rise": 0,
+    "yaw": 0,
+    "pitch": 0,
+    "fast": false,
+    "fine": false
+   },
+   "blockedBy": null,
+   "insideCloud": 0,
+   "ms": 8047.5999999940395,
+   "entryId": "v3",
+   "drawFrame": 346
+  },
+  {
+   "worldId": "cognisphere.v2.a8.tidal-arc",
+   "planetId": "P-ML-01",
+   "mode": "manual",
+   "routeId": null,
+   "phase": "orbit",
+   "coordinate": [
+    -125,
+    46000,
+    215
+   ],
+   "position": [
+    -284.7199575582017,
+    45998.04333339892,
+    489.71832700010697
+   ],
+   "forward": [
+    0.0034710656624951657,
+    -0.9995832609566657,
+    -0.02865756651227303
+   ],
+   "up": [
+    -8.914056861237296e-05,
+    0.02865742974985895,
+    -0.999589287544685
+   ],
+   "clearance": 46000,
+   "elapsed": 0.4879999999999984,
+   "headingDeg": 0,
+   "pitchDeg": -88.7,
+   "manualFrame": 51,
+   "effectiveDt": 0.008,
+   "transitionSerial": 0,
+   "speedMps": 0,
+   "speedMultiplier": 1,
+   "input": {
+    "forward": 0,
+    "strafe": 0,
+    "rise": 0,
+    "yaw": 0,
+    "pitch": 0,
+    "fast": false,
+    "fine": false
+   },
+   "blockedBy": null,
+   "insideCloud": 0,
+   "ms": 8055.69999999553,
+   "entryId": "v3",
+   "drawFrame": 347
+  },
+  {
+   "worldId": "cognisphere.v2.a8.tidal-arc",
+   "planetId": "P-ML-01",
+   "mode": "manual",
+   "routeId": null,
+   "phase": "orbit",
+   "coordinate": [
+    -125,
+    46000,
+    215
+   ],
+   "position": [
+    -284.7199575582017,
+    45998.04333339892,
+    489.71832700010697
+   ],
+   "forward": [
+    0.0034710656624951657,
+    -0.9995832609566657,
+    -0.02865756651227303
+   ],
+   "up": [
+    -8.914056861237296e-05,
+    0.02865742974985895,
+    -0.999589287544685
+   ],
+   "clearance": 46000,
+   "elapsed": 0.4959999999999984,
+   "headingDeg": 0,
+   "pitchDeg": -88.7,
+   "manualFrame": 52,
+   "effectiveDt": 0.008,
+   "transitionSerial": 0,
+   "speedMps": 0,
+   "speedMultiplier": 1,
+   "input": {
+    "forward": 0,
+    "strafe": 0,
+    "rise": 0,
+    "yaw": 0,
+    "pitch": 0,
+    "fast": false,
+    "fine": false
+   },
+   "blockedBy": null,
+   "insideCloud": 0,
+   "ms": 8063.5999999940395,
+   "entryId": "v3",
+   "drawFrame": 348
+  },
+  {
+   "worldId": "cognisphere.v2.a8.tidal-arc",
+   "planetId": "P-ML-01",
+   "mode": "manual",
+   "routeId": null,
+   "phase": "orbit",
+   "coordinate": [
+    -125,
+    46000,
+    215
+   ],
+   "position": [
+    -284.7199575582017,
+    45998.04333339892,
+    489.71832700010697
+   ],
+   "forward": [
+    0.0034710656624951657,
+    -0.9995832609566657,
+    -0.02865756651227303
+   ],
+   "up": [
+    -8.914056861237296e-05,
+    0.02865742974985895,
+    -0.999589287544685
+   ],
+   "clearance": 46000,
+   "elapsed": 0.5035999999999987,
+   "headingDeg": 0,
+   "pitchDeg": -88.7,
+   "manualFrame": 53,
+   "effectiveDt": 0.007600000000000363,
+   "transitionSerial": 0,
+   "speedMps": 0,
+   "speedMultiplier": 1,
+   "input": {
+    "forward": 0,
+    "strafe": 0,
+    "rise": 0,
+    "yaw": 0,
+    "pitch": 0,
+    "fast": false,
+    "fine": false
+   },
+   "blockedBy": null,
+   "insideCloud": 0,
+   "ms": 8071.19999999553,
+   "entryId": "v3",
+   "drawFrame": 349
+  },
+  {
+   "worldId": "cognisphere.v2.a8.tidal-arc",
+   "planetId": "P-ML-01",
+   "mode": "manual",
+   "routeId": null,
+   "phase": "orbit",
+   "coordinate": [
+    -125,
+    46000,
+    215
+   ],
+   "position": [
+    -284.7199575582017,
+    45998.04333339892,
+    489.71832700010697
+   ],
+   "forward": [
+    0.0034710656624951657,
+    -0.9995832609566657,
+    -0.02865756651227303
+   ],
+   "up": [
+    -8.914056861237296e-05,
+    0.02865742974985895,
+    -0.999589287544685
+   ],
+   "clearance": 46000,
+   "elapsed": 0.5115999999999987,
+   "headingDeg": 0,
+   "pitchDeg": -88.7,
+   "manualFrame": 54,
+   "effectiveDt": 0.008,
+   "transitionSerial": 0,
+   "speedMps": 0,
+   "speedMultiplier": 1,
+   "input": {
+    "forward": 0,
+    "strafe": 0,
+    "rise": 0,
+    "yaw": 0,
+    "pitch": 0,
+    "fast": false,
+    "fine": false
+   },
+   "blockedBy": null,
+   "insideCloud": 0,
+   "ms": 8079.29999999702,
+   "entryId": "v3",
+   "drawFrame": 350
+  },
+  {
+   "worldId": "cognisphere.v2.a8.tidal-arc",
+   "planetId": "P-ML-01",
+   "mode": "manual",
+   "routeId": null,
+   "phase": "orbit",
+   "coordinate": [
+    -125,
+    46000,
+    215
+   ],
+   "position": [
+    -284.7199575582017,
+    45998.04333339892,
+    489.71832700010697
+   ],
+   "forward": [
+    0.0034710656624951657,
+    -0.9995832609566657,
+    -0.02865756651227303
+   ],
+   "up": [
+    -8.914056861237296e-05,
+    0.02865742974985895,
+    -0.999589287544685
+   ],
+   "clearance": 46000,
+   "elapsed": 0.5194999999999984,
+   "headingDeg": 0,
+   "pitchDeg": -88.7,
+   "manualFrame": 55,
+   "effectiveDt": 0.007899999999999636,
+   "transitionSerial": 0,
+   "speedMps": 0,
+   "speedMultiplier": 1,
+   "input": {
+    "forward": 0,
+    "strafe": 0,
+    "rise": 0,
+    "yaw": 0,
+    "pitch": 0,
+    "fast": false,
+    "fine": false
+   },
+   "blockedBy": null,
+   "insideCloud": 0,
+   "ms": 8088.29999999702,
+   "entryId": "v3",
+   "drawFrame": 351
+  },
+  {
+   "worldId": "cognisphere.v2.a8.tidal-arc",
+   "planetId": "P-ML-01",
+   "mode": "manual",
+   "routeId": null,
+   "phase": "orbit",
+   "coordinate": [
+    -125,
+    46000,
+    215
+   ],
+   "position": [
+    -284.7199575582017,
+    45998.04333339892,
+    489.71832700010697
+   ],
+   "forward": [
+    0.0034710656624951657,
+    -0.9995832609566657,
+    -0.02865756651227303
+   ],
+   "up": [
+    -8.914056861237296e-05,
+    0.02865742974985895,
+    -0.999589287544685
+   ],
+   "clearance": 46000,
+   "elapsed": 0.5276999999999992,
+   "headingDeg": 0,
+   "pitchDeg": -88.7,
+   "manualFrame": 56,
+   "effectiveDt": 0.008200000000000728,
+   "transitionSerial": 0,
+   "speedMps": 0,
+   "speedMultiplier": 1,
+   "input": {
+    "forward": 0,
+    "strafe": 0,
+    "rise": 0,
+    "yaw": 0,
+    "pitch": 0,
+    "fast": false,
+    "fine": false
+   },
+   "blockedBy": null,
+   "insideCloud": 0,
+   "ms": 8095.5,
+   "entryId": "v3",
+   "drawFrame": 352
+  },
+  {
+   "worldId": "cognisphere.v2.a8.tidal-arc",
+   "planetId": "P-ML-01",
+   "mode": "manual",
+   "routeId": null,
+   "phase": "orbit",
+   "coordinate": [
+    -125,
+    46000,
+    215
+   ],
+   "position": [
+    -284.7199575582017,
+    45998.04333339892,
+    489.71832700010697
+   ],
+   "forward": [
+    0.0034710656624951657,
+    -0.9995832609566657,
+    -0.02865756651227303
+   ],
+   "up": [
+    -8.914056861237296e-05,
+    0.02865742974985895,
+    -0.999589287544685
+   ],
+   "clearance": 46000,
+   "elapsed": 0.5354999999999984,
+   "headingDeg": 0,
+   "pitchDeg": -88.7,
+   "manualFrame": 57,
+   "effectiveDt": 0.007799999999999273,
+   "transitionSerial": 0,
+   "speedMps": 0,
+   "speedMultiplier": 1,
+   "input": {
+    "forward": 0,
+    "strafe": 0,
+    "rise": 0,
+    "yaw": 0,
+    "pitch": 0,
+    "fast": false,
+    "fine": false
+   },
+   "blockedBy": null,
+   "insideCloud": 0,
+   "ms": 8103.29999999702,
+   "entryId": "v3",
+   "drawFrame": 353
+  },
+  {
+   "worldId": "cognisphere.v2.a8.tidal-arc",
+   "planetId": "P-ML-01",
+   "mode": "manual",
+   "routeId": null,
+   "phase": "orbit",
+   "coordinate": [
+    -125,
+    46000,
+    215
+   ],
+   "position": [
+    -284.7199575582017,
+    45998.04333339892,
+    489.71832700010697
+   ],
+   "forward": [
+    0.0034710656624951657,
+    -0.9995832609566657,
+    -0.02865756651227303
+   ],
+   "up": [
+    -8.914056861237296e-05,
+    0.02865742974985895,
+    -0.999589287544685
+   ],
+   "clearance": 46000,
+   "elapsed": 0.5429999999999984,
+   "headingDeg": 0,
+   "pitchDeg": -88.7,
+   "manualFrame": 58,
+   "effectiveDt": 0.0075,
+   "transitionSerial": 0,
+   "speedMps": 0,
+   "speedMultiplier": 1,
+   "input": {
+    "forward": 0,
+    "strafe": 0,
+    "rise": 0,
+    "yaw": 0,
+    "pitch": 0,
+    "fast": false,
+    "fine": false
+   },
+   "blockedBy": null,
+   "insideCloud": 0,
+   "ms": 8110.5999999940395,
+   "entryId": "v3",
+   "drawFrame": 354
+  },
+  {
+   "worldId": "cognisphere.v2.a8.tidal-arc",
+   "planetId": "P-ML-01",
+   "mode": "manual",
+   "routeId": null,
+   "phase": "orbit",
+   "coordinate": [
+    -125,
+    46000,
+    215
+   ],
+   "position": [
+    -284.7199575582017,
+    45998.04333339892,
+    489.71832700010697
+   ],
+   "forward": [
+    0.0034710656624951657,
+    -0.9995832609566657,
+    -0.02865756651227303
+   ],
+   "up": [
+    -8.914056861237296e-05,
+    0.02865742974985895,
+    -0.999589287544685
+   ],
+   "clearance": 46000,
+   "elapsed": 0.5511999999999991,
+   "headingDeg": 0,
+   "pitchDeg": -88.7,
+   "manualFrame": 59,
+   "effectiveDt": 0.008200000000000728,
+   "transitionSerial": 0,
+   "speedMps": 0,
+   "speedMultiplier": 1,
+   "input": {
+    "forward": 0,
+    "strafe": 0,
+    "rise": 0,
+    "yaw": 0,
+    "pitch": 0,
+    "fast": false,
+    "fine": false
+   },
+   "blockedBy": null,
+   "insideCloud": 0,
+   "ms": 8118.79999999702,
+   "entryId": "v3",
+   "drawFrame": 355
+  },
+  {
+   "worldId": "cognisphere.v2.a8.tidal-arc",
+   "planetId": "P-ML-01",
+   "mode": "manual",
+   "routeId": null,
+   "phase": "orbit",
+   "coordinate": [
+    -125,
+    46000,
+    215
+   ],
+   "position": [
+    -284.7199575582017,
+    45998.04333339892,
+    489.71832700010697
+   ],
+   "forward": [
+    0.0034710656624951657,
+    -0.9995832609566657,
+    -0.02865756651227303
+   ],
+   "up": [
+    -8.914056861237296e-05,
+    0.02865742974985895,
+    -0.999589287544685
+   ],
+   "clearance": 46000,
+   "elapsed": 0.5587999999999995,
+   "headingDeg": 0,
+   "pitchDeg": -88.7,
+   "manualFrame": 60,
+   "effectiveDt": 0.007600000000000363,
+   "transitionSerial": 0,
+   "speedMps": 0,
+   "speedMultiplier": 1,
+   "input": {
+    "forward": 0,
+    "strafe": 0,
+    "rise": 0,
+    "yaw": 0,
+    "pitch": 0,
+    "fast": false,
+    "fine": false
+   },
+   "blockedBy": null,
+   "insideCloud": 0,
+   "ms": 8126.5,
+   "entryId": "v3",
+   "drawFrame": 356
+  },
+  {
+   "worldId": "cognisphere.v2.a8.tidal-arc",
+   "planetId": "P-ML-01",
+   "mode": "manual",
+   "routeId": null,
+   "phase": "orbit",
+   "coordinate": [
+    -125,
+    46000,
+    215
+   ],
+   "position": [
+    -284.7199575582017,
+    45998.04333339892,
+    489.71832700010697
+   ],
+   "forward": [
+    0.0034710656624951657,
+    -0.9995832609566657,
+    -0.02865756651227303
+   ],
+   "up": [
+    -8.914056861237296e-05,
+    0.02865742974985895,
+    -0.999589287544685
+   ],
+   "clearance": 46000,
+   "elapsed": 0.5665999999999988,
+   "headingDeg": 0,
+   "pitchDeg": -88.7,
+   "manualFrame": 61,
+   "effectiveDt": 0.007799999999999273,
+   "transitionSerial": 0,
+   "speedMps": 0,
+   "speedMultiplier": 1,
+   "input": {
+    "forward": 0,
+    "strafe": 0,
+    "rise": 0,
+    "yaw": 0,
+    "pitch": 0,
+    "fast": false,
+    "fine": false
+   },
+   "blockedBy": null,
+   "insideCloud": 0,
+   "ms": 8134.39999999851,
+   "entryId": "v3",
+   "drawFrame": 357
+  },
+  {
+   "worldId": "cognisphere.v2.a8.tidal-arc",
+   "planetId": "P-ML-01",
+   "mode": "manual",
+   "routeId": null,
+   "phase": "orbit",
+   "coordinate": [
+    -125,
+    46000,
+    215
+   ],
+   "position": [
+    -284.7199575582017,
+    45998.04333339892,
+    489.71832700010697
+   ],
+   "forward": [
+    0.0034710656624951657,
+    -0.9995832609566657,
+    -0.02865756651227303
+   ],
+   "up": [
+    -8.914056861237296e-05,
+    0.02865742974985895,
+    -0.999589287544685
+   ],
+   "clearance": 46000,
+   "elapsed": 0.5745999999999988,
+   "headingDeg": 0,
+   "pitchDeg": -88.7,
+   "manualFrame": 62,
+   "effectiveDt": 0.008,
+   "transitionSerial": 0,
+   "speedMps": 0,
+   "speedMultiplier": 1,
+   "input": {
+    "forward": 0,
+    "strafe": 0,
+    "rise": 0,
+    "yaw": 0,
+    "pitch": 0,
+    "fast": false,
+    "fine": false
+   },
+   "blockedBy": null,
+   "insideCloud": 0,
+   "ms": 8142.19999999553,
+   "entryId": "v3",
+   "drawFrame": 358
+  },
+  {
+   "worldId": "cognisphere.v2.a8.tidal-arc",
+   "planetId": "P-ML-01",
+   "mode": "manual",
+   "routeId": null,
+   "phase": "orbit",
+   "coordinate": [
+    -125,
+    46000,
+    215
+   ],
+   "position": [
+    -284.7199575582017,
+    45998.04333339892,
+    489.71832700010697
+   ],
+   "forward": [
+    0.0034710656624951657,
+    -0.9995832609566657,
+    -0.02865756651227303
+   ],
+   "up": [
+    -8.914056861237296e-05,
+    0.02865742974985895,
+    -0.999589287544685
+   ],
+   "clearance": 46000,
+   "elapsed": 0.5820999999999987,
+   "headingDeg": 0,
+   "pitchDeg": -88.7,
+   "manualFrame": 63,
+   "effectiveDt": 0.0075,
+   "transitionSerial": 0,
+   "speedMps": 0,
+   "speedMultiplier": 1,
+   "input": {
+    "forward": 0,
+    "strafe": 0,
+    "rise": 0,
+    "yaw": 0,
+    "pitch": 0,
+    "fast": false,
+    "fine": false
+   },
+   "blockedBy": null,
+   "insideCloud": 0,
+   "ms": 8149.79999999702,
+   "entryId": "v3",
+   "drawFrame": 359
+  },
+  {
+   "worldId": "cognisphere.v2.a8.tidal-arc",
+   "planetId": "P-ML-01",
+   "mode": "manual",
+   "routeId": null,
+   "phase": "orbit",
+   "coordinate": [
+    -125,
+    46000,
+    215
+   ],
+   "position": [
+    -284.7199575582017,
+    45998.04333339892,
+    489.71832700010697
+   ],
+   "forward": [
+    0.0034710656624951657,
+    -0.9995832609566657,
+    -0.02865756651227303
+   ],
+   "up": [
+    -8.914056861237296e-05,
+    0.02865742974985895,
+    -0.999589287544685
+   ],
+   "clearance": 46000,
+   "elapsed": 0.5900999999999987,
+   "headingDeg": 0,
+   "pitchDeg": -88.7,
+   "manualFrame": 64,
+   "effectiveDt": 0.008,
+   "transitionSerial": 0,
+   "speedMps": 0,
+   "speedMultiplier": 1,
+   "input": {
+    "forward": 0,
+    "strafe": 0,
+    "rise": 0,
+    "yaw": 0,
+    "pitch": 0,
+    "fast": false,
+    "fine": false
+   },
+   "blockedBy": null,
+   "insideCloud": 0,
+   "ms": 8157.69999999553,
+   "entryId": "v3",
+   "drawFrame": 360
+  },
+  {
+   "worldId": "cognisphere.v2.a8.tidal-arc",
+   "planetId": "P-ML-01",
+   "mode": "manual",
+   "routeId": null,
+   "phase": "orbit",
+   "coordinate": [
+    -125,
+    46000,
+    215
+   ],
+   "position": [
+    -284.7199575582017,
+    45998.04333339892,
+    489.71832700010697
+   ],
+   "forward": [
+    0.0034710656624951657,
+    -0.9995832609566657,
+    -0.02865756651227303
+   ],
+   "up": [
+    -8.914056861237296e-05,
+    0.02865742974985895,
+    -0.999589287544685
+   ],
+   "clearance": 46000,
+   "elapsed": 0.5978999999999999,
+   "headingDeg": 0,
+   "pitchDeg": -88.7,
+   "manualFrame": 65,
+   "effectiveDt": 0.007800000000001092,
+   "transitionSerial": 0,
+   "speedMps": 0,
+   "speedMultiplier": 1,
+   "input": {
+    "forward": 0,
+    "strafe": 0,
+    "rise": 0,
+    "yaw": 0,
+    "pitch": 0,
+    "fast": false,
+    "fine": false
+   },
+   "blockedBy": null,
+   "insideCloud": 0,
+   "ms": 8165.5,
+   "entryId": "v3",
+   "drawFrame": 361
+  },
+  {
+   "worldId": "cognisphere.v2.a8.tidal-arc",
+   "planetId": "P-ML-01",
+   "mode": "manual",
+   "routeId": null,
+   "phase": "orbit",
+   "coordinate": [
+    -125,
+    46000,
+    215
+   ],
+   "position": [
+    -284.7199575582017,
+    45998.04333339892,
+    489.71832700010697
+   ],
+   "forward": [
+    0.0034710656624951657,
+    -0.9995832609566657,
+    -0.02865756651227303
+   ],
+   "up": [
+    -8.914056861237296e-05,
+    0.02865742974985895,
+    -0.999589287544685
+   ],
+   "clearance": 46000,
+   "elapsed": 0.6053999999999998,
+   "headingDeg": 0,
+   "pitchDeg": -88.7,
+   "manualFrame": 66,
+   "effectiveDt": 0.0075,
+   "transitionSerial": 0,
+   "speedMps": 0,
+   "speedMultiplier": 1,
+   "input": {
+    "forward": 0,
+    "strafe": 0,
+    "rise": 0,
+    "yaw": 0,
+    "pitch": 0,
+    "fast": false,
+    "fine": false
+   },
+   "blockedBy": null,
+   "insideCloud": 0,
+   "ms": 8173.0999999940395,
+   "entryId": "v3",
+   "drawFrame": 362
+  },
+  {
+   "worldId": "cognisphere.v2.a8.tidal-arc",
+   "planetId": "P-ML-01",
+   "mode": "manual",
+   "routeId": null,
+   "phase": "orbit",
+   "coordinate": [
+    -125,
+    46000,
+    215
+   ],
+   "position": [
+    -284.7199575582017,
+    45998.04333339892,
+    489.71832700010697
+   ],
+   "forward": [
+    0.0034710656624951657,
+    -0.9995832609566657,
+    -0.02865756651227303
+   ],
+   "up": [
+    -8.914056861237296e-05,
+    0.02865742974985895,
+    -0.999589287544685
+   ],
+   "clearance": 46000,
+   "elapsed": 0.6132999999999995,
+   "headingDeg": 0,
+   "pitchDeg": -88.7,
+   "manualFrame": 67,
+   "effectiveDt": 0.007899999999999636,
+   "transitionSerial": 0,
+   "speedMps": 0,
+   "speedMultiplier": 1,
+   "input": {
+    "forward": 0,
+    "strafe": 0,
+    "rise": 0,
+    "yaw": 0,
+    "pitch": 0,
+    "fast": false,
+    "fine": false
+   },
+   "blockedBy": null,
+   "insideCloud": 0,
+   "ms": 8181,
+   "entryId": "v3",
+   "drawFrame": 363
+  },
+  {
+   "worldId": "cognisphere.v2.a8.tidal-arc",
+   "planetId": "P-ML-01",
+   "mode": "manual",
+   "routeId": null,
+   "phase": "orbit",
+   "coordinate": [
+    -125,
+    46000,
+    215
+   ],
+   "position": [
+    -284.7199575582017,
+    45998.04333339892,
+    489.71832700010697
+   ],
+   "forward": [
+    0.0034710656624951657,
+    -0.9995832609566657,
+    -0.02865756651227303
+   ],
+   "up": [
+    -8.914056861237296e-05,
+    0.02865742974985895,
+    -0.999589287544685
+   ],
+   "clearance": 46000,
+   "elapsed": 0.6213999999999998,
+   "headingDeg": 0,
+   "pitchDeg": -88.7,
+   "manualFrame": 68,
+   "effectiveDt": 0.008100000000000364,
+   "transitionSerial": 0,
+   "speedMps": 0,
+   "speedMultiplier": 1,
+   "input": {
+    "forward": 0,
+    "strafe": 0,
+    "rise": 0,
+    "yaw": 0,
+    "pitch": 0,
+    "fast": false,
+    "fine": false
+   },
+   "blockedBy": null,
+   "insideCloud": 0,
+   "ms": 8189.0999999940395,
+   "entryId": "v3",
+   "drawFrame": 364
+  },
+  {
+   "worldId": "cognisphere.v2.a8.tidal-arc",
+   "planetId": "P-ML-01",
+   "mode": "manual",
+   "routeId": null,
+   "phase": "orbit",
+   "coordinate": [
+    -125,
+    46000,
+    215
+   ],
+   "position": [
+    -284.7199575582017,
+    45998.04333339892,
+    489.71832700010697
+   ],
+   "forward": [
+    0.0034710656624951657,
+    -0.9995832609566657,
+    -0.02865756651227303
+   ],
+   "up": [
+    -8.914056861237296e-05,
+    0.02865742974985895,
+    -0.999589287544685
+   ],
+   "clearance": 46000,
+   "elapsed": 0.6295999999999987,
+   "headingDeg": 0,
+   "pitchDeg": -88.7,
+   "manualFrame": 69,
+   "effectiveDt": 0.008199999999998908,
+   "transitionSerial": 0,
+   "speedMps": 0,
+   "speedMultiplier": 1,
+   "input": {
+    "forward": 0,
+    "strafe": 0,
+    "rise": 0,
+    "yaw": 0,
+    "pitch": 0,
+    "fast": false,
+    "fine": false
+   },
+   "blockedBy": null,
+   "insideCloud": 0,
+   "ms": 8197.19999999553,
+   "entryId": "v3",
+   "drawFrame": 365
+  },
+  {
+   "worldId": "cognisphere.v2.a8.tidal-arc",
+   "planetId": "P-ML-01",
+   "mode": "manual",
+   "routeId": null,
+   "phase": "orbit",
+   "coordinate": [
+    -125,
+    46000,
+    215
+   ],
+   "position": [
+    -284.7199575582017,
+    45998.04333339892,
+    489.71832700010697
+   ],
+   "forward": [
+    0.0034710656624951657,
+    -0.9995832609566657,
+    -0.02865756651227303
+   ],
+   "up": [
+    -8.914056861237296e-05,
+    0.02865742974985895,
+    -0.999589287544685
+   ],
+   "clearance": 46000,
+   "elapsed": 0.6369999999999983,
+   "headingDeg": 0,
+   "pitchDeg": -88.7,
+   "manualFrame": 70,
+   "effectiveDt": 0.007399999999999636,
+   "transitionSerial": 0,
+   "speedMps": 0,
+   "speedMultiplier": 1,
+   "input": {
+    "forward": 0,
+    "strafe": 0,
+    "rise": 0,
+    "yaw": 0,
+    "pitch": 0,
+    "fast": false,
+    "fine": false
+   },
+   "blockedBy": null,
+   "insideCloud": 0,
+   "ms": 8204.79999999702,
+   "entryId": "v3",
+   "drawFrame": 366
+  },
+  {
+   "worldId": "cognisphere.v2.a8.tidal-arc",
+   "planetId": "P-ML-01",
+   "mode": "manual",
+   "routeId": null,
+   "phase": "orbit",
+   "coordinate": [
+    -125,
+    46000,
+    215
+   ],
+   "position": [
+    -284.7199575582017,
+    45998.04333339892,
+    489.71832700010697
+   ],
+   "forward": [
+    0.0034710656624951657,
+    -0.9995832609566657,
+    -0.02865756651227303
+   ],
+   "up": [
+    -8.914056861237296e-05,
+    0.02865742974985895,
+    -0.999589287544685
+   ],
+   "clearance": 46000,
+   "elapsed": 0.6449999999999984,
+   "headingDeg": 0,
+   "pitchDeg": -88.7,
+   "manualFrame": 71,
+   "effectiveDt": 0.008,
+   "transitionSerial": 0,
+   "speedMps": 0,
+   "speedMultiplier": 1,
+   "input": {
+    "forward": 0,
+    "strafe": 0,
+    "rise": 0,
+    "yaw": 0,
+    "pitch": 0,
+    "fast": false,
+    "fine": false
+   },
+   "blockedBy": null,
+   "insideCloud": 0,
+   "ms": 8212.59999999404,
+   "entryId": "v3",
+   "drawFrame": 367
+  },
+  {
+   "worldId": "cognisphere.v2.a8.tidal-arc",
+   "planetId": "P-ML-01",
+   "mode": "manual",
+   "routeId": null,
+   "phase": "orbit",
+   "coordinate": [
+    -125,
+    46000,
+    215
+   ],
+   "position": [
+    -284.7199575582017,
+    45998.04333339892,
+    489.71832700010697
+   ],
+   "forward": [
+    0.0034710656624951657,
+    -0.9995832609566657,
+    -0.02865756651227303
+   ],
+   "up": [
+    -8.914056861237296e-05,
+    0.02865742974985895,
+    -0.999589287544685
+   ],
+   "clearance": 46000,
+   "elapsed": 0.6524999999999983,
+   "headingDeg": 0,
+   "pitchDeg": -88.7,
+   "manualFrame": 72,
+   "effectiveDt": 0.0075,
+   "transitionSerial": 0,
+   "speedMps": 0,
+   "speedMultiplier": 1,
+   "input": {
+    "forward": 0,
+    "strafe": 0,
+    "rise": 0,
+    "yaw": 0,
+    "pitch": 0,
+    "fast": false,
+    "fine": false
+   },
+   "blockedBy": null,
+   "insideCloud": 0,
+   "ms": 8220.29999999702,
+   "entryId": "v3",
+   "drawFrame": 368
+  },
+  {
+   "worldId": "cognisphere.v2.a8.tidal-arc",
+   "planetId": "P-ML-01",
+   "mode": "manual",
+   "routeId": null,
+   "phase": "orbit",
+   "coordinate": [
+    -125,
+    46000,
+    215
+   ],
+   "position": [
+    -284.7199575582017,
+    45998.04333339892,
+    489.71832700010697
+   ],
+   "forward": [
+    0.0034710656624951657,
+    -0.9995832609566657,
+    -0.02865756651227303
+   ],
+   "up": [
+    -8.914056861237296e-05,
+    0.02865742974985895,
+    -0.999589287544685
+   ],
+   "clearance": 46000,
+   "elapsed": 0.6603999999999998,
+   "headingDeg": 0,
+   "pitchDeg": -88.7,
+   "manualFrame": 73,
+   "effectiveDt": 0.007900000000001454,
+   "transitionSerial": 0,
+   "speedMps": 0,
+   "speedMultiplier": 1,
+   "input": {
+    "forward": 0,
+    "strafe": 0,
+    "rise": 0,
+    "yaw": 0,
+    "pitch": 0,
+    "fast": false,
+    "fine": false
+   },
+   "blockedBy": null,
+   "insideCloud": 0,
+   "ms": 8228,
+   "entryId": "v3",
+   "drawFrame": 369
+  },
+  {
+   "worldId": "cognisphere.v2.a8.tidal-arc",
+   "planetId": "P-ML-01",
+   "mode": "manual",
+   "routeId": null,
+   "phase": "orbit",
+   "coordinate": [
+    -125,
+    46000,
+    215
+   ],
+   "position": [
+    -284.7199575582017,
+    45998.04333339892,
+    489.71832700010697
+   ],
+   "forward": [
+    0.0034710656624951657,
+    -0.9995832609566657,
+    -0.02865756651227303
+   ],
+   "up": [
+    -8.914056861237296e-05,
+    0.02865742974985895,
+    -0.999589287544685
+   ],
+   "clearance": 46000,
+   "elapsed": 0.6679999999999983,
+   "headingDeg": 0,
+   "pitchDeg": -88.7,
+   "manualFrame": 74,
+   "effectiveDt": 0.0075999999999985446,
+   "transitionSerial": 0,
+   "speedMps": 0,
+   "speedMultiplier": 1,
+   "input": {
+    "forward": 0,
+    "strafe": 0,
+    "rise": 0,
+    "yaw": 0,
+    "pitch": 0,
+    "fast": false,
+    "fine": false
+   },
+   "blockedBy": null,
+   "insideCloud": 0,
+   "ms": 8235.79999999702,
+   "entryId": "v3",
+   "drawFrame": 370
+  },
+  {
+   "worldId": "cognisphere.v2.a8.tidal-arc",
+   "planetId": "P-ML-01",
+   "mode": "manual",
+   "routeId": null,
+   "phase": "orbit",
+   "coordinate": [
+    -125,
+    46000,
+    215
+   ],
+   "position": [
+    -284.7199575582017,
+    45998.04333339892,
+    489.71832700010697
+   ],
+   "forward": [
+    0.0034710656624951657,
+    -0.9995832609566657,
+    -0.02865756651227303
+   ],
+   "up": [
+    -8.914056861237296e-05,
+    0.02865742974985895,
+    -0.999589287544685
+   ],
+   "clearance": 46000,
+   "elapsed": 0.6755999999999986,
+   "headingDeg": 0,
+   "pitchDeg": -88.7,
+   "manualFrame": 75,
+   "effectiveDt": 0.007600000000000363,
+   "transitionSerial": 0,
+   "speedMps": 0,
+   "speedMultiplier": 1,
+   "input": {
+    "forward": 0,
+    "strafe": 0,
+    "rise": 0,
+    "yaw": 0,
+    "pitch": 0,
+    "fast": false,
+    "fine": false
+   },
+   "blockedBy": null,
+   "insideCloud": 0,
+   "ms": 8243.19999999553,
+   "entryId": "v3",
+   "drawFrame": 371
+  },
+  {
+   "worldId": "cognisphere.v2.a8.tidal-arc",
+   "planetId": "P-ML-01",
+   "mode": "manual",
+   "routeId": null,
+   "phase": "orbit",
+   "coordinate": [
+    -125,
+    46000,
+    215
+   ],
+   "position": [
+    -284.7199575582017,
+    45998.04333339892,
+    489.71832700010697
+   ],
+   "forward": [
+    0.0034710656624951657,
+    -0.9995832609566657,
+    -0.02865756651227303
+   ],
+   "up": [
+    -8.914056861237296e-05,
+    0.02865742974985895,
+    -0.999589287544685
+   ],
+   "clearance": 46000,
+   "elapsed": 0.6827999999999994,
+   "headingDeg": 0,
+   "pitchDeg": -88.7,
+   "manualFrame": 76,
+   "effectiveDt": 0.0072000000000007275,
+   "transitionSerial": 0,
+   "speedMps": 0,
+   "speedMultiplier": 1,
+   "input": {
+    "forward": 0,
+    "strafe": 0,
+    "rise": 0,
+    "yaw": 0,
+    "pitch": 0,
+    "fast": false,
+    "fine": false
+   },
+   "blockedBy": null,
+   "insideCloud": 0,
+   "ms": 8250.5,
+   "entryId": "v3",
+   "drawFrame": 372
+  },
+  {
+   "worldId": "cognisphere.v2.a8.tidal-arc",
+   "planetId": "P-ML-01",
+   "mode": "manual",
+   "routeId": null,
+   "phase": "orbit",
+   "coordinate": [
+    -125,
+    46000,
+    215
+   ],
+   "position": [
+    -284.7199575582017,
+    45998.04333339892,
+    489.71832700010697
+   ],
+   "forward": [
+    0.0034710656624951657,
+    -0.9995832609566657,
+    -0.02865756651227303
+   ],
+   "up": [
+    -8.914056861237296e-05,
+    0.02865742974985895,
+    -0.999589287544685
+   ],
+   "clearance": 46000,
+   "elapsed": 0.6904999999999983,
+   "headingDeg": 0,
+   "pitchDeg": -88.7,
+   "manualFrame": 77,
+   "effectiveDt": 0.007699999999998908,
+   "transitionSerial": 0,
+   "speedMps": 0,
+   "speedMultiplier": 1,
+   "input": {
+    "forward": 0,
+    "strafe": 0,
+    "rise": 0,
+    "yaw": 0,
+    "pitch": 0,
+    "fast": false,
+    "fine": false
+   },
+   "blockedBy": null,
+   "insideCloud": 0,
+   "ms": 8258.29999999702,
+   "entryId": "v3",
+   "drawFrame": 373
+  },
+  {
+   "worldId": "cognisphere.v2.a8.tidal-arc",
+   "planetId": "P-ML-01",
+   "mode": "manual",
+   "routeId": null,
+   "phase": "orbit",
+   "coordinate": [
+    -125,
+    46000,
+    215
+   ],
+   "position": [
+    -284.7199575582017,
+    45998.04333339892,
+    489.71832700010697
+   ],
+   "forward": [
+    0.0034710656624951657,
+    -0.9995832609566657,
+    -0.02865756651227303
+   ],
+   "up": [
+    -8.914056861237296e-05,
+    0.02865742974985895,
+    -0.999589287544685
+   ],
+   "clearance": 46000,
+   "elapsed": 0.6977999999999994,
+   "headingDeg": 0,
+   "pitchDeg": -88.7,
+   "manualFrame": 78,
+   "effectiveDt": 0.007300000000001091,
+   "transitionSerial": 0,
+   "speedMps": 0,
+   "speedMultiplier": 1,
+   "input": {
+    "forward": 0,
+    "strafe": 0,
+    "rise": 0,
+    "yaw": 0,
+    "pitch": 0,
+    "fast": false,
+    "fine": false
+   },
+   "blockedBy": null,
+   "insideCloud": 0,
+   "ms": 8265.59999999404,
+   "entryId": "v3",
+   "drawFrame": 374
+  },
+  {
+   "worldId": "cognisphere.v2.a8.tidal-arc",
+   "planetId": "P-ML-01",
+   "mode": "manual",
+   "routeId": null,
+   "phase": "orbit",
+   "coordinate": [
+    -125,
+    46000,
+    215
+   ],
+   "position": [
+    -284.7199575582017,
+    45998.04333339892,
+    489.71832700010697
+   ],
+   "forward": [
+    0.0034710656624951657,
+    -0.9995832609566657,
+    -0.02865756651227303
+   ],
+   "up": [
+    -8.914056861237296e-05,
+    0.02865742974985895,
+    -0.999589287544685
+   ],
+   "clearance": 46000,
+   "elapsed": 0.7055999999999987,
+   "headingDeg": 0,
+   "pitchDeg": -88.7,
+   "manualFrame": 79,
+   "effectiveDt": 0.007799999999999273,
+   "transitionSerial": 0,
+   "speedMps": 0,
+   "speedMultiplier": 1,
+   "input": {
+    "forward": 0,
+    "strafe": 0,
+    "rise": 0,
+    "yaw": 0,
+    "pitch": 0,
+    "fast": false,
+    "fine": false
+   },
+   "blockedBy": null,
+   "insideCloud": 0,
+   "ms": 8273.29999999702,
+   "entryId": "v3",
+   "drawFrame": 375
+  },
+  {
+   "worldId": "cognisphere.v2.a8.tidal-arc",
+   "planetId": "P-ML-01",
+   "mode": "manual",
+   "routeId": null,
+   "phase": "orbit",
+   "coordinate": [
+    -125,
+    46000,
+    215
+   ],
+   "position": [
+    -284.7199575582017,
+    45998.04333339892,
+    489.71832700010697
+   ],
+   "forward": [
+    0.0034710656624951657,
+    -0.9995832609566657,
+    -0.02865756651227303
+   ],
+   "up": [
+    -8.914056861237296e-05,
+    0.02865742974985895,
+    -0.999589287544685
+   ],
+   "clearance": 46000,
+   "elapsed": 0.7127999999999994,
+   "headingDeg": 0,
+   "pitchDeg": -88.7,
+   "manualFrame": 80,
+   "effectiveDt": 0.0072000000000007275,
+   "transitionSerial": 0,
+   "speedMps": 0,
+   "speedMultiplier": 1,
+   "input": {
+    "forward": 0,
+    "strafe": 0,
+    "rise": 0,
+    "yaw": 0,
+    "pitch": 0,
+    "fast": false,
+    "fine": false
+   },
+   "blockedBy": null,
+   "insideCloud": 0,
+   "ms": 8280.5,
+   "entryId": "v3",
+   "drawFrame": 376
+  },
+  {
+   "worldId": "cognisphere.v2.a8.tidal-arc",
+   "planetId": "P-ML-01",
+   "mode": "manual",
+   "routeId": null,
+   "phase": "orbit",
+   "coordinate": [
+    -125,
+    46000,
+    215
+   ],
+   "position": [
+    -284.7199575582017,
+    45998.04333339892,
+    489.71832700010697
+   ],
+   "forward": [
+    0.0034710656624951657,
+    -0.9995832609566657,
+    -0.02865756651227303
+   ],
+   "up": [
+    -8.914056861237296e-05,
+    0.02865742974985895,
+    -0.999589287544685
+   ],
+   "clearance": 46000,
+   "elapsed": 0.7207999999999994,
+   "headingDeg": 0,
+   "pitchDeg": -88.7,
+   "manualFrame": 81,
+   "effectiveDt": 0.008,
+   "transitionSerial": 0,
+   "speedMps": 0,
+   "speedMultiplier": 1,
+   "input": {
+    "forward": 0,
+    "strafe": 0,
+    "rise": 0,
+    "yaw": 0,
+    "pitch": 0,
+    "fast": false,
+    "fine": false
+   },
+   "blockedBy": null,
+   "insideCloud": 0,
+   "ms": 8288.39999999851,
+   "entryId": "v3",
+   "drawFrame": 377
+  },
+  {
+   "worldId": "cognisphere.v2.a8.tidal-arc",
+   "planetId": "P-ML-01",
+   "mode": "manual",
+   "routeId": null,
+   "phase": "orbit",
+   "coordinate": [
+    -125,
+    46000,
+    215
+   ],
+   "position": [
+    -284.7199575582017,
+    45998.04333339892,
+    489.71832700010697
+   ],
+   "forward": [
+    0.0034710656624951657,
+    -0.9995832609566657,
+    -0.02865756651227303
+   ],
+   "up": [
+    -8.914056861237296e-05,
+    0.02865742974985895,
+    -0.999589287544685
+   ],
+   "clearance": 46000,
+   "elapsed": 0.7286999999999991,
+   "headingDeg": 0,
+   "pitchDeg": -88.7,
+   "manualFrame": 82,
+   "effectiveDt": 0.007899999999999636,
+   "transitionSerial": 0,
+   "speedMps": 0,
+   "speedMultiplier": 1,
+   "input": {
+    "forward": 0,
+    "strafe": 0,
+    "rise": 0,
+    "yaw": 0,
+    "pitch": 0,
+    "fast": false,
+    "fine": false
+   },
+   "blockedBy": null,
+   "insideCloud": 0,
+   "ms": 8296.29999999702,
+   "entryId": "v3",
+   "drawFrame": 378
+  },
+  {
+   "worldId": "cognisphere.v2.a8.tidal-arc",
+   "planetId": "P-ML-01",
+   "mode": "manual",
+   "routeId": null,
+   "phase": "orbit",
+   "coordinate": [
+    -125,
+    46000,
+    215
+   ],
+   "position": [
+    -284.7199575582017,
+    45998.04333339892,
+    489.71832700010697
+   ],
+   "forward": [
+    0.0034710656624951657,
+    -0.9995832609566657,
+    -0.02865756651227303
+   ],
+   "up": [
+    -8.914056861237296e-05,
+    0.02865742974985895,
+    -0.999589287544685
+   ],
+   "clearance": 46000,
+   "elapsed": 0.7366999999999991,
+   "headingDeg": 0,
+   "pitchDeg": -88.7,
+   "manualFrame": 83,
+   "effectiveDt": 0.008,
+   "transitionSerial": 0,
+   "speedMps": 0,
+   "speedMultiplier": 1,
+   "input": {
+    "forward": 0,
+    "strafe": 0,
+    "rise": 0,
+    "yaw": 0,
+    "pitch": 0,
+    "fast": false,
+    "fine": false
+   },
+   "blockedBy": null,
+   "insideCloud": 0,
+   "ms": 8304.39999999851,
+   "entryId": "v3",
+   "drawFrame": 379
+  },
+  {
+   "worldId": "cognisphere.v2.a8.tidal-arc",
+   "planetId": "P-ML-01",
+   "mode": "manual",
+   "routeId": null,
+   "phase": "orbit",
+   "coordinate": [
+    -125,
+    46000,
+    215
+   ],
+   "position": [
+    -284.7199575582017,
+    45998.04333339892,
+    489.71832700010697
+   ],
+   "forward": [
+    0.0034710656624951657,
+    -0.9995832609566657,
+    -0.02865756651227303
+   ],
+   "up": [
+    -8.914056861237296e-05,
+    0.02865742974985895,
+    -0.999589287544685
+   ],
+   "clearance": 46000,
+   "elapsed": 0.7442999999999995,
+   "headingDeg": 0,
+   "pitchDeg": -88.7,
+   "manualFrame": 84,
+   "effectiveDt": 0.007600000000000363,
+   "transitionSerial": 0,
+   "speedMps": 0,
+   "speedMultiplier": 1,
+   "input": {
+    "forward": 0,
+    "strafe": 0,
+    "rise": 0,
+    "yaw": 0,
+    "pitch": 0,
+    "fast": false,
+    "fine": false
+   },
+   "blockedBy": null,
+   "insideCloud": 0,
+   "ms": 8312,
+   "entryId": "v3",
+   "drawFrame": 380
+  },
+  {
+   "worldId": "cognisphere.v2.a8.tidal-arc",
+   "planetId": "P-ML-01",
+   "mode": "manual",
+   "routeId": null,
+   "phase": "orbit",
+   "coordinate": [
+    -125,
+    46000,
+    215
+   ],
+   "position": [
+    -284.7199575582017,
+    45998.04333339892,
+    489.71832700010697
+   ],
+   "forward": [
+    0.0034710656624951657,
+    -0.9995832609566657,
+    -0.02865756651227303
+   ],
+   "up": [
+    -8.914056861237296e-05,
+    0.02865742974985895,
+    -0.999589287544685
+   ],
+   "clearance": 46000,
+   "elapsed": 0.7523999999999998,
+   "headingDeg": 0,
+   "pitchDeg": -88.7,
+   "manualFrame": 85,
+   "effectiveDt": 0.008100000000000364,
+   "transitionSerial": 0,
+   "speedMps": 0,
+   "speedMultiplier": 1,
+   "input": {
+    "forward": 0,
+    "strafe": 0,
+    "rise": 0,
+    "yaw": 0,
+    "pitch": 0,
+    "fast": false,
+    "fine": false
+   },
+   "blockedBy": null,
+   "insideCloud": 0,
+   "ms": 8320,
+   "entryId": "v3",
+   "drawFrame": 381
+  },
+  {
+   "worldId": "cognisphere.v2.a8.tidal-arc",
+   "planetId": "P-ML-01",
+   "mode": "manual",
+   "routeId": null,
+   "phase": "orbit",
+   "coordinate": [
+    -125,
+    46000,
+    215
+   ],
+   "position": [
+    -284.7199575582017,
+    45998.04333339892,
+    489.71832700010697
+   ],
+   "forward": [
+    0.0034710656624951657,
+    -0.9995832609566657,
+    -0.02865756651227303
+   ],
+   "up": [
+    -8.914056861237296e-05,
+    0.02865742974985895,
+    -0.999589287544685
+   ],
+   "clearance": 46000,
+   "elapsed": 0.7603999999999999,
+   "headingDeg": 0,
+   "pitchDeg": -88.7,
+   "manualFrame": 86,
+   "effectiveDt": 0.008,
+   "transitionSerial": 0,
+   "speedMps": 0,
+   "speedMultiplier": 1,
+   "input": {
+    "forward": 0,
+    "strafe": 0,
+    "rise": 0,
+    "yaw": 0,
+    "pitch": 0,
+    "fast": false,
+    "fine": false
+   },
+   "blockedBy": null,
+   "insideCloud": 0,
+   "ms": 8328.09999999404,
+   "entryId": "v3",
+   "drawFrame": 382
+  },
+  {
+   "worldId": "cognisphere.v2.a8.tidal-arc",
+   "planetId": "P-ML-01",
+   "mode": "manual",
+   "routeId": null,
+   "phase": "orbit",
+   "coordinate": [
+    -125,
+    46000,
+    215
+   ],
+   "position": [
+    -284.7199575582017,
+    45998.04333339892,
+    489.71832700010697
+   ],
+   "forward": [
+    0.0034710656624951657,
+    -0.9995832609566657,
+    -0.02865756651227303
+   ],
+   "up": [
+    -8.914056861237296e-05,
+    0.02865742974985895,
+    -0.999589287544685
+   ],
+   "clearance": 46000,
+   "elapsed": 0.7674999999999984,
+   "headingDeg": 0,
+   "pitchDeg": -88.7,
+   "manualFrame": 87,
+   "effectiveDt": 0.007099999999998545,
+   "transitionSerial": 0,
+   "speedMps": 0,
+   "speedMultiplier": 1,
+   "input": {
+    "forward": 0,
+    "strafe": 0,
+    "rise": 0,
+    "yaw": 0,
+    "pitch": 0,
+    "fast": false,
+    "fine": false
+   },
+   "blockedBy": null,
+   "insideCloud": 0,
+   "ms": 8335.39999999851,
+   "entryId": "v3",
+   "drawFrame": 383
+  },
+  {
+   "worldId": "cognisphere.v2.a8.tidal-arc",
+   "planetId": "P-ML-01",
+   "mode": "manual",
+   "routeId": null,
+   "phase": "orbit",
+   "coordinate": [
+    -125,
+    46000,
+    215
+   ],
+   "position": [
+    -284.7199575582017,
+    45998.04333339892,
+    489.71832700010697
+   ],
+   "forward": [
+    0.0034710656624951657,
+    -0.9995832609566657,
+    -0.02865756651227303
+   ],
+   "up": [
+    -8.914056861237296e-05,
+    0.02865742974985895,
+    -0.999589287544685
+   ],
+   "clearance": 46000,
+   "elapsed": 0.7755999999999987,
+   "headingDeg": 0,
+   "pitchDeg": -88.7,
+   "manualFrame": 88,
+   "effectiveDt": 0.008100000000000364,
+   "transitionSerial": 0,
+   "speedMps": 0,
+   "speedMultiplier": 1,
+   "input": {
+    "forward": 0,
+    "strafe": 0,
+    "rise": 0,
+    "yaw": 0,
+    "pitch": 0,
+    "fast": false,
+    "fine": false
+   },
+   "blockedBy": null,
+   "insideCloud": 0,
+   "ms": 8343.5,
+   "entryId": "v3",
+   "drawFrame": 384
+  },
+  {
+   "worldId": "cognisphere.v2.a8.tidal-arc",
+   "planetId": "P-ML-01",
+   "mode": "manual",
+   "routeId": null,
+   "phase": "orbit",
+   "coordinate": [
+    -125,
+    46000,
+    215
+   ],
+   "position": [
+    -284.7199575582017,
+    45998.04333339892,
+    489.71832700010697
+   ],
+   "forward": [
+    0.0034710656624951657,
+    -0.9995832609566657,
+    -0.02865756651227303
+   ],
+   "up": [
+    -8.914056861237296e-05,
+    0.02865742974985895,
+    -0.999589287544685
+   ],
+   "clearance": 46000,
+   "elapsed": 0.7830999999999987,
+   "headingDeg": 0,
+   "pitchDeg": -88.7,
+   "manualFrame": 89,
+   "effectiveDt": 0.0075,
+   "transitionSerial": 0,
+   "speedMps": 0,
+   "speedMultiplier": 1,
+   "input": {
+    "forward": 0,
+    "strafe": 0,
+    "rise": 0,
+    "yaw": 0,
+    "pitch": 0,
+    "fast": false,
+    "fine": false
+   },
+   "blockedBy": null,
+   "insideCloud": 0,
+   "ms": 8350.79999999702,
+   "entryId": "v3",
+   "drawFrame": 385
+  }
+ ],
+ "frameIntervalsMs": [
+  101,
+  7.2999999999999545,
+  581.2,
+  129.79999999999995,
+  7.600000000000136,
+  7.7999999999999545,
+  7.5,
+  7.7000000000000455,
+  8.099999999999909,
+  8,
+  7.7000000000000455,
+  7.7999999999999545,
+  8.400000000000091,
+  7.899999999999864,
+  7.2999999999999545,
+  7.5,
+  7.5,
+  7.2000000000000455,
+  7.5,
+  7.5,
+  7.2000000000000455,
+  7.900000000000091,
+  8,
+  8,
+  7.399999999999864,
+  7.7000000000000455,
+  8.099999999999909,
+  8,
+  7.900000000000091,
+  8,
+  7.2999999999999545,
+  7.400000000000091,
+  7.099999999999909,
+  7.600000000000136,
+  8,
+  7.599999999999909,
+  8,
+  7.099999999999909,
+  7.900000000000091,
+  7.400000000000091,
+  7.7999999999999545,
+  7.399999999999864,
+  7.900000000000091,
+  7.099999999999909,
+  8.100000000000136,
+  8.099999999999909,
+  7.900000000000091,
+  7.2999999999999545,
+  7.699999999999818,
+  7.900000000000091,
+  8.099999999999909,
+  7.300000000000182,
+  7.599999999999909,
+  7.400000000000091,
+  7.5,
+  7.699999999999818,
+  1557.4,
+  496.50000000000045,
+  1178.6999999999998,
+  7.199999999999818,
+  7.699999999999818,
+  7.699999999999818,
+  7.5,
+  8,
+  7.400000000000546,
+  7.800000000000182,
+  7.899999999999636,
+  7.399999999999636,
+  7.900000000000546,
+  7.300000000000182,
+  8.099999999999454,
+  7.800000000000182,
+  7,
+  7.100000000000364,
+  8.099999999999454,
+  7.5,
+  8,
+  7.100000000000364,
+  7.800000000000182,
+  8.399999999999636,
+  7.399999999999636,
+  7.300000000000182,
+  7.400000000000546,
+  7.399999999999636,
+  8.100000000000364,
+  7.899999999999636,
+  7.800000000000182,
+  7.899999999999636,
+  7.300000000000182,
+  8,
+  7.100000000000364,
+  8,
+  7.699999999999818,
+  7.599999999999454,
+  7.900000000000546,
+  14.699999999999818,
+  7.5,
+  22.699999999999818,
+  8.100000000000364,
+  7.5,
+  8.099999999999454,
+  7.300000000000182,
+  8,
+  7.900000000000546,
+  7.799999999999272,
+  7,
+  7.800000000000182,
+  8.100000000000364,
+  7.199999999999818,
+  8.199999999999818,
+  7.400000000000546,
+  8.099999999999454,
+  7.400000000000546,
+  7.399999999999636,
+  7.300000000000182,
+  8,
+  7.599999999999454,
+  7.800000000000182,
+  8.100000000000364,
+  7.800000000000182,
+  7.599999999999454,
+  8.5,
+  8.100000000000364,
+  7.199999999999818,
+  8,
+  7.899999999999636,
+  8,
+  7.600000000000364,
+  8,
+  7.5,
+  7.800000000000182,
+  7.699999999999818,
+  8.199999999999818,
+  7.400000000000546,
+  7.699999999999818,
+  7.300000000000182,
+  7.799999999999272,
+  8.400000000000546,
+  7.599999999999454,
+  7.600000000000364,
+  7.800000000000182,
+  8.199999999999818,
+  8.199999999999818,
+  7.600000000000364,
+  7.599999999999454,
+  8.100000000000364,
+  7.300000000000182,
+  7.399999999999636,
+  8,
+  7.199999999999818,
+  8.100000000000364,
+  7.600000000000364,
+  7.5,
+  7.5,
+  8,
+  7.399999999999636,
+  7.899999999999636,
+  7.800000000000182,
+  8,
+  8,
+  8.100000000000364,
+  7.399999999999636,
+  7.400000000000546,
+  7.599999999999454,
+  7.800000000000182,
+  7.899999999999636,
+  7.300000000000182,
+  8.199999999999818,
+  7.900000000000546,
+  8.099999999999454,
+  7.200000000000728,
+  7.599999999999454,
+  8,
+  8,
+  7.900000000000546,
+  7.899999999999636,
+  8,
+  7.600000000000364,
+  7.299999999999272,
+  7.5,
+  7.300000000000182,
+  7.900000000000546,
+  7.799999999999272,
+  7.600000000000364,
+  7.100000000000364,
+  8,
+  7.699999999999818,
+  7.099999999999454,
+  7.900000000000546,
+  8,
+  7.5,
+  8,
+  8.099999999999454,
+  7.600000000000364,
+  8.100000000000364,
+  8,
+  8,
+  7.899999999999636,
+  8.100000000000364,
+  8.099999999999454,
+  7.5,
+  8,
+  8,
+  8,
+  7.800000000000182,
+  7.600000000000364,
+  7.599999999999454,
+  8,
+  7.400000000000546,
+  8,
+  7.399999999999636,
+  8,
+  7.399999999999636,
+  8,
+  7.700000000000728,
+  7.699999999999818,
+  7.699999999999818,
+  8,
+  8.100000000000364,
+  7.699999999999818,
+  7.899999999999636,
+  7.699999999999818,
+  7.900000000000546,
+  7.899999999999636,
+  7.199999999999818,
+  8,
+  7.5,
+  8.100000000000364,
+  7.600000000000364,
+  7.899999999999636,
+  8.100000000000364,
+  7.799999999999272,
+  7.5,
+  8.100000000000364,
+  7.899999999999636,
+  8.100000000000364,
+  8,
+  8,
+  7.300000000000182,
+  7.800000000000182,
+  7.199999999999818,
+  7.5,
+  7.399999999999636,
+  7.900000000000546,
+  7.199999999999818,
+  8.5,
+  7.199999999999818,
+  8.199999999999818,
+  8,
+  7.400000000000546,
+  7.699999999999818,
+  8,
+  7.399999999999636,
+  7.199999999999818,
+  7.200000000000728,
+  8,
+  8,
+  7.599999999999454,
+  8.199999999999818,
+  8.100000000000364,
+  7.800000000000182,
+  7.099999999999454,
+  8.200000000000728,
+  7.199999999999818,
+  8.099999999999454,
+  7.600000000000364,
+  7.699999999999818,
+  7.100000000000364,
+  8,
+  8,
+  8.300000000000182,
+  8.099999999999454,
+  7.600000000000364,
+  8,
+  7.399999999999636,
+  8,
+  8.100000000000364,
+  8,
+  7.5,
+  7.199999999999818,
+  7.800000000000182,
+  8,
+  7.399999999999636,
+  8,
+  7.800000000000182,
+  7.800000000000182,
+  8,
+  7.300000000000182,
+  7.199999999999818,
+  7.899999999999636,
+  8.100000000000364,
+  7.300000000000182,
+  7.699999999999818,
+  7.399999999999636,
+  1459.500000000001,
+  23.599999999998545,
+  7.5,
+  8.100000000000364,
+  7.100000000000364,
+  7.299999999999272,
+  7.800000000001091,
+  7.199999999998909,
+  7.300000000001091,
+  7.299999999999272,
+  8,
+  8,
+  7.399999999999636,
+  7.900000000001455,
+  8.199999999998909,
+  7.800000000001091,
+  8,
+  8,
+  7.699999999998909,
+  8.100000000000364,
+  8.100000000000364,
+  8,
+  7.399999999999636,
+  8.100000000000364,
+  8.100000000000364,
+  7.599999999998545,
+  8.5,
+  7.900000000001455,
+  8.199999999998909,
+  8,
+  7.300000000001091,
+  7.5,
+  7.5,
+  8,
+  7.699999999998909,
+  8,
+  7.5,
+  8.100000000000364,
+  7.200000000000728,
+  7.5,
+  8,
+  8.099999999998545,
+  15.400000000001455,
+  7.599999999998545,
+  8.100000000000364,
+  7.899999999999636,
+  8,
+  8.400000000001455,
+  7.599999999998545,
+  8,
+  8,
+  7.600000000000364,
+  8,
+  7.899999999999636,
+  8.200000000000728,
+  7.799999999999272,
+  7.5,
+  8.200000000000728,
+  7.600000000000364,
+  7.799999999999272,
+  8,
+  7.5,
+  8,
+  7.800000000001091,
+  7.5,
+  7.899999999999636,
+  8.100000000000364,
+  8.199999999998909,
+  7.399999999999636,
+  8,
+  7.5,
+  7.900000000001455,
+  7.599999999998545,
+  7.600000000000364,
+  7.200000000000728,
+  7.699999999998909,
+  7.300000000001091,
+  7.799999999999272,
+  7.200000000000728,
+  8,
+  7.899999999999636,
+  8,
+  7.600000000000364,
+  8.100000000000364,
+  8,
+  7.099999999998545,
+  8.100000000000364,
+  7.5,
+  8
+ ],
+ "network": {
+  "requests": [
+   "/docs/v2r/evidence/A10/knowledge/knowledge-space.mjs",
+   "/docs/v2r/evidence/A10/navigation/flight.mjs",
+   "/docs/v2r/evidence/A10/navigation/history.mjs",
+   "/docs/v2r/evidence/A10/navigation/navigation.mjs",
+   "/docs/v2r/evidence/A10/panels/notes.mjs",
+   "/docs/v2r/evidence/A10/panels/panels.css",
+   "/docs/v2r/evidence/A10/panels/panels.mjs",
+   "/docs/v2r/evidence/A10/relations/relations.css",
+   "/docs/v2r/evidence/A10/relations/relations.mjs",
+   "/docs/v2r/evidence/A10/runtime/index.html",
+   "/docs/v2r/evidence/A10/runtime/main.mjs",
+   "/docs/v2r/evidence/A10/runtime/planet-scene.mjs",
+   "/docs/v2r/evidence/A10/runtime/style.css",
+   "/docs/v2r/evidence/A10/runtime/transitions.mjs",
+   "/docs/v2r/evidence/A10/universe/universe.mjs",
+   "/docs/v2r/evidence/A5/generic/runtime/foldleaf-entry.glb",
+   "/docs/v2r/evidence/A5/generic/runtime/matrix-marker.glb",
+   "/docs/v2r/evidence/A6/common/reflection/nx.png",
+   "/docs/v2r/evidence/A6/common/reflection/ny.png",
+   "/docs/v2r/evidence/A6/common/reflection/nz.png",
+   "/docs/v2r/evidence/A6/common/reflection/px.png",
+   "/docs/v2r/evidence/A6/common/reflection/py.png",
+   "/docs/v2r/evidence/A6/common/reflection/pz.png",
+   "/docs/v2r/evidence/A6/three-webgpu/native-proof.mjs",
+   "/docs/v2r/evidence/A7/celestial/management-star.glb",
+   "/docs/v2r/evidence/A7/celestial/ml-planet.glb",
+   "/docs/v2r/evidence/A7/celestial/tidal-walk-far.glb",
+   "/docs/v2r/evidence/A7/celestial/tidal-walk.glb",
+   "/docs/v2r/evidence/A7/generic/foldleaf-far.glb",
+   "/docs/v2r/evidence/A7/generic/foldleaf.glb",
+   "/docs/v2r/evidence/A7/generic/generate.mjs",
+   "/docs/v2r/evidence/A7/landmark/meridian-court.glb",
+   "/docs/v2r/evidence/A7/landmark/north-exchanger.glb",
+   "/docs/v2r/evidence/A7/research/research-center-far.glb",
+   "/docs/v2r/evidence/A7/research/research-center.glb",
+   "/docs/v2r/evidence/A8/atmosphere/atmosphere.mjs",
+   "/docs/v2r/evidence/A8/atmosphere/climate.mjs",
+   "/docs/v2r/evidence/A8/city/city.mjs",
+   "/docs/v2r/evidence/A8/city/layout.mjs",
+   "/docs/v2r/evidence/A8/environment/environment.mjs",
+   "/docs/v2r/evidence/A8/runtime/backend.mjs",
+   "/docs/v2r/evidence/A8/runtime/lighting.mjs",
+   "/docs/v2r/evidence/A8/runtime/vendor/three.r187.js",
+   "/docs/v2r/evidence/A8/runtime/world.mjs",
+   "/docs/v2r/evidence/A8/terrain/terrain.mjs",
+   "/docs/v2r/evidence/A9/civilization/civilization.mjs",
+   "/docs/v2r/evidence/A9/civilization/motion.mjs",
+   "/docs/v2r/evidence/A9/economy/economy.mjs",
+   "/docs/v2r/evidence/A9/economy/fixture.mjs",
+   "/docs/v2r/evidence/A9/growth/growth.mjs",
+   "/docs/v2r/evidence/A9/neighborhood/district-kit.mjs",
+   "/docs/v2r/evidence/A9/neighborhood/neighborhood.mjs",
+   "/docs/v2r/evidence/A9/runtime/session.mjs",
+   "/docs/v2r/evidence/A9/runtime/site-plan.mjs",
+   "blob:<local>"
+  ],
+  "external": [],
+  "writes": [],
+  "errors": [],
+  "warnings": [],
+  "bad": [],
+  "sha256": {
+   "/docs/v2r/evidence/A10/knowledge/knowledge-space.mjs": "dcb0498596d255770454f2780263a1d8ce6669dd85a4cdbe4ef0aaf82016b9ef",
+   "/docs/v2r/evidence/A10/navigation/flight.mjs": "f04df7a53aadb50d858152beac952a02f5155fd76f55b03b7bf4841d34f39373",
+   "/docs/v2r/evidence/A10/navigation/history.mjs": "cf95342b3d21a16f295a7db07c7528e1070e493b8520011cbcf53ae41b69c122",
+   "/docs/v2r/evidence/A10/navigation/navigation.mjs": "c1a47092a7d303e56cf18c43428098691f3df35959b478a41411542e991490a4",
+   "/docs/v2r/evidence/A10/panels/notes.mjs": "1cdf1b435a7e62a96711e8935e813d56bb5b758f3a6b079eddb4d51c3f714924",
+   "/docs/v2r/evidence/A10/panels/panels.css": "32b4b134f3ee9d8587b0416a59f58a4023389dd44ec584a4e26fd5588be2afee",
+   "/docs/v2r/evidence/A10/panels/panels.mjs": "1d8a261448537f88bd4e83aa8c668286c579f51cf03300e66bfb5ebf746f9a38",
+   "/docs/v2r/evidence/A10/relations/relations.css": "86bf621e69af7ccbba4ded4256a42c376b7f8e438aa8feaa959164ea786cd54e",
+   "/docs/v2r/evidence/A10/relations/relations.mjs": "66cb7100c00ed38f33b463553149fc3d611177e79e61deb310790a1d9e5f2648",
+   "/docs/v2r/evidence/A10/runtime/index.html": "3e5a01066633b8a42be223dff9bd6c0a420663b8aac19c85e308b2371c5ddc5f",
+   "/docs/v2r/evidence/A10/runtime/main.mjs": "5ba7a994136a0b337ac32017c70a52b578cd2832ab2188755a47e71969863276",
+   "/docs/v2r/evidence/A10/runtime/planet-scene.mjs": "d6a0dc5a5b0a5d96855994b8a6732b9957bf7781698aad21c8e5d72606b14560",
+   "/docs/v2r/evidence/A10/runtime/style.css": "fb71b9c5728328a3cb9ccbc70ab117ca525688309742e23623a24343b1464615",
+   "/docs/v2r/evidence/A10/runtime/transitions.mjs": "5d1c68109785a433bd734a7339ae7ff2c12c718990a827f338b6093aade52b92",
+   "/docs/v2r/evidence/A10/universe/universe.mjs": "4509115e0fd87cfd2f2672105b46382720e57399338fd54de2a14d8580fb1fa3",
+   "/docs/v2r/evidence/A5/generic/runtime/foldleaf-entry.glb": "eeb43663b474580341a59b642ce5759cd02bc3e2e87b754c566379de453982a6",
+   "/docs/v2r/evidence/A5/generic/runtime/matrix-marker.glb": "f28d6058346454f9ce572e6e4b6678e5d814edbab5d96381f5f6a7ae6ee1834a",
+   "/docs/v2r/evidence/A6/common/reflection/nx.png": "daa868da6c20e1adf46a9121eb03a01eb389b7fb5a8f232aa045ddeccdc40ebc",
+   "/docs/v2r/evidence/A6/common/reflection/ny.png": "14f83fccab6aa82a1db6dfcfc85a0a759d4dbe89fcee62314ed4abc98a4f82b4",
+   "/docs/v2r/evidence/A6/common/reflection/nz.png": "daa868da6c20e1adf46a9121eb03a01eb389b7fb5a8f232aa045ddeccdc40ebc",
+   "/docs/v2r/evidence/A6/common/reflection/px.png": "daa868da6c20e1adf46a9121eb03a01eb389b7fb5a8f232aa045ddeccdc40ebc",
+   "/docs/v2r/evidence/A6/common/reflection/py.png": "b821d07d950903837548f44ae619a73212ef4e528085299d19df4888ff540040",
+   "/docs/v2r/evidence/A6/common/reflection/pz.png": "daa868da6c20e1adf46a9121eb03a01eb389b7fb5a8f232aa045ddeccdc40ebc",
+   "/docs/v2r/evidence/A6/three-webgpu/native-proof.mjs": "aa0f7624bf55f822ab8be5f6567ae103f4fdfd842436220457e6ea295b351f60",
+   "/docs/v2r/evidence/A7/celestial/management-star.glb": "7deb424c5664a6aeb0e885c075c890ba8e9a3ab03ffbc1c2982bd6ee943fef41",
+   "/docs/v2r/evidence/A7/celestial/ml-planet.glb": "1a4498db77a2ae7d95f516ad95f565ed12181d0eb5bfb9061e05a5d25012f701",
+   "/docs/v2r/evidence/A7/celestial/tidal-walk-far.glb": "18d341180161f949afe666146475571d573cd3329e1aef2492ff58bab7959665",
+   "/docs/v2r/evidence/A7/celestial/tidal-walk.glb": "9c82df82a6659c825208ed8e7407831f8e7ffaca82533f2c382e6ab1785cd0e4",
+   "/docs/v2r/evidence/A7/generic/foldleaf-far.glb": "5ece952af3e20ddbfc3fc4b80dc68fdf6f62ae650905eb26f696a972ec962573",
+   "/docs/v2r/evidence/A7/generic/foldleaf.glb": "466bae50ec1181317940c2b2c374915fc58d79766d772dd712eaa0bb9c64897c",
+   "/docs/v2r/evidence/A7/generic/generate.mjs": "002d2889944350c8cd18e241177ee1df25b9b0d394d4353160d4de53d7179439",
+   "/docs/v2r/evidence/A7/landmark/meridian-court.glb": "7799e8c8c430c7f362dd674f333f681bec947cf9b1d57ee611d73f61391483a1",
+   "/docs/v2r/evidence/A7/landmark/north-exchanger.glb": "e5e7a15687b260514a6d53451accdf0f7cfe824a636b8bba80d2a17faec0cc34",
+   "/docs/v2r/evidence/A7/research/research-center-far.glb": "ce42ae8a4a8d034aa04b1bd8ea900b70964805c1f982e27b4c70da4e0e6f5863",
+   "/docs/v2r/evidence/A7/research/research-center.glb": "a110153ae5599bbf2d78f81535cbfabef07b3231054ca67172e27964a9992d7b",
+   "/docs/v2r/evidence/A8/atmosphere/atmosphere.mjs": "1a348cf1ec45eccf24c6d4c4ea6ec43e689aed2596b5bda8cae50e944d6a45db",
+   "/docs/v2r/evidence/A8/atmosphere/climate.mjs": "ac888a56ac1ee2b1511762bc09c12ad2c7ddef953613bb23ea219805ad4092b8",
+   "/docs/v2r/evidence/A8/city/city.mjs": "8366d875afc15aa43976c7d15dcf6c686d190bdb7572cab4473db21a2a8b8fc4",
+   "/docs/v2r/evidence/A8/city/layout.mjs": "837bac847e24a692b08fb5266d78b426004af5ce1a4a9571322e240205132d4c",
+   "/docs/v2r/evidence/A8/environment/environment.mjs": "ab976a1556e939e45293305d9a67f4e10295a93cda721d766925ce0e25718cf5",
+   "/docs/v2r/evidence/A8/runtime/backend.mjs": "90389f18568ca64d09702e695a884b0a0db071f72b6e90736c6b891dc0a01133",
+   "/docs/v2r/evidence/A8/runtime/lighting.mjs": "21bbddbf4576cf437d8847734a97f8ed334550484e8139ca7e506687a6f912b3",
+   "/docs/v2r/evidence/A8/runtime/vendor/three.r187.js": "0657fd617fd6cee951c7da0a5274985783b6381f79ee7efb5fe0d47f5eea07ed",
+   "/docs/v2r/evidence/A8/runtime/world.mjs": "cdaa8c9ec15c9f8d7b9bfe9174c4eadd113c790fdbe7bd3746640659c3b68412",
+   "/docs/v2r/evidence/A8/terrain/terrain.mjs": "b635712f41d2fb692fafa34aa48bae6b5d15afab6720098c2610540f6bc4a674",
+   "/docs/v2r/evidence/A9/civilization/civilization.mjs": "d122c5612dcfc91fd6ceeb2fff76486503084feb50da0d86a3c8b3f1c44267e6",
+   "/docs/v2r/evidence/A9/civilization/motion.mjs": "51aeae2c1cbc1f68bb4f3a39e9c5e813a0e1bc3be8c1b373f52e019e0a17b939",
+   "/docs/v2r/evidence/A9/economy/economy.mjs": "d7df4c88dce583723f92cf6fc55d284f947683f83d00a6b4ffe53b089c127314",
+   "/docs/v2r/evidence/A9/economy/fixture.mjs": "b5c0f82133e36b54834ebfe85e93bde9772f7c9c80be77a75820460c3cb96671",
+   "/docs/v2r/evidence/A9/growth/growth.mjs": "844a43e6d178ddd965dd969c243fa747f3e54012a469b5a194cf5d6c0d5261aa",
+   "/docs/v2r/evidence/A9/neighborhood/district-kit.mjs": "46bdfa7f81709faec013fa1a19ce595aa2ed52e14a3f8ca9ce1545fa1594675c",
+   "/docs/v2r/evidence/A9/neighborhood/neighborhood.mjs": "a8ab376585adef8408a36352e2610c9d12fbdb9a4dc701b2550bbf7fe1c0c2db",
+   "/docs/v2r/evidence/A9/runtime/session.mjs": "ef20eb0d10e4cbb583622376395bb388a449098d79d00b6b7aeacda06f8d9416",
+   "/docs/v2r/evidence/A9/runtime/site-plan.mjs": "09cc37f4b553f1ff7e1ad5ea1ea05bb48f36c5fb7f8232b699f32998cfadda28"
+  }
+ },
+ "ok": true
+}

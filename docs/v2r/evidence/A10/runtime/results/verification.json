@@ -1,0 +1,196 @@
+{
+ "verifiedRuns": 3,
+ "originalPngs": 29,
+ "results": {
+  "east": {
+   "backend": "webgpu",
+   "captureSHA256": "2693495229ab35f507ea711b21f9e6de923b7ef8a5593dc7954bba90d384b3c4",
+   "nativePNG": 18,
+   "requestsHashed": 54,
+   "thermalPeakC": 64,
+   "rawFrameIntervals": 8067,
+   "cameraTransfers": [
+    {
+     "name": "chart-to-3d-galaxy",
+     "observations": 34,
+     "largestObservedGapMs": 383.2,
+     "warmupNeeded": true
+    },
+    {
+     "name": "galaxy-to-recorded-chart",
+     "observations": 49,
+     "largestObservedGapMs": 31.2,
+     "warmupNeeded": false
+    },
+    {
+     "name": "chart-to-3d-galaxy",
+     "observations": 3,
+     "largestObservedGapMs": 1067.8,
+     "warmupNeeded": true
+    },
+    {
+     "name": "matched-planet-orbital-entry",
+     "observations": 62,
+     "largestObservedGapMs": 31.1,
+     "warmupNeeded": false
+    },
+    {
+     "name": "certified-building-focus",
+     "observations": 24,
+     "largestObservedGapMs": 55.3,
+     "warmupNeeded": false
+    },
+    {
+     "name": "actual-orbit-return-to-galaxy",
+     "observations": 57,
+     "largestObservedGapMs": 31.1,
+     "warmupNeeded": false
+    },
+    {
+     "name": "galaxy-to-recorded-chart",
+     "observations": 49,
+     "largestObservedGapMs": 31.0,
+     "warmupNeeded": false
+    }
+   ],
+   "manualMedia": {
+    "encodedFrames": 51,
+    "sourceFrames": 51,
+    "durationMs": 14813,
+    "sha256": "5b5fecda7c5dc460a7fb5b522990f85f71ab4b9f61ae66a10df7327d0e410866"
+   }
+  },
+  "west": {
+   "backend": "webgpu",
+   "captureSHA256": "ae4abdef0acd88dc4f610cff9192b00a3bd1bf636dd952167c1d9d4402174d36",
+   "nativePNG": 9,
+   "requestsHashed": 54,
+   "thermalPeakC": 65,
+   "rawFrameIntervals": 4848,
+   "cameraTransfers": [
+    {
+     "name": "chart-to-3d-galaxy",
+     "observations": 3,
+     "largestObservedGapMs": 1004.6,
+     "warmupNeeded": true
+    },
+    {
+     "name": "matched-planet-orbital-entry",
+     "observations": 60,
+     "largestObservedGapMs": 43.9,
+     "warmupNeeded": false
+    },
+    {
+     "name": "certified-building-focus",
+     "observations": 24,
+     "largestObservedGapMs": 55.6,
+     "warmupNeeded": false
+    }
+   ],
+   "manualMedia": {
+    "encodedFrames": 51,
+    "sourceFrames": 51,
+    "durationMs": 14833,
+    "sha256": "fae69c5a4d13133bab6fdd36aeec86bd1c1c2b9ce66c9221952dd890ca88a3ce"
+   }
+  },
+  "compat": {
+   "backend": "webgl2",
+   "captureSHA256": "e950dd81fac5dabb9a22e136dae4b6809592f5f331028aa52fc2e58dba028615",
+   "nativePNG": 2,
+   "requestsHashed": 54,
+   "thermalPeakC": 55,
+   "rawFrameIntervals": 383,
+   "cameraTransfers": [
+    {
+     "name": "chart-to-3d-galaxy",
+     "observations": 2,
+     "largestObservedGapMs": 1245.7,
+     "warmupNeeded": true
+    },
+    {
+     "name": "matched-planet-orbital-entry",
+     "observations": 62,
+     "largestObservedGapMs": 38.0,
+     "warmupNeeded": false
+    }
+   ],
+   "manualMedia": null
+  }
+ },
+ "flight": {
+  "pair": {
+   "one": {
+    "observedSamples": 2035,
+    "phases": [
+     "orbit",
+     "entry",
+     "cloud",
+     "bay",
+     "low-city"
+    ],
+    "minAltitude": 83.38661682795538,
+    "maxAltitude": 46000,
+    "minClearance": 83.38661682795538,
+    "maxInverseErrorM": 2.1827951483206192e-11,
+    "maxStepM": 261.3122129731614,
+    "actualInputs": 1774,
+    "travelM": 46020.64371731478,
+    "headingSpan": 22.000002160381996,
+    "largestCourseChange": 3.142860948540033,
+    "maxObservedCloud": 0.8229186629346072,
+    "transitionSerial": 0
+   },
+   "two": {
+    "observedSamples": 2087,
+    "phases": [
+     "orbit",
+     "entry",
+     "cloud",
+     "bay",
+     "low-city"
+    ],
+    "minAltitude": 84.03970479058079,
+    "maxAltitude": 46000,
+    "minClearance": 84.03970479058079,
+    "maxInverseErrorM": 2.1827965360939587e-11,
+    "maxStepM": 179.78654788936305,
+    "actualInputs": 1799,
+    "travelM": 46024.08911121751,
+    "headingSpan": 22.000002160381996,
+    "largestCourseChange": 3.142860948540033,
+    "maxObservedCloud": 0.8067362238458154,
+    "transitionSerial": 0
+   },
+   "startDifferenceM": 0,
+   "endDifferenceM": 204.07862717979387,
+   "maxEqualHeightSeparationM": 137.40605545039898
+  },
+  "roundTrip": {
+   "observedSamples": 6108,
+   "phases": [
+    "orbit",
+    "entry",
+    "cloud",
+    "bay",
+    "low-city",
+    "bay",
+    "cloud",
+    "entry",
+    "orbit"
+   ],
+   "minAltitude": 83.38661681206011,
+   "maxAltitude": 46000,
+   "minClearance": 83.38661681206011,
+   "maxInverseErrorM": 2.1827951483206192e-11,
+   "maxStepM": 261.3122129731614,
+   "actualInputs": 4496,
+   "travelM": 72629.70173863437,
+   "headingSpan": 179.99999987265403,
+   "largestCourseChange": 14.323960615026408,
+   "maxObservedCloud": 0.8229186629346072,
+   "transitionSerial": 0
+  },
+  "returnedAltitudeM": 25986.260563615655
+ }
+}
