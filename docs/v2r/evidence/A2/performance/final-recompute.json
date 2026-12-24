@@ -1,0 +1,472 @@
+{
+  "recomputed": true,
+  "qualityTierCoverage": true,
+  "routeThermalTelemetry": {
+    "samples": 93,
+    "maxC": 75,
+    "locked": {
+      "complete": true,
+      "temperatureCBefore": 59,
+      "telemetryAgeMs": 189.46923828125,
+      "peakCWithinRoute": 71
+    },
+    "adaptive": {
+      "complete": true,
+      "temperatureCBefore": 65,
+      "telemetryAgeMs": 41.88525390625,
+      "peakCWithinRoute": 75
+    },
+    "complete": true
+  },
+  "methodMetadataComplete": true,
+  "fixtureObservationsComplete": true,
+  "runEvidenceInternallyComplete": true,
+  "g0CreatorAcceptance": false,
+  "cold": {
+    "navigationToFirstSubmitMs": 1131.7999999998137,
+    "navigationToFirstDrainMs": 1392.3999999999069,
+    "navigationToInteractiveMs": 3798.0999999998603,
+    "warmupMs": 2387.5999999998603,
+    "warmup": [
+      {
+        "id": "current-chart",
+        "compileSupported": true,
+        "compileMs": 3,
+        "drawSubmitMs": 2.2000000001862645,
+        "gpuDrainMs": 97.5,
+        "name": "warmup-stage-complete",
+        "atMs": 1526.0999999998603
+      },
+      {
+        "id": "G-AI.direct",
+        "compileSupported": true,
+        "compileMs": 470.80000000004657,
+        "drawSubmitMs": 10.599999999860302,
+        "gpuDrainMs": 13.300000000046566,
+        "name": "warmup-stage-complete",
+        "atMs": 2031.7999999998137
+      },
+      {
+        "id": "G-AI.real-chart-bridge",
+        "compileSupported": true,
+        "compileMs": 307.30000000004657,
+        "drawSubmitMs": 8.199999999953434,
+        "gpuDrainMs": 7.7000000001862645,
+        "name": "warmup-stage-complete",
+        "atMs": 2363
+      },
+      {
+        "id": "G-MATH.direct",
+        "compileSupported": true,
+        "compileMs": 68.39999999990687,
+        "drawSubmitMs": 1.1999999999534339,
+        "gpuDrainMs": 3.800000000046566,
+        "name": "warmup-stage-complete",
+        "atMs": 2449
+      },
+      {
+        "id": "G-MATH.real-chart-bridge",
+        "compileSupported": true,
+        "compileMs": 86.0999999998603,
+        "drawSubmitMs": 0.8999999999068677,
+        "gpuDrainMs": 5.100000000093132,
+        "name": "warmup-stage-complete",
+        "atMs": 2553.399999999907
+      },
+      {
+        "id": "G-SYSTEMS.direct",
+        "compileSupported": true,
+        "compileMs": 11.5,
+        "drawSubmitMs": 1.1000000000931323,
+        "gpuDrainMs": 0.6999999999534339,
+        "name": "warmup-stage-complete",
+        "atMs": 2579.0999999998603
+      },
+      {
+        "id": "G-SYSTEMS.real-chart-bridge",
+        "compileSupported": true,
+        "compileMs": 14.400000000139698,
+        "drawSubmitMs": 0.9000000001396984,
+        "gpuDrainMs": 3.5,
+        "name": "warmup-stage-complete",
+        "atMs": 2612.1999999999534
+      },
+      {
+        "id": "A2.surface.orbit",
+        "compileSupported": true,
+        "compileMs": 372.0999999998603,
+        "drawSubmitMs": 38.10000000009313,
+        "gpuDrainMs": 77.29999999981374,
+        "name": "warmup-stage-complete",
+        "atMs": 3116.7999999998137
+      },
+      {
+        "id": "A2.surface.cloud",
+        "compileSupported": true,
+        "compileMs": 112.60000000009313,
+        "drawSubmitMs": 8.599999999860302,
+        "gpuDrainMs": 4.699999999953434,
+        "name": "warmup-stage-complete",
+        "atMs": 3258.399999999907
+      },
+      {
+        "id": "A2.surface.terrain",
+        "compileSupported": true,
+        "compileMs": 4.5,
+        "drawSubmitMs": 7,
+        "gpuDrainMs": 5.100000000093132,
+        "name": "warmup-stage-complete",
+        "atMs": 3286.5
+      },
+      {
+        "id": "A2.surface.street",
+        "compileSupported": true,
+        "compileMs": 15.300000000046566,
+        "drawSubmitMs": 13.899999999906868,
+        "gpuDrainMs": 9.700000000186265,
+        "name": "warmup-stage-complete",
+        "atMs": 3339.0999999998603
+      },
+      {
+        "id": "A2.surface.door",
+        "compileSupported": true,
+        "compileMs": 176.69999999995343,
+        "drawSubmitMs": 27.4000000001397,
+        "gpuDrainMs": 25.799999999813735,
+        "name": "warmup-stage-complete",
+        "atMs": 3595.2999999998137
+      },
+      {
+        "id": "A2.surface.landmark",
+        "compileSupported": true,
+        "compileMs": 4.300000000046566,
+        "drawSubmitMs": 5.600000000093132,
+        "gpuDrainMs": 28.0999999998603,
+        "name": "warmup-stage-complete",
+        "atMs": 3656.0999999998603
+      },
+      {
+        "id": "A2.room.K-ATTN",
+        "compileSupported": true,
+        "compileMs": 80.39999999990687,
+        "drawSubmitMs": 1.5,
+        "gpuDrainMs": 3.3999999999068677,
+        "name": "warmup-stage-complete",
+        "atMs": 3754.5999999998603
+      },
+      {
+        "id": "A2.room.K-MATMUL",
+        "compileSupported": true,
+        "compileMs": 20.5,
+        "drawSubmitMs": 1.5,
+        "gpuDrainMs": 3,
+        "name": "warmup-stage-complete",
+        "atMs": 3787
+      }
+    ],
+    "loadingFrameMetrics": {
+      "frameCount": 359,
+      "intervalCount": 358,
+      "elapsedMs": 3577.6,
+      "meanFps": 100.06708407871199,
+      "p50Ms": 6.099999999999909,
+      "p95Ms": 18.300000000000182,
+      "p99Ms": 109.10000000000014,
+      "maxMs": 278.7,
+      "over33_4": 8,
+      "fractionOver33_4": 0.0223463687150838,
+      "fullSeconds": 3,
+      "perFullSecond": [
+        42,
+        93,
+        142
+      ],
+      "minimumFullSecondFps": 42
+    },
+    "trustedTransfers": [
+      {
+        "id": 1,
+        "kind": "enter",
+        "sourceKind": "enter",
+        "classificationBasis": "recorded-kind",
+        "name": "chart-to-3d-galaxy",
+        "startMs": 3874.2999999998137,
+        "inputToFirstSubmitMs": 30,
+        "inputToDestinationSubmitMs": 1282.9000000001397,
+        "inputToEndMs": 1283,
+        "frameMetrics": {
+          "frameCount": 72,
+          "intervalCount": 71,
+          "elapsedMs": 1267.7000000000003,
+          "meanFps": 56.00694170545081,
+          "p50Ms": 18.100000000000364,
+          "p95Ms": 25.200000000000728,
+          "p99Ms": 74,
+          "maxMs": 74,
+          "over33_4": 1,
+          "fractionOver33_4": 0.014084507042253521,
+          "fullSeconds": 1,
+          "perFullSecond": [
+            55
+          ],
+          "minimumFullSecondFps": 55
+        }
+      },
+      {
+        "id": 2,
+        "kind": "return",
+        "sourceKind": "enter",
+        "classificationBasis": "exact-recorded-chart-back-label-and-correlated-universe-restore-event",
+        "name": "galaxy-to-recorded-chart",
+        "startMs": 5177.799999999814,
+        "inputToFirstSubmitMs": 7.300000000046566,
+        "inputToDestinationSubmitMs": 1299.8000000000466,
+        "inputToEndMs": 1299.8000000000466,
+        "frameMetrics": {
+          "frameCount": 69,
+          "intervalCount": 68,
+          "elapsedMs": 1282.3999999999996,
+          "meanFps": 53.02557704304431,
+          "p50Ms": 18.199999999999818,
+          "p95Ms": 22,
+          "p99Ms": 125,
+          "maxMs": 125,
+          "over33_4": 2,
+          "fractionOver33_4": 0.029411764705882353,
+          "fullSeconds": 1,
+          "perFullSecond": [
+            51
+          ],
+          "minimumFullSecondFps": 51
+        }
+      },
+      {
+        "id": 3,
+        "kind": "enter",
+        "sourceKind": "enter",
+        "classificationBasis": "recorded-kind",
+        "name": "chart-to-3d-galaxy",
+        "startMs": 6478.799999999814,
+        "inputToFirstSubmitMs": 32.10000000009313,
+        "inputToDestinationSubmitMs": 1290.2000000001863,
+        "inputToEndMs": 1290.2000000001863,
+        "frameMetrics": {
+          "frameCount": 76,
+          "intervalCount": 75,
+          "elapsedMs": 1269.8999999999996,
+          "meanFps": 59.05976848570755,
+          "p50Ms": 18.100000000000364,
+          "p95Ms": 21.300000000000182,
+          "p99Ms": 33,
+          "maxMs": 33,
+          "over33_4": 0,
+          "fractionOver33_4": 0,
+          "fullSeconds": 1,
+          "perFullSecond": [
+            59
+          ],
+          "minimumFullSecondFps": 59
+        }
+      },
+      {
+        "id": 4,
+        "kind": "enter",
+        "sourceKind": "enter",
+        "classificationBasis": "recorded-kind",
+        "name": "matched-planet-orbital-entry",
+        "startMs": 7772.799999999814,
+        "inputToFirstSubmitMs": 20,
+        "inputToDestinationSubmitMs": 1605.3000000000466,
+        "inputToEndMs": 1605.3000000000466,
+        "frameMetrics": {
+          "frameCount": 96,
+          "intervalCount": 95,
+          "elapsedMs": 1588.8999999999996,
+          "meanFps": 59.789791679778475,
+          "p50Ms": 18.19999999999891,
+          "p95Ms": 20.899999999999636,
+          "p99Ms": 28.300000000000182,
+          "maxMs": 28.300000000000182,
+          "over33_4": 0,
+          "fractionOver33_4": 0,
+          "fullSeconds": 1,
+          "perFullSecond": [
+            59
+          ],
+          "minimumFullSecondFps": 59
+        }
+      }
+    ]
+  },
+  "locked": {
+    "frameMetrics": {
+      "frameCount": 2858,
+      "intervalCount": 2857,
+      "elapsedMs": 18004.7,
+      "meanFps": 158.68078890511921,
+      "p50Ms": 6.099999999998545,
+      "p95Ms": 6.799999999999272,
+      "p99Ms": 12.200000000000728,
+      "maxMs": 21.200000000000728,
+      "over33_4": 0,
+      "fractionOver33_4": 0.0,
+      "fullSeconds": 18,
+      "perFullSecond": [
+        151,
+        150,
+        165,
+        165,
+        151,
+        162,
+        162,
+        163,
+        165,
+        165,
+        165,
+        162,
+        151,
+        143,
+        142,
+        164,
+        165,
+        165
+      ],
+      "minimumFullSecondFps": 142
+    },
+    "minimum30Observed": true,
+    "gpuAfterRouteDrainMs": 4.599999999860302,
+    "routeWetNightObserved": true,
+    "routeActualCameraSamples": 19,
+    "actualSubmittedProbeCountRange": [
+      10000,
+      10000
+    ],
+    "actualVisibleProbeCountRange": null,
+    "actualAdaptiveEffect": false,
+    "adaptation": [],
+    "cap": 1,
+    "manualTierInspection": {
+      "present": true,
+      "complete": true,
+      "timing": false,
+      "levels": [
+        {
+          "level": 0,
+          "rainSamples": 237,
+          "actualRenderLines": 237,
+          "triangles": 1232210,
+          "textureCount": 61,
+          "actualSize": [
+            2560,
+            1600
+          ]
+        },
+        {
+          "level": 1,
+          "rainSamples": 130,
+          "actualRenderLines": 130,
+          "triangles": 1232210,
+          "textureCount": 61,
+          "actualSize": [
+            2560,
+            1600
+          ]
+        }
+      ],
+      "actualCamera": [
+        245.1360438839481,
+        152.95901370462167,
+        41.110411503134564
+      ]
+    }
+  },
+  "adaptive": {
+    "frameMetrics": {
+      "frameCount": 2778,
+      "intervalCount": 2777,
+      "elapsedMs": 18005.5,
+      "meanFps": 154.23065174530004,
+      "p50Ms": 6.099999999998545,
+      "p95Ms": 9.299999999995634,
+      "p99Ms": 14.19999999999709,
+      "maxMs": 21.69999999999709,
+      "over33_4": 0,
+      "fractionOver33_4": 0.0,
+      "fullSeconds": 18,
+      "perFullSecond": [
+        158,
+        165,
+        165,
+        165,
+        160,
+        159,
+        145,
+        154,
+        154,
+        149,
+        147,
+        152,
+        150,
+        133,
+        143,
+        159,
+        165,
+        153
+      ],
+      "minimumFullSecondFps": 133
+    },
+    "minimum30Observed": true,
+    "gpuAfterRouteDrainMs": 4.899999999906868,
+    "routeWetNightObserved": true,
+    "routeActualCameraSamples": 19,
+    "actualSubmittedProbeCountRange": [
+      10000,
+      10000
+    ],
+    "actualVisibleProbeCountRange": null,
+    "actualAdaptiveEffect": false,
+    "adaptation": [],
+    "cap": 1,
+    "manualTierInspection": {
+      "present": true,
+      "complete": true,
+      "timing": false,
+      "levels": [
+        {
+          "level": 0,
+          "rainSamples": 237,
+          "actualRenderLines": 237,
+          "triangles": 1232210,
+          "textureCount": 61,
+          "actualSize": [
+            2560,
+            1600
+          ]
+        },
+        {
+          "level": 1,
+          "rainSamples": 130,
+          "actualRenderLines": 130,
+          "triangles": 1232210,
+          "textureCount": 61,
+          "actualSize": [
+            2560,
+            1600
+          ]
+        }
+      ],
+      "actualCamera": [
+        245.1360438839481,
+        152.95901370462167,
+        41.110411503134564
+      ]
+    }
+  },
+  "notAProofOf": [
+    "physical display scan-out",
+    "four-size usability",
+    "weak hardware coverage",
+    "G0 creator acceptance"
+  ],
+  "sourceCaptureSha256": "dea296817ed8e28b8b367ad8a089463a5190c7cba226bf5fa20012eef8cd7149"
+}

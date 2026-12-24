@@ -1,0 +1,14 @@
+{
+ "verified": true,
+ "screenshots": 4,
+ "realTrustedInputs": 47,
+ "guideForms": [
+  "solid",
+  "hologram",
+  "icon"
+ ],
+ "sameCamera": true,
+ "sameLayout": true,
+ "sameFormalGraph": true,
+ "pendingSuggestionRetained": true
+}

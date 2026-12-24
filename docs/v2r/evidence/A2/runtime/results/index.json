@@ -1,0 +1,1644 @@
+{
+ "schema": "cognisphere.a2.evidence/1",
+ "creatorDecision": null,
+ "sections": {
+  "walk": {
+   "viewport": [
+    1366,
+    768
+   ],
+   "screenshots": 12,
+   "playback": {
+    "rawFrameCount": 572,
+    "encodedFrameCount": 289,
+    "sourceFirstMs": 170,
+    "sourceLastMs": 53018,
+    "durationMs": 53648,
+    "sourceClock": "CDP composited recording + monotonic timestamps",
+    "audio": false,
+    "format": "timed animated WebP, actual input session",
+    "sha256": "b5aa3e1731c3018c5402d400bce039cd38b4c4f9c4c739476ad2cb4234458f09",
+    "derivative": true
+   }
+  },
+  "matrix": {
+   "sizes": [
+    [
+     1920,
+     1080
+    ],
+    [
+     960,
+     620
+    ],
+    [
+     390,
+     844
+    ]
+   ],
+   "screenshots": 36,
+   "inputs": [
+    {
+     "viewport": [
+      1366,
+      768
+     ],
+     "input": "CDP mouse",
+     "tabs": [
+      "show",
+      "build",
+      "environment",
+      "render"
+     ],
+     "closed": {
+      "size": [
+       1366,
+       768
+      ],
+      "buffer": [
+       2560,
+       1600
+      ],
+      "canvas": [
+       0,
+       0,
+       1366,
+       768
+      ],
+      "panel": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "toggle": [
+       1051.578125,
+       13.40625,
+       1129.078125,
+       43.59375
+      ],
+      "open": false,
+      "scrollW": 1366,
+      "unblocked": 4
+     },
+     "expanded": {
+      "size": [
+       1366,
+       768
+      ],
+      "buffer": [
+       2560,
+       1600
+      ],
+      "canvas": [
+       0,
+       0,
+       1366,
+       768
+      ],
+      "panel": [
+       950,
+       72.796875,
+       1350,
+       581.578125
+      ],
+      "toggle": [
+       1051.578125,
+       13.40625,
+       1129.078125,
+       43.59375
+      ],
+      "open": true,
+      "scrollW": 1366,
+      "unblocked": 4
+     },
+     "reclosed": {
+      "size": [
+       1366,
+       768
+      ],
+      "buffer": [
+       2560,
+       1600
+      ],
+      "canvas": [
+       0,
+       0,
+       1366,
+       768
+      ],
+      "panel": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "toggle": [
+       1051.578125,
+       13.40625,
+       1129.078125,
+       43.59375
+      ],
+      "open": false,
+      "scrollW": 1366,
+      "unblocked": 4
+     }
+    },
+    {
+     "viewport": [
+      1920,
+      1080
+     ],
+     "input": "CDP mouse",
+     "tabs": [
+      "show",
+      "build",
+      "environment",
+      "render"
+     ],
+     "closed": {
+      "size": [
+       1920,
+       1080
+      ],
+      "buffer": [
+       2560,
+       1600
+      ],
+      "canvas": [
+       0,
+       0,
+       1920,
+       1080
+      ],
+      "panel": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "toggle": [
+       1605.578125,
+       13.40625,
+       1683.078125,
+       43.59375
+      ],
+      "open": false,
+      "scrollW": 1920,
+      "unblocked": 4
+     },
+     "expanded": {
+      "size": [
+       1920,
+       1080
+      ],
+      "buffer": [
+       2560,
+       1600
+      ],
+      "canvas": [
+       0,
+       0,
+       1920,
+       1080
+      ],
+      "panel": [
+       1504,
+       72.796875,
+       1904,
+       581.578125
+      ],
+      "toggle": [
+       1605.578125,
+       13.40625,
+       1683.078125,
+       43.59375
+      ],
+      "open": true,
+      "scrollW": 1920,
+      "unblocked": 4
+     },
+     "reclosed": {
+      "size": [
+       1920,
+       1080
+      ],
+      "buffer": [
+       2560,
+       1600
+      ],
+      "canvas": [
+       0,
+       0,
+       1920,
+       1080
+      ],
+      "panel": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "toggle": [
+       1605.578125,
+       13.40625,
+       1683.078125,
+       43.59375
+      ],
+      "open": false,
+      "scrollW": 1920,
+      "unblocked": 4
+     }
+    },
+    {
+     "viewport": [
+      960,
+      620
+     ],
+     "input": "CDP mouse",
+     "tabs": [
+      "show",
+      "build",
+      "environment",
+      "render"
+     ],
+     "closed": {
+      "size": [
+       960,
+       620
+      ],
+      "buffer": [
+       2560,
+       1600
+      ],
+      "canvas": [
+       0,
+       0,
+       960,
+       620
+      ],
+      "panel": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "toggle": [
+       645.578125,
+       13.40625,
+       723.078125,
+       43.59375
+      ],
+      "open": false,
+      "scrollW": 960,
+      "unblocked": 4
+     },
+     "expanded": {
+      "size": [
+       960,
+       620
+      ],
+      "buffer": [
+       2560,
+       1600
+      ],
+      "canvas": [
+       0,
+       0,
+       960,
+       620
+      ],
+      "panel": [
+       544,
+       72.796875,
+       944,
+       577.59375
+      ],
+      "toggle": [
+       645.578125,
+       13.40625,
+       723.078125,
+       43.59375
+      ],
+      "open": true,
+      "scrollW": 960,
+      "unblocked": 3
+     },
+     "reclosed": {
+      "size": [
+       960,
+       620
+      ],
+      "buffer": [
+       2560,
+       1600
+      ],
+      "canvas": [
+       0,
+       0,
+       960,
+       620
+      ],
+      "panel": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "toggle": [
+       645.578125,
+       13.40625,
+       723.078125,
+       43.59375
+      ],
+      "open": false,
+      "scrollW": 960,
+      "unblocked": 4
+     }
+    },
+    {
+     "viewport": [
+      390,
+      844
+     ],
+     "input": "CDP emulated touch",
+     "tabs": [
+      "show",
+      "build",
+      "environment",
+      "render"
+     ],
+     "closed": {
+      "size": [
+       390,
+       844
+      ],
+      "buffer": [
+       2560,
+       1600
+      ],
+      "canvas": [
+       0,
+       0,
+       390,
+       844
+      ],
+      "panel": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "toggle": [
+       234.71875,
+       8.5,
+       304.5625,
+       43.5
+      ],
+      "open": false,
+      "scrollW": 390,
+      "unblocked": 4
+     },
+     "expanded": {
+      "size": [
+       390,
+       844
+      ],
+      "buffer": [
+       2560,
+       1600
+      ],
+      "canvas": [
+       0,
+       0,
+       390,
+       844
+      ],
+      "panel": [
+       8.796875,
+       362.578125,
+       381.203125,
+       835.203125
+      ],
+      "toggle": [
+       234.71875,
+       8.5,
+       304.5625,
+       43.5
+      ],
+      "open": true,
+      "scrollW": 390,
+      "unblocked": 3
+     },
+     "reclosed": {
+      "size": [
+       390,
+       844
+      ],
+      "buffer": [
+       2560,
+       1600
+      ],
+      "canvas": [
+       0,
+       0,
+       390,
+       844
+      ],
+      "panel": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "toggle": [
+       234.71875,
+       8.5,
+       304.5625,
+       43.5
+      ],
+      "open": false,
+      "scrollW": 390,
+      "unblocked": 4
+     }
+    }
+   ]
+  },
+  "performance": {
+   "locked": {
+    "frameCount": 2858,
+    "intervalCount": 2857,
+    "elapsedMs": 18004.7,
+    "meanFps": 158.68078890511921,
+    "p50Ms": 6.099999999998545,
+    "p95Ms": 6.799999999999272,
+    "p99Ms": 12.200000000000728,
+    "maxMs": 21.200000000000728,
+    "over33_4": 0,
+    "fractionOver33_4": 0,
+    "fullSeconds": 18,
+    "perFullSecond": [
+     151,
+     150,
+     165,
+     165,
+     151,
+     162,
+     162,
+     163,
+     165,
+     165,
+     165,
+     162,
+     151,
+     143,
+     142,
+     164,
+     165,
+     165
+    ],
+    "minimumFullSecondFps": 142
+   },
+   "adaptive": {
+    "frameCount": 2778,
+    "intervalCount": 2777,
+    "elapsedMs": 18005.5,
+    "meanFps": 154.23065174530004,
+    "p50Ms": 6.099999999998545,
+    "p95Ms": 9.299999999995634,
+    "p99Ms": 14.19999999999709,
+    "maxMs": 21.69999999999709,
+    "over33_4": 0,
+    "fractionOver33_4": 0,
+    "fullSeconds": 18,
+    "perFullSecond": [
+     158,
+     165,
+     165,
+     165,
+     160,
+     159,
+     145,
+     154,
+     154,
+     149,
+     147,
+     152,
+     150,
+     133,
+     143,
+     159,
+     165,
+     153
+    ],
+    "minimumFullSecondFps": 133
+   }
+  },
+  "review": {
+   "checks": {
+    "environment": {
+     "dawn": {
+      "version": 1,
+      "planetId": "A2.P-ML-01",
+      "biomeId": "civic-lowland",
+      "phase": 0.267,
+      "hhmm": "06:24",
+      "daySec": 1034,
+      "elapsedSec": 7.1623000000001396,
+      "speed": 1,
+      "effectiveRate": 0,
+      "paused": true,
+      "locked": false,
+      "sunDirection": [
+       0.9943007903969989,
+       0.10295232625858358,
+       0.027690372584157328
+      ],
+      "solarElevation": 0.10313506761472258,
+      "daylight": 0.7190740752784419,
+      "sunIntensity": 0.5221360136504518,
+      "sunColor": [
+       1,
+       0.5844633102270407,
+       0.3559953165958707
+      ],
+      "weather": "clear",
+      "weatherOverride": "clear",
+      "cloudCover": 0.13,
+      "precipitation": 0,
+      "wetness": 0.03,
+      "haze": 0.12,
+      "wind": [
+       3.228866510717972,
+       1.7787348826904152
+      ],
+      "weatherT": 1.855,
+      "persistence": "unavailable",
+      "scenicTimeSec": 7.1623000000001396,
+      "nightFraction": 0.2809259247215581
+     },
+     "noon": {
+      "version": 1,
+      "planetId": "A2.P-ML-01",
+      "biomeId": "civic-lowland",
+      "phase": 0.5,
+      "hhmm": "12:00",
+      "daySec": 1034,
+      "elapsedSec": 7.52640000000014,
+      "speed": 1,
+      "effectiveRate": 0,
+      "paused": true,
+      "locked": false,
+      "sunDirection": [
+       6.123233995736766e-17,
+       0.9656806265578021,
+       0.2597324151717125
+      ],
+      "solarElevation": 1.308051228755681,
+      "daylight": 1,
+      "sunIntensity": 1,
+      "sunColor": [
+       1,
+       0.96,
+       0.88
+      ],
+      "weather": "clear",
+      "weatherOverride": "clear",
+      "cloudCover": 0.13,
+      "precipitation": 0,
+      "wetness": 0.03,
+      "haze": 0.12,
+      "wind": [
+       3.228866510717972,
+       1.7787348826904152
+      ],
+      "weatherT": 1.855,
+      "persistence": "unavailable",
+      "scenicTimeSec": 7.52640000000014,
+      "nightFraction": 0
+     },
+     "dusk": {
+      "version": 1,
+      "planetId": "A2.P-ML-01",
+      "biomeId": "civic-lowland",
+      "phase": 0.733,
+      "hhmm": "17:35",
+      "daySec": 1034,
+      "elapsedSec": 7.841699999999953,
+      "speed": 1,
+      "effectiveRate": 0,
+      "paused": true,
+      "locked": false,
+      "sunDirection": [
+       -0.9943007903969989,
+       0.10295232625858362,
+       0.02769037258415734
+      ],
+      "solarElevation": 0.10313506761472262,
+      "daylight": 0.7190740752784422,
+      "sunIntensity": 0.522136013650452,
+      "sunColor": [
+       1,
+       0.5844633102270407,
+       0.35599531659587075
+      ],
+      "weather": "clear",
+      "weatherOverride": "clear",
+      "cloudCover": 0.13,
+      "precipitation": 0,
+      "wetness": 0.03,
+      "haze": 0.12,
+      "wind": [
+       3.228866510717972,
+       1.7787348826904152
+      ],
+      "weatherT": 1.855,
+      "persistence": "unavailable",
+      "scenicTimeSec": 7.841699999999953,
+      "nightFraction": 0.28092592472155775
+     },
+     "night": {
+      "version": 1,
+      "planetId": "A2.P-ML-01",
+      "biomeId": "civic-lowland",
+      "phase": 0.95,
+      "hhmm": "22:48",
+      "daySec": 1034,
+      "elapsedSec": 8.17490000000014,
+      "speed": 1,
+      "effectiveRate": 0,
+      "paused": true,
+      "locked": false,
+      "sunDirection": [
+       -0.30901699437494756,
+       -0.9184168525477844,
+       -0.2470202059421354
+      ],
+      "solarElevation": -1.1640599642032454,
+      "daylight": 0,
+      "sunIntensity": 0,
+      "sunColor": [
+       1,
+       0.53,
+       0.28
+      ],
+      "weather": "clear",
+      "weatherOverride": "clear",
+      "cloudCover": 0.13,
+      "precipitation": 0,
+      "wetness": 0.03,
+      "haze": 0.12,
+      "wind": [
+       3.228866510717972,
+       1.7787348826904152
+      ],
+      "weatherT": 1.855,
+      "persistence": "unavailable",
+      "scenicTimeSec": 8.17490000000014,
+      "nightFraction": 1
+     },
+     "after-rain": {
+      "version": 1,
+      "planetId": "A2.P-ML-01",
+      "biomeId": "civic-lowland",
+      "phase": 0.5,
+      "hhmm": "12:00",
+      "daySec": 1034,
+      "elapsedSec": 8.470900000000139,
+      "speed": 1,
+      "effectiveRate": 0,
+      "paused": true,
+      "locked": false,
+      "sunDirection": [
+       6.123233995736766e-17,
+       0.9656806265578021,
+       0.2597324151717125
+      ],
+      "solarElevation": 1.308051228755681,
+      "daylight": 1,
+      "sunIntensity": 1,
+      "sunColor": [
+       1,
+       0.96,
+       0.88
+      ],
+      "weather": "after-rain",
+      "weatherOverride": "after-rain",
+      "cloudCover": 0.47,
+      "precipitation": 0,
+      "wetness": 0.86,
+      "haze": 0.32,
+      "wind": [
+       3.228866510717972,
+       1.7787348826904152
+      ],
+      "weatherT": 1.855,
+      "persistence": "unavailable",
+      "scenicTimeSec": 8.470900000000139,
+      "nightFraction": 0
+     }
+    },
+    "parts": {
+     "type": "visible-parts",
+     "ms": 9199.699999999953,
+     "exploded": true,
+     "parts": 85,
+     "subject": "landmark.ai.core",
+     "witnesses": [
+      {
+       "mesh": "LMRTE1CastWebs_1",
+       "original": [
+        0,
+        0,
+        0
+       ],
+       "current": [
+        -1.59,
+        1,
+        -1.26
+       ]
+      },
+      {
+       "mesh": "LMRTE1CastWebs_2",
+       "original": [
+        0,
+        0,
+        0
+       ],
+       "current": [
+        -1.06,
+        1.44,
+        -0.63
+       ]
+      },
+      {
+       "mesh": "LMRTE1RollingBarrel_1",
+       "original": [
+        0,
+        0,
+        0
+       ],
+       "current": [
+        -0.53,
+        1.88,
+        0
+       ]
+      },
+      {
+       "mesh": "LMRTE1RollingBarrel_2",
+       "original": [
+        0,
+        0,
+        0
+       ],
+       "current": [
+        0,
+        2.3200000000000003,
+        0.63
+       ]
+      },
+      {
+       "mesh": "LMRTE1ForkCasting_1",
+       "original": [
+        0,
+        0,
+        0
+       ],
+       "current": [
+        0.53,
+        1,
+        1.26
+       ]
+      },
+      {
+       "mesh": "LMRTE1ForkCasting_2",
+       "original": [
+        0,
+        0,
+        0
+       ],
+       "current": [
+        1.06,
+        1.44,
+        -1.26
+       ]
+      },
+      {
+       "mesh": "LMRTE1FrontFasteners_1",
+       "original": [
+        0,
+        0,
+        0
+       ],
+       "current": [
+        1.59,
+        1.88,
+        -0.63
+       ]
+      },
+      {
+       "mesh": "LMRTE1FrontFasteners_2",
+       "original": [
+        0,
+        0,
+        0
+       ],
+       "current": [
+        -1.59,
+        2.3200000000000003,
+        0
+       ]
+      }
+     ]
+    },
+    "simulatedCivilization": {
+     "base": {
+      "schema": 1,
+      "seed": 41717,
+      "scenicTimeSec": 9.83910000000014,
+      "verifiedGrowthStage": 1,
+      "renderedInstances": 100,
+      "samples": [
+       {
+        "id": "resident.0",
+        "role": "resident",
+        "local": [
+         -200.2988750000002,
+         0.2,
+         -98.4
+        ],
+        "detail": "near"
+       },
+       {
+        "id": "shuttle.0",
+        "role": "shuttle",
+        "local": [
+         -224,
+         0.2,
+         -128.00242000000088
+        ],
+        "detail": "near"
+       },
+       {
+        "id": "freight.0",
+        "role": "freight",
+        "local": [
+         -112,
+         0.2,
+         70.57923999999946
+        ],
+        "detail": "near"
+       },
+       {
+        "id": "ferry.0",
+        "role": "ferry",
+        "local": [
+         88.01398903995272,
+         86.84973878197039,
+         90.67117605740056
+        ],
+        "detail": "near"
+       },
+       {
+        "id": "ship.0",
+        "role": "ship",
+        "local": [
+         -53.46779144625036,
+         0.5,
+         284.46943816485526
+        ],
+        "detail": "near"
+       }
+      ],
+      "construction": [],
+      "energyPulseX": -0.7789499262249291,
+      "formalEntitiesCreated": 0
+     },
+     "expanded": {
+      "schema": 1,
+      "seed": 41717,
+      "scenicTimeSec": 9.93620000000014,
+      "verifiedGrowthStage": 3,
+      "renderedInstances": 241,
+      "samples": [
+       {
+        "id": "resident.0",
+        "role": "resident",
+        "local": [
+         -200.4202500000002,
+         0.2,
+         -98.4
+        ],
+        "detail": "near"
+       },
+       {
+        "id": "shuttle.0",
+        "role": "shuttle",
+        "local": [
+         -224,
+         0.2,
+         -128.60444000000086
+        ],
+        "detail": "near"
+       },
+       {
+        "id": "freight.0",
+        "role": "freight",
+        "local": [
+         -112,
+         0.2,
+         70.22967999999946
+        ],
+        "detail": "near"
+       },
+       {
+        "id": "ferry.0",
+        "role": "ferry",
+        "local": [
+         89.34809421496927,
+         86.8584751736153,
+         90.41015547967993
+        ],
+        "detail": "near"
+       },
+       {
+        "id": "ship.0",
+        "role": "ship",
+        "local": [
+         -53.07958496357624,
+         0.5,
+         284.4816973169397
+        ],
+        "detail": "near"
+       }
+      ],
+      "construction": [],
+      "energyPulseX": -0.7485503206704923,
+      "formalEntitiesCreated": 0
+     }
+    },
+    "logicalProbes": [
+     {
+      "logicalCount": 100,
+      "instancedCount": 100,
+      "drawnInstances": 100,
+      "drawnMeansSubmittedInBatch": true,
+      "type": "octahedron, not a full asset or formal knowledge"
+     },
+     {
+      "logicalCount": 1000,
+      "instancedCount": 1000,
+      "drawnInstances": 1000,
+      "drawnMeansSubmittedInBatch": true,
+      "type": "octahedron, not a full asset or formal knowledge"
+     },
+     {
+      "logicalCount": 10000,
+      "instancedCount": 10000,
+      "drawnInstances": 10000,
+      "drawnMeansSubmittedInBatch": true,
+      "type": "octahedron, not a full asset or formal knowledge"
+     }
+    ],
+    "offline": {
+     "before": [
+      {
+       "id": "P-ML-01|E17",
+       "status": "authorized",
+       "phase": 2,
+       "mastery": 70
+      },
+      {
+       "id": "P-ML-01|matrix",
+       "status": "pendingAudit",
+       "phase": 3,
+       "mastery": 70
+      },
+      {
+       "id": "P-ML-01|west",
+       "status": "waiting",
+       "phase": 1,
+       "mastery": null
+      },
+      {
+       "id": "P-GENERIC-A9|E17",
+       "status": "natural",
+       "phase": 0,
+       "mastery": null
+      },
+      {
+       "id": "P-GENERIC-A9|matrix",
+       "status": "pendingAudit",
+       "phase": 3,
+       "mastery": 70
+      }
+     ],
+     "after": [
+      {
+       "id": "P-ML-01|E17",
+       "status": "complete",
+       "phase": 3,
+       "mastery": 70
+      },
+      {
+       "id": "P-ML-01|matrix",
+       "status": "pendingAudit",
+       "phase": 3,
+       "mastery": 70
+      },
+      {
+       "id": "P-ML-01|west",
+       "status": "waiting",
+       "phase": 1,
+       "mastery": null
+      },
+      {
+       "id": "P-GENERIC-A9|E17",
+       "status": "natural",
+       "phase": 0,
+       "mastery": null
+      },
+      {
+       "id": "P-GENERIC-A9|matrix",
+       "status": "pendingAudit",
+       "phase": 3,
+       "mastery": 70
+      }
+     ],
+     "reopen": [
+      {
+       "id": "P-ML-01|E17",
+       "status": "complete",
+       "phase": 3,
+       "mastery": 70
+      },
+      {
+       "id": "P-ML-01|matrix",
+       "status": "pendingAudit",
+       "phase": 3,
+       "mastery": 70
+      },
+      {
+       "id": "P-ML-01|west",
+       "status": "waiting",
+       "phase": 1,
+       "mastery": null
+      },
+      {
+       "id": "P-GENERIC-A9|E17",
+       "status": "natural",
+       "phase": 0,
+       "mastery": null
+      },
+      {
+       "id": "P-GENERIC-A9|matrix",
+       "status": "pendingAudit",
+       "phase": 3,
+       "mastery": 70
+      }
+     ],
+     "items": [
+      {
+       "id": "P-ML-01|E17|foundation|1",
+       "plotId": "P-ML-01|E17",
+       "label": "注意力机制 · 已解锁工程完成",
+       "sourceRef": "a9.synthetic/K-ATTN/offline.attention",
+       "completedAt": 1797206311500
+      }
+     ],
+     "elapsedMs": 16000,
+     "rewardReceipts": [
+      2,
+      2,
+      2
+     ],
+     "genuineReopenFromSerializedLedger": true
+    },
+    "templateComparison": {
+     "base": {
+      "seed": "41",
+      "domain": "潮汐声学",
+      "choices": {
+       "window": 1,
+       "canopy": 2,
+       "interior": 2,
+       "plant": 1,
+       "service": 0,
+       "garden": 0
+      },
+      "purpose": "instrument",
+      "triangles": 11630,
+      "bytes": 885828,
+      "slots": 17,
+      "generated": true,
+      "glbSHA256": "0c3299f9cec2c33f45821423cde7f616300c64897429bb9843a80a7fd683f187",
+      "slot": "P-GENERIC-A9|E17"
+     },
+     "generated": {
+      "seed": "38921",
+      "domain": "盐沼发光谱谱集",
+      "choices": {
+       "window": 2,
+       "canopy": 2,
+       "interior": 0,
+       "plant": 0,
+       "service": 2,
+       "garden": 1
+      },
+      "purpose": "instrument",
+      "triangles": 11038,
+      "bytes": 843200,
+      "slots": 17,
+      "generated": true,
+      "glbSHA256": "fef3741f033dc2175bc139d12ca6a8b9c15f49399bc5dceaa8d8dabec36b61ea",
+      "slot": "P-GENERIC-A9|E17"
+     },
+     "newID": {
+      "id": "G-review-2-38921",
+      "planetId": "P-review-2-38921",
+      "name": "盐沼发光谱谱集",
+      "seed": 38921,
+      "synthetic": true
+     }
+    },
+    "stages": [
+     {
+      "siteId": "P-GENERIC-A9|E17",
+      "knowledgeId": "K-GENERIC",
+      "template": "generic",
+      "position": [
+       254,
+       -72
+      ],
+      "phase": 0,
+      "phaseName": "natural",
+      "visibleLayers": [
+       "natural.landmark-rocks"
+      ],
+      "practiceVisible": false,
+      "dormant": false,
+      "neighborResponse": false,
+      "constructionStatus": "natural",
+      "constructionProgress": 0,
+      "visibleScaffold": 0,
+      "modules": true
+     },
+     {
+      "siteId": "P-GENERIC-A9|E17",
+      "knowledgeId": "K-GENERIC",
+      "template": "generic",
+      "position": [
+       254,
+       -72
+      ],
+      "phase": 1,
+      "phaseName": "collected",
+      "visibleLayers": [
+       "natural.landmark-rocks",
+       "survey.waiting-stakes"
+      ],
+      "practiceVisible": false,
+      "dormant": false,
+      "neighborResponse": false,
+      "constructionStatus": "waiting",
+      "constructionProgress": 0,
+      "visibleScaffold": 0,
+      "modules": true
+     },
+     {
+      "siteId": "P-GENERIC-A9|E17",
+      "knowledgeId": "K-GENERIC",
+      "template": "generic",
+      "position": [
+       254,
+       -72
+      ],
+      "phase": 2,
+      "phaseName": "foundation",
+      "visibleLayers": [
+       "natural.landmark-rocks",
+       "survey.waiting-stakes",
+       "foldleaf.public-access-path",
+       "plot.base",
+       "street.apron",
+       "frame.primary"
+      ],
+      "practiceVisible": false,
+      "dormant": false,
+      "neighborResponse": false,
+      "constructionStatus": "authorized",
+      "constructionProgress": 0,
+      "visibleScaffold": 2,
+      "modules": true
+     },
+     {
+      "siteId": "P-GENERIC-A9|E17",
+      "knowledgeId": "K-GENERIC",
+      "template": "generic",
+      "position": [
+       254,
+       -72
+      ],
+      "phase": 3,
+      "phaseName": "established",
+      "visibleLayers": [
+       "natural.landmark-rocks",
+       "survey.waiting-stakes",
+       "foldleaf.public-access-path",
+       "plot.base",
+       "street.apron",
+       "frame.primary",
+       "envelope.west",
+       "envelope.east",
+       "envelope.rear",
+       "envelope.front",
+       "entry.portal",
+       "entry.canopy",
+       "roof.west",
+       "roof.nave",
+       "roof.east",
+       "interior.furniture",
+       "garden.edges"
+      ],
+      "practiceVisible": false,
+      "dormant": false,
+      "neighborResponse": false,
+      "constructionStatus": "authorized",
+      "constructionProgress": 0.2777777777777778,
+      "visibleScaffold": 3,
+      "modules": true
+     },
+     {
+      "siteId": "P-GENERIC-A9|E17",
+      "knowledgeId": "K-GENERIC",
+      "template": "generic",
+      "position": [
+       254,
+       -72
+      ],
+      "phase": 4,
+      "phaseName": "thriving",
+      "visibleLayers": [
+       "natural.landmark-rocks",
+       "survey.waiting-stakes",
+       "foldleaf.public-access-path",
+       "plot.base",
+       "street.apron",
+       "frame.primary",
+       "envelope.west",
+       "envelope.east",
+       "envelope.rear",
+       "envelope.front",
+       "entry.portal",
+       "entry.canopy",
+       "roof.west",
+       "roof.nave",
+       "roof.east",
+       "annex.east",
+       "exhaust.twins",
+       "interior.furniture",
+       "service.rear",
+       "garden.edges"
+      ],
+      "practiceVisible": true,
+      "dormant": false,
+      "neighborResponse": false,
+      "constructionStatus": "complete",
+      "constructionProgress": 1,
+      "visibleScaffold": 0,
+      "modules": true
+     }
+    ]
+   }
+  },
+  "supplement": {
+   "screenshots": 4,
+   "viewport": [
+    1366,
+    768
+   ],
+   "originalIndexSHA256": "c40ae080c58fbd528709252952834bc2b67f5ecd6161b24bedf737df7e3d2fac",
+   "summary": {
+    "verified": true,
+    "screenshots": 4,
+    "realTrustedInputs": 47,
+    "guideForms": [
+     "solid",
+     "hologram",
+     "icon"
+    ],
+    "sameCamera": true,
+    "sameLayout": true,
+    "sameFormalGraph": true,
+    "pendingSuggestionRetained": true
+   },
+   "maxTempC": 59
+  }
+ },
+ "files": {
+  "walk/capture.json": {
+   "bytes": 118406,
+   "sha256": "36317ed7c04510336c72feea2c042055a1d3ac331e89e41c34589c1161977997"
+  },
+  "walk/journey.json": {
+   "bytes": 17046,
+   "sha256": "60fcc17f2c515458b7bf728a23326dcc4990c1d629e7a45563913972e8e12f56"
+  },
+  "walk/V01.png": {
+   "bytes": 394374,
+   "sha256": "3e0d7b466f5fa35360e2b24e18eaf60258974b67d6fc5a51262d2fdb5bc6f1fe"
+  },
+  "walk/V02.png": {
+   "bytes": 348184,
+   "sha256": "98252306c85fdd3b232265bc6a7760adf8f856820e666e71a0a81fda3fbb6623"
+  },
+  "walk/V03.png": {
+   "bytes": 398250,
+   "sha256": "f891a08f37f0426a92ade962a034f3d0aa5e2feee2fe1d13de50f142ee6402e8"
+  },
+  "walk/V04.png": {
+   "bytes": 221473,
+   "sha256": "ca15a3d793d483c714ff34388bd1cc0fda97abbea315318320cf008e59838328"
+  },
+  "walk/V05.png": {
+   "bytes": 750180,
+   "sha256": "30c62d66c5cb15a649c96c3556d9997bf9e848afff8b6bc7325692c5cab95c7c"
+  },
+  "walk/V06.png": {
+   "bytes": 759503,
+   "sha256": "fc4f25b5472dd95b98da84ad88848d5088651b9b5bc1e31c64e163ec5503b0bd"
+  },
+  "walk/V07.png": {
+   "bytes": 662802,
+   "sha256": "b361303765da133bbb8b4f2a5a299ba151fba037985b8e1ed9d4762face8227d"
+  },
+  "walk/V08.png": {
+   "bytes": 885256,
+   "sha256": "17b61bfbdbdbbd721ef78ee9d8fb457fdf1c283d15f0dd1ba16e48dc00e43132"
+  },
+  "walk/V09.png": {
+   "bytes": 182111,
+   "sha256": "072501bb5bcd54b9c1d602641c76cb60521686513d9683670ba2ed05c6e0f82b"
+  },
+  "walk/V10.png": {
+   "bytes": 46961,
+   "sha256": "884ae12cc7f0537acd512bbe9063125940562b16be6e0a246fc42729debeb6d2"
+  },
+  "walk/V11.png": {
+   "bytes": 495616,
+   "sha256": "0321c267f1650dfb8f019d04b09720f0e594719a310469bb3384258c1d23fb6b"
+  },
+  "walk/V12.png": {
+   "bytes": 510159,
+   "sha256": "bbd4b0392d8a7e1a18b9e1892db443407b03712d49a28857788caf043688402a"
+  },
+  "walk/continuous.webp": {
+   "bytes": 3630712,
+   "sha256": "b5aa3e1731c3018c5402d400bce039cd38b4c4f9c4c739476ad2cb4234458f09"
+  },
+  "walk/continuous.raw-index.json": {
+   "bytes": 249918,
+   "sha256": "f739f8e255fca37b94fda82154f301c1f3b1ffd78fa09733e17540b2f7795a0a"
+  },
+  "matrix/matrix.json": {
+   "bytes": 23445,
+   "sha256": "97c5b8d70f86f23a23b1407fbd81845163f258a1c30378d5104acd0ea6b2a231"
+  },
+  "matrix/1920x1080-V01.png": {
+   "bytes": 649728,
+   "sha256": "f1ebb9505285b1231096c30d81eae59126e0c84344884483ee35f69be370877d"
+  },
+  "matrix/960x620-V01.png": {
+   "bytes": 254257,
+   "sha256": "c29ee7c14241b68fb5b945d6ac836e620800e425a5f0ae59362a467754c18a87"
+  },
+  "matrix/390x844-V01.png": {
+   "bytes": 108576,
+   "sha256": "5ceb458fca54f303d27166c48b82ffdaa7868a83a12ef6c15a3af87e163a05bd"
+  },
+  "matrix/1920x1080-V02.png": {
+   "bytes": 580900,
+   "sha256": "5d10b8222d3112a294f7a402f7e781940ddd6a1f3074045bf28193c0578ea203"
+  },
+  "matrix/960x620-V02.png": {
+   "bytes": 234865,
+   "sha256": "1b9a6ac845c9222b682d7b5c2f232e78ad01a2bed29ecba3993ec542f9f3dcda"
+  },
+  "matrix/390x844-V02.png": {
+   "bytes": 80952,
+   "sha256": "6992853f7b07e329c066a2a4227bdecdf408195bc540590b604b02b49af188e0"
+  },
+  "matrix/1920x1080-V03.png": {
+   "bytes": 699977,
+   "sha256": "372b970af8ecb4d59971e69575e62f97e77cf0cbe011dc4981b5854c84b7f74f"
+  },
+  "matrix/960x620-V03.png": {
+   "bytes": 275719,
+   "sha256": "fc88f9d07c028233cf7c5e39fcaa7d59dad31441fba71dbd969c073d671b4a80"
+  },
+  "matrix/390x844-V03.png": {
+   "bytes": 110156,
+   "sha256": "330f617f8e972829582a05fb684a9a45de9f45063c78de06d9c24f0da66593e5"
+  },
+  "matrix/1920x1080-V04.png": {
+   "bytes": 335886,
+   "sha256": "7697c5953887427c2539688703c7c30bc0e8b920056819709ae3931dfcbfe320"
+  },
+  "matrix/960x620-V04.png": {
+   "bytes": 144956,
+   "sha256": "dd88ceede0a1c75dc49e09d12a63452972b97f5f41a82a394a82a7ba7d82ff92"
+  },
+  "matrix/390x844-V04.png": {
+   "bytes": 64830,
+   "sha256": "b94fb2ea29c2d8f9a6efa2bb0bbe6cb0389c0de9e7c0feec262beb7176a6dfaf"
+  },
+  "matrix/1920x1080-V05.png": {
+   "bytes": 1282033,
+   "sha256": "57fc0d0890a6fe997044806c2649058661abf00a701b05379ed7bc6e2643e5e3"
+  },
+  "matrix/960x620-V05.png": {
+   "bytes": 471818,
+   "sha256": "2284d0ca9e37d8102266fc967d962d8f562f0cf96cc35db6ab9fbb68720da766"
+  },
+  "matrix/390x844-V05.png": {
+   "bytes": 239844,
+   "sha256": "e593b0fa20e78efaf492ee433bc93b3f51d92bb9d178791f80246330a05dd245"
+  },
+  "matrix/1920x1080-V06.png": {
+   "bytes": 1287803,
+   "sha256": "ead6b18243fc2ab8326ef0f91d1533d0f9507699c440bd6ea5cd2557cc6ec799"
+  },
+  "matrix/960x620-V06.png": {
+   "bytes": 473969,
+   "sha256": "4b48876106e721809fb322ae488da4b97c1767588428ad780be8144a422f8135"
+  },
+  "matrix/390x844-V06.png": {
+   "bytes": 234017,
+   "sha256": "0e673d9d9ad79d040b07a910842b2829405be5037fe6725c8ab766dbe131a9dc"
+  },
+  "matrix/1920x1080-V07.png": {
+   "bytes": 1197405,
+   "sha256": "46feff37463c5b0e49921dd82553f897533991bcd341e8e6d1ca3a64f125ace3"
+  },
+  "matrix/960x620-V07.png": {
+   "bytes": 378041,
+   "sha256": "fe7612fac7a1e938c98573ce4680e5265bf9f4b4f7b9b4c5867171539966a3c2"
+  },
+  "matrix/390x844-V07.png": {
+   "bytes": 174259,
+   "sha256": "ea2f2225e51046bbec3b1fb7ea61fb5ecdb07a428a7d75c3569a9845555c74f1"
+  },
+  "matrix/1920x1080-V08.png": {
+   "bytes": 1580941,
+   "sha256": "0abb2464760f908116629b5f365d57664939c6329eefeabf59fc950a0be8fda9"
+  },
+  "matrix/960x620-V08.png": {
+   "bytes": 532781,
+   "sha256": "7f3ff5beb5516f2d6ee1debcde3e2c0abb38b958254beefe6157c26f0bc40952"
+  },
+  "matrix/390x844-V08.png": {
+   "bytes": 257587,
+   "sha256": "e4e6b4f2f483268bfdc88d9effacccad1c92e7bf9f60d6373b7ca331ce021656"
+  },
+  "matrix/1920x1080-V09.png": {
+   "bytes": 272989,
+   "sha256": "8b705612839d2d180dffbed82e95f6f6958bbc2c3cdb3ebba47109dfb69e6b3b"
+  },
+  "matrix/960x620-V09.png": {
+   "bytes": 136764,
+   "sha256": "f2222dd65afb17a161303ac58c9c7b6c9a716140373c36e182a9b3ffc0196002"
+  },
+  "matrix/390x844-V09.png": {
+   "bytes": 67880,
+   "sha256": "ebdf7065bedc0ccc0ce4371fc97137caa5d627ddf289ee39cd407f1cd4601b57"
+  },
+  "matrix/1920x1080-V10.png": {
+   "bytes": 51969,
+   "sha256": "aae40112630d9e073cac3ea8bd79dc671d3f9b737e6ac6771d96533ce7100b17"
+  },
+  "matrix/960x620-V10.png": {
+   "bytes": 44579,
+   "sha256": "7179830e01f623517b9bb0d96081de6f4d8840c5d346b74da76ab022675dbd8d"
+  },
+  "matrix/390x844-V10.png": {
+   "bytes": 41394,
+   "sha256": "9cb331f0bbc734e07f8b2fb9bb84546240e13fd6ff327df74c9161ee0610cce3"
+  },
+  "matrix/1920x1080-V11.png": {
+   "bytes": 924106,
+   "sha256": "22eaea8429e612b4e3835f24d2bb00fe06280ea7bd60768fdefbcdca1d7b9dff"
+  },
+  "matrix/960x620-V11.png": {
+   "bytes": 286082,
+   "sha256": "0f75f40d146023b939e059523f7e174581a1c5cf64bcc3a49403d58dfbe7df32"
+  },
+  "matrix/390x844-V11.png": {
+   "bytes": 137806,
+   "sha256": "2945a38de24d80c153bddafc07f9db70b4729b8e81264c679fca656464053413"
+  },
+  "matrix/1920x1080-V12.png": {
+   "bytes": 902609,
+   "sha256": "2a263a0171e902c773fd1eb980ac176fa01603abcaa3def9f5dec318601b741c"
+  },
+  "matrix/960x620-V12.png": {
+   "bytes": 290680,
+   "sha256": "546b899baf46ca8b7e6c13150e0712332f6e292b76f4a84da7797bd573b8f26d"
+  },
+  "matrix/390x844-V12.png": {
+   "bytes": 144545,
+   "sha256": "332b066c40ea421d23cb33cc5a04c82934ae8bdedcca3d351854eb672513ed37"
+  },
+  "performance/capture.json": {
+   "bytes": 1146360,
+   "sha256": "dea296817ed8e28b8b367ad8a089463a5190c7cba226bf5fa20012eef8cd7149"
+  },
+  "review/capture.json": {
+   "bytes": 129484,
+   "sha256": "c40ec621b889f1ce9274f8f5d51ac5c9e448f822275e8fa37e05d10370d18d1f"
+  },
+  "review/environment-dawn.png": {
+   "bytes": 682086,
+   "sha256": "a24ded6db5a64dcb124520cade39668bf3a6ae359637b726e44e69e3e519c4b8"
+  },
+  "review/environment-noon.png": {
+   "bytes": 760973,
+   "sha256": "27a77e876d5a91055245411f816dcb03a86dd8c9f8947854e18b97e63e0d2862"
+  },
+  "review/environment-dusk.png": {
+   "bytes": 689755,
+   "sha256": "71ffc4f143a5c2f9e7fc1d87a7e5051b44cc085cf773ef6dd13d4836b185d96e"
+  },
+  "review/environment-night.png": {
+   "bytes": 641711,
+   "sha256": "164a2ff3a6de099a5135b0bcefbd26942ed4f0889504e60d309fc7fc4004b9e8"
+  },
+  "review/environment-after-rain.png": {
+   "bytes": 737431,
+   "sha256": "5a892501c419cd0717d9d93e93d166de1f5c6ed347b7f09112b42df190442d8d"
+  },
+  "review/landmark-exploded.png": {
+   "bytes": 800190,
+   "sha256": "6c6ef1ecca300613a5d511d07f825baaad84d94c33725eb19634b45a1ad6cce3"
+  },
+  "review/offline-before.png": {
+   "bytes": 344689,
+   "sha256": "3ea9d5e3ec025e46d9dffc9e8baa2afbd5c31c762f38cd623715a698c5aa5dd3"
+  },
+  "review/offline-reopen.png": {
+   "bytes": 359351,
+   "sha256": "f1867096bbe2ae077217891368ec24e1dd3bb43417e1c1dc636b06960c88f6da"
+  },
+  "review/offline-repeat.png": {
+   "bytes": 346230,
+   "sha256": "8226a60f5b34d9a0213e1d6f1e4cb95155c811bb9a0bd26c8ae6521f321c7a11"
+  },
+  "review/generic-baseline.png": {
+   "bytes": 514132,
+   "sha256": "a51a5518589b4d641712562105ff016ea25bf826a88bbbf8004ecb17d5d0e874"
+  },
+  "review/same-slot-phase-1.png": {
+   "bytes": 290659,
+   "sha256": "b7d9218ad7d7a7075fc967a1f4e5ee1a2138d3f603407b1d5e14786404a66b81"
+  },
+  "review/same-slot-phase-2.png": {
+   "bytes": 296935,
+   "sha256": "310b7e1fcb4150ceede5905ae038160032a9a2ed81cd773b52f096a9240bed53"
+  },
+  "review/same-slot-phase-3.png": {
+   "bytes": 366045,
+   "sha256": "0df8af1fbb353c708e7a3ae58470ef9e84b398ca372650078dee3099da65f96f"
+  },
+  "review/same-slot-phase-4.png": {
+   "bytes": 517451,
+   "sha256": "14f3b6c3274e2e8055cabf51149d1cfb4105ab8bd69900a7a64011844fbfdca5"
+  },
+  "review/same-slot-phase-5.png": {
+   "bytes": 523607,
+   "sha256": "65f59b3ff9dddff5ecd1515cc4c32f7a08ff21ec0ccf907185209564c932b6b6"
+  },
+  "supplement/capture.json": {
+   "bytes": 163109,
+   "sha256": "ba19f24a912bbe925001074f999f5c963a9290f2b928790f4c522225ba4b3429"
+  },
+  "supplement/supplement-check.json": {
+   "bytes": 226,
+   "sha256": "225bbf2d46cbcca2b4f5b18de10275368183d0fb6c1c0681c7588738c3520083"
+  },
+  "supplement/guide-form-solid.png": {
+   "bytes": 400127,
+   "sha256": "475ed0a4c8f3f1105123236cc04c55657012a4720608bcb5e34e750d796d7ce9"
+  },
+  "supplement/guide-form-hologram.png": {
+   "bytes": 400463,
+   "sha256": "eef29726720a3923c5b4ac4f4cce6d25565ca383fd2146af865b2c4adebb479e"
+  },
+  "supplement/guide-form-icon.png": {
+   "bytes": 400523,
+   "sha256": "298016a704c6134ab2f278469c4aa1b9bb54c9c91a57d5dcc24de27526f6cfdb"
+  },
+  "supplement/exam-focus-three-layers.png": {
+   "bytes": 739859,
+   "sha256": "90c714e655e4e55362ffc7ae3af6ba3423521e13803e232ae1234e3ef6f34219"
+  }
+ }
+}

@@ -1,0 +1,25 @@
+{
+  "id": "a2.visual.tidebay.neighborhood",
+  "version": 1,
+  "source": "visual.mjs",
+  "contract": "createVisualLayer(THREE,{parent}); createOrbitBackdrop(THREE,{parent}); update(options); dispose()",
+  "world": "P-ML-01, A8 east/altitude/south metre tangent lattice, existing stable sites only",
+  "anchors": "read-only from ../../A8/city/layout.mjs::sites",
+  "geometricResources": {
+    "cityGeometries": 2,
+    "cityInstances": 2756,
+    "cityDrawBatches": 3,
+    "chartDustPoints": 440,
+    "chartDrawBatches": 1
+  },
+  "knowledgeChanges": 0,
+  "collisionChanges": 0,
+  "networkRequests": 0,
+  "inputs": [
+    "../../A8/city/layout.mjs",
+    "../../A8/terrain/terrain.mjs",
+    "../../A8/runtime/world.mjs"
+  ],
+  "checks": "node docs/v2r/evidence/A2/visual/test.mjs",
+  "evidence": "Real THREE instance construction and deterministic layout tested on CPU; screenshots, performance and color require integrated live GPU route."
+}

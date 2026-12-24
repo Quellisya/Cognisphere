@@ -1,0 +1,706 @@
+{
+  "schema": "cognisphere.a2.walkthrough/1",
+  "browserTarget": "A2381A7FBFFD67CEEAC7DC0CEAE05B5C",
+  "complete": true,
+  "status": "technical-capture-only",
+  "shots": {
+    "V01": {
+      "file": "V01.png",
+      "ms": 299,
+      "browserTarget": "A2381A7FBFFD67CEEAC7DC0CEAE05B5C",
+      "viewport": [
+        1366,
+        768
+      ],
+      "buffer": [
+        2560,
+        1600
+      ],
+      "pngSha256": "3e0d7b466f5fa35360e2b24e18eaf60258974b67d6fc5a51262d2fdb5bc6f1fe",
+      "layer": "universe",
+      "entityId": null,
+      "camera": {
+        "position": [
+          0,
+          0,
+          64
+        ],
+        "quaternion": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "up": [
+          0,
+          1,
+          0
+        ],
+        "fov": 36,
+        "near": 0.02,
+        "far": 600,
+        "zoom": 1
+      },
+      "backend": "webgpu",
+      "noteId": null,
+      "proof": {
+        "revision": 0,
+        "visible": []
+      }
+    },
+    "V02": {
+      "file": "V02.png",
+      "ms": 3539,
+      "browserTarget": "A2381A7FBFFD67CEEAC7DC0CEAE05B5C",
+      "viewport": [
+        1366,
+        768
+      ],
+      "buffer": [
+        2560,
+        1600
+      ],
+      "pngSha256": "98252306c85fdd3b232265bc6a7760adf8f856820e666e71a0a81fda3fbb6623",
+      "layer": "galaxy",
+      "entityId": "G-AI",
+      "camera": {
+        "position": [
+          -15.373233851401658,
+          0.20181675561436113,
+          47.737579360965384
+        ],
+        "quaternion": [
+          -0.001972240598155066,
+          -0.16445471396858805,
+          -0.0003288219610162361,
+          0.9863826079147233
+        ],
+        "up": [
+          0,
+          1,
+          0
+        ],
+        "fov": 43,
+        "near": 0.02,
+        "far": 600,
+        "zoom": 1
+      },
+      "backend": "webgpu",
+      "noteId": null,
+      "proof": {
+        "orbited": true,
+        "approvedPlanet": "A2-planet-718cz4"
+      }
+    },
+    "V03": {
+      "file": "V03.png",
+      "ms": 6041,
+      "browserTarget": "A2381A7FBFFD67CEEAC7DC0CEAE05B5C",
+      "viewport": [
+        1366,
+        768
+      ],
+      "buffer": [
+        2560,
+        1600
+      ],
+      "pngSha256": "f891a08f37f0426a92ade962a034f3d0aa5e2feee2fe1d13de50f142ee6402e8",
+      "layer": "surface",
+      "entityId": "P-ML-01",
+      "camera": {
+        "position": [
+          -284.7199575582017,
+          45998.04333339892,
+          489.71832700010697
+        ],
+        "quaternion": [
+          -0.6969000960679841,
+          -0.001213607967212102,
+          0.0012414610364878437,
+          0.7171661188529694
+        ],
+        "up": [
+          -8.914056861237296e-05,
+          0.02865742974985895,
+          -0.999589287544685
+        ],
+        "fov": 56,
+        "near": 14.72,
+        "far": 288000,
+        "zoom": 1
+      },
+      "backend": "webgpu",
+      "noteId": null,
+      "proof": {
+        "bridge": {
+          "planetId": "P-ML-01",
+          "terrainShared": true,
+          "firstPosition": [
+            -125,
+            46000,
+            215
+          ],
+          "maxNdcError": 1.5269203160912217e-15
+        },
+        "altitudeM": 46000
+      }
+    },
+    "V04": {
+      "file": "V04.png",
+      "ms": 20377,
+      "browserTarget": "A2381A7FBFFD67CEEAC7DC0CEAE05B5C",
+      "viewport": [
+        1366,
+        768
+      ],
+      "buffer": [
+        2560,
+        1600
+      ],
+      "pngSha256": "ca15a3d793d483c714ff34388bd1cc0fda97abbea315318320cf008e59838328",
+      "layer": "surface",
+      "entityId": "P-ML-01",
+      "camera": {
+        "position": [
+          -127.93869259541982,
+          845.7573168651215,
+          220.05455126412207
+        ],
+        "quaternion": [
+          -0.6969000960679841,
+          -0.001213607967212104,
+          0.0012414610364878456,
+          0.7171661188529694
+        ],
+        "up": [
+          -8.914056861237296e-05,
+          0.02865742974985895,
+          -0.999589287544685
+        ],
+        "fov": 46,
+        "near": 0.2709236939162015,
+        "far": 288000,
+        "zoom": 1
+      },
+      "backend": "webgpu",
+      "noteId": null,
+      "proof": {
+        "cloudWitness": {
+          "worldId": "cognisphere.v2.a8.tidal-arc",
+          "planetId": "P-ML-01",
+          "mode": "manual",
+          "routeId": null,
+          "phase": "cloud",
+          "coordinate": [
+            -125,
+            849.4908738724852,
+            215
+          ],
+          "position": [
+            -127.94860338597945,
+            848.6115791400516,
+            220.07159782388464
+          ],
+          "forward": [
+            0.0034710656624951657,
+            -0.9995832609566657,
+            -0.02865756651227303
+          ],
+          "up": [
+            -8.914056861237296e-05,
+            0.02865742974985895,
+            -0.999589287544685
+          ],
+          "clearance": 849.4908738724852,
+          "elapsed": 14.371299999999996,
+          "headingDeg": 0,
+          "pitchDeg": -88.7,
+          "manualFrame": 858,
+          "effectiveDt": 0.018100000000002184,
+          "transitionSerial": 0,
+          "speedMps": 76.63764787966909,
+          "speedMultiplier": 0.72,
+          "input": {
+            "forward": 0,
+            "strafe": 0,
+            "rise": -1,
+            "yaw": 0,
+            "pitch": 0,
+            "fast": false,
+            "fine": false
+          },
+          "blockedBy": null,
+          "insideCloud": 0.1646512663214451,
+          "ms": 24099.600000000093,
+          "entryId": "v3",
+          "drawFrame": 1183
+        },
+        "altitudeM": 847.2354861150884
+      }
+    },
+    "V05": {
+      "file": "V05.png",
+      "ms": 36980,
+      "browserTarget": "A2381A7FBFFD67CEEAC7DC0CEAE05B5C",
+      "viewport": [
+        1366,
+        768
+      ],
+      "buffer": [
+        2560,
+        1600
+      ],
+      "pngSha256": "30c62d66c5cb15a649c96c3556d9997bf9e848afff8b6bc7325692c5cab95c7c",
+      "layer": "surface",
+      "entityId": "P-ML-01",
+      "camera": {
+        "position": [
+          -76.86174131188403,
+          166.14132070512278,
+          179.78760445519367
+        ],
+        "quaternion": [
+          -0.08292153082799193,
+          -0.19013172270536854,
+          -0.016063373719734906,
+          0.978118559158843
+        ],
+        "up": [
+          0.06295579492733912,
+          0.9857319754997651,
+          -0.1561058626778554
+        ],
+        "fov": 46,
+        "near": 0.24,
+        "far": 288000,
+        "zoom": 1
+      },
+      "backend": "webgpu",
+      "noteId": null,
+      "proof": {
+        "evidence": "manual coastline before fixed comparisons",
+        "localCoordinate": [
+          -76.7426608369758,
+          166.66986809606286,
+          179.54059746707998
+        ]
+      }
+    },
+    "V06": {
+      "file": "V06.png",
+      "ms": 42977,
+      "browserTarget": "A2381A7FBFFD67CEEAC7DC0CEAE05B5C",
+      "viewport": [
+        1366,
+        768
+      ],
+      "buffer": [
+        2560,
+        1600
+      ],
+      "pngSha256": "fc4f25b5472dd95b98da84ad88848d5088651b9b5bc1e31c64e163ec5503b0bd",
+      "layer": "surface",
+      "entityId": "P-ML-01",
+      "camera": {
+        "position": [
+          -56.811383620215764,
+          79.6214432301349,
+          129.567506359861
+        ],
+        "quaternion": [
+          -0.05890805136013103,
+          -0.09570409832898907,
+          -0.0052407884312233935,
+          0.9936513982200229
+        ],
+        "up": [
+          0.02169051738439912,
+          0.9930047512431426,
+          -0.11606500533813575
+        ],
+        "fov": 46,
+        "near": 0.24,
+        "far": 288000,
+        "zoom": 1
+      },
+      "backend": "webgpu",
+      "noteId": null,
+      "proof": {
+        "evidence": "real low route before calibration",
+        "altitudeM": 79.89882334257548
+      }
+    },
+    "V07": {
+      "file": "V07.png",
+      "ms": 44465,
+      "browserTarget": "A2381A7FBFFD67CEEAC7DC0CEAE05B5C",
+      "viewport": [
+        1366,
+        768
+      ],
+      "buffer": [
+        2560,
+        1600
+      ],
+      "pngSha256": "b361303765da133bbb8b4f2a5a299ba151fba037985b8e1ed9d4762face8227d",
+      "layer": "surface",
+      "entityId": "P-ML-01",
+      "camera": {
+        "position": [
+          164.36325155232907,
+          2.6003999500167607,
+          -63.62602343287684
+        ],
+        "quaternion": [
+          0.0010835902024468975,
+          -0.07494777149155646,
+          -0.002049476282828632,
+          0.9971847657418805
+        ],
+        "up": [
+          0.00456526140479911,
+          0.9999880175525026,
+          -0.001767240708465045
+        ],
+        "fov": 46,
+        "near": 0.24,
+        "far": 288000,
+        "zoom": 1
+      },
+      "backend": "webgpu",
+      "noteId": null,
+      "proof": {
+        "inspection": {
+          "name": "door",
+          "subject": "math.matrix-multiplication.research-center",
+          "referenceMeters": 4.281578,
+          "actualMetres": 4.281577942900637,
+          "mesh": "P01_LeftLeafbatched-mesh_1",
+          "face": 79
+        },
+        "calibrationOnly": true
+      }
+    },
+    "V08": {
+      "file": "V08.png",
+      "ms": 46038,
+      "browserTarget": "A2381A7FBFFD67CEEAC7DC0CEAE05B5C",
+      "viewport": [
+        1366,
+        768
+      ],
+      "buffer": [
+        2560,
+        1600
+      ],
+      "pngSha256": "17b61bfbdbdbbd721ef78ee9d8fb457fdf1c283d15f0dd1ba16e48dc00e43132",
+      "layer": "surface",
+      "entityId": "P-ML-01",
+      "camera": {
+        "position": [
+          30.4550915,
+          16.3863449,
+          5.4759998
+        ],
+        "quaternion": [
+          0,
+          0,
+          -0.0004227948223668889,
+          0.9999999106222652
+        ],
+        "up": [
+          0.0008455895593832611,
+          0.9999996309307193,
+          0.00015204184358023765
+        ],
+        "fov": 46,
+        "near": 0.24,
+        "far": 288000,
+        "zoom": 1
+      },
+      "backend": "webgpu",
+      "noteId": null,
+      "proof": {
+        "inspection": {
+          "name": "landmark",
+          "subject": "landmark.ai.core",
+          "referenceMeters": 1,
+          "actualMetres": 0.99999996784668,
+          "mesh": "LMRTE1FrontIndex_6",
+          "face": 102
+        },
+        "calibrationOnly": true
+      }
+    },
+    "V09": {
+      "file": "V09.png",
+      "ms": 48283,
+      "browserTarget": "A2381A7FBFFD67CEEAC7DC0CEAE05B5C",
+      "viewport": [
+        1366,
+        768
+      ],
+      "buffer": [
+        2560,
+        1600
+      ],
+      "pngSha256": "072501bb5bcd54b9c1d602641c76cb60521686513d9683670ba2ed05c6e0f82b",
+      "layer": "knowledge",
+      "entityId": "K-MATMUL",
+      "camera": {
+        "position": [
+          6.4,
+          11.8,
+          16.4
+        ],
+        "quaternion": [
+          -0.2669896306734082,
+          0.17800593310706653,
+          0.05025015458834354,
+          0.9457829279784064
+        ],
+        "up": [
+          0,
+          1,
+          0
+        ],
+        "fov": 49,
+        "near": 0.03,
+        "far": 320,
+        "zoom": 1
+      },
+      "backend": "webgpu",
+      "noteId": null,
+      "proof": {
+        "firstHitRetained": true,
+        "previousCamera": {
+          "position": [
+            164.36325155232907,
+            2.6003999500167607,
+            -63.62602343287684
+          ],
+          "quaternion": [
+            0.0010835902024470341,
+            -0.0749477714915727,
+            -0.002049476282828567,
+            0.9971847657418792
+          ],
+          "up": [
+            0.00456526140479911,
+            0.9999880175525026,
+            -0.001767240708465045
+          ],
+          "fov": 38,
+          "near": 0.24,
+          "far": 288000.00000000023,
+          "zoom": 1
+        }
+      }
+    },
+    "V10": {
+      "file": "V10.png",
+      "ms": 48980,
+      "browserTarget": "A2381A7FBFFD67CEEAC7DC0CEAE05B5C",
+      "viewport": [
+        1366,
+        768
+      ],
+      "buffer": [
+        2560,
+        1600
+      ],
+      "pngSha256": "884ae12cc7f0537acd512bbe9063125940562b16be6e0a246fc42729debeb6d2",
+      "layer": "reading",
+      "entityId": "note.matrix.personal",
+      "camera": {
+        "position": [
+          6.4,
+          11.8,
+          16.4
+        ],
+        "quaternion": [
+          -0.2669896306734082,
+          0.17800593310706653,
+          0.05025015458834354,
+          0.9457829279784064
+        ],
+        "up": [
+          0,
+          1,
+          0
+        ],
+        "fov": 49,
+        "near": 0.03,
+        "far": 320,
+        "zoom": 1
+      },
+      "backend": "webgpu",
+      "noteId": "note.matrix.personal",
+      "proof": {
+        "noteId": "note.matrix.personal",
+        "guideBubble": false
+      }
+    },
+    "V11": {
+      "file": "V11.png",
+      "ms": 49959,
+      "browserTarget": "A2381A7FBFFD67CEEAC7DC0CEAE05B5C",
+      "viewport": [
+        1366,
+        768
+      ],
+      "buffer": [
+        2560,
+        1600
+      ],
+      "pngSha256": "0321c267f1650dfb8f019d04b09720f0e594719a310469bb3384258c1d23fb6b",
+      "layer": "building",
+      "entityId": "P-ML-01|matrix",
+      "camera": {
+        "position": [
+          164.36325155232907,
+          2.6003999500167607,
+          -63.62602343287684
+        ],
+        "quaternion": [
+          0.0010835902024470341,
+          -0.0749477714915727,
+          -0.002049476282828567,
+          0.9971847657418792
+        ],
+        "up": [
+          0.00456526140479911,
+          0.9999880175525026,
+          -0.001767240708465045
+        ],
+        "fov": 38,
+        "near": 0.24,
+        "far": 288000.00000000023,
+        "zoom": 1
+      },
+      "backend": "webgpu",
+      "noteId": null,
+      "proof": {
+        "unchangedRevision": 1,
+        "guideIndependent": true
+      }
+    },
+    "V12": {
+      "file": "V12.png",
+      "ms": 51210,
+      "browserTarget": "A2381A7FBFFD67CEEAC7DC0CEAE05B5C",
+      "viewport": [
+        1366,
+        768
+      ],
+      "buffer": [
+        2560,
+        1600
+      ],
+      "pngSha256": "bbd4b0392d8a7e1a18b9e1892db443407b03712d49a28857788caf043688402a",
+      "layer": "building",
+      "entityId": "P-ML-01|matrix",
+      "camera": {
+        "position": [
+          164.36325155232907,
+          2.6003999500167607,
+          -63.62602343287684
+        ],
+        "quaternion": [
+          0.0010835902024470341,
+          -0.0749477714915727,
+          -0.002049476282828567,
+          0.9971847657418792
+        ],
+        "up": [
+          0.00456526140479911,
+          0.9999880175525026,
+          -0.001767240708465045
+        ],
+        "fov": 38,
+        "near": 0.24,
+        "far": 288000.00000000023,
+        "zoom": 1
+      },
+      "backend": "webgpu",
+      "noteId": null,
+      "proof": {
+        "proposal": "proposal-14",
+        "version": 1,
+        "baseline": 1
+      }
+    }
+  },
+  "checks": {
+    "initialProposal": {
+      "receipt": "receipt-7",
+      "created": [
+        {
+          "id": "A2-galaxy-n14j47",
+          "kind": "galaxy"
+        },
+        {
+          "id": "A2-star-1vnnmq",
+          "kind": "star"
+        },
+        {
+          "id": "A2-planet-718cz4",
+          "kind": "planet"
+        }
+      ]
+    },
+    "partialProposal": {
+      "proposal": "proposal-14",
+      "mode": "batch",
+      "version": 2,
+      "created": [
+        "A2-knowledge-1nsk13n"
+      ],
+      "reused": [
+        "A2-galaxy-n14j47",
+        "A2-planet-718cz4",
+        "A2-star-1vnnmq"
+      ],
+      "remainingCandidates": [
+        {
+          "id": "A2-knowledge-1tsrg57",
+          "label": "决策树"
+        },
+        {
+          "id": "A2-knowledge-15wj67d",
+          "label": "注意力机制"
+        },
+        {
+          "id": "A2-knowledge-815ipv",
+          "label": "位置编码"
+        },
+        {
+          "id": "A2-edge-bhjqmy",
+          "label": "线性回归 ↔ 决策树"
+        }
+      ],
+      "survey": [
+        {
+          "id": "A2-knowledge-1nsk13n",
+          "name": "线性回归",
+          "position": [
+            230,
+            -34
+          ],
+          "mastery": null,
+          "status": "authorized-collected-unverified",
+          "picking": false
+        }
+      ]
+    }
+  },
+  "creatorDecision": null,
+  "stream": {
+    "frames": 572,
+    "firstMs": 170,
+    "lastMs": 53018,
+    "largestGapMs": 636,
+    "format": "CDP raw timed JPEG frames",
+    "silent": true
+  }
+}
