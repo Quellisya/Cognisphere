@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,"><title>知穹 · 潮弧海湾飞行｜A8</title><link rel="stylesheet" href="./style.css"></head>
+<body>
+<main aria-label="A8 模拟飞行工作台">
+  <canvas id="stage" aria-label="潮弧海湾三维飞行视窗，拖拽环视；键盘 W A S D 和 Q E 控制飞行" tabindex="0"></canvas>
+  <div id="hud">
+    <div id="orbitalTarget" aria-label="潮弧海湾真实地理锚投影" hidden><i></i><span>潮弧海湾</span></div>
+    <header>
+      <div class="monogram" aria-hidden="true">◉</div>
+      <div><div class="eyebrow">知穹 <span> / </span> 轨道观测 08</div><h1>潮弧海湾</h1><p id="telemetry" class="telemetry" aria-live="off">初始化本地渲染器…</p></div>
+      <div class="badge" id="backendLabel">离线模拟</div>
+    </header>
+    <aside id="environment" aria-label="星球环境控制"></aside>
+    <section class="navigation" aria-label="飞行控制">
+      <div class="loc"><span class="bullet"></span><strong id="biomeLabel">机器学习行星</strong><span id="phaseLabel">启动</span></div>
+      <div class="navbuttons">
+        <button id="tour" type="button">从轨道降入海湾</button><button id="eco" type="button" hidden>跨生态飞行</button>
+        <button id="manual" type="button">接管飞行</button><button id="flightpause" type="button" aria-pressed="false">暂停移动</button>
+      </div>
+      <div class="navsecondary">
+        <label>飞行速度 <select id="speed"><option value=".35">细调</option><option value="1" selected>标准</option><option value="2">快速</option></select></label>
+        <span>拖拽环视 · W A S D 平移 · Q / E 升降 · 滚轮靠近</span>
+      </div>
+      <div class="touchcluster" aria-label="触摸飞行控制">
+        <button type="button" data-drive="forward">前</button><button type="button" data-drive="strafe-">左</button><button type="button" data-drive="forward-">后</button><button type="button" data-drive="strafe">右</button><button type="button" data-drive="rise">升</button><button type="button" data-drive="rise-">降</button>
+      </div>
+    </section>
+    <div id="stageStatus" role="status">正在加载隔离样板。环境时间与真实学习记录无关。</div>
+  </div>
+  <div id="fault" role="alert" hidden></div>
+</main>
+<script type="module" src="./main.mjs"></script></body>
+</html>

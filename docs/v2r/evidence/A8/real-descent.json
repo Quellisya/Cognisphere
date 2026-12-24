@@ -1,0 +1,1475 @@
+{
+ "schema": "cognisphere.a8.real-recording/1",
+ "browser": "Chrome/159.0.8154.108",
+ "cdpHardware": {
+  "devices": [
+   {
+    "deviceString": "NVIDIA GeForce RTX 5070 Laptop GPU",
+    "vendorId": 4318,
+    "deviceId": 11608,
+    "driverVersion": "32.0.15.9621"
+   },
+   {
+    "deviceString": "Intel(R) UHD Graphics",
+    "vendorId": 32902,
+    "deviceId": 42891,
+    "driverVersion": "32.0.101.6651"
+   },
+   {
+    "deviceString": "Intel(R) UHD Graphics",
+    "vendorId": 32902,
+    "deviceId": 42891,
+    "driverVersion": "32.0.101.6651"
+   },
+   {
+    "deviceString": "Intel(R) UHD Graphics",
+    "vendorId": 32902,
+    "deviceId": 42891,
+    "driverVersion": "32.0.101.6651"
+   },
+   {
+    "deviceString": "Microsoft Basic Render Driver",
+    "vendorId": 5140,
+    "deviceId": 140,
+    "driverVersion": "10.0.26100.10248"
+   }
+  ],
+  "webgl": "enabled"
+ },
+ "initialBackend": {
+  "kind": "webgpu",
+  "version": "187",
+  "adapter": {
+   "vendor": "nvidia",
+   "architecture": "blackwell",
+   "device": null,
+   "description": null,
+   "subgroupMinSize": 32,
+   "subgroupMaxSize": 32,
+   "isFallbackAdapter": false
+  },
+  "device": "GPUDevice",
+  "queue": "GPUQueue",
+  "context": "GPUCanvasContext",
+  "actualSize": [
+   2560,
+   1600
+  ],
+  "first": {
+   "calls": 78,
+   "commandBuffers": 78,
+   "swapTexture": {
+    "width": 2560,
+    "height": 1600,
+    "format": "bgra8unorm"
+   }
+  },
+  "frames": 6,
+  "logDepth": true,
+  "errors": [],
+  "lost": false,
+  "draw": {
+   "renderCalls": 901,
+   "triangles": 869577,
+   "lines": 0,
+   "points": 710,
+   "textureCount": 41,
+   "geometryCount": 438,
+   "programCount": 34,
+   "trackerGpuBytes": 234205168
+  }
+ },
+ "finalBackend": {
+  "kind": "webgpu",
+  "version": "187",
+  "adapter": {
+   "vendor": "nvidia",
+   "architecture": "blackwell",
+   "device": null,
+   "description": null,
+   "subgroupMinSize": 32,
+   "subgroupMaxSize": 32,
+   "isFallbackAdapter": false
+  },
+  "device": "GPUDevice",
+  "queue": "GPUQueue",
+  "context": "GPUCanvasContext",
+  "actualSize": [
+   2560,
+   1600
+  ],
+  "first": {
+   "calls": 78,
+   "commandBuffers": 78,
+   "swapTexture": {
+    "width": 2560,
+    "height": 1600,
+    "format": "bgra8unorm"
+   }
+  },
+  "frames": 2543,
+  "logDepth": true,
+  "errors": [],
+  "lost": false,
+  "draw": {
+   "renderCalls": 1174,
+   "triangles": 871801,
+   "lines": 0,
+   "points": 0,
+   "textureCount": 41,
+   "geometryCount": 726,
+   "programCount": 34,
+   "trackerGpuBytes": 234440362
+  }
+ },
+ "traceChecks": {
+  "samples": 696,
+  "biomes": [
+   "deep-ocean"
+  ],
+  "phases": [
+   "bay",
+   "cloud",
+   "entry",
+   "low-city",
+   "orbit"
+  ],
+  "maxDisplacementBetweenTraceSamplesM": 454.2717698197056,
+  "maxElapsedGapMs": 60.60000000000218,
+  "maxCloudInterior": 1,
+  "id": 1,
+  "transitionSerials": [
+   0
+  ],
+  "minClearance": 66
+ },
+ "poseSamples": [
+  {
+   "elapsedRecordMs": 455.093,
+   "position": [
+    -16443.65098575168,
+    30566.044020206595,
+    54223.13272403976
+   ],
+   "local": [
+    -7367.519367807329,
+    51416.13121529759,
+    24294.48185647493
+   ],
+   "phase": "orbit",
+   "routeSeconds": 0.34540000000000004
+  },
+  {
+   "elapsedRecordMs": 817.09,
+   "position": [
+    -15617.196761156938,
+    30234.93385285663,
+    51928.95729397856
+   ],
+   "local": [
+    -7112.841059773503,
+    49601.284469386504,
+    23651.00634132452
+   ],
+   "phase": "orbit",
+   "routeSeconds": 0.7330999999999999
+  },
+  {
+   "elapsedRecordMs": 1210.723,
+   "position": [
+    -14516.693423085064,
+    29682.07335476439,
+    48823.07753694073
+   ],
+   "local": [
+    -6767.667719486349,
+    47117.76012561105,
+    22761.269125329018
+   ],
+   "phase": "orbit",
+   "routeSeconds": 1.0966999999999982
+  },
+  {
+   "elapsedRecordMs": 1650.83,
+   "position": [
+    -12979.140655732199,
+    28673.986406879812,
+    44372.00450953298
+   ],
+   "local": [
+    -6272.400650085605,
+    43498.788632988435,
+    21443.560657328828
+   ],
+   "phase": "orbit",
+   "routeSeconds": 1.5450999999999975
+  },
+  {
+   "elapsedRecordMs": 2006.714,
+   "position": [
+    -11771.926511927026,
+    27666.39132503095,
+    40747.204859363745
+   ],
+   "local": [
+    -5871.888402007131,
+    40500.47282210185,
+    20324.88389946124
+   ],
+   "phase": "orbit",
+   "routeSeconds": 1.9084999999999963
+  },
+  {
+   "elapsedRecordMs": 2374.744,
+   "position": [
+    -10744.405820746118,
+    26635.57554356796,
+    37495.22164250925
+   ],
+   "local": [
+    -5523.239093975926,
+    37787.18876699251,
+    19274.688379074843
+   ],
+   "phase": "orbit",
+   "routeSeconds": 2.2720999999999956
+  },
+  {
+   "elapsedRecordMs": 2746.475,
+   "position": [
+    -9864.106186833125,
+    25588.266890409235,
+    34445.78576010261
+   ],
+   "local": [
+    -5222.0956570913995,
+    35252.560417575776,
+    18235.731126155173
+   ],
+   "phase": "orbit",
+   "routeSeconds": 2.6363999999999947
+  },
+  {
+   "elapsedRecordMs": 3134.452,
+   "position": [
+    -8804.445041788373,
+    24058.725134121138,
+    30470.493828768223
+   ],
+   "local": [
+    -4855.522068030299,
+    31919.21459645119,
+    16804.02961312747
+   ],
+   "phase": "orbit",
+   "routeSeconds": 3.077999999999993
+  },
+  {
+   "elapsedRecordMs": 3559.567,
+   "position": [
+    -7944.705251330673,
+    22571.32025132786,
+    27101.362089711
+   ],
+   "local": [
+    -4550.019022891673,
+    29024.62398685405,
+    15521.244546335634
+   ],
+   "phase": "orbit",
+   "routeSeconds": 3.447699999999992
+  },
+  {
+   "elapsedRecordMs": 3980.69,
+   "position": [
+    -7012.7144303604255,
+    20690.684712954047,
+    23397.58929418889
+   ],
+   "local": [
+    -4204.812457443482,
+    25728.916090312898,
+    14029.15745612291
+   ],
+   "phase": "orbit",
+   "routeSeconds": 3.8715999999999915
+  },
+  {
+   "elapsedRecordMs": 4349.28,
+   "position": [
+    -6286.404358589343,
+    19033.656189175468,
+    20539.41671601808
+   ],
+   "local": [
+    -3920.6336051435565,
+    23076.98225487069,
+    12809.791227769196
+   ],
+   "phase": "orbit",
+   "routeSeconds": 4.229099999999988
+  },
+  {
+   "elapsedRecordMs": 4709.679,
+   "position": [
+    -5499.798296360028,
+    17080.62945426526,
+    17556.76553015023
+   ],
+   "local": [
+    -3590.589170948654,
+    20178.65271117071,
+    11462.080751427498
+   ],
+   "phase": "entry",
+   "routeSeconds": 4.659299999999982
+  },
+  {
+   "elapsedRecordMs": 5149.004,
+   "position": [
+    -4873.044361509649,
+    15471.473544931476,
+    15358.277316667842
+   ],
+   "local": [
+    -3303.0747463523503,
+    17934.55137823523,
+    10410.235201808402
+   ],
+   "phase": "entry",
+   "routeSeconds": 5.053199999999976
+  },
+  {
+   "elapsedRecordMs": 5550.794,
+   "position": [
+    -4324.522077895981,
+    14072.045356780902,
+    13613.890809421246
+   ],
+   "local": [
+    -3028.726288529893,
+    16069.657578906525,
+    9534.637178619905
+   ],
+   "phase": "entry",
+   "routeSeconds": 5.434799999999974
+  },
+  {
+   "elapsedRecordMs": 5909.541,
+   "position": [
+    -3792.4475988440227,
+    12670.694968511241,
+    12009.606667877586
+   ],
+   "local": [
+    -2744.9318145461734,
+    14273.749211939357,
+    8692.421072051538
+   ],
+   "phase": "entry",
+   "routeSeconds": 5.8164999999999685
+  },
+  {
+   "elapsedRecordMs": 6285.589,
+   "position": [
+    -3189.7319646007822,
+    11010.21294234175,
+    10265.772940005523
+   ],
+   "local": [
+    -2401.3797084642265,
+    12223.65192461124,
+    7728.554970579097
+   ],
+   "phase": "entry",
+   "routeSeconds": 6.276999999999966
+  },
+  {
+   "elapsedRecordMs": 6856.317,
+   "position": [
+    -2620.339894988559,
+    9345.828405610868,
+    8662.461129083915
+   ],
+   "local": [
+    -2053.3059980769744,
+    10240.118595968845,
+    6787.929851571528
+   ],
+   "phase": "entry",
+   "routeSeconds": 6.761699999999962
+  },
+  {
+   "elapsedRecordMs": 7240.601,
+   "position": [
+    -2235.2238864434853,
+    8148.88709890208,
+    7584.3158043644435
+   ],
+   "local": [
+    -1803.5315432660104,
+    8851.33558897061,
+    6119.544834064228
+   ],
+   "phase": "entry",
+   "routeSeconds": 7.137399999999959
+  },
+  {
+   "elapsedRecordMs": 7597.78,
+   "position": [
+    -1900.9686356323657,
+    7044.917187786807,
+    6634.494295924543
+   ],
+   "local": [
+    -1576.4312222156245,
+    7594.668160449823,
+    5501.839302165941
+   ],
+   "phase": "entry",
+   "routeSeconds": 7.519199999999951
+  },
+  {
+   "elapsedRecordMs": 8065.618,
+   "position": [
+    -1596.0380478035736,
+    5956.418111275823,
+    5725.965571003896
+   ],
+   "local": [
+    -1360.3997610763824,
+    6375.406073553474,
+    4880.586778896119
+   ],
+   "phase": "entry",
+   "routeSeconds": 7.955399999999944
+  },
+  {
+   "elapsedRecordMs": 8406.436,
+   "position": [
+    -1411.8801103431642,
+    5227.978727318878,
+    5118.99712218456
+   ],
+   "local": [
+    -1226.0941669809808,
+    5568.5429973576865,
+    4445.400474391139
+   ],
+   "phase": "entry",
+   "routeSeconds": 8.312799999999948
+  },
+  {
+   "elapsedRecordMs": 8829.256,
+   "position": [
+    -1257.3225703077612,
+    4531.815478895369,
+    4533.956267556518
+   ],
+   "local": [
+    -1111.7668037999933,
+    4803.991048635701,
+    4009.0762602920736
+   ],
+   "phase": "entry",
+   "routeSeconds": 8.730899999999943
+  },
+  {
+   "elapsedRecordMs": 9224.663,
+   "position": [
+    -1137.0149155989209,
+    3939.9079539394734,
+    4054.423254405574
+   ],
+   "local": [
+    -1021.0809897066152,
+    4161.267388035914,
+    3641.020405714974
+   ],
+   "phase": "entry",
+   "routeSeconds": 9.118599999999937
+  },
+  {
+   "elapsedRecordMs": 9711.155,
+   "position": [
+    -1007.6084345385677,
+    3256.055249279372,
+    3516.5266589687003
+   ],
+   "local": [
+    -921.3726422460082,
+    3426.1221556858836,
+    3215.566035616092
+   ],
+   "phase": "entry",
+   "routeSeconds": 9.615499999999939
+  },
+  {
+   "elapsedRecordMs": 10092.08,
+   "position": [
+    -921.800573834369,
+    2783.768285164835,
+    3150.108254506767
+   ],
+   "local": [
+    -853.6028838429452,
+    2922.4046111027264,
+    2917.053391797516
+   ],
+   "phase": "entry",
+   "routeSeconds": 10.003199999999943
+  },
+  {
+   "elapsedRecordMs": 10479.277,
+   "position": [
+    -846.9401813704862,
+    2373.2207758352743,
+    2829.623465833763
+   ],
+   "local": [
+    -792.9969164323627,
+    2486.7269242295147,
+    2649.3992520698025
+   ],
+   "phase": "entry",
+   "routeSeconds": 10.385099999999944
+  },
+  {
+   "elapsedRecordMs": 10863.764,
+   "position": [
+    -779.9451384400977,
+    2024.093873084319,
+    2549.4414594777422
+   ],
+   "local": [
+    -737.220672104468,
+    2117.44588824661,
+    2409.7860908604516
+   ],
+   "phase": "entry",
+   "routeSeconds": 10.760599999999947
+  },
+  {
+   "elapsedRecordMs": 11280.827,
+   "position": [
+    -710.9182557072128,
+    1704.8554481348037,
+    2277.2503982804274
+   ],
+   "local": [
+    -677.8699114987022,
+    1780.2514352076153,
+    2171.3882201647843
+   ],
+   "phase": "entry",
+   "routeSeconds": 11.172699999999944
+  },
+  {
+   "elapsedRecordMs": 11671.726,
+   "position": [
+    -644.3424893195465,
+    1454.2763855437224,
+    2040.8283042007993
+   ],
+   "local": [
+    -618.6512243162348,
+    1515.3698765648282,
+    1959.4562673437358
+   ],
+   "phase": "entry",
+   "routeSeconds": 11.578699999999943
+  },
+  {
+   "elapsedRecordMs": 12092.123,
+   "position": [
+    -576.4389167973474,
+    1237.456694377397,
+    1825.292637905705
+   ],
+   "local": [
+    -556.7929133257128,
+    1286.621677277544,
+    1763.0836085426663
+   ],
+   "phase": "entry",
+   "routeSeconds": 12.00269999999994
+  },
+  {
+   "elapsedRecordMs": 12441.085,
+   "position": [
+    -526.5050485786892,
+    1088.5475368945336,
+    1669.0279285652903
+   ],
+   "local": [
+    -510.6733425288401,
+    1129.8157844742848,
+    1618.8412121693789
+   ],
+   "phase": "entry",
+   "routeSeconds": 12.360199999999939
+  },
+  {
+   "elapsedRecordMs": 12966.588,
+   "position": [
+    -479.16345893711366,
+    938.436370614807,
+    1493.6264500919901
+   ],
+   "local": [
+    -466.7097061855361,
+    971.7270234804384,
+    1454.8061807961558
+   ],
+   "phase": "cloud",
+   "routeSeconds": 12.850899999999935
+  },
+  {
+   "elapsedRecordMs": 13298.041,
+   "position": [
+    -457.3976017224271,
+    865.9621944074679,
+    1391.845244931729
+   ],
+   "local": [
+    -446.4186579811275,
+    895.0621936239762,
+    1358.4366949455527
+   ],
+   "phase": "cloud",
+   "routeSeconds": 13.196299999999935
+  },
+  {
+   "elapsedRecordMs": 13657.706,
+   "position": [
+    -438.5627972019729,
+    804.411580232234,
+    1296.8453503740748
+   ],
+   "local": [
+    -428.77972050695496,
+    829.8636565085502,
+    1267.916454432078
+   ],
+   "phase": "cloud",
+   "routeSeconds": 13.56589999999993
+  },
+  {
+   "elapsedRecordMs": 14009.381,
+   "position": [
+    -425.5427867444826,
+    752.2550721549414,
+    1222.5116297825411
+   ],
+   "local": [
+    -416.66042563562746,
+    775.0441772276127,
+    1196.9941257999776
+   ],
+   "phase": "cloud",
+   "routeSeconds": 13.899099999999931
+  },
+  {
+   "elapsedRecordMs": 14355.003,
+   "position": [
+    -414.78500811062764,
+    680.1583035560834,
+    1145.9083882645932
+   ],
+   "local": [
+    -406.94398035896006,
+    700.3973522247145,
+    1124.2463240685438
+   ],
+   "phase": "cloud",
+   "routeSeconds": 14.298999999999932
+  },
+  {
+   "elapsedRecordMs": 14779.58,
+   "position": [
+    -407.7349699206824,
+    601.352371222376,
+    1081.607260504454
+   ],
+   "local": [
+    -400.9027257975448,
+    619.6001817886859,
+    1063.4832206396318
+   ],
+   "phase": "cloud",
+   "routeSeconds": 14.680899999999923
+  },
+  {
+   "elapsedRecordMs": 15148.6,
+   "position": [
+    -402.3516208071257,
+    528.3936068152325,
+    1028.8923498829797
+   ],
+   "local": [
+    -396.4106539368053,
+    545.0960566371126,
+    1013.7001273401231
+   ],
+   "phase": "cloud",
+   "routeSeconds": 15.03829999999992
+  },
+  {
+   "elapsedRecordMs": 15528.554,
+   "position": [
+    -396.19252254814694,
+    459.6949716941381,
+    979.7607726350304
+   ],
+   "local": [
+    -391.0876987302253,
+    475.0086650503198,
+    967.1368440059767
+   ],
+   "phase": "cloud",
+   "routeSeconds": 15.431999999999922
+  },
+  {
+   "elapsedRecordMs": 15904.547,
+   "position": [
+    -388.8841803814113,
+    404.40617970196035,
+    938.0104077908034
+   ],
+   "local": [
+    -384.464490490035,
+    418.56509704353175,
+    927.3498684156798
+   ],
+   "phase": "bay",
+   "routeSeconds": 15.843999999999921
+  },
+  {
+   "elapsedRecordMs": 16299.594,
+   "position": [
+    -382.67295434597236,
+    361.52282665298844,
+    907.337441189836
+   ],
+   "local": [
+    -378.7756629447586,
+    374.8545302297903,
+    898.0967609499897
+   ],
+   "phase": "bay",
+   "routeSeconds": 16.20159999999995
+  },
+  {
+   "elapsedRecordMs": 16668.759,
+   "position": [
+    -375.97984242366203,
+    321.50628535477153,
+    878.934180712209
+   ],
+   "local": [
+    -372.56577649436537,
+    334.08461724334376,
+    870.9530633705976
+   ],
+   "phase": "bay",
+   "routeSeconds": 16.571199999999983
+  },
+  {
+   "elapsedRecordMs": 17051.024,
+   "position": [
+    -368.4543961578598,
+    284.8733698061915,
+    851.3858221307019
+   ],
+   "local": [
+    -365.4820312961692,
+    296.7305955101624,
+    844.5175927708909
+   ],
+   "phase": "bay",
+   "routeSeconds": 16.94680000000003
+  },
+  {
+   "elapsedRecordMs": 17429.119,
+   "position": [
+    -359.4414377161093,
+    250.81055744653713,
+    822.0355432934125
+   ],
+   "local": [
+    -356.8816944852768,
+    261.9112382877925,
+    816.18146055098
+   ],
+   "phase": "bay",
+   "routeSeconds": 17.33470000000007
+  },
+  {
+   "elapsedRecordMs": 17882.385,
+   "position": [
+    -346.6198696976373,
+    215.7327235814737,
+    784.9755091407228
+   ],
+   "local": [
+    -344.4906401904492,
+    225.89720890167445,
+    780.1535322069121
+   ],
+   "phase": "bay",
+   "routeSeconds": 17.77690000000012
+  },
+  {
+   "elapsedRecordMs": 18237.76,
+   "position": [
+    -331.91230223211903,
+    188.7022476664788,
+    753.9172500281302
+   ],
+   "local": [
+    -330.1245716903048,
+    198.07629372760067,
+    749.8565361443365
+   ],
+   "phase": "bay",
+   "routeSeconds": 18.13430000000016
+  },
+  {
+   "elapsedRecordMs": 18601.569,
+   "position": [
+    -313.8434194120603,
+    163.3606235889165,
+    722.0818338924162
+   ],
+   "local": [
+    -312.3763457553562,
+    171.93043588477556,
+    718.7064333870538
+   ],
+   "phase": "bay",
+   "routeSeconds": 18.493700000000192
+  },
+  {
+   "elapsedRecordMs": 18981.534,
+   "position": [
+    -291.5648854293596,
+    138.7812905891551,
+    685.7286784010489
+   ],
+   "local": [
+    -290.4040595585989,
+    146.462442012683,
+    682.9985430864402
+   ],
+   "phase": "bay",
+   "routeSeconds": 18.891800000000227
+  },
+  {
+   "elapsedRecordMs": 19416.554,
+   "position": [
+    -267.479083565058,
+    118.51900197917712,
+    645.8627817935794
+   ],
+   "local": [
+    -266.5680978003501,
+    125.28337175200446,
+    643.6630890462941
+   ],
+   "phase": "bay",
+   "routeSeconds": 19.309800000000266
+  },
+  {
+   "elapsedRecordMs": 19809.098,
+   "position": [
+    -244.39544005750858,
+    105.2259192813799,
+    604.2535449237961
+   ],
+   "local": [
+    -243.6567005312748,
+    111.10895777117771,
+    602.4270543092533
+   ],
+   "phase": "bay",
+   "routeSeconds": 19.703500000000318
+  },
+  {
+   "elapsedRecordMs": 20171.068,
+   "position": [
+    -217.52268961672237,
+    94.22038007908122,
+    554.8216031585192
+   ],
+   "local": [
+    -216.9351573804004,
+    99.1397124300707,
+    553.323021204435
+   ],
+   "phase": "low-city",
+   "routeSeconds": 20.067200000000362
+  },
+  {
+   "elapsedRecordMs": 20510.57,
+   "position": [
+    -190.36726333019587,
+    84.98053433965106,
+    504.7186856619234
+   ],
+   "local": [
+    -189.90480138473532,
+    89.01218945007273,
+    503.4925652607668
+   ],
+   "phase": "low-city",
+   "routeSeconds": 20.400300000000396
+  },
+  {
+   "elapsedRecordMs": 20922.803,
+   "position": [
+    -157.7910045389274,
+    75.22617302697472,
+    444.502956360338
+   ],
+   "local": [
+    -157.45299760056702,
+    78.30960999111254,
+    443.5507786122431
+   ],
+   "phase": "low-city",
+   "routeSeconds": 20.812500000000433
+  },
+  {
+   "elapsedRecordMs": 21280.971,
+   "position": [
+    -133.7024774251355,
+    68.65661523264862,
+    399.92060656041195
+   ],
+   "local": [
+    -133.44189566227575,
+    71.12145292390906,
+    399.1411743563991
+   ],
+   "phase": "low-city",
+   "routeSeconds": 21.182000000000468
+  },
+  {
+   "elapsedRecordMs": 21723.256,
+   "position": [
+    -116.87932936554473,
+    64.36840584531456,
+    368.7585605026155
+   ],
+   "local": [
+    -116.66624663345226,
+    66.44302070985803,
+    368.0862766866412
+   ],
+   "phase": "low-city",
+   "routeSeconds": 21.62430000000052
+  },
+  {
+   "elapsedRecordMs": 22101.592,
+   "position": [
+    -115.20866351193284,
+    63.96226236036455,
+    365.6622798422216
+   ],
+   "local": [
+    -115,
+    66,
+    365
+   ],
+   "phase": "low-city",
+   "routeSeconds": 21.8
+  },
+  {
+   "elapsedRecordMs": 22524.602,
+   "position": [
+    -115.20866351193284,
+    63.96226236036455,
+    365.6622798422216
+   ],
+   "local": [
+    -115,
+    66,
+    365
+   ],
+   "phase": "low-city",
+   "routeSeconds": 21.8
+  },
+  {
+   "elapsedRecordMs": 22904.115,
+   "position": [
+    -115.20866351193284,
+    63.96226236036455,
+    365.6622798422216
+   ],
+   "local": [
+    -115,
+    66,
+    365
+   ],
+   "phase": "low-city",
+   "routeSeconds": 21.8
+  }
+ ],
+ "appNetwork": {
+  "requests": [
+   "/docs/v2r/evidence/A8/runtime/index.html?backend=webgpu",
+   "/docs/v2r/evidence/A8/runtime/style.css",
+   "/docs/v2r/evidence/A8/runtime/main.mjs",
+   "/docs/v2r/evidence/A8/runtime/world.mjs",
+   "/docs/v2r/evidence/A8/runtime/backend.mjs",
+   "/docs/v2r/evidence/A8/runtime/lighting.mjs",
+   "/docs/v2r/evidence/A8/terrain/terrain.mjs",
+   "/docs/v2r/evidence/A8/city/city.mjs",
+   "/docs/v2r/evidence/A8/atmosphere/atmosphere.mjs",
+   "/docs/v2r/evidence/A8/flight/flight.mjs",
+   "/docs/v2r/evidence/A8/environment/environment.mjs",
+   "/docs/v2r/evidence/A8/environment/controls.mjs",
+   "/docs/v2r/evidence/A6/three-webgpu/native-proof.mjs",
+   "/docs/v2r/evidence/A8/atmosphere/climate.mjs",
+   "/docs/v2r/evidence/A8/city/layout.mjs",
+   "/docs/v2r/evidence/A6/three-webgpu/vendor/three-webgpu.r187.mjs",
+   "/docs/v2r/evidence/A7/landmark/meridian-court.glb",
+   "/docs/v2r/evidence/A7/landmark/north-exchanger.glb",
+   "/docs/v2r/evidence/A7/research/research-center.glb",
+   "/docs/v2r/evidence/A5/generic/runtime/foldleaf-entry.glb",
+   "/docs/v2r/evidence/A5/generic/runtime/matrix-marker.glb",
+   "/docs/v2r/evidence/A7/generic/foldleaf.glb",
+   "/docs/v2r/evidence/A7/celestial/tidal-walk.glb",
+   "/docs/v2r/evidence/A7/research/research-center-far.glb",
+   "/docs/v2r/evidence/A7/generic/foldleaf-far.glb",
+   "/docs/v2r/evidence/A7/celestial/tidal-walk-far.glb",
+   "/docs/v2r/evidence/A6/common/reflection/px.png",
+   "/docs/v2r/evidence/A6/common/reflection/nx.png",
+   "/docs/v2r/evidence/A6/common/reflection/py.png",
+   "/docs/v2r/evidence/A6/common/reflection/ny.png",
+   "/docs/v2r/evidence/A6/common/reflection/pz.png",
+   "/docs/v2r/evidence/A6/common/reflection/nz.png",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "data:<embedded>"
+  ],
+  "external": [],
+  "errors": [],
+  "warnings": [],
+  "failures": [],
+  "writes": []
+ },
+ "thermals": [
+  {
+   "name": "NVIDIA GeForce RTX 5070 Laptop GPU",
+   "tempC": 67,
+   "utilPct": 0,
+   "vramMiB": 0,
+   "at": "2026-12-24T10:26:09.215887+00:00"
+  },
+  {
+   "name": "NVIDIA GeForce RTX 5070 Laptop GPU",
+   "tempC": 69,
+   "utilPct": 18,
+   "vramMiB": 619,
+   "at": "2026-12-24T10:26:14.813776+00:00"
+  },
+  {
+   "name": "NVIDIA GeForce RTX 5070 Laptop GPU",
+   "tempC": 69,
+   "utilPct": 17,
+   "vramMiB": 529,
+   "at": "2026-12-24T10:26:16.435746+00:00"
+  },
+  {
+   "name": "NVIDIA GeForce RTX 5070 Laptop GPU",
+   "tempC": 70,
+   "utilPct": 22,
+   "vramMiB": 529,
+   "at": "2026-12-24T10:26:18.021315+00:00"
+  },
+  {
+   "name": "NVIDIA GeForce RTX 5070 Laptop GPU",
+   "tempC": 70,
+   "utilPct": 29,
+   "vramMiB": 511,
+   "at": "2026-12-24T10:26:19.594030+00:00"
+  },
+  {
+   "name": "NVIDIA GeForce RTX 5070 Laptop GPU",
+   "tempC": 69,
+   "utilPct": 22,
+   "vramMiB": 512,
+   "at": "2026-12-24T10:26:21.230472+00:00"
+  },
+  {
+   "name": "NVIDIA GeForce RTX 5070 Laptop GPU",
+   "tempC": 70,
+   "utilPct": 29,
+   "vramMiB": 512,
+   "at": "2026-12-24T10:26:22.862351+00:00"
+  },
+  {
+   "name": "NVIDIA GeForce RTX 5070 Laptop GPU",
+   "tempC": 71,
+   "utilPct": 33,
+   "vramMiB": 512,
+   "at": "2026-12-24T10:26:24.439761+00:00"
+  },
+  {
+   "name": "NVIDIA GeForce RTX 5070 Laptop GPU",
+   "tempC": 71,
+   "utilPct": 25,
+   "vramMiB": 512,
+   "at": "2026-12-24T10:26:26.022802+00:00"
+  },
+  {
+   "name": "NVIDIA GeForce RTX 5070 Laptop GPU",
+   "tempC": 72,
+   "utilPct": 39,
+   "vramMiB": 512,
+   "at": "2026-12-24T10:26:27.655536+00:00"
+  },
+  {
+   "name": "NVIDIA GeForce RTX 5070 Laptop GPU",
+   "tempC": 72,
+   "utilPct": 35,
+   "vramMiB": 512,
+   "at": "2026-12-24T10:26:29.208527+00:00"
+  },
+  {
+   "name": "NVIDIA GeForce RTX 5070 Laptop GPU",
+   "tempC": 71,
+   "utilPct": 27,
+   "vramMiB": 512,
+   "at": "2026-12-24T10:26:30.858528+00:00"
+  },
+  {
+   "name": "NVIDIA GeForce RTX 5070 Laptop GPU",
+   "tempC": 72,
+   "utilPct": 32,
+   "vramMiB": 512,
+   "at": "2026-12-24T10:26:32.482274+00:00"
+  },
+  {
+   "name": "NVIDIA GeForce RTX 5070 Laptop GPU",
+   "tempC": 71,
+   "utilPct": 34,
+   "vramMiB": 512,
+   "at": "2026-12-24T10:26:34.075268+00:00"
+  },
+  {
+   "name": "NVIDIA GeForce RTX 5070 Laptop GPU",
+   "tempC": 71,
+   "utilPct": 28,
+   "vramMiB": 584,
+   "at": "2026-12-24T10:26:35.680674+00:00"
+  },
+  {
+   "name": "NVIDIA GeForce RTX 5070 Laptop GPU",
+   "tempC": 69,
+   "utilPct": 0,
+   "vramMiB": 0,
+   "at": "2026-12-24T10:26:36.973826+00:00"
+  }
+ ],
+ "utc": "2026-12-24T10:26:36.281250+00:00",
+ "continuousSingleScene": true,
+ "first": [
+  -7450,
+  52000,
+  24500
+ ],
+ "last": [
+  -115,
+  66,
+  365
+ ],
+ "audio": false,
+ "file": "real-descent.webp",
+ "sha256": "ffd24b6fe77bb84c3bdce1c5ee99541aa6251440052d47dcee3dbca635f43c23",
+ "bytes": 7031458,
+ "capture": "Chrome compositor CDP capture native 2560×1600 then .5x, no crop; local browser action",
+ "framesAcquired": 233,
+ "framesEncoded": 224,
+ "frameDurationsMs": [
+  195,
+  89,
+  82,
+  89,
+  91,
+  102,
+  82,
+  86,
+  123,
+  93,
+  76,
+  102,
+  93,
+  108,
+  100,
+  139,
+  96,
+  82,
+  94,
+  84,
+  109,
+  93,
+  88,
+  78,
+  95,
+  96,
+  88,
+  92,
+  95,
+  104,
+  98,
+  90,
+  141,
+  94,
+  89,
+  101,
+  92,
+  113,
+  108,
+  108,
+  86,
+  87,
+  121,
+  75,
+  78,
+  92,
+  97,
+  93,
+  148,
+  96,
+  102,
+  93,
+  100,
+  100,
+  108,
+  94,
+  82,
+  84,
+  98,
+  95,
+  104,
+  110,
+  76,
+  86,
+  209,
+  156,
+  118,
+  88,
+  112,
+  87,
+  90,
+  96,
+  96,
+  86,
+  83,
+  93,
+  122,
+  101,
+  97,
+  149,
+  90,
+  91,
+  76,
+  83,
+  108,
+  112,
+  102,
+  101,
+  104,
+  86,
+  108,
+  98,
+  98,
+  118,
+  106,
+  164,
+  105,
+  105,
+  85,
+  86,
+  109,
+  96,
+  97,
+  85,
+  106,
+  98,
+  88,
+  93,
+  97,
+  88,
+  87,
+  146,
+  99,
+  96,
+  102,
+  94,
+  111,
+  89,
+  117,
+  103,
+  109,
+  71,
+  91,
+  79,
+  129,
+  125,
+  178,
+  94,
+  84,
+  73,
+  93,
+  82,
+  102,
+  78,
+  96,
+  84,
+  110,
+  84,
+  75,
+  82,
+  86,
+  77,
+  89,
+  93,
+  145,
+  96,
+  100,
+  84,
+  94,
+  76,
+  100,
+  98,
+  90,
+  88,
+  104,
+  98,
+  103,
+  93,
+  90,
+  90,
+  139,
+  85,
+  83,
+  88,
+  109,
+  79,
+  93,
+  88,
+  103,
+  86,
+  99,
+  95,
+  93,
+  96,
+  94,
+  95,
+  109,
+  178,
+  82,
+  84,
+  94,
+  86,
+  86,
+  89,
+  93,
+  99,
+  79,
+  93,
+  92,
+  90,
+  99,
+  99,
+  109,
+  91,
+  140,
+  95,
+  93,
+  97,
+  100,
+  103,
+  101,
+  110,
+  71,
+  80,
+  96,
+  78,
+  75,
+  91,
+  91,
+  86,
+  80,
+  155,
+  88,
+  94,
+  82,
+  94,
+  110,
+  87,
+  159,
+  86,
+  101,
+  100,
+  88,
+  89,
+  106,
+  80,
+  89,
+  149,
+  95,
+  102,
+  93,
+  90,
+  440
+ ],
+ "seconds": 23.347,
+ "durationIsActual": true
+}

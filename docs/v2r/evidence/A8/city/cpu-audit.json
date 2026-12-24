@@ -1,0 +1,192 @@
+{
+  "scope": "CPU exact GPU draw assets/scene graph; no raster or image decode claim",
+  "seed": 41717,
+  "layoutSHA256": "198df0a0c0818666019a92bb71c4a1983e4b5b56200a7aed237d21693a725a0f",
+  "lots": 59,
+  "districts": {
+    "workshop": 19,
+    "harbor": 14,
+    "courtyard": 18,
+    "archive": 8
+  },
+  "parks": 5,
+  "roadStrips": 1112,
+  "anchors": {
+    "landmark": [
+      0,
+      0,
+      0
+    ],
+    "matrix": [
+      165,
+      0,
+      -75
+    ],
+    "foldleaf": [
+      100,
+      0,
+      50
+    ],
+    "eastTerrace": [
+      225,
+      0,
+      -75
+    ],
+    "tidalWalk": [
+      -80,
+      0,
+      195.256
+    ],
+    "research": [
+      165,
+      0,
+      -75
+    ],
+    "podium": [
+      0,
+      0,
+      0
+    ],
+    "ring": [
+      0,
+      0,
+      0
+    ]
+  },
+  "collisionBoxes": 66,
+  "assetBounds": {
+    "landmark": {
+      "min": [
+        -60,
+        0,
+        -60
+      ],
+      "max": [
+        60,
+        103,
+        60
+      ]
+    },
+    "matrix": {
+      "min": [
+        152.999381250718,
+        -0.5320820492535105,
+        -85.00038541416177
+      ],
+      "max": [
+        177.00069131426446,
+        17.542343677349233,
+        -64.94468927735956
+      ]
+    },
+    "foldleaf": {
+      "min": [
+        87.9989782358142,
+        -0.5402065687916734,
+        39.99946254578322
+      ],
+      "max": [
+        111.99981137484308,
+        17.839489701661222,
+        59.99993225954543
+      ]
+    },
+    "tidalWalk": {
+      "min": [
+        -88.00056482613194,
+        -1.5187052445674976,
+        189.25031183382038
+      ],
+      "max": [
+        -71.99763664218192,
+        3.3046172570037844,
+        201.2547876996773
+      ]
+    }
+  },
+  "instanceCounts": {
+    "bay.road|box": 1112,
+    "bay.quay|box": 317,
+    "bay.rail|box": 380,
+    "bay.lamp|box": 80,
+    "bay.garden|box": 5,
+    "bay.wood|trunk": 1093,
+    "bay.foliage|leaf": 1093,
+    "bay.sage|leaf": 1093,
+    "bay.brick|box": 19,
+    "bay.slate|box": 63,
+    "bay.rail|trunk": 19,
+    "bay.window|box": 248,
+    "bay.verdigris|box": 62,
+    "bay.harborWall|box": 14,
+    "bay.verdigris|hip": 42,
+    "bay.wood|box": 16,
+    "bay.limestone|box": 63,
+    "bay.glass|box": 9,
+    "bay.quay|trunk": 2,
+    "bay.verdigris|trunk": 2,
+    "bay.glass|trunk": 2
+  },
+  "assets": {
+    "cartridge": {
+      "path": "../../A7/landmark/north-exchanger.glb",
+      "sha256": "e5e7a15687b260514a6d53451accdf0f7cfe824a636b8bba80d2a17faec0cc34",
+      "bytes": 75604,
+      "nodes": 1
+    },
+    "walk": {
+      "path": "../../A7/celestial/tidal-walk.glb",
+      "sha256": "9c82df82a6659c825208ed8e7407831f8e7ffaca82533f2c382e6ab1785cd0e4",
+      "bytes": 317180,
+      "nodes": 295
+    },
+    "farShell": {
+      "path": "../../A7/research/research-center-far.glb",
+      "sha256": "ce42ae8a4a8d034aa04b1bd8ea900b70964805c1f982e27b4c70da4e0e6f5863",
+      "bytes": 241068,
+      "nodes": 34
+    },
+    "farWalk": {
+      "path": "../../A7/celestial/tidal-walk-far.glb",
+      "sha256": "18d341180161f949afe666146475571d573cd3329e1aef2492ff58bab7959665",
+      "bytes": 193824,
+      "nodes": 158
+    },
+    "fold": {
+      "path": "../../A7/generic/foldleaf.glb",
+      "sha256": "466bae50ec1181317940c2b2c374915fc58d79766d772dd712eaa0bb9c64897c",
+      "bytes": 893888,
+      "nodes": 18
+    },
+    "farFold": {
+      "path": "../../A7/generic/foldleaf-far.glb",
+      "sha256": "5ece952af3e20ddbfc3fc4b80dc68fdf6f62ae650905eb26f696a972ec962573",
+      "bytes": 563616,
+      "nodes": 18
+    },
+    "plaque": {
+      "path": "../../A5/generic/runtime/matrix-marker.glb",
+      "sha256": "f28d6058346454f9ce572e6e4b6678e5d814edbab5d96381f5f6a7ae6ee1834a",
+      "bytes": 994952,
+      "nodes": 48
+    },
+    "shell": {
+      "path": "../../A7/research/research-center.glb",
+      "sha256": "a110153ae5599bbf2d78f81535cbfabef07b3231054ca67172e27964a9992d7b",
+      "bytes": 4490332,
+      "nodes": 33
+    },
+    "door": {
+      "path": "../../A5/generic/runtime/foldleaf-entry.glb",
+      "sha256": "eeb43663b474580341a59b642ce5759cd02bc3e2e87b754c566379de453982a6",
+      "bytes": 6717540,
+      "nodes": 27
+    },
+    "court": {
+      "path": "../../A7/landmark/meridian-court.glb",
+      "sha256": "7799e8c8c430c7f362dd674f333f681bec947cf9b1d57ee611d73f61391483a1",
+      "bytes": 11107456,
+      "nodes": 89
+    }
+  }
+}

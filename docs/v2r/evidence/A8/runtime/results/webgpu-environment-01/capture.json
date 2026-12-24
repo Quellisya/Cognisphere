@@ -1,0 +1,9527 @@
+{
+ "schema": "cognisphere.a8.browser-hardware/1",
+ "backendRequested": "webgpu",
+ "kind": "environment",
+ "utc": "2026-12-24T10:23:34.945940+00:00",
+ "hardware": [
+  {
+   "name": "NVIDIA GeForce RTX 5070 Laptop GPU",
+   "tempC": 62,
+   "utilPct": 0,
+   "vramMiB": 0,
+   "at": "2026-12-24T10:23:35.769674+00:00"
+  },
+  {
+   "name": "NVIDIA GeForce RTX 5070 Laptop GPU",
+   "tempC": 62,
+   "utilPct": 0,
+   "vramMiB": 616,
+   "at": "2026-12-24T10:23:39.420611+00:00"
+  },
+  {
+   "name": "NVIDIA GeForce RTX 5070 Laptop GPU",
+   "tempC": 65,
+   "utilPct": 23,
+   "vramMiB": 662,
+   "at": "2026-12-24T10:23:40.915802+00:00"
+  },
+  {
+   "name": "NVIDIA GeForce RTX 5070 Laptop GPU",
+   "tempC": 64,
+   "utilPct": 24,
+   "vramMiB": 660,
+   "at": "2026-12-24T10:23:42.424797+00:00"
+  },
+  {
+   "name": "NVIDIA GeForce RTX 5070 Laptop GPU",
+   "tempC": 66,
+   "utilPct": 24,
+   "vramMiB": 660,
+   "at": "2026-12-24T10:23:43.948797+00:00"
+  },
+  {
+   "name": "NVIDIA GeForce RTX 5070 Laptop GPU",
+   "tempC": 66,
+   "utilPct": 34,
+   "vramMiB": 552,
+   "at": "2026-12-24T10:23:45.482522+00:00"
+  },
+  {
+   "name": "NVIDIA GeForce RTX 5070 Laptop GPU",
+   "tempC": 66,
+   "utilPct": 34,
+   "vramMiB": 564,
+   "at": "2026-12-24T10:23:46.994854+00:00"
+  },
+  {
+   "name": "NVIDIA GeForce RTX 5070 Laptop GPU",
+   "tempC": 68,
+   "utilPct": 44,
+   "vramMiB": 564,
+   "at": "2026-12-24T10:23:48.538169+00:00"
+  },
+  {
+   "name": "NVIDIA GeForce RTX 5070 Laptop GPU",
+   "tempC": 68,
+   "utilPct": 37,
+   "vramMiB": 564,
+   "at": "2026-12-24T10:23:50.042635+00:00"
+  },
+  {
+   "name": "NVIDIA GeForce RTX 5070 Laptop GPU",
+   "tempC": 68,
+   "utilPct": 33,
+   "vramMiB": 558,
+   "at": "2026-12-24T10:23:51.558871+00:00"
+  },
+  {
+   "name": "NVIDIA GeForce RTX 5070 Laptop GPU",
+   "tempC": 69,
+   "utilPct": 49,
+   "vramMiB": 555,
+   "at": "2026-12-24T10:23:53.064718+00:00"
+  },
+  {
+   "name": "NVIDIA GeForce RTX 5070 Laptop GPU",
+   "tempC": 69,
+   "utilPct": 44,
+   "vramMiB": 535,
+   "at": "2026-12-24T10:23:54.578962+00:00"
+  },
+  {
+   "name": "NVIDIA GeForce RTX 5070 Laptop GPU",
+   "tempC": 69,
+   "utilPct": 37,
+   "vramMiB": 535,
+   "at": "2026-12-24T10:23:56.074495+00:00"
+  },
+  {
+   "name": "NVIDIA GeForce RTX 5070 Laptop GPU",
+   "tempC": 68,
+   "utilPct": 23,
+   "vramMiB": 535,
+   "at": "2026-12-24T10:23:57.616966+00:00"
+  },
+  {
+   "name": "NVIDIA GeForce RTX 5070 Laptop GPU",
+   "tempC": 68,
+   "utilPct": 24,
+   "vramMiB": 535,
+   "at": "2026-12-24T10:23:59.138766+00:00"
+  },
+  {
+   "name": "NVIDIA GeForce RTX 5070 Laptop GPU",
+   "tempC": 68,
+   "utilPct": 27,
+   "vramMiB": 539,
+   "at": "2026-12-24T10:24:00.643852+00:00"
+  },
+  {
+   "name": "NVIDIA GeForce RTX 5070 Laptop GPU",
+   "tempC": 68,
+   "utilPct": 26,
+   "vramMiB": 696,
+   "at": "2026-12-24T10:24:02.235351+00:00"
+  },
+  {
+   "name": "NVIDIA GeForce RTX 5070 Laptop GPU",
+   "tempC": 69,
+   "utilPct": 26,
+   "vramMiB": 725,
+   "at": "2026-12-24T10:24:04.237297+00:00"
+  },
+  {
+   "name": "NVIDIA GeForce RTX 5070 Laptop GPU",
+   "tempC": 66,
+   "utilPct": 10,
+   "vramMiB": 656,
+   "at": "2026-12-24T10:24:07.578109+00:00"
+  },
+  {
+   "name": "NVIDIA GeForce RTX 5070 Laptop GPU",
+   "tempC": 68,
+   "utilPct": 26,
+   "vramMiB": 653,
+   "at": "2026-12-24T10:24:09.130239+00:00"
+  },
+  {
+   "name": "NVIDIA GeForce RTX 5070 Laptop GPU",
+   "tempC": 69,
+   "utilPct": 23,
+   "vramMiB": 578,
+   "at": "2026-12-24T10:24:10.640963+00:00"
+  },
+  {
+   "name": "NVIDIA GeForce RTX 5070 Laptop GPU",
+   "tempC": 69,
+   "utilPct": 30,
+   "vramMiB": 560,
+   "at": "2026-12-24T10:24:12.140875+00:00"
+  },
+  {
+   "name": "NVIDIA GeForce RTX 5070 Laptop GPU",
+   "tempC": 70,
+   "utilPct": 34,
+   "vramMiB": 537,
+   "at": "2026-12-24T10:24:13.669724+00:00"
+  },
+  {
+   "name": "NVIDIA GeForce RTX 5070 Laptop GPU",
+   "tempC": 69,
+   "utilPct": 24,
+   "vramMiB": 564,
+   "at": "2026-12-24T10:24:15.193637+00:00"
+  },
+  {
+   "name": "NVIDIA GeForce RTX 5070 Laptop GPU",
+   "tempC": 70,
+   "utilPct": 25,
+   "vramMiB": 564,
+   "at": "2026-12-24T10:24:16.700702+00:00"
+  },
+  {
+   "name": "NVIDIA GeForce RTX 5070 Laptop GPU",
+   "tempC": 70,
+   "utilPct": 30,
+   "vramMiB": 564,
+   "at": "2026-12-24T10:24:18.227352+00:00"
+  },
+  {
+   "name": "NVIDIA GeForce RTX 5070 Laptop GPU",
+   "tempC": 70,
+   "utilPct": 26,
+   "vramMiB": 558,
+   "at": "2026-12-24T10:24:19.750999+00:00"
+  },
+  {
+   "name": "NVIDIA GeForce RTX 5070 Laptop GPU",
+   "tempC": 72,
+   "utilPct": 39,
+   "vramMiB": 555,
+   "at": "2026-12-24T10:24:21.264629+00:00"
+  },
+  {
+   "name": "NVIDIA GeForce RTX 5070 Laptop GPU",
+   "tempC": 72,
+   "utilPct": 44,
+   "vramMiB": 536,
+   "at": "2026-12-24T10:24:22.794549+00:00"
+  },
+  {
+   "name": "NVIDIA GeForce RTX 5070 Laptop GPU",
+   "tempC": 71,
+   "utilPct": 27,
+   "vramMiB": 536,
+   "at": "2026-12-24T10:24:24.341809+00:00"
+  },
+  {
+   "name": "NVIDIA GeForce RTX 5070 Laptop GPU",
+   "tempC": 71,
+   "utilPct": 36,
+   "vramMiB": 536,
+   "at": "2026-12-24T10:24:25.850423+00:00"
+  },
+  {
+   "name": "NVIDIA GeForce RTX 5070 Laptop GPU",
+   "tempC": 72,
+   "utilPct": 34,
+   "vramMiB": 536,
+   "at": "2026-12-24T10:24:27.363813+00:00"
+  },
+  {
+   "name": "NVIDIA GeForce RTX 5070 Laptop GPU",
+   "tempC": 71,
+   "utilPct": 37,
+   "vramMiB": 540,
+   "at": "2026-12-24T10:24:28.870842+00:00"
+  }
+ ],
+ "images": {
+  "bay-dawn": {
+   "file": "bay-dawn.png",
+   "sha256": "34f8f5a383478947a4a8bbd4735bcfc9cd291cf899c4334d51d5015c9a0d5760",
+   "bytes": 1012458,
+   "width": 2560,
+   "height": 1600,
+   "lumaStd256": 57.04130824586393
+  },
+  "bay-noon": {
+   "file": "bay-noon.png",
+   "sha256": "d9d11ab7d5ded0f0280824765535f61004f2943944f02a46a167cbd27a7015ab",
+   "bytes": 1262156,
+   "width": 2560,
+   "height": 1600,
+   "lumaStd256": 35.04860040016202
+  },
+  "bay-dusk": {
+   "file": "bay-dusk.png",
+   "sha256": "3b2d41313652fcd9a3c3229f98473e255c6119324302d00538cba50b6fa272b1",
+   "bytes": 1050936,
+   "width": 2560,
+   "height": 1600,
+   "lumaStd256": 56.60719652229563
+  },
+  "bay-night": {
+   "file": "bay-night.png",
+   "sha256": "b14f0f6583c1ee1b74d30d1d2fc673bfe92f5b95bb2e98a0f2c90fa76191a18c",
+   "bytes": 974213,
+   "width": 2560,
+   "height": 1600,
+   "lumaStd256": 16.16610844092221
+  },
+  "bay-after-rain": {
+   "file": "bay-after-rain.png",
+   "sha256": "33b4fa8745acd9b2dbd427df2de899d1ceb96be15754a3a4fbd21e267c5edf90",
+   "bytes": 1214626,
+   "width": 2560,
+   "height": 1600,
+   "lumaStd256": 36.73649901459492
+  },
+  "environment-locked": {
+   "file": "environment-locked.png",
+   "sha256": "f32885e0be7b04a4dae6ed15271e1a4ab62644b001bc1557400936ef48413ad0",
+   "bytes": 1289853,
+   "width": 2560,
+   "height": 1600,
+   "lumaStd256": 41.900129602083574
+  },
+  "reopened-lock": {
+   "file": "reopened-lock.png",
+   "sha256": "43e06f1c402d587bd849b92fdaf17abdd47d658f8c0d5e46f5c0a0fec6daa366",
+   "bytes": 1170060,
+   "width": 2560,
+   "height": 1600,
+   "lumaStd256": 48.74921220068907
+  },
+  "reopened-bay-after-rain": {
+   "file": "reopened-bay-after-rain.png",
+   "sha256": "f5bc1327cc8847dd4580a67529a61bcee1a7685ccdcacd60f36214a8fad09283",
+   "bytes": 1212877,
+   "width": 2560,
+   "height": 1600,
+   "lumaStd256": 36.760318996341674
+  }
+ },
+ "states": {
+  "bay-dawn": {
+   "ready": true,
+   "fault": null,
+   "world": {
+    "worldId": "cognisphere.v2.a8.tidal-arc",
+    "planetId": "P-ML-01",
+    "simulation": true,
+    "simulationOnly": true,
+    "workspacesOpened": 0,
+    "learningWrites": 0,
+    "rewards": 0,
+    "simulationEvidenceWrites": 0,
+    "worldRebuilds": 0,
+    "positionResets": 0,
+    "loopback": true
+   },
+   "plan": {
+    "radius": 36000,
+    "center": [
+     0,
+     -36000,
+     0
+    ],
+    "axis": "+X east, -Z north at datum, outgoing radial +Y"
+   },
+   "pose": {
+    "position": [
+     -115.20866351193284,
+     63.96226236036455,
+     365.6622798422216
+    ],
+    "target": [
+     -96.15475714329281,
+     60.748558665917734,
+     302.5542711534712
+    ],
+    "forward": [
+     0.2886955510400004,
+     -0.04869248021889113,
+     -0.956181949829552
+    ],
+    "up": [
+     0.01395165923877988,
+     0.9988138095151137,
+     -0.04665109994835155
+    ],
+    "right": [
+     0.9573192936602686,
+     0.00012764027191745306,
+     0.2890324440158326
+    ],
+    "radialUp": [
+     -0.003194384281925715,
+     0.9999434997604493,
+     0.010138697938285965
+    ],
+    "coordinate": [
+     -115,
+     66,
+     365
+    ],
+    "headingDeg": 16.800000000000022,
+    "pitchDeg": -3.4,
+    "altitude": 66,
+    "phase": "low-city",
+    "phaseLabel": "城市低空",
+    "planetId": "P-ML-01",
+    "mode": "manual",
+    "paused": true,
+    "routeId": "descent",
+    "routeSeconds": 21.8,
+    "routeComplete": true,
+    "elapsed": 22.10280000000035,
+    "speedMps": 0,
+    "speedMultiplier": 1,
+    "clearance": 66,
+    "biome": "deep-ocean",
+    "biomeLabel": "外海",
+    "groundHeight": 0,
+    "blockedBy": null,
+    "transitionSerial": 0
+   },
+   "environment": {
+    "version": 1,
+    "planetId": "P-ML-01",
+    "biomeId": "deep-ocean",
+    "phase": 0.267,
+    "hhmm": "06:24",
+    "daySec": 1200,
+    "elapsedSec": 1.954,
+    "speed": 1,
+    "effectiveRate": 0,
+    "paused": true,
+    "locked": false,
+    "sunDirection": [
+     0.9943007903969989,
+     0.10184952582695524,
+     0.03150575034382879
+    ],
+    "solarElevation": 0.10202643929661945,
+    "daylight": 0.714574439859922,
+    "sunIntensity": 0.5138698620127453,
+    "sunColor": [
+     1,
+     0.5832221588109058,
+     0.3542634774105662
+    ],
+    "weather": "clear",
+    "weatherOverride": "clear",
+    "cloudCover": 0.13,
+    "precipitation": 0,
+    "wetness": 0.03,
+    "haze": 0.12,
+    "wind": [
+     2.9944658726046276,
+     2.149632342556964
+    ],
+    "weatherT": 1.954,
+    "persistence": "saved",
+    "nightFraction": 0.285425560140078
+   },
+   "render": {
+    "kind": "webgpu",
+    "version": "187",
+    "adapter": {
+     "vendor": "nvidia",
+     "architecture": "blackwell",
+     "device": null,
+     "description": null,
+     "subgroupMinSize": 32,
+     "subgroupMaxSize": 32,
+     "isFallbackAdapter": false
+    },
+    "device": "GPUDevice",
+    "queue": "GPUQueue",
+    "context": "GPUCanvasContext",
+    "actualSize": [
+     2560,
+     1600
+    ],
+    "first": {
+     "calls": 78,
+     "commandBuffers": 78,
+     "swapTexture": {
+      "width": 2560,
+      "height": 1600,
+      "format": "bgra8unorm"
+     }
+    },
+    "frames": 2883,
+    "logDepth": true,
+    "errors": [],
+    "lost": false,
+    "draw": {
+     "renderCalls": 1175,
+     "triangles": 871801,
+     "lines": 0,
+     "points": 710,
+     "textureCount": 41,
+     "geometryCount": 726,
+     "programCount": 34,
+     "trackerGpuBytes": 234440362
+    }
+   },
+   "terrain": {
+    "rings": 394,
+    "segments": 192,
+    "landTriangles": 150528,
+    "oceanTriangles": 71304
+   },
+   "atmosphere": {
+    "altitude": 66,
+    "insideCloud": 0,
+    "cloudCover": 0.13,
+    "rain": 0,
+    "wetness": 0.03,
+    "windDriftMetres": [
+     1.907026331143137,
+     1.6764029122432287
+    ],
+    "cloudBanks": 155
+   },
+   "lighting": {
+    "sky": "#6285b3",
+    "horizon": "#c2a49d",
+    "sunIntensity": 0.3933948288226979,
+    "hemisphere": 1.227032310732638,
+    "sunDirection": [
+     0.9943007903969989,
+     0.10184952582695524,
+     0.03150575034382879
+    ],
+    "fogDensity": 0.00020314816567300716,
+    "skyVisibility": 1,
+    "shadowIntensity": 0.3206528602043978,
+    "reflectionIntensity": 0.6569787087271594,
+    "gradientVertices": 2967
+   },
+   "anchors": {
+    "podium": {
+     "local": [
+      0,
+      0,
+      0
+     ],
+     "world": [
+      0,
+      0,
+      0
+     ],
+     "ndc": [
+      0.017527,
+      -0.275981,
+      0.99937
+     ]
+    },
+    "westCape": {
+     "local": [
+      -655,
+      0,
+      805
+     ],
+     "world": [
+      -654.90928,
+      -14.957992,
+      804.888504
+     ],
+     "ndc": [
+      1.003301,
+      0.440103,
+      1.000427
+     ]
+    },
+    "eastHook": {
+     "local": [
+      555,
+      0,
+      595
+     ],
+     "world": [
+      554.952748,
+      -9.194747,
+      594.949343
+     ],
+     "ndc": [
+      -46.934681,
+      7.89518,
+      1.010975
+     ]
+    },
+    "tideIslet": {
+     "local": [
+      308,
+      7,
+      464
+     ],
+     "world": [
+      308.047602,
+      2.691471,
+      464.071711
+     ],
+     "ndc": [
+      20.544102,
+      -4.539424,
+      0.99216
+     ]
+    },
+    "forkSaddle": {
+     "local": [
+      -480,
+      308.034948,
+      -280
+     ],
+     "world": [
+      -484.087908,
+      303.709447,
+      -282.384613
+     ],
+     "ndc": [
+      -1.586705,
+      1.242788,
+      0.999515
+     ]
+    },
+    "eastTerrace": {
+     "local": [
+      225,
+      0,
+      -75
+     ],
+     "world": [
+      224.998372,
+      -0.781247,
+      -74.999457
+     ],
+     "ndc": [
+      0.55861,
+      -0.177405,
+      0.999535
+     ]
+    },
+    "foldleaf": {
+     "local": [
+      100,
+      0,
+      50
+     ],
+     "world": [
+      99.999839,
+      -0.173611,
+      49.99992
+     ],
+     "ndc": [
+      0.460388,
+      -0.297343,
+      0.999337
+     ]
+    },
+    "landmark": {
+     "local": [
+      0,
+      0,
+      0
+     ],
+     "world": [
+      0,
+      0,
+      0
+     ],
+     "ndc": [
+      0.017527,
+      -0.275981,
+      0.99937
+     ]
+    },
+    "matrix": {
+     "local": [
+      165,
+      0,
+      -75
+     ],
+     "world": [
+      164.999303,
+      -0.456249,
+      -74.999683
+     ],
+     "ndc": [
+      0.41043,
+      -0.185879,
+      0.999519
+     ]
+    },
+    "tidalWalk": {
+     "local": [
+      -80,
+      0,
+      195.256
+     ],
+     "world": [
+      -79.999542,
+      -0.6184,
+      195.254882
+     ],
+     "ndc": [
+      -0.129949,
+      -0.749371,
+      0.998618
+     ]
+    },
+    "research": {
+     "local": [
+      165,
+      0,
+      -75
+     ],
+     "world": [
+      164.999303,
+      -0.456249,
+      -74.999683
+     ],
+     "ndc": [
+      0.41043,
+      -0.185879,
+      0.999519
+     ]
+    },
+    "ring": {
+     "local": [
+      0,
+      0,
+      0
+     ],
+     "world": [
+      0,
+      0,
+      0
+     ],
+     "ndc": [
+      0.017527,
+      -0.275981,
+      0.99937
+     ]
+    }
+   },
+   "sources": [
+    {
+     "path": "/docs/v2r/evidence/A5/generic/runtime/matrix-marker.glb",
+     "sha256": "f28d6058346454f9ce572e6e4b6678e5d814edbab5d96381f5f6a7ae6ee1834a",
+     "bytes": 994952,
+     "meshCount": 47,
+     "primitiveCount": 47,
+     "triangles": 13124,
+     "materials": 5,
+     "embeddedImages": 0,
+     "uvPrimitives": 0,
+     "normalPrimitives": 47,
+     "tangentPrimitives": 0,
+     "normalMappedMaterials": 0,
+     "ormMappedMaterials": 0
+    },
+    {
+     "path": "/docs/v2r/evidence/A7/generic/foldleaf.glb",
+     "sha256": "466bae50ec1181317940c2b2c374915fc58d79766d772dd712eaa0bb9c64897c",
+     "bytes": 893888,
+     "meshCount": 17,
+     "primitiveCount": 71,
+     "triangles": 11742,
+     "materials": 14,
+     "embeddedImages": 0,
+     "uvPrimitives": 0,
+     "normalPrimitives": 71,
+     "tangentPrimitives": 0,
+     "normalMappedMaterials": 0,
+     "ormMappedMaterials": 0
+    },
+    {
+     "path": "/docs/v2r/evidence/A7/landmark/north-exchanger.glb",
+     "sha256": "e5e7a15687b260514a6d53451accdf0f7cfe824a636b8bba80d2a17faec0cc34",
+     "bytes": 75604,
+     "meshCount": 1,
+     "primitiveCount": 5,
+     "triangles": 1536,
+     "materials": 5,
+     "embeddedImages": 0,
+     "uvPrimitives": 0,
+     "normalPrimitives": 5,
+     "tangentPrimitives": 0,
+     "normalMappedMaterials": 0,
+     "ormMappedMaterials": 0
+    },
+    {
+     "path": "/docs/v2r/evidence/A7/celestial/tidal-walk.glb",
+     "sha256": "9c82df82a6659c825208ed8e7407831f8e7ffaca82533f2c382e6ab1785cd0e4",
+     "bytes": 317180,
+     "meshCount": 288,
+     "primitiveCount": 288,
+     "triangles": 3214,
+     "materials": 14,
+     "embeddedImages": 0,
+     "uvPrimitives": 0,
+     "normalPrimitives": 288,
+     "tangentPrimitives": 0,
+     "normalMappedMaterials": 0,
+     "ormMappedMaterials": 0
+    },
+    {
+     "path": "/docs/v2r/evidence/A7/research/research-center.glb",
+     "sha256": "a110153ae5599bbf2d78f81535cbfabef07b3231054ca67172e27964a9992d7b",
+     "bytes": 4490332,
+     "meshCount": 13,
+     "primitiveCount": 58,
+     "triangles": 82008,
+     "materials": 20,
+     "embeddedImages": 0,
+     "uvPrimitives": 0,
+     "normalPrimitives": 58,
+     "tangentPrimitives": 0,
+     "normalMappedMaterials": 0,
+     "ormMappedMaterials": 0
+    },
+    {
+     "path": "/docs/v2r/evidence/A5/generic/runtime/foldleaf-entry.glb",
+     "sha256": "eeb43663b474580341a59b642ce5759cd02bc3e2e87b754c566379de453982a6",
+     "bytes": 6717540,
+     "meshCount": 9,
+     "primitiveCount": 44,
+     "triangles": 35280,
+     "materials": 11,
+     "embeddedImages": 18,
+     "uvPrimitives": 44,
+     "normalPrimitives": 44,
+     "tangentPrimitives": 44,
+     "normalMappedMaterials": 6,
+     "ormMappedMaterials": 6
+    },
+    {
+     "path": "/docs/v2r/evidence/A7/research/research-center-far.glb",
+     "sha256": "ce42ae8a4a8d034aa04b1bd8ea900b70964805c1f982e27b4c70da4e0e6f5863",
+     "bytes": 241068,
+     "meshCount": 14,
+     "primitiveCount": 41,
+     "triangles": 4144,
+     "materials": 15,
+     "embeddedImages": 0,
+     "uvPrimitives": 0,
+     "normalPrimitives": 41,
+     "tangentPrimitives": 0,
+     "normalMappedMaterials": 0,
+     "ormMappedMaterials": 0
+    },
+    {
+     "path": "/docs/v2r/evidence/A7/generic/foldleaf-far.glb",
+     "sha256": "5ece952af3e20ddbfc3fc4b80dc68fdf6f62ae650905eb26f696a972ec962573",
+     "bytes": 563616,
+     "meshCount": 17,
+     "primitiveCount": 64,
+     "triangles": 7198,
+     "materials": 14,
+     "embeddedImages": 0,
+     "uvPrimitives": 0,
+     "normalPrimitives": 64,
+     "tangentPrimitives": 0,
+     "normalMappedMaterials": 0,
+     "ormMappedMaterials": 0
+    },
+    {
+     "path": "/docs/v2r/evidence/A7/celestial/tidal-walk-far.glb",
+     "sha256": "18d341180161f949afe666146475571d573cd3329e1aef2492ff58bab7959665",
+     "bytes": 193824,
+     "meshCount": 151,
+     "primitiveCount": 151,
+     "triangles": 2102,
+     "materials": 13,
+     "embeddedImages": 0,
+     "uvPrimitives": 0,
+     "normalPrimitives": 151,
+     "tangentPrimitives": 0,
+     "normalMappedMaterials": 0,
+     "ormMappedMaterials": 0
+    },
+    {
+     "path": "/docs/v2r/evidence/A7/landmark/meridian-court.glb",
+     "sha256": "7799e8c8c430c7f362dd674f333f681bec947cf9b1d57ee611d73f61391483a1",
+     "bytes": 11107456,
+     "meshCount": 62,
+     "primitiveCount": 165,
+     "triangles": 158532,
+     "materials": 27,
+     "embeddedImages": 27,
+     "uvPrimitives": 109,
+     "normalPrimitives": 165,
+     "tangentPrimitives": 109,
+     "normalMappedMaterials": 10,
+     "ormMappedMaterials": 10
+    }
+   ],
+   "frames": 2881,
+   "geometry": {
+    "worldId": "cognisphere.v2.a8.tidal-arc",
+    "terrainId": "P-ML-01.physical-globe",
+    "cityId": "P-ML-01/A8/Tidebay",
+    "atmosphereId": "A8 continuous spherical atmosphere",
+    "beforeFlight": {
+     "children": 9
+    },
+    "sphereCenter": [
+     0,
+     -36000,
+     0
+    ],
+    "planetRadius": 36000,
+    "stateWrites": 0
+   },
+   "recordId": 1,
+   "recordKind": "descent",
+   "traceLength": 701,
+   "captureShots": 1,
+   "orbits": {
+    "autos": [
+     {
+      "kind": "descent",
+      "id": 1,
+      "start": 2001.3999999985099
+     }
+    ],
+    "pressed": 0,
+    "pointerMoves": 0,
+    "manualActions": 0
+   },
+   "viewport": {
+    "css": [
+     2560,
+     1600
+    ],
+    "internal": [
+     2560,
+     1600
+    ],
+    "near": 0.24367844018276427,
+    "far": 288000,
+    "fov": 46,
+    "canvasStable": true
+   }
+  },
+  "bay-noon": {
+   "ready": true,
+   "fault": null,
+   "world": {
+    "worldId": "cognisphere.v2.a8.tidal-arc",
+    "planetId": "P-ML-01",
+    "simulation": true,
+    "simulationOnly": true,
+    "workspacesOpened": 0,
+    "learningWrites": 0,
+    "rewards": 0,
+    "simulationEvidenceWrites": 0,
+    "worldRebuilds": 0,
+    "positionResets": 0,
+    "loopback": true
+   },
+   "plan": {
+    "radius": 36000,
+    "center": [
+     0,
+     -36000,
+     0
+    ],
+    "axis": "+X east, -Z north at datum, outgoing radial +Y"
+   },
+   "pose": {
+    "position": [
+     -115.20866351193284,
+     63.96226236036455,
+     365.6622798422216
+    ],
+    "target": [
+     -96.15475714329281,
+     60.748558665917734,
+     302.5542711534712
+    ],
+    "forward": [
+     0.2886955510400004,
+     -0.04869248021889113,
+     -0.956181949829552
+    ],
+    "up": [
+     0.01395165923877988,
+     0.9988138095151137,
+     -0.04665109994835155
+    ],
+    "right": [
+     0.9573192936602686,
+     0.00012764027191745306,
+     0.2890324440158326
+    ],
+    "radialUp": [
+     -0.003194384281925715,
+     0.9999434997604493,
+     0.010138697938285965
+    ],
+    "coordinate": [
+     -115,
+     66,
+     365
+    ],
+    "headingDeg": 16.800000000000022,
+    "pitchDeg": -3.4,
+    "altitude": 66,
+    "phase": "low-city",
+    "phaseLabel": "城市低空",
+    "planetId": "P-ML-01",
+    "mode": "manual",
+    "paused": true,
+    "routeId": "descent",
+    "routeSeconds": 21.8,
+    "routeComplete": true,
+    "elapsed": 22.10280000000035,
+    "speedMps": 0,
+    "speedMultiplier": 1,
+    "clearance": 66,
+    "biome": "deep-ocean",
+    "biomeLabel": "外海",
+    "groundHeight": 0,
+    "blockedBy": null,
+    "transitionSerial": 0
+   },
+   "environment": {
+    "version": 1,
+    "planetId": "P-ML-01",
+    "biomeId": "deep-ocean",
+    "phase": 0.5,
+    "hhmm": "12:00",
+    "daySec": 1200,
+    "elapsedSec": 1.954,
+    "speed": 1,
+    "effectiveRate": 0,
+    "paused": true,
+    "locked": false,
+    "sunDirection": [
+     6.123233995736766e-17,
+     0.955336489125606,
+     0.29552020666133955
+    ],
+    "solarElevation": 1.2707963267948965,
+    "daylight": 1,
+    "sunIntensity": 1,
+    "sunColor": [
+     1,
+     0.96,
+     0.88
+    ],
+    "weather": "clear",
+    "weatherOverride": "clear",
+    "cloudCover": 0.13,
+    "precipitation": 0,
+    "wetness": 0.03,
+    "haze": 0.12,
+    "wind": [
+     2.9944658726046276,
+     2.149632342556964
+    ],
+    "weatherT": 1.954,
+    "persistence": "saved",
+    "nightFraction": 0
+   },
+   "render": {
+    "kind": "webgpu",
+    "version": "187",
+    "adapter": {
+     "vendor": "nvidia",
+     "architecture": "blackwell",
+     "device": null,
+     "description": null,
+     "subgroupMinSize": 32,
+     "subgroupMaxSize": 32,
+     "isFallbackAdapter": false
+    },
+    "device": "GPUDevice",
+    "queue": "GPUQueue",
+    "context": "GPUCanvasContext",
+    "actualSize": [
+     2560,
+     1600
+    ],
+    "first": {
+     "calls": 78,
+     "commandBuffers": 78,
+     "swapTexture": {
+      "width": 2560,
+      "height": 1600,
+      "format": "bgra8unorm"
+     }
+    },
+    "frames": 2963,
+    "logDepth": true,
+    "errors": [],
+    "lost": false,
+    "draw": {
+     "renderCalls": 1174,
+     "triangles": 871801,
+     "lines": 0,
+     "points": 0,
+     "textureCount": 41,
+     "geometryCount": 726,
+     "programCount": 34,
+     "trackerGpuBytes": 234440362
+    }
+   },
+   "terrain": {
+    "rings": 394,
+    "segments": 192,
+    "landTriangles": 150528,
+    "oceanTriangles": 71304
+   },
+   "atmosphere": {
+    "altitude": 66,
+    "insideCloud": 0,
+    "cloudCover": 0.13,
+    "rain": 0,
+    "wetness": 0.03,
+    "windDriftMetres": [
+     1.907026331143137,
+     1.6764029122432287
+    ],
+    "cloudBanks": 155
+   },
+   "lighting": {
+    "sky": "#468dc5",
+    "horizon": "#adc3c7",
+    "sunIntensity": 2.39343,
+    "hemisphere": 1.5273,
+    "sunDirection": [
+     6.123233995736766e-17,
+     0.955336489125606,
+     0.29552020666133955
+    ],
+    "fogDensity": 0.00020314816567300716,
+    "skyVisibility": 1,
+    "shadowIntensity": 0.760944,
+    "reflectionIntensity": 0.8054,
+    "gradientVertices": 2967
+   },
+   "anchors": {
+    "podium": {
+     "local": [
+      0,
+      0,
+      0
+     ],
+     "world": [
+      0,
+      0,
+      0
+     ],
+     "ndc": [
+      0.017527,
+      -0.275981,
+      0.99937
+     ]
+    },
+    "westCape": {
+     "local": [
+      -655,
+      0,
+      805
+     ],
+     "world": [
+      -654.90928,
+      -14.957992,
+      804.888504
+     ],
+     "ndc": [
+      1.003301,
+      0.440103,
+      1.000427
+     ]
+    },
+    "eastHook": {
+     "local": [
+      555,
+      0,
+      595
+     ],
+     "world": [
+      554.952748,
+      -9.194747,
+      594.949343
+     ],
+     "ndc": [
+      -46.934681,
+      7.89518,
+      1.010975
+     ]
+    },
+    "tideIslet": {
+     "local": [
+      308,
+      7,
+      464
+     ],
+     "world": [
+      308.047602,
+      2.691471,
+      464.071711
+     ],
+     "ndc": [
+      20.544102,
+      -4.539424,
+      0.99216
+     ]
+    },
+    "forkSaddle": {
+     "local": [
+      -480,
+      308.034948,
+      -280
+     ],
+     "world": [
+      -484.087908,
+      303.709447,
+      -282.384613
+     ],
+     "ndc": [
+      -1.586705,
+      1.242788,
+      0.999515
+     ]
+    },
+    "eastTerrace": {
+     "local": [
+      225,
+      0,
+      -75
+     ],
+     "world": [
+      224.998372,
+      -0.781247,
+      -74.999457
+     ],
+     "ndc": [
+      0.55861,
+      -0.177405,
+      0.999535
+     ]
+    },
+    "foldleaf": {
+     "local": [
+      100,
+      0,
+      50
+     ],
+     "world": [
+      99.999839,
+      -0.173611,
+      49.99992
+     ],
+     "ndc": [
+      0.460388,
+      -0.297343,
+      0.999337
+     ]
+    },
+    "landmark": {
+     "local": [
+      0,
+      0,
+      0
+     ],
+     "world": [
+      0,
+      0,
+      0
+     ],
+     "ndc": [
+      0.017527,
+      -0.275981,
+      0.99937
+     ]
+    },
+    "matrix": {
+     "local": [
+      165,
+      0,
+      -75
+     ],
+     "world": [
+      164.999303,
+      -0.456249,
+      -74.999683
+     ],
+     "ndc": [
+      0.41043,
+      -0.185879,
+      0.999519
+     ]
+    },
+    "tidalWalk": {
+     "local": [
+      -80,
+      0,
+      195.256
+     ],
+     "world": [
+      -79.999542,
+      -0.6184,
+      195.254882
+     ],
+     "ndc": [
+      -0.129949,
+      -0.749371,
+      0.998618
+     ]
+    },
+    "research": {
+     "local": [
+      165,
+      0,
+      -75
+     ],
+     "world": [
+      164.999303,
+      -0.456249,
+      -74.999683
+     ],
+     "ndc": [
+      0.41043,
+      -0.185879,
+      0.999519
+     ]
+    },
+    "ring": {
+     "local": [
+      0,
+      0,
+      0
+     ],
+     "world": [
+      0,
+      0,
+      0
+     ],
+     "ndc": [
+      0.017527,
+      -0.275981,
+      0.99937
+     ]
+    }
+   },
+   "sources": [
+    {
+     "path": "/docs/v2r/evidence/A5/generic/runtime/matrix-marker.glb",
+     "sha256": "f28d6058346454f9ce572e6e4b6678e5d814edbab5d96381f5f6a7ae6ee1834a",
+     "bytes": 994952,
+     "meshCount": 47,
+     "primitiveCount": 47,
+     "triangles": 13124,
+     "materials": 5,
+     "embeddedImages": 0,
+     "uvPrimitives": 0,
+     "normalPrimitives": 47,
+     "tangentPrimitives": 0,
+     "normalMappedMaterials": 0,
+     "ormMappedMaterials": 0
+    },
+    {
+     "path": "/docs/v2r/evidence/A7/generic/foldleaf.glb",
+     "sha256": "466bae50ec1181317940c2b2c374915fc58d79766d772dd712eaa0bb9c64897c",
+     "bytes": 893888,
+     "meshCount": 17,
+     "primitiveCount": 71,
+     "triangles": 11742,
+     "materials": 14,
+     "embeddedImages": 0,
+     "uvPrimitives": 0,
+     "normalPrimitives": 71,
+     "tangentPrimitives": 0,
+     "normalMappedMaterials": 0,
+     "ormMappedMaterials": 0
+    },
+    {
+     "path": "/docs/v2r/evidence/A7/landmark/north-exchanger.glb",
+     "sha256": "e5e7a15687b260514a6d53451accdf0f7cfe824a636b8bba80d2a17faec0cc34",
+     "bytes": 75604,
+     "meshCount": 1,
+     "primitiveCount": 5,
+     "triangles": 1536,
+     "materials": 5,
+     "embeddedImages": 0,
+     "uvPrimitives": 0,
+     "normalPrimitives": 5,
+     "tangentPrimitives": 0,
+     "normalMappedMaterials": 0,
+     "ormMappedMaterials": 0
+    },
+    {
+     "path": "/docs/v2r/evidence/A7/celestial/tidal-walk.glb",
+     "sha256": "9c82df82a6659c825208ed8e7407831f8e7ffaca82533f2c382e6ab1785cd0e4",
+     "bytes": 317180,
+     "meshCount": 288,
+     "primitiveCount": 288,
+     "triangles": 3214,
+     "materials": 14,
+     "embeddedImages": 0,
+     "uvPrimitives": 0,
+     "normalPrimitives": 288,
+     "tangentPrimitives": 0,
+     "normalMappedMaterials": 0,
+     "ormMappedMaterials": 0
+    },
+    {
+     "path": "/docs/v2r/evidence/A7/research/research-center.glb",
+     "sha256": "a110153ae5599bbf2d78f81535cbfabef07b3231054ca67172e27964a9992d7b",
+     "bytes": 4490332,
+     "meshCount": 13,
+     "primitiveCount": 58,
+     "triangles": 82008,
+     "materials": 20,
+     "embeddedImages": 0,
+     "uvPrimitives": 0,
+     "normalPrimitives": 58,
+     "tangentPrimitives": 0,
+     "normalMappedMaterials": 0,
+     "ormMappedMaterials": 0
+    },
+    {
+     "path": "/docs/v2r/evidence/A5/generic/runtime/foldleaf-entry.glb",
+     "sha256": "eeb43663b474580341a59b642ce5759cd02bc3e2e87b754c566379de453982a6",
+     "bytes": 6717540,
+     "meshCount": 9,
+     "primitiveCount": 44,
+     "triangles": 35280,
+     "materials": 11,
+     "embeddedImages": 18,
+     "uvPrimitives": 44,
+     "normalPrimitives": 44,
+     "tangentPrimitives": 44,
+     "normalMappedMaterials": 6,
+     "ormMappedMaterials": 6
+    },
+    {
+     "path": "/docs/v2r/evidence/A7/research/research-center-far.glb",
+     "sha256": "ce42ae8a4a8d034aa04b1bd8ea900b70964805c1f982e27b4c70da4e0e6f5863",
+     "bytes": 241068,
+     "meshCount": 14,
+     "primitiveCount": 41,
+     "triangles": 4144,
+     "materials": 15,
+     "embeddedImages": 0,
+     "uvPrimitives": 0,
+     "normalPrimitives": 41,
+     "tangentPrimitives": 0,
+     "normalMappedMaterials": 0,
+     "ormMappedMaterials": 0
+    },
+    {
+     "path": "/docs/v2r/evidence/A7/generic/foldleaf-far.glb",
+     "sha256": "5ece952af3e20ddbfc3fc4b80dc68fdf6f62ae650905eb26f696a972ec962573",
+     "bytes": 563616,
+     "meshCount": 17,
+     "primitiveCount": 64,
+     "triangles": 7198,
+     "materials": 14,
+     "embeddedImages": 0,
+     "uvPrimitives": 0,
+     "normalPrimitives": 64,
+     "tangentPrimitives": 0,
+     "normalMappedMaterials": 0,
+     "ormMappedMaterials": 0
+    },
+    {
+     "path": "/docs/v2r/evidence/A7/celestial/tidal-walk-far.glb",
+     "sha256": "18d341180161f949afe666146475571d573cd3329e1aef2492ff58bab7959665",
+     "bytes": 193824,
+     "meshCount": 151,
+     "primitiveCount": 151,
+     "triangles": 2102,
+     "materials": 13,
+     "embeddedImages": 0,
+     "uvPrimitives": 0,
+     "normalPrimitives": 151,
+     "tangentPrimitives": 0,
+     "normalMappedMaterials": 0,
+     "ormMappedMaterials": 0
+    },
+    {
+     "path": "/docs/v2r/evidence/A7/landmark/meridian-court.glb",
+     "sha256": "7799e8c8c430c7f362dd674f333f681bec947cf9b1d57ee611d73f61391483a1",
+     "bytes": 11107456,
+     "meshCount": 62,
+     "primitiveCount": 165,
+     "triangles": 158532,
+     "materials": 27,
+     "embeddedImages": 27,
+     "uvPrimitives": 109,
+     "normalPrimitives": 165,
+     "tangentPrimitives": 109,
+     "normalMappedMaterials": 10,
+     "ormMappedMaterials": 10
+    }
+   ],
+   "frames": 2960,
+   "geometry": {
+    "worldId": "cognisphere.v2.a8.tidal-arc",
+    "terrainId": "P-ML-01.physical-globe",
+    "cityId": "P-ML-01/A8/Tidebay",
+    "atmosphereId": "A8 continuous spherical atmosphere",
+    "beforeFlight": {
+     "children": 9
+    },
+    "sphereCenter": [
+     0,
+     -36000,
+     0
+    ],
+    "planetRadius": 36000,
+    "stateWrites": 0
+   },
+   "recordId": 1,
+   "recordKind": "descent",
+   "traceLength": 725,
+   "captureShots": 2,
+   "orbits": {
+    "autos": [
+     {
+      "kind": "descent",
+      "id": 1,
+      "start": 2001.3999999985099
+     }
+    ],
+    "pressed": 0,
+    "pointerMoves": 0,
+    "manualActions": 0
+   },
+   "viewport": {
+    "css": [
+     2560,
+     1600
+    ],
+    "internal": [
+     2560,
+     1600
+    ],
+    "near": 0.24367844018276427,
+    "far": 288000,
+    "fov": 46,
+    "canvasStable": true
+   }
+  },
+  "bay-dusk": {
+   "ready": true,
+   "fault": null,
+   "world": {
+    "worldId": "cognisphere.v2.a8.tidal-arc",
+    "planetId": "P-ML-01",
+    "simulation": true,
+    "simulationOnly": true,
+    "workspacesOpened": 0,
+    "learningWrites": 0,
+    "rewards": 0,
+    "simulationEvidenceWrites": 0,
+    "worldRebuilds": 0,
+    "positionResets": 0,
+    "loopback": true
+   },
+   "plan": {
+    "radius": 36000,
+    "center": [
+     0,
+     -36000,
+     0
+    ],
+    "axis": "+X east, -Z north at datum, outgoing radial +Y"
+   },
+   "pose": {
+    "position": [
+     -115.20866351193284,
+     63.96226236036455,
+     365.6622798422216
+    ],
+    "target": [
+     -96.15475714329281,
+     60.748558665917734,
+     302.5542711534712
+    ],
+    "forward": [
+     0.2886955510400004,
+     -0.04869248021889113,
+     -0.956181949829552
+    ],
+    "up": [
+     0.01395165923877988,
+     0.9988138095151137,
+     -0.04665109994835155
+    ],
+    "right": [
+     0.9573192936602686,
+     0.00012764027191745306,
+     0.2890324440158326
+    ],
+    "radialUp": [
+     -0.003194384281925715,
+     0.9999434997604493,
+     0.010138697938285965
+    ],
+    "coordinate": [
+     -115,
+     66,
+     365
+    ],
+    "headingDeg": 16.800000000000022,
+    "pitchDeg": -3.4,
+    "altitude": 66,
+    "phase": "low-city",
+    "phaseLabel": "城市低空",
+    "planetId": "P-ML-01",
+    "mode": "manual",
+    "paused": true,
+    "routeId": "descent",
+    "routeSeconds": 21.8,
+    "routeComplete": true,
+    "elapsed": 22.10280000000035,
+    "speedMps": 0,
+    "speedMultiplier": 1,
+    "clearance": 66,
+    "biome": "deep-ocean",
+    "biomeLabel": "外海",
+    "groundHeight": 0,
+    "blockedBy": null,
+    "transitionSerial": 0
+   },
+   "environment": {
+    "version": 1,
+    "planetId": "P-ML-01",
+    "biomeId": "deep-ocean",
+    "phase": 0.733,
+    "hhmm": "17:35",
+    "daySec": 1200,
+    "elapsedSec": 1.954,
+    "speed": 1,
+    "effectiveRate": 0,
+    "paused": true,
+    "locked": false,
+    "sunDirection": [
+     -0.9943007903969989,
+     0.10184952582695528,
+     0.031505750343828805
+    ],
+    "solarElevation": 0.10202643929661949,
+    "daylight": 0.7145744398599221,
+    "sunIntensity": 0.5138698620127455,
+    "sunColor": [
+     1,
+     0.5832221588109058,
+     0.35426347741056624
+    ],
+    "weather": "clear",
+    "weatherOverride": "clear",
+    "cloudCover": 0.13,
+    "precipitation": 0,
+    "wetness": 0.03,
+    "haze": 0.12,
+    "wind": [
+     2.9944658726046276,
+     2.149632342556964
+    ],
+    "weatherT": 1.954,
+    "persistence": "saved",
+    "nightFraction": 0.2854255601400779
+   },
+   "render": {
+    "kind": "webgpu",
+    "version": "187",
+    "adapter": {
+     "vendor": "nvidia",
+     "architecture": "blackwell",
+     "device": null,
+     "description": null,
+     "subgroupMinSize": 32,
+     "subgroupMaxSize": 32,
+     "isFallbackAdapter": false
+    },
+    "device": "GPUDevice",
+    "queue": "GPUQueue",
+    "context": "GPUCanvasContext",
+    "actualSize": [
+     2560,
+     1600
+    ],
+    "first": {
+     "calls": 78,
+     "commandBuffers": 78,
+     "swapTexture": {
+      "width": 2560,
+      "height": 1600,
+      "format": "bgra8unorm"
+     }
+    },
+    "frames": 3041,
+    "logDepth": true,
+    "errors": [],
+    "lost": false,
+    "draw": {
+     "renderCalls": 1175,
+     "triangles": 871801,
+     "lines": 0,
+     "points": 710,
+     "textureCount": 41,
+     "geometryCount": 726,
+     "programCount": 34,
+     "trackerGpuBytes": 234440362
+    }
+   },
+   "terrain": {
+    "rings": 394,
+    "segments": 192,
+    "landTriangles": 150528,
+    "oceanTriangles": 71304
+   },
+   "atmosphere": {
+    "altitude": 66,
+    "insideCloud": 0,
+    "cloudCover": 0.13,
+    "rain": 0,
+    "wetness": 0.03,
+    "windDriftMetres": [
+     1.907026331143137,
+     1.6764029122432287
+    ],
+    "cloudBanks": 155
+   },
+   "lighting": {
+    "sky": "#6285b3",
+    "horizon": "#c2a49d",
+    "sunIntensity": 0.393394828822698,
+    "hemisphere": 1.227032310732638,
+    "sunDirection": [
+     -0.9943007903969989,
+     0.10184952582695528,
+     0.031505750343828805
+    ],
+    "fogDensity": 0.00020314816567300716,
+    "skyVisibility": 1,
+    "shadowIntensity": 0.320652860204398,
+    "reflectionIntensity": 0.6569787087271595,
+    "gradientVertices": 2967
+   },
+   "anchors": {
+    "podium": {
+     "local": [
+      0,
+      0,
+      0
+     ],
+     "world": [
+      0,
+      0,
+      0
+     ],
+     "ndc": [
+      0.017527,
+      -0.275981,
+      0.99937
+     ]
+    },
+    "westCape": {
+     "local": [
+      -655,
+      0,
+      805
+     ],
+     "world": [
+      -654.90928,
+      -14.957992,
+      804.888504
+     ],
+     "ndc": [
+      1.003301,
+      0.440103,
+      1.000427
+     ]
+    },
+    "eastHook": {
+     "local": [
+      555,
+      0,
+      595
+     ],
+     "world": [
+      554.952748,
+      -9.194747,
+      594.949343
+     ],
+     "ndc": [
+      -46.934681,
+      7.89518,
+      1.010975
+     ]
+    },
+    "tideIslet": {
+     "local": [
+      308,
+      7,
+      464
+     ],
+     "world": [
+      308.047602,
+      2.691471,
+      464.071711
+     ],
+     "ndc": [
+      20.544102,
+      -4.539424,
+      0.99216
+     ]
+    },
+    "forkSaddle": {
+     "local": [
+      -480,
+      308.034948,
+      -280
+     ],
+     "world": [
+      -484.087908,
+      303.709447,
+      -282.384613
+     ],
+     "ndc": [
+      -1.586705,
+      1.242788,
+      0.999515
+     ]
+    },
+    "eastTerrace": {
+     "local": [
+      225,
+      0,
+      -75
+     ],
+     "world": [
+      224.998372,
+      -0.781247,
+      -74.999457
+     ],
+     "ndc": [
+      0.55861,
+      -0.177405,
+      0.999535
+     ]
+    },
+    "foldleaf": {
+     "local": [
+      100,
+      0,
+      50
+     ],
+     "world": [
+      99.999839,
+      -0.173611,
+      49.99992
+     ],
+     "ndc": [
+      0.460388,
+      -0.297343,
+      0.999337
+     ]
+    },
+    "landmark": {
+     "local": [
+      0,
+      0,
+      0
+     ],
+     "world": [
+      0,
+      0,
+      0
+     ],
+     "ndc": [
+      0.017527,
+      -0.275981,
+      0.99937
+     ]
+    },
+    "matrix": {
+     "local": [
+      165,
+      0,
+      -75
+     ],
+     "world": [
+      164.999303,
+      -0.456249,
+      -74.999683
+     ],
+     "ndc": [
+      0.41043,
+      -0.185879,
+      0.999519
+     ]
+    },
+    "tidalWalk": {
+     "local": [
+      -80,
+      0,
+      195.256
+     ],
+     "world": [
+      -79.999542,
+      -0.6184,
+      195.254882
+     ],
+     "ndc": [
+      -0.129949,
+      -0.749371,
+      0.998618
+     ]
+    },
+    "research": {
+     "local": [
+      165,
+      0,
+      -75
+     ],
+     "world": [
+      164.999303,
+      -0.456249,
+      -74.999683
+     ],
+     "ndc": [
+      0.41043,
+      -0.185879,
+      0.999519
+     ]
+    },
+    "ring": {
+     "local": [
+      0,
+      0,
+      0
+     ],
+     "world": [
+      0,
+      0,
+      0
+     ],
+     "ndc": [
+      0.017527,
+      -0.275981,
+      0.99937
+     ]
+    }
+   },
+   "sources": [
+    {
+     "path": "/docs/v2r/evidence/A5/generic/runtime/matrix-marker.glb",
+     "sha256": "f28d6058346454f9ce572e6e4b6678e5d814edbab5d96381f5f6a7ae6ee1834a",
+     "bytes": 994952,
+     "meshCount": 47,
+     "primitiveCount": 47,
+     "triangles": 13124,
+     "materials": 5,
+     "embeddedImages": 0,
+     "uvPrimitives": 0,
+     "normalPrimitives": 47,
+     "tangentPrimitives": 0,
+     "normalMappedMaterials": 0,
+     "ormMappedMaterials": 0
+    },
+    {
+     "path": "/docs/v2r/evidence/A7/generic/foldleaf.glb",
+     "sha256": "466bae50ec1181317940c2b2c374915fc58d79766d772dd712eaa0bb9c64897c",
+     "bytes": 893888,
+     "meshCount": 17,
+     "primitiveCount": 71,
+     "triangles": 11742,
+     "materials": 14,
+     "embeddedImages": 0,
+     "uvPrimitives": 0,
+     "normalPrimitives": 71,
+     "tangentPrimitives": 0,
+     "normalMappedMaterials": 0,
+     "ormMappedMaterials": 0
+    },
+    {
+     "path": "/docs/v2r/evidence/A7/landmark/north-exchanger.glb",
+     "sha256": "e5e7a15687b260514a6d53451accdf0f7cfe824a636b8bba80d2a17faec0cc34",
+     "bytes": 75604,
+     "meshCount": 1,
+     "primitiveCount": 5,
+     "triangles": 1536,
+     "materials": 5,
+     "embeddedImages": 0,
+     "uvPrimitives": 0,
+     "normalPrimitives": 5,
+     "tangentPrimitives": 0,
+     "normalMappedMaterials": 0,
+     "ormMappedMaterials": 0
+    },
+    {
+     "path": "/docs/v2r/evidence/A7/celestial/tidal-walk.glb",
+     "sha256": "9c82df82a6659c825208ed8e7407831f8e7ffaca82533f2c382e6ab1785cd0e4",
+     "bytes": 317180,
+     "meshCount": 288,
+     "primitiveCount": 288,
+     "triangles": 3214,
+     "materials": 14,
+     "embeddedImages": 0,
+     "uvPrimitives": 0,
+     "normalPrimitives": 288,
+     "tangentPrimitives": 0,
+     "normalMappedMaterials": 0,
+     "ormMappedMaterials": 0
+    },
+    {
+     "path": "/docs/v2r/evidence/A7/research/research-center.glb",
+     "sha256": "a110153ae5599bbf2d78f81535cbfabef07b3231054ca67172e27964a9992d7b",
+     "bytes": 4490332,
+     "meshCount": 13,
+     "primitiveCount": 58,
+     "triangles": 82008,
+     "materials": 20,
+     "embeddedImages": 0,
+     "uvPrimitives": 0,
+     "normalPrimitives": 58,
+     "tangentPrimitives": 0,
+     "normalMappedMaterials": 0,
+     "ormMappedMaterials": 0
+    },
+    {
+     "path": "/docs/v2r/evidence/A5/generic/runtime/foldleaf-entry.glb",
+     "sha256": "eeb43663b474580341a59b642ce5759cd02bc3e2e87b754c566379de453982a6",
+     "bytes": 6717540,
+     "meshCount": 9,
+     "primitiveCount": 44,
+     "triangles": 35280,
+     "materials": 11,
+     "embeddedImages": 18,
+     "uvPrimitives": 44,
+     "normalPrimitives": 44,
+     "tangentPrimitives": 44,
+     "normalMappedMaterials": 6,
+     "ormMappedMaterials": 6
+    },
+    {
+     "path": "/docs/v2r/evidence/A7/research/research-center-far.glb",
+     "sha256": "ce42ae8a4a8d034aa04b1bd8ea900b70964805c1f982e27b4c70da4e0e6f5863",
+     "bytes": 241068,
+     "meshCount": 14,
+     "primitiveCount": 41,
+     "triangles": 4144,
+     "materials": 15,
+     "embeddedImages": 0,
+     "uvPrimitives": 0,
+     "normalPrimitives": 41,
+     "tangentPrimitives": 0,
+     "normalMappedMaterials": 0,
+     "ormMappedMaterials": 0
+    },
+    {
+     "path": "/docs/v2r/evidence/A7/generic/foldleaf-far.glb",
+     "sha256": "5ece952af3e20ddbfc3fc4b80dc68fdf6f62ae650905eb26f696a972ec962573",
+     "bytes": 563616,
+     "meshCount": 17,
+     "primitiveCount": 64,
+     "triangles": 7198,
+     "materials": 14,
+     "embeddedImages": 0,
+     "uvPrimitives": 0,
+     "normalPrimitives": 64,
+     "tangentPrimitives": 0,
+     "normalMappedMaterials": 0,
+     "ormMappedMaterials": 0
+    },
+    {
+     "path": "/docs/v2r/evidence/A7/celestial/tidal-walk-far.glb",
+     "sha256": "18d341180161f949afe666146475571d573cd3329e1aef2492ff58bab7959665",
+     "bytes": 193824,
+     "meshCount": 151,
+     "primitiveCount": 151,
+     "triangles": 2102,
+     "materials": 13,
+     "embeddedImages": 0,
+     "uvPrimitives": 0,
+     "normalPrimitives": 151,
+     "tangentPrimitives": 0,
+     "normalMappedMaterials": 0,
+     "ormMappedMaterials": 0
+    },
+    {
+     "path": "/docs/v2r/evidence/A7/landmark/meridian-court.glb",
+     "sha256": "7799e8c8c430c7f362dd674f333f681bec947cf9b1d57ee611d73f61391483a1",
+     "bytes": 11107456,
+     "meshCount": 62,
+     "primitiveCount": 165,
+     "triangles": 158532,
+     "materials": 27,
+     "embeddedImages": 27,
+     "uvPrimitives": 109,
+     "normalPrimitives": 165,
+     "tangentPrimitives": 109,
+     "normalMappedMaterials": 10,
+     "ormMappedMaterials": 10
+    }
+   ],
+   "frames": 3037,
+   "geometry": {
+    "worldId": "cognisphere.v2.a8.tidal-arc",
+    "terrainId": "P-ML-01.physical-globe",
+    "cityId": "P-ML-01/A8/Tidebay",
+    "atmosphereId": "A8 continuous spherical atmosphere",
+    "beforeFlight": {
+     "children": 9
+    },
+    "sphereCenter": [
+     0,
+     -36000,
+     0
+    ],
+    "planetRadius": 36000,
+    "stateWrites": 0
+   },
+   "recordId": 1,
+   "recordKind": "descent",
+   "traceLength": 748,
+   "captureShots": 3,
+   "orbits": {
+    "autos": [
+     {
+      "kind": "descent",
+      "id": 1,
+      "start": 2001.3999999985099
+     }
+    ],
+    "pressed": 0,
+    "pointerMoves": 0,
+    "manualActions": 0
+   },
+   "viewport": {
+    "css": [
+     2560,
+     1600
+    ],
+    "internal": [
+     2560,
+     1600
+    ],
+    "near": 0.24367844018276427,
+    "far": 288000,
+    "fov": 46,
+    "canvasStable": true
+   }
+  },
+  "bay-night": {
+   "ready": true,
+   "fault": null,
+   "world": {
+    "worldId": "cognisphere.v2.a8.tidal-arc",
+    "planetId": "P-ML-01",
+    "simulation": true,
+    "simulationOnly": true,
+    "workspacesOpened": 0,
+    "learningWrites": 0,
+    "rewards": 0,
+    "simulationEvidenceWrites": 0,
+    "worldRebuilds": 0,
+    "positionResets": 0,
+    "loopback": true
+   },
+   "plan": {
+    "radius": 36000,
+    "center": [
+     0,
+     -36000,
+     0
+    ],
+    "axis": "+X east, -Z north at datum, outgoing radial +Y"
+   },
+   "pose": {
+    "position": [
+     -115.20866351193284,
+     63.96226236036455,
+     365.6622798422216
+    ],
+    "target": [
+     -96.15475714329281,
+     60.748558665917734,
+     302.5542711534712
+    ],
+    "forward": [
+     0.2886955510400004,
+     -0.04869248021889113,
+     -0.956181949829552
+    ],
+    "up": [
+     0.01395165923877988,
+     0.9988138095151137,
+     -0.04665109994835155
+    ],
+    "right": [
+     0.9573192936602686,
+     0.00012764027191745306,
+     0.2890324440158326
+    ],
+    "radialUp": [
+     -0.003194384281925715,
+     0.9999434997604493,
+     0.010138697938285965
+    ],
+    "coordinate": [
+     -115,
+     66,
+     365
+    ],
+    "headingDeg": 16.800000000000022,
+    "pitchDeg": -3.4,
+    "altitude": 66,
+    "phase": "low-city",
+    "phaseLabel": "城市低空",
+    "planetId": "P-ML-01",
+    "mode": "manual",
+    "paused": true,
+    "routeId": "descent",
+    "routeSeconds": 21.8,
+    "routeComplete": true,
+    "elapsed": 22.10280000000035,
+    "speedMps": 0,
+    "speedMultiplier": 1,
+    "clearance": 66,
+    "biome": "deep-ocean",
+    "biomeLabel": "外海",
+    "groundHeight": 0,
+    "blockedBy": null,
+    "transitionSerial": 0
+   },
+   "environment": {
+    "version": 1,
+    "planetId": "P-ML-01",
+    "biomeId": "deep-ocean",
+    "phase": 0.95,
+    "hhmm": "22:48",
+    "daySec": 1200,
+    "elapsedSec": 1.954,
+    "speed": 1,
+    "effectiveRate": 0,
+    "paused": true,
+    "locked": false,
+    "sunDirection": [
+     -0.30901699437494756,
+     -0.9085789932374416,
+     -0.28105641824215744
+    ],
+    "solarElevation": -1.139869502253456,
+    "daylight": 0,
+    "sunIntensity": 0,
+    "sunColor": [
+     1,
+     0.53,
+     0.28
+    ],
+    "weather": "clear",
+    "weatherOverride": "clear",
+    "cloudCover": 0.13,
+    "precipitation": 0,
+    "wetness": 0.03,
+    "haze": 0.12,
+    "wind": [
+     2.9944658726046276,
+     2.149632342556964
+    ],
+    "weatherT": 1.954,
+    "persistence": "saved",
+    "nightFraction": 1
+   },
+   "render": {
+    "kind": "webgpu",
+    "version": "187",
+    "adapter": {
+     "vendor": "nvidia",
+     "architecture": "blackwell",
+     "device": null,
+     "description": null,
+     "subgroupMinSize": 32,
+     "subgroupMaxSize": 32,
+     "isFallbackAdapter": false
+    },
+    "device": "GPUDevice",
+    "queue": "GPUQueue",
+    "context": "GPUCanvasContext",
+    "actualSize": [
+     2560,
+     1600
+    ],
+    "first": {
+     "calls": 78,
+     "commandBuffers": 78,
+     "swapTexture": {
+      "width": 2560,
+      "height": 1600,
+      "format": "bgra8unorm"
+     }
+    },
+    "frames": 3121,
+    "logDepth": true,
+    "errors": [],
+    "lost": false,
+    "draw": {
+     "renderCalls": 1175,
+     "triangles": 871801,
+     "lines": 0,
+     "points": 710,
+     "textureCount": 41,
+     "geometryCount": 726,
+     "programCount": 34,
+     "trackerGpuBytes": 234440362
+    }
+   },
+   "terrain": {
+    "rings": 394,
+    "segments": 192,
+    "landTriangles": 150528,
+    "oceanTriangles": 71304
+   },
+   "atmosphere": {
+    "altitude": 66,
+    "insideCloud": 0,
+    "cloudCover": 0.13,
+    "rain": 0,
+    "wetness": 0.03,
+    "windDriftMetres": [
+     1.907026331143137,
+     1.6764029122432287
+    ],
+    "cloudBanks": 155
+   },
+   "lighting": {
+    "sky": "#192130",
+    "horizon": "#16283f",
+    "sunIntensity": 0.01083,
+    "hemisphere": 0.4753,
+    "sunDirection": [
+     -0.30901699437494756,
+     -0.9085789932374416,
+     -0.28105641824215744
+    ],
+    "fogDensity": 0.00020314816567300716,
+    "skyVisibility": 1,
+    "shadowIntensity": 0,
+    "reflectionIntensity": 0.28540000000000004,
+    "gradientVertices": 2967
+   },
+   "anchors": {
+    "podium": {
+     "local": [
+      0,
+      0,
+      0
+     ],
+     "world": [
+      0,
+      0,
+      0
+     ],
+     "ndc": [
+      0.017527,
+      -0.275981,
+      0.99937
+     ]
+    },
+    "westCape": {
+     "local": [
+      -655,
+      0,
+      805
+     ],
+     "world": [
+      -654.90928,
+      -14.957992,
+      804.888504
+     ],
+     "ndc": [
+      1.003301,
+      0.440103,
+      1.000427
+     ]
+    },
+    "eastHook": {
+     "local": [
+      555,
+      0,
+      595
+     ],
+     "world": [
+      554.952748,
+      -9.194747,
+      594.949343
+     ],
+     "ndc": [
+      -46.934681,
+      7.89518,
+      1.010975
+     ]
+    },
+    "tideIslet": {
+     "local": [
+      308,
+      7,
+      464
+     ],
+     "world": [
+      308.047602,
+      2.691471,
+      464.071711
+     ],
+     "ndc": [
+      20.544102,
+      -4.539424,
+      0.99216
+     ]
+    },
+    "forkSaddle": {
+     "local": [
+      -480,
+      308.034948,
+      -280
+     ],
+     "world": [
+      -484.087908,
+      303.709447,
+      -282.384613
+     ],
+     "ndc": [
+      -1.586705,
+      1.242788,
+      0.999515
+     ]
+    },
+    "eastTerrace": {
+     "local": [
+      225,
+      0,
+      -75
+     ],
+     "world": [
+      224.998372,
+      -0.781247,
+      -74.999457
+     ],
+     "ndc": [
+      0.55861,
+      -0.177405,
+      0.999535
+     ]
+    },
+    "foldleaf": {
+     "local": [
+      100,
+      0,
+      50
+     ],
+     "world": [
+      99.999839,
+      -0.173611,
+      49.99992
+     ],
+     "ndc": [
+      0.460388,
+      -0.297343,
+      0.999337
+     ]
+    },
+    "landmark": {
+     "local": [
+      0,
+      0,
+      0
+     ],
+     "world": [
+      0,
+      0,
+      0
+     ],
+     "ndc": [
+      0.017527,
+      -0.275981,
+      0.99937
+     ]
+    },
+    "matrix": {
+     "local": [
+      165,
+      0,
+      -75
+     ],
+     "world": [
+      164.999303,
+      -0.456249,
+      -74.999683
+     ],
+     "ndc": [
+      0.41043,
+      -0.185879,
+      0.999519
+     ]
+    },
+    "tidalWalk": {
+     "local": [
+      -80,
+      0,
+      195.256
+     ],
+     "world": [
+      -79.999542,
+      -0.6184,
+      195.254882
+     ],
+     "ndc": [
+      -0.129949,
+      -0.749371,
+      0.998618
+     ]
+    },
+    "research": {
+     "local": [
+      165,
+      0,
+      -75
+     ],
+     "world": [
+      164.999303,
+      -0.456249,
+      -74.999683
+     ],
+     "ndc": [
+      0.41043,
+      -0.185879,
+      0.999519
+     ]
+    },
+    "ring": {
+     "local": [
+      0,
+      0,
+      0
+     ],
+     "world": [
+      0,
+      0,
+      0
+     ],
+     "ndc": [
+      0.017527,
+      -0.275981,
+      0.99937
+     ]
+    }
+   },
+   "sources": [
+    {
+     "path": "/docs/v2r/evidence/A5/generic/runtime/matrix-marker.glb",
+     "sha256": "f28d6058346454f9ce572e6e4b6678e5d814edbab5d96381f5f6a7ae6ee1834a",
+     "bytes": 994952,
+     "meshCount": 47,
+     "primitiveCount": 47,
+     "triangles": 13124,
+     "materials": 5,
+     "embeddedImages": 0,
+     "uvPrimitives": 0,
+     "normalPrimitives": 47,
+     "tangentPrimitives": 0,
+     "normalMappedMaterials": 0,
+     "ormMappedMaterials": 0
+    },
+    {
+     "path": "/docs/v2r/evidence/A7/generic/foldleaf.glb",
+     "sha256": "466bae50ec1181317940c2b2c374915fc58d79766d772dd712eaa0bb9c64897c",
+     "bytes": 893888,
+     "meshCount": 17,
+     "primitiveCount": 71,
+     "triangles": 11742,
+     "materials": 14,
+     "embeddedImages": 0,
+     "uvPrimitives": 0,
+     "normalPrimitives": 71,
+     "tangentPrimitives": 0,
+     "normalMappedMaterials": 0,
+     "ormMappedMaterials": 0
+    },
+    {
+     "path": "/docs/v2r/evidence/A7/landmark/north-exchanger.glb",
+     "sha256": "e5e7a15687b260514a6d53451accdf0f7cfe824a636b8bba80d2a17faec0cc34",
+     "bytes": 75604,
+     "meshCount": 1,
+     "primitiveCount": 5,
+     "triangles": 1536,
+     "materials": 5,
+     "embeddedImages": 0,
+     "uvPrimitives": 0,
+     "normalPrimitives": 5,
+     "tangentPrimitives": 0,
+     "normalMappedMaterials": 0,
+     "ormMappedMaterials": 0
+    },
+    {
+     "path": "/docs/v2r/evidence/A7/celestial/tidal-walk.glb",
+     "sha256": "9c82df82a6659c825208ed8e7407831f8e7ffaca82533f2c382e6ab1785cd0e4",
+     "bytes": 317180,
+     "meshCount": 288,
+     "primitiveCount": 288,
+     "triangles": 3214,
+     "materials": 14,
+     "embeddedImages": 0,
+     "uvPrimitives": 0,
+     "normalPrimitives": 288,
+     "tangentPrimitives": 0,
+     "normalMappedMaterials": 0,
+     "ormMappedMaterials": 0
+    },
+    {
+     "path": "/docs/v2r/evidence/A7/research/research-center.glb",
+     "sha256": "a110153ae5599bbf2d78f81535cbfabef07b3231054ca67172e27964a9992d7b",
+     "bytes": 4490332,
+     "meshCount": 13,
+     "primitiveCount": 58,
+     "triangles": 82008,
+     "materials": 20,
+     "embeddedImages": 0,
+     "uvPrimitives": 0,
+     "normalPrimitives": 58,
+     "tangentPrimitives": 0,
+     "normalMappedMaterials": 0,
+     "ormMappedMaterials": 0
+    },
+    {
+     "path": "/docs/v2r/evidence/A5/generic/runtime/foldleaf-entry.glb",
+     "sha256": "eeb43663b474580341a59b642ce5759cd02bc3e2e87b754c566379de453982a6",
+     "bytes": 6717540,
+     "meshCount": 9,
+     "primitiveCount": 44,
+     "triangles": 35280,
+     "materials": 11,
+     "embeddedImages": 18,
+     "uvPrimitives": 44,
+     "normalPrimitives": 44,
+     "tangentPrimitives": 44,
+     "normalMappedMaterials": 6,
+     "ormMappedMaterials": 6
+    },
+    {
+     "path": "/docs/v2r/evidence/A7/research/research-center-far.glb",
+     "sha256": "ce42ae8a4a8d034aa04b1bd8ea900b70964805c1f982e27b4c70da4e0e6f5863",
+     "bytes": 241068,
+     "meshCount": 14,
+     "primitiveCount": 41,
+     "triangles": 4144,
+     "materials": 15,
+     "embeddedImages": 0,
+     "uvPrimitives": 0,
+     "normalPrimitives": 41,
+     "tangentPrimitives": 0,
+     "normalMappedMaterials": 0,
+     "ormMappedMaterials": 0
+    },
+    {
+     "path": "/docs/v2r/evidence/A7/generic/foldleaf-far.glb",
+     "sha256": "5ece952af3e20ddbfc3fc4b80dc68fdf6f62ae650905eb26f696a972ec962573",
+     "bytes": 563616,
+     "meshCount": 17,
+     "primitiveCount": 64,
+     "triangles": 7198,
+     "materials": 14,
+     "embeddedImages": 0,
+     "uvPrimitives": 0,
+     "normalPrimitives": 64,
+     "tangentPrimitives": 0,
+     "normalMappedMaterials": 0,
+     "ormMappedMaterials": 0
+    },
+    {
+     "path": "/docs/v2r/evidence/A7/celestial/tidal-walk-far.glb",
+     "sha256": "18d341180161f949afe666146475571d573cd3329e1aef2492ff58bab7959665",
+     "bytes": 193824,
+     "meshCount": 151,
+     "primitiveCount": 151,
+     "triangles": 2102,
+     "materials": 13,
+     "embeddedImages": 0,
+     "uvPrimitives": 0,
+     "normalPrimitives": 151,
+     "tangentPrimitives": 0,
+     "normalMappedMaterials": 0,
+     "ormMappedMaterials": 0
+    },
+    {
+     "path": "/docs/v2r/evidence/A7/landmark/meridian-court.glb",
+     "sha256": "7799e8c8c430c7f362dd674f333f681bec947cf9b1d57ee611d73f61391483a1",
+     "bytes": 11107456,
+     "meshCount": 62,
+     "primitiveCount": 165,
+     "triangles": 158532,
+     "materials": 27,
+     "embeddedImages": 27,
+     "uvPrimitives": 109,
+     "normalPrimitives": 165,
+     "tangentPrimitives": 109,
+     "normalMappedMaterials": 10,
+     "ormMappedMaterials": 10
+    }
+   ],
+   "frames": 3116,
+   "geometry": {
+    "worldId": "cognisphere.v2.a8.tidal-arc",
+    "terrainId": "P-ML-01.physical-globe",
+    "cityId": "P-ML-01/A8/Tidebay",
+    "atmosphereId": "A8 continuous spherical atmosphere",
+    "beforeFlight": {
+     "children": 9
+    },
+    "sphereCenter": [
+     0,
+     -36000,
+     0
+    ],
+    "planetRadius": 36000,
+    "stateWrites": 0
+   },
+   "recordId": 1,
+   "recordKind": "descent",
+   "traceLength": 768,
+   "captureShots": 4,
+   "orbits": {
+    "autos": [
+     {
+      "kind": "descent",
+      "id": 1,
+      "start": 2001.3999999985099
+     }
+    ],
+    "pressed": 0,
+    "pointerMoves": 0,
+    "manualActions": 0
+   },
+   "viewport": {
+    "css": [
+     2560,
+     1600
+    ],
+    "internal": [
+     2560,
+     1600
+    ],
+    "near": 0.24367844018276427,
+    "far": 288000,
+    "fov": 46,
+    "canvasStable": true
+   }
+  },
+  "bay-after-rain": {
+   "ready": true,
+   "fault": null,
+   "world": {
+    "worldId": "cognisphere.v2.a8.tidal-arc",
+    "planetId": "P-ML-01",
+    "simulation": true,
+    "simulationOnly": true,
+    "workspacesOpened": 0,
+    "learningWrites": 0,
+    "rewards": 0,
+    "simulationEvidenceWrites": 0,
+    "worldRebuilds": 0,
+    "positionResets": 0,
+    "loopback": true
+   },
+   "plan": {
+    "radius": 36000,
+    "center": [
+     0,
+     -36000,
+     0
+    ],
+    "axis": "+X east, -Z north at datum, outgoing radial +Y"
+   },
+   "pose": {
+    "position": [
+     -115.20866351193284,
+     63.96226236036455,
+     365.6622798422216
+    ],
+    "target": [
+     -96.15475714329281,
+     60.748558665917734,
+     302.5542711534712
+    ],
+    "forward": [
+     0.2886955510400004,
+     -0.04869248021889113,
+     -0.956181949829552
+    ],
+    "up": [
+     0.01395165923877988,
+     0.9988138095151137,
+     -0.04665109994835155
+    ],
+    "right": [
+     0.9573192936602686,
+     0.00012764027191745306,
+     0.2890324440158326
+    ],
+    "radialUp": [
+     -0.003194384281925715,
+     0.9999434997604493,
+     0.010138697938285965
+    ],
+    "coordinate": [
+     -115,
+     66,
+     365
+    ],
+    "headingDeg": 16.800000000000022,
+    "pitchDeg": -3.4,
+    "altitude": 66,
+    "phase": "low-city",
+    "phaseLabel": "城市低空",
+    "planetId": "P-ML-01",
+    "mode": "manual",
+    "paused": true,
+    "routeId": "descent",
+    "routeSeconds": 21.8,
+    "routeComplete": true,
+    "elapsed": 22.10280000000035,
+    "speedMps": 0,
+    "speedMultiplier": 1,
+    "clearance": 66,
+    "biome": "deep-ocean",
+    "biomeLabel": "外海",
+    "groundHeight": 0,
+    "blockedBy": null,
+    "transitionSerial": 0
+   },
+   "environment": {
+    "version": 1,
+    "planetId": "P-ML-01",
+    "biomeId": "deep-ocean",
+    "phase": 0.5,
+    "hhmm": "12:00",
+    "daySec": 1200,
+    "elapsedSec": 1.954,
+    "speed": 1,
+    "effectiveRate": 0,
+    "paused": true,
+    "locked": false,
+    "sunDirection": [
+     6.123233995736766e-17,
+     0.955336489125606,
+     0.29552020666133955
+    ],
+    "solarElevation": 1.2707963267948965,
+    "daylight": 1,
+    "sunIntensity": 1,
+    "sunColor": [
+     1,
+     0.96,
+     0.88
+    ],
+    "weather": "after-rain",
+    "weatherOverride": "after-rain",
+    "cloudCover": 0.47,
+    "precipitation": 0,
+    "wetness": 0.86,
+    "haze": 0.32,
+    "wind": [
+     2.9944658726046276,
+     2.149632342556964
+    ],
+    "weatherT": 1.954,
+    "persistence": "saved",
+    "nightFraction": 0
+   },
+   "render": {
+    "kind": "webgpu",
+    "version": "187",
+    "adapter": {
+     "vendor": "nvidia",
+     "architecture": "blackwell",
+     "device": null,
+     "description": null,
+     "subgroupMinSize": 32,
+     "subgroupMaxSize": 32,
+     "isFallbackAdapter": false
+    },
+    "device": "GPUDevice",
+    "queue": "GPUQueue",
+    "context": "GPUCanvasContext",
+    "actualSize": [
+     2560,
+     1600
+    ],
+    "first": {
+     "calls": 78,
+     "commandBuffers": 78,
+     "swapTexture": {
+      "width": 2560,
+      "height": 1600,
+      "format": "bgra8unorm"
+     }
+    },
+    "frames": 3202,
+    "logDepth": true,
+    "errors": [],
+    "lost": false,
+    "draw": {
+     "renderCalls": 1174,
+     "triangles": 871801,
+     "lines": 0,
+     "points": 0,
+     "textureCount": 41,
+     "geometryCount": 726,
+     "programCount": 34,
+     "trackerGpuBytes": 234440362
+    }
+   },
+   "terrain": {
+    "rings": 394,
+    "segments": 192,
+    "landTriangles": 150528,
+    "oceanTriangles": 71304
+   },
+   "atmosphere": {
+    "altitude": 66,
+    "insideCloud": 0,
+    "cloudCover": 0.47,
+    "rain": 0,
+    "wetness": 0.86,
+    "windDriftMetres": [
+     1.907026331143137,
+     1.6764029122432287
+    ],
+    "cloudBanks": 155
+   },
+   "lighting": {
+    "sky": "#4d8bbe",
+    "horizon": "#a4bac0",
+    "sunIntensity": 1.71717,
+    "hemisphere": 1.5987,
+    "sunDirection": [
+     6.123233995736766e-17,
+     0.955336489125606,
+     0.29552020666133955
+    ],
+    "fogDensity": 0.00027885555660704713,
+    "skyVisibility": 1,
+    "shadowIntensity": 0.580336,
+    "reflectionIntensity": 0.9548000000000001,
+    "gradientVertices": 2967
+   },
+   "anchors": {
+    "podium": {
+     "local": [
+      0,
+      0,
+      0
+     ],
+     "world": [
+      0,
+      0,
+      0
+     ],
+     "ndc": [
+      0.017527,
+      -0.275981,
+      0.99937
+     ]
+    },
+    "westCape": {
+     "local": [
+      -655,
+      0,
+      805
+     ],
+     "world": [
+      -654.90928,
+      -14.957992,
+      804.888504
+     ],
+     "ndc": [
+      1.003301,
+      0.440103,
+      1.000427
+     ]
+    },
+    "eastHook": {
+     "local": [
+      555,
+      0,
+      595
+     ],
+     "world": [
+      554.952748,
+      -9.194747,
+      594.949343
+     ],
+     "ndc": [
+      -46.934681,
+      7.89518,
+      1.010975
+     ]
+    },
+    "tideIslet": {
+     "local": [
+      308,
+      7,
+      464
+     ],
+     "world": [
+      308.047602,
+      2.691471,
+      464.071711
+     ],
+     "ndc": [
+      20.544102,
+      -4.539424,
+      0.99216
+     ]
+    },
+    "forkSaddle": {
+     "local": [
+      -480,
+      308.034948,
+      -280
+     ],
+     "world": [
+      -484.087908,
+      303.709447,
+      -282.384613
+     ],
+     "ndc": [
+      -1.586705,
+      1.242788,
+      0.999515
+     ]
+    },
+    "eastTerrace": {
+     "local": [
+      225,
+      0,
+      -75
+     ],
+     "world": [
+      224.998372,
+      -0.781247,
+      -74.999457
+     ],
+     "ndc": [
+      0.55861,
+      -0.177405,
+      0.999535
+     ]
+    },
+    "foldleaf": {
+     "local": [
+      100,
+      0,
+      50
+     ],
+     "world": [
+      99.999839,
+      -0.173611,
+      49.99992
+     ],
+     "ndc": [
+      0.460388,
+      -0.297343,
+      0.999337
+     ]
+    },
+    "landmark": {
+     "local": [
+      0,
+      0,
+      0
+     ],
+     "world": [
+      0,
+      0,
+      0
+     ],
+     "ndc": [
+      0.017527,
+      -0.275981,
+      0.99937
+     ]
+    },
+    "matrix": {
+     "local": [
+      165,
+      0,
+      -75
+     ],
+     "world": [
+      164.999303,
+      -0.456249,
+      -74.999683
+     ],
+     "ndc": [
+      0.41043,
+      -0.185879,
+      0.999519
+     ]
+    },
+    "tidalWalk": {
+     "local": [
+      -80,
+      0,
+      195.256
+     ],
+     "world": [
+      -79.999542,
+      -0.6184,
+      195.254882
+     ],
+     "ndc": [
+      -0.129949,
+      -0.749371,
+      0.998618
+     ]
+    },
+    "research": {
+     "local": [
+      165,
+      0,
+      -75
+     ],
+     "world": [
+      164.999303,
+      -0.456249,
+      -74.999683
+     ],
+     "ndc": [
+      0.41043,
+      -0.185879,
+      0.999519
+     ]
+    },
+    "ring": {
+     "local": [
+      0,
+      0,
+      0
+     ],
+     "world": [
+      0,
+      0,
+      0
+     ],
+     "ndc": [
+      0.017527,
+      -0.275981,
+      0.99937
+     ]
+    }
+   },
+   "sources": [
+    {
+     "path": "/docs/v2r/evidence/A5/generic/runtime/matrix-marker.glb",
+     "sha256": "f28d6058346454f9ce572e6e4b6678e5d814edbab5d96381f5f6a7ae6ee1834a",
+     "bytes": 994952,
+     "meshCount": 47,
+     "primitiveCount": 47,
+     "triangles": 13124,
+     "materials": 5,
+     "embeddedImages": 0,
+     "uvPrimitives": 0,
+     "normalPrimitives": 47,
+     "tangentPrimitives": 0,
+     "normalMappedMaterials": 0,
+     "ormMappedMaterials": 0
+    },
+    {
+     "path": "/docs/v2r/evidence/A7/generic/foldleaf.glb",
+     "sha256": "466bae50ec1181317940c2b2c374915fc58d79766d772dd712eaa0bb9c64897c",
+     "bytes": 893888,
+     "meshCount": 17,
+     "primitiveCount": 71,
+     "triangles": 11742,
+     "materials": 14,
+     "embeddedImages": 0,
+     "uvPrimitives": 0,
+     "normalPrimitives": 71,
+     "tangentPrimitives": 0,
+     "normalMappedMaterials": 0,
+     "ormMappedMaterials": 0
+    },
+    {
+     "path": "/docs/v2r/evidence/A7/landmark/north-exchanger.glb",
+     "sha256": "e5e7a15687b260514a6d53451accdf0f7cfe824a636b8bba80d2a17faec0cc34",
+     "bytes": 75604,
+     "meshCount": 1,
+     "primitiveCount": 5,
+     "triangles": 1536,
+     "materials": 5,
+     "embeddedImages": 0,
+     "uvPrimitives": 0,
+     "normalPrimitives": 5,
+     "tangentPrimitives": 0,
+     "normalMappedMaterials": 0,
+     "ormMappedMaterials": 0
+    },
+    {
+     "path": "/docs/v2r/evidence/A7/celestial/tidal-walk.glb",
+     "sha256": "9c82df82a6659c825208ed8e7407831f8e7ffaca82533f2c382e6ab1785cd0e4",
+     "bytes": 317180,
+     "meshCount": 288,
+     "primitiveCount": 288,
+     "triangles": 3214,
+     "materials": 14,
+     "embeddedImages": 0,
+     "uvPrimitives": 0,
+     "normalPrimitives": 288,
+     "tangentPrimitives": 0,
+     "normalMappedMaterials": 0,
+     "ormMappedMaterials": 0
+    },
+    {
+     "path": "/docs/v2r/evidence/A7/research/research-center.glb",
+     "sha256": "a110153ae5599bbf2d78f81535cbfabef07b3231054ca67172e27964a9992d7b",
+     "bytes": 4490332,
+     "meshCount": 13,
+     "primitiveCount": 58,
+     "triangles": 82008,
+     "materials": 20,
+     "embeddedImages": 0,
+     "uvPrimitives": 0,
+     "normalPrimitives": 58,
+     "tangentPrimitives": 0,
+     "normalMappedMaterials": 0,
+     "ormMappedMaterials": 0
+    },
+    {
+     "path": "/docs/v2r/evidence/A5/generic/runtime/foldleaf-entry.glb",
+     "sha256": "eeb43663b474580341a59b642ce5759cd02bc3e2e87b754c566379de453982a6",
+     "bytes": 6717540,
+     "meshCount": 9,
+     "primitiveCount": 44,
+     "triangles": 35280,
+     "materials": 11,
+     "embeddedImages": 18,
+     "uvPrimitives": 44,
+     "normalPrimitives": 44,
+     "tangentPrimitives": 44,
+     "normalMappedMaterials": 6,
+     "ormMappedMaterials": 6
+    },
+    {
+     "path": "/docs/v2r/evidence/A7/research/research-center-far.glb",
+     "sha256": "ce42ae8a4a8d034aa04b1bd8ea900b70964805c1f982e27b4c70da4e0e6f5863",
+     "bytes": 241068,
+     "meshCount": 14,
+     "primitiveCount": 41,
+     "triangles": 4144,
+     "materials": 15,
+     "embeddedImages": 0,
+     "uvPrimitives": 0,
+     "normalPrimitives": 41,
+     "tangentPrimitives": 0,
+     "normalMappedMaterials": 0,
+     "ormMappedMaterials": 0
+    },
+    {
+     "path": "/docs/v2r/evidence/A7/generic/foldleaf-far.glb",
+     "sha256": "5ece952af3e20ddbfc3fc4b80dc68fdf6f62ae650905eb26f696a972ec962573",
+     "bytes": 563616,
+     "meshCount": 17,
+     "primitiveCount": 64,
+     "triangles": 7198,
+     "materials": 14,
+     "embeddedImages": 0,
+     "uvPrimitives": 0,
+     "normalPrimitives": 64,
+     "tangentPrimitives": 0,
+     "normalMappedMaterials": 0,
+     "ormMappedMaterials": 0
+    },
+    {
+     "path": "/docs/v2r/evidence/A7/celestial/tidal-walk-far.glb",
+     "sha256": "18d341180161f949afe666146475571d573cd3329e1aef2492ff58bab7959665",
+     "bytes": 193824,
+     "meshCount": 151,
+     "primitiveCount": 151,
+     "triangles": 2102,
+     "materials": 13,
+     "embeddedImages": 0,
+     "uvPrimitives": 0,
+     "normalPrimitives": 151,
+     "tangentPrimitives": 0,
+     "normalMappedMaterials": 0,
+     "ormMappedMaterials": 0
+    },
+    {
+     "path": "/docs/v2r/evidence/A7/landmark/meridian-court.glb",
+     "sha256": "7799e8c8c430c7f362dd674f333f681bec947cf9b1d57ee611d73f61391483a1",
+     "bytes": 11107456,
+     "meshCount": 62,
+     "primitiveCount": 165,
+     "triangles": 158532,
+     "materials": 27,
+     "embeddedImages": 27,
+     "uvPrimitives": 109,
+     "normalPrimitives": 165,
+     "tangentPrimitives": 109,
+     "normalMappedMaterials": 10,
+     "ormMappedMaterials": 10
+    }
+   ],
+   "frames": 3196,
+   "geometry": {
+    "worldId": "cognisphere.v2.a8.tidal-arc",
+    "terrainId": "P-ML-01.physical-globe",
+    "cityId": "P-ML-01/A8/Tidebay",
+    "atmosphereId": "A8 continuous spherical atmosphere",
+    "beforeFlight": {
+     "children": 9
+    },
+    "sphereCenter": [
+     0,
+     -36000,
+     0
+    ],
+    "planetRadius": 36000,
+    "stateWrites": 0
+   },
+   "recordId": 1,
+   "recordKind": "descent",
+   "traceLength": 789,
+   "captureShots": 5,
+   "orbits": {
+    "autos": [
+     {
+      "kind": "descent",
+      "id": 1,
+      "start": 2001.3999999985099
+     }
+    ],
+    "pressed": 0,
+    "pointerMoves": 0,
+    "manualActions": 0
+   },
+   "viewport": {
+    "css": [
+     2560,
+     1600
+    ],
+    "internal": [
+     2560,
+     1600
+    ],
+    "near": 0.24367844018276427,
+    "far": 288000,
+    "fov": 46,
+    "canvasStable": true
+   }
+  },
+  "environment-locked": {
+   "ready": true,
+   "fault": null,
+   "world": {
+    "worldId": "cognisphere.v2.a8.tidal-arc",
+    "planetId": "P-ML-01",
+    "simulation": true,
+    "simulationOnly": true,
+    "workspacesOpened": 0,
+    "learningWrites": 0,
+    "rewards": 0,
+    "simulationEvidenceWrites": 0,
+    "worldRebuilds": 0,
+    "positionResets": 0,
+    "loopback": true
+   },
+   "plan": {
+    "radius": 36000,
+    "center": [
+     0,
+     -36000,
+     0
+    ],
+    "axis": "+X east, -Z north at datum, outgoing radial +Y"
+   },
+   "pose": {
+    "position": [
+     -115.20866351193284,
+     63.96226236036455,
+     365.6622798422216
+    ],
+    "target": [
+     -96.15475714329281,
+     60.748558665917734,
+     302.5542711534712
+    ],
+    "forward": [
+     0.2886955510400004,
+     -0.04869248021889113,
+     -0.956181949829552
+    ],
+    "up": [
+     0.01395165923877988,
+     0.9988138095151137,
+     -0.04665109994835155
+    ],
+    "right": [
+     0.9573192936602686,
+     0.00012764027191745306,
+     0.2890324440158326
+    ],
+    "radialUp": [
+     -0.003194384281925715,
+     0.9999434997604493,
+     0.010138697938285965
+    ],
+    "coordinate": [
+     -115,
+     66,
+     365
+    ],
+    "headingDeg": 16.800000000000022,
+    "pitchDeg": -3.4,
+    "altitude": 66,
+    "phase": "low-city",
+    "phaseLabel": "城市低空",
+    "planetId": "P-ML-01",
+    "mode": "manual",
+    "paused": true,
+    "routeId": "descent",
+    "routeSeconds": 21.8,
+    "routeComplete": true,
+    "elapsed": 22.10280000000035,
+    "speedMps": 0,
+    "speedMultiplier": 1,
+    "clearance": 66,
+    "biome": "deep-ocean",
+    "biomeLabel": "外海",
+    "groundHeight": 0,
+    "blockedBy": null,
+    "transitionSerial": 0
+   },
+   "environment": {
+    "version": 1,
+    "planetId": "P-ML-01",
+    "biomeId": "deep-ocean",
+    "phase": 0.5,
+    "hhmm": "12:00",
+    "daySec": 1200,
+    "elapsedSec": 1.954,
+    "speed": 1,
+    "effectiveRate": 0,
+    "paused": true,
+    "locked": true,
+    "sunDirection": [
+     6.123233995736766e-17,
+     0.955336489125606,
+     0.29552020666133955
+    ],
+    "solarElevation": 1.2707963267948965,
+    "daylight": 1,
+    "sunIntensity": 1,
+    "sunColor": [
+     1,
+     0.96,
+     0.88
+    ],
+    "weather": "after-rain",
+    "weatherOverride": "after-rain",
+    "cloudCover": 0.47,
+    "precipitation": 0,
+    "wetness": 0.86,
+    "haze": 0.32,
+    "wind": [
+     2.9944658726046276,
+     2.149632342556964
+    ],
+    "weatherT": 1.954,
+    "persistence": "saved",
+    "nightFraction": 0
+   },
+   "render": {
+    "kind": "webgpu",
+    "version": "187",
+    "adapter": {
+     "vendor": "nvidia",
+     "architecture": "blackwell",
+     "device": null,
+     "description": null,
+     "subgroupMinSize": 32,
+     "subgroupMaxSize": 32,
+     "isFallbackAdapter": false
+    },
+    "device": "GPUDevice",
+    "queue": "GPUQueue",
+    "context": "GPUCanvasContext",
+    "actualSize": [
+     2560,
+     1600
+    ],
+    "first": {
+     "calls": 78,
+     "commandBuffers": 78,
+     "swapTexture": {
+      "width": 2560,
+      "height": 1600,
+      "format": "bgra8unorm"
+     }
+    },
+    "frames": 3288,
+    "logDepth": true,
+    "errors": [],
+    "lost": false,
+    "draw": {
+     "renderCalls": 1174,
+     "triangles": 871801,
+     "lines": 0,
+     "points": 0,
+     "textureCount": 41,
+     "geometryCount": 726,
+     "programCount": 34,
+     "trackerGpuBytes": 234440362
+    }
+   },
+   "terrain": {
+    "rings": 394,
+    "segments": 192,
+    "landTriangles": 150528,
+    "oceanTriangles": 71304
+   },
+   "atmosphere": {
+    "altitude": 66,
+    "insideCloud": 0,
+    "cloudCover": 0.47,
+    "rain": 0,
+    "wetness": 0.86,
+    "windDriftMetres": [
+     1.907026331143137,
+     1.6764029122432287
+    ],
+    "cloudBanks": 155
+   },
+   "lighting": {
+    "sky": "#4d8bbe",
+    "horizon": "#a4bac0",
+    "sunIntensity": 1.71717,
+    "hemisphere": 1.5987,
+    "sunDirection": [
+     6.123233995736766e-17,
+     0.955336489125606,
+     0.29552020666133955
+    ],
+    "fogDensity": 0.00027885555660704713,
+    "skyVisibility": 1,
+    "shadowIntensity": 0.580336,
+    "reflectionIntensity": 0.9548000000000001,
+    "gradientVertices": 2967
+   },
+   "anchors": {
+    "podium": {
+     "local": [
+      0,
+      0,
+      0
+     ],
+     "world": [
+      0,
+      0,
+      0
+     ],
+     "ndc": [
+      0.017527,
+      -0.275981,
+      0.99937
+     ]
+    },
+    "westCape": {
+     "local": [
+      -655,
+      0,
+      805
+     ],
+     "world": [
+      -654.90928,
+      -14.957992,
+      804.888504
+     ],
+     "ndc": [
+      1.003301,
+      0.440103,
+      1.000427
+     ]
+    },
+    "eastHook": {
+     "local": [
+      555,
+      0,
+      595
+     ],
+     "world": [
+      554.952748,
+      -9.194747,
+      594.949343
+     ],
+     "ndc": [
+      -46.934681,
+      7.89518,
+      1.010975
+     ]
+    },
+    "tideIslet": {
+     "local": [
+      308,
+      7,
+      464
+     ],
+     "world": [
+      308.047602,
+      2.691471,
+      464.071711
+     ],
+     "ndc": [
+      20.544102,
+      -4.539424,
+      0.99216
+     ]
+    },
+    "forkSaddle": {
+     "local": [
+      -480,
+      308.034948,
+      -280
+     ],
+     "world": [
+      -484.087908,
+      303.709447,
+      -282.384613
+     ],
+     "ndc": [
+      -1.586705,
+      1.242788,
+      0.999515
+     ]
+    },
+    "eastTerrace": {
+     "local": [
+      225,
+      0,
+      -75
+     ],
+     "world": [
+      224.998372,
+      -0.781247,
+      -74.999457
+     ],
+     "ndc": [
+      0.55861,
+      -0.177405,
+      0.999535
+     ]
+    },
+    "foldleaf": {
+     "local": [
+      100,
+      0,
+      50
+     ],
+     "world": [
+      99.999839,
+      -0.173611,
+      49.99992
+     ],
+     "ndc": [
+      0.460388,
+      -0.297343,
+      0.999337
+     ]
+    },
+    "landmark": {
+     "local": [
+      0,
+      0,
+      0
+     ],
+     "world": [
+      0,
+      0,
+      0
+     ],
+     "ndc": [
+      0.017527,
+      -0.275981,
+      0.99937
+     ]
+    },
+    "matrix": {
+     "local": [
+      165,
+      0,
+      -75
+     ],
+     "world": [
+      164.999303,
+      -0.456249,
+      -74.999683
+     ],
+     "ndc": [
+      0.41043,
+      -0.185879,
+      0.999519
+     ]
+    },
+    "tidalWalk": {
+     "local": [
+      -80,
+      0,
+      195.256
+     ],
+     "world": [
+      -79.999542,
+      -0.6184,
+      195.254882
+     ],
+     "ndc": [
+      -0.129949,
+      -0.749371,
+      0.998618
+     ]
+    },
+    "research": {
+     "local": [
+      165,
+      0,
+      -75
+     ],
+     "world": [
+      164.999303,
+      -0.456249,
+      -74.999683
+     ],
+     "ndc": [
+      0.41043,
+      -0.185879,
+      0.999519
+     ]
+    },
+    "ring": {
+     "local": [
+      0,
+      0,
+      0
+     ],
+     "world": [
+      0,
+      0,
+      0
+     ],
+     "ndc": [
+      0.017527,
+      -0.275981,
+      0.99937
+     ]
+    }
+   },
+   "sources": [
+    {
+     "path": "/docs/v2r/evidence/A5/generic/runtime/matrix-marker.glb",
+     "sha256": "f28d6058346454f9ce572e6e4b6678e5d814edbab5d96381f5f6a7ae6ee1834a",
+     "bytes": 994952,
+     "meshCount": 47,
+     "primitiveCount": 47,
+     "triangles": 13124,
+     "materials": 5,
+     "embeddedImages": 0,
+     "uvPrimitives": 0,
+     "normalPrimitives": 47,
+     "tangentPrimitives": 0,
+     "normalMappedMaterials": 0,
+     "ormMappedMaterials": 0
+    },
+    {
+     "path": "/docs/v2r/evidence/A7/generic/foldleaf.glb",
+     "sha256": "466bae50ec1181317940c2b2c374915fc58d79766d772dd712eaa0bb9c64897c",
+     "bytes": 893888,
+     "meshCount": 17,
+     "primitiveCount": 71,
+     "triangles": 11742,
+     "materials": 14,
+     "embeddedImages": 0,
+     "uvPrimitives": 0,
+     "normalPrimitives": 71,
+     "tangentPrimitives": 0,
+     "normalMappedMaterials": 0,
+     "ormMappedMaterials": 0
+    },
+    {
+     "path": "/docs/v2r/evidence/A7/landmark/north-exchanger.glb",
+     "sha256": "e5e7a15687b260514a6d53451accdf0f7cfe824a636b8bba80d2a17faec0cc34",
+     "bytes": 75604,
+     "meshCount": 1,
+     "primitiveCount": 5,
+     "triangles": 1536,
+     "materials": 5,
+     "embeddedImages": 0,
+     "uvPrimitives": 0,
+     "normalPrimitives": 5,
+     "tangentPrimitives": 0,
+     "normalMappedMaterials": 0,
+     "ormMappedMaterials": 0
+    },
+    {
+     "path": "/docs/v2r/evidence/A7/celestial/tidal-walk.glb",
+     "sha256": "9c82df82a6659c825208ed8e7407831f8e7ffaca82533f2c382e6ab1785cd0e4",
+     "bytes": 317180,
+     "meshCount": 288,
+     "primitiveCount": 288,
+     "triangles": 3214,
+     "materials": 14,
+     "embeddedImages": 0,
+     "uvPrimitives": 0,
+     "normalPrimitives": 288,
+     "tangentPrimitives": 0,
+     "normalMappedMaterials": 0,
+     "ormMappedMaterials": 0
+    },
+    {
+     "path": "/docs/v2r/evidence/A7/research/research-center.glb",
+     "sha256": "a110153ae5599bbf2d78f81535cbfabef07b3231054ca67172e27964a9992d7b",
+     "bytes": 4490332,
+     "meshCount": 13,
+     "primitiveCount": 58,
+     "triangles": 82008,
+     "materials": 20,
+     "embeddedImages": 0,
+     "uvPrimitives": 0,
+     "normalPrimitives": 58,
+     "tangentPrimitives": 0,
+     "normalMappedMaterials": 0,
+     "ormMappedMaterials": 0
+    },
+    {
+     "path": "/docs/v2r/evidence/A5/generic/runtime/foldleaf-entry.glb",
+     "sha256": "eeb43663b474580341a59b642ce5759cd02bc3e2e87b754c566379de453982a6",
+     "bytes": 6717540,
+     "meshCount": 9,
+     "primitiveCount": 44,
+     "triangles": 35280,
+     "materials": 11,
+     "embeddedImages": 18,
+     "uvPrimitives": 44,
+     "normalPrimitives": 44,
+     "tangentPrimitives": 44,
+     "normalMappedMaterials": 6,
+     "ormMappedMaterials": 6
+    },
+    {
+     "path": "/docs/v2r/evidence/A7/research/research-center-far.glb",
+     "sha256": "ce42ae8a4a8d034aa04b1bd8ea900b70964805c1f982e27b4c70da4e0e6f5863",
+     "bytes": 241068,
+     "meshCount": 14,
+     "primitiveCount": 41,
+     "triangles": 4144,
+     "materials": 15,
+     "embeddedImages": 0,
+     "uvPrimitives": 0,
+     "normalPrimitives": 41,
+     "tangentPrimitives": 0,
+     "normalMappedMaterials": 0,
+     "ormMappedMaterials": 0
+    },
+    {
+     "path": "/docs/v2r/evidence/A7/generic/foldleaf-far.glb",
+     "sha256": "5ece952af3e20ddbfc3fc4b80dc68fdf6f62ae650905eb26f696a972ec962573",
+     "bytes": 563616,
+     "meshCount": 17,
+     "primitiveCount": 64,
+     "triangles": 7198,
+     "materials": 14,
+     "embeddedImages": 0,
+     "uvPrimitives": 0,
+     "normalPrimitives": 64,
+     "tangentPrimitives": 0,
+     "normalMappedMaterials": 0,
+     "ormMappedMaterials": 0
+    },
+    {
+     "path": "/docs/v2r/evidence/A7/celestial/tidal-walk-far.glb",
+     "sha256": "18d341180161f949afe666146475571d573cd3329e1aef2492ff58bab7959665",
+     "bytes": 193824,
+     "meshCount": 151,
+     "primitiveCount": 151,
+     "triangles": 2102,
+     "materials": 13,
+     "embeddedImages": 0,
+     "uvPrimitives": 0,
+     "normalPrimitives": 151,
+     "tangentPrimitives": 0,
+     "normalMappedMaterials": 0,
+     "ormMappedMaterials": 0
+    },
+    {
+     "path": "/docs/v2r/evidence/A7/landmark/meridian-court.glb",
+     "sha256": "7799e8c8c430c7f362dd674f333f681bec947cf9b1d57ee611d73f61391483a1",
+     "bytes": 11107456,
+     "meshCount": 62,
+     "primitiveCount": 165,
+     "triangles": 158532,
+     "materials": 27,
+     "embeddedImages": 27,
+     "uvPrimitives": 109,
+     "normalPrimitives": 165,
+     "tangentPrimitives": 109,
+     "normalMappedMaterials": 10,
+     "ormMappedMaterials": 10
+    }
+   ],
+   "frames": 3281,
+   "geometry": {
+    "worldId": "cognisphere.v2.a8.tidal-arc",
+    "terrainId": "P-ML-01.physical-globe",
+    "cityId": "P-ML-01/A8/Tidebay",
+    "atmosphereId": "A8 continuous spherical atmosphere",
+    "beforeFlight": {
+     "children": 9
+    },
+    "sphereCenter": [
+     0,
+     -36000,
+     0
+    ],
+    "planetRadius": 36000,
+    "stateWrites": 0
+   },
+   "recordId": 1,
+   "recordKind": "descent",
+   "traceLength": 811,
+   "captureShots": 6,
+   "orbits": {
+    "autos": [
+     {
+      "kind": "descent",
+      "id": 1,
+      "start": 2001.3999999985099
+     }
+    ],
+    "pressed": 0,
+    "pointerMoves": 0,
+    "manualActions": 0
+   },
+   "viewport": {
+    "css": [
+     2560,
+     1600
+    ],
+    "internal": [
+     2560,
+     1600
+    ],
+    "near": 0.24367844018276427,
+    "far": 288000,
+    "fov": 46,
+    "canvasStable": true
+   }
+  },
+  "reopened-lock": {
+   "ready": true,
+   "fault": null,
+   "world": {
+    "worldId": "cognisphere.v2.a8.tidal-arc",
+    "planetId": "P-ML-01",
+    "simulation": true,
+    "simulationOnly": true,
+    "workspacesOpened": 0,
+    "learningWrites": 0,
+    "rewards": 0,
+    "simulationEvidenceWrites": 0,
+    "worldRebuilds": 0,
+    "positionResets": 0,
+    "loopback": true
+   },
+   "plan": {
+    "radius": 36000,
+    "center": [
+     0,
+     -36000,
+     0
+    ],
+    "axis": "+X east, -Z north at datum, outgoing radial +Y"
+   },
+   "pose": {
+    "position": [
+     -16713.750696816835,
+     30659.838774434247,
+     54964.683499598985
+    ],
+    "target": [
+     -15523.925393824793,
+     26268.565591994637,
+     51053.029682407774
+    ],
+    "forward": [
+     0.19830421716534025,
+     -0.7318788637399354,
+     -0.6519423028652019
+    ],
+    "up": [
+     0.21436662799122874,
+     0.6814340456783972,
+     -0.6997818161356028
+    ],
+    "right": [
+     0.9564112014495186,
+     -0.000984987874739027,
+     0.29202164909604705
+    ],
+    "radialUp": [
+     -0.18992898519110035,
+     0.7574981678912982,
+     0.6245986761318066
+    ],
+    "coordinate": [
+     -7450,
+     52000,
+     24500
+    ],
+    "headingDeg": 17.00000000000001,
+    "pitchDeg": -87.8,
+    "altitude": 52000,
+    "phase": "orbit",
+    "phaseLabel": "行星轨道",
+    "planetId": "P-ML-01",
+    "mode": "manual",
+    "paused": false,
+    "routeId": null,
+    "routeSeconds": null,
+    "routeComplete": false,
+    "elapsed": 0.6362999999999999,
+    "speedMps": 0,
+    "speedMultiplier": 1,
+    "clearance": 52000,
+    "biome": "deep-ocean",
+    "biomeLabel": "外海",
+    "groundHeight": 0,
+    "blockedBy": null,
+    "transitionSerial": 0
+   },
+   "environment": {
+    "version": 1,
+    "planetId": "P-ML-01",
+    "biomeId": "deep-ocean",
+    "phase": 0.5,
+    "hhmm": "12:00",
+    "daySec": 1200,
+    "elapsedSec": 1.954,
+    "speed": 1,
+    "effectiveRate": 0,
+    "paused": true,
+    "locked": true,
+    "sunDirection": [
+     6.123233995736766e-17,
+     0.955336489125606,
+     0.29552020666133955
+    ],
+    "solarElevation": 1.2707963267948965,
+    "daylight": 1,
+    "sunIntensity": 1,
+    "sunColor": [
+     1,
+     0.96,
+     0.88
+    ],
+    "weather": "after-rain",
+    "weatherOverride": "after-rain",
+    "cloudCover": 0.47,
+    "precipitation": 0,
+    "wetness": 0.86,
+    "haze": 0.32,
+    "wind": [
+     2.9944658726046276,
+     2.149632342556964
+    ],
+    "weatherT": 1.954,
+    "persistence": "loaded",
+    "nightFraction": 0
+   },
+   "render": {
+    "kind": "webgpu",
+    "version": "187",
+    "adapter": {
+     "vendor": "nvidia",
+     "architecture": "blackwell",
+     "device": null,
+     "description": null,
+     "subgroupMinSize": 32,
+     "subgroupMaxSize": 32,
+     "isFallbackAdapter": false
+    },
+    "device": "GPUDevice",
+    "queue": "GPUQueue",
+    "context": "GPUCanvasContext",
+    "actualSize": [
+     2560,
+     1600
+    ],
+    "first": {
+     "calls": 78,
+     "commandBuffers": 78,
+     "swapTexture": {
+      "width": 2560,
+      "height": 1600,
+      "format": "bgra8unorm"
+     }
+    },
+    "frames": 83,
+    "logDepth": true,
+    "errors": [],
+    "lost": false,
+    "draw": {
+     "renderCalls": 901,
+     "triangles": 869577,
+     "lines": 0,
+     "points": 710,
+     "textureCount": 41,
+     "geometryCount": 438,
+     "programCount": 34,
+     "trackerGpuBytes": 234205168
+    }
+   },
+   "terrain": {
+    "rings": 394,
+    "segments": 192,
+    "landTriangles": 150528,
+    "oceanTriangles": 71304
+   },
+   "atmosphere": {
+    "altitude": 52000,
+    "insideCloud": 0,
+    "cloudCover": 0.47,
+    "rain": 0,
+    "wetness": 0.86,
+    "windDriftMetres": [
+     1.907026331143137,
+     1.6764029122432287
+    ],
+    "cloudBanks": 155
+   },
+   "lighting": {
+    "sky": "#4d8bbe",
+    "horizon": "#a4bac0",
+    "sunIntensity": 1.71717,
+    "hemisphere": 1.3787,
+    "sunDirection": [
+     6.123233995736766e-17,
+     0.955336489125606,
+     0.29552020666133955
+    ],
+    "fogDensity": 3.465987061360518e-07,
+    "skyVisibility": 0,
+    "shadowIntensity": 0,
+    "reflectionIntensity": 0.9548000000000001,
+    "gradientVertices": 2967
+   },
+   "anchors": {
+    "podium": {
+     "local": [
+      0,
+      0,
+      0
+     ],
+     "world": [
+      0,
+      0,
+      0
+     ],
+     "ndc": [
+      -0.000677,
+      0.645974,
+      0.999788
+     ]
+    },
+    "westCape": {
+     "local": [
+      -655,
+      0,
+      805
+     ],
+     "world": [
+      -654.90928,
+      -14.957992,
+      804.888504
+     ],
+     "ndc": [
+      -0.008231,
+      0.630768,
+      0.999785
+     ]
+    },
+    "eastHook": {
+     "local": [
+      555,
+      0,
+      595
+     ],
+     "world": [
+      554.952748,
+      -9.194747,
+      594.949343
+     ],
+     "ndc": [
+      0.012826,
+      0.639517,
+      0.999786
+     ]
+    },
+    "tideIslet": {
+     "local": [
+      308,
+      7,
+      464
+     ],
+     "world": [
+      308.047602,
+      2.691471,
+      464.071711
+     ],
+     "ndc": [
+      0.007563,
+      0.640662,
+      0.999787
+     ]
+    },
+    "forkSaddle": {
+     "local": [
+      -480,
+      308.034948,
+      -280
+     ],
+     "world": [
+      -484.087908,
+      303.709447,
+      -282.384613
+     ],
+     "ndc": [
+      -0.011117,
+      0.65659,
+      0.999787
+     ]
+    },
+    "eastTerrace": {
+     "local": [
+      225,
+      0,
+      -75
+     ],
+     "world": [
+      224.998372,
+      -0.781247,
+      -74.999457
+     ],
+     "ndc": [
+      0.003008,
+      0.648044,
+      0.999788
+     ]
+    },
+    "foldleaf": {
+     "local": [
+      100,
+      0,
+      50
+     ],
+     "world": [
+      99.999839,
+      -0.173611,
+      49.99992
+     ],
+     "ndc": [
+      0.001428,
+      0.645689,
+      0.999788
+     ]
+    },
+    "landmark": {
+     "local": [
+      0,
+      0,
+      0
+     ],
+     "world": [
+      0,
+      0,
+      0
+     ],
+     "ndc": [
+      -0.000677,
+      0.645974,
+      0.999788
+     ]
+    },
+    "matrix": {
+     "local": [
+      165,
+      0,
+      -75
+     ],
+     "world": [
+      164.999303,
+      -0.456249,
+      -74.999683
+     ],
+     "ndc": [
+      0.001915,
+      0.647786,
+      0.999788
+     ]
+    },
+    "tidalWalk": {
+     "local": [
+      -80,
+      0,
+      195.256
+     ],
+     "world": [
+      -79.999542,
+      -0.6184,
+      195.254882
+     ],
+     "ndc": [
+      -0.001051,
+      0.642755,
+      0.999787
+     ]
+    },
+    "research": {
+     "local": [
+      165,
+      0,
+      -75
+     ],
+     "world": [
+      164.999303,
+      -0.456249,
+      -74.999683
+     ],
+     "ndc": [
+      0.001915,
+      0.647786,
+      0.999788
+     ]
+    },
+    "ring": {
+     "local": [
+      0,
+      0,
+      0
+     ],
+     "world": [
+      0,
+      0,
+      0
+     ],
+     "ndc": [
+      -0.000677,
+      0.645974,
+      0.999788
+     ]
+    }
+   },
+   "sources": [
+    {
+     "path": "/docs/v2r/evidence/A7/landmark/north-exchanger.glb",
+     "sha256": "e5e7a15687b260514a6d53451accdf0f7cfe824a636b8bba80d2a17faec0cc34",
+     "bytes": 75604,
+     "meshCount": 1,
+     "primitiveCount": 5,
+     "triangles": 1536,
+     "materials": 5,
+     "embeddedImages": 0,
+     "uvPrimitives": 0,
+     "normalPrimitives": 5,
+     "tangentPrimitives": 0,
+     "normalMappedMaterials": 0,
+     "ormMappedMaterials": 0
+    },
+    {
+     "path": "/docs/v2r/evidence/A7/research/research-center.glb",
+     "sha256": "a110153ae5599bbf2d78f81535cbfabef07b3231054ca67172e27964a9992d7b",
+     "bytes": 4490332,
+     "meshCount": 13,
+     "primitiveCount": 58,
+     "triangles": 82008,
+     "materials": 20,
+     "embeddedImages": 0,
+     "uvPrimitives": 0,
+     "normalPrimitives": 58,
+     "tangentPrimitives": 0,
+     "normalMappedMaterials": 0,
+     "ormMappedMaterials": 0
+    },
+    {
+     "path": "/docs/v2r/evidence/A7/generic/foldleaf.glb",
+     "sha256": "466bae50ec1181317940c2b2c374915fc58d79766d772dd712eaa0bb9c64897c",
+     "bytes": 893888,
+     "meshCount": 17,
+     "primitiveCount": 71,
+     "triangles": 11742,
+     "materials": 14,
+     "embeddedImages": 0,
+     "uvPrimitives": 0,
+     "normalPrimitives": 71,
+     "tangentPrimitives": 0,
+     "normalMappedMaterials": 0,
+     "ormMappedMaterials": 0
+    },
+    {
+     "path": "/docs/v2r/evidence/A5/generic/runtime/matrix-marker.glb",
+     "sha256": "f28d6058346454f9ce572e6e4b6678e5d814edbab5d96381f5f6a7ae6ee1834a",
+     "bytes": 994952,
+     "meshCount": 47,
+     "primitiveCount": 47,
+     "triangles": 13124,
+     "materials": 5,
+     "embeddedImages": 0,
+     "uvPrimitives": 0,
+     "normalPrimitives": 47,
+     "tangentPrimitives": 0,
+     "normalMappedMaterials": 0,
+     "ormMappedMaterials": 0
+    },
+    {
+     "path": "/docs/v2r/evidence/A7/celestial/tidal-walk.glb",
+     "sha256": "9c82df82a6659c825208ed8e7407831f8e7ffaca82533f2c382e6ab1785cd0e4",
+     "bytes": 317180,
+     "meshCount": 288,
+     "primitiveCount": 288,
+     "triangles": 3214,
+     "materials": 14,
+     "embeddedImages": 0,
+     "uvPrimitives": 0,
+     "normalPrimitives": 288,
+     "tangentPrimitives": 0,
+     "normalMappedMaterials": 0,
+     "ormMappedMaterials": 0
+    },
+    {
+     "path": "/docs/v2r/evidence/A7/research/research-center-far.glb",
+     "sha256": "ce42ae8a4a8d034aa04b1bd8ea900b70964805c1f982e27b4c70da4e0e6f5863",
+     "bytes": 241068,
+     "meshCount": 14,
+     "primitiveCount": 41,
+     "triangles": 4144,
+     "materials": 15,
+     "embeddedImages": 0,
+     "uvPrimitives": 0,
+     "normalPrimitives": 41,
+     "tangentPrimitives": 0,
+     "normalMappedMaterials": 0,
+     "ormMappedMaterials": 0
+    },
+    {
+     "path": "/docs/v2r/evidence/A7/generic/foldleaf-far.glb",
+     "sha256": "5ece952af3e20ddbfc3fc4b80dc68fdf6f62ae650905eb26f696a972ec962573",
+     "bytes": 563616,
+     "meshCount": 17,
+     "primitiveCount": 64,
+     "triangles": 7198,
+     "materials": 14,
+     "embeddedImages": 0,
+     "uvPrimitives": 0,
+     "normalPrimitives": 64,
+     "tangentPrimitives": 0,
+     "normalMappedMaterials": 0,
+     "ormMappedMaterials": 0
+    },
+    {
+     "path": "/docs/v2r/evidence/A7/celestial/tidal-walk-far.glb",
+     "sha256": "18d341180161f949afe666146475571d573cd3329e1aef2492ff58bab7959665",
+     "bytes": 193824,
+     "meshCount": 151,
+     "primitiveCount": 151,
+     "triangles": 2102,
+     "materials": 13,
+     "embeddedImages": 0,
+     "uvPrimitives": 0,
+     "normalPrimitives": 151,
+     "tangentPrimitives": 0,
+     "normalMappedMaterials": 0,
+     "ormMappedMaterials": 0
+    },
+    {
+     "path": "/docs/v2r/evidence/A7/landmark/meridian-court.glb",
+     "sha256": "7799e8c8c430c7f362dd674f333f681bec947cf9b1d57ee611d73f61391483a1",
+     "bytes": 11107456,
+     "meshCount": 62,
+     "primitiveCount": 165,
+     "triangles": 158532,
+     "materials": 27,
+     "embeddedImages": 27,
+     "uvPrimitives": 109,
+     "normalPrimitives": 165,
+     "tangentPrimitives": 109,
+     "normalMappedMaterials": 10,
+     "ormMappedMaterials": 10
+    },
+    {
+     "path": "/docs/v2r/evidence/A5/generic/runtime/foldleaf-entry.glb",
+     "sha256": "eeb43663b474580341a59b642ce5759cd02bc3e2e87b754c566379de453982a6",
+     "bytes": 6717540,
+     "meshCount": 9,
+     "primitiveCount": 44,
+     "triangles": 35280,
+     "materials": 11,
+     "embeddedImages": 18,
+     "uvPrimitives": 44,
+     "normalPrimitives": 44,
+     "tangentPrimitives": 44,
+     "normalMappedMaterials": 6,
+     "ormMappedMaterials": 6
+    }
+   ],
+   "frames": 81,
+   "geometry": {
+    "worldId": "cognisphere.v2.a8.tidal-arc",
+    "terrainId": "P-ML-01.physical-globe",
+    "cityId": "P-ML-01/A8/Tidebay",
+    "atmosphereId": "A8 continuous spherical atmosphere",
+    "beforeFlight": {
+     "children": 9
+    },
+    "sphereCenter": [
+     0,
+     -36000,
+     0
+    ],
+    "planetRadius": 36000,
+    "stateWrites": 0
+   },
+   "recordId": 0,
+   "recordKind": "launch",
+   "traceLength": 22,
+   "captureShots": 1,
+   "orbits": {
+    "autos": [],
+    "pressed": 0,
+    "pointerMoves": 0,
+    "manualActions": 0
+   },
+   "viewport": {
+    "css": [
+     2560,
+     1600
+    ],
+    "internal": [
+     2560,
+     1600
+    ],
+    "near": 16.64,
+    "far": 288000,
+    "fov": 56,
+    "canvasStable": true
+   }
+  },
+  "reopened-bay-after-rain": {
+   "ready": true,
+   "fault": null,
+   "world": {
+    "worldId": "cognisphere.v2.a8.tidal-arc",
+    "planetId": "P-ML-01",
+    "simulation": true,
+    "simulationOnly": true,
+    "workspacesOpened": 0,
+    "learningWrites": 0,
+    "rewards": 0,
+    "simulationEvidenceWrites": 0,
+    "worldRebuilds": 0,
+    "positionResets": 0,
+    "loopback": true
+   },
+   "plan": {
+    "radius": 36000,
+    "center": [
+     0,
+     -36000,
+     0
+    ],
+    "axis": "+X east, -Z north at datum, outgoing radial +Y"
+   },
+   "pose": {
+    "position": [
+     -115.20866351193284,
+     63.96226236036455,
+     365.6622798422216
+    ],
+    "target": [
+     -96.15475714329281,
+     60.748558665917734,
+     302.5542711534712
+    ],
+    "forward": [
+     0.2886955510400004,
+     -0.04869248021889113,
+     -0.956181949829552
+    ],
+    "up": [
+     0.01395165923877988,
+     0.9988138095151137,
+     -0.04665109994835155
+    ],
+    "right": [
+     0.9573192936602686,
+     0.00012764027191745306,
+     0.2890324440158326
+    ],
+    "radialUp": [
+     -0.003194384281925715,
+     0.9999434997604493,
+     0.010138697938285965
+    ],
+    "coordinate": [
+     -115,
+     66,
+     365
+    ],
+    "headingDeg": 16.800000000000022,
+    "pitchDeg": -3.4,
+    "altitude": 66,
+    "phase": "low-city",
+    "phaseLabel": "城市低空",
+    "planetId": "P-ML-01",
+    "mode": "manual",
+    "paused": false,
+    "routeId": "descent",
+    "routeSeconds": 21.8,
+    "routeComplete": true,
+    "elapsed": 23.10300000000043,
+    "speedMps": 0,
+    "speedMultiplier": 1,
+    "clearance": 66,
+    "biome": "deep-ocean",
+    "biomeLabel": "外海",
+    "groundHeight": 0,
+    "blockedBy": null,
+    "transitionSerial": 0
+   },
+   "environment": {
+    "version": 1,
+    "planetId": "P-ML-01",
+    "biomeId": "deep-ocean",
+    "phase": 0.5,
+    "hhmm": "12:00",
+    "daySec": 1200,
+    "elapsedSec": 1.954,
+    "speed": 1,
+    "effectiveRate": 0,
+    "paused": true,
+    "locked": true,
+    "sunDirection": [
+     6.123233995736766e-17,
+     0.955336489125606,
+     0.29552020666133955
+    ],
+    "solarElevation": 1.2707963267948965,
+    "daylight": 1,
+    "sunIntensity": 1,
+    "sunColor": [
+     1,
+     0.96,
+     0.88
+    ],
+    "weather": "after-rain",
+    "weatherOverride": "after-rain",
+    "cloudCover": 0.47,
+    "precipitation": 0,
+    "wetness": 0.86,
+    "haze": 0.32,
+    "wind": [
+     2.9944658726046276,
+     2.149632342556964
+    ],
+    "weatherT": 1.954,
+    "persistence": "loaded",
+    "nightFraction": 0
+   },
+   "render": {
+    "kind": "webgpu",
+    "version": "187",
+    "adapter": {
+     "vendor": "nvidia",
+     "architecture": "blackwell",
+     "device": null,
+     "description": null,
+     "subgroupMinSize": 32,
+     "subgroupMaxSize": 32,
+     "isFallbackAdapter": false
+    },
+    "device": "GPUDevice",
+    "queue": "GPUQueue",
+    "context": "GPUCanvasContext",
+    "actualSize": [
+     2560,
+     1600
+    ],
+    "first": {
+     "calls": 78,
+     "commandBuffers": 78,
+     "swapTexture": {
+      "width": 2560,
+      "height": 1600,
+      "format": "bgra8unorm"
+     }
+    },
+    "frames": 3040,
+    "logDepth": true,
+    "errors": [],
+    "lost": false,
+    "draw": {
+     "renderCalls": 1174,
+     "triangles": 871801,
+     "lines": 0,
+     "points": 0,
+     "textureCount": 41,
+     "geometryCount": 726,
+     "programCount": 34,
+     "trackerGpuBytes": 234440362
+    }
+   },
+   "terrain": {
+    "rings": 394,
+    "segments": 192,
+    "landTriangles": 150528,
+    "oceanTriangles": 71304
+   },
+   "atmosphere": {
+    "altitude": 66,
+    "insideCloud": 0,
+    "cloudCover": 0.47,
+    "rain": 0,
+    "wetness": 0.86,
+    "windDriftMetres": [
+     1.907026331143137,
+     1.6764029122432287
+    ],
+    "cloudBanks": 155
+   },
+   "lighting": {
+    "sky": "#4d8bbe",
+    "horizon": "#a4bac0",
+    "sunIntensity": 1.71717,
+    "hemisphere": 1.5987,
+    "sunDirection": [
+     6.123233995736766e-17,
+     0.955336489125606,
+     0.29552020666133955
+    ],
+    "fogDensity": 0.00027885555660704713,
+    "skyVisibility": 1,
+    "shadowIntensity": 0.580336,
+    "reflectionIntensity": 0.9548000000000001,
+    "gradientVertices": 2967
+   },
+   "anchors": {
+    "podium": {
+     "local": [
+      0,
+      0,
+      0
+     ],
+     "world": [
+      0,
+      0,
+      0
+     ],
+     "ndc": [
+      0.017527,
+      -0.275981,
+      0.999379
+     ]
+    },
+    "westCape": {
+     "local": [
+      -655,
+      0,
+      805
+     ],
+     "world": [
+      -654.90928,
+      -14.957992,
+      804.888504
+     ],
+     "ndc": [
+      1.003301,
+      0.440103,
+      1.00042
+     ]
+    },
+    "eastHook": {
+     "local": [
+      555,
+      0,
+      595
+     ],
+     "world": [
+      554.952748,
+      -9.194747,
+      594.949343
+     ],
+     "ndc": [
+      -46.934681,
+      7.89518,
+      1.010809
+     ]
+    },
+    "tideIslet": {
+     "local": [
+      308,
+      7,
+      464
+     ],
+     "world": [
+      308.047602,
+      2.691471,
+      464.071711
+     ],
+     "ndc": [
+      20.544102,
+      -4.539424,
+      0.992278
+     ]
+    },
+    "forkSaddle": {
+     "local": [
+      -480,
+      308.034948,
+      -280
+     ],
+     "world": [
+      -484.087908,
+      303.709447,
+      -282.384613
+     ],
+     "ndc": [
+      -1.586705,
+      1.242788,
+      0.999522
+     ]
+    },
+    "eastTerrace": {
+     "local": [
+      225,
+      0,
+      -75
+     ],
+     "world": [
+      224.998372,
+      -0.781247,
+      -74.999457
+     ],
+     "ndc": [
+      0.55861,
+      -0.177405,
+      0.999542
+     ]
+    },
+    "foldleaf": {
+     "local": [
+      100,
+      0,
+      50
+     ],
+     "world": [
+      99.999839,
+      -0.173611,
+      49.99992
+     ],
+     "ndc": [
+      0.460388,
+      -0.297343,
+      0.999347
+     ]
+    },
+    "landmark": {
+     "local": [
+      0,
+      0,
+      0
+     ],
+     "world": [
+      0,
+      0,
+      0
+     ],
+     "ndc": [
+      0.017527,
+      -0.275981,
+      0.999379
+     ]
+    },
+    "matrix": {
+     "local": [
+      165,
+      0,
+      -75
+     ],
+     "world": [
+      164.999303,
+      -0.456249,
+      -74.999683
+     ],
+     "ndc": [
+      0.41043,
+      -0.185879,
+      0.999526
+     ]
+    },
+    "tidalWalk": {
+     "local": [
+      -80,
+      0,
+      195.256
+     ],
+     "world": [
+      -79.999542,
+      -0.6184,
+      195.254882
+     ],
+     "ndc": [
+      -0.129949,
+      -0.749371,
+      0.998639
+     ]
+    },
+    "research": {
+     "local": [
+      165,
+      0,
+      -75
+     ],
+     "world": [
+      164.999303,
+      -0.456249,
+      -74.999683
+     ],
+     "ndc": [
+      0.41043,
+      -0.185879,
+      0.999526
+     ]
+    },
+    "ring": {
+     "local": [
+      0,
+      0,
+      0
+     ],
+     "world": [
+      0,
+      0,
+      0
+     ],
+     "ndc": [
+      0.017527,
+      -0.275981,
+      0.999379
+     ]
+    }
+   },
+   "sources": [
+    {
+     "path": "/docs/v2r/evidence/A7/landmark/north-exchanger.glb",
+     "sha256": "e5e7a15687b260514a6d53451accdf0f7cfe824a636b8bba80d2a17faec0cc34",
+     "bytes": 75604,
+     "meshCount": 1,
+     "primitiveCount": 5,
+     "triangles": 1536,
+     "materials": 5,
+     "embeddedImages": 0,
+     "uvPrimitives": 0,
+     "normalPrimitives": 5,
+     "tangentPrimitives": 0,
+     "normalMappedMaterials": 0,
+     "ormMappedMaterials": 0
+    },
+    {
+     "path": "/docs/v2r/evidence/A7/research/research-center.glb",
+     "sha256": "a110153ae5599bbf2d78f81535cbfabef07b3231054ca67172e27964a9992d7b",
+     "bytes": 4490332,
+     "meshCount": 13,
+     "primitiveCount": 58,
+     "triangles": 82008,
+     "materials": 20,
+     "embeddedImages": 0,
+     "uvPrimitives": 0,
+     "normalPrimitives": 58,
+     "tangentPrimitives": 0,
+     "normalMappedMaterials": 0,
+     "ormMappedMaterials": 0
+    },
+    {
+     "path": "/docs/v2r/evidence/A7/generic/foldleaf.glb",
+     "sha256": "466bae50ec1181317940c2b2c374915fc58d79766d772dd712eaa0bb9c64897c",
+     "bytes": 893888,
+     "meshCount": 17,
+     "primitiveCount": 71,
+     "triangles": 11742,
+     "materials": 14,
+     "embeddedImages": 0,
+     "uvPrimitives": 0,
+     "normalPrimitives": 71,
+     "tangentPrimitives": 0,
+     "normalMappedMaterials": 0,
+     "ormMappedMaterials": 0
+    },
+    {
+     "path": "/docs/v2r/evidence/A5/generic/runtime/matrix-marker.glb",
+     "sha256": "f28d6058346454f9ce572e6e4b6678e5d814edbab5d96381f5f6a7ae6ee1834a",
+     "bytes": 994952,
+     "meshCount": 47,
+     "primitiveCount": 47,
+     "triangles": 13124,
+     "materials": 5,
+     "embeddedImages": 0,
+     "uvPrimitives": 0,
+     "normalPrimitives": 47,
+     "tangentPrimitives": 0,
+     "normalMappedMaterials": 0,
+     "ormMappedMaterials": 0
+    },
+    {
+     "path": "/docs/v2r/evidence/A7/celestial/tidal-walk.glb",
+     "sha256": "9c82df82a6659c825208ed8e7407831f8e7ffaca82533f2c382e6ab1785cd0e4",
+     "bytes": 317180,
+     "meshCount": 288,
+     "primitiveCount": 288,
+     "triangles": 3214,
+     "materials": 14,
+     "embeddedImages": 0,
+     "uvPrimitives": 0,
+     "normalPrimitives": 288,
+     "tangentPrimitives": 0,
+     "normalMappedMaterials": 0,
+     "ormMappedMaterials": 0
+    },
+    {
+     "path": "/docs/v2r/evidence/A7/research/research-center-far.glb",
+     "sha256": "ce42ae8a4a8d034aa04b1bd8ea900b70964805c1f982e27b4c70da4e0e6f5863",
+     "bytes": 241068,
+     "meshCount": 14,
+     "primitiveCount": 41,
+     "triangles": 4144,
+     "materials": 15,
+     "embeddedImages": 0,
+     "uvPrimitives": 0,
+     "normalPrimitives": 41,
+     "tangentPrimitives": 0,
+     "normalMappedMaterials": 0,
+     "ormMappedMaterials": 0
+    },
+    {
+     "path": "/docs/v2r/evidence/A7/generic/foldleaf-far.glb",
+     "sha256": "5ece952af3e20ddbfc3fc4b80dc68fdf6f62ae650905eb26f696a972ec962573",
+     "bytes": 563616,
+     "meshCount": 17,
+     "primitiveCount": 64,
+     "triangles": 7198,
+     "materials": 14,
+     "embeddedImages": 0,
+     "uvPrimitives": 0,
+     "normalPrimitives": 64,
+     "tangentPrimitives": 0,
+     "normalMappedMaterials": 0,
+     "ormMappedMaterials": 0
+    },
+    {
+     "path": "/docs/v2r/evidence/A7/celestial/tidal-walk-far.glb",
+     "sha256": "18d341180161f949afe666146475571d573cd3329e1aef2492ff58bab7959665",
+     "bytes": 193824,
+     "meshCount": 151,
+     "primitiveCount": 151,
+     "triangles": 2102,
+     "materials": 13,
+     "embeddedImages": 0,
+     "uvPrimitives": 0,
+     "normalPrimitives": 151,
+     "tangentPrimitives": 0,
+     "normalMappedMaterials": 0,
+     "ormMappedMaterials": 0
+    },
+    {
+     "path": "/docs/v2r/evidence/A7/landmark/meridian-court.glb",
+     "sha256": "7799e8c8c430c7f362dd674f333f681bec947cf9b1d57ee611d73f61391483a1",
+     "bytes": 11107456,
+     "meshCount": 62,
+     "primitiveCount": 165,
+     "triangles": 158532,
+     "materials": 27,
+     "embeddedImages": 27,
+     "uvPrimitives": 109,
+     "normalPrimitives": 165,
+     "tangentPrimitives": 109,
+     "normalMappedMaterials": 10,
+     "ormMappedMaterials": 10
+    },
+    {
+     "path": "/docs/v2r/evidence/A5/generic/runtime/foldleaf-entry.glb",
+     "sha256": "eeb43663b474580341a59b642ce5759cd02bc3e2e87b754c566379de453982a6",
+     "bytes": 6717540,
+     "meshCount": 9,
+     "primitiveCount": 44,
+     "triangles": 35280,
+     "materials": 11,
+     "embeddedImages": 18,
+     "uvPrimitives": 44,
+     "normalPrimitives": 44,
+     "tangentPrimitives": 44,
+     "normalMappedMaterials": 6,
+     "ormMappedMaterials": 6
+    }
+   ],
+   "frames": 3037,
+   "geometry": {
+    "worldId": "cognisphere.v2.a8.tidal-arc",
+    "terrainId": "P-ML-01.physical-globe",
+    "cityId": "P-ML-01/A8/Tidebay",
+    "atmosphereId": "A8 continuous spherical atmosphere",
+    "beforeFlight": {
+     "children": 9
+    },
+    "sphereCenter": [
+     0,
+     -36000,
+     0
+    ],
+    "planetRadius": 36000,
+    "stateWrites": 0
+   },
+   "recordId": 1,
+   "recordKind": "descent",
+   "traceLength": 733,
+   "captureShots": 2,
+   "orbits": {
+    "autos": [
+     {
+      "kind": "descent",
+      "id": 1,
+      "start": 1599.3999999985099
+     }
+    ],
+    "pressed": 0,
+    "pointerMoves": 0,
+    "manualActions": 0
+   },
+   "viewport": {
+    "css": [
+     2560,
+     1600
+    ],
+    "internal": [
+     2560,
+     1600
+    ],
+    "near": 0.24,
+    "far": 288000,
+    "fov": 46,
+    "canvasStable": true
+   }
+  }
+ },
+ "checks": {
+  "descent": {
+   "samples": 686,
+   "biomes": [
+    "deep-ocean"
+   ],
+   "phases": [
+    "bay",
+    "cloud",
+    "entry",
+    "low-city",
+    "orbit"
+   ],
+   "maxDisplacementBetweenTraceSamplesM": 538.9387408881978,
+   "maxElapsedGapMs": 84.80000000000291,
+   "maxCloudInterior": 1,
+   "id": 1,
+   "transitionSerials": [
+    0
+   ],
+   "minClearance": 66.0022,
+   "file": "descent-trace.json"
+  },
+  "palette": {
+   "dawn": {
+    "hhmm": "06:24",
+    "phase": 0.267,
+    "weather": "clear",
+    "wetness": 0.03,
+    "sunDirection": [
+     0.9943007903969989,
+     0.10184952582695524,
+     0.03150575034382879
+    ],
+    "daylight": 0.714574439859922,
+    "effectiveRate": 0
+   },
+   "noon": {
+    "hhmm": "12:00",
+    "phase": 0.5,
+    "weather": "clear",
+    "wetness": 0.03,
+    "sunDirection": [
+     6.123233995736766e-17,
+     0.955336489125606,
+     0.29552020666133955
+    ],
+    "daylight": 1,
+    "effectiveRate": 0
+   },
+   "dusk": {
+    "hhmm": "17:35",
+    "phase": 0.733,
+    "weather": "clear",
+    "wetness": 0.03,
+    "sunDirection": [
+     -0.9943007903969989,
+     0.10184952582695528,
+     0.031505750343828805
+    ],
+    "daylight": 0.7145744398599221,
+    "effectiveRate": 0
+   },
+   "night": {
+    "hhmm": "22:48",
+    "phase": 0.95,
+    "weather": "clear",
+    "wetness": 0.03,
+    "sunDirection": [
+     -0.30901699437494756,
+     -0.9085789932374416,
+     -0.28105641824215744
+    ],
+    "daylight": 0,
+    "effectiveRate": 0
+   },
+   "after-rain": {
+    "hhmm": "12:00",
+    "phase": 0.5,
+    "weather": "after-rain",
+    "wetness": 0.86,
+    "sunDirection": [
+     6.123233995736766e-17,
+     0.955336489125606,
+     0.29552020666133955
+    ],
+    "daylight": 1,
+    "effectiveRate": 0
+   }
+  },
+  "fixedLightingPose": {
+   "position": [
+    -115.20866351193284,
+    63.96226236036455,
+    365.6622798422216
+   ],
+   "target": [
+    -96.15475714329281,
+    60.748558665917734,
+    302.5542711534712
+   ],
+   "up": [
+    0.01395165923877988,
+    0.9988138095151137,
+    -0.04665109994835155
+   ],
+   "coordinate": [
+    -115,
+    66,
+    365
+   ],
+   "transitionSerial": 0
+  },
+  "lockPersistence": {
+   "lockedBefore": {
+    "version": 1,
+    "planetId": "P-ML-01",
+    "biomeId": "deep-ocean",
+    "phase": 0.5,
+    "hhmm": "12:00",
+    "daySec": 1200,
+    "elapsedSec": 1.954,
+    "speed": 1,
+    "effectiveRate": 0,
+    "paused": true,
+    "locked": true,
+    "sunDirection": [
+     6.123233995736766e-17,
+     0.955336489125606,
+     0.29552020666133955
+    ],
+    "solarElevation": 1.2707963267948965,
+    "daylight": 1,
+    "sunIntensity": 1,
+    "sunColor": [
+     1,
+     0.96,
+     0.88
+    ],
+    "weather": "after-rain",
+    "weatherOverride": "after-rain",
+    "cloudCover": 0.47,
+    "precipitation": 0,
+    "wetness": 0.86,
+    "haze": 0.32,
+    "wind": [
+     2.9944658726046276,
+     2.149632342556964
+    ],
+    "weatherT": 1.954,
+    "persistence": "saved",
+    "nightFraction": 0
+   },
+   "reloaded": {
+    "version": 1,
+    "planetId": "P-ML-01",
+    "biomeId": "deep-ocean",
+    "phase": 0.5,
+    "hhmm": "12:00",
+    "daySec": 1200,
+    "elapsedSec": 1.954,
+    "speed": 1,
+    "effectiveRate": 0,
+    "paused": true,
+    "locked": true,
+    "sunDirection": [
+     6.123233995736766e-17,
+     0.955336489125606,
+     0.29552020666133955
+    ],
+    "solarElevation": 1.2707963267948965,
+    "daylight": 1,
+    "sunIntensity": 1,
+    "sunColor": [
+     1,
+     0.96,
+     0.88
+    ],
+    "weather": "after-rain",
+    "weatherOverride": "after-rain",
+    "cloudCover": 0.47,
+    "precipitation": 0,
+    "wetness": 0.86,
+    "haze": 0.32,
+    "wind": [
+     2.9944658726046276,
+     2.149632342556964
+    ],
+    "weatherT": 1.954,
+    "persistence": "loaded",
+    "nightFraction": 0
+   },
+   "weatherByBiome": {
+    "deep-ocean": "after-rain"
+   },
+   "sameEnvironmentValue": true,
+   "learningSentinelSame": true,
+   "learningSentinelSHA": "7bd2f067217c873c08db68ee2ccde44d363b8c8f8527c7e603bb825dbbf3f89f",
+   "observedKeys": [
+    "cognisphere.v2r.a8.environment.v1.P-ML-01",
+    "test.cognisphere.a8.sentinel.learning.fixture"
+   ],
+   "onlySimulation": true,
+   "sameBayAfterReload": {
+    "version": 1,
+    "planetId": "P-ML-01",
+    "biomeId": "deep-ocean",
+    "phase": 0.5,
+    "hhmm": "12:00",
+    "daySec": 1200,
+    "elapsedSec": 1.954,
+    "speed": 1,
+    "effectiveRate": 0,
+    "paused": true,
+    "locked": true,
+    "sunDirection": [
+     6.123233995736766e-17,
+     0.955336489125606,
+     0.29552020666133955
+    ],
+    "solarElevation": 1.2707963267948965,
+    "daylight": 1,
+    "sunIntensity": 1,
+    "sunColor": [
+     1,
+     0.96,
+     0.88
+    ],
+    "weather": "after-rain",
+    "weatherOverride": "after-rain",
+    "cloudCover": 0.47,
+    "precipitation": 0,
+    "wetness": 0.86,
+    "haze": 0.32,
+    "wind": [
+     2.9944658726046276,
+     2.149632342556964
+    ],
+    "weatherT": 1.954,
+    "persistence": "loaded",
+    "nightFraction": 0
+   },
+   "matchesPreviousCamera": true
+  },
+  "reopened-descent": {
+   "samples": 690,
+   "biomes": [
+    "deep-ocean"
+   ],
+   "phases": [
+    "bay",
+    "cloud",
+    "entry",
+    "low-city",
+    "orbit"
+   ],
+   "maxDisplacementBetweenTraceSamplesM": 424.33971287199466,
+   "maxElapsedGapMs": 97.09999999999854,
+   "maxCloudInterior": 1,
+   "id": 1,
+   "transitionSerials": [
+    0
+   ],
+   "minClearance": 66.0005,
+   "file": "reopened-descent-trace.json"
+  }
+ },
+ "browser": "Chrome/159.0.8154.108",
+ "cdpHardware": {
+  "devices": [
+   {
+    "deviceString": "NVIDIA GeForce RTX 5070 Laptop GPU",
+    "vendorId": 4318,
+    "deviceId": 11608,
+    "driverVersion": "32.0.15.9621"
+   },
+   {
+    "deviceString": "Intel(R) UHD Graphics",
+    "vendorId": 32902,
+    "deviceId": 42891,
+    "driverVersion": "32.0.101.6651"
+   },
+   {
+    "deviceString": "Intel(R) UHD Graphics",
+    "vendorId": 32902,
+    "deviceId": 42891,
+    "driverVersion": "32.0.101.6651"
+   },
+   {
+    "deviceString": "Intel(R) UHD Graphics",
+    "vendorId": 32902,
+    "deviceId": 42891,
+    "driverVersion": "32.0.101.6651"
+   },
+   {
+    "deviceString": "Microsoft Basic Render Driver",
+    "vendorId": 5140,
+    "deviceId": 140,
+    "driverVersion": "10.0.26100.10248"
+   }
+  ],
+  "webgl": "enabled"
+ },
+ "urlPath": "/docs/v2r/evidence/A8/runtime/index.html?backend=webgpu",
+ "initialRenderer": {
+  "kind": "webgpu",
+  "version": "187",
+  "adapter": {
+   "vendor": "nvidia",
+   "architecture": "blackwell",
+   "device": null,
+   "description": null,
+   "subgroupMinSize": 32,
+   "subgroupMaxSize": 32,
+   "isFallbackAdapter": false
+  },
+  "device": "GPUDevice",
+  "queue": "GPUQueue",
+  "context": "GPUCanvasContext",
+  "actualSize": [
+   2560,
+   1600
+  ],
+  "first": {
+   "calls": 78,
+   "commandBuffers": 78,
+   "swapTexture": {
+    "width": 2560,
+    "height": 1600,
+    "format": "bgra8unorm"
+   }
+  },
+  "frames": 10,
+  "logDepth": true,
+  "errors": [],
+  "lost": false,
+  "draw": {
+   "renderCalls": 901,
+   "triangles": 869577,
+   "lines": 0,
+   "points": 710,
+   "textureCount": 41,
+   "geometryCount": 438,
+   "programCount": 34,
+   "trackerGpuBytes": 234205168
+  }
+ },
+ "glbSources": [
+  {
+   "path": "/docs/v2r/evidence/A5/generic/runtime/matrix-marker.glb",
+   "sha256": "f28d6058346454f9ce572e6e4b6678e5d814edbab5d96381f5f6a7ae6ee1834a",
+   "bytes": 994952,
+   "meshCount": 47,
+   "primitiveCount": 47,
+   "triangles": 13124,
+   "materials": 5,
+   "embeddedImages": 0,
+   "uvPrimitives": 0,
+   "normalPrimitives": 47,
+   "tangentPrimitives": 0,
+   "normalMappedMaterials": 0,
+   "ormMappedMaterials": 0
+  },
+  {
+   "path": "/docs/v2r/evidence/A7/generic/foldleaf.glb",
+   "sha256": "466bae50ec1181317940c2b2c374915fc58d79766d772dd712eaa0bb9c64897c",
+   "bytes": 893888,
+   "meshCount": 17,
+   "primitiveCount": 71,
+   "triangles": 11742,
+   "materials": 14,
+   "embeddedImages": 0,
+   "uvPrimitives": 0,
+   "normalPrimitives": 71,
+   "tangentPrimitives": 0,
+   "normalMappedMaterials": 0,
+   "ormMappedMaterials": 0
+  },
+  {
+   "path": "/docs/v2r/evidence/A7/landmark/north-exchanger.glb",
+   "sha256": "e5e7a15687b260514a6d53451accdf0f7cfe824a636b8bba80d2a17faec0cc34",
+   "bytes": 75604,
+   "meshCount": 1,
+   "primitiveCount": 5,
+   "triangles": 1536,
+   "materials": 5,
+   "embeddedImages": 0,
+   "uvPrimitives": 0,
+   "normalPrimitives": 5,
+   "tangentPrimitives": 0,
+   "normalMappedMaterials": 0,
+   "ormMappedMaterials": 0
+  },
+  {
+   "path": "/docs/v2r/evidence/A7/celestial/tidal-walk.glb",
+   "sha256": "9c82df82a6659c825208ed8e7407831f8e7ffaca82533f2c382e6ab1785cd0e4",
+   "bytes": 317180,
+   "meshCount": 288,
+   "primitiveCount": 288,
+   "triangles": 3214,
+   "materials": 14,
+   "embeddedImages": 0,
+   "uvPrimitives": 0,
+   "normalPrimitives": 288,
+   "tangentPrimitives": 0,
+   "normalMappedMaterials": 0,
+   "ormMappedMaterials": 0
+  },
+  {
+   "path": "/docs/v2r/evidence/A7/research/research-center.glb",
+   "sha256": "a110153ae5599bbf2d78f81535cbfabef07b3231054ca67172e27964a9992d7b",
+   "bytes": 4490332,
+   "meshCount": 13,
+   "primitiveCount": 58,
+   "triangles": 82008,
+   "materials": 20,
+   "embeddedImages": 0,
+   "uvPrimitives": 0,
+   "normalPrimitives": 58,
+   "tangentPrimitives": 0,
+   "normalMappedMaterials": 0,
+   "ormMappedMaterials": 0
+  },
+  {
+   "path": "/docs/v2r/evidence/A5/generic/runtime/foldleaf-entry.glb",
+   "sha256": "eeb43663b474580341a59b642ce5759cd02bc3e2e87b754c566379de453982a6",
+   "bytes": 6717540,
+   "meshCount": 9,
+   "primitiveCount": 44,
+   "triangles": 35280,
+   "materials": 11,
+   "embeddedImages": 18,
+   "uvPrimitives": 44,
+   "normalPrimitives": 44,
+   "tangentPrimitives": 44,
+   "normalMappedMaterials": 6,
+   "ormMappedMaterials": 6
+  },
+  {
+   "path": "/docs/v2r/evidence/A7/research/research-center-far.glb",
+   "sha256": "ce42ae8a4a8d034aa04b1bd8ea900b70964805c1f982e27b4c70da4e0e6f5863",
+   "bytes": 241068,
+   "meshCount": 14,
+   "primitiveCount": 41,
+   "triangles": 4144,
+   "materials": 15,
+   "embeddedImages": 0,
+   "uvPrimitives": 0,
+   "normalPrimitives": 41,
+   "tangentPrimitives": 0,
+   "normalMappedMaterials": 0,
+   "ormMappedMaterials": 0
+  },
+  {
+   "path": "/docs/v2r/evidence/A7/generic/foldleaf-far.glb",
+   "sha256": "5ece952af3e20ddbfc3fc4b80dc68fdf6f62ae650905eb26f696a972ec962573",
+   "bytes": 563616,
+   "meshCount": 17,
+   "primitiveCount": 64,
+   "triangles": 7198,
+   "materials": 14,
+   "embeddedImages": 0,
+   "uvPrimitives": 0,
+   "normalPrimitives": 64,
+   "tangentPrimitives": 0,
+   "normalMappedMaterials": 0,
+   "ormMappedMaterials": 0
+  },
+  {
+   "path": "/docs/v2r/evidence/A7/celestial/tidal-walk-far.glb",
+   "sha256": "18d341180161f949afe666146475571d573cd3329e1aef2492ff58bab7959665",
+   "bytes": 193824,
+   "meshCount": 151,
+   "primitiveCount": 151,
+   "triangles": 2102,
+   "materials": 13,
+   "embeddedImages": 0,
+   "uvPrimitives": 0,
+   "normalPrimitives": 151,
+   "tangentPrimitives": 0,
+   "normalMappedMaterials": 0,
+   "ormMappedMaterials": 0
+  },
+  {
+   "path": "/docs/v2r/evidence/A7/landmark/meridian-court.glb",
+   "sha256": "7799e8c8c430c7f362dd674f333f681bec947cf9b1d57ee611d73f61391483a1",
+   "bytes": 11107456,
+   "meshCount": 62,
+   "primitiveCount": 165,
+   "triangles": 158532,
+   "materials": 27,
+   "embeddedImages": 27,
+   "uvPrimitives": 109,
+   "normalPrimitives": 165,
+   "tangentPrimitives": 109,
+   "normalMappedMaterials": 10,
+   "ormMappedMaterials": 10
+  }
+ ],
+ "initialGeometry": {
+  "worldId": "cognisphere.v2.a8.tidal-arc",
+  "terrainId": "P-ML-01.physical-globe",
+  "cityId": "P-ML-01/A8/Tidebay",
+  "atmosphereId": "A8 continuous spherical atmosphere",
+  "beforeFlight": {
+   "children": 9
+  },
+  "sphereCenter": [
+   0,
+   -36000,
+   0
+  ],
+  "planetRadius": 36000,
+  "stateWrites": 0
+ },
+ "frameIntervalsMs": [
+  18.200000000000045,
+  36.299999999999955,
+  12.200000000000045,
+  12,
+  6.099999999999909,
+  12.200000000000045,
+  6,
+  6.100000000000136,
+  6,
+  12.099999999999909,
+  6.2000000000000455,
+  12,
+  6.099999999999909,
+  12.100000000000136,
+  6,
+  6.099999999999909,
+  12.200000000000045,
+  6.099999999999909,
+  11.900000000000091,
+  6.2000000000000455,
+  6,
+  6.099999999999909,
+  6.099999999999909,
+  12.100000000000136,
+  6,
+  12.200000000000045,
+  12.099999999999909,
+  6,
+  12.200000000000045,
+  12.099999999999909,
+  12.100000000000136,
+  6,
+  6.099999999999909,
+  12.099999999999909,
+  12.100000000000136,
+  6.099999999999909,
+  6.100000000000136,
+  6,
+  6,
+  6.199999999999818,
+  6,
+  6.100000000000136,
+  6,
+  6.099999999999909,
+  6,
+  6.2000000000000455,
+  5.900000000000091,
+  6.099999999999909,
+  6.099999999999909,
+  6,
+  6,
+  6.100000000000136,
+  6.099999999999909,
+  6.100000000000136,
+  6,
+  6.099999999999909,
+  6.2000000000000455,
+  5.899999999999864,
+  6.100000000000136,
+  6,
+  6.2000000000000455,
+  12,
+  6.099999999999909,
+  6,
+  12.200000000000045,
+  6,
+  6,
+  6.099999999999909,
+  6,
+  6,
+  6.100000000000136,
+  6.199999999999818,
+  6,
+  6.100000000000136,
+  6,
+  6.099999999999909,
+  6.100000000000136,
+  6,
+  6.099999999999909,
+  6.099999999999909,
+  6,
+  12,
+  6.100000000000136,
+  6.2000000000000455,
+  6,
+  6,
+  6.099999999999909,
+  6,
+  6.2000000000000455,
+  5.899999999999864,
+  6,
+  6.200000000000273,
+  6.099999999999909,
+  6,
+  6,
+  6.400000000000091,
+  5.799999999999727,
+  6.099999999999909,
+  6.5,
+  5.5,
+  6.100000000000364,
+  12.299999999999727,
+  5.800000000000182,
+  6.299999999999727,
+  5.900000000000091,
+  6.099999999999909,
+  6.100000000000364,
+  6,
+  6,
+  12.199999999999818,
+  6,
+  6,
+  6.099999999999909,
+  6,
+  6.200000000000273,
+  6,
+  6.099999999999909,
+  6,
+  6.099999999999909,
+  6.099999999999909,
+  5.900000000000091,
+  6.099999999999909,
+  6.200000000000273,
+  6,
+  6,
+  12.099999999999909,
+  6.099999999999909,
+  6,
+  6.099999999999909,
+  6,
+  6.099999999999909,
+  6.100000000000364,
+  6.099999999999909,
+  6.099999999999909,
+  6,
+  6.099999999999909,
+  6,
+  6,
+  6.099999999999909,
+  12.200000000000273,
+  6,
+  6,
+  6.099999999999909,
+  6,
+  6.099999999999909,
+  6.099999999999909,
+  6.100000000000364,
+  6,
+  6.099999999999909,
+  6,
+  6,
+  6.099999999999909,
+  6.099999999999909,
+  6,
+  6.099999999999909,
+  12.100000000000364,
+  6.099999999999909,
+  6.099999999999909,
+  6,
+  6.099999999999909,
+  6,
+  6.099999999999909,
+  12.100000000000364,
+  6,
+  6.099999999999909,
+  12.099999999999909,
+  6.199999999999818,
+  6,
+  6.100000000000364,
+  12.099999999999909,
+  6.099999999999909,
+  6,
+  6,
+  12.099999999999909,
+  6,
+  6.200000000000273,
+  6,
+  12.099999999999909,
+  6.099999999999909,
+  6.099999999999909,
+  6,
+  6,
+  6.099999999999909,
+  6.200000000000273,
+  5.900000000000091,
+  6.099999999999909,
+  6.199999999999818,
+  5.800000000000182,
+  6.099999999999909,
+  6.199999999999818,
+  6,
+  6,
+  12.200000000000273,
+  12.099999999999909,
+  12.099999999999909,
+  6,
+  6.099999999999909,
+  12.100000000000364,
+  6.099999999999909,
+  12.099999999999909,
+  6.199999999999818,
+  6,
+  6,
+  12.200000000000273,
+  6,
+  6.099999999999909,
+  12.099999999999909,
+  6.099999999999909,
+  5.900000000000091,
+  12.099999999999909,
+  6.200000000000273,
+  12,
+  6.099999999999909,
+  6.199999999999818,
+  5.900000000000091,
+  6.099999999999909,
+  6.100000000000364,
+  6,
+  6,
+  6.099999999999909,
+  6.099999999999909,
+  6.300000000000182,
+  11.899999999999636,
+  6.100000000000364,
+  6.099999999999909,
+  5.900000000000091,
+  12.199999999999818,
+  6.099999999999909,
+  5.900000000000091,
+  6.099999999999909,
+  6,
+  6.200000000000273,
+  6.099999999999909,
+  6,
+  6.099999999999909,
+  6,
+  6,
+  6.099999999999909,
+  6.099999999999909,
+  6.100000000000364,
+  6,
+  6,
+  6.199999999999818,
+  12,
+  6,
+  12.199999999999818,
+  12.100000000000364,
+  6.099999999999909,
+  6,
+  6.099999999999909,
+  12.099999999999909,
+  6.099999999999909,
+  12.200000000000273,
+  5.900000000000091,
+  6.199999999999818,
+  12,
+  6,
+  6.099999999999909,
+  6.099999999999909,
+  12.200000000000273,
+  6.099999999999909,
+  5.900000000000091,
+  6.099999999999909,
+  6.199999999999818,
+  12,
+  18.100000000000364,
+  12.199999999999818,
+  6,
+  6.099999999999909,
+  12.099999999999909,
+  6.100000000000364,
+  6.099999999999909,
+  6,
+  6,
+  6.099999999999909,
+  12.199999999999818,
+  6,
+  6,
+  6.100000000000364,
+  6,
+  6.099999999999909,
+  6.099999999999909,
+  6,
+  12.199999999999818,
+  6,
+  6,
+  6.100000000000364,
+  6,
+  6.099999999999909,
+  6.099999999999909,
+  6.099999999999909,
+  12.099999999999909,
+  12.200000000000273,
+  12,
+  12.099999999999909,
+  6.099999999999909,
+  6.099999999999909,
+  12.100000000000364,
+  5.899999999999636,
+  12.300000000000182,
+  6,
+  12.199999999999818,
+  6.100000000000364,
+  6,
+  6.099999999999909,
+  6,
+  12.099999999999909,
+  6,
+  6.099999999999909,
+  12.099999999999909,
+  6.100000000000364,
+  6,
+  6,
+  6.099999999999909,
+  6.099999999999909,
+  6.099999999999909,
+  6,
+  12.200000000000273,
+  6,
+  6,
+  6.199999999999818,
+  6.099999999999909,
+  5.900000000000091,
+  6,
+  6.300000000000182,
+  6,
+  12,
+  12.199999999999818,
+  6,
+  6.099999999999909,
+  6,
+  12.099999999999909,
+  6.200000000000273,
+  6.199999999999818,
+  5.800000000000182,
+  6.199999999999818,
+  12,
+  6,
+  12.400000000000091,
+  11.900000000000091,
+  18.199999999999818,
+  12.099999999999909,
+  18.100000000000364,
+  6.099999999999909,
+  12.099999999999909,
+  12.300000000000182,
+  12,
+  12.199999999999818,
+  18.199999999999818,
+  6,
+  12,
+  12.200000000000273,
+  6.099999999999909,
+  5.900000000000091,
+  6.099999999999909,
+  12.099999999999909,
+  6.099999999999909,
+  6,
+  12.100000000000364,
+  6.299999999999727,
+  5.900000000000091,
+  12.199999999999818,
+  6,
+  6.100000000000364,
+  6,
+  12.199999999999818,
+  6,
+  6,
+  12.199999999999818,
+  12.100000000000364,
+  6.099999999999454,
+  12,
+  12.300000000000182,
+  5.900000000000546,
+  6,
+  6.199999999999818,
+  6.099999999999454,
+  5.900000000000546,
+  6.099999999999454,
+  6,
+  6.100000000000364,
+  6,
+  6.199999999999818,
+  12.100000000000364,
+  12.399999999999636,
+  11.800000000000182,
+  6.100000000000364,
+  6,
+  6.099999999999454,
+  6.100000000000364,
+  6.099999999999454,
+  5.900000000000546,
+  6.099999999999454,
+  6.100000000000364,
+  6.100000000000364,
+  12.099999999999454,
+  6,
+  6.199999999999818,
+  6,
+  6,
+  12.100000000000364,
+  12.100000000000364,
+  6.099999999999454,
+  12.100000000000364,
+  6.099999999999454,
+  6.100000000000364,
+  6,
+  12.100000000000364,
+  6,
+  6.099999999999454,
+  6,
+  12.199999999999818,
+  6.100000000000364,
+  12.199999999999818,
+  6,
+  12.100000000000364,
+  6,
+  12.099999999999454,
+  6.100000000000364,
+  6,
+  6.199999999999818,
+  6,
+  12.199999999999818,
+  12.100000000000364,
+  12.100000000000364,
+  12.099999999999454,
+  12.100000000000364,
+  6,
+  12.099999999999454,
+  12.100000000000364,
+  6.100000000000364,
+  6,
+  6,
+  6.099999999999454,
+  6.100000000000364,
+  12.199999999999818,
+  6.100000000000364,
+  5.899999999999636,
+  6.100000000000364,
+  12.199999999999818,
+  12,
+  6.099999999999454,
+  6,
+  6.100000000000364,
+  6.100000000000364,
+  12.199999999999818,
+  5.899999999999636,
+  6.199999999999818,
+  6,
+  6.100000000000364,
+  6,
+  12.100000000000364,
+  6.199999999999818,
+  6,
+  6,
+  6,
+  6.099999999999454,
+  6.100000000000364,
+  6.100000000000364,
+  6.599999999999454,
+  11.5,
+  12.199999999999818,
+  18.100000000000364,
+  6.100000000000364,
+  12.199999999999818,
+  12,
+  18.300000000000182,
+  12,
+  6.099999999999454,
+  12,
+  6.199999999999818,
+  18.100000000000364,
+  18.199999999999818,
+  12.100000000000364,
+  6.099999999999454,
+  6,
+  6,
+  6.100000000000364,
+  6.199999999999818,
+  7,
+  5,
+  6.100000000000364,
+  12.199999999999818,
+  12.100000000000364,
+  6,
+  12.199999999999818,
+  12,
+  12.099999999999454,
+  12.200000000000728,
+  12.199999999999818,
+  12.099999999999454,
+  6.100000000000364,
+  5.800000000000182,
+  6.099999999999454,
+  6.100000000000364,
+  6,
+  12.300000000000182,
+  12,
+  6.099999999999454,
+  6,
+  12.200000000000728,
+  6,
+  12.099999999999454,
+  12.100000000000364,
+  12.199999999999818,
+  6.100000000000364,
+  6.099999999999454,
+  5.900000000000546,
+  6.099999999999454,
+  18.199999999999818,
+  12.200000000000728,
+  5.899999999999636,
+  6.100000000000364,
+  12.099999999999454,
+  12.199999999999818,
+  6.100000000000364,
+  12.100000000000364,
+  12.199999999999818,
+  12.099999999999454,
+  12,
+  18.200000000000728,
+  6.199999999999818,
+  5.899999999999636,
+  6.100000000000364,
+  12,
+  6.300000000000182,
+  5.899999999999636,
+  6,
+  6.100000000000364,
+  12.099999999999454,
+  12.100000000000364,
+  12.099999999999454,
+  6.200000000000728,
+  18.099999999999454,
+  12.199999999999818,
+  5.900000000000546,
+  12.099999999999454,
+  6.100000000000364,
+  6.199999999999818,
+  12,
+  6,
+  6.100000000000364,
+  6,
+  6.199999999999818,
+  5.899999999999636,
+  6.100000000000364,
+  6.100000000000364,
+  6.099999999999454,
+  12,
+  6.100000000000364,
+  6.199999999999818,
+  6,
+  6.100000000000364,
+  6,
+  6.099999999999454,
+  6.100000000000364,
+  5.899999999999636,
+  6.100000000000364,
+  12.099999999999454,
+  6.100000000000364,
+  6.100000000000364,
+  6,
+  6,
+  12.199999999999818,
+  12.099999999999454,
+  6.200000000000728,
+  6,
+  6,
+  12.099999999999454,
+  6,
+  6.100000000000364,
+  12.099999999999454,
+  12.100000000000364,
+  6.100000000000364,
+  6,
+  6.199999999999818,
+  6,
+  12.099999999999454,
+  12.200000000000728,
+  6.199999999999818,
+  5.800000000000182,
+  6,
+  12.299999999999272,
+  6,
+  6.100000000000364,
+  12.100000000000364,
+  12.099999999999454,
+  12.199999999999818,
+  6,
+  6.100000000000364,
+  6,
+  6,
+  6,
+  6.199999999999818,
+  6.100000000000364,
+  5.899999999999636,
+  6.199999999999818,
+  12,
+  6.300000000000182,
+  11.900000000000546,
+  6.099999999999454,
+  6,
+  6.100000000000364,
+  6.399999999999636,
+  5.699999999999818,
+  6.100000000000364,
+  6,
+  12.100000000000364,
+  18.199999999999818,
+  6.099999999999454,
+  12.100000000000364,
+  12.199999999999818,
+  5.900000000000546,
+  6.099999999999454,
+  6,
+  12.199999999999818,
+  12.100000000000364,
+  6.100000000000364,
+  6.099999999999454,
+  6,
+  6.100000000000364,
+  6,
+  12.199999999999818,
+  6,
+  6,
+  6.100000000000364,
+  12.199999999999818,
+  6.099999999999454,
+  6.100000000000364,
+  5.899999999999636,
+  6.200000000000728,
+  12,
+  12.099999999999454,
+  6,
+  6.199999999999818,
+  6,
+  6,
+  6.100000000000364,
+  6,
+  6,
+  6.199999999999818,
+  6,
+  6.100000000000364,
+  6.199999999999818,
+  12,
+  6,
+  12.199999999999818,
+  6,
+  6,
+  6.199999999999818,
+  6.100000000000364,
+  6,
+  12.100000000000364,
+  6,
+  6.099999999999454,
+  12.100000000000364,
+  12.199999999999818,
+  6,
+  6,
+  6.199999999999818,
+  6,
+  6,
+  6.100000000000364,
+  12.099999999999454,
+  6,
+  6.100000000000364,
+  12.100000000000364,
+  12.199999999999818,
+  6,
+  6.099999999999454,
+  6,
+  6.100000000000364,
+  6,
+  6.100000000000364,
+  6,
+  6.099999999999454,
+  6.199999999999818,
+  6,
+  5.900000000000546,
+  12.300000000000182,
+  6,
+  12.099999999999454,
+  6,
+  6.100000000000364,
+  6.099999999999454,
+  12.200000000000728,
+  5.899999999999636,
+  6.199999999999818,
+  12,
+  6.300000000000182,
+  12,
+  5.899999999999636,
+  6.100000000000364,
+  6,
+  12.100000000000364,
+  6.099999999999454,
+  6.199999999999818,
+  12.100000000000364,
+  12.100000000000364,
+  12.099999999999454,
+  12.199999999999818,
+  6,
+  12,
+  6.100000000000364,
+  6.100000000000364,
+  6,
+  6.099999999999454,
+  12.100000000000364,
+  6.099999999999454,
+  6,
+  6.100000000000364,
+  6,
+  6.199999999999818,
+  6,
+  12.100000000000364,
+  12.099999999999454,
+  6,
+  6.100000000000364,
+  6.100000000000364,
+  6.099999999999454,
+  12.100000000000364,
+  6.099999999999454,
+  5.900000000000546,
+  6.099999999999454,
+  6.200000000000728,
+  6,
+  6.099999999999454,
+  5.900000000000546,
+  12.099999999999454,
+  6.199999999999818,
+  6,
+  6.100000000000364,
+  6,
+  6.199999999999818,
+  6,
+  12.100000000000364,
+  6,
+  6.099999999999454,
+  6,
+  6.100000000000364,
+  12.100000000000364,
+  6,
+  12.199999999999818,
+  6,
+  6,
+  6.199999999999818,
+  6.100000000000364,
+  6,
+  6.099999999999454,
+  6,
+  6.100000000000364,
+  12.199999999999818,
+  12.100000000000364,
+  6,
+  6,
+  6,
+  6.199999999999818,
+  6,
+  12,
+  6.199999999999818,
+  6.100000000000364,
+  6,
+  6.099999999999454,
+  5.900000000000546,
+  6.199999999999818,
+  6,
+  6.099999999999454,
+  12.100000000000364,
+  6.100000000000364,
+  6.099999999999454,
+  12,
+  6.100000000000364,
+  6.099999999999454,
+  6,
+  6,
+  12.200000000000728,
+  6,
+  6.099999999999454,
+  6,
+  6.100000000000364,
+  6.199999999999818,
+  5.899999999999636,
+  12.300000000000182,
+  11.900000000000546,
+  12.299999999999272,
+  5.900000000000546,
+  6.099999999999454,
+  6.100000000000364,
+  6,
+  6.100000000000364,
+  6,
+  6.199999999999818,
+  5.899999999999636,
+  6.199999999999818,
+  12,
+  6.200000000000728,
+  5.899999999999636,
+  6.100000000000364,
+  6.099999999999454,
+  6,
+  6.100000000000364,
+  12.099999999999454,
+  6.100000000000364,
+  6,
+  6,
+  6.399999999999636,
+  5.800000000000182,
+  6,
+  6.199999999999818,
+  6,
+  6.400000000000546,
+  5.599999999999454,
+  6.200000000000728,
+  6.099999999999454,
+  6,
+  6.100000000000364,
+  6,
+  12.300000000000182,
+  5.899999999999636,
+  12.100000000000364,
+  6.099999999999454,
+  18.199999999999818,
+  12,
+  12.100000000000364,
+  6.199999999999818,
+  5.900000000000546,
+  6.199999999999818,
+  6,
+  12.099999999999454,
+  6.100000000000364,
+  6.100000000000364,
+  6,
+  6,
+  6.099999999999454,
+  12.100000000000364,
+  6,
+  6.099999999999454,
+  6.200000000000728,
+  5.899999999999636,
+  6.100000000000364,
+  6.099999999999454,
+  6.100000000000364,
+  6,
+  6,
+  6.199999999999818,
+  5.899999999999636,
+  6.200000000000728,
+  12.099999999999454,
+  12.100000000000364,
+  6,
+  6.099999999999454,
+  6.100000000000364,
+  6,
+  6,
+  6.100000000000364,
+  6.099999999999454,
+  6,
+  6.100000000000364,
+  6,
+  6.099999999999454,
+  6,
+  6.200000000000728,
+  6,
+  6.099999999999454,
+  6,
+  6.100000000000364,
+  6.099999999999454,
+  6,
+  6.100000000000364,
+  6,
+  12.199999999999818,
+  6.100000000000364,
+  5.899999999999636,
+  6.100000000000364,
+  6.099999999999454,
+  12,
+  6.100000000000364,
+  6.100000000000364,
+  6.099999999999454,
+  6,
+  6.100000000000364,
+  6.199999999999818,
+  5.899999999999636,
+  6,
+  6.200000000000728,
+  12.100000000000364,
+  6,
+  6,
+  6,
+  6.399999999999636,
+  12,
+  6,
+  6.100000000000364,
+  6.099999999998545,
+  12,
+  6.100000000000364,
+  6.100000000000364,
+  5.899999999999636,
+  6,
+  6.200000000000728,
+  6,
+  6.199999999998909,
+  5.900000000001455,
+  6.099999999998545,
+  6.100000000000364,
+  6,
+  6.100000000000364,
+  12.100000000000364,
+  6.100000000000364,
+  6,
+  6.099999999998545,
+  6,
+  6.100000000000364,
+  6.100000000000364,
+  6,
+  6.100000000000364,
+  6.100000000000364,
+  6,
+  6.099999999998545,
+  6,
+  6,
+  6.100000000000364,
+  6,
+  6.100000000000364,
+  6,
+  6.200000000000728,
+  6,
+  6.099999999998545,
+  6,
+  6.100000000000364,
+  6,
+  12.200000000000728,
+  12,
+  12.299999999999272,
+  12.100000000000364,
+  6.100000000000364,
+  6.100000000000364,
+  6,
+  5.899999999999636,
+  6.100000000000364,
+  6,
+  6.099999999998545,
+  6.100000000000364,
+  6,
+  6.100000000000364,
+  12.100000000000364,
+  12.100000000000364,
+  6.099999999998545,
+  6,
+  6.100000000000364,
+  6.100000000000364,
+  6,
+  6.100000000000364,
+  6,
+  6.100000000000364,
+  6,
+  6.199999999998909,
+  6,
+  6.100000000000364,
+  12.100000000000364,
+  12.100000000000364,
+  6,
+  6.099999999998545,
+  6.100000000000364,
+  6.100000000000364,
+  5.899999999999636,
+  6.100000000000364,
+  6.100000000000364,
+  6,
+  6.100000000000364,
+  6.099999999998545,
+  12.100000000000364,
+  12.100000000000364,
+  12.100000000000364,
+  6.100000000000364,
+  6,
+  6.099999999998545,
+  18.200000000000728,
+  6,
+  6,
+  6.100000000000364,
+  18.299999999999272,
+  12,
+  18.200000000000728,
+  12.100000000000364,
+  6.099999999998545,
+  12.100000000000364,
+  6.100000000000364,
+  6,
+  12.200000000000728,
+  12.099999999998545,
+  18.200000000000728,
+  18.100000000000364,
+  12.199999999998909,
+  6,
+  12.100000000000364,
+  12.200000000000728,
+  6.100000000000364,
+  12,
+  12.199999999998909,
+  18.100000000000364,
+  18.200000000000728,
+  6.099999999998545,
+  12,
+  12.100000000000364,
+  6.100000000000364,
+  12.200000000000728,
+  12.099999999998545,
+  6.100000000000364,
+  18.100000000000364,
+  12.200000000000728,
+  12.099999999998545,
+  12,
+  6.200000000000728,
+  6,
+  12.200000000000728,
+  5.899999999999636,
+  6.100000000000364,
+  6,
+  18.299999999999272,
+  12.100000000000364,
+  12.100000000000364,
+  12.199999999998909,
+  12.100000000000364,
+  12,
+  6.100000000000364,
+  12.100000000000364,
+  12.199999999998909,
+  12,
+  18.200000000000728,
+  6.100000000000364,
+  6,
+  18.299999999999272,
+  6,
+  6,
+  12.200000000000728,
+  6,
+  6,
+  12.199999999998909,
+  12.100000000000364,
+  18.200000000000728,
+  6.099999999998545,
+  12,
+  6.200000000000728,
+  12.100000000000364,
+  12.100000000000364,
+  6.099999999998545,
+  12.200000000000728,
+  5.899999999999636,
+  12.100000000000364,
+  6.200000000000728,
+  12.099999999998545,
+  12.200000000000728,
+  5.899999999999636,
+  6.100000000000364,
+  6,
+  12.100000000000364,
+  6.100000000000364,
+  12.199999999998909,
+  6,
+  6.100000000000364,
+  6,
+  6,
+  6,
+  6.100000000000364,
+  6.100000000000364,
+  6,
+  12.199999999998909,
+  6.100000000000364,
+  6,
+  6.100000000000364,
+  6.100000000000364,
+  5.899999999999636,
+  6.100000000000364,
+  6.099999999998545,
+  6,
+  6.100000000000364,
+  6,
+  6.300000000001091,
+  5.899999999999636,
+  6,
+  6.100000000000364,
+  6.099999999998545,
+  6.100000000000364,
+  12.100000000000364,
+  6,
+  6,
+  6.200000000000728,
+  6,
+  6,
+  6.099999999998545,
+  6.100000000000364,
+  6,
+  6,
+  6.100000000000364,
+  6.100000000000364,
+  6,
+  6.100000000000364,
+  6.199999999998909,
+  6.200000000000728,
+  5.799999999999272,
+  12.200000000000728,
+  5.899999999999636,
+  18.299999999999272,
+  6.100000000000364,
+  5.899999999999636,
+  6.100000000000364,
+  6.100000000000364,
+  6.100000000000364,
+  6,
+  6,
+  6.100000000000364,
+  6.099999999998545,
+  12.5,
+  5.600000000000364,
+  6,
+  6.100000000000364,
+  6.100000000000364,
+  12.199999999998909,
+  6,
+  12.100000000000364,
+  18.200000000000728,
+  6.100000000000364,
+  6,
+  12.199999999998909,
+  6,
+  6.100000000000364,
+  6,
+  12.100000000000364,
+  6.100000000000364,
+  6.099999999998545,
+  6,
+  12.200000000000728,
+  6,
+  6.100000000000364,
+  6.100000000000364,
+  12,
+  12.099999999998545,
+  6.200000000000728,
+  12,
+  12.100000000000364,
+  6,
+  6.199999999998909,
+  12.100000000000364,
+  6,
+  12.200000000000728,
+  6,
+  12.199999999998909,
+  6,
+  12.100000000000364,
+  6,
+  12.200000000000728,
+  18.19999999999891,
+  12,
+  6.100000000000364,
+  6.100000000000364,
+  6,
+  12.200000000000728,
+  12,
+  6.099999999998545,
+  12.200000000000728,
+  6.100000000000364,
+  12,
+  6.199999999998909,
+  12,
+  12.100000000000364,
+  6.100000000000364,
+  12.100000000000364,
+  6,
+  12.100000000000364,
+  6.099999999998545,
+  12.100000000000364,
+  6.100000000000364,
+  6.100000000000364,
+  6,
+  6.100000000000364,
+  12.199999999998909,
+  6.100000000000364,
+  5.899999999999636,
+  6,
+  6.200000000000728,
+  12.100000000000364,
+  6,
+  6.099999999998545,
+  6.300000000001091,
+  5.899999999999636,
+  12,
+  6.100000000000364,
+  6,
+  12.199999999998909,
+  6,
+  6.300000000001091,
+  12,
+  6,
+  6,
+  6,
+  6.199999999998909,
+  6,
+  6.100000000000364,
+  12,
+  6.100000000000364,
+  12.100000000000364,
+  6.100000000000364,
+  12.199999999998909,
+  6,
+  12.100000000000364,
+  6.100000000000364,
+  6,
+  12.100000000000364,
+  18.19999999999891,
+  6.100000000000364,
+  18.100000000000364,
+  12.199999999998909,
+  6,
+  6,
+  12.200000000000728,
+  6,
+  6.100000000000364,
+  6,
+  12.199999999998909,
+  6.300000000001091,
+  5.799999999999272,
+  6,
+  6.100000000000364,
+  6.100000000000364,
+  6,
+  6.100000000000364,
+  6.099999999998545,
+  6,
+  6.200000000000728,
+  6,
+  6,
+  12.200000000000728,
+  5.899999999999636,
+  6.100000000000364,
+  6.099999999998545,
+  6.100000000000364,
+  12.100000000000364,
+  6,
+  6.100000000000364,
+  18.19999999999891,
+  6,
+  12.100000000000364,
+  6.100000000000364,
+  6.100000000000364,
+  12.100000000000364,
+  6,
+  6.099999999998545,
+  6.100000000000364,
+  5.899999999999636,
+  6.100000000000364,
+  6.100000000000364,
+  6.100000000000364,
+  6,
+  6.199999999998909,
+  6,
+  6,
+  6,
+  6.200000000000728,
+  12.200000000000728,
+  5.899999999999636,
+  6,
+  6.100000000000364,
+  6.099999999998545,
+  6.100000000000364,
+  6,
+  6.100000000000364,
+  6,
+  12.200000000000728,
+  12,
+  6.099999999998545,
+  6.100000000000364,
+  6.100000000000364,
+  12.100000000000364,
+  6,
+  6.100000000000364,
+  6.099999999998545,
+  6,
+  6.100000000000364,
+  6,
+  6.200000000000728,
+  6,
+  6.100000000000364,
+  5.899999999999636,
+  6.100000000000364,
+  12.099999999998545,
+  6.100000000000364,
+  6.100000000000364,
+  6.100000000000364,
+  6,
+  6,
+  6.100000000000364,
+  6.099999999998545,
+  6.100000000000364,
+  6,
+  6,
+  6,
+  6.100000000000364,
+  6,
+  6.100000000000364,
+  6.100000000000364,
+  6.099999999998545,
+  6.100000000000364,
+  6,
+  6,
+  6.100000000000364,
+  6.100000000000364,
+  6.100000000000364,
+  12.199999999998909,
+  5.899999999999636,
+  6.100000000000364,
+  6,
+  6.100000000000364,
+  6,
+  6,
+  6.100000000000364,
+  6.100000000000364,
+  6,
+  6.099999999998545,
+  6,
+  6.100000000000364,
+  6.100000000000364,
+  6.100000000000364,
+  6,
+  6.100000000000364,
+  6.099999999998545,
+  6,
+  6.100000000000364,
+  6,
+  6.100000000000364,
+  12.100000000000364,
+  6.100000000000364,
+  12.099999999998545,
+  6,
+  6.200000000000728,
+  12,
+  6.200000000000728,
+  11.899999999999636,
+  12.199999999998909,
+  6,
+  6.100000000000364,
+  6.100000000000364,
+  12.100000000000364,
+  6.199999999998909,
+  5.900000000001455,
+  6.099999999998545,
+  6.100000000000364,
+  6,
+  6,
+  6,
+  6.200000000000728,
+  6,
+  6.100000000000364,
+  6,
+  6.099999999998545,
+  6.100000000000364,
+  6.100000000000364,
+  6,
+  6.100000000000364,
+  6,
+  6.100000000000364,
+  6,
+  6.199999999998909,
+  5.899999999999636,
+  6.100000000000364,
+  6.100000000000364,
+  6,
+  6,
+  6.200000000000728,
+  6,
+  6.099999999998545,
+  6,
+  6.100000000000364,
+  6,
+  6,
+  6.100000000000364,
+  6.200000000000728,
+  6,
+  12.099999999998545,
+  12.100000000000364,
+  6,
+  6.100000000000364,
+  6.100000000000364,
+  6,
+  6.199999999998909,
+  5.900000000001455,
+  6.199999999998909,
+  12,
+  6.100000000000364,
+  6.100000000000364,
+  6,
+  6.100000000000364,
+  12.099999999998545,
+  6.100000000000364,
+  6.100000000000364,
+  5.899999999999636,
+  6,
+  6.200000000000728,
+  6,
+  6.100000000000364,
+  6,
+  6.099999999998545,
+  6.100000000000364,
+  6.100000000000364,
+  6.100000000000364,
+  6,
+  6,
+  6.199999999998909,
+  6,
+  12.100000000000364,
+  6.100000000000364,
+  12,
+  6.100000000000364,
+  6,
+  12.199999999998909,
+  6,
+  12.100000000000364,
+  12.200000000000728,
+  18.100000000000364,
+  6.099999999998545,
+  6.100000000000364,
+  6,
+  6.100000000000364,
+  6.100000000000364,
+  6.100000000000364,
+  6,
+  6,
+  6,
+  6,
+  6.199999999998909,
+  6.100000000000364,
+  6.100000000000364,
+  6.299999999999272,
+  5.700000000000728,
+  6.399999999999636,
+  5.700000000000728,
+  12.199999999998909,
+  6,
+  6.100000000000364,
+  6,
+  12.100000000000364,
+  6.100000000000364,
+  6.099999999998545,
+  6,
+  12.100000000000364,
+  6.100000000000364,
+  12.100000000000364,
+  6.100000000000364,
+  12.099999999998545,
+  6,
+  6.200000000000728,
+  12,
+  6,
+  6.100000000000364,
+  6.100000000000364,
+  6.099999999998545,
+  18.100000000000364,
+  6.100000000000364,
+  12.100000000000364,
+  6.100000000000364,
+  6.099999999998545,
+  6,
+  6,
+  12.200000000000728,
+  6,
+  6.100000000000364,
+  6.100000000000364,
+  6.099999999998545,
+  6.100000000000364,
+  12,
+  12.100000000000364,
+  6,
+  6.100000000000364,
+  12.199999999998909,
+  6,
+  6.100000000000364,
+  6.100000000000364,
+  5.899999999999636,
+  6.200000000000728,
+  6,
+  6,
+  6.100000000000364,
+  6,
+  6.099999999998545,
+  6.200000000000728,
+  12,
+  6,
+  6.100000000000364,
+  6.100000000000364,
+  6,
+  6.099999999998545,
+  6,
+  6.300000000001091,
+  5.899999999999636,
+  6,
+  6,
+  6.100000000000364,
+  6.100000000000364,
+  6,
+  6.199999999998909,
+  6,
+  6,
+  6.200000000000728,
+  5.899999999999636,
+  6.200000000000728,
+  5.899999999999636,
+  6.100000000000364,
+  6.099999999998545,
+  6,
+  6.100000000000364,
+  6.100000000000364,
+  6.100000000000364,
+  6.100000000000364,
+  5.899999999999636,
+  6.199999999998909,
+  5.900000000001455,
+  6.099999999998545,
+  6.100000000000364,
+  12.100000000000364,
+  6.100000000000364,
+  12.100000000000364,
+  6,
+  12.099999999998545,
+  6.100000000000364,
+  6.100000000000364,
+  12.100000000000364,
+  6,
+  12.100000000000364,
+  6.099999999998545,
+  12.200000000000728,
+  5.899999999999636,
+  6.300000000001091,
+  5.899999999999636,
+  12.199999999998909,
+  12.100000000000364,
+  5.899999999999636,
+  6.100000000000364,
+  6.100000000000364,
+  12.200000000000728,
+  6,
+  6,
+  12.199999999998909,
+  6.100000000000364,
+  6,
+  6.100000000000364,
+  6,
+  12.100000000000364,
+  6.099999999998545,
+  6.100000000000364,
+  6,
+  6,
+  6.200000000000728,
+  6,
+  6,
+  12.199999999998909,
+  12,
+  6.100000000000364,
+  6.100000000000364,
+  12.100000000000364,
+  6.100000000000364,
+  12,
+  6.099999999998545,
+  6.100000000000364,
+  12.100000000000364,
+  6.100000000000364,
+  6.100000000000364,
+  12.099999999998545,
+  6.100000000000364,
+  12.100000000000364,
+  12.100000000000364,
+  6.100000000000364,
+  12,
+  6.099999999998545,
+  6.200000000000728,
+  5.899999999999636,
+  6,
+  6.100000000000364,
+  6.100000000000364,
+  6.100000000000364,
+  6,
+  6.099999999998545,
+  12.100000000000364,
+  6,
+  6.100000000000364,
+  6.100000000000364,
+  12.100000000000364,
+  6,
+  6.099999999998545,
+  12.100000000000364,
+  6.200000000000728,
+  5.899999999999636,
+  6.100000000000364,
+  6.100000000000364,
+  6.099999999998545,
+  6,
+  6,
+  6.100000000000364,
+  6.300000000001091,
+  11.899999999999636,
+  6.100000000000364,
+  12.099999999998545,
+  6.100000000000364,
+  5.899999999999636,
+  6.700000000000728,
+  5.5,
+  6.100000000000364,
+  18.19999999999891,
+  5.900000000001455,
+  12.199999999998909,
+  6,
+  6.100000000000364,
+  12.100000000000364,
+  12.199999999998909,
+  6,
+  6.100000000000364,
+  6,
+  6,
+  12.200000000000728,
+  24.299999999999272,
+  12.100000000000364,
+  5.899999999999636,
+  18.399999999999636,
+  18.100000000000364,
+  6.100000000000364,
+  12.100000000000364,
+  18.19999999999891,
+  12.100000000000364,
+  12.100000000000364,
+  6,
+  6,
+  12.299999999999272,
+  12,
+  6,
+  6.200000000000728,
+  5.899999999999636,
+  12.200000000000728,
+  12.100000000000364,
+  6.199999999998909,
+  12.100000000000364,
+  6.200000000000728,
+  5.799999999999272,
+  6.100000000000364,
+  6,
+  18.19999999999891,
+  12.200000000000728,
+  12.100000000000364,
+  6.100000000000364,
+  5.899999999999636,
+  12.199999999998909,
+  12.100000000000364,
+  18.200000000000728,
+  6.100000000000364,
+  6.099999999998545,
+  12,
+  18.30000000000109,
+  12,
+  6,
+  12.199999999998909,
+  6.100000000000364,
+  12.100000000000364,
+  6,
+  6,
+  6.100000000000364,
+  6.100000000000364,
+  6.099999999998545,
+  6,
+  6.100000000000364,
+  6,
+  12.100000000000364,
+  12.200000000000728,
+  12.199999999998909,
+  12,
+  12.100000000000364,
+  6,
+  18.200000000000728,
+  6.099999999998545,
+  18.200000000000728,
+  6.100000000000364,
+  6,
+  12.199999999998909,
+  12,
+  12.100000000000364,
+  18.30000000000109,
+  6,
+  12.099999999998545,
+  6,
+  12.200000000000728,
+  6.100000000000364,
+  12.100000000000364,
+  12.099999999998545,
+  6.100000000000364,
+  12,
+  6.100000000000364,
+  6.100000000000364,
+  18.19999999999891,
+  6,
+  12.200000000000728,
+  12.100000000000364,
+  12,
+  6.100000000000364,
+  6.099999999998545,
+  18.200000000000728,
+  6,
+  12.100000000000364,
+  6.100000000000364,
+  12.099999999998545,
+  6,
+  6.100000000000364,
+  12.200000000000728,
+  12,
+  6.100000000000364,
+  12.199999999998909,
+  12,
+  6.100000000000364,
+  12.100000000000364,
+  6,
+  6.199999999998909,
+  12,
+  12.200000000000728,
+  18.200000000000728,
+  6.099999999998545,
+  6,
+  12.100000000000364,
+  6,
+  6.100000000000364,
+  6.100000000000364,
+  6.100000000000364,
+  6,
+  12.199999999998909,
+  12.100000000000364,
+  12.100000000000364,
+  6,
+  6.100000000000364,
+  6,
+  6.099999999998545,
+  6.100000000000364,
+  6,
+  6.100000000000364,
+  6,
+  6.100000000000364,
+  6,
+  6.199999999998909,
+  12.100000000000364,
+  6.100000000000364,
+  6,
+  6,
+  6,
+  6.200000000000728,
+  6,
+  12,
+  6.199999999998909,
+  6.200000000000728,
+  12,
+  12.100000000000364,
+  12.099999999998545,
+  6,
+  6.100000000000364,
+  12.100000000000364,
+  12.200000000000728,
+  6,
+  6.099999999998545,
+  6,
+  12.200000000000728,
+  6.100000000000364,
+  12.100000000000364,
+  6,
+  12.199999999998909,
+  6,
+  6,
+  6.100000000000364,
+  6,
+  6,
+  6.100000000000364,
+  6.199999999998909,
+  6,
+  6,
+  12.200000000000728,
+  6,
+  6,
+  6.100000000000364,
+  6.100000000000364,
+  6,
+  6.099999999998545,
+  6,
+  12.200000000000728,
+  6.100000000000364,
+  12,
+  6.100000000000364,
+  12.099999999998545,
+  6.100000000000364,
+  12.100000000000364,
+  6.100000000000364,
+  6,
+  6.100000000000364,
+  6,
+  6.099999999998545,
+  12.100000000000364,
+  6.100000000000364,
+  12.200000000000728,
+  5.899999999999636,
+  12.199999999998909,
+  12.100000000000364,
+  12.100000000000364,
+  6.100000000000364,
+  12.100000000000364,
+  6,
+  12.099999999998545,
+  6.200000000000728,
+  6,
+  6,
+  6.100000000000364,
+  6,
+  6.100000000000364,
+  6,
+  12.099999999998545,
+  12.200000000000728,
+  6.100000000000364,
+  6,
+  6,
+  12.199999999998909,
+  6,
+  6.100000000000364,
+  6,
+  6.100000000000364,
+  6.100000000000364,
+  6.100000000000364,
+  6.099999999998545,
+  6,
+  6,
+  6,
+  12.5,
+  5.700000000000728,
+  6.200000000000728,
+  6.099999999998545,
+  6,
+  6.100000000000364,
+  12.100000000000364,
+  6.100000000000364,
+  12.100000000000364,
+  6,
+  6,
+  12.099999999998545,
+  6.100000000000364,
+  12.200000000000728,
+  5.899999999999636,
+  12.100000000000364,
+  6.299999999999272,
+  5.899999999999636,
+  6,
+  6.200000000000728,
+  6,
+  6,
+  6.100000000000364,
+  6,
+  6.100000000000364,
+  6,
+  12.199999999998909,
+  6,
+  6.100000000000364,
+  6.100000000000364,
+  6,
+  6.199999999998909,
+  6,
+  12.100000000000364,
+  6,
+  6.100000000000364,
+  6,
+  6.100000000000364,
+  6,
+  6,
+  6.100000000000364,
+  6.099999999998545,
+  6.200000000000728,
+  5.899999999999636,
+  6,
+  12.300000000001091,
+  6,
+  6.099999999998545,
+  6,
+  6,
+  6.100000000000364,
+  6,
+  6.200000000000728,
+  12,
+  12.199999999998909,
+  6,
+  12.200000000000728,
+  6,
+  6.100000000000364,
+  6,
+  12.100000000000364,
+  6.099999999998545,
+  12.100000000000364,
+  6,
+  6.200000000000728,
+  12,
+  6.199999999998909,
+  12,
+  12.100000000000364,
+  12.100000000000364,
+  18.200000000000728,
+  6.099999999998545,
+  6,
+  6.100000000000364,
+  6,
+  6.100000000000364,
+  6.200000000000728,
+  6,
+  6.099999999998545,
+  12,
+  6.100000000000364,
+  6.100000000000364,
+  12,
+  6.099999999998545,
+  6.100000000002183,
+  6,
+  6.099999999998545,
+  18.299999999999272,
+  5.900000000001455,
+  6.099999999998545,
+  6.100000000002183,
+  12,
+  12.200000000000728,
+  6,
+  6.099999999998545,
+  6.099999999998545,
+  6,
+  6.100000000002183,
+  6,
+  6,
+  6.200000000000728,
+  6,
+  6.099999999998545,
+  6.099999999998545,
+  6,
+  6,
+  6.100000000002183,
+  6.099999999998545,
+  6,
+  12.200000000000728,
+  12.099999999998545,
+  6,
+  6,
+  6.200000000000728,
+  6,
+  6.100000000002183,
+  6,
+  6.099999999998545,
+  12.099999999998545,
+  12.100000000002183,
+  6,
+  6.099999999998545,
+  6.100000000002183,
+  6,
+  6,
+  6.099999999998545,
+  6.200000000000728,
+  6,
+  6.099999999998545,
+  6,
+  6.100000000002183,
+  6,
+  12.19999999999709,
+  6,
+  6,
+  6.100000000002183,
+  6.099999999998545,
+  6.100000000002183,
+  12,
+  6.099999999998545,
+  6.099999999998545,
+  6.100000000002183,
+  6,
+  6.099999999998545,
+  12.200000000000728,
+  6,
+  6.200000000000728,
+  5.799999999999272,
+  6.200000000000728,
+  12,
+  6,
+  6.200000000000728,
+  6,
+  6.19999999999709,
+  5.80000000000291,
+  6.099999999998545,
+  6.099999999998545,
+  6.100000000002183,
+  6,
+  6.200000000000728,
+  12,
+  6.19999999999709,
+  6,
+  12,
+  6.200000000000728,
+  6,
+  18.200000000000728,
+  6,
+  6,
+  12.200000000000728,
+  6,
+  6.099999999998545,
+  12.100000000002183,
+  6,
+  12.099999999998545,
+  6.099999999998545,
+  6,
+  12.200000000000728,
+  6.100000000002183,
+  12,
+  12.19999999999709,
+  6.100000000002183,
+  6,
+  6.099999999998545,
+  18.299999999999272,
+  6,
+  6.100000000002183,
+  6,
+  12.099999999998545,
+  6.200000000000728,
+  5.900000000001455,
+  6,
+  12.19999999999709,
+  6,
+  6,
+  6.100000000002183,
+  6,
+  6.200000000000728,
+  6.19999999999709,
+  5.900000000001455,
+  6.099999999998545,
+  6,
+  6,
+  6.100000000002183,
+  6.099999999998545,
+  12.100000000002183,
+  6,
+  12.099999999998545,
+  6.099999999998545,
+  6,
+  6.200000000000728,
+  6,
+  6.100000000002183,
+  6.099999999998545,
+  12,
+  6.099999999998545,
+  6.100000000002183,
+  6,
+  6.099999999998545,
+  6,
+  6.200000000000728,
+  6,
+  6,
+  6,
+  6.099999999998545,
+  6.200000000000728,
+  5.900000000001455,
+  6.099999999998545,
+  6.200000000000728,
+  6,
+  6.099999999998545,
+  5.900000000001455,
+  6.400000000001455,
+  6.099999999998545,
+  11.900000000001455,
+  5.899999999997817,
+  6.100000000002183,
+  6,
+  6.099999999998545,
+  6.099999999998545,
+  12,
+  6.100000000002183,
+  6.099999999998545,
+  6,
+  6.100000000002183,
+  6.099999999998545,
+  6,
+  6.200000000000728,
+  6,
+  6.099999999998545,
+  6,
+  6.100000000002183,
+  6,
+  6.099999999998545,
+  6,
+  6.200000000000728,
+  12.099999999998545,
+  6,
+  6,
+  6.100000000002183,
+  6,
+  6.099999999998545,
+  6,
+  6.099999999998545,
+  6.100000000002183,
+  6.099999999998545,
+  6,
+  6,
+  6.100000000002183,
+  6,
+  6.099999999998545,
+  6.099999999998545,
+  6.100000000002183,
+  5.899999999997817,
+  6.200000000000728,
+  12.100000000002183,
+  12.099999999998545,
+  18.200000000000728,
+  6.099999999998545,
+  6,
+  6.100000000002183,
+  5.899999999997817,
+  6.100000000002183,
+  6,
+  6.099999999998545,
+  6.099999999998545,
+  6.100000000002183,
+  6.099999999998545,
+  6,
+  6.100000000002183,
+  6,
+  6.099999999998545,
+  6.099999999998545,
+  6,
+  6,
+  6.200000000000728,
+  6,
+  6.100000000002183,
+  6,
+  6,
+  6.099999999998545,
+  6.099999999998545,
+  6,
+  6,
+  6.100000000002183,
+  6,
+  6.099999999998545,
+  6.100000000002183,
+  6.099999999998545,
+  6,
+  6.099999999998545,
+  6,
+  6.200000000000728,
+  6,
+  6,
+  6.100000000002183,
+  6,
+  6.099999999998545,
+  6.099999999998545,
+  6,
+  6.100000000002183,
+  6,
+  6,
+  6.200000000000728,
+  6,
+  6,
+  6.099999999998545,
+  6.099999999998545,
+  6.200000000000728,
+  6,
+  6,
+  6.100000000002183,
+  6,
+  12.19999999999709,
+  6,
+  6,
+  6.100000000002183,
+  6,
+  6.099999999998545,
+  12.100000000002183,
+  6,
+  12.19999999999709,
+  12.100000000002183,
+  12.200000000000728,
+  6.099999999998545,
+  6,
+  12.200000000000728,
+  12,
+  6.099999999998545,
+  12.100000000002183,
+  6,
+  6.099999999998545,
+  12.099999999998545,
+  6.100000000002183,
+  12.200000000000728,
+  5.899999999997817,
+  12.200000000000728,
+  6,
+  12.200000000000728,
+  12.099999999998545,
+  12.200000000000728,
+  6,
+  6,
+  12.299999999999272,
+  12.100000000002183,
+  5.899999999997817,
+  6.100000000002183,
+  6,
+  6.099999999998545,
+  18.299999999999272,
+  5.900000000001455,
+  12.200000000000728,
+  5.899999999997817,
+  6.100000000002183,
+  12.19999999999709,
+  6,
+  12.200000000000728,
+  6,
+  12.100000000002183,
+  6.19999999999709,
+  6,
+  12.100000000002183,
+  6,
+  6.099999999998545,
+  12.200000000000728,
+  5.900000000001455,
+  6.099999999998545,
+  12.099999999998545,
+  12.100000000002183,
+  6.299999999999272,
+  5.799999999999272,
+  6.100000000002183,
+  12.19999999999709,
+  12,
+  6.100000000002183,
+  6.099999999998545,
+  6,
+  6.100000000002183,
+  12,
+  6.099999999998545,
+  18.299999999999272,
+  12.200000000000728,
+  6,
+  5.900000000001455,
+  6.19999999999709,
+  12.200000000000728,
+  12,
+  6,
+  12.200000000000728,
+  6,
+  12.099999999998545,
+  6.100000000002183,
+  12.200000000000728,
+  12.19999999999709,
+  5.80000000000291,
+  6.19999999999709,
+  6,
+  12.100000000002183,
+  6.200000000000728,
+  12,
+  6.099999999998545,
+  6.099999999998545,
+  12.100000000002183,
+  6,
+  6.099999999998545,
+  12.100000000002183,
+  12.099999999998545,
+  6,
+  12.200000000000728,
+  6.099999999998545,
+  12,
+  6.100000000002183,
+  12.099999999998545,
+  12.200000000000728,
+  6,
+  6,
+  12.200000000000728,
+  6.099999999998545,
+  12,
+  6.099999999998545,
+  6.100000000002183,
+  6,
+  6.200000000000728,
+  6,
+  5.899999999997817,
+  6.100000000002183,
+  6.099999999998545,
+  6,
+  12.200000000000728,
+  6.099999999998545,
+  6,
+  6,
+  6.100000000002183,
+  6,
+  6.099999999998545,
+  6.099999999998545,
+  6,
+  6.100000000002183,
+  6.099999999998545,
+  6,
+  6,
+  6.200000000000728,
+  6,
+  6,
+  6.099999999998545,
+  6.100000000002183,
+  6.200000000000728,
+  6,
+  6,
+  6,
+  6,
+  6.19999999999709,
+  5.900000000001455,
+  6.099999999998545,
+  6.200000000000728,
+  6,
+  6,
+  6.100000000002183,
+  12.099999999998545,
+  6.200000000000728,
+  6,
+  5.899999999997817,
+  6.100000000002183,
+  6.099999999998545,
+  6.100000000002183,
+  6,
+  6.099999999998545,
+  6.099999999998545,
+  6,
+  6,
+  6.100000000002183,
+  6.099999999998545,
+  6,
+  6,
+  12.200000000000728,
+  6.099999999998545,
+  12.100000000002183,
+  6.099999999998545,
+  6,
+  12.200000000000728,
+  6,
+  12.099999999998545,
+  6.100000000002183,
+  6.099999999998545,
+  5.900000000001455,
+  6.200000000000728,
+  12.099999999998545,
+  12.099999999998545,
+  18.200000000000728,
+  6,
+  12.200000000000728,
+  12.099999999998545,
+  6,
+  12.200000000000728,
+  12,
+  6.100000000002183,
+  6,
+  12.099999999998545,
+  6.099999999998545,
+  12.100000000002183,
+  12.099999999998545,
+  12.200000000000728,
+  6.099999999998545,
+  6,
+  6,
+  6,
+  6.200000000000728,
+  6,
+  12.200000000000728,
+  6.099999999998545,
+  12.100000000002183,
+  5.899999999997817,
+  6.200000000000728,
+  6.100000000002183,
+  12,
+  6.099999999998545,
+  6.099999999998545,
+  6,
+  6.100000000002183,
+  12.099999999998545,
+  6,
+  6.100000000002183,
+  6.099999999998545,
+  6.099999999998545,
+  6,
+  6,
+  12.200000000000728,
+  6,
+  6.200000000000728,
+  5.900000000001455,
+  6.19999999999709,
+  5.900000000001455,
+  6.099999999998545,
+  6.100000000002183,
+  6.099999999998545,
+  5.900000000001455,
+  6.099999999998545,
+  6.100000000002183,
+  6.099999999998545,
+  6.099999999998545,
+  6,
+  6,
+  6.100000000002183,
+  12.099999999998545,
+  6,
+  12.200000000000728,
+  12.099999999998545,
+  6.100000000002183,
+  6,
+  12.200000000000728,
+  6,
+  18.299999999999272,
+  5.899999999997817,
+  6.200000000000728,
+  6,
+  6,
+  6,
+  6.100000000002183,
+  6.099999999998545,
+  12.099999999998545,
+  12.200000000000728,
+  5.900000000001455,
+  6.200000000000728,
+  12.099999999998545,
+  6,
+  6,
+  6.200000000000728,
+  12.099999999998545,
+  6.100000000002183,
+  12,
+  6,
+  6.19999999999709,
+  6,
+  6.100000000002183,
+  6,
+  6,
+  6.099999999998545,
+  12.100000000002183,
+  6.099999999998545,
+  6,
+  6.200000000000728,
+  12.200000000000728,
+  6.099999999998545,
+  12,
+  6,
+  6,
+  6,
+  6.099999999998545,
+  6.200000000000728,
+  6,
+  6.100000000002183,
+  6.099999999998545,
+  6,
+  6.099999999998545,
+  12,
+  6.200000000000728,
+  12,
+  6.100000000002183,
+  6,
+  6.099999999998545,
+  6.099999999998545,
+  6.100000000002183,
+  12,
+  6.200000000000728,
+  6,
+  6.099999999998545,
+  12.200000000000728,
+  6,
+  12.099999999998545,
+  6,
+  6.100000000002183,
+  6,
+  6.099999999998545,
+  6,
+  6,
+  12.099999999998545,
+  6.100000000002183,
+  6.099999999998545,
+  12.100000000002183,
+  6.099999999998545,
+  12,
+  6.200000000000728,
+  6,
+  6,
+  6.099999999998545,
+  6.100000000002183,
+  6,
+  6.19999999999709,
+  12.100000000002183,
+  6.099999999998545,
+  6,
+  12.100000000002183,
+  6,
+  6.19999999999709,
+  5.900000000001455,
+  6,
+  6.099999999998545,
+  6.100000000002183,
+  6.200000000000728,
+  5.899999999997817,
+  6.299999999999272,
+  5.900000000001455,
+  6.099999999998545,
+  5.900000000001455,
+  6.200000000000728,
+  6,
+  6,
+  6.099999999998545,
+  6.100000000002183,
+  6,
+  6.099999999998545,
+  6.200000000000728,
+  5.899999999997817,
+  6.100000000002183,
+  6,
+  6.099999999998545,
+  6,
+  6.100000000002183,
+  6.099999999998545,
+  6,
+  6.099999999998545,
+  6.100000000002183,
+  6,
+  6.200000000000728,
+  5.899999999997817,
+  6,
+  6.100000000002183,
+  6.099999999998545,
+  6,
+  6.099999999998545,
+  6.100000000002183,
+  12.099999999998545,
+  6.100000000002183,
+  6,
+  6,
+  6.099999999998545,
+  6,
+  6.099999999998545,
+  6.100000000002183,
+  6.099999999998545,
+  6,
+  6.100000000002183,
+  6,
+  6.099999999998545,
+  6,
+  6.099999999998545,
+  6,
+  12.30000000000291,
+  5.899999999997817,
+  6.100000000002183,
+  6,
+  6.099999999998545,
+  6,
+  6.200000000000728,
+  6,
+  6.099999999998545,
+  6.100000000002183,
+  5.899999999997817,
+  6.100000000002183,
+  6.099999999998545,
+  6,
+  6.099999999998545,
+  6.100000000002183,
+  12,
+  6.099999999998545,
+  6.200000000000728,
+  5.900000000001455,
+  6.19999999999709,
+  6,
+  6.100000000002183,
+  6,
+  6.200000000000728,
+  5.899999999997817,
+  6.100000000002183,
+  12.099999999998545,
+  6.099999999998545,
+  6.100000000002183,
+  5.899999999997817,
+  6.100000000002183,
+  6.099999999998545,
+  6.100000000002183,
+  6,
+  6.099999999998545,
+  6,
+  6,
+  6.099999999998545,
+  6,
+  6.100000000002183,
+  6.099999999998545,
+  6.100000000002183,
+  6,
+  6.19999999999709,
+  6,
+  6,
+  6.100000000002183,
+  6,
+  6.099999999998545,
+  6.100000000002183,
+  6,
+  6.099999999998545,
+  6,
+  6,
+  6.099999999998545,
+  6.100000000002183,
+  6.099999999998545,
+  6,
+  6,
+  6.100000000002183,
+  12.099999999998545,
+  6.200000000000728,
+  6,
+  6,
+  6.099999999998545,
+  6,
+  6,
+  6.100000000002183,
+  6.099999999998545,
+  6.099999999998545,
+  6,
+  6.200000000000728,
+  6.299999999999272,
+  5.80000000000291,
+  6,
+  5.899999999997817,
+  6.299999999999272,
+  6,
+  6,
+  6,
+  6.100000000002183,
+  6,
+  6.200000000000728,
+  6,
+  6.099999999998545,
+  6,
+  6,
+  6.099999999998545,
+  6.100000000002183,
+  6.099999999998545,
+  6,
+  6,
+  6.299999999999272,
+  12.100000000002183,
+  5.899999999997817,
+  6.100000000002183,
+  6.099999999998545,
+  6.100000000002183,
+  6,
+  6,
+  6.099999999998545,
+  6.099999999998545,
+  6,
+  12.100000000002183,
+  6.099999999998545,
+  6.100000000002183,
+  6,
+  6,
+  6.099999999998545,
+  6.099999999998545,
+  6,
+  6,
+  6.200000000000728,
+  6.200000000000728,
+  5.900000000001455,
+  5.899999999997817,
+  6.200000000000728,
+  6,
+  12.099999999998545,
+  6.100000000002183,
+  6.099999999998545,
+  6,
+  12.100000000002183,
+  6.099999999998545,
+  12.200000000000728,
+  6,
+  6,
+  6.099999999998545,
+  6.100000000002183,
+  6,
+  6.099999999998545,
+  6,
+  6.200000000000728,
+  5.899999999997817,
+  12.200000000000728,
+  6.100000000002183,
+  6.099999999998545,
+  5.900000000001455,
+  12.099999999998545,
+  6.200000000000728,
+  6.099999999998545,
+  5.900000000001455,
+  6.099999999998545,
+  5.900000000001455,
+  6.200000000000728,
+  6,
+  6.19999999999709,
+  6,
+  6,
+  6.100000000002183,
+  6.099999999998545,
+  6,
+  6.100000000002183,
+  6,
+  6.099999999998545,
+  6.099999999998545,
+  6.100000000002183,
+  6,
+  6.099999999998545,
+  6,
+  12,
+  6.200000000000728,
+  6,
+  6.099999999998545,
+  6,
+  6.200000000000728,
+  5.900000000001455,
+  6.099999999998545,
+  6.200000000000728,
+  5.900000000001455,
+  6.099999999998545,
+  6,
+  6.200000000000728,
+  6.5,
+  5.899999999997817,
+  5.80000000000291,
+  6,
+  6,
+  6.099999999998545,
+  6.099999999998545,
+  6,
+  6.100000000002183,
+  6,
+  12.200000000000728,
+  6,
+  6.099999999998545,
+  5.900000000001455,
+  12.299999999999272,
+  6,
+  6,
+  6,
+  6.200000000000728,
+  6,
+  6.099999999998545,
+  6,
+  6.099999999998545,
+  6.100000000002183,
+  6,
+  6,
+  6.099999999998545,
+  6.100000000002183,
+  6,
+  6.099999999998545,
+  6,
+  6.200000000000728,
+  6,
+  6,
+  6.200000000000728,
+  12,
+  6.099999999998545,
+  6,
+  6.099999999998545,
+  12.100000000002183,
+  6.099999999998545,
+  6,
+  6.100000000002183,
+  6.099999999998545,
+  6.099999999998545,
+  6,
+  5.900000000001455,
+  6.299999999999272,
+  6,
+  6,
+  6.100000000002183,
+  6,
+  6.099999999998545,
+  6,
+  6.099999999998545,
+  6,
+  6,
+  6.30000000000291,
+  5.899999999997817,
+  6.100000000002183,
+  6,
+  6.099999999998545,
+  6,
+  6.099999999998545,
+  6,
+  6.100000000002183,
+  6.099999999998545,
+  6.100000000002183,
+  6,
+  6,
+  6.099999999998545,
+  12.099999999998545,
+  6.100000000002183,
+  6,
+  12.200000000000728,
+  12.099999999998545,
+  12.099999999998545,
+  6.5,
+  5.600000000002183,
+  6.200000000000728,
+  12,
+  6,
+  6.099999999998545,
+  6.099999999998545,
+  6,
+  6.200000000000728,
+  6,
+  6,
+  6,
+  6.200000000000728,
+  6,
+  6.099999999998545,
+  6.100000000002183,
+  6,
+  6.099999999998545,
+  6,
+  6.100000000002183,
+  12,
+  6.099999999998545,
+  6.200000000000728,
+  5.899999999997817,
+  6.200000000000728,
+  12.100000000002183,
+  6,
+  6,
+  6.299999999999272,
+  5.899999999997817,
+  6.100000000002183,
+  6.099999999998545,
+  12,
+  6,
+  6.100000000002183,
+  6.099999999998545,
+  6.099999999998545,
+  6,
+  6.100000000002183,
+  6.099999999998545,
+  6,
+  6,
+  6.100000000002183,
+  6,
+  6.19999999999709,
+  6,
+  6,
+  6.200000000000728,
+  6,
+  6,
+  6.100000000002183,
+  6,
+  6.099999999998545,
+  6,
+  6.099999999998545,
+  6,
+  12.200000000000728,
+  6.100000000002183,
+  5.899999999997817,
+  12.200000000000728,
+  12,
+  6.099999999998545,
+  6.200000000000728,
+  5.900000000001455,
+  6.200000000000728,
+  6,
+  6.099999999998545,
+  6,
+  6.099999999998545,
+  6.100000000002183,
+  6,
+  12.200000000000728,
+  6,
+  12.19999999999709,
+  6.100000000002183,
+  5.899999999997817,
+  6.200000000000728,
+  12.200000000000728,
+  12,
+  12,
+  6.099999999998545,
+  6.200000000000728,
+  5.900000000001455,
+  6.099999999998545,
+  6,
+  6,
+  12.299999999999272,
+  6,
+  6.100000000002183,
+  12,
+  6.200000000000728,
+  6,
+  6,
+  12.19999999999709,
+  6,
+  6,
+  6.200000000000728,
+  6,
+  6.100000000002183,
+  6,
+  6.099999999998545,
+  6,
+  6.200000000000728,
+  6,
+  6,
+  6.099999999998545,
+  6,
+  6.100000000002183,
+  6,
+  6.099999999998545,
+  6,
+  6.099999999998545,
+  6,
+  6.200000000000728,
+  5.900000000001455,
+  6.200000000000728,
+  6,
+  6,
+  6.19999999999709,
+  12.100000000002183,
+  6,
+  6.200000000000728,
+  5.899999999997817,
+  12.100000000002183,
+  12.099999999998545,
+  6.200000000000728,
+  6.099999999998545,
+  12,
+  6.100000000002183,
+  6.099999999998545,
+  6,
+  6.099999999998545,
+  6,
+  6,
+  6.100000000002183,
+  6.099999999998545,
+  6.100000000002183,
+  6,
+  12.099999999998545,
+  6,
+  6.099999999998545,
+  12.100000000002183,
+  6.200000000000728,
+  5.899999999997817,
+  12.299999999999272,
+  6,
+  6,
+  12.100000000002183,
+  6,
+  6.099999999998545,
+  6,
+  6.100000000002183,
+  6.099999999998545,
+  6,
+  6.099999999998545,
+  6,
+  6.200000000000728,
+  6.100000000002183,
+  6,
+  6,
+  6.099999999998545,
+  6,
+  12.200000000000728,
+  6.099999999998545,
+  5.900000000001455,
+  6.200000000000728,
+  6,
+  6,
+  6.099999999998545,
+  6.099999999998545,
+  12.100000000002183,
+  6.200000000000728,
+  5.799999999999272,
+  6.099999999998545,
+  6.299999999999272,
+  5.900000000001455,
+  6.200000000000728,
+  5.899999999997817,
+  6.100000000002183,
+  6,
+  6.099999999998545,
+  12,
+  6.200000000000728,
+  6,
+  6,
+  78.90000000000146,
+  36.19999999999709,
+  12.100000000002183,
+  6.099999999998545,
+  6.100000000002183,
+  12.19999999999709,
+  6,
+  6,
+  12.200000000000728,
+  6,
+  12.200000000000728,
+  6,
+  6,
+  12.200000000000728,
+  12.099999999998545,
+  6.100000000002183,
+  6,
+  6.099999999998545,
+  12.099999999998545,
+  6,
+  12.200000000000728,
+  6.100000000002183,
+  6,
+  12.099999999998545,
+  12.200000000000728,
+  5.899999999997817,
+  6.200000000000728,
+  6,
+  6,
+  6.200000000000728,
+  6,
+  6,
+  6.099999999998545,
+  6.100000000002183,
+  12.099999999998545,
+  6.100000000002183,
+  6.099999999998545,
+  6,
+  6,
+  6.099999999998545,
+  6,
+  6.100000000002183,
+  6,
+  6.099999999998545,
+  6.100000000002183,
+  6.099999999998545,
+  6.099999999998545,
+  12,
+  6.100000000002183,
+  6,
+  6.099999999998545,
+  12.100000000002183,
+  6,
+  12.19999999999709,
+  6.100000000002183,
+  6,
+  12.099999999998545,
+  6,
+  6.100000000002183,
+  6.19999999999709,
+  6.100000000002183,
+  6,
+  6,
+  6,
+  6.099999999998545,
+  12.100000000002183,
+  6.099999999998545,
+  12,
+  12.200000000000728,
+  6.099999999998545,
+  6,
+  12.100000000002183,
+  6.099999999998545,
+  6,
+  6,
+  6.299999999999272,
+  5.900000000001455,
+  6.099999999998545,
+  6.100000000002183,
+  6,
+  12.099999999998545,
+  12.099999999998545,
+  6,
+  6.100000000002183,
+  12.200000000000728,
+  6,
+  6,
+  12.099999999998545,
+  12.200000000000728,
+  6,
+  12.200000000000728,
+  6.099999999998545,
+  12.099999999998545,
+  6.100000000002183,
+  6,
+  12.200000000000728,
+  5.899999999997817,
+  6.200000000000728,
+  12,
+  6.200000000000728,
+  5.899999999997817,
+  12.200000000000728,
+  6.100000000002183,
+  6.099999999998545,
+  12,
+  6,
+  6.099999999998545,
+  12.200000000000728,
+  6,
+  12.200000000000728,
+  6,
+  6.099999999998545,
+  12.100000000002183,
+  6.200000000000728,
+  5.899999999997817,
+  6.100000000002183,
+  6.099999999998545,
+  6,
+  6,
+  6.099999999998545,
+  6,
+  12.100000000002183,
+  6.099999999998545,
+  12.100000000002183,
+  12.19999999999709,
+  6,
+  12.100000000002183,
+  6.099999999998545,
+  12.100000000002183,
+  18.19999999999709,
+  6.100000000002183,
+  6.099999999998545,
+  6
+ ],
+ "completion": {
+  "ready": true,
+  "fault": null,
+  "world": {
+   "worldId": "cognisphere.v2.a8.tidal-arc",
+   "planetId": "P-ML-01",
+   "simulation": true,
+   "simulationOnly": true,
+   "workspacesOpened": 0,
+   "learningWrites": 0,
+   "rewards": 0,
+   "simulationEvidenceWrites": 0,
+   "worldRebuilds": 0,
+   "positionResets": 0,
+   "loopback": true
+  },
+  "plan": {
+   "radius": 36000,
+   "center": [
+    0,
+    -36000,
+    0
+   ],
+   "axis": "+X east, -Z north at datum, outgoing radial +Y"
+  },
+  "pose": {
+   "position": [
+    -115.20866351193284,
+    63.96226236036455,
+    365.6622798422216
+   ],
+   "target": [
+    -96.15475714329281,
+    60.748558665917734,
+    302.5542711534712
+   ],
+   "forward": [
+    0.2886955510400004,
+    -0.04869248021889113,
+    -0.956181949829552
+   ],
+   "up": [
+    0.01395165923877988,
+    0.9988138095151137,
+    -0.04665109994835155
+   ],
+   "right": [
+    0.9573192936602686,
+    0.00012764027191745306,
+    0.2890324440158326
+   ],
+   "radialUp": [
+    -0.003194384281925715,
+    0.9999434997604493,
+    0.010138697938285965
+   ],
+   "coordinate": [
+    -115,
+    66,
+    365
+   ],
+   "headingDeg": 16.800000000000022,
+   "pitchDeg": -3.4,
+   "altitude": 66,
+   "phase": "low-city",
+   "phaseLabel": "城市低空",
+   "planetId": "P-ML-01",
+   "mode": "manual",
+   "paused": false,
+   "routeId": "descent",
+   "routeSeconds": 21.8,
+   "routeComplete": true,
+   "elapsed": 23.672600000000468,
+   "speedMps": 0,
+   "speedMultiplier": 1,
+   "clearance": 66,
+   "biome": "deep-ocean",
+   "biomeLabel": "外海",
+   "groundHeight": 0,
+   "blockedBy": null,
+   "transitionSerial": 0
+  },
+  "environment": {
+   "version": 1,
+   "planetId": "P-ML-01",
+   "biomeId": "deep-ocean",
+   "phase": 0.5,
+   "hhmm": "12:00",
+   "daySec": 1200,
+   "elapsedSec": 1.954,
+   "speed": 1,
+   "effectiveRate": 0,
+   "paused": true,
+   "locked": true,
+   "sunDirection": [
+    6.123233995736766e-17,
+    0.955336489125606,
+    0.29552020666133955
+   ],
+   "solarElevation": 1.2707963267948965,
+   "daylight": 1,
+   "sunIntensity": 1,
+   "sunColor": [
+    1,
+    0.96,
+    0.88
+   ],
+   "weather": "after-rain",
+   "weatherOverride": "after-rain",
+   "cloudCover": 0.47,
+   "precipitation": 0,
+   "wetness": 0.86,
+   "haze": 0.32,
+   "wind": [
+    2.9944658726046276,
+    2.149632342556964
+   ],
+   "weatherT": 1.954,
+   "persistence": "loaded",
+   "nightFraction": 0
+  },
+  "render": {
+   "kind": "webgpu",
+   "version": "187",
+   "adapter": {
+    "vendor": "nvidia",
+    "architecture": "blackwell",
+    "device": null,
+    "description": null,
+    "subgroupMinSize": 32,
+    "subgroupMaxSize": 32,
+    "isFallbackAdapter": false
+   },
+   "device": "GPUDevice",
+   "queue": "GPUQueue",
+   "context": "GPUCanvasContext",
+   "actualSize": [
+    2560,
+    1600
+   ],
+   "first": {
+    "calls": 78,
+    "commandBuffers": 78,
+    "swapTexture": {
+     "width": 2560,
+     "height": 1600,
+     "format": "bgra8unorm"
+    }
+   },
+   "frames": 3109,
+   "logDepth": true,
+   "errors": [],
+   "lost": false,
+   "draw": {
+    "renderCalls": 1174,
+    "triangles": 871801,
+    "lines": 0,
+    "points": 0,
+    "textureCount": 41,
+    "geometryCount": 726,
+    "programCount": 34,
+    "trackerGpuBytes": 234440362
+   }
+  },
+  "terrain": {
+   "rings": 394,
+   "segments": 192,
+   "landTriangles": 150528,
+   "oceanTriangles": 71304
+  },
+  "atmosphere": {
+   "altitude": 66,
+   "insideCloud": 0,
+   "cloudCover": 0.47,
+   "rain": 0,
+   "wetness": 0.86,
+   "windDriftMetres": [
+    1.907026331143137,
+    1.6764029122432287
+   ],
+   "cloudBanks": 155
+  },
+  "lighting": {
+   "sky": "#4d8bbe",
+   "horizon": "#a4bac0",
+   "sunIntensity": 1.71717,
+   "hemisphere": 1.5987,
+   "sunDirection": [
+    6.123233995736766e-17,
+    0.955336489125606,
+    0.29552020666133955
+   ],
+   "fogDensity": 0.00027885555660704713,
+   "skyVisibility": 1,
+   "shadowIntensity": 0.580336,
+   "reflectionIntensity": 0.9548000000000001,
+   "gradientVertices": 2967
+  },
+  "anchors": {
+   "podium": {
+    "local": [
+     0,
+     0,
+     0
+    ],
+    "world": [
+     0,
+     0,
+     0
+    ],
+    "ndc": [
+     0.017527,
+     -0.275981,
+     0.999379
+    ]
+   },
+   "westCape": {
+    "local": [
+     -655,
+     0,
+     805
+    ],
+    "world": [
+     -654.90928,
+     -14.957992,
+     804.888504
+    ],
+    "ndc": [
+     1.003301,
+     0.440103,
+     1.00042
+    ]
+   },
+   "eastHook": {
+    "local": [
+     555,
+     0,
+     595
+    ],
+    "world": [
+     554.952748,
+     -9.194747,
+     594.949343
+    ],
+    "ndc": [
+     -46.934681,
+     7.89518,
+     1.010809
+    ]
+   },
+   "tideIslet": {
+    "local": [
+     308,
+     7,
+     464
+    ],
+    "world": [
+     308.047602,
+     2.691471,
+     464.071711
+    ],
+    "ndc": [
+     20.544102,
+     -4.539424,
+     0.992278
+    ]
+   },
+   "forkSaddle": {
+    "local": [
+     -480,
+     308.034948,
+     -280
+    ],
+    "world": [
+     -484.087908,
+     303.709447,
+     -282.384613
+    ],
+    "ndc": [
+     -1.586705,
+     1.242788,
+     0.999522
+    ]
+   },
+   "eastTerrace": {
+    "local": [
+     225,
+     0,
+     -75
+    ],
+    "world": [
+     224.998372,
+     -0.781247,
+     -74.999457
+    ],
+    "ndc": [
+     0.55861,
+     -0.177405,
+     0.999542
+    ]
+   },
+   "foldleaf": {
+    "local": [
+     100,
+     0,
+     50
+    ],
+    "world": [
+     99.999839,
+     -0.173611,
+     49.99992
+    ],
+    "ndc": [
+     0.460388,
+     -0.297343,
+     0.999347
+    ]
+   },
+   "landmark": {
+    "local": [
+     0,
+     0,
+     0
+    ],
+    "world": [
+     0,
+     0,
+     0
+    ],
+    "ndc": [
+     0.017527,
+     -0.275981,
+     0.999379
+    ]
+   },
+   "matrix": {
+    "local": [
+     165,
+     0,
+     -75
+    ],
+    "world": [
+     164.999303,
+     -0.456249,
+     -74.999683
+    ],
+    "ndc": [
+     0.41043,
+     -0.185879,
+     0.999526
+    ]
+   },
+   "tidalWalk": {
+    "local": [
+     -80,
+     0,
+     195.256
+    ],
+    "world": [
+     -79.999542,
+     -0.6184,
+     195.254882
+    ],
+    "ndc": [
+     -0.129949,
+     -0.749371,
+     0.998639
+    ]
+   },
+   "research": {
+    "local": [
+     165,
+     0,
+     -75
+    ],
+    "world": [
+     164.999303,
+     -0.456249,
+     -74.999683
+    ],
+    "ndc": [
+     0.41043,
+     -0.185879,
+     0.999526
+    ]
+   },
+   "ring": {
+    "local": [
+     0,
+     0,
+     0
+    ],
+    "world": [
+     0,
+     0,
+     0
+    ],
+    "ndc": [
+     0.017527,
+     -0.275981,
+     0.999379
+    ]
+   }
+  },
+  "sources": [
+   {
+    "path": "/docs/v2r/evidence/A7/landmark/north-exchanger.glb",
+    "sha256": "e5e7a15687b260514a6d53451accdf0f7cfe824a636b8bba80d2a17faec0cc34",
+    "bytes": 75604,
+    "meshCount": 1,
+    "primitiveCount": 5,
+    "triangles": 1536,
+    "materials": 5,
+    "embeddedImages": 0,
+    "uvPrimitives": 0,
+    "normalPrimitives": 5,
+    "tangentPrimitives": 0,
+    "normalMappedMaterials": 0,
+    "ormMappedMaterials": 0
+   },
+   {
+    "path": "/docs/v2r/evidence/A7/research/research-center.glb",
+    "sha256": "a110153ae5599bbf2d78f81535cbfabef07b3231054ca67172e27964a9992d7b",
+    "bytes": 4490332,
+    "meshCount": 13,
+    "primitiveCount": 58,
+    "triangles": 82008,
+    "materials": 20,
+    "embeddedImages": 0,
+    "uvPrimitives": 0,
+    "normalPrimitives": 58,
+    "tangentPrimitives": 0,
+    "normalMappedMaterials": 0,
+    "ormMappedMaterials": 0
+   },
+   {
+    "path": "/docs/v2r/evidence/A7/generic/foldleaf.glb",
+    "sha256": "466bae50ec1181317940c2b2c374915fc58d79766d772dd712eaa0bb9c64897c",
+    "bytes": 893888,
+    "meshCount": 17,
+    "primitiveCount": 71,
+    "triangles": 11742,
+    "materials": 14,
+    "embeddedImages": 0,
+    "uvPrimitives": 0,
+    "normalPrimitives": 71,
+    "tangentPrimitives": 0,
+    "normalMappedMaterials": 0,
+    "ormMappedMaterials": 0
+   },
+   {
+    "path": "/docs/v2r/evidence/A5/generic/runtime/matrix-marker.glb",
+    "sha256": "f28d6058346454f9ce572e6e4b6678e5d814edbab5d96381f5f6a7ae6ee1834a",
+    "bytes": 994952,
+    "meshCount": 47,
+    "primitiveCount": 47,
+    "triangles": 13124,
+    "materials": 5,
+    "embeddedImages": 0,
+    "uvPrimitives": 0,
+    "normalPrimitives": 47,
+    "tangentPrimitives": 0,
+    "normalMappedMaterials": 0,
+    "ormMappedMaterials": 0
+   },
+   {
+    "path": "/docs/v2r/evidence/A7/celestial/tidal-walk.glb",
+    "sha256": "9c82df82a6659c825208ed8e7407831f8e7ffaca82533f2c382e6ab1785cd0e4",
+    "bytes": 317180,
+    "meshCount": 288,
+    "primitiveCount": 288,
+    "triangles": 3214,
+    "materials": 14,
+    "embeddedImages": 0,
+    "uvPrimitives": 0,
+    "normalPrimitives": 288,
+    "tangentPrimitives": 0,
+    "normalMappedMaterials": 0,
+    "ormMappedMaterials": 0
+   },
+   {
+    "path": "/docs/v2r/evidence/A7/research/research-center-far.glb",
+    "sha256": "ce42ae8a4a8d034aa04b1bd8ea900b70964805c1f982e27b4c70da4e0e6f5863",
+    "bytes": 241068,
+    "meshCount": 14,
+    "primitiveCount": 41,
+    "triangles": 4144,
+    "materials": 15,
+    "embeddedImages": 0,
+    "uvPrimitives": 0,
+    "normalPrimitives": 41,
+    "tangentPrimitives": 0,
+    "normalMappedMaterials": 0,
+    "ormMappedMaterials": 0
+   },
+   {
+    "path": "/docs/v2r/evidence/A7/generic/foldleaf-far.glb",
+    "sha256": "5ece952af3e20ddbfc3fc4b80dc68fdf6f62ae650905eb26f696a972ec962573",
+    "bytes": 563616,
+    "meshCount": 17,
+    "primitiveCount": 64,
+    "triangles": 7198,
+    "materials": 14,
+    "embeddedImages": 0,
+    "uvPrimitives": 0,
+    "normalPrimitives": 64,
+    "tangentPrimitives": 0,
+    "normalMappedMaterials": 0,
+    "ormMappedMaterials": 0
+   },
+   {
+    "path": "/docs/v2r/evidence/A7/celestial/tidal-walk-far.glb",
+    "sha256": "18d341180161f949afe666146475571d573cd3329e1aef2492ff58bab7959665",
+    "bytes": 193824,
+    "meshCount": 151,
+    "primitiveCount": 151,
+    "triangles": 2102,
+    "materials": 13,
+    "embeddedImages": 0,
+    "uvPrimitives": 0,
+    "normalPrimitives": 151,
+    "tangentPrimitives": 0,
+    "normalMappedMaterials": 0,
+    "ormMappedMaterials": 0
+   },
+   {
+    "path": "/docs/v2r/evidence/A7/landmark/meridian-court.glb",
+    "sha256": "7799e8c8c430c7f362dd674f333f681bec947cf9b1d57ee611d73f61391483a1",
+    "bytes": 11107456,
+    "meshCount": 62,
+    "primitiveCount": 165,
+    "triangles": 158532,
+    "materials": 27,
+    "embeddedImages": 27,
+    "uvPrimitives": 109,
+    "normalPrimitives": 165,
+    "tangentPrimitives": 109,
+    "normalMappedMaterials": 10,
+    "ormMappedMaterials": 10
+   },
+   {
+    "path": "/docs/v2r/evidence/A5/generic/runtime/foldleaf-entry.glb",
+    "sha256": "eeb43663b474580341a59b642ce5759cd02bc3e2e87b754c566379de453982a6",
+    "bytes": 6717540,
+    "meshCount": 9,
+    "primitiveCount": 44,
+    "triangles": 35280,
+    "materials": 11,
+    "embeddedImages": 18,
+    "uvPrimitives": 44,
+    "normalPrimitives": 44,
+    "tangentPrimitives": 44,
+    "normalMappedMaterials": 6,
+    "ormMappedMaterials": 6
+   }
+  ],
+  "frames": 3106,
+  "geometry": {
+   "worldId": "cognisphere.v2.a8.tidal-arc",
+   "terrainId": "P-ML-01.physical-globe",
+   "cityId": "P-ML-01/A8/Tidebay",
+   "atmosphereId": "A8 continuous spherical atmosphere",
+   "beforeFlight": {
+    "children": 9
+   },
+   "sphereCenter": [
+    0,
+    -36000,
+    0
+   ],
+   "planetRadius": 36000,
+   "stateWrites": 0
+  },
+  "recordId": 1,
+  "recordKind": "descent",
+  "traceLength": 751,
+  "captureShots": 2,
+  "orbits": {
+   "autos": [
+    {
+     "kind": "descent",
+     "id": 1,
+     "start": 1599.3999999985099
+    }
+   ],
+   "pressed": 0,
+   "pointerMoves": 0,
+   "manualActions": 0
+  },
+  "viewport": {
+   "css": [
+    2560,
+    1600
+   ],
+   "internal": [
+    2560,
+    1600
+   ],
+   "near": 0.24,
+   "far": 288000,
+   "fov": 46,
+   "canvasStable": true
+  }
+ },
+ "network": {
+  "requests": [
+   "/docs/v2r/evidence/A8/runtime/index.html?backend=webgpu",
+   "/docs/v2r/evidence/A8/runtime/style.css",
+   "/docs/v2r/evidence/A8/runtime/main.mjs",
+   "/docs/v2r/evidence/A8/runtime/world.mjs",
+   "/docs/v2r/evidence/A8/runtime/backend.mjs",
+   "/docs/v2r/evidence/A8/runtime/lighting.mjs",
+   "/docs/v2r/evidence/A8/terrain/terrain.mjs",
+   "/docs/v2r/evidence/A8/city/city.mjs",
+   "/docs/v2r/evidence/A8/atmosphere/atmosphere.mjs",
+   "/docs/v2r/evidence/A8/flight/flight.mjs",
+   "/docs/v2r/evidence/A8/environment/environment.mjs",
+   "/docs/v2r/evidence/A8/environment/controls.mjs",
+   "/docs/v2r/evidence/A6/three-webgpu/native-proof.mjs",
+   "/docs/v2r/evidence/A8/atmosphere/climate.mjs",
+   "/docs/v2r/evidence/A8/city/layout.mjs",
+   "/docs/v2r/evidence/A6/three-webgpu/vendor/three-webgpu.r187.mjs",
+   "/docs/v2r/evidence/A7/landmark/meridian-court.glb",
+   "/docs/v2r/evidence/A7/landmark/north-exchanger.glb",
+   "/docs/v2r/evidence/A7/research/research-center.glb",
+   "/docs/v2r/evidence/A5/generic/runtime/foldleaf-entry.glb",
+   "/docs/v2r/evidence/A5/generic/runtime/matrix-marker.glb",
+   "/docs/v2r/evidence/A7/generic/foldleaf.glb",
+   "/docs/v2r/evidence/A7/celestial/tidal-walk.glb",
+   "/docs/v2r/evidence/A7/research/research-center-far.glb",
+   "/docs/v2r/evidence/A7/generic/foldleaf-far.glb",
+   "/docs/v2r/evidence/A7/celestial/tidal-walk-far.glb",
+   "/docs/v2r/evidence/A6/common/reflection/px.png",
+   "/docs/v2r/evidence/A6/common/reflection/nx.png",
+   "/docs/v2r/evidence/A6/common/reflection/py.png",
+   "/docs/v2r/evidence/A6/common/reflection/ny.png",
+   "/docs/v2r/evidence/A6/common/reflection/pz.png",
+   "/docs/v2r/evidence/A6/common/reflection/nz.png",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "data:<embedded>",
+   "/docs/v2r/evidence/A8/runtime/index.html?backend=webgpu",
+   "/docs/v2r/evidence/A8/runtime/style.css",
+   "/docs/v2r/evidence/A8/runtime/main.mjs",
+   "/docs/v2r/evidence/A8/runtime/world.mjs",
+   "/docs/v2r/evidence/A8/runtime/backend.mjs",
+   "/docs/v2r/evidence/A8/runtime/lighting.mjs",
+   "/docs/v2r/evidence/A8/terrain/terrain.mjs",
+   "/docs/v2r/evidence/A8/city/city.mjs",
+   "/docs/v2r/evidence/A8/atmosphere/atmosphere.mjs",
+   "/docs/v2r/evidence/A8/flight/flight.mjs",
+   "/docs/v2r/evidence/A8/environment/environment.mjs",
+   "/docs/v2r/evidence/A8/environment/controls.mjs",
+   "/docs/v2r/evidence/A6/three-webgpu/native-proof.mjs",
+   "/docs/v2r/evidence/A8/city/layout.mjs",
+   "/docs/v2r/evidence/A8/atmosphere/climate.mjs",
+   "/docs/v2r/evidence/A6/three-webgpu/vendor/three-webgpu.r187.mjs",
+   "/docs/v2r/evidence/A6/common/reflection/px.png",
+   "/docs/v2r/evidence/A6/common/reflection/nx.png",
+   "/docs/v2r/evidence/A6/common/reflection/py.png",
+   "/docs/v2r/evidence/A6/common/reflection/ny.png",
+   "/docs/v2r/evidence/A6/common/reflection/pz.png",
+   "/docs/v2r/evidence/A6/common/reflection/nz.png",
+   "/docs/v2r/evidence/A7/landmark/meridian-court.glb",
+   "/docs/v2r/evidence/A7/landmark/north-exchanger.glb",
+   "/docs/v2r/evidence/A7/research/research-center.glb",
+   "/docs/v2r/evidence/A5/generic/runtime/foldleaf-entry.glb",
+   "/docs/v2r/evidence/A5/generic/runtime/matrix-marker.glb",
+   "/docs/v2r/evidence/A7/generic/foldleaf.glb",
+   "/docs/v2r/evidence/A7/celestial/tidal-walk.glb",
+   "/docs/v2r/evidence/A7/research/research-center-far.glb",
+   "/docs/v2r/evidence/A7/generic/foldleaf-far.glb",
+   "/docs/v2r/evidence/A7/celestial/tidal-walk-far.glb",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "blob:<local>",
+   "data:<embedded>"
+  ],
+  "external": [],
+  "errors": [],
+  "warnings": [],
+  "failures": [],
+  "writes": []
+ },
+ "proxyBackendRefusedBackgroundTraffic": 12,
+ "status": "accepted"
+}

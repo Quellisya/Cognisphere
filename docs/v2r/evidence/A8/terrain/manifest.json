@@ -1,0 +1,41 @@
+{
+  "asset": "P-ML-01.terrain",
+  "type": "persistent procedural physical globe",
+  "files": [
+    {
+      "name": "prompt.md",
+      "bytes": 1194,
+      "sha256": "4fdc8f1c3af58615407fea51faf6bbd2fa9ccc96376b3bdbab296e565ea95af5"
+    },
+    {
+      "name": "README.md",
+      "bytes": 4554,
+      "sha256": "bf47adc19ed31eca6b6a6a1a99e48c64744fd79440b4aa235d515f03b877b1ac"
+    },
+    {
+      "name": "survey.png",
+      "bytes": 210319,
+      "sha256": "22b7f7da1ae54ced81c479e3a9e77963ed8dbb9b5f0cfd4ded1b67f709ca2730"
+    },
+    {
+      "name": "terrain-survey.mjs",
+      "bytes": 2023,
+      "sha256": "3c8c53980e970ab92d432c2c339ea6df7493604a4230afc065d59ff77e669291"
+    },
+    {
+      "name": "terrain.mjs",
+      "bytes": 11493,
+      "sha256": "b635712f41d2fb692fafa34aa48bae6b5d15afab6720098c2610540f6bc4a674"
+    },
+    {
+      "name": "verification.json",
+      "bytes": 1662,
+      "sha256": "fbb87f7ca05dd17e8e6b0f967f4fdbb2d59e80e71e2d3f7ec7769724ab75b502"
+    },
+    {
+      "name": "verify.mjs",
+      "bytes": 5530,
+      "sha256": "4ad8fe55eddb45d2032ff4874b63b488feee3e35761d261761a34da3c20b4cc5"
+    }
+  ]
+}

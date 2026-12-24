@@ -1,0 +1,81 @@
+{
+  "version": 2,
+  "textureVerification": {
+    "land": {
+      "textureSidePx": 256,
+      "albedoValueRange": [
+        211,
+        251
+      ],
+      "normalXRange": [
+        81,
+        175
+      ],
+      "maxQuantizedNormalLengthError": 0.004863222591451999,
+      "horizontalEdgeDeltaRatio": 1.03125
+    },
+    "water": {
+      "textureSidePx": 256,
+      "albedoValueRange": [
+        210,
+        254
+      ],
+      "normalXRange": [
+        99,
+        157
+      ],
+      "maxQuantizedNormalLengthError": 0.005474423332845313,
+      "horizontalEdgeDeltaRatio": 0.9966996699669967
+    }
+  },
+  "actualMeshErrors": {
+    "podium": 0,
+    "westCape": -1.5921,
+    "eastHook": -0.917,
+    "tideIslet": -0.1152,
+    "forkSaddle": -1.9811,
+    "eastTerrace": -0.0003,
+    "foldleaf": 0
+  },
+  "anchorHeights": {
+    "podium": 0,
+    "westCape": 0,
+    "eastHook": 0,
+    "tideIslet": 7,
+    "forkSaddle": 308.0349477524894,
+    "eastTerrace": 0,
+    "foldleaf": 0
+  },
+  "coastKnotsChecked": 18,
+  "biomes": [
+    "alpine-rock",
+    "civic-lowland",
+    "deep-ocean",
+    "ice-cap",
+    "inland-meadow",
+    "montane-forest",
+    "salt-marsh",
+    "tidal-shallows"
+  ],
+  "surveyedHeightRangeM": [
+    -1016.3235114464862,
+    1095.5654544850972
+  ],
+  "maxCivicSlope": 0,
+  "analyses": {
+    "land": {
+      "vertices": 75266,
+      "triangles": 150528,
+      "degenerate": 0,
+      "badNormals": 0,
+      "badEdges": 0
+    },
+    "ocean": {
+      "vertices": 37922,
+      "triangles": 71304,
+      "degenerate": 0,
+      "badNormals": 0,
+      "badEdges": null
+    }
+  }
+}
