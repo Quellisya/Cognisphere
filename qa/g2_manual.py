@@ -24,7 +24,10 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import httpx
 
 REPO=Path(__file__).resolve().parents[1]
-AREA=Path(gettempdir()).resolve()/'cognisphere-g2-manual'
+# Use the user's actual local Temp on Windows, not an execution sandbox's
+# per-command TEMP directory, so the explicit stop/status can find the same run.
+TEMP_BASE=(Path.home()/'AppData'/'Local'/'Temp').resolve() if os.name=='nt' else Path(gettempdir()).resolve()
+AREA=TEMP_BASE/'cognisphere-g2-manual'
 ACTIVE=AREA/'active.json'
 GUIDE='/api/v2/guide';JOURNAL='/api/v2/journal';CHANGES='/api/v2/changes';DOMAIN='/api/v2/domain';ANALYSIS='/api/v2/analysis'
 DEFAULT_PORT=8170
@@ -36,7 +39,7 @@ def dump(path,value):
 def read(path):return json.loads(path.read_text('utf8'))
 def ensure_area():
     AREA.mkdir(parents=True,exist_ok=True)
-    if AREA.is_symlink() or AREA.resolve()!=AREA.resolve().parent/'cognisphere-g2-manual' or AREA.resolve().parent!=Path(gettempdir()).resolve():
+    if AREA.is_symlink() or AREA.resolve()!=AREA.resolve().parent/'cognisphere-g2-manual' or AREA.resolve().parent!=TEMP_BASE:
         raise RuntimeError('拒绝使用非隔离测试目录。')
 def safe_run(run):
     ensure_area();p=Path(run)
@@ -82,7 +85,7 @@ class FixtureProvider(BaseHTTPRequestHandler):
                 self.send_error(403);return
             size=int(self.headers['Content-Length'])
             if not 0<size<=1000000:self.send_error(413);return
-            data=json.loads(self.rfile.read(size))
+            data=json.loads(self.rfile.read(size));self.server.calls+=1
             if data.get('tools'):
                 tool=data['tools'][0]['function']['name']
                 if tool=='cognisphere_connection_probe':args={'challenge':'cognisphere-c1-probe'}
@@ -106,11 +109,11 @@ def seed(c,workspace):
     def put(route,**data):return request(c,'PUT',route,json={**p,**data})
     post('/api/workspace',name='知穹 G2 创造者验收 · 隔离合成宇宙')
     # Stable identities, six different environment recipes and two domains.
-    def body(name,parent='',kind='星系',x=50,y=50,color='#8ccbe9',**fields):
+    def body(name,parent='',kind='星系',x=50,y=50,color='#88ccff',**fields):
         return dict(id=str(uuid4()),name=name,kind=kind,parent=parent,x=x,y=y,color=color,**fields)
-    cs=body('计算机系统 · 合成',x=28,y=41);math=body('数学与机器学习 · 合成',x=72,y=68,color='#e7b980')
-    types=[('CSAPP 温带滨海','temperate-coast',cs,28,18,'#8ad2b8'),('岩谷架构','rocky-highland',cs,68,39,'#b9b6dd'),('湿地群岛','wetland-archipelago',cs,44,76,'#67c4bc'),
-           ('线性代数 干旱沙岩','arid-sandstone',math,30,25,'#dca774'),('冰雪概率','polar-ice',math,68,45,'#b5dcff'),('火山地热','volcanic-geothermal',math,50,78,'#f09d85')]
+    cs=body('计算机系统 · 合成',x=28,y=41);math=body('数学与机器学习 · 合成',x=72,y=68,color='#ffbb55')
+    types=[('CSAPP 温带滨海','temperate-coast',cs,28,18,'#88ccff'),('岩谷架构','rocky-highland',cs,68,39,'#de99ff'),('湿地群岛','wetland-archipelago',cs,44,76,'#88ccff'),
+           ('线性代数 干旱沙岩','arid-sandstone',math,30,25,'#ffbb55'),('冰雪概率','polar-ice',math,68,45,'#88ccff'),('火山地热','volcanic-geothermal',math,50,78,'#de99ff')]
     planets=[body(name,g['id'],'天体',x,y,color,celestial='行星',visualType=visual) for name,visual,g,x,y,color in types]
     rows=request(c,'PUT','/api/bodies',params=p,json=[cs,math,*planets])
     assert len(rows)==8 and sum(b.get('environmentRecipe') is not None for b in rows)==6
@@ -137,7 +140,7 @@ def seed(c,workspace):
                 knowledge=[dict(id='candidate-pipeline',name='流水线冒险',definition='合成章节候选'),dict(id='candidate-cache',name='缓存映射练习',definition='合成章节候选',dependsOn=['candidate-pipeline'])],relations=[])
     domain_task=post(JOURNAL+'/tasks/domain/'+domain['proposalId']+'/pause',version=domain['version'])['task']
     # Actual allowed history and explicit long-term memories, never a real API.
-    provider=ThreadingHTTPServer(('127.0.0.1',0),FixtureProvider)
+    provider=ThreadingHTTPServer(('127.0.0.1',0),FixtureProvider);provider.calls=0
     provider_marker=workspace.parent/'seed-provider.json'
     provider_url=f'http://127.0.0.1:{provider.server_port}/v1'
     dump(provider_marker,{'nonce':read(workspace.parent/'run.json')['nonce'],'endpoint':provider_url})
@@ -178,11 +181,11 @@ def seed(c,workspace):
             provider.shutdown();provider.server_close()
             if provider_marker.is_file():provider_marker.unlink()
     profile=get(GUIDE+'/settings');assert profile['mode']=='skip' and not profile['configured']
-    tasks=get(JOURNAL+'/tasks')
+    tasks=get(JOURNAL+'/tasks')['tasks']
     assert any(t['id']==analysis_task['id'] and t['status']=='paused' for t in tasks)
     return {'bodies':len(rows),'sixTypes':[t[1] for t in types],'noteIds':[n['id'] for n in notes],
             'formalReceipt':receipt['changeId'],'pausedRelation':pending_task['id'],'pausedDomain':domain_task['id'],
-            'pausedAnalysis':analysis_task['id'],'allowedConversation':conv['id'],'defaultMode':'skip','provider':'deterministic local fixture stopped'}
+            'pausedAnalysis':analysis_task['id'],'allowedConversation':conv['id'],'defaultMode':'skip','provider':'deterministic local fixture stopped','syntheticProtocolCalls':provider.calls}
 def serve(run,nonce,port):
     directory,m=safe_run(run)
     if nonce!=m['nonce'] or port!=m['port']:raise RuntimeError('运行nonce不匹配。')

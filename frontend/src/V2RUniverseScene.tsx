@@ -1,4 +1,4 @@
-import {Component,useEffect,useMemo,useRef,useState,type ReactNode} from 'react'
+import {Component,useEffect,useLayoutEffect,useMemo,useRef,useState,type ReactNode} from 'react'
 import * as T from 'three'
 import {GLTFLoader} from 'three/examples/jsm/loaders/GLTFLoader.js'
 import {OrbitControls} from 'three/examples/jsm/controls/OrbitControls.js'
@@ -35,6 +35,10 @@ class FlightBoundary extends Component<{children:ReactNode,back:()=>void},{faile
 }
 type OrbitOverlay={jumpFrom:string;jumpTo:string;jumpVisible:boolean;learningRouteId:string;learningVisible:boolean;candidateVisible:boolean}
 const emptyOrbitOverlay:OrbitOverlay={jumpFrom:'',jumpTo:'',jumpVisible:false,learningRouteId:'',learningVisible:false,candidateVisible:false}
+type OrbitOwner={path:string;token:string}
+type CandidateRead={owner:OrbitOwner;revision:number}
+type CandidateResult={request:CandidateRead;status:'ready';tasks:C5Task[]}|{request:CandidateRead;status:'error';message:string}
+const NO_CANDIDATE_TASKS:readonly C5Task[]=[]
 type Visit={scope:string;page:number;selected:string;pose?:Pose;formalVisible?:boolean;sideScroll?:number;overlay?:OrbitOverlay}
 type FlightContext={initialPlotId?:string;initialNavigationKind?:NavigationRequest['kind'];restoreNavigation?:FlightNavigationFrame}
 type TravelVisit={scope:string;page:number;selected:string;history:Visit[];launch:FlightLaunch;frame:FlightNavigationFrame;context?:FlightContext;formalVisible:boolean;orbitScroll?:number;overlay:OrbitOverlay}
@@ -81,11 +85,21 @@ export default function V2RUniverseScene({bodies,focusId,onSelect,onClose,worksp
   const page=Math.min(pages-1,requestedPage)
   const visible=useMemo(()=>[allVisible[0],...allVisible.slice(1+16*page,17+16*page)],[allVisible,page])
   const byId=useMemo(()=>new Map(bodies.map(b=>[b.id,b])),[bodies])
-  const [orbitNavigation,setOrbitNavigation]=useState<NavigationSnapshot>()
+  const orbitOwner=useMemo(()=>workspacePath&&token?{path:workspacePath,token}:undefined,[workspacePath,token])
+  const [orbitNavResult,setOrbitNavigation]=useState<{owner:OrbitOwner;value:NavigationSnapshot}>()
+  const orbitNavigation=orbitNavResult?.owner===orbitOwner?orbitNavResult?.value:undefined
   const [formalVisible,setFormalVisible]=useState(true)
   const [orbitOverlay,setOrbitOverlay]=useState<OrbitOverlay>(emptyOrbitOverlay)
-  const [candidateTasks,setCandidateTasks]=useState<C5Task[]>([])
-  const [candidateError,setCandidateError]=useState(''),[candidateRevision,refreshCandidates]=useState(0)
+  const [candidateRevision,refreshCandidates]=useState(0)
+  // Visibility alone changes only the display layer. A different owner, explicit
+  // refresh or return from the authority-changing guide creates a new read identity.
+  // An earlier result must never render through a changed or ABA-returned identity.
+  const candidateRead=useMemo<CandidateRead|undefined>(()=>orbitOwner&&!guideOverlayActive?{owner:orbitOwner,revision:candidateRevision}:undefined,[orbitOwner,candidateRevision,guideOverlayActive])
+  const [candidateResult,setCandidateResult]=useState<CandidateResult>()
+  const currentCandidates=candidateResult?.request===candidateRead?candidateResult:undefined
+  const candidateStatus=!candidateRead?'suspended':currentCandidates?.status??'loading'
+  const candidateTasks=currentCandidates?.status==='ready'?currentCandidates.tasks:NO_CANDIDATE_TASKS
+  const candidateError=currentCandidates?.status==='error'?currentCandidates.message:''
   const candidateEdges=useMemo(()=>orbitNavigation?boundCandidateEdges(candidateTasks,orbitNavigation):[],[candidateTasks,orbitNavigation])
   const [orbitNavError,setOrbitNavError]=useState('')
   const orbitRoutes=useMemo(()=>orbitNavigation?projectFormalRoutes(orbitNavigation.links,orbitNavigation.plots,bodies,scopeId,visible.map(v=>v.id)):undefined,[orbitNavigation,bodies,scopeId,visible])
@@ -103,19 +117,29 @@ export default function V2RUniverseScene({bodies,focusId,onSelect,onClose,worksp
   const syncOrbitRef=useRef<(()=>void)|undefined>(undefined)
   const guideOverlayRef=useRef(guideOverlayActive);guideOverlayRef.current=guideOverlayActive
   useEffect(()=>{if(!guideOverlayActive)syncOrbitRef.current?.()},[guideOverlayActive])
-  useEffect(()=>{setOrbitNavigation(undefined);setOrbitNavError('');if(!workspacePath||!token)return
-    const controller=new AbortController();readNavigation(workspacePath,controller.signal)
-      .then(value=>{if(!controller.signal.aborted)setOrbitNavigation(value)})
+  useEffect(()=>{setOrbitNavigation(undefined);setOrbitNavError('');if(!orbitOwner)return
+    const controller=new AbortController();readNavigation(orbitOwner.path,controller.signal)
+      .then(value=>{if(!controller.signal.aborted)setOrbitNavigation({owner:orbitOwner,value})})
       .catch(()=>{if(!controller.signal.aborted)setOrbitNavError('无法读取当前工作区的正式航道。')})
     return()=>controller.abort()
-  },[workspacePath,token])
-  useEffect(()=>{setCandidateTasks([]);setCandidateError('');if(!workspacePath||!token)return
+  },[orbitOwner])
+  useEffect(()=>{
+    if(!candidateRead){setCandidateResult(undefined);return}
     const controller=new AbortController()
-    readCandidateTasks(workspacePath,token,controller.signal).then(value=>{if(!controller.signal.aborted)setCandidateTasks(value)})
-      .catch(()=>{if(!controller.signal.aborted)setCandidateError('无法读取候选分析；正式航道不受影响。')})
+    readCandidateTasks(candidateRead.owner.path,candidateRead.owner.token,controller.signal)
+      .then(tasks=>{if(!controller.signal.aborted)setCandidateResult({request:candidateRead,status:'ready',tasks})})
+      .catch(()=>{if(!controller.signal.aborted)setCandidateResult({request:candidateRead,status:'error',message:'无法读取候选分析；正式航道不受影响。'})})
     return()=>controller.abort()
-  },[workspacePath,token,candidateRevision,orbitOverlay.candidateVisible])
-  useEffect(()=>{syncOrbitRef.current?.()},[orbitRoutes,formalVisible,orbitCandidates,orbitOverlay,orbitLearning])
+  },[candidateRead])
+  // A return from another window/tab can follow a permission withdrawal outside
+  // this viewer. Close the old read immediately and re-check the current server.
+  useEffect(()=>{
+    if(!orbitOwner||guideOverlayActive)return
+    const recheck=()=>{if(!document.hidden)refreshCandidates(n=>n+1)}
+    window.addEventListener('focus',recheck);document.addEventListener('visibilitychange',recheck)
+    return()=>{window.removeEventListener('focus',recheck);document.removeEventListener('visibilitychange',recheck)}
+  },[orbitOwner,guideOverlayActive])
+  useLayoutEffect(()=>{syncOrbitRef.current?.()},[orbitRoutes,formalVisible,orbitCandidates,orbitOverlay,orbitLearning])
   function clearLocalJump(){setOrbitOverlay(old=>({...old,jumpFrom:'',jumpTo:'',jumpVisible:false}))}
   const [flight,launch]=useState<FlightLaunch>()
   const [flightContext,setFlightContext]=useState<FlightContext>()
@@ -228,7 +252,7 @@ export default function V2RUniverseScene({bodies,focusId,onSelect,onClose,worksp
     const gl=new GLTFLoader()
     const labelNodes=new Map(Array.from(wrapper.querySelectorAll<HTMLElement>('[data-c5-celestial-label]')).map(node=>[node.dataset.c5CelestialLabel!,node]))
     const leaderNodes=new Map(Array.from(wrapper.querySelectorAll<SVGLineElement>('[data-c5-label-leader]')).map(node=>[node.dataset.c5LabelLeader!,node]))
-    let labelStamp='',lastDrawAt=0
+    let labelStamp='',lastDrawAt=0,paintedCandidates=false
     function fitLabels(){
       const width=wrapper.clientWidth,height=wrapper.clientHeight
       if(!width||!height)return
@@ -254,14 +278,16 @@ export default function V2RUniverseScene({bodies,focusId,onSelect,onClose,worksp
       }
       el.dataset.orbitLabelsDrawn=JSON.stringify(placed.map(p=>p.key))
     }
-    function draw(){
-      if(done||lostContext||guideOverlayRef.current||frame)return
+    function draw(){scheduleDraw(false)}
+    function scheduleDraw(eraseCandidate:boolean){
+      if(done||lostContext||!eraseCandidate&&guideOverlayRef.current||frame)return
       frame=requestAnimationFrame(now=>{
-        frame=0;if(done||lostContext||guideOverlayRef.current)return
-        lastDrawAt=now;const reduced=document.documentElement.dataset.cgReducedMotion==='true';for(const art of animations)art.update(now/1000,reduced)
+        frame=0;if(done||lostContext||!eraseCandidate&&guideOverlayRef.current)return
+        lastDrawAt=now;const reduced=document.documentElement.dataset.cgReducedMotion==='true';if(!eraseCandidate)for(const art of animations)art.update(now/1000,reduced)
         lastPose.current={position:cam.position.toArray(),target:controls.target.toArray()}
         routeLayers.updateVisualScale();drawnIds.clear();drawnAssetIds.clear();backdropDrawn.clear();drawnArt.clear();drawnRails.clear();routeLayers.clearDrawn();r.render(scene,cam);fitLabels()
-        el.dataset.c5ArtDrawn=JSON.stringify([...drawnArt]);el.dataset.orbitRailsDrawn=JSON.stringify([...drawnRails]);el.dataset.orbitNavigationDrawn=JSON.stringify(routeLayers.drawn())
+        const drawnNavigation=routeLayers.drawn();paintedCandidates=drawnNavigation.candidates.length>0
+        el.dataset.c5ArtDrawn=JSON.stringify([...drawnArt]);el.dataset.orbitRailsDrawn=JSON.stringify([...drawnRails]);el.dataset.orbitNavigationDrawn=JSON.stringify(drawnNavigation)
         el.dataset.deepSpaceLayers=JSON.stringify([...backdropDrawn])
         el.dataset.orbitRouteDrawn=JSON.stringify(routeLayers.drawn().relations)
         paintedFrame.current={scope:scopeId,page}
@@ -276,11 +302,16 @@ export default function V2RUniverseScene({bodies,focusId,onSelect,onClose,worksp
       const overlay=overlayRef.current
       const relationsChanged=priorRelations!==routeModelRef.current
       if(relationsChanged){priorRelations=routeModelRef.current;routeLayers.setRelations(priorRelations?.edges??[])}
+      // The Guide normally freezes the last GPU frame. When opening its
+      // permission-changing surface, erase any previously painted candidate
+      // once, instead of freezing now-unconfirmed gray paths behind it.
+      const eraseCandidate=guideOverlayRef.current&&paintedCandidates&&!candidateModelRef.current?.edges.length
       if(priorCandidates!==candidateModelRef.current){priorCandidates=candidateModelRef.current;routeLayers.setCandidates(priorCandidates?.edges??[])}
       const jumpKey=JSON.stringify([overlay.jumpFrom,overlay.jumpTo])
       if(priorJump!==jumpKey||relationsChanged){priorJump=jumpKey;routeLayers.setJump(overlay.jumpFrom&&overlay.jumpTo?{from:overlay.jumpFrom,to:overlay.jumpTo}:null)}
       if(priorLearning!==learningRef.current){priorLearning=learningRef.current;routeLayers.setLearning(priorLearning)}
-      routeLayers.setVisible({relations:formalVisibleRef.current,jump:overlay.jumpVisible,learning:overlay.learningVisible,candidates:overlay.candidateVisible});draw()
+      routeLayers.setVisible({relations:formalVisibleRef.current,jump:overlay.jumpVisible,learning:overlay.learningVisible,candidates:overlay.candidateVisible})
+      if(eraseCandidate){cancelAnimationFrame(frame);frame=0;scheduleDraw(true)}else draw()
     }
     syncOrbitRef.current=syncRoutes;syncRoutes()
     const pending:Promise<void>[]=[]
@@ -429,7 +460,7 @@ export default function V2RUniverseScene({bodies,focusId,onSelect,onClose,worksp
         <button type="button" onClick={clearLocalJump}>清除临时路径</button>
       </fieldset>}
       {orbitOverlay.learningVisible&&<><label>聚焦实际学习计划<select value={orbitOverlay.learningRouteId} onChange={e=>setOrbitOverlay(o=>({...o,learningRouteId:e.target.value}))}><option value="">不聚焦</option>{orbitNavigation.routes.map(r=><option key={r.id} value={r.id}>{r.scope}</option>)}</select></label>{orbitOverlay.learningRouteId&&<ul aria-label="真实学习顺序">{orbitNavigation.routes.find(r=>r.id===orbitOverlay.learningRouteId)?.steps.filter(s=>!s.done&&!s.missing).slice(0,32).map(s=><li key={s.number}>{s.number}. {s.name}</li>)}</ul>}</>}
-      {orbitOverlay.candidateVisible&&<section aria-label="只读候选关系" data-testid="v2r-orbit-candidates"><h4>候选关系 · 只读</h4><button type="button" onClick={()=>refreshCandidates(n=>n+1)}>刷新候选</button>{candidateError?<p role="status">{candidateError}</p>:orbitCandidates?.rows.length?<ul>{orbitCandidates.rows.map(row=><li key={row.id} data-candidate-orbit-id={row.id}>{row.sourceLabel} ··· {row.targetLabel} · {row.count} 项待审</li>)}</ul>:<p>当前视角无可分辨的已绑定候选路径。同一显示天体内或未归属的候选请在候选分析台查看。</p>}</section>}
+      {orbitOverlay.candidateVisible&&<section aria-label="只读候选关系" data-testid="v2r-orbit-candidates" data-candidate-status={candidateStatus} aria-busy={candidateStatus==='loading'}><h4>候选关系 · 只读</h4><button type="button" onClick={()=>refreshCandidates(n=>n+1)}>刷新候选</button>{candidateStatus==='loading'||candidateStatus==='suspended'?<p role="status">正在核对当前工作区的候选及资料权限…</p>:candidateError?<p role="status">{candidateError}</p>:orbitCandidates?.rows.length?<ul>{orbitCandidates.rows.map(row=><li key={row.id} data-candidate-orbit-id={row.id}>{row.sourceLabel} ··· {row.targetLabel} · {row.count} 项待审</li>)}</ul>:<p>当前视角无可分辨的已绑定候选路径。同一显示天体内或未归属的候选请在候选分析台查看。</p>}</section>}
       {formalVisible&&<ul>{orbitRoutes?.rows.map(row=><li key={row.id} data-orbit-route-id={row.id} data-edge-ids={JSON.stringify(row.edgeIds)}>{row.sourceLabel} → {row.targetLabel} · {row.count} 条正式关系</li>)}</ul>}
       {formalVisible&&!orbitRoutes?.rows.length&&<p>当前视角无可显示的跨域正式航道。</p>}
     </section>}

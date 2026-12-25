@@ -1,0 +1,81 @@
+{
+  "scope": "G2 creator synthetic fixture, CPU HTTP only, no browser/3D/paid model; not creator acceptance",
+  "fixtureRun": "run-20261225-223835-be3a45b5",
+  "seedProtocolCalls": 5,
+  "seedProviderStopped": true,
+  "checks": {
+    "rootAndFrozenEntry": {
+      "status": 200,
+      "assetStatus": 200,
+      "entrySha256": "83d919422e340fc77e1ac7df37690c342ef1929413e189fa154a80e9468ef152"
+    },
+    "actualSession": {
+      "isolated": true,
+      "galaxies": 2,
+      "bodies": 8,
+      "stableVisualTypes": [
+        "arid-sandstone",
+        "polar-ice",
+        "rocky-highland",
+        "temperate-coast",
+        "volcanic-geothermal",
+        "wetland-archipelago"
+      ]
+    },
+    "offlineProfile": {
+      "mode": "skip",
+      "configured": false,
+      "onlineConfigured": false
+    },
+    "actualNavigation": {
+      "plots": 4,
+      "formalLinks": 1,
+      "notes": 4
+    },
+    "pendingTasks": {
+      "pausedKinds": [
+        "analysis",
+        "approval",
+        "domain"
+      ],
+      "completedBranchIds": [
+        "fast"
+      ],
+      "remainingBranchIds": [
+        "slow"
+      ],
+      "candidateStructureCount": 1
+    },
+    "journal": {
+      "conversations": 2,
+      "allowedTurns": 1,
+      "excludedTurns": 0,
+      "memoryKinds": [
+        "goal",
+        "suggestion"
+      ],
+      "allowedDraftRestored": true
+    },
+    "guardRejections": {
+      "nonRunWorkspace": 403,
+      "foreignRead": 409,
+      "onlineProvider": 403,
+      "arbitraryLocalProvider": 403,
+      "noForeignDirectoryCreated": true,
+      "returnToSameIsolatedWorkspace": true
+    }
+  },
+  "httpVerification": "FAIL",
+  "error": "AssertionError: []",
+  "afterVerification": "closed; port 8170 available; fixture files retained",
+  "httpEndpointChecks": "PASS (all real loopback content, profile, task, journal and rejection assertions passed)",
+  "listenerCheck": "Configured 127.0.0.1 and actual Uvicorn runtime log confirms http://127.0.0.1:8170. Separate netstat LISTENING-row visibility check failed in executor (empty enumeration); does not constitute independent socket table proof.",
+  "runtimeLogExcerpt": [
+    "INFO: Uvicorn running on http://127.0.0.1:8170 (Press CTRL+C to quit)",
+    "INFO: Shutting down",
+    "INFO: Application shutdown complete.",
+    "INFO: Finished server process"
+  ],
+  "statusAfterStop": "not running; exclusive local bind probe passed; existing isolated run remains available to restart",
+  "limitations": "The detached process from an executor command did not survive that command; second start/restart was fully checked with real HTTP in one command and stopped. User can explicitly restart with the local start command when ready; currently no URL is served. No actual browser or creator acceptance claimed."
+}

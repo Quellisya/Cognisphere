@@ -6,3 +6,5 @@ frontend/public/planet-atlas/** -text -whitespace
 docs/v2r/evidence/C5/** -text -whitespace
 docs/v2r/evidence/C6/** -text -whitespace
 docs/v2r/evidence/G2/** -text -whitespace
+# R07 test input was frozen as LF; preserve its exact checkout bytes on Windows.
+frontend/src/V2RUniverseCandidates.test.tsx text eol=lf

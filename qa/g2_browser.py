@@ -292,6 +292,96 @@ def strict_batch(browser,evidence,temp,supplier):
         evidence.shot(p,'failed-last-visible');raise
       finally:c.close()
 
+def install_stable_orbit_checks(evidence):
+    # The native draw diagnostic is updated on actual onAfterRender. R06
+    # proved a transient false-empty UI during candidate refresh, so do not
+    # just wait until any one frame happens to match. Observe visible UI and
+    # actual native results repeatedly, retaining the transition samples.
+    original=c5.assert_layers;overlay_baseline=None;guide_checked=False
+    def actual_candidate_gets():return sum(r['method']=='GET' and r['path']=='/api/v2/analysis/tasks' for r in evidence.network)
+    def observed(page,canvas,keys):
+        nonlocal overlay_baseline,guide_checked
+        samples=page.evaluate("""async keys=>{
+          const observations=[];let streak=0;const start=performance.now();
+          const delay=ms=>new Promise(r=>setTimeout(r,ms));
+          while(performance.now()-start<15000){
+            const c=document.querySelector('canvas[data-testid=v2r-space-canvas]');
+            const toggle=document.querySelector('[data-testid=v2r-orbit-candidate-toggle]');
+            const pane=document.querySelector('[data-testid=v2r-orbit-candidates]');
+            let actual={};try{actual=JSON.parse(c?.dataset.orbitNavigationDrawn??'{}')}catch{}
+            const expected=Object.entries(keys).every(([k,v])=>Array.isArray(actual[k])&&Boolean(actual[k].length)===v);
+            const bodyText=pane?.innerText??'';const rowCount=pane?.querySelectorAll('[data-candidate-orbit-id]').length??0;
+            const falseEmpty=keys.candidates===true&&toggle?.checked===true&&bodyText.includes('当前视角无可分辨的已绑定候选路径');
+            observations.push({elapsedMs:Math.round(performance.now()-start),actual,rowCount,toggle:toggle?.checked??null,falseEmpty,
+              candidateStatus:pane?.getAttribute('data-candidate-status')??null});
+            streak=expected&&!falseEmpty?streak+1:0;
+            if(streak>=3)break;
+            await delay(100);
+          }
+          return observations;
+        }""",keys)
+        # Store real observed DOM/native draw transitions before judging, so
+        # false-empty or timing failures remain reviewable. No selector retry
+        # that silently removes a genuine false-empty observation.
+        evidence.mark('G2_native_orbit_three_sample_visibility_observed',expected=keys,observations=samples)
+        assert len(samples)>=3 and not any(x['falseEmpty'] for x in samples),samples
+        stable=samples[-3:]
+        assert all(all(isinstance(x['actual'].get(k),list) and bool(x['actual'][k])==v for k,v in keys.items()) for x in stable),samples
+        if keys.get('candidates') is True:
+            assert all(x['toggle'] is True and x['rowCount']>0 and x['candidateStatus']=='ready' for x in stable),stable
+            ids=stable[-1]['actual']['candidates'];assert all(x['actual']['candidates']==ids for x in stable),stable
+        if len(keys)==4 and all(keys.values()) and overlay_baseline is None:
+            overlay_baseline=(actual_candidate_gets(),stable[-1]['actual']['candidates'])
+        if keys==dict(relations=False,jump=False,learning=False,candidates=True) and not guide_checked:
+            guide_checked=True;assert overlay_baseline and actual_candidate_gets()==overlay_baseline[0]
+            assert stable[-1]['actual']['candidates']==overlay_baseline[1]
+            pose=camera_pose(page);panel=page.get_by_test_id('v2r-orbit-candidates')
+            page.evaluate("""()=>{window.__g2SuspendFrames=[];const o=new MutationObserver(rs=>{
+                const p=document.querySelector('[data-testid=v2r-orbit-candidates]');
+                if(p?.dataset.candidateStatus==='suspended'&&rs.some(r=>r.target.matches?.('canvas[data-testid=v2r-space-canvas]')&&r.attributeName==='data-orbit-navigation-drawn')){
+                  const c=document.querySelector('canvas[data-testid=v2r-space-canvas]');window.__g2SuspendFrames.push({ms:performance.now(),drawn:JSON.parse(c.dataset.orbitNavigationDrawn??'{}')});}
+              });o.observe(document,{subtree:true,attributes:true,attributeFilter:['data-orbit-navigation-drawn']});window.__g2SuspendObserver=o; }""")
+            page.get_by_test_id('v2r-c6-guide-scene').click()
+            expect(panel).to_have_attribute('data-candidate-status','suspended')
+            expect(panel.locator('[data-candidate-orbit-id]')).to_have_count(0)
+            page.wait_for_function("()=>JSON.parse(document.querySelector('canvas[data-testid=v2r-space-canvas]').dataset.orbitNavigationDrawn).candidates.length===0")
+            before=graphics(page)['draws'];page.wait_for_timeout(600);after=graphics(page)['draws'];assert before==after,(before,after)
+            erased=page.evaluate("()=>window.__g2SuspendFrames.slice()")
+            assert len(erased)<=1 and all(not f['drawn']['candidates'] for f in erased),erased
+            evidence.shot(page,'actual-G2-R07-suspended-candidate-erased-guide')
+            pending=[];origin=page.url.split('/',3)[:3];origin='/'.join(origin)
+            exact=re.compile(re.escape(origin)+r'/api/v2/analysis/tasks(?:\?.*)?$')
+            def hold(route):pending.append(route)
+            # Deliberately hold this one real same-origin GET until loading is
+            # visible. There is no mocked payload or network substitution.
+            page.route(exact,hold)
+            gets=actual_candidate_gets()
+            try:
+                page.keyboard.press('Escape')
+                expect(panel).to_have_attribute('data-candidate-status','loading',timeout=10000)
+                expect(panel.locator('[data-candidate-orbit-id]')).to_have_count(0)
+                expect(panel).to_have_attribute('aria-busy','true')
+                assert not panel.get_by_text('当前视角无可分辨的已绑定候选路径',exact=False).is_visible()
+                until=time.monotonic()+5
+                while not pending and time.monotonic()<until:page.wait_for_timeout(100)
+                assert len(pending)==1,pending
+                evidence.shot(page,'actual-G2-R07-refresh-real-pending-no-false-empty')
+                pending[0].continue_()
+                expect(panel).to_have_attribute('data-candidate-status','ready',timeout=10000)
+                assert panel.locator('[data-candidate-orbit-id]').count()>0
+                resumed=page.evaluate("""async keys=>{for(let i=0;i<30;i++){const c=document.querySelector('canvas[data-testid=v2r-space-canvas]');let v=JSON.parse(c?.dataset.orbitNavigationDrawn??'{}');if(JSON.stringify(v.candidates)===JSON.stringify(keys))return v;await new Promise(r=>setTimeout(r,100))}return null}""",ids)
+                assert resumed and resumed['candidates']==ids and actual_candidate_gets()==gets+1
+                assert compare_camera(pose,camera_pose(page))<1e-5
+                evidence.shot(page,'actual-G2-R07-restored-same-gray-candidate-ID')
+                evidence.mark('G2_R07_pure_toggles_no_candidate_GET_and_guide_authority_actual_suspend_erase_reload',sameCandidateIds=ids,initialGetCount=overlay_baseline[0],toggleAdditionalGETs=0,guideFreshGETs=1,eraseFrames=erased,staticDrawCount=after,exactCamera=True)
+            finally:
+                for route in pending[1:]:route.continue_()
+                page.unroute(exact,hold);page.evaluate("()=>window.__g2SuspendObserver?.disconnect()")
+        return stable[-1]['actual']
+    c5.assert_layers=observed
+    return original
+
+
 def visual_and_multilevel(browser,evidence,temp,supplier):
     with server(temp,spare_port(),1) as (url,volume):
       c,p,path=ready_page(browser,evidence,url,volume,'G2 多层候选、类比与真实宇宙')
@@ -336,7 +426,9 @@ def visual_and_multilevel(browser,evidence,temp,supplier):
         unchanged(evidence,'G2_same_source_ignored_not_revived_and_no_formal_write',pre2,path)
         # Re-audit full four visual layers and A7 actual old physical assets.
         # Native capture adds load, so this is not a new FPS certification.
-        c5.real_orbit_art(p,evidence,url,path,f,task)
+        old_assert_layers=install_stable_orbit_checks(evidence)
+        try:c5.real_orbit_art(p,evidence,url,path,f,task)
+        finally:c5.assert_layers=old_assert_layers
         wb(p).get_by_text('更多',exact=True).click();wb(p).get_by_test_id('v2r-open-analysis').click()
         drawer=p.get_by_test_id('v2r-analysis-drawer');expect(drawer).to_be_visible();c5.reopen_task(p,drawer,task)
         task=c5.analysis_task(p,url,path,task['id']);matrix=c5.candidate(task,'knowledge','矩阵乘法')

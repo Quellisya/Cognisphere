@@ -1,0 +1,32 @@
+{
+  "status": "not_started_hardware_preflight",
+  "head": "62c48eb2d2f571882f3f124a1e3131df3ee1ffad",
+  "threshold": {
+    "minimumSamples": 2,
+    "gpuUtilizationExclusiveMax": 25,
+    "cpuUtilizationExclusiveMax": 45,
+    "intervalSeconds": 40,
+    "maxGpuTemperatureC": 65
+  },
+  "samples": [
+    {
+      "localTime": "2026-12-25T22:06:02.5199817+08:00",
+      "cpuUtilization": null,
+      "gpuMemoryMiB": 1089,
+      "gpuUtilization": 1,
+      "gpuTemperatureC": 61
+    },
+    {
+      "localTime": "2026-12-25T22:06:42.9228623+08:00",
+      "cpuUtilization": null,
+      "gpuMemoryMiB": 2899,
+      "gpuUtilization": 36,
+      "gpuTemperatureC": 70
+    }
+  ],
+  "cpuStatus": "Win32_Processor CIM provider access denied in sandbox; no reliable reading",
+  "chromeStarted": false,
+  "extraProviderCalls": 0,
+  "externalRequests": 0,
+  "noUserProcessTerminated": true
+}
