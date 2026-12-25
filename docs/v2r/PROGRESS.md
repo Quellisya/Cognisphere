@@ -21,7 +21,7 @@ G0 由创造者于 2026-12-24 22:44:50（UTC+8）明确批准通过，见 [签�
 |B2|通过|从轨道连续穿越大气自由飞行|真实个人行星两条独立手控航线，46km 连续穿越实体云到4m网格净空，异地地貌与手动升空、原镜头恢复；67 前端测试、真实 Chrome Intel WebGL2、独审通过。[实测](evidence/B2/report.md) · [独审](evidence/B2/review.md) · [航线](evidence/B2/browser-run/approach-a-continuous.webp)。B3/B4/G1 未验。|
 |B3|通过|在自然扩张的聚落里定位知识建筑|真实知识ID与持久地块、独立证据解锁、实际网格拾取/关联光路/专注返回，跨区移位及外观预览确认、增量重启稳定；84前端测试、28地块API、真实 Chrome 及 S07同帧补验、独审通过。[实测](evidence/B3/report.md) · [独审](evidence/B3/review.md) · [实际混合资产](evidence/B3/actual-hybrid-s07.png)。成熟成长、B4/G1待验。|
 |B4|通过|沿光路跨域并逐层返回|真实正式有向航道、无边自由跃迁、独立稀疏学习路线，星系聚合与SVG网络同选中、三建筑同原笔记、逐层真实相机/滚动复位；99前端测试、真实API、Chrome主验和同构建滚动补验、独审通过。[实测](evidence/B4/report.md) · [独审](evidence/B4/review.md) · [实际航道](evidence/B4/actual-formal-route.png)。G1须创造者亲验。|
-|G1|未开始|创造者亲飞并验收返回路径|等待 B4|
+|G1|通过|创造者亲飞并验收返回路径|2026-12-25 11:24 创造者亲验后明确批准本版本基础功能通过。界面、美术、自然城镇、宇宙背景/核心/轨道及多类型行星最终整改另列 #124，F3/G5 发布硬门禁，不能冒充最终视觉通过。[签收](evidence/G1/owner.md) · [报告](evidence/G1/report.md) · [独审](evidence/G1/review.md) · [六路及多类型最终设计](evidence/G1/final-visual-plan.md)。|
 |C1|未开始|从独立向导配置模型与恢复草稿|等待 G1|
 |C2|未开始|跨页查找原文并管控外发|等待 C1|
 |C3|未开始|分级批准、冲突恢复与安全撤销|等待 C2|
