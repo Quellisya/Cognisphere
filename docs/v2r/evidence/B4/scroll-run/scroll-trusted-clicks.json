@@ -1,0 +1,132 @@
+[
+  {
+    "at": 147.6000000005588,
+    "trusted": true,
+    "label": "Scroll A星系",
+    "kind": null,
+    "routeId": null,
+    "targetPlot": null,
+    "scrollY": 0,
+    "plotListScroll": null
+  },
+  {
+    "at": 165.20000000018626,
+    "trusted": true,
+    "label": "查看三维场景",
+    "kind": null,
+    "routeId": null,
+    "targetPlot": null,
+    "scrollY": 0,
+    "plotListScroll": null
+  },
+  {
+    "at": 801.4000000003725,
+    "trusted": true,
+    "label": "Scroll A Planet · 行星",
+    "kind": null,
+    "routeId": null,
+    "targetPlot": null,
+    "scrollY": 16,
+    "plotListScroll": null
+  },
+  {
+    "at": 1455.2000000001863,
+    "trusted": true,
+    "label": "自由飞行",
+    "kind": null,
+    "routeId": null,
+    "targetPlot": null,
+    "scrollY": 16,
+    "plotListScroll": null
+  },
+  {
+    "at": 1844.5,
+    "trusted": true,
+    "label": "定位",
+    "kind": null,
+    "routeId": null,
+    "targetPlot": null,
+    "scrollY": 621,
+    "plotListScroll": 0
+  },
+  {
+    "at": 2794.300000000745,
+    "trusted": true,
+    "label": "沿正式关系前往 · B4 Scroll original 1",
+    "kind": "relation",
+    "routeId": "e60d77e5-abc1-4a48-8111-4ca16c8cbd4f",
+    "targetPlot": "plot:57dee406-b6c6-58da-8c12-811412913f29",
+    "scrollY": 1373,
+    "plotListScroll": 0
+  },
+  {
+    "at": 4854.600000000559,
+    "trusted": true,
+    "label": "抵达目标星球",
+    "kind": null,
+    "routeId": null,
+    "targetPlot": null,
+    "scrollY": 0,
+    "plotListScroll": null
+  },
+  {
+    "at": 4964.600000000559,
+    "trusted": true,
+    "label": "自由飞行",
+    "kind": null,
+    "routeId": null,
+    "targetPlot": null,
+    "scrollY": 0,
+    "plotListScroll": null
+  },
+  {
+    "at": 5285.200000000186,
+    "trusted": true,
+    "label": "返回上一星球",
+    "kind": null,
+    "routeId": null,
+    "targetPlot": null,
+    "scrollY": 1146,
+    "plotListScroll": 0
+  },
+  {
+    "at": 8592.200000000186,
+    "trusted": true,
+    "label": "沿正式关系前往 · B4 Scroll original 1",
+    "kind": "relation",
+    "routeId": "e60d77e5-abc1-4a48-8111-4ca16c8cbd4f",
+    "targetPlot": "plot:57dee406-b6c6-58da-8c12-811412913f29",
+    "scrollY": 1373,
+    "plotListScroll": 0
+  },
+  {
+    "at": 10622,
+    "trusted": true,
+    "label": "抵达目标星球",
+    "kind": null,
+    "routeId": null,
+    "targetPlot": null,
+    "scrollY": 0,
+    "plotListScroll": null
+  },
+  {
+    "at": 10706.900000000373,
+    "trusted": true,
+    "label": "自由飞行",
+    "kind": null,
+    "routeId": null,
+    "targetPlot": null,
+    "scrollY": 0,
+    "plotListScroll": null
+  },
+  {
+    "at": 10985.5,
+    "trusted": true,
+    "label": "返回上一星球",
+    "kind": null,
+    "routeId": null,
+    "targetPlot": null,
+    "scrollY": 1146,
+    "plotListScroll": 0
+  }
+]

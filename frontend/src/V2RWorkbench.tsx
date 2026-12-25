@@ -3,6 +3,7 @@ import type { Body } from './BodyEditor'
 import { useText } from './Display'
 import {noteReferences,stableNoteHref} from './StableNoteLink'
 import {SurfaceNoteActions} from './V2RSurfacePanels'
+import {NavigationDesk} from './V2RNavigationDesk'
 import './v2r-workbench.css'
 
 const Echoes = lazy(() => import('./Echoes').then(module => ({default: module.Echoes})))
@@ -160,10 +161,13 @@ function Workbench(props: V2RWorkbenchProps) {
   const t = (text: string) => language === 'en' ? english[text] ?? fallback(text) : fallback(text)
   const [destination, setDestination] = useState<Destination>(() => initialBodyId ? {...home, scopeId: initialBodyId} : home)
   const [history, setHistory] = useState<Destination[]>([])
-  const [panel, setPanel] = useState<{kind: 'note', id: string} | {kind: 'review'} | undefined>(()=>
+  const [panel, setPanel] = useState<{kind: 'note', id: string,plotId?:string} | {kind: 'review'|'navigation'} | undefined>(()=>
     coldNote!==undefined?{kind:'note',id:coldNote??''}:undefined)
+  const [navMounted,mountNav]=useState(false)
+  const [navReturn,setNavReturn]=useState(false)
+  const navNoteOrigin=useRef<{scroll:number,element:HTMLElement|null}|undefined>(undefined)
   const [cold,setCold]=useState(coldNote!==undefined)
-  const [referenceHistory,setReferenceHistory]=useState<{id:string,scroll:number,link:string}[]>([])
+  const [referenceHistory,setReferenceHistory]=useState<{id:string,scroll:number,link:string,plotId?:string}[]>([])
   const [snapshot, setSnapshot] = useState<Snapshot>()
   const [failedPath, setFailedPath] = useState('')
   const [retry, setRetry] = useState(0)
@@ -316,6 +320,8 @@ function Workbench(props: V2RWorkbenchProps) {
     setDestination(previous => ({...previous, query: value, bodyPage: 0, notePage: 0}))
   }
   function showPanel(next: NonNullable<typeof panel>, origin: HTMLElement) {
+    if(next.kind==='navigation')mountNav(true)
+    setNavReturn(false)
     opener.current = origin
     setReferenceHistory([])
     setCold(false)
@@ -323,7 +329,7 @@ function Workbench(props: V2RWorkbenchProps) {
   }
   function followReference(noteId:string){
     if(panel?.kind!=='note'||panel.id===noteId)return
-    setReferenceHistory(frames=>[...frames,{id:panel.id,scroll:window.scrollY,link:noteId}])
+    setReferenceHistory(frames=>[...frames,{id:panel.id,scroll:window.scrollY,link:noteId,plotId:panel.plotId}])
     // Resolve again in the active scope rather than trusting stale text after a move/deletion.
     setSnapshot(undefined);setRetry(value=>value+1)
     setPanel({kind:'note',id:noteId})
@@ -332,7 +338,7 @@ function Workbench(props: V2RWorkbenchProps) {
     const frame=referenceHistory.at(-1)
     if(frame&&panel?.kind==='note'){
       setReferenceHistory(frames=>frames.slice(0,-1))
-      setPanel({kind:'note',id:frame.id})
+      setPanel({kind:'note',id:frame.id,plotId:frame.plotId})
       requestAnimationFrame(()=>{
         const link=Array.from(document.querySelectorAll<HTMLElement>('[data-note-ref-id]')).find(el=>el.dataset.noteRefId===frame.link)
         ;(link??panelHeading.current)?.focus({preventScroll:true})
@@ -340,6 +346,7 @@ function Workbench(props: V2RWorkbenchProps) {
       })
       return
     }
+    if(navReturn&&panel?.kind==='note'){setNavReturn(false);setPanel({kind:'navigation'});const frame=navNoteOrigin.current;requestAnimationFrame(()=>{if(frame?.element?.isConnected)frame.element.focus({preventScroll:true});if(frame&&window.scrollY!==frame.scroll)window.scrollTo(0,frame.scroll)});return}
     if(cold){onCloseColdNote?.();setCold(false)}
     restoreFocus.current = true
     setPanel(undefined)
@@ -405,6 +412,7 @@ function Workbench(props: V2RWorkbenchProps) {
             <button type="button" className="v2rw-primary" onClick={e => showPanel({kind: 'review'}, e.currentTarget)}>{t('今日复习')}</button>
             <button type="button" onClick={() => onOpenNotes({create:true, bodyId:scope?.id})}>{t('捕获想法')}</button>
             {onOpenToday && <button type="button" onClick={onOpenToday}>{t('今日安排')}</button>}
+            {onOpenPlot&&<button type="button" onClick={e=>showPanel({kind:'navigation'},e.currentTarget)}>导航与路径</button>}
           </div>
         </div>
         <dl className="v2rw-metrics" aria-label={t('工作区概览')}>
@@ -489,10 +497,17 @@ function Workbench(props: V2RWorkbenchProps) {
         </footer>
       </div>
 
+      {navMounted&&onOpenPlot&&<div hidden={panel?.kind!=='navigation'} onKeyDown={onEscape}>
+        <button type="button" onClick={closePanel}>返回知识工作台</button>
+        <NavigationDesk path={workspace.path} token={token} workspaceId={workspaceId} revision={notesRevision}
+          active={panel?.kind==='navigation'} notes={(notes??[]).map(n=>({id:n.id,title:n.title}))}
+          onRead={(noteId,plotId)=>{navNoteOrigin.current={scroll:window.scrollY,element:document.activeElement instanceof HTMLElement?document.activeElement:null};setNavReturn(true);setReferenceHistory([]);setCold(false);setPanel({kind:'note',id:noteId,plotId})}}
+          onLocate={onOpenPlot} onChanged={onSurfaceChanged}/>
+      </div>}
       {panel?.kind === 'note' && <article className="v2rw-card v2rw-reader" aria-labelledby="v2rw-reader-title"
-        data-v2r-reader data-entity-id={panel.id} onKeyDown={onEscape}>
+        data-v2r-reader data-entity-id={panel.id} data-knowledge-plot-context={panel.plotId} onKeyDown={onEscape}>
         <div className="v2rw-row">
-          <button type="button" onClick={closePanel}>{referenceHistory.length?t('返回上一笔记'):cold?t('返回知识工作台'):t('返回笔记列表')}</button>
+          <button type="button" onClick={closePanel}>{referenceHistory.length?t('返回上一笔记'):navReturn?'返回导航与路径':cold?t('返回知识工作台'):t('返回笔记列表')}</button>
           {cold&&onOpenToday&&<button type="button" onClick={onOpenToday}>{t('今日安排')}</button>}
           {note && <button type="button" onClick={() => onOpenNotes({noteId:note.id,bodyId:scope?.id})}>{t('编辑笔记')}</button>}
         </div>

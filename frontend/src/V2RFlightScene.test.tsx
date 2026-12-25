@@ -2,7 +2,8 @@ import {afterEach, expect, test, vi} from 'vitest'
 import {cleanup, fireEvent, render, screen} from '@testing-library/react'
 import {createFlightState, flightPose, stepFlight} from './V2RFlightModel'
 import * as T from 'three'
-import {V2RFlightScene, flightInput, flightKey, cloudVisualDensity, oneHopPlots, refreshLandscapeAtPose} from './V2RFlightScene'
+import type {NavigationSnapshot} from './V2RNavigationClient'
+import {V2RFlightScene, flightInput, flightKey, cloudVisualDensity, oneHopPlots, refreshLandscapeAtPose, learningGeometryRows, learningStepAvailable, type FlightNavigationFrame} from './V2RFlightScene'
 
 // CPU-only failure-path test. No successful renderer or native frame is faked.
 vi.mock('three', async importOriginal => {
@@ -109,4 +110,59 @@ test('authoritative appearance refresh rebuilds the real selectable mesh at the 
   expect(before.hit.geometryWorldScale?.[0]).toBeCloseTo(1)
   expect(after.hit.geometryWorldScale?.[0]).toBeCloseTo(1.2)
   expect(after.hit.geometryPalette).not.toEqual(before.hit.geometryPalette)
+})
+
+test('cross-world frame keeps selected id through transient empty fetch, restores authentic view and layers',async()=>{
+  const planet={id:'origin',kind:'天体' as const,celestial:'行星' as const,name:'原星球',parent:'g',x:20,y:20,color:'#88ccff'}
+  const pose=createFlightState(planet.id,{normal:[0,1,0],altitude:68})
+  const frame:FlightNavigationFrame={planetId:planet.id,pose,selectedPlotId:'plot:ka',selectionSource:'ray',
+    localHistory:[],regionFilter:'r',cityFilter:'c',districtFilter:'d',query:'源',page:0,paused:true,
+    layers:{relations:false,jump:true,learning:false},activeView:'list',learningRouteId:'route-real'}
+  const row={id:'plot:ka',knowledgeId:'ka',noteId:'note-a',sourceNoteId:'note-a',noteIds:['note-a'],
+    planetId:planet.id,regionId:'r',cityId:'c',districtId:'d',x:0,z:-80,name:'源知识',
+    recipe:{version:1 as const,artRevision:2 as const,seed:1,archetype:'arcade' as const,style:'jade' as const},status:'pending' as const,stage:0 as const,sourceMissing:false}
+  const target={...row,id:'plot:kb',knowledgeId:'kb',noteId:'note-b',sourceNoteId:'note-b',noteIds:['note-b'],planetId:'destination',name:'目标知识'}
+  const navigation:NavigationSnapshot={workspaceId:'personal-scope',revision:'real-revision',
+    planets:[planet,{...planet,id:'destination',name:'目的星球'}],plots:[row,target],
+    links:[{id:'persisted-edge',node:'ka',target:'kb',kind:'依赖'},{id:'incoming-edge',node:'kb',target:'ka',kind:'应用'}],
+    references:[{name:'共同原文',noteId:'note-a',missing:false,ownerKnowledgeId:'ka',plotIds:[row.id,target.id]}],
+    routes:[{id:'route-real',scope:'实际计划',deadline:'2026-12-26',scheduled:true,steps:[
+      {number:1,nodeId:'ka',knowledgeId:'ka',plotId:row.id,planetId:planet.id,name:'源知识',done:false,skipped:'',missing:false},
+      {number:2,nodeId:'kb',knowledgeId:'kb',plotId:target.id,planetId:target.planetId,name:'目标知识',done:false,skipped:'',missing:false},
+    ]}]}
+  vi.stubGlobal('fetch',vi.fn(async()=>Response.json({entityId:'note-a',notes:[{id:'note-a',source:'原始资料',body:'# 同一原文'}]})))
+  const navigate=vi.fn(),back=vi.fn()
+  const p={planet,onReturn:vi.fn(),workspacePath:'C:\\personal',restoreNavigation:frame,onNavigate:navigate,onBackNavigation:back,hasNavigationBack:true}
+  const widget=render(<V2RFlightScene {...p}/>)
+  expect(widget.container.querySelector('[data-v2r-flight-scene]')?.getAttribute('data-selected-plot-id')).toBe(row.id)
+  widget.rerender(<V2RFlightScene {...p} plots={[row]} plotRevision="real-revision" navigation={navigation}/>)
+  expect(widget.container.querySelector('[data-v2r-nav-view]')?.getAttribute('data-v2r-nav-view')).toBe('list')
+  expect((screen.getByRole('checkbox',{name:'正式关系'}) as HTMLInputElement).checked).toBe(false)
+  expect((screen.getByRole('checkbox',{name:'临时跃迁'}) as HTMLInputElement).checked).toBe(true)
+  expect((screen.getByRole('combobox',{name:'学习计划'}) as HTMLSelectElement).value).toBe('route-real')
+  const directed=screen.getByRole('button',{name:'沿正式关系前往 · 目标知识'})
+  expect(directed.getAttribute('data-route-id')).toBe('persisted-edge')
+  expect(widget.container.querySelector('button[data-route-id="incoming-edge"]')).toBeNull()
+  expect(screen.getByRole('button',{name:'阅读引用 · 共同原文'}).getAttribute('data-reference-note-id')).toBe('note-a')
+  fireEvent.click(screen.getByRole('button',{name:'返回上一星球'}))
+  expect(back).toHaveBeenCalledOnce()
+  expect(navigate).not.toHaveBeenCalled()
+  vi.unstubAllGlobals()
+})
+
+test('filtered learning stages retain persisted 3 and 5 ordinals; skipped predecessor does not disable current stage',()=>{
+  const third={number:3,nodeId:'real-k3',knowledgeId:'real-k3',plotId:'plot:real-k3',planetId:'planet-a',
+    name:'第三阶段',done:false,skipped:'prior-knowledge-id',missing:false}
+  const fifth={...third,number:5,nodeId:'real-k5',knowledgeId:null,plotId:null,planetId:'planet-b',
+    name:'第五阶段',skipped:'',missing:false}
+  expect(learningStepAvailable(third)).toBe(true)
+  expect(learningStepAvailable(fifth)).toBe(true)
+  expect(learningStepAvailable({...third,missing:true})).toBe(false)
+  expect(learningStepAvailable({...third,done:true})).toBe(false)
+  expect(learningGeometryRows([third,fifth])).toEqual([
+    {id:'real-k3',number:3},{id:'planet:planet-b',number:5}
+  ])
+  expect(learningGeometryRows([third,{...fifth,missing:true}])).toEqual([
+    {id:'real-k3',number:3},{id:'__missing_step_5',number:5}
+  ])
 })

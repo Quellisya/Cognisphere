@@ -248,7 +248,8 @@ export function App({session}:{session?:Session}) {
               </>}
               {guideLoaded && <div hidden={panel?.kind!=='guide'}>
                 <Chat key={workspace.path} token={token} path={workspace.path} bodies={bodies}
-                  settingsRequest={settingsRequest} locate={locateBody} commit={importGalaxy}/>
+                  settingsRequest={settingsRequest} locate={locateBody} commit={importGalaxy}
+                  onLocateKnowledge={plot=>openNotes({noteId:plot.noteId,bodyId:plot.planetId})}/>
               </div>}
               {panel?.kind==='notes' && <Notes key={panel.id} workspacePath={workspace.path} workspaceId={workspaceId} token={token} bodies={bodies}
                 locate={locateBody} requested={panel.target} onSaved={()=>reloadNotes(value=>value+1)}

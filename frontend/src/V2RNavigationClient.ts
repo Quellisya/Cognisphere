@@ -1,0 +1,50 @@
+import type {KnowledgePlot,SurfaceLink,SurfacePreview,SurfaceView} from './V2RSurfaceClient'
+import type {SceneBody} from './V2RSceneModel'
+export type NavPlanet=Pick<SceneBody,'id'|'name'|'parent'|'kind'|'celestial'>
+export type NavReference={noteId:string;name:string;missing:boolean;ownerKnowledgeId:string|null;plotIds:string[]}
+export type NavStep={number:number;nodeId:string;knowledgeId:string|null;plotId:string|null;planetId:string|null;name:string;done:boolean;skipped:string;missing:boolean}
+export type NavRoute={id:string;scope:string;deadline:string;scheduled:boolean;steps:NavStep[]}
+export type NavigationSnapshot={workspaceId:string;revision:string|number;planets:NavPlanet[];plots:KnowledgePlot[];links:SurfaceLink[];references:NavReference[];routes:NavRoute[]}
+export type NavigationRequest={kind:'relation'|'free'|'learning';targetPlanetId:string;targetPlotId?:string;knowledgeId?:string;routeId?:string;routeNumber?:number}
+export type NavigationSource={planetId:string;selectedPlotId:string}
+export type NavigationTransition={kind:NavigationRequest['kind'];sourcePlanetId:string;targetPlanetId:string;sourcePlotId?:string;targetPlotId?:string;edgeId?:string;routeId?:string;routeNumber?:number}
+export type ReferenceRequest={path:string;planetId:string;plotId:string;noteId:string;action:'attach'|'detach'}
+async function checked<T>(response:Response):Promise<T>{
+  if(!response.ok){const data=await response.json().catch(()=>null);throw Error(typeof data?.detail==='string'?data.detail:typeof data?.detail?.message==='string'?data.detail.message:'当前工作区的导航请求失败。')}
+  return response.json()
+}
+export async function readNavigation(path:string,signal?:AbortSignal):Promise<NavigationSnapshot>{
+  const data=await checked<NavigationSnapshot>(await fetch('/api/v2/surface/navigation?'+new URLSearchParams({path}),{cache:'no-store',signal}))
+  if(!data.workspaceId||!Array.isArray(data.planets)||!Array.isArray(data.plots)||!Array.isArray(data.links)||!Array.isArray(data.references)||!Array.isArray(data.routes))throw Error('导航数据格式不一致，请刷新。')
+  return data
+}
+async function reference<T>(action:string,body:ReferenceRequest,token:string,previewToken?:string){return checked<T>(await fetch('/api/v2/surface/'+action,{method:'POST',headers:{'Content-Type':'application/json','X-Session':token},body:JSON.stringify({...body,...(previewToken?{previewToken}:{})})}))}
+export const previewReference=(body:ReferenceRequest,token:string)=>reference<SurfacePreview>('reference-preview',body,token)
+export async function confirmReference(body:ReferenceRequest,token:string,previewToken:string){
+  const result=await reference<SurfaceView>('reference',body,token,previewToken)
+  if(result.planetId!==body.planetId)throw Error('返回的地块数据不属于当前星球。')
+  return result
+}
+/** Validate the action against the actual latest scoped resource; never create an edge or infer a target. */
+export function authorizeTransition(snapshot:NavigationSnapshot,source:NavigationSource,request:NavigationRequest):NavigationTransition|undefined{
+  if(!snapshot.planets.some(p=>p.id===source.planetId)||!snapshot.planets.some(p=>p.id===request.targetPlanetId))return
+  const origin=snapshot.plots.find(p=>p.id===source.selectedPlotId&&p.planetId===source.planetId)
+  const destination=request.targetPlotId?snapshot.plots.find(p=>p.id===request.targetPlotId&&p.planetId===request.targetPlanetId):undefined
+  if(request.targetPlotId&&!destination||request.knowledgeId&&request.knowledgeId!==destination?.knowledgeId)return
+  const common={kind:request.kind,sourcePlanetId:source.planetId,targetPlanetId:request.targetPlanetId,
+    sourcePlotId:origin?.id,targetPlotId:destination?.id}
+  if(request.kind==='free')return common
+  if(request.kind==='relation'){
+    const edge=snapshot.links.find(e=>e.id===request.routeId&&e.node===origin?.knowledgeId&&e.target===destination?.knowledgeId&&e.kind!=='投影')
+    return origin&&destination&&edge?{...common,edgeId:edge.id}:undefined
+  }
+  const route=snapshot.routes.find(r=>r.id===request.routeId)
+  // `skipped` identifies the preceding prerequisite, never the current stage.
+  // The backend retains original ordinals after filtering completed/skipped predecessors.
+  const matches=route?.steps.filter(s=>!s.missing&&!s.done&&Number.isInteger(s.number)&&s.number>0&&
+    s.planetId===request.targetPlanetId&&s.plotId===(destination?.id??null)&&
+    (s.knowledgeId??null)===(destination?.knowledgeId??null)&&
+    (request.routeNumber===undefined||s.number===request.routeNumber))??[]
+  const step=matches.length===1?matches[0]:undefined
+  return route&&step?{...common,routeId:route.id,routeNumber:step.number}:undefined
+}

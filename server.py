@@ -287,14 +287,17 @@ def links(db):
     return db.execute(text("SELECT * FROM knowledge_links")).mappings().all()
 
 
-def structure(db):
-    link_table(db)
-    db.execute(text("""CREATE TABLE IF NOT EXISTS structure_history (
-        revision INTEGER PRIMARY KEY, label TEXT, aliases TEXT, previous TEXT)"""))
-    history = db.execute(text("SELECT revision,label FROM structure_history ORDER BY revision DESC")).mappings().all()
-    aliases = db.scalar(text("SELECT aliases FROM structure_history ORDER BY revision DESC LIMIT 1"))
-    return dict(links=[dict(row) for row in links(db)], aliases=json.loads(aliases or "{}"),
-                history=history, revision=len(history))
+def structure(db, readonly=False):
+    if not readonly:
+        link_table(db)
+        db.execute(text("""CREATE TABLE IF NOT EXISTS structure_history (
+            revision INTEGER PRIMARY KEY, label TEXT, aliases TEXT, previous TEXT)"""))
+    has_history=db.dialect.has_table(db,"structure_history")
+    history=(db.execute(text("SELECT revision,label FROM structure_history ORDER BY revision DESC")).mappings().all()
+             if has_history else [])
+    aliases=db.scalar(text("SELECT aliases FROM structure_history ORDER BY revision DESC LIMIT 1")) if has_history else None
+    return dict(links=[dict(row) for row in links(db)] if db.dialect.has_table(db,"knowledge_links") else [],
+                aliases=json.loads(aliases or "{}"),history=history,revision=len(history))
 
 
 def checked_structure(db, revision):
@@ -337,11 +340,11 @@ def neighborhood(path: str, entityId: str, projectionId: str | None = None):
         raise HTTPException(409)
     root = Path(path)
     with notes.lock, database(root).begin() as db:
-        state = structure(db)
+        state = structure(db,readonly=True)
         nodes = notes.scan(root / "knowledge")
         sky = db.scalar(text("SELECT data FROM sky WHERE id=1")) if db.dialect.has_table(db, "sky") else None
         bodies = {b["id"]: b for b in json.loads(sky or "[]")}
-        uid = state["aliases"].get(entityId, entityId)
+        uid = surface_layout.resolve(entityId,state["aliases"])
         if uid not in nodes and uid not in bodies:
             raise HTTPException(404)
         if uid in nodes and uid in bodies:
@@ -387,7 +390,7 @@ def read_structure(path: str | None = None):
     with notes.lock:
         root = active_workspace(path)
         with database(root).begin() as db:
-            return structure(db)
+            return structure(db,readonly=True)
 
 
 @app.post("/api/v1/undo", dependencies=[Depends(authorize)])
@@ -442,8 +445,7 @@ def merge(data: Merge, x_revision: int = Header(), path: str | None = None):
 def read_links(path: str | None = None):
     root = active_workspace(path)
     with database(root).begin() as db:
-        link_table(db)
-        return links(db)
+        return links(db) if db.dialect.has_table(db,"knowledge_links") else []
 
 
 @app.put("/api/v1/links", dependencies=[Depends(authorize)])

@@ -1,0 +1,284 @@
+{
+  "workspaceId": "bbbe2175-1392-466b-a556-ffabd290cddf",
+  "planets": [
+    {
+      "id": "cb734c47-f20d-451c-afb0-dbf668da9ac9",
+      "name": "机器学习行星",
+      "kind": "天体",
+      "parent": "4911fbcd-b050-4414-86d9-07f13f47faea",
+      "x": 42,
+      "y": 60,
+      "form": "自动",
+      "color": "#88ccff",
+      "celestial": "行星"
+    },
+    {
+      "id": "ab8a902b-c753-4133-a017-88c1f5cac0d9",
+      "name": "线性代数行星",
+      "kind": "天体",
+      "parent": "70e95c92-9c97-4338-8255-1a4094e00fc5",
+      "x": 54,
+      "y": 42,
+      "form": "自动",
+      "color": "#88ccff",
+      "celestial": "行星"
+    },
+    {
+      "id": "350a7e4b-64a5-4e2a-a8cf-84ff2baf614f",
+      "name": "概率论行星",
+      "kind": "天体",
+      "parent": "5392de98-ab40-4801-b198-b44142f6fcf2",
+      "x": 48,
+      "y": 55,
+      "form": "自动",
+      "color": "#88ccff",
+      "celestial": "行星"
+    }
+  ],
+  "plots": [
+    {
+      "id": "plot:84600048-f0d3-5d18-b7e6-55234bbab149",
+      "knowledgeId": "84600048-f0d3-5d18-b7e6-55234bbab149",
+      "sourceNoteId": "69052c79-9482-49af-bc2a-12186a5423e1",
+      "noteRefs": [
+        "69052c79-9482-49af-bc2a-12186a5423e1"
+      ],
+      "planetId": "cb734c47-f20d-451c-afb0-dbf668da9ac9",
+      "x": -60,
+      "z": -64,
+      "scale": 1,
+      "name": "矩阵乘法共享唯一原文",
+      "recipe": {
+        "version": 1,
+        "artRevision": 2,
+        "seed": 4260576067,
+        "archetype": "rotunda",
+        "style": "jade",
+        "components": {
+          "window": 0,
+          "roof": 0,
+          "equipment": 2
+        }
+      },
+      "regionId": "region:cb734c47-f20d-451c-afb0-dbf668da9ac9:0:0",
+      "cityId": "city:cb734c47-f20d-451c-afb0-dbf668da9ac9:0:0",
+      "districtId": "district:cb734c47-f20d-451c-afb0-dbf668da9ac9:0:0",
+      "noteId": "69052c79-9482-49af-bc2a-12186a5423e1",
+      "noteIds": [
+        "69052c79-9482-49af-bc2a-12186a5423e1"
+      ],
+      "sourceMissing": false,
+      "evidenceTaskIds": [
+        "81d4bab6-a3de-4d41-a44d-60b832ab181d"
+      ],
+      "status": "unlocked",
+      "stage": 1
+    },
+    {
+      "id": "plot:3f5aed79-8a8d-5dde-8da6-806b019638e3",
+      "knowledgeId": "3f5aed79-8a8d-5dde-8da6-806b019638e3",
+      "sourceNoteId": "a2828176-b1be-4276-b91d-9a7f5e9ec3a9",
+      "noteRefs": [
+        "a2828176-b1be-4276-b91d-9a7f5e9ec3a9",
+        "69052c79-9482-49af-bc2a-12186a5423e1"
+      ],
+      "planetId": "ab8a902b-c753-4133-a017-88c1f5cac0d9",
+      "x": -60,
+      "z": -64,
+      "scale": 1,
+      "name": "线性映射应用记录",
+      "recipe": {
+        "version": 1,
+        "artRevision": 2,
+        "seed": 4231787349,
+        "archetype": "terrace",
+        "style": "copper",
+        "components": {
+          "window": 0,
+          "roof": 2,
+          "equipment": 2
+        }
+      },
+      "regionId": "region:ab8a902b-c753-4133-a017-88c1f5cac0d9:0:0",
+      "cityId": "city:ab8a902b-c753-4133-a017-88c1f5cac0d9:0:0",
+      "districtId": "district:ab8a902b-c753-4133-a017-88c1f5cac0d9:0:0",
+      "noteId": "a2828176-b1be-4276-b91d-9a7f5e9ec3a9",
+      "noteIds": [
+        "a2828176-b1be-4276-b91d-9a7f5e9ec3a9",
+        "69052c79-9482-49af-bc2a-12186a5423e1"
+      ],
+      "sourceMissing": false,
+      "evidenceTaskIds": [
+        "1169d1c9-e0f0-4b61-a640-b86d6c948084"
+      ],
+      "status": "unlocked",
+      "stage": 1
+    },
+    {
+      "id": "plot:2406551b-cb9c-5106-a0c0-92094b45ed1e",
+      "knowledgeId": "2406551b-cb9c-5106-a0c0-92094b45ed1e",
+      "sourceNoteId": "35519894-5271-4406-99cf-f2467a3c5fa0",
+      "noteRefs": [
+        "35519894-5271-4406-99cf-f2467a3c5fa0",
+        "69052c79-9482-49af-bc2a-12186a5423e1"
+      ],
+      "planetId": "350a7e4b-64a5-4e2a-a8cf-84ff2baf614f",
+      "x": -60,
+      "z": -64,
+      "scale": 1,
+      "name": "概率分布应用记录",
+      "recipe": {
+        "version": 1,
+        "artRevision": 2,
+        "seed": 483442468,
+        "archetype": "terrace",
+        "style": "jade",
+        "components": {
+          "window": 0,
+          "roof": 0,
+          "equipment": 0
+        }
+      },
+      "regionId": "region:350a7e4b-64a5-4e2a-a8cf-84ff2baf614f:0:0",
+      "cityId": "city:350a7e4b-64a5-4e2a-a8cf-84ff2baf614f:0:0",
+      "districtId": "district:350a7e4b-64a5-4e2a-a8cf-84ff2baf614f:0:0",
+      "noteId": "35519894-5271-4406-99cf-f2467a3c5fa0",
+      "noteIds": [
+        "35519894-5271-4406-99cf-f2467a3c5fa0",
+        "69052c79-9482-49af-bc2a-12186a5423e1"
+      ],
+      "sourceMissing": false,
+      "evidenceTaskIds": [
+        "0a7ca0e3-89bf-4e4c-8114-e826b7ca6845"
+      ],
+      "status": "unlocked",
+      "stage": 1
+    }
+  ],
+  "links": [
+    {
+      "id": "ca4e93d4-32f1-4134-984c-6b818404c732",
+      "node": "84600048-f0d3-5d18-b7e6-55234bbab149",
+      "target": "3f5aed79-8a8d-5dde-8da6-806b019638e3",
+      "kind": "依赖",
+      "sourceNoteId": "69052c79-9482-49af-bc2a-12186a5423e1",
+      "targetNoteId": "a2828176-b1be-4276-b91d-9a7f5e9ec3a9"
+    }
+  ],
+  "references": [
+    {
+      "noteId": "69052c79-9482-49af-bc2a-12186a5423e1",
+      "name": "矩阵乘法共享唯一原文",
+      "missing": false,
+      "ownerKnowledgeId": "84600048-f0d3-5d18-b7e6-55234bbab149",
+      "plotIds": [
+        "plot:84600048-f0d3-5d18-b7e6-55234bbab149",
+        "plot:3f5aed79-8a8d-5dde-8da6-806b019638e3",
+        "plot:2406551b-cb9c-5106-a0c0-92094b45ed1e"
+      ]
+    },
+    {
+      "noteId": "a2828176-b1be-4276-b91d-9a7f5e9ec3a9",
+      "name": "线性映射应用记录",
+      "missing": false,
+      "ownerKnowledgeId": "3f5aed79-8a8d-5dde-8da6-806b019638e3",
+      "plotIds": [
+        "plot:3f5aed79-8a8d-5dde-8da6-806b019638e3"
+      ]
+    },
+    {
+      "noteId": "35519894-5271-4406-99cf-f2467a3c5fa0",
+      "name": "概率分布应用记录",
+      "missing": false,
+      "ownerKnowledgeId": "2406551b-cb9c-5106-a0c0-92094b45ed1e",
+      "plotIds": [
+        "plot:2406551b-cb9c-5106-a0c0-92094b45ed1e"
+      ]
+    }
+  ],
+  "routes": [
+    {
+      "id": "7878c155-ed9d-4a04-b91c-d0f268925525",
+      "scope": "B4 合成备考先修跳过路线",
+      "deadline": "2027-01-01",
+      "scheduled": true,
+      "steps": [
+        {
+          "number": 3,
+          "nodeId": "2406551b-cb9c-5106-a0c0-92094b45ed1e",
+          "knowledgeId": "2406551b-cb9c-5106-a0c0-92094b45ed1e",
+          "plotId": "plot:2406551b-cb9c-5106-a0c0-92094b45ed1e",
+          "planetId": "350a7e4b-64a5-4e2a-a8cf-84ff2baf614f",
+          "name": "概率分布应用记录",
+          "done": false,
+          "skipped": "3f5aed79-8a8d-5dde-8da6-806b019638e3",
+          "missing": false
+        },
+        {
+          "number": 5,
+          "nodeId": "ab8a902b-c753-4133-a017-88c1f5cac0d9",
+          "knowledgeId": null,
+          "plotId": null,
+          "planetId": "ab8a902b-c753-4133-a017-88c1f5cac0d9",
+          "name": "线性代数行星",
+          "done": false,
+          "skipped": "",
+          "missing": false
+        },
+        {
+          "number": 6,
+          "nodeId": "350a7e4b-64a5-4e2a-a8cf-84ff2baf614f",
+          "knowledgeId": null,
+          "plotId": null,
+          "planetId": "350a7e4b-64a5-4e2a-a8cf-84ff2baf614f",
+          "name": "概率论行星",
+          "done": false,
+          "skipped": "",
+          "missing": false
+        }
+      ]
+    },
+    {
+      "id": "4755441b-07ee-435d-88d5-08534a181f53",
+      "scope": "B4 实际合成备考路线",
+      "deadline": "2027-01-01",
+      "scheduled": true,
+      "steps": [
+        {
+          "number": 1,
+          "nodeId": "2406551b-cb9c-5106-a0c0-92094b45ed1e",
+          "knowledgeId": "2406551b-cb9c-5106-a0c0-92094b45ed1e",
+          "plotId": "plot:2406551b-cb9c-5106-a0c0-92094b45ed1e",
+          "planetId": "350a7e4b-64a5-4e2a-a8cf-84ff2baf614f",
+          "name": "概率分布应用记录",
+          "done": false,
+          "skipped": "",
+          "missing": false
+        },
+        {
+          "number": 2,
+          "nodeId": "84600048-f0d3-5d18-b7e6-55234bbab149",
+          "knowledgeId": "84600048-f0d3-5d18-b7e6-55234bbab149",
+          "plotId": "plot:84600048-f0d3-5d18-b7e6-55234bbab149",
+          "planetId": "cb734c47-f20d-451c-afb0-dbf668da9ac9",
+          "name": "矩阵乘法共享唯一原文",
+          "done": false,
+          "skipped": "",
+          "missing": false
+        },
+        {
+          "number": 3,
+          "nodeId": "3f5aed79-8a8d-5dde-8da6-806b019638e3",
+          "knowledgeId": "3f5aed79-8a8d-5dde-8da6-806b019638e3",
+          "plotId": "plot:3f5aed79-8a8d-5dde-8da6-806b019638e3",
+          "planetId": "ab8a902b-c753-4133-a017-88c1f5cac0d9",
+          "name": "线性映射应用记录",
+          "done": false,
+          "skipped": "",
+          "missing": false
+        }
+      ]
+    }
+  ],
+  "revision": "c72ec05ae7aaeb62cd221aa868c67ace7a4fa7e9fa80b06db46e867157f9e84c"
+}

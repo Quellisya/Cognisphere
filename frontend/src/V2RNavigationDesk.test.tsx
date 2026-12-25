@@ -1,0 +1,47 @@
+import {afterEach,expect,test,vi} from 'vitest'
+import {cleanup,fireEvent,render,screen,within} from '@testing-library/react'
+import {NavigationDesk} from './V2RNavigationDesk'
+import type {NavigationSnapshot} from './V2RNavigationClient'
+import type {KnowledgePlot} from './V2RSurfaceClient'
+const make=(id:string,noteId:string):KnowledgePlot=>({id:'plot:'+id,knowledgeId:id,noteId,sourceNoteId:noteId,noteIds:[noteId,'shared'],planetId:'p'+id,regionId:'r',cityId:'c',districtId:'d',x:40,z:-100,name:id,status:'pending',stage:0,sourceMissing:false,recipe:{version:1,artRevision:2,seed:20,archetype:'arcade',style:'jade'}})
+const a=make('a','note:a'),b=make('b','note:b'),c=make('c','note:c')
+const snapshot:NavigationSnapshot={workspaceId:'w',revision:'r',planets:['a','b','c'].map(id=>({id:'p'+id,name:'planet '+id,parent:'g',kind:'天体',celestial:'行星'})),plots:[a,b,c],links:[{id:'edge',node:'a',target:'b',kind:'依赖'}],references:[{noteId:'shared',name:'Original',ownerKnowledgeId:'a',plotIds:[a.id,b.id,c.id],missing:false}],routes:[{id:'plan',scope:'Actual exam',deadline:'2027-01-01',scheduled:true,steps:[{number:2,nodeId:'b',knowledgeId:'b',plotId:b.id,planetId:b.planetId,name:'b',done:false,skipped:'previous-a',missing:false},{number:4,nodeId:'c',knowledgeId:'c',plotId:c.id,planetId:c.planetId,name:'c',done:false,skipped:'',missing:false}]}]}
+afterEach(()=>{cleanup();vi.unstubAllGlobals()})
+test('light projections preserve stable focus, navigate actual edge and learning step, read one shared original in distinct contexts',async()=>{
+ const calls:string[]=[];vi.stubGlobal('fetch',vi.fn(async(input:string)=>{calls.push(input);return Response.json(snapshot)}))
+ const read=vi.fn(),locate=vi.fn();render(<NavigationDesk path="C:/p" token="t" workspaceId="w" active notes={[]} onRead={read} onLocate={locate}/>)
+ fireEvent.click(await screen.findByRole('button',{name:'a'}))
+ const desk=screen.getByTestId('v2r-navigation-desk')
+ expect(desk.dataset.selectedPlot).toBe(a.id)
+ fireEvent.change(screen.getByLabelText('筛选知识'),{target:{value:'a'}})
+ fireEvent.click(screen.getByRole('button',{name:'关系网络'}));expect(desk.dataset.selectedPlot).toBe(a.id)
+ const graph=screen.getByRole('img',{name:'正式知识关系网络'});expect(graph.querySelector('[data-relation-id="edge"]')?.getAttribute('data-target-knowledge')).toBe('b');expect(graph.querySelector('[data-plot-id="plot:a"]')?.getAttribute('aria-pressed')).toBe('true');expect(graph.querySelector('[data-plot-id="plot:b"]')?.getAttribute('data-context-only')).toBe('true');expect((screen.getByLabelText('筛选知识') as HTMLInputElement).value).toBe('a')
+ fireEvent.click(screen.getByRole('button',{name:'列表'}));expect(desk.dataset.selectedPlot).toBe(a.id);expect(within(screen.getByRole('list',{name:'知识列表'})).queryByRole('button',{name:'b'})).toBeNull()
+ fireEvent.click(screen.getByRole('button',{name:'打开原始笔记 · Original'}));expect(read).toHaveBeenCalledWith('shared',a.id)
+ fireEvent.click(screen.getByRole('button',{name:'沿正式关系查看 · b'}));expect(desk.dataset.selectedPlot).toBe(b.id)
+ fireEvent.click(screen.getByRole('button',{name:'打开原始笔记 · Original'}));expect(read).toHaveBeenCalledWith('shared',b.id)
+ fireEvent.click(screen.getByRole('button',{name:'星图定位 · b'}));expect(locate).toHaveBeenCalledWith(b.planetId,b.id)
+ fireEvent.click(screen.getByRole('button',{name:'返回上一处'}));expect(desk.dataset.selectedPlot).toBe(a.id)
+ fireEvent.change(screen.getByLabelText('活跃学习目标'),{target:{value:'plan'}})
+ const stage=screen.getByRole('button',{name:'查看阶段 2'});expect(stage.closest('li')?.getAttribute('value')).toBe('2');expect(stage.closest('li')?.textContent).toContain('上一阶段的先修已跳过')
+ fireEvent.click(stage);expect(desk.dataset.selectedKnowledge).toBe('b')
+ const stage4=screen.getByRole('button',{name:'查看阶段 4'});expect(stage4.closest('li')?.getAttribute('value')).toBe('4');fireEvent.click(stage4);expect(desk.dataset.selectedKnowledge).toBe('c')
+ expect(document.querySelector('canvas')).toBeNull();expect(calls).toEqual(['/api/v2/surface/navigation?path=C%3A%2Fp'])
+})
+test('reference-only removal uses preview/confirm; owning original cannot be detached',async()=>{
+ const calls:{url:string,body?:unknown}[]=[]
+ const detached={...b,noteIds:['note:b']}
+ vi.stubGlobal('fetch',vi.fn(async(input:string,init?:RequestInit)=>{
+   calls.push({url:input,body:init?.body&&JSON.parse(String(init.body))})
+   if(input.endsWith('reference-preview'))return Response.json({previewToken:'receipt',revision:'r',before:b,after:detached})
+   if(input.endsWith('/reference'))return Response.json({planetId:b.planetId,revision:'s',plots:[detached],links:[],unplaced:[]})
+   return Response.json(snapshot)
+ }))
+ render(<NavigationDesk path="C:/p" token="t" workspaceId="w" active notes={[]} onRead={()=>{}} onLocate={()=>{}}/>)
+ fireEvent.click(await screen.findByRole('button',{name:'a'}));expect(screen.queryByRole('button',{name:'预览解除引用 · Original'})).toBeNull()
+ fireEvent.click(screen.getByRole('button',{name:'b'}));fireEvent.click(screen.getByRole('button',{name:'预览解除引用 · Original'}))
+ const preview=await screen.findByTestId('v2r-reference-preview');fireEvent.click(within(preview).getByRole('button',{name:'取消预览'}));expect(calls).toHaveLength(2)
+ fireEvent.click(screen.getByRole('button',{name:'预览解除引用 · Original'}));fireEvent.click(await screen.findByRole('button',{name:'确认解除引用'}))
+ await vi.waitFor(()=>expect(calls.some(c=>c.url.endsWith('/reference'))).toBe(true))
+ expect(calls.find(c=>c.url.endsWith('/reference'))?.body).toEqual({path:'C:/p',planetId:b.planetId,plotId:b.id,noteId:'shared',action:'detach',previewToken:'receipt'})
+})

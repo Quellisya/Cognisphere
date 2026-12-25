@@ -2,6 +2,8 @@ import { useEffect, useState } from 'react'
 
 import type { Body } from './BodyEditor'
 import { StagePath, type Stage } from './StagePath'
+import {readNavigation} from './V2RNavigationClient'
+import type {KnowledgePlot} from './V2RSurfaceClient'
 
 const types = ['考试','实践','知识','能力','探索']
 const questions = {
@@ -26,8 +28,8 @@ function missing(goal:Goal) {
   return !goal.types.length ? 'types' : fields.find(k=>!goal[k].trim())
 }
 
-function Interview({initial, cancel, saved, token}:{
-  initial:Goal, cancel:()=>void, saved:(g:Goal)=>void, token:string
+function Interview({initial, cancel, saved, token,path}:{
+  initial:Goal, cancel:()=>void, saved:(g:Goal)=>void, token:string,path?:string
 }) {
   const [goal, edit] = useState(initial)
   const [step, ask] = useState(missing(initial))
@@ -36,7 +38,7 @@ function Interview({initial, cancel, saved, token}:{
     report('保存中')
     try {
       const {id,...data} = goal
-      const res = await fetch('/api/v1/goals'+(id?'/'+id:''),{method:id?'PUT':'POST',
+      const res = await fetch('/api/v1/goals'+(id?'/'+id:'')+(path?'?path='+encodeURIComponent(path):''),{method:id?'PUT':'POST',
         headers:{'Content-Type':'application/json','X-Session':token}, body:JSON.stringify(data)})
       if (!res.ok) throw Error()
       saved(await res.json())
@@ -58,20 +60,22 @@ function Interview({initial, cancel, saved, token}:{
   </fieldset>
 }
 
-export function Goals({token,draft,interview,bodies,locate}:{
+export function Goals({token,draft,interview,bodies,locate,path,onLocateKnowledge}:{
   bodies:Body[],locate:(body:Body)=>void,
-  token:string,draft?:Goal,interview:(g?:Goal)=>void
+  token:string,draft?:Goal,interview:(g?:Goal)=>void,path?:string,onLocateKnowledge?:(plot:KnowledgePlot)=>void
 }) {
   const [goals,list] = useState<Goal[]>([])
+  const [plots,setPlots]=useState<KnowledgePlot[]>([])
   useEffect(()=>{
-    fetch('/api/v1/goals').then(r=>r.ok?r.json():[]).then(list).catch(()=>list([]))
-  },[])
-  if (draft) return <Interview initial={draft} token={token} cancel={()=>interview()}
+    fetch('/api/v1/goals'+(path?'?path='+encodeURIComponent(path):'')).then(r=>r.ok?r.json():[]).then(list).catch(()=>list([]))
+  },[path])
+  useEffect(()=>{if(!path)return;const controller=new AbortController();readNavigation(path,controller.signal).then(x=>{if(!controller.signal.aborted)setPlots(x.plots)}).catch(()=>{if(!controller.signal.aborted)setPlots([])});return()=>controller.abort()},[path])
+  if (draft) return <Interview initial={draft} token={token} path={path} cancel={()=>interview()}
     saved={g=>{list([g,...goals.filter(old=>old.id!==g.id)]); interview()}}/>
   return <>{goals.map(g=><article key={g.id}>
     <strong>{g.scope} · {g.deadline}</strong>
     <p>{g.types.join('、')} · {g.budget}</p><p>{g.outcome}</p>
-    <StagePath goal={g} token={token} bodies={bodies} locate={locate}
+    <StagePath goal={g} token={token} path={path} bodies={bodies} plots={plots} locate={locate} onLocateKnowledge={onLocateKnowledge}
       saved={updated=>list(old=>old.map(item=>item.id===updated.id?updated:item))}/>
     <button onClick={()=>interview(g)}>修改目标</button>
   </article>)}</>

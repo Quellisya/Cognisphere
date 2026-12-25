@@ -66,6 +66,19 @@ class AppearanceConfirm(Appearance):
     previewToken: str = Field(min_length=64,max_length=64)
 
 
+class Reference(BaseModel):
+    model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
+    path: str
+    planetId: str = Field(min_length=1,max_length=160)
+    plotId: str = Field(min_length=1,max_length=180)
+    noteId: str = Field(min_length=1,max_length=160)
+    action: Literal["attach","detach"]
+
+
+class ReferenceConfirm(Reference):
+    previewToken: str = Field(min_length=64,max_length=64)
+
+
 def digest(value):
     return sha256(json.dumps(value, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode()).hexdigest()
 
@@ -163,10 +176,10 @@ def is_planet(body, by_id):
     return body.get("celestial")=="行星" or not body.get("parent") or by_id.get(body["parent"],{}).get("kind")=="星系"
 
 
-def load_context(db, root, planet):
+def load_context(db, root, planet=None):
     raw = db.scalar(text("SELECT data FROM sky WHERE id=1")) if has(db,"sky") else None
     bodies = {body["id"]:body for body in json.loads(raw or "[]")}
-    if not is_planet(bodies.get(planet), bodies):
+    if planet is not None and not is_planet(bodies.get(planet), bodies):
         raise HTTPException(404,"行星不存在或不是可布置的行星")
     redirects=aliases(db)
     layout=rows(db)
@@ -175,7 +188,7 @@ def load_context(db, root, planet):
     workspace_id=db.scalar(text("SELECT id FROM workspaces"))
     actual={
         "workspaceId":workspace_id,"planetId":planet,
-        "layout":layout,"bodyIds":set(bodies),"notes":{uid:note for uid,(_,note) in records.items()},
+        "layout":layout,"bodyIds":set(bodies),"bodies":bodies,"notes":{uid:note for uid,(_,note) in records.items()},
         "links":links,"aliases":redirects,
         "primary":primary_index(layout,redirects),
     }
@@ -277,20 +290,35 @@ def decorate(entry,context,evidence):
                 evidenceTaskIds=task_ids,status="unlocked" if task_ids else "pending",stage=1 if task_ids else 0)
 
 
+def formal_edges(context):
+    # The existing structure table records explicitly confirmed manual links.
+    # Only these recognized relation types with two extant canonical primary
+    # sources are navigable. A reference, projection, goal or text never adds
+    # an edge. Respect any explicit future status if it is present; absence
+    # of a status is only the legacy confirmed-link representation.
+    result=[]
+    for edge in context["links"]:
+        if edge["kind"] not in ("依赖","应用","对比"):
+            continue
+        if edge.get("valid") is False or any(edge.get(key) not in (None,"confirmed","active","valid","已确认","已核验","有效")
+                                             for key in ("status","state")):
+            continue
+        source,target=(resolve(edge[key],context["aliases"]) for key in ("node","target"))
+        if not {source,target} <= context["notes"].keys():
+            continue
+        a,b=(context["primary"].get(uid) for uid in (source,target))
+        if a and b and a["knowledgeId"]!=b["knowledgeId"]:
+            result.append(dict(id=edge["id"],node=a["knowledgeId"],target=b["knowledgeId"],
+                               kind=edge["kind"],sourceNoteId=source,targetNoteId=target))
+    return result
+
+
 def view(db,context):
     planet=context["planetId"]
     evidence=independent_tasks(db,context)
     visible=[decorate(e,context,evidence) for e in context["layout"] if e["planetId"]==planet]
     known={e["knowledgeId"] for e in visible}
-    mapped=[]
-    for edge in context["links"]:
-        if edge["kind"]=="投影":
-            continue
-        a=context["primary"].get(resolve(edge["node"],context["aliases"]))
-        b=context["primary"].get(resolve(edge["target"],context["aliases"]))
-        if a and b and a["knowledgeId"]!=b["knowledgeId"] and known & {a["knowledgeId"],b["knowledgeId"]}:
-            mapped.append(dict(id=edge["id"],node=a["knowledgeId"],target=b["knowledgeId"],
-                               kind=edge["kind"],sourceNoteId=edge["node"],targetNoteId=edge["target"]))
+    mapped=[edge for edge in formal_edges(context) if known & {edge["node"],edge["target"]}]
     unplaced={}
     for edge in context["links"]:
         node=resolve(edge["node"],context["aliases"])
@@ -298,6 +326,69 @@ def view(db,context):
             unplaced[node]=dict(noteId=node,name=label(context["notes"][node]))
     return dict(planetId=planet,revision=context["revision"],plots=visible,links=mapped,unplaced=list(unplaced.values()))
 
+
+
+def navigation(db,context):
+    """B4 read-only actual workspace graph and explicit saved goal order.
+
+    No planner creation, goal scheduling, relation inference, node allocation
+    or reward calculation. Goal stages are stable IDs, never title matches.
+    """
+    bodies=context["bodies"]
+    planets=[b for b in bodies.values() if is_planet(b,bodies)]
+    planet_ids={b["id"] for b in planets}
+    evidence=independent_tasks(db,context)
+    plots=[decorate(row,context,evidence) for row in context["layout"] if row["planetId"] in planet_ids]
+    plot_by_knowledge={row["knowledgeId"]:row for row in plots}
+    owner_by_note={row["noteId"]:row for row in plots}
+    reference_map={}
+    for row in plots:
+        for uid in row["noteIds"]:
+            note=context["notes"].get(uid)
+            owner=owner_by_note.get(uid)
+            ref=reference_map.setdefault(uid,dict(noteId=uid,name=label(note) if note else "笔记已失效",
+                missing=note is None,ownerKnowledgeId=owner["knowledgeId"] if owner else None,plotIds=[]))
+            ref["plotIds"].append(row["id"])
+    scheduled=set()
+    if has(db,"planner"):
+        raw=db.scalar(text("SELECT snapshot FROM planner WHERE id=1"))
+        for task in json.loads(raw or "{}").get("tasks",[]):
+            if not task.get("done"):
+                scheduled.update([task.get("goal"),*task.get("shared",[])])
+    routes=[]
+    if has(db,"long_goals"):
+        for uid,raw in db.execute(text("SELECT id,snapshot FROM long_goals ORDER BY rowid DESC")):
+            goal=json.loads(raw)
+            if goal.get("paused") is True or goal.get("status") in ("paused","archived","completed","done","暂停","已暂停","归档","已归档","已完成"):
+                continue
+            stages=goal.get("stages",[])
+            steps=[]
+            for index,stage in enumerate(stages):
+                node_id=stage["node"]
+                # Legacy StagePath stores a deliberate prerequisite skip on
+                # the following stage, not as completion or a mastery event.
+                if stage.get("done") or (index+1<len(stages) and stages[index+1].get("skipped")==node_id):
+                    continue
+                canonical=resolve(node_id,context["aliases"])
+                plot=plot_by_knowledge.get(node_id) or owner_by_note.get(canonical)
+                body=bodies.get(node_id)
+                note=context["notes"].get(canonical)
+                # A celestial stage may have no formal plot. Do not invent a
+                # representative building or select one merely sharing a note.
+                name=plot["name"] if plot else body["name"] if body else label(note) if note else "阶段节点已失效"
+                steps.append(dict(number=index+1,nodeId=node_id,knowledgeId=plot["knowledgeId"] if plot else None,
+                    plotId=plot["id"] if plot else None,planetId=plot["planetId"] if plot else node_id if node_id in planet_ids else None,
+                    name=name,done=False,skipped=stage.get("skipped",""),missing=plot["sourceMissing"] if plot else body is None and note is None))
+            if steps:
+                routes.append(dict(id=uid,scope=goal["scope"],deadline=goal["deadline"],scheduled=uid in scheduled,steps=steps))
+    result=dict(workspaceId=context["workspaceId"],planets=planets,plots=plots,
+                links=[edge for edge in formal_edges(context) if {edge["node"],edge["target"]}<=plot_by_knowledge.keys()],
+                references=list(reference_map.values()),routes=routes)
+    # Reflect changes in actual links, routes, references and note versions as
+    # well as persistent plot history. This is a read-side receipt only.
+    result["revision"]=digest(dict(layoutRevision=context["revision"],view=result,
+        noteVersions={key:note["expected_version"] for key,note in context["notes"].items() if key in reference_map}))
+    return result
 
 def plan_place(db,context,data):
     source=resolve(data.noteId,context["aliases"])
@@ -355,6 +446,36 @@ def plan_appearance(db,context,data):
     return next_entry,dict(previewToken=signed(receipt),revision=context["revision"],before=before,after=after)
 
 
+
+def plan_reference(db,context,data):
+    entry=next((row for row in context["layout"] if row["id"]==data.plotId and row["planetId"]==data.planetId),None)
+    if not entry:
+        raise HTTPException(404,"地块不存在")
+    source=resolve(entry["sourceNoteId"],context["aliases"])
+    ref=resolve(data.noteId,context["aliases"])
+    if ref==source:
+        raise HTTPException(409,"原笔记归属不能作为普通引用移除或重复添加")
+    equivalent=[uid for uid in entry["noteRefs"] if resolve(uid,context["aliases"])==ref]
+    if data.action=="attach":
+        if ref not in context["notes"]:
+            raise HTTPException(404,"引用笔记不存在或已失效")
+        if equivalent:
+            raise HTTPException(409,"该笔记已被此地块引用")
+        if len(entry["noteRefs"])>=33:
+            raise HTTPException(422,"该地块引用数量已达上限")
+        refs=[*entry["noteRefs"],ref]
+    else:
+        if not equivalent:
+            raise HTTPException(404,"该地块不存在此笔记引用")
+        refs=[uid for uid in entry["noteRefs"] if uid not in equivalent]
+    next_entry={**entry,"noteRefs":refs}
+    evidence=independent_tasks(db,context)
+    before,after=decorate(entry,context,evidence),decorate(next_entry,context,evidence)
+    receipt=dict(operation="reference",action=data.action,workspace=context["workspaceId"],
+        revision=context["revision"],before=before,after=after,reference=ref,
+        referenceVersion=context["notes"].get(ref,{}).get("expected_version"))
+    return next_entry,dict(previewToken=signed(receipt),revision=context["revision"],before=before,after=after)
+
 def router(active_workspace,database,authorize,structure,record_link):
     api=APIRouter(prefix="/api/v2/surface")
     @api.get("")
@@ -363,6 +484,13 @@ def router(active_workspace,database,authorize,structure,record_link):
             root=active_workspace(path)
             with database(root).begin() as db:
                 return view(db,load_context(db,root,planetId))
+
+    @api.get("/navigation")
+    def read_navigation(path:str):
+        with notes.lock:
+            root=active_workspace(path)
+            with database(root).begin() as db:
+                return navigation(db,load_context(db,root))
 
     @api.post("/place-preview",dependencies=[Depends(authorize)])
     def place_preview(data:Place):
@@ -429,6 +557,26 @@ def router(active_workspace,database,authorize,structure,record_link):
                     raise HTTPException(409,"预览已失效，请重新确认")
                 previous=next(row for row in context["layout"] if row["id"]==entry["id"])
                 persist(db,entry,previous=previous,operation="appearance")
+                return view(db,load_context(db,root,data.planetId))
+    @api.post("/reference-preview",dependencies=[Depends(authorize)])
+    def reference_preview(data:Reference):
+        with notes.lock:
+            root=active_workspace(data.path)
+            with database(root).begin() as db:
+                return plan_reference(db,load_context(db,root,data.planetId),data)[1]
+
+    @api.post("/reference",dependencies=[Depends(authorize)])
+    def reference(data:ReferenceConfirm):
+        with notes.lock:
+            root=active_workspace(data.path)
+            with database(root).begin() as db:
+                db.exec_driver_sql("BEGIN IMMEDIATE")
+                context=load_context(db,root,data.planetId)
+                entry,preview=plan_reference(db,context,data)
+                if not hmac.compare_digest(data.previewToken,preview["previewToken"]):
+                    raise HTTPException(409,"引用预览已失效，请重新确认")
+                previous=next(row for row in context["layout"] if row["id"]==entry["id"])
+                persist(db,entry,previous=previous,operation="reference-"+data.action)
                 return view(db,load_context(db,root,data.planetId))
     return api
 

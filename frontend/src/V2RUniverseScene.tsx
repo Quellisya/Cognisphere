@@ -5,6 +5,11 @@ import {OrbitControls} from 'three/examples/jsm/controls/OrbitControls.js'
 import {projectBodies,stableValue,type SceneBody,type VisibleBody} from './V2RSceneModel'
 import {isFlightPlanet,prepareFlightLaunch,returnOrbitPose,type OrbitPose,type FlightLaunch} from './V2RFlightEntry'
 import {WorkspaceFlight} from './V2RWorkspaceFlight'
+import {SpaceTransfer} from './V2RSpaceTransfer'
+import {makeNavigationLayers} from './V2RNavigationLayers'
+import {projectFormalRoutes} from './V2ROrbitRouteModel'
+import {authorizeTransition,readNavigation,type NavigationRequest,type NavigationSnapshot,type NavigationTransition} from './V2RNavigationClient'
+import type {FlightNavigationFrame} from './V2RFlightScene'
 import './v2r-universe-scene.css'
 
 // These are the approved A7 local assets, not the A10 scene containing sample entities.
@@ -20,7 +25,11 @@ class FlightBoundary extends Component<{children:ReactNode,back:()=>void},{faile
     <button onClick={this.props.back}>返回轨道视角</button>
   </div>:this.props.children}
 }
-type Visit={scope:string;page:number;selected:string;pose?:Pose}
+type Visit={scope:string;page:number;selected:string;pose?:Pose;formalVisible?:boolean}
+type FlightContext={initialPlotId?:string;initialNavigationKind?:NavigationRequest['kind'];restoreNavigation?:FlightNavigationFrame}
+type TravelVisit={scope:string;page:number;selected:string;history:Visit[];launch:FlightLaunch;frame:FlightNavigationFrame;context?:FlightContext;formalVisible:boolean}
+type Transfer={source:TravelVisit;snapshot?:NavigationSnapshot;transition?:NavigationTransition;error?:string}
+type Arrival={planetId:string;plotId?:string;kind:NavigationRequest['kind']}
 type Props={bodies:readonly SceneBody[];focusId?:string;onSelect?:(id:string)=>void;onClose:()=>void;workspacePath?:string;token?:string;initialPlotId?:string}
 const textFor={core:'认知核心',galaxy:'星系','management-star':'管理恒星',planet:'行星',moon:'卫星'}
 const localShade=(s:string)=>/^#[0-9a-f]{6}$/i.test(s)?s:'#8dbbdc'
@@ -88,7 +97,27 @@ export default function V2RUniverseScene({bodies,focusId,onSelect,onClose,worksp
   const page=Math.min(pages-1,requestedPage)
   const visible=useMemo(()=>[allVisible[0],...allVisible.slice(1+16*page,17+16*page)],[allVisible,page])
   const byId=useMemo(()=>new Map(bodies.map(b=>[b.id,b])),[bodies])
+  const [orbitNavigation,setOrbitNavigation]=useState<NavigationSnapshot>()
+  const [formalVisible,setFormalVisible]=useState(true)
+  const [orbitNavError,setOrbitNavError]=useState('')
+  const orbitRoutes=useMemo(()=>orbitNavigation?projectFormalRoutes(orbitNavigation.links,orbitNavigation.plots,bodies,scopeId,visible.map(v=>v.id)):undefined,[orbitNavigation,bodies,scopeId,visible])
+  const routeModelRef=useRef(orbitRoutes),formalVisibleRef=useRef(formalVisible)
+  routeModelRef.current=orbitRoutes;formalVisibleRef.current=formalVisible
+  const syncOrbitRef=useRef<(()=>void)|undefined>(undefined)
+  useEffect(()=>{setOrbitNavigation(undefined);setOrbitNavError('');if(!workspacePath||!token)return
+    const controller=new AbortController();readNavigation(workspacePath,controller.signal)
+      .then(value=>{if(!controller.signal.aborted)setOrbitNavigation(value)})
+      .catch(()=>{if(!controller.signal.aborted)setOrbitNavError('无法读取当前工作区的正式航道。')})
+    return()=>controller.abort()
+  },[workspacePath,token])
+  useEffect(()=>{syncOrbitRef.current?.()},[orbitRoutes,formalVisible])
   const [flight,launch]=useState<FlightLaunch>()
+  const [flightContext,setFlightContext]=useState<FlightContext>()
+  const [crossHistory,setCrossHistory]=useState<TravelVisit[]>([])
+  const [transfer,setTransfer]=useState<Transfer>()
+  const [arrival,setArrival]=useState<Arrival>()
+  const pendingTransfer=useRef<AbortController|undefined>(undefined)
+  useEffect(()=>()=>pendingTransfer.current?.abort(),[])
   const launchButton=useRef<HTMLButtonElement>(null),returnButton=useRef<HTMLButtonElement>(null)
   const restoreFlightFocus=useRef(false)
   const paintedFrame=useRef<{scope:string,page:number}|undefined>(undefined)
@@ -105,13 +134,14 @@ export default function V2RUniverseScene({bodies,focusId,onSelect,onClose,worksp
   function activate(n:VisibleBody){
     select(n.role==='management-star'?n.id:n.name)
     if(!n.ownerId||n.role==='management-star'||n.ownerId===scopeId)return
-    setHistory(h=>[...h,{scope:scopeId,page,selected,pose:lastPose.current}]);restorePose.current=undefined;pageTo(0);setScope(n.ownerId);onSelect?.(n.ownerId)
+    setArrival(undefined);setHistory(h=>[...h,{scope:scopeId,page,selected,pose:lastPose.current,formalVisible}]);restorePose.current=undefined;pageTo(0);setScope(n.ownerId);onSelect?.(n.ownerId)
   }
   activateRef.current=activate
   function startFlight(){
     const next=prepareFlightLaunch(bodies,scopeId,allVisible[0].xyz,lastPose.current,
       rendererStatus==='webgl2'&&paintedFrame.current?.scope===scopeId&&paintedFrame.current?.page===page)
-    if(next)launch(next)
+    if(next){setFlightContext(arrival?.planetId===scopeId?{initialPlotId:arrival.plotId,initialNavigationKind:arrival.kind}:
+      {initialPlotId:scopeId===focusId?initialPlotId:undefined});setArrival(undefined);launch(next)}
   }
   function returnFromFlight(){
     if(!flight)return
@@ -119,7 +149,32 @@ export default function V2RUniverseScene({bodies,focusId,onSelect,onClose,worksp
     lastPose.current=undefined;paintedFrame.current=undefined
     status('starting');assets('loading')
     restoreFlightFocus.current=true
-    launch(undefined)
+    launch(undefined);setFlightContext(undefined)
+  }
+  async function navigateBetween(request:NavigationRequest,frame:FlightNavigationFrame){
+    if(!flight||!workspacePath||!token||frame.planetId!==flight.planet.id||transfer)return
+    const source:TravelVisit={scope:scopeId,page,selected,history:[...history],launch:flight,frame,context:flightContext,formalVisible}
+    const controller=new AbortController();pendingTransfer.current?.abort();pendingTransfer.current=controller
+    setTransfer({source})
+    try{
+      const snapshot=await readNavigation(workspacePath,controller.signal)
+      const transition=authorizeTransition(snapshot,frame,request)
+      if(!transition||!isFlightPlanet(bodies,transition.targetPlanetId))throw Error('目标或正式关系已失效，请返回原处后重试。')
+      if(!controller.signal.aborted)setTransfer({source,snapshot,transition})
+    }catch(error){if(!controller.signal.aborted)setTransfer({source,error:error instanceof Error?error.message:'无法校验跨域导航。'})}
+  }
+  function restoreVisit(visit:TravelVisit){
+    pendingTransfer.current?.abort();setTransfer(undefined);setArrival(undefined)
+    setScope(visit.scope);pageTo(visit.page);select(visit.selected);setHistory(visit.history);setFormalVisible(visit.formalVisible)
+    setFlightContext({...visit.context,restoreNavigation:visit.frame});launch(visit.launch)
+  }
+  function backCross(){const visit=crossHistory.at(-1);if(!visit)return;setCrossHistory(frames=>frames.slice(0,-1));restoreVisit(visit)}
+  function arrive(){
+    if(!transfer?.transition)return
+    const next=transfer.transition;setCrossHistory(frames=>[...frames,transfer.source]);setTransfer(undefined)
+    setFlightContext(undefined);launch(undefined);setScope(next.targetPlanetId);pageTo(0);select(bodies.find(b=>b.id===next.targetPlanetId)?.name??'');setHistory([])
+    lastPose.current=undefined;restorePose.current=undefined;paintedFrame.current=undefined;status('starting');assets('loading')
+    setArrival({planetId:next.targetPlanetId,plotId:next.targetPlotId,kind:next.kind});onSelect?.(next.targetPlanetId)
   }
   useEffect(()=>{
     if(flight||!restoreFlightFocus.current)return
@@ -129,7 +184,7 @@ export default function V2RUniverseScene({bodies,focusId,onSelect,onClose,worksp
       previous?.focus({preventScroll:true})
     }
   },[flight,rendererStatus])
-  function goBack(){const last=history[history.length-1];if(!last)return;restorePose.current=last.pose;pageTo(last.page);setScope(last.scope);setHistory(h=>h.slice(0,-1));select(last.selected)}
+  function goBack(){setArrival(undefined);const last=history[history.length-1];if(!last)return;restorePose.current=last.pose;pageTo(last.page);setScope(last.scope);setHistory(h=>h.slice(0,-1));select(last.selected);if(last.formalVisible!==undefined)setFormalVisible(last.formalVisible)}
   useEffect(()=>{
     if(flight)return
     const el=canvas.current!,wrapper=host.current!
@@ -146,6 +201,7 @@ export default function V2RUniverseScene({bodies,focusId,onSelect,onClose,worksp
     const sunlight=new T.DirectionalLight(0xffecd1,2.2);sunlight.position.set(-10,14,9)
     scene.add(new T.HemisphereLight(0xd9eaff,0x39445a,1.9),sunlight,stars())
     const hits:T.Group[]=[],removed:T.Object3D[]=[]
+    const routeLayers=makeNavigationLayers({resolve:id=>routeModelRef.current?.endpoints.get(id),scale:.35});scene.add(routeLayers.root)
     const drawnIds=new Set<string>(),drawnAssetIds=new Set<string>()
     function trace(object:T.Object3D,id:string,asset:boolean){object.traverse(n=>{if(n instanceof T.Mesh||n instanceof T.Points)n.onAfterRender=()=>{if(id){drawnIds.add(id);if(asset)drawnAssetIds.add(id)}}})}
     const loaders=new Map<string,Promise<T.Group>>(),sources:T.Group[]=[]
@@ -155,7 +211,8 @@ export default function V2RUniverseScene({bodies,focusId,onSelect,onClose,worksp
       frame=requestAnimationFrame(()=>{
         frame=0;if(done)return
         lastPose.current={position:cam.position.toArray(),target:controls.target.toArray()}
-        drawnIds.clear();drawnAssetIds.clear();r.render(scene,cam)
+        drawnIds.clear();drawnAssetIds.clear();routeLayers.clearDrawn();r.render(scene,cam)
+        el.dataset.orbitRouteDrawn=JSON.stringify(routeLayers.drawn().relations)
         paintedFrame.current={scope:scopeId,page}
         el.dataset.renderedIds=JSON.stringify([...drawnIds]);el.dataset.drawnAssetIds=JSON.stringify([...drawnAssetIds])
         el.dataset.cameraPosition=JSON.stringify(lastPose.current.position)
@@ -163,6 +220,8 @@ export default function V2RUniverseScene({bodies,focusId,onSelect,onClose,worksp
         if(!initial){initial=true;status('webgl2')}
       })
     }
+    function syncRoutes(){routeLayers.setRelations(routeModelRef.current?.edges??[]);routeLayers.setVisible({relations:formalVisibleRef.current});draw()}
+    syncOrbitRef.current=syncRoutes;syncRoutes()
     const pending:Promise<void>[]=[]
     for(const item of visible){
       const root=new T.Group(),proxy=wireShape(item)
@@ -217,20 +276,27 @@ export default function V2RUniverseScene({bodies,focusId,onSelect,onClose,worksp
     return ()=>{
       done=true;cancelAnimationFrame(frame);obs?.disconnect();window.removeEventListener('resize',resize)
       el.removeEventListener('pointerdown',pointerDown);el.removeEventListener('pointerup',pointerUp);el.removeEventListener('webglcontextlost',lost)
-      controls.dispose();disposeObjects([scene,...sources,...removed]);r.dispose()
+      syncOrbitRef.current=undefined;routeLayers.dispose();controls.dispose();disposeObjects([scene,...sources,...removed]);r.dispose()
       // The browser can recycle this same canvas during scope navigation. Do not
       // forceContextLoss here, which would also erase the next live scene.
       delete el.dataset.renderedIds;delete el.dataset.drawnAssetIds
-      delete el.dataset.cameraPosition;delete el.dataset.cameraTarget
+      delete el.dataset.cameraPosition;delete el.dataset.cameraTarget;delete el.dataset.orbitRouteDrawn
       paintedFrame.current=undefined
       queueMicrotask(()=>{if(!el.isConnected)r.forceContextLoss()})
     }
   },[visible,scopeId,flight])
+  if(transfer)return <section className="v2r-flight-entry" data-flight-active="true" data-flight-planet-id={transfer.source.launch.planet.id}>
+    {transfer.transition&&transfer.snapshot?<SpaceTransfer bodies={bodies} snapshot={transfer.snapshot} transition={transfer.transition}
+      onArrive={arrive} onCancel={()=>restoreVisit(transfer.source)}/>:<div role={transfer.error?'alert':'status'}>
+      <p>{transfer.error??'正在核对实际跨域关系与目标…'}</p><button onClick={()=>restoreVisit(transfer.source)}>返回上一处</button></div>}
+  </section>
   if(flight)return <section className="v2r-flight-entry" data-flight-active="true" data-flight-planet-id={flight.planet.id}>
     <FlightBoundary back={returnFromFlight}>
-      <WorkspaceFlight planet={flight.planet} startDirection={flight.direction} onReturn={returnFromFlight}
+      <WorkspaceFlight key={flight.planet.id} planet={flight.planet} startDirection={flight.direction} onReturn={returnFromFlight}
         workspacePath={workspacePath} token={token}
-        initialPlotId={flight.planet.id===focusId?initialPlotId:undefined}/>
+        initialPlotId={flightContext?.initialPlotId} initialNavigationKind={flightContext?.initialNavigationKind}
+        restoreNavigation={flightContext?.restoreNavigation} initialRelationsVisible={formalVisible} hasNavigationBack={crossHistory.length>0} onBackNavigation={backCross}
+        onNavigate={workspacePath&&token?navigateBetween:undefined}/>
     </FlightBoundary>
   </section>
   return <section data-testid="v2r-universe-scene" data-renderer={rendererStatus} data-asset-state={assetState} data-scope-id={scopeId} aria-label="三维探索">
@@ -239,13 +305,23 @@ export default function V2RUniverseScene({bodies,focusId,onSelect,onClose,worksp
       {initialPlotId&&scopeId===focusId&&flightAllowed&&<span role="status">已选知识地块；进入自由飞行后可定位。</span>}
       {flightAllowed&&<button type="button" ref={launchButton} disabled={rendererStatus!=='webgl2'||!lastPose.current||paintedFrame.current?.scope!==scopeId||paintedFrame.current?.page!==page}
         onClick={startFlight}>自由飞行</button>}
-      {history.length>0?<button onClick={goBack}>返回上一视角</button>:scopeId&&<button onClick={()=>{setHistory(h=>[...h,{scope:scopeId,page,selected,pose:lastPose.current}]);restorePose.current=undefined;pageTo(0);setScope('');select('')}}>查看宇宙总览</button>}
+      {crossHistory.length>0&&<button onClick={backCross}>返回上一处</button>}
+      {arrival?.planetId===scopeId&&<p role="status">已抵达目标星球；自由飞行后进入所选知识地块。</p>}
+      {history.length>0?<button onClick={goBack}>返回上一视角</button>:scopeId&&<button onClick={()=>{setArrival(undefined);setHistory(h=>[...h,{scope:scopeId,page,selected,pose:lastPose.current,formalVisible}]);restorePose.current=undefined;pageTo(0);setScope('');select('')}}>查看宇宙总览</button>}
     </header>
     <div ref={host} style={{height:'clamp(210px,48vh,580px)',width:'100%',background:'#080f20',borderRadius:12,overflow:'hidden'}}>
       <canvas ref={canvas} data-testid="v2r-space-canvas" aria-label="实时个人宇宙视图" style={{width:'100%',height:'100%',display:'block',touchAction:'none'}}/>
     </div>
     {rendererStatus==='unavailable'||rendererStatus==='lost'?<p role="alert">当前设备无法显示实时三维场景。可以返回工作台继续学习。</p>:<p>{scopeId?'拖动环绕，滚轮或双指缩放。':'拖动平移，滚轮或双指缩放。'}可点击天体或下方名称。{flightAllowed?'选中星球后可从当前观看方向进入真实比例轨道，自主调整航向和高度。':''}</p>}
     {assetState==='error'&&<p role="alert">部分本地模型未能加载；相应位置暂以基础轮廓标出。</p>}
+    {orbitNavigation&&<section data-testid="v2r-orbit-route-controls" aria-label="正式星图航道">
+      <label><input type="checkbox" checked={formalVisible} onChange={e=>setFormalVisible(e.target.checked)}/> 显示正式航道</label>
+      <p>双实线箭头表示已确认的知识关系方向；同向跨域关系在远景合并展示，原关系记录不变。</p>
+      {formalVisible&&<ul>{orbitRoutes?.rows.map(row=><li key={row.id} data-orbit-route-id={row.id} data-edge-ids={JSON.stringify(row.edgeIds)}>{row.sourceLabel} → {row.targetLabel} · {row.count} 条正式关系</li>)}</ul>}
+      {formalVisible&&!orbitRoutes?.rows.length&&<p>当前视角无可显示的跨域正式航道。</p>}
+    </section>}
+    {orbitNavError&&<p role="alert">{orbitNavError}</p>}
+
     <nav aria-label="当前可见天体">{visible.map(n=><button key={n.role+':'+n.id} data-body-id={n.ownerId===n.id?n.id:undefined} data-body-x={n.ownerId===n.id?byId.get(n.id)?.x:undefined} data-body-y={n.ownerId===n.id?byId.get(n.id)?.y:undefined} data-scene-x={n.xyz[0]} data-scene-y={n.xyz[1]} data-scene-z={n.xyz[2]} data-role={n.role} data-projection-id={n.id} onClick={()=>activate(n)}>{n.name}{n.role==='galaxy'||n.role==='planet'||n.role==='moon'?' · '+textFor[n.role]:''}</button>)}</nav>
     {pages>1&&<nav aria-label="同层天体分页"><button disabled={!page} onClick={()=>pageTo(page-1)}>上一页</button> {page+1} / {pages} <button disabled={page+1>=pages} onClick={()=>pageTo(page+1)}>下一页</button></nav>}
     {management?<aside aria-label="管理恒星详情" data-testid="v2r-management-details">

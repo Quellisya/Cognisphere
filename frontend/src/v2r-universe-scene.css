@@ -59,3 +59,7 @@
 }
 [data-testid="v2r-management-details"] dd {margin:0;font-weight:600}
 
+
+[data-testid=v2r-orbit-route-controls] {margin:.7rem 0;padding:.6rem .8rem;border:1px solid #465b75;border-radius:9px;background:#132038;color:#e6efff}
+[data-testid=v2r-orbit-route-controls] label {display:flex;gap:.5rem;align-items:center;min-height:44px}
+[data-testid=v2r-orbit-route-controls] ul {max-height:180px;overflow:auto;margin:.35rem 0}

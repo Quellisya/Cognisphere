@@ -1,10 +1,12 @@
 import {useEffect, useMemo, useRef, useState, type KeyboardEvent, type PointerEvent} from 'react'
 import * as T from 'three'
-import type {SceneBody} from './V2RSceneModel'
+import {stableValue,type SceneBody} from './V2RSceneModel'
 import {createFlightState, stepFlight, flightPose, type FlightState, type FlightInput, type HeightSampler} from './V2RFlightModel'
 import {makeFlightTerrain, terrainSampler, PLANET_RADIUS} from './V2RFlightTerrain'
 import {makeKnowledgeLandscape, type LandscapePlot, type LandscapeTarget} from './V2RKnowledgeLandscape'
 import {copyFlight, locateFeature, lookAtFeature} from './V2RFeatureFlight'
+import {makeNavigationLayers,isFormal,type NavigationEndpoint} from './V2RNavigationLayers'
+import type {NavigationSnapshot,NavStep} from './V2RNavigationClient'
 import './v2r-flight-scene.css'
 
 type Direction = [number,number,number]
@@ -12,12 +14,25 @@ export type FlightLink = {id?:string;node:string;target:string;kind:string;statu
 type Plot=LandscapePlot & {noteId?:string;sourceNoteId?:string;sourceMissing?:boolean;noteIds?:string[]}
 type Props = {planet:SceneBody; onReturn:()=>void; startDirection?:Direction;
   workspacePath?:string; token?:string; plots?:readonly Plot[]; links?:readonly FlightLink[];
-  plotRevision?:string|number; initialPlotId?:string; onAdjustPlot?:(plotId:string)=>void}
+  plotRevision?:string|number; initialPlotId?:string; onAdjustPlot?:(plotId:string)=>void;
+  navigation?:NavigationSnapshot;restoreNavigation?:FlightNavigationFrame;initialNavigationKind?:FlightNavigationRequest['kind'];initialRelationsVisible?:boolean;
+  onNavigate?:(request:FlightNavigationRequest,frame:FlightNavigationFrame)=>void;
+  onBackNavigation?:()=>void;hasNavigationBack?:boolean}
 type PlotPick = LandscapeTarget & {
   distance:number;point:Direction;mesh:string;instanceId?:number;
   geometryWorldScale?:Direction;geometryPalette:string[];visualStyle?:string
 }
-type FlightVisit = {pose:FlightState; selectedId:string; source:'ray'|'locate'|''}
+export type FlightVisit = {pose:FlightState; selectedId:string; source:'ray'|'locate'|''}
+type FlightView='surface'|'reader'|'tree'|'network'|'list'
+type LayerState={relations:boolean;jump:boolean;learning:boolean}
+export type FlightNavigationRequest={kind:'relation'|'free'|'learning';targetPlanetId:string;targetPlotId?:string;knowledgeId?:string;routeId?:string;routeNumber?:number}
+export type FlightNavigationFrame={
+  planetId:string;pose:FlightState;selectedPlotId:string;selectionSource:'ray'|'locate'|'';
+  localHistory:FlightVisit[];regionFilter:string;cityFilter:string;districtFilter:string;query:string;page:number;
+  paused:boolean;layers:LayerState;focusRouteIds?:string[];activeView?:FlightView;
+  requestedNoteId?:string;learningRouteId?:string;freeDestination?:string;jumpTargetId?:string;freeQuery?:string;scrollY?:number;plotListScroll?:number;
+  originRoute?:{kind:string;id?:string;plotId?:string;number?:string}
+}
 type LocalNote = {id:string;source:string;body:string}
 type GroupKind='regionId'|'cityId'|'districtId'
 const EMPTY_PLOTS:readonly Plot[]=[]
@@ -36,6 +51,8 @@ type Trace = {
   renderedAssetIds:string[]; drawingBuffer:[number,number]; paused:boolean;
   selectedPlotId:string; relatedPlotIds:string[]; renderedPlotIds:string[]; landscapeDraws:number;
   drawnRelationIds:string[]; relationshipDraws:number; landscapeRevision?:string|number;
+  navigationLayers:LayerState;drawnNavigation:{relations:string[];jump:string[];learning:string[]};
+  learningRouteId?:string;activeView:FlightView;
   input:FlightInput
 }
 type Runtime = {
@@ -44,6 +61,7 @@ type Runtime = {
   setLandscape(plots:readonly LandscapePlot[]):void; highlight(id:string):void
   focusPlot(id:string,locate:boolean):boolean; focusGroup(kind:GroupKind,id:string):boolean
   pick(x:number,y:number):PlotPick|undefined
+  syncNavigation():void;setLayers(visibility:LayerState):void
 }
 const clamp=(n:number,min:number,max:number)=>Math.max(min,Math.min(max,n))
 /** Fog strength is tied to the actual visible cloud geometry, not to a guessed altitude band. */
@@ -111,6 +129,19 @@ function backgroundStars(){
 }
 function formatMeters(n:number){return Math.abs(n)>=1000?(n/1000).toFixed(2)+' km':n.toFixed(1)+' m'}
 
+/** A step's skipped field records its preceding prerequisite, not the current step.
+ * Ordinals are the persisted numbers, including gaps after backend filtering. */
+export function learningStepAvailable(step:NavStep){
+  return !step.missing&&!step.done&&!!step.planetId
+}
+export function learningGeometryRows(steps:readonly NavStep[]){
+  return steps.map(step=>({
+    id:learningStepAvailable(step)
+      ?step.knowledgeId??(step.planetId?'planet:'+step.planetId:'__missing_step_'+step.number)
+      :'__missing_step_'+step.number,
+    number:step.number
+  }))
+}
 /** Only existing, non-projection formal links between real plot knowledge identities. */
 export function oneHopPlots(id:string,plots:readonly Plot[],links:readonly FlightLink[]){
   const root=plots.find(p=>p.id===id)
@@ -135,42 +166,67 @@ export function refreshLandscapeAtPose(rows:readonly LandscapePlot[],pose:Flight
 }
 
 export function V2RFlightScene({planet,onReturn,startDirection,workspacePath,plots=EMPTY_PLOTS,links=EMPTY_LINKS,
-  plotRevision,initialPlotId,onAdjustPlot}:Props){
+  plotRevision,initialPlotId,onAdjustPlot,navigation,restoreNavigation,initialNavigationKind,initialRelationsVisible,onNavigate,onBackNavigation,hasNavigationBack}:Props){
+  const restored=restoreNavigation?.planetId===planet.id&&restoreNavigation.pose.planetId===planet.id?restoreNavigation:undefined
   const [status,setStatus]=useState<'starting'|'webgl2'|'unavailable'|'lost'>('starting')
-  const [paused,setPaused]=useState(false)
+  const [paused,setPaused]=useState(restored?.paused??false)
   const [readout,setReadout]=useState<Trace>()
-  const host=useRef<HTMLDivElement>(null),canvas=useRef<HTMLCanvasElement>(null)
+  const host=useRef<HTMLDivElement>(null),canvas=useRef<HTMLCanvasElement>(null),rootElement=useRef<HTMLElement>(null)
   const active=useRef(new Map<string,Motion>())
   const runtime=useRef<Runtime|null>(null)
   const initialDirection=useRef(startDirection)
   const pressed=useRef<{id:number;x:number;y:number;distance:number}|null>(null)
-  const pausedRef=useRef(false)
-  const [selectedId,setSelectedId]=useState('')
-  const [selectionSource,setSelectionSource]=useState<'ray'|'locate'|''>('')
-  const selectedRef=useRef(''),sourceRef=useRef<'ray'|'locate'|''>('')
-  const [history,setHistory]=useState<FlightVisit[]>([])
+  const pausedRef=useRef(restored?.paused??false)
+  const [selectedId,setSelectedId]=useState(restored?.selectedPlotId??'')
+  const [selectionSource,setSelectionSource]=useState<'ray'|'locate'|''>(restored?.selectionSource??'')
+  const selectedRef=useRef(restored?.selectedPlotId??''),sourceRef=useRef<'ray'|'locate'|''>(restored?.selectionSource??'')
+  const [history,setHistory]=useState<FlightVisit[]>(()=>restored?.localHistory.map(v=>({...v,pose:copyFlight(v.pose)}))??[])
   const [landError,setLandError]=useState(false)
-  const [reading,setReading]=useState(false),readingRef=useRef(false)
+  const [activeView,setActiveView]=useState<FlightView>(restored?.activeView??'surface')
+  const reading=activeView!=='surface',readingRef=useRef(reading)
+  const viewRef=useRef<FlightView>(activeView);viewRef.current=activeView
+  const [requestedNoteId,setRequestedNoteId]=useState<string|undefined>(restored?.requestedNoteId)
+  const [layers,setLayers]=useState<LayerState>(restored?.layers??{relations:initialRelationsVisible??true,jump:false,learning:false})
+  const [learningRouteId,setLearningRouteId]=useState(restored?.learningRouteId??'')
+  const [freeDestination,setFreeDestination]=useState(restored?.freeDestination??'')
+  const [freeQuery,setFreeQuery]=useState(restored?.freeQuery??'')
+  const [jumpTargetId,setJumpTargetId]=useState(restored?.jumpTargetId??'')
+  const navigationRef=useRef(navigation),layerRef=useRef(layers),learningRef=useRef(learningRouteId),jumpRef=useRef(jumpTargetId)
+  navigationRef.current=navigation;layerRef.current=layers;learningRef.current=learningRouteId;jumpRef.current=jumpTargetId
+  const arrivedRef=useRef(!!restored),scrollRestoredRef=useRef(false),restoreScrollRequest=useRef<number>(0)
   const [note,setNote]=useState<LocalNote>(),[noteFailed,setNoteFailed]=useState(false)
-  const [regionFilter,setRegionFilter]=useState(''),[cityFilter,setCityFilter]=useState('')
-  const [query,setQuery]=useState(''),[page,setPage]=useState(0)
+  const [regionFilter,setRegionFilter]=useState(restored?.regionFilter??''),[cityFilter,setCityFilter]=useState(restored?.cityFilter??'')
+  const [query,setQuery]=useState(restored?.query??''),[page,setPage]=useState(restored?.page??0)
   const readerHeading=useRef<HTMLHeadingElement>(null),readButton=useRef<HTMLButtonElement>(null)
   const actualPlots=useMemo(()=>plots.filter(p=>p.planetId===planet.id),[plots,planet.id])
   const plotsRef=useRef(actualPlots),linksRef=useRef(links),revisionRef=useRef(plotRevision)
   plotsRef.current=actualPlots;linksRef.current=links;revisionRef.current=plotRevision
   const selected=actualPlots.find(p=>p.id===selectedId)
   const related=useMemo(()=>oneHopPlots(selectedId,actualPlots,links),[selectedId,actualPlots,links])
+  const allNavPlots=navigation?.plots??actualPlots
+  const navByKnowledge=new Map(allNavPlots.map(p=>[p.knowledgeId,p]))
+  const navByPlot=new Map(allNavPlots.map(p=>[p.id,p]))
+  const outgoing=(navigation?.links??[]).filter(edge=>isFormal(edge)&&edge.node===selected?.knowledgeId&&navByKnowledge.has(edge.target))
+  const incoming=(navigation?.links??[]).filter(edge=>isFormal(edge)&&edge.target===selected?.knowledgeId&&navByKnowledge.has(edge.node))
+  const references=(navigation?.references??[]).filter(reference=>!!selected&&reference.plotIds.includes(selected.id))
+  const primaryNoteId=selected?.noteId
+  const activeReference=requestedNoteId?references.find(r=>r.noteId===requestedNoteId):undefined
+  const activeNoteId=requestedNoteId&&activeReference?activeReference.noteId:primaryNoteId
+  const noteIsMissing=activeReference?.missing??selected?.sourceMissing??false
+  const route=navigation?.routes.find(r=>r.id===learningRouteId)
+  const freePlot=navByPlot.get(freeDestination)
+  const freePlanet=navigation?.planets.find(p=>'planet:'+p.id===freeDestination)
   const regions=useMemo(()=>[...new Set(actualPlots.map(p=>p.regionId))],[actualPlots])
   const cities=useMemo(()=>[...new Set(actualPlots.filter(p=>!regionFilter||p.regionId===regionFilter).map(p=>p.cityId))],[actualPlots,regionFilter])
   const districtIds=useMemo(()=>[...new Set(actualPlots.filter(p=>(!regionFilter||p.regionId===regionFilter)&&(!cityFilter||p.cityId===cityFilter)).map(p=>p.districtId))],[actualPlots,regionFilter,cityFilter])
-  const [districtFilter,setDistrictFilter]=useState('')
+  const [districtFilter,setDistrictFilter]=useState(restored?.districtFilter??'')
   const filtered=useMemo(()=>actualPlots.filter(p=>(!regionFilter||p.regionId===regionFilter)&&(!cityFilter||p.cityId===cityFilter)&&(!districtFilter||p.districtId===districtFilter)&&(!query||p.name.toLowerCase().includes(query.trim().toLowerCase()))),[actualPlots,regionFilter,cityFilter,districtFilter,query])
   const visiblePage=Math.min(page,Math.max(0,Math.ceil(filtered.length/24)-1))
   const suggested=actualPlots.find(p=>p.id===initialPlotId||p.knowledgeId===initialPlotId)
 
   useEffect(()=>{
     runtime.current?.setLandscape(actualPlots)
-    if(selectedRef.current&&!actualPlots.some(p=>p.id===selectedRef.current)){
+    if(plotRevision!==undefined&&selectedRef.current&&!actualPlots.some(p=>p.id===selectedRef.current)){
       selectedRef.current='';setSelectedId('');sourceRef.current='';setSelectionSource('')
     }
   },[actualPlots,plotRevision])
@@ -178,28 +234,92 @@ export function V2RFlightScene({planet,onReturn,startDirection,workspacePath,plo
   useEffect(()=>{
     const controller=new AbortController()
     setNote(undefined);setNoteFailed(false)
-    if(!workspacePath||!selected?.noteId||selected.sourceMissing){if(selected)setNoteFailed(true);return}
-    const args=new URLSearchParams({path:workspacePath,entityId:selected.noteId!})
+    if(!workspacePath||!activeNoteId||noteIsMissing){if(selected)setNoteFailed(true);return}
+    const args=new URLSearchParams({path:workspacePath,entityId:activeNoteId})
     fetch('/api/v2/neighborhood?'+args,{signal:controller.signal,cache:'no-store'})
       .then(async response=>{if(!response.ok)throw Error();return response.json()})
       .then(data=>{
         if(controller.signal.aborted)return
-        const original=data.entityId===selected.noteId&&Array.isArray(data.notes)
-          ?data.notes.find((n:LocalNote)=>n.id===selected.noteId):undefined
+        const original=data.entityId===activeNoteId&&Array.isArray(data.notes)
+          ?data.notes.find((n:LocalNote)=>n.id===activeNoteId):undefined
         if(!original||typeof original.body!=='string')throw Error()
         setNote(original)
       }).catch(()=>{if(!controller.signal.aborted)setNoteFailed(true)})
     return ()=>controller.abort()
-  },[workspacePath,selected?.noteId,selected?.sourceMissing,plotRevision])
+  },[workspacePath,activeNoteId,noteIsMissing,plotRevision])
   useEffect(()=>{if(reading)readerHeading.current?.focus({preventScroll:true})},[reading])
 
+  useEffect(()=>{runtime.current?.highlight(selectedRef.current)},[navigation])
+  useEffect(()=>{runtime.current?.syncNavigation()},[learningRouteId,jumpTargetId])
+  useEffect(()=>{runtime.current?.setLayers(layers)},[layers])
+  useEffect(()=>{
+    if(!initialNavigationKind||arrivedRef.current||status!=='webgl2'||!runtime.current)return
+    const target=actualPlots.find(p=>p.id===initialPlotId||p.knowledgeId===initialPlotId)
+    if(!target||!runtime.current.focusPlot(target.id,true))return
+    arrivedRef.current=true
+    selectedRef.current=target.id;sourceRef.current='locate';setSelectedId(target.id);setSelectionSource('locate')
+    runtime.current.highlight(target.id)
+  },[status,actualPlots,initialNavigationKind,initialPlotId])
+
+  useEffect(()=>{
+    if(!restored||scrollRestoredRef.current||plotRevision===undefined||!navigation||(!readingRef.current&&status!=='webgl2'))return
+    const first=requestAnimationFrame(()=>{
+      const second=requestAnimationFrame(()=>{
+        if(scrollRestoredRef.current)return
+        scrollRestoredRef.current=true
+        const root=rootElement.current
+        const route=restored.originRoute
+        if(route&&root){
+          const button=[...root.querySelectorAll<HTMLButtonElement>('button[data-route-kind]')].find(b=>
+            b.dataset.routeKind===route.kind&&b.dataset.routeId===route.id&&b.dataset.targetPlotId===route.plotId&&b.dataset.routeNumber===route.number)
+          button?.focus({preventScroll:true})
+        }
+        if(root&&Number.isFinite(restored.plotListScroll)){
+          const list=root.querySelector<HTMLElement>('.v2rf-live .v2rf-plot-list')
+          if(list)list.scrollTop=restored.plotListScroll!
+        }
+        if(Number.isFinite(restored.scrollY))window.scrollTo({top:restored.scrollY!,behavior:'instant'})
+      })
+      restoreScrollRequest.current=second
+    })
+    return ()=>{cancelAnimationFrame(first);if(restoreScrollRequest.current)cancelAnimationFrame(restoreScrollRequest.current)}
+  },[plotRevision,navigation,status])
+  function frameSnapshot():FlightNavigationFrame|undefined{
+    const pose=runtime.current?.snapshot()
+    if(!pose)return
+    const focused=document.activeElement instanceof HTMLButtonElement?document.activeElement:undefined
+    const originRoute=focused?.dataset.routeKind?{kind:focused.dataset.routeKind,id:focused.dataset.routeId,
+      plotId:focused.dataset.targetPlotId,number:focused.dataset.routeNumber}:undefined
+    return {planetId:planet.id,pose:copyFlight(pose),selectedPlotId:selectedRef.current,selectionSource:sourceRef.current,
+      localHistory:history.map(v=>({...v,pose:copyFlight(v.pose)})),
+      regionFilter,cityFilter,districtFilter,query,page,paused:pausedRef.current,layers:{...layers},
+      focusRouteIds:route?.steps.flatMap(s=>learningStepAvailable(s)&&s.knowledgeId?[s.knowledgeId]:[]),
+      activeView:viewRef.current,requestedNoteId,learningRouteId,freeDestination,jumpTargetId,freeQuery,
+      scrollY:window.scrollY,plotListScroll:rootElement.current?.querySelector<HTMLElement>('.v2rf-live .v2rf-plot-list')?.scrollTop,originRoute}
+  }
+  function navigate(request:FlightNavigationRequest){
+    if(request.targetPlanetId===planet.id){
+      if(request.targetPlotId){if(readingRef.current)closeReading();selectPlot(request.targetPlotId,'locate')}
+      return
+    }
+    const frame=frameSnapshot()
+    if(frame)onNavigate?.(request,frame)
+  }
+  function selectLayer(key:keyof LayerState,visible:boolean){setLayers(prior=>({...prior,[key]:visible}))}
+  function openView(view:Exclude<FlightView,'surface'>){
+    readingRef.current=true;viewRef.current=view;runtime.current?.suspend(true);setActiveView(view)
+  }
+  function openReference(id:string){
+    if(!references.some(r=>r.noteId===id&&!r.missing))return
+    setRequestedNoteId(id);openView('reader')
+  }
   function selectPlot(id:string,source:'ray'|'locate'){
     const rt=runtime.current
     if(!rt)return
     const prior=rt.snapshot()
     if(!rt.focusPlot(id,source==='locate'))return
     setHistory(h=>[...h,{pose:prior,selectedId:selectedRef.current,source:sourceRef.current}])
-    selectedRef.current=id;sourceRef.current=source;setSelectedId(id);setSelectionSource(source)
+    selectedRef.current=id;sourceRef.current=source;setSelectedId(id);setSelectionSource(source);setRequestedNoteId(undefined)
     rt.highlight(id)
   }
   function locateGroup(kind:GroupKind,id:string){
@@ -208,7 +328,7 @@ export function V2RFlightScene({planet,onReturn,startDirection,workspacePath,plo
     const prior=rt.snapshot()
     if(!rt.focusGroup(kind,id))return
     setHistory(h=>[...h,{pose:prior,selectedId:selectedRef.current,source:sourceRef.current}])
-    selectedRef.current='';sourceRef.current='';setSelectedId('');setSelectionSource('')
+    selectedRef.current='';sourceRef.current='';setSelectedId('');setSelectionSource('');setRequestedNoteId(undefined)
     rt.highlight('')
   }
   function backPosition(){
@@ -216,18 +336,18 @@ export function V2RFlightScene({planet,onReturn,startDirection,workspacePath,plo
     if(!last||!runtime.current)return
     const id=actualPlots.some(p=>p.id===last.selectedId)?last.selectedId:''
     runtime.current.restore(last.pose)
-    selectedRef.current=id;sourceRef.current=id?last.source:'';setSelectedId(id);setSelectionSource(sourceRef.current)
+    selectedRef.current=id;sourceRef.current=id?last.source:'';setSelectedId(id);setSelectionSource(sourceRef.current);setRequestedNoteId(undefined)
     runtime.current.highlight(id);setHistory(history.slice(0,-1))
   }
   function closeDetail(){
-    selectedRef.current='';sourceRef.current='';setSelectedId('');setSelectionSource('');runtime.current?.highlight('')
+    selectedRef.current='';sourceRef.current='';setSelectedId('');setSelectionSource('');setRequestedNoteId(undefined);runtime.current?.highlight('')
   }
   function startReading(){
-    if(!note||note.id!==selected?.noteId)return
-    readingRef.current=true;runtime.current?.suspend(true);setReading(true)
+    if(!note||note.id!==primaryNoteId)return
+    setRequestedNoteId(undefined);openView('reader')
   }
   function closeReading(){
-    setReading(false)
+    viewRef.current='surface';setActiveView('surface');setRequestedNoteId(undefined)
     requestAnimationFrame(()=>{readingRef.current=false;runtime.current?.suspend(false);readButton.current?.focus({preventScroll:true})})
   }
 
@@ -249,7 +369,7 @@ export function V2RFlightScene({planet,onReturn,startDirection,workspacePath,plo
   }
   function keyDown(e:KeyboardEvent<HTMLElement>){
     if(e.key==='Escape'){
-      e.preventDefault();e.stopPropagation();if(readingRef.current)closeReading();else if(selectedRef.current)closeDetail();else if(history.length)backPosition();else onReturn();return
+      e.preventDefault();e.stopPropagation();if(readingRef.current)closeReading();else if(selectedRef.current)closeDetail();else if(history.length)backPosition();else if(hasNavigationBack)onBackNavigation?.();else onReturn();return
     }
     if(readingRef.current||e.altKey||e.metaKey||e.ctrlKey||e.target instanceof HTMLInputElement||e.target instanceof HTMLTextAreaElement||e.target instanceof HTMLSelectElement)return
     const motion=flightKey(e.key)
@@ -269,7 +389,7 @@ export function V2RFlightScene({planet,onReturn,startDirection,workspacePath,plo
     if(typeof WebGL2RenderingContext==='undefined'||!(renderer.getContext() instanceof WebGL2RenderingContext)){
       renderer.dispose();renderer.forceContextLoss();setStatus('unavailable');return
     }
-    setStatus('starting');setReadout(undefined);setPaused(false);pausedRef.current=false
+    setStatus('starting');setReadout(undefined);setPaused(restored?.paused??false);pausedRef.current=restored?.paused??false
     active.current.clear()
     const sample=terrainSampler(planet.id)
     let terrain:ReturnType<typeof makeFlightTerrain>
@@ -286,7 +406,7 @@ export function V2RFlightScene({planet,onReturn,startDirection,workspacePath,plo
     const sun=new T.DirectionalLight(0xffecd4,2.7)
     sun.position.set(90000,110000,60000)
     scene.add(terrain.root,new T.HemisphereLight(0xdcecff,0x53637b,1.75),sun,stars)
-    let state:FlightState=createFlightState(planet.id,{normal:initialDirection.current})
+    let state:FlightState=restored?copyFlight(restored.pose):createFlightState(planet.id,{normal:initialDirection.current})
     let disposed=false,contextLost=false,dirty=true,rendered=false,frame=0,lastTime=0,lastTrace=-Infinity,drawnFrames=0
     let terrainDraws=0,cloudDraws=0,landscapeDraws=0,relationshipDraws=0
     const drawnAssets=new Set<string>(),drawnPlots=new Set<string>(),drawnRelations=new Set<string>()
@@ -302,6 +422,48 @@ export function V2RFlightScene({planet,onReturn,startDirection,workspacePath,plo
     let landscape:ReturnType<typeof makeKnowledgeLandscape>|undefined
     let targetIndex=new Map<string,LandscapeTarget>(),highlightedIds:string[]=[]
     const routeOverlay=new T.Group();routeOverlay.name='confirmed-local-relationship-overlay';scene.add(routeOverlay)
+    const currentEndpoint='__current_flight_position__'
+    function resolveNavigation(id:string):NavigationEndpoint|undefined{
+      const local=landscape?.coordinates(id)
+      if(local)return {position:anchor(local,2),normal:local.normal,planetId:planet.id}
+      const origin=landscape?.coordinates(selectedRef.current)
+      const pose=flightPose(state)
+      if(id===currentEndpoint)return origin
+        ?{position:anchor(origin,2),normal:origin.normal,planetId:planet.id}
+        :{position:pose.position,normal:state.normal,planetId:planet.id}
+      const data=navigationRef.current
+      const target=data?.plots.find(p=>p.id===id||p.knowledgeId===id)
+      const targetPlanet=data?.planets.find(p=>p.id===id||'planet:'+p.id===id)
+      if(!target&&!targetPlanet)return
+      if(target?.planetId===planet.id)return undefined
+      if(targetPlanet?.id===planet.id&&!target)return {position:pose.position,normal:state.normal,planetId:planet.id}
+      // Off-world target is a temporary gateway near this real location, not
+      // a fabricated destination building on the origin planet.
+      const base=new T.Vector3(...(origin?.normal??state.normal)).normalize()
+      const ref=Math.abs(base.y)<.85?new T.Vector3(0,1,0):new T.Vector3(1,0,0)
+      const east=new T.Vector3().crossVectors(ref,base).normalize(),north=new T.Vector3().crossVectors(base,east).normalize()
+      const angle=stableValue(id)*2*Math.PI
+      const side=east.multiplyScalar(Math.cos(angle)).addScaledVector(north,Math.sin(angle))
+      const gap=origin?40:115
+      const normal=base.multiplyScalar(Math.cos(gap/PLANET_RADIUS)).addScaledVector(side,Math.sin(gap/PLANET_RADIUS)).normalize()
+      const elevation=origin?heightAt(normal.toArray())+12:Math.max(heightAt(normal.toArray())+12,state.altitude)
+      return {position:normal.clone().multiplyScalar(PLANET_RADIUS+elevation).toArray(),normal:normal.toArray(),
+        planetId:planet.id,portal:true,label:target?.name??targetPlanet?.name}
+    }
+    const navigationLayers=makeNavigationLayers({resolve:resolveNavigation});scene.add(navigationLayers.root)
+    function syncNavigation(){
+      const data=navigationRef.current
+      const selected=plotsRef.current.find(p=>p.id===selectedRef.current)
+      const incident=data&&selected?data.links.filter(e=>isFormal(e)&&(e.node===selected.knowledgeId||e.target===selected.knowledgeId)).slice(0,96):[]
+      navigationLayers.setRelations(incident)
+      navigationLayers.setJump(jumpRef.current?{from:selected?.knowledgeId??currentEndpoint,to:jumpRef.current}:null)
+      const plan=data?.routes.find(r=>r.id===learningRef.current)
+      navigationLayers.setLearning(learningGeometryRows(plan?.steps??[]))
+      navigationLayers.setVisible(layerRef.current)
+      dirty=true;wake()
+    }
+    function setLayerVisibility(visibility:LayerState){navigationLayers.setVisible(visibility);dirty=true;wake()}
+
     const traceMeshes=new WeakSet<T.Object3D>()
     let lastLandscapeInspection:T.Vector3|undefined
     const terrainMesh=terrain.root.getObjectByName('continuous-radial-terrain')
@@ -347,7 +509,7 @@ export function V2RFlightScene({planet,onReturn,startDirection,workspacePath,plo
         ring.quaternion.setFromUnitVectors(new T.Vector3(0,0,1),new T.Vector3(...origin.normal))
         routeOverlay.add(ring)
         const neighbors=oneHopPlots(id,plotsRef.current,linksRef.current);highlightedIds=neighbors.map(p=>p.id)
-        for(const row of neighbors.slice(0,64)){
+        for(const row of (navigationRef.current?[]:neighbors.slice(0,64))){
           const target=landscape?.coordinates(row.id)
           if(!target)continue
           const p=new T.Vector3(...origin.position),q=new T.Vector3(...target.position)
@@ -370,7 +532,7 @@ export function V2RFlightScene({planet,onReturn,startDirection,workspacePath,plo
           end.position.fromArray(anchor(target,.5));end.quaternion.setFromUnitVectors(new T.Vector3(0,0,1),new T.Vector3(...target.normal));routeOverlay.add(end)
         }
       }
-      dirty=true;wake()
+      syncNavigation()
     }
     function setLandscape(rows:readonly LandscapePlot[]){
       landscape?.dispose();landscape=undefined;targetIndex.clear();lastLandscapeInspection=undefined;delete element.dataset.lastPlotPick
@@ -457,7 +619,7 @@ export function V2RFlightScene({planet,onReturn,startDirection,workspacePath,plo
     runtime.current={wake:()=>{dirty=true;wake()},pause,release:releaseAll,
       snapshot:()=>copyFlight(state),restore:(pose)=>{releaseAll();state=copyFlight(pose);lastTime=0;dirty=true;wake()},
       suspend:(value)=>{if(frame)cancelAnimationFrame(frame);frame=0;releaseAll();lastTime=0;if(!value)resize()},
-      setLandscape,highlight,focusPlot,focusGroup,pick,steer:(x,y)=>{
+      setLandscape,highlight,focusPlot,focusGroup,pick,syncNavigation,setLayers:setLayerVisibility,steer:(x,y)=>{
       if(pausedRef.current||readingRef.current)return
       drag.x=clamp(drag.x+x/210,-.5,.5)
       drag.y=clamp(drag.y-y/210,-.5,.5)
@@ -497,13 +659,14 @@ export function V2RFlightScene({planet,onReturn,startDirection,workspacePath,plo
           }
         }
         terrainDraws=0;cloudDraws=0;landscapeDraws=0;relationshipDraws=0;drawnAssets.clear();drawnPlots.clear();drawnRelations.clear()
-        renderer.render(scene,camera);drawnFrames++
+        navigationLayers.clearDrawn();renderer.render(scene,camera);drawnFrames++
         if(!rendered||time-lastTrace>=85||!motion){
           lastTrace=time
           camera.getWorldDirection(actualForward)
           actualUp.set(0,1,0).applyQuaternion(camera.quaternion)
           renderer.getDrawingBufferSize(buffer)
           const meshGroundHeight=terrain.meshGroundHeight(state.normal)
+          const nativeNavigation=navigationLayers.drawn()
           const trace:Trace={
             planetId:planet.id,frame:drawnFrames,position:camera.position.toArray(),quaternion:camera.quaternion.toArray(),
             forward:actualForward.toArray(),up:actualUp.toArray(),target:pose.target,
@@ -518,7 +681,8 @@ export function V2RFlightScene({planet,onReturn,startDirection,workspacePath,plo
             drawCalls:renderer.info.render.calls,triangles:renderer.info.render.triangles,
             terrainDraws,cloudDraws,renderedAssetIds:[...drawnAssets],
             selectedPlotId:selectedRef.current,relatedPlotIds:[...highlightedIds],
-            renderedPlotIds:[...drawnPlots],landscapeDraws,drawnRelationIds:[...drawnRelations],relationshipDraws,landscapeRevision:revisionRef.current,
+            renderedPlotIds:[...drawnPlots],landscapeDraws,drawnRelationIds:[...new Set([...drawnRelations,...nativeNavigation.relations])],relationshipDraws:relationshipDraws+nativeNavigation.relations.length,landscapeRevision:revisionRef.current,
+            navigationLayers:{...layerRef.current},drawnNavigation:nativeNavigation,learningRouteId:learningRef.current,activeView:viewRef.current,
             drawingBuffer:[buffer.x,buffer.y],paused:pausedRef.current,input
           }
           element.dataset.flightPose=JSON.stringify(trace)
@@ -556,7 +720,7 @@ export function V2RFlightScene({planet,onReturn,startDirection,workspacePath,plo
       disposed=true;cancelAnimationFrame(frame);runtime.current=null;active.current.clear();pressed.current=null
       observer?.disconnect();window.removeEventListener('resize',resize);window.removeEventListener('blur',releaseAll)
       document.removeEventListener('visibilitychange',visibility);element.removeEventListener('webglcontextlost',context)
-      clearOverlay();highlightedIds=[];landscape?.dispose();terrain.dispose();stars.geometry.dispose();stars.material.dispose();renderer.dispose()
+      clearOverlay();highlightedIds=[];navigationLayers.dispose();landscape?.dispose();terrain.dispose();stars.geometry.dispose();stars.material.dispose();renderer.dispose()
       delete element.dataset.flightPose;delete element.dataset.lastPlotPick;delete element.dataset.plotScreenPoints
       // On removal only; Strict Effects may immediately reuse the same canvas.
       queueMicrotask(()=>{if(!element.isConnected)renderer.forceContextLoss()})
@@ -588,7 +752,7 @@ export function V2RFlightScene({planet,onReturn,startDirection,workspacePath,plo
   }
   const usable=status==='webgl2'
   const motionDisabled=!usable||paused
-  return <section className="v2rf" data-v2r-flight-scene data-world-id={planet.id} data-renderer={status} data-flight-active="true" data-reading={reading} data-selected-plot-id={selectedId}
+  return <section ref={rootElement} className="v2rf" data-v2r-flight-scene data-world-id={planet.id} data-renderer={status} data-flight-active="true" data-reading={reading} data-selected-plot-id={selectedId} data-flight-view={activeView}
     aria-label="星球自由飞行" onKeyDown={keyDown} onKeyUp={keyUp} onBlur={e=>{
       if(!(e.relatedTarget instanceof Node)||!e.currentTarget.contains(e.relatedTarget))runtime.current?.release()
     }}>
@@ -675,7 +839,7 @@ export function V2RFlightScene({planet,onReturn,startDirection,workspacePath,plo
         <p>{selectionSource==='ray'?'实际模型点击选择':'主动定位选择'}</p>
         {related.length>0&&<div className="v2rf-related">
           <strong>当前星球的已有相关知识</strong>
-          <p>青色光路为已有一阶关系的只读显示，不创建关系或改变位置。</p>
+          <p>{navigation?'正式双实线表示当前已有关系方向，显示不创建关系。':'青色光路为已有一阶关系的只读显示，不创建关系或改变位置。'}</p>
           {related.length>64&&<p>共 {related.length} 个相关地块，近景光路与快捷入口最多展示 64 个。</p>}
           {related.slice(0,64).map(row=><button key={row.id} type="button" onClick={()=>selectPlot(row.id,'locate')}>{row.name}</button>)}
         </div>}
@@ -689,14 +853,131 @@ export function V2RFlightScene({planet,onReturn,startDirection,workspacePath,plo
       </aside>}
     </section>}
     </div>
-    {reading&&<article className="v2rf-reader" data-v2r-flight-reader data-note-id={note?.id}
+    {hasNavigationBack&&<button type="button" onClick={onBackNavigation}>返回上一星球</button>}
+    {navigation&&<section className="v2rf-navigation" data-v2r-flight-navigation aria-label="知识航行">
+      <header className="v2rf-bar"><h3>知识航行</h3>
+        <div className="v2rf-row">
+          {(['tree','network','list'] as const).map(view=><button key={view} type="button"
+            aria-pressed={activeView===view} onClick={()=>openView(view)}>{view==='tree'?'知识树':view==='network'?'关系网络':'列表'}</button>)}
+        </div>
+      </header>
+      <p>三类路径独立显示，切换不会创建正式关系、改变位置或更新学习结果。</p>
+      <div className="v2rf-layer-controls">
+        <label><input type="checkbox" checked={layers.relations} onChange={e=>selectLayer('relations',e.target.checked)}/> 正式关系</label>
+        <label><input type="checkbox" checked={layers.jump} onChange={e=>selectLayer('jump',e.target.checked)}/> 临时跃迁</label>
+        <label><input type="checkbox" checked={layers.learning} onChange={e=>selectLayer('learning',e.target.checked)}/> 学习路线</label>
+      </div>
+      <section className="v2rf-route-card" aria-label="正式关系目标">
+        <h4>正式关系 · 已有有向航道</h4>
+        {!selected?<p>选择真实知识地块后可查看出发的正式关系。</p>:!outgoing.length?<p>当前知识没有可直接沿行的正式关系；仍可自由前往其他星球。</p>:null}
+        <ul>
+          {outgoing.slice(0,96).map(edge=>{
+            const target=navByKnowledge.get(edge.target)!
+            return <li key={edge.id}>
+              <button type="button" aria-label={'沿正式关系前往 · '+target.name} data-route-kind="relation" data-route-id={edge.id}
+                data-target-plot-id={target.id} disabled={!runtime.current||(!onNavigate&&target.planetId!==planet.id)}
+                onClick={()=>navigate({kind:'relation',targetPlanetId:target.planetId,targetPlotId:target.id,knowledgeId:target.knowledgeId,routeId:edge.id})}>
+                沿正式关系前往 · {target.name}
+              </button>
+              <small>{selected?.name} → {target.name} · {edge.kind}{target.planetId!==planet.id?' · 跨星球':''}</small>
+            </li>
+          })}
+        </ul>
+      </section>
+      <section className="v2rf-route-card" aria-label="自由跃迁">
+        <h4>自由跃迁 · 临时路径</h4>
+        <label className="v2rf-search-label">搜索自由目的地<input type="search" aria-label="搜索自由目的地" value={freeQuery}
+          onChange={e=>setFreeQuery(e.target.value)} placeholder="星球或知识名称"/></label>
+        <label>自由目的地<select aria-label="自由目的地" value={freeDestination} onChange={event=>{setFreeDestination(event.target.value);setJumpTargetId('')}}>
+          <option value="">选择实际目的地</option>
+          {navigation.planets.filter(p=>p.id!==planet.id&&(!freeQuery||p.name.toLowerCase().includes(freeQuery.toLowerCase())||freeDestination==='planet:'+p.id)).slice(0,200)
+            .map(p=><option key={p.id} value={'planet:'+p.id}>{p.name}（星球）</option>)}
+          {allNavPlots.filter(p=>p.id!==selectedId&&(!freeQuery||p.name.toLowerCase().includes(freeQuery.toLowerCase())||freeDestination===p.id)).slice(0,200)
+            .map(p=><option key={p.id} value={p.id}>{p.name} · {navigation.planets.find(q=>q.id===p.planetId)?.name??'知识地块'}</option>)}
+        </select></label>
+        <div className="v2rf-row">
+          <button type="button" disabled={!freePlot&&!freePlanet} onClick={()=>{setJumpTargetId(freeDestination);selectLayer('jump',true)}}>预览自由跃迁</button>
+          <button type="button" disabled={(!freePlot&&!freePlanet)||!runtime.current}
+            data-route-kind="free" data-target-plot-id={freePlot?.id}
+            onClick={()=>{const target=freePlot?.planetId??freePlanet?.id;if(target)navigate({kind:'free',targetPlanetId:target,targetPlotId:freePlot?.id,knowledgeId:freePlot?.knowledgeId})}}>自由前往</button>
+          {jumpTargetId&&<button type="button" onClick={()=>setJumpTargetId('')}>清除临时路径</button>}
+        </div>
+        <p>自由目的地不要求已存在正式关系，预览或前往均不会写入知识关系。</p>
+      </section>
+      <section className="v2rf-route-card" aria-label="学习路线">
+        <h4>学习路线 · 临时顺序标识</h4>
+        <label>学习计划<select aria-label="学习计划" value={learningRouteId} onChange={e=>{
+          setLearningRouteId(e.target.value);selectLayer('learning',!!e.target.value)
+        }}>
+          <option value="">不聚焦学习路线</option>
+          {navigation.routes.map(r=><option key={r.id} value={r.id}>{r.scope} · {r.scheduled?'已有安排':'未安排'}</option>)}
+        </select></label>
+        {route&&<ol className="v2rf-learning-route">
+          {route.steps.map(step=><li value={step.number} key={step.number+':'+step.nodeId}>
+            <span>{step.name}{step.missing?' · 失效':step.done?' · 已完成':step.skipped?' · 先修已跳过':''}</span>
+            <button type="button" aria-label={'沿学习路线前往 · '+step.name} data-route-kind="learning" data-route-id={route.id}
+              data-route-number={step.number} data-target-plot-id={step.plotId??undefined}
+              disabled={!learningStepAvailable(step)||!runtime.current}
+              onClick={()=>step.planetId&&navigate({kind:'learning',targetPlanetId:step.planetId,targetPlotId:step.plotId??undefined,knowledgeId:step.knowledgeId??undefined,routeId:route.id,routeNumber:step.number})}>前往此步</button>
+          </li>)}
+        </ol>}
+        <p>序号取自实际保存的目标阶段。切换不会更改计划、领取奖励或自动安排。</p>
+      </section>
+      {!!references.length&&<section className="v2rf-route-card" aria-label="共享笔记引用">
+        <h4>同一原文的引用入口</h4>
+        {references.map(ref=><button type="button" key={ref.noteId} data-reference-note-id={ref.noteId}
+          disabled={ref.missing} onClick={()=>openReference(ref.noteId)}>阅读引用 · {ref.name}{ref.missing?'（失效）':''}</button>)}
+      </section>}
+    </section>}
+    {activeView==='reader'&&<article className="v2rf-reader" data-v2r-flight-reader data-note-id={note?.id}
       aria-labelledby="v2rf-reader-title">
       <button type="button" onClick={closeReading}>返回建筑详情</button>
-      <h2 ref={readerHeading} id="v2rf-reader-title" tabIndex={-1}>{selected?.name||'原始笔记'}</h2>
-      {note&&note.id===selected?.noteId?<><p>来源 · {note.source||'本地未注明'}</p><pre>{note.body}</pre></>
-        :<p role="alert">原笔记已失效或无法读取。</p>}
+      <h2 ref={readerHeading} id="v2rf-reader-title" tabIndex={-1}>{activeReference?.name||selected?.name||'原始笔记'}</h2>
+      {note&&note.id===activeNoteId?<><p>来源 · {note.source||'本地未注明'}</p><pre>{note.body}</pre></>
+        :noteFailed||noteIsMissing?<p role="alert">原笔记已失效或无法读取。</p>:<p role="status">正在读取原笔记…</p>}
       <p>专注阅读期间不推进飞行，退出恢复原来的视角与选择。</p>
     </article>}
+    {activeView!=='surface'&&activeView!=='reader'&&<section className="v2rf-reader" data-v2r-nav-view={activeView}
+      data-selected-plot-id={selectedId} aria-label={activeView==='tree'?'知识树':activeView==='network'?'关系网络':'列表'}>
+      <button type="button" onClick={closeReading}>返回建筑详情</button>
+      <h2 ref={readerHeading} tabIndex={-1}>{activeView==='tree'?'知识树':activeView==='network'?'关系网络':'列表'} · {selected?.name??planet.name}</h2>
+      {activeView==='tree'&&<>
+        <p>从当前真实知识出发的正式依赖层级。</p>
+        <ul><li>{selected?.name??planet.name}<ul>
+          {outgoing.filter(e=>e.kind==='依赖').slice(0,64).map(e=><li key={e.id} data-relation-id={e.id}>
+            → {navByKnowledge.get(e.target)?.name}</li>)}
+          {incoming.filter(e=>e.kind==='依赖').slice(0,64).map(e=><li key={e.id} data-relation-id={e.id}>
+            ← {navByKnowledge.get(e.node)?.name}</li>)}
+        </ul></li></ul>
+        {!outgoing.some(e=>e.kind==='依赖')&&!incoming.some(e=>e.kind==='依赖')&&<p>暂无相邻正式依赖。</p>}
+      </>}
+      {activeView==='network'&&<>
+        <p>箭头按正式关系方向绘制，不包含临时跃迁或学习顺序。</p>
+        <svg viewBox="0 0 520 300" role="img" aria-label="当前知识的一阶有向关系网络" className="v2rf-network">
+          <defs><marker id="v2rf-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8z" fill="#eed09b"/></marker></defs>
+          <circle cx="260" cy="150" r="20" fill="#2f5272" stroke="#ffdb9d"/>
+          <text x="260" y="183" textAnchor="middle">{selected?.name??planet.name}</text>
+          {[...outgoing,...incoming].slice(0,12).map((e,i,array)=>{
+            const other=navByKnowledge.get(e.node===selected?.knowledgeId?e.target:e.node)
+            const angle=i*2*Math.PI/Math.max(1,array.length),x=260+180*Math.cos(angle),y=150+106*Math.sin(angle)
+            const out=e.node===selected?.knowledgeId
+            return <g key={e.id} data-relation-id={e.id}>
+              <line x1={out?260:x} y1={out?150:y} x2={out?x:260} y2={out?y:150} stroke="#eed09b" markerEnd="url(#v2rf-arrow)"/>
+              <circle cx={x} cy={y} r="13" fill="#294766" stroke="#dcecff"/>
+              <text x={x} y={y+25} textAnchor="middle">{other?.name}</text>
+            </g>
+          })}
+        </svg>
+        <ul>{[...outgoing,...incoming].slice(0,64).map(e=><li key={e.id}>{navByKnowledge.get(e.node)?.name} → {navByKnowledge.get(e.target)?.name}（{e.kind}）</li>)}</ul>
+      </>}
+      {activeView==='list'&&<ul className="v2rf-plot-list">
+        {filtered.slice(visiblePage*24,(visiblePage+1)*24).map(plot=><li key={plot.id} data-plot-id={plot.id}>
+          <span>{plot.name}{plot.id===selectedId?' · 当前':''}</span>
+          <button type="button" onClick={()=>{closeReading();selectPlot(plot.id,'locate')}}>主动定位</button>
+        </li>)}
+      </ul>}
+      <p>切换视图不会移动三维相机；返回恢复实际之前的位置与选择。</p>
+    </section>}
   </section>
 }
 

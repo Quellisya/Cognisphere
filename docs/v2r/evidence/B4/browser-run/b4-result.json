@@ -1,0 +1,2448 @@
+{
+  "status": "passed",
+  "source_inputs_sha256": {
+    "approval.py": "1d2be11178cd49c3a9412c1f29c534c13b513783cf6dc011c1ddbde59a40fb87",
+    "frontend/index.html": "6720e98548ce879585b920a8cce198f61b17672eb0f87f076bd3b7cea240041e",
+    "frontend/package-lock.json": "cb54893832acb85d15575edccb4f4ad9ccf21b7af5c26935de3dd10340ace2fa",
+    "frontend/src/Analogy.tsx": "242ef90ceab2b6e6bd99111d1c7ec59d30aad4e447b1fc00dce8d4e25f734cb5",
+    "frontend/src/App.test.tsx": "2c8d5a670c19bd61ed7d66aeb5d0d8b244214d401332136ce89f592ec9cb390e",
+    "frontend/src/App.tsx": "acd726359e9196eb1d5b9532b88b8e87420235c2714b7f310fa00202e84df3dd",
+    "frontend/src/Approval.test.tsx": "360da9763a172ac0030d18a49d568f1547ac6c8f222956a20fc1f045bf657ce5",
+    "frontend/src/Approval.tsx": "4047808e2dd4c122f5bc9524cbb5948959cf10bd635ae000eeae30883b1146a9",
+    "frontend/src/Assistant.test.tsx": "385eed0003cb180de928b6089dc49ea0e97fc5bc9e04763e9ab95297ef6e2877",
+    "frontend/src/Backup.tsx": "b466e0601b18a258b38d509ed4e2d610f7e65672ec892981aad4290fef17c0f7",
+    "frontend/src/BodyEditor.tsx": "29de4dfe9cd5d5227578105a0df19876dfc2073388350b934f1df2275b2f0ffe",
+    "frontend/src/Camera.test.tsx": "1cb2c1529170f952480c3f92e724a572247001c08e2f44b65e49be8ffd13b5f9",
+    "frontend/src/Camera.tsx": "518a8fd90f5ba78209428302ac47d0a66709b1d4fc82f3c05e410e98816f7b33",
+    "frontend/src/Celestials.tsx": "2dbe9fbcfb25ccb4cc2b63592d9ad6a11e8a89f06150d3f47addfcb21dbb43cc",
+    "frontend/src/Chat.tsx": "d3dcc09971ec7588a33a0feb652533155b0aac2971c07d514674e07f4eb6e2b0",
+    "frontend/src/Chronicle.tsx": "c7fc757292253e4d05422b1da29488276013eb47c0cab607b43dee0cca89fddc",
+    "frontend/src/Contributions.tsx": "fa76b1f5c4a43b8303d7d12b4b14d9119fb6a57a0d036a40b5ce2087c3145cd9",
+    "frontend/src/Controls.test.tsx": "39dbbeff95b1e7a7a8683c2f55ab942958e24cba8f8d20209e6a0ef2b00be509",
+    "frontend/src/Controls.tsx": "b5bb549e3b19455b91be1e84b8d4fa4dbfeb475aa7463a6a14ffdca27ace53d5",
+    "frontend/src/CreateWorkspace.tsx": "e398f78e5595f5f69fc1842a9f7ffa5cf2e89f305b0037acc5cf47f3ff58f7d2",
+    "frontend/src/DemoPlanets.tsx": "1a511729896af1ad07d478d31df587e074f65eed64ea5c40b7a5c03e386517aa",
+    "frontend/src/Details.test.tsx": "dca841144ebd597edfebd5403afe036323635ab85675ebac80757e2de311ba76",
+    "frontend/src/Display.test.tsx": "8dbf357d5085ef36d7478d9afa9b862a97f0e3c569d1ecbfab77a750211a7583",
+    "frontend/src/Display.tsx": "420149f4a3178050d194af6e40a0b5ccdeb70bfb5090460f6de1b1b6895f4db6",
+    "frontend/src/Echoes.tsx": "ee4224bc08437442a4dd871f93dbf6b2d9083f744ea8027f258e2d23f5df66bb",
+    "frontend/src/Exam.tsx": "29bf2df7541665c57131f6bec4305779146be76806956b324cb92ea79e0d0f1f",
+    "frontend/src/ExternalResources.tsx": "56c4aa313fb5e3f9e15c337f53a7d49f21f8a8b54f74941f9355f6e1f484aea4",
+    "frontend/src/Goals.tsx": "e35acdacca233c1c2e4590b9da33723e4ffd86541062adbc586be47381ab4d9c",
+    "frontend/src/Graph.test.tsx": "5f48807d32a3aefc06a54f69f1a3b6aaf712930e04e60f34a17da5e708032d04",
+    "frontend/src/Graph.tsx": "22128de1e695990f203a9f5693db28bb03cc143966a861c8824b031282a49500",
+    "frontend/src/Growth.tsx": "5ad32f99e7af87643fa7a3ef8fec4d6d3168ba5a471e169983f5c6bf288ebb29",
+    "frontend/src/Guide.test.tsx": "8a6b7c35884422c1292038ee788bb49b879f65e1f1c16729afef81fa1c3d0e06",
+    "frontend/src/GuideConversation.test.tsx": "6b461538644c295d185fcb129fb4b31c0bb2402b7d09370c26e7a83fd02c21a1",
+    "frontend/src/LegacyApp.tsx": "1a08b615dc430b1cd4e975f57a6c541cc3fccd1909931c0136a45a4507f8f02f",
+    "frontend/src/Maintenance.tsx": "20710807e26b1799344c38f13ee05f773381fabba793918a2daf98af1353eba2",
+    "frontend/src/Notes.tsx": "19c74c17a4abab84fc3421369807e8cef0a1d313b5c365f6d3047709648da927",
+    "frontend/src/OnlineSettings.tsx": "e1e38371dae046a3252a7b2c069c1d18308261d9c54bec109b3f03ace9a366d0",
+    "frontend/src/Papers.tsx": "15421764a4438a3478913a68d8cf8af68db62ab72fd8cdba4bd673682de172e0",
+    "frontend/src/Personalization.tsx": "52587e1f273dc31252159195bc1b6ab685270335c612a690e48e3007ead709f3",
+    "frontend/src/PlanetGraph.test.tsx": "0c61c9c4e47b9b14c14664cc0508f6f008ff355691a7864ce72095cf4be61859",
+    "frontend/src/PlanetGraph.tsx": "76be2fbb162c2e1f072fa69af76fc203d57fa99862fda028c3e86b908676ef98",
+    "frontend/src/PlanetScene.tsx": "b098114b64a3ab38ec426e679601e049517ef1ce0c0c5426e75b1e2e6c7a8bf7",
+    "frontend/src/Planner.tsx": "bf4fe36c534f97e0698bd6935574d71a6b17b8c728f053db1d18c40f36835a81",
+    "frontend/src/Profile.tsx": "299963ee835a56ce1f6d42ac5d71a982ed9ccdaefe327d6f9cd2e8f6d9063cb5",
+    "frontend/src/Projection.test.tsx": "e950a2bbe0716534aa4843dd074350fa810c09f1a87d00377b0778184780e81d",
+    "frontend/src/Proposal.tsx": "8fac54d92629fdd9c27de31b7cd9682401d5da2ffebd8f15fb9d9481726fe21a",
+    "frontend/src/Resources.tsx": "97766b26a6302fc870fd32240f3156e469e53a83afb2b4220e59aa7b0eb5b202",
+    "frontend/src/Scene.test.tsx": "b8188a402e865da76c1ca96352d8ab057e97cc18c8f1192be24a68bbb3376973",
+    "frontend/src/Sharing.tsx": "8ed2f885113c16182c1d66421db0844bc673a4d0d845c52df81f9f7017a0ad4a",
+    "frontend/src/SharingScale.test.tsx": "8de330ccf47022a0f8340141982f93101ef7525e66e6adc7622aad8edb10ee4e",
+    "frontend/src/Space.test.tsx": "33283068eaf098d5136b94e86e2e032ae6c7d5c3b6efc667220232060d68af31",
+    "frontend/src/Space.tsx": "4e5cb0a47ce2b5fdd05cb60f98f909512ef640fa37ab89ef60780412c2967289",
+    "frontend/src/StableNoteLink.test.ts": "a271815e8815003a1de7d9b770cd288142262d76feaf4efdbd012d4f1870ae0d",
+    "frontend/src/StableNoteLink.ts": "bd6b884b35cf721f9ba8314ce7c5933dd455a11b4257e4c0ad40432ecb98ed7e",
+    "frontend/src/StableNoteNavigation.test.tsx": "2cd7c45fef5caacdf276d9ea2219fbbf5af127a0be7e845b78da98d15b0b478c",
+    "frontend/src/StagePath.tsx": "bb5800352836f9babdc8378d9734d80f088bb407128788f37eeba274591719fe",
+    "frontend/src/Structure.tsx": "71bad70917e34740b6193f5ad2ae14ece3a0e6685aa643bb6293944170cd127d",
+    "frontend/src/Tasks.tsx": "ad9f1d0e513a2e703117012cd44b30739bd2d29979c98611e8c534855bda3850",
+    "frontend/src/V2RApp.test.tsx": "f2e436409da7925601cbe440ba23799fd04933148fb6cfb68f22c5374ed7b154",
+    "frontend/src/V2RFeatureFlight.test.ts": "cba835bbc028ed97ebdd25a44186007d6ad92b1fe9ec0e5e3e15fba61144d19d",
+    "frontend/src/V2RFeatureFlight.ts": "73326ebbdf9ec8a82b7cfc2e7dcf6060dbdb9fed5c1abb31deb9ab4e4dabbbb0",
+    "frontend/src/V2RFlightEntry.test.ts": "b2785c3a88dcb23348ce3dab9b3a584f970352ce3617b8712d605cf70d26fdd5",
+    "frontend/src/V2RFlightEntry.ts": "b3317d927861494d1b705a4bd565ea0996addab71edc7920257bf9e652357f58",
+    "frontend/src/V2RFlightModel.test.ts": "307e251aad12abd7c929f129b01543f5e17020f0fe4fb6557a5d3173dc0f2710",
+    "frontend/src/V2RFlightModel.ts": "3901f4c040e6d13b18277c2518d5e7485fc50064ddaade23c691900694b75aef",
+    "frontend/src/V2RFlightScene.test.tsx": "0d29a5be2a860bd73accf3fe91e65cc9a27ae2a5055fc2fa2eab34eca63ecf27",
+    "frontend/src/V2RFlightScene.tsx": "075fda988914a258e92a197233d956ad83cdfeb0b9c020174de06cc88e11af5c",
+    "frontend/src/V2RFlightTerrain.test.ts": "c7c1aaed6d4072eb715b631ec1fa5021ee004ace233f08d0fa8459ced6d61089",
+    "frontend/src/V2RFlightTerrain.ts": "3c259705210f132b4c70ebf407a44a51ef071bcd3ba7f944ccba052770f525f3",
+    "frontend/src/V2RKnowledgeLandscape.test.ts": "2322952c260fa8c1d06400d9e114e193cdf4e8c5be2230926517946aa7b7d2d8",
+    "frontend/src/V2RKnowledgeLandscape.ts": "75febc1e6e29ae87c3e076f53a444093a7dee82f7159c1ef6601b1939212ca5d",
+    "frontend/src/V2RNavigationClient.test.ts": "a39c75c17462582848e71378694fe8cf42b67272514bbd33bc06cb8659ebd097",
+    "frontend/src/V2RNavigationClient.ts": "9c12c646b2cb26deab823186772a546a4cba44f02498649d816ca01a85a32e31",
+    "frontend/src/V2RNavigationDesk.test.tsx": "260e1e4f3f498261e2f280891a2d369c910b858883fdd3f1b9ff5854c52c0bb7",
+    "frontend/src/V2RNavigationDesk.tsx": "48771f8e4cf5ec3f56f182bf226b8e83eb77d3fdbd6ced5215f36d5c0516835c",
+    "frontend/src/V2RNavigationLayers.test.ts": "b19b46a55ca104b60050ed9d1aa20bc52a2d815b5e1155bd1aae3bef04d9897b",
+    "frontend/src/V2RNavigationLayers.ts": "28df5854e4ec67bc2027cac174d4bf1bf1dd280d1af69f39da2ba09fcb2ee0ef",
+    "frontend/src/V2ROrbitRouteModel.test.ts": "5ef500299aebabff10460133f9b346345d1b472dcd2a53c7bf6e392f814f4efb",
+    "frontend/src/V2ROrbitRouteModel.ts": "b62cf80e99ef71659c777fc809a876bdcf49d15cf56a4a77f7f5f087b7f5d305",
+    "frontend/src/V2RSceneModel.test.ts": "484f263462e11895d4a5bfeb03c196b34357924d3611afe5a6568af4a8811ac6",
+    "frontend/src/V2RSceneModel.ts": "a772ddcb0d8f1e8edf9d2e2856a7612bfcaaaeef6fc5ea13a0dca7fa0c4bf5cb",
+    "frontend/src/V2RSpaceTransfer.tsx": "d968be825043f872f434fe1091711cbcdea863b4c2f9364a2ebfc4c81d1b3b5b",
+    "frontend/src/V2RSurfaceClient.ts": "e3a59ef0ef1606124d54259f54e9daabb1bb6ace89d74c6b1eb8c3283a98ae2c",
+    "frontend/src/V2RSurfacePanels.test.tsx": "0121178d67de0f3157c53f0b3901937e25bc9925c0ff391c7a99465c075c99ff",
+    "frontend/src/V2RSurfacePanels.tsx": "18fa989315995990885f0688e7764e75a5e112edc926058b9a970f36cdc9d1cc",
+    "frontend/src/V2RUniverseScene.tsx": "0a03779994fb021e9121cb71adbb6b960ee6bec8ceabcfc32ab5b2f3c95b3e76",
+    "frontend/src/V2RWorkbench.test.tsx": "d6b24d3d71ac14c1076acbb6edc34d1e1c0c376b69369be7bec0aa0f6d09e139",
+    "frontend/src/V2RWorkbench.tsx": "000074fe537dbd43999bd0aac30f031e5048d705cd1e747a52c58880a1060f11",
+    "frontend/src/V2RWorkspaceFlight.tsx": "14201a4c573146791080415548070c16c4314f15309ba579a1f2cba065773ac7",
+    "frontend/src/Verification.tsx": "f29d0c7dfa6bf01655a8fe3f86524ef0940b6d45278cac04ce18af277eaabcfa",
+    "frontend/src/Weekly.tsx": "7c40774de422bd40c22c2af21a4e4a07441b8f9bf885bfd77568dab6719ce7a7",
+    "frontend/src/WorkspacePicker.tsx": "132b8c47c19247ba2d99127d3635b2112cf950dd4cde33b5855fb1716ff3fa81",
+    "frontend/src/chat.css": "2a00ec6f08f3cd1a148d79a43d02a80232dcd089e0d73b35389c9302d7b24eda",
+    "frontend/src/controls.css": "803d7e7965e13391477983c382e52ad305b33fccf7ae4cfa0bd82c613f76300f",
+    "frontend/src/display.css": "ff19de26cb3978bb8c28bbf3b458dddcc54ba744ddb3ce968c251be177a07ee9",
+    "frontend/src/exam.css": "8f479114a1c8bc638ef7cd1b3a8ad9eaba2b75ec14a1038caba6fe9ca2631d7a",
+    "frontend/src/guideIntent.ts": "8393cffd551986bfc48ff8ba6e5fbf547147ea02887c7a6bcdf16155726b576e",
+    "frontend/src/main.tsx": "519ebbdcbf3eaa247a84d0aea97e810944cab47f5318e55745d7d156d6990961",
+    "frontend/src/planet-graph.css": "e7bf2fa2199154e5c39a050d1e9ef5a8087f0f22ed8fa18a83107570ba083483",
+    "frontend/src/planets.css": "9905f8c6f6d7db281b6dc7644fa12156d7e1e6d486e540e0733fde6b85e91015",
+    "frontend/src/saveFile.ts": "b1089267fc6e7f1c4c52fac59921b38418117c148629b279c67df13844473ff5",
+    "frontend/src/sky-shell.css": "f4f2498eade0adfc23512ccafb22a368ae3a5805c7fc739817e6ff7555320289",
+    "frontend/src/space.css": "d469097fea083da85338e9a33d6ab3e4186b9fe0d354f801ee10a76e4cf4a5ca",
+    "frontend/src/universe.css": "52d7723885d2724b1aefd031c9f7f90edf524a3d811251261f9f76a953bfb3ff",
+    "frontend/src/v2r-app.css": "1d8bfe24a59e8896d1ee27dc566e65ef6ef1592cbdcae500f13991e08234676c",
+    "frontend/src/v2r-flight-scene.css": "147c651c0da26a0532c477d973029dfacc9ba212d9dd937aa3dbe113233b982c",
+    "frontend/src/v2r-navigation-desk.css": "89098b47b1ddd765e98bdf1f8da6912b29aab6d7c83831e8f9735c494e035871",
+    "frontend/src/v2r-surface-panels.css": "1c2644822b1952576088bc22c04b0e81150cdf331ca03c6095af54c3f20ebc3f",
+    "frontend/src/v2r-universe-scene.css": "f549f71ef6a66fc903ba074941fd4afcf078b8b13c0200731b8b1935a2a5e1e7",
+    "frontend/src/v2r-workbench.css": "0bb835e30eb76a39287c45a042794ba5922e8c30a566f05a3f6fe4794266210a",
+    "notes.py": "7902aa853c496491b6fc013519e9649d923a867bd65990698d5a4175256c7996",
+    "server.py": "66a0014e55590eff02a85c11194c12b5b3ca5cf0f4770dc4a90f2111081f4b3c",
+    "workspace_picker.py": "de3ac9a7d2f483b70861a4ae36906435cce783133ab4c40a474e58e57b84fc01",
+    "docs/v2r/evidence/A7/celestial/tidal-walk-far.glb": "18d341180161f949afe666146475571d573cd3329e1aef2492ff58bab7959665",
+    "docs/v2r/evidence/G0-scale/generator/README.md": "4c0dcb978320b5cb9f7a3d29f42a503b618d03c4438d1084dc2f46290e194969",
+    "docs/v2r/evidence/G0-scale/generator/art-revision-2.mjs": "e3c8e85570d77f0cbb3343ae939df7a3427ffc1479897a86ccfc57cc04f4f2c1",
+    "docs/v2r/evidence/G0-scale/generator/building.mjs": "4052dd5fabfbfb4879b2a13b3c17e6ca9613661e91a6aa27912fccfad92fc3e2",
+    "docs/v2r/evidence/G0-scale/generator/verify.mjs": "2c33fdabf801d4122b2340c5df206d51a3e582a19ababed9f145a06d52940eea",
+    "maintenance.py": "71f1badcffe9e550fa1a8f4a37b1df0cbbf6317548e65b763d8cc6b269fce7e8",
+    "qa/b3_browser.py": "082dbe897605dcd0d99f005ca4bc9f0db73112571844b19527dc5543875263cc",
+    "qa/b4_browser.py": "6d364eaa9f8dc27d02a7b911fa6a9cf4aab60db1f894e56fe658729323d61203",
+    "qa/b4_navigation_api.py": "d5c210ce338666c9d0a07f0fa31db937b282c92c6163487160b273afd90846b5",
+    "surface_layout.py": "608adfe669729795f6199f9f419272023707a09a5f5091ff6c1d0e8fe460cfc4",
+    "verification.py": "9088a8b0aa7a09f7819c081562872b087414c2f20381a7b50ed84ce605788260"
+  },
+  "source_head": "4a73033544a4b1c47536d82f2907ea16f5d309d1",
+  "production_source_uncommitted": true,
+  "dist_sha256": {
+    "assets/Backup-BZj4sxGx.js": "e17bde941deb3d6fea3af25e9a45090d6750c068b3eba9f437c867d0be8533c7",
+    "assets/Chat-BuhFGzKq.css": "1fa2f5ad6415255277ed41cef14d6ef3747ebc5d21e8d558a88537e50e710e09",
+    "assets/Chat-DH29tSkN.js": "f83988c6a331e80d86e41f956fd30df5eea4cb2404e1994518f08d8565b8d844",
+    "assets/Controls-CCAprrvK.js": "03f693e7f5fc7d3b09a6016ece200747cf13c443ffb20ab268b0559202858cc4",
+    "assets/Controls-DNF7UTLe.css": "0a86c3e301baf28be6053b37a3c31e1cff7d7f855de91029a17543f5f52cdc0d",
+    "assets/Echoes-BTApsSRA.js": "885f6766d343d6b007a367c3ad1dbddff3e58fdb00f1090d42af2a15536cbff4",
+    "assets/index-4D2jMTvA.css": "bce1cb5a7211047d25b5d23197d49fc81c745c6bf48c3303227b390ab1e8dc52",
+    "assets/index-DAYuanpP.js": "527ff75ddc3c265bbeeb8114b90f64983f6c806642056a69d310191f70dcbd07",
+    "assets/LegacyApp-BqRBfFpJ.css": "54fdc00ebab6e3c79d28660a3f09440627e6fddedb0634550e561b406e563734",
+    "assets/LegacyApp-YlBjiSDx.js": "8e7b2501815ef4c2f2cc57dbfc0fe363313ba7d5e6dbd66a11f1d4580c89a7f6",
+    "assets/management-star-CFAUgXcr.glb": "7deb424c5664a6aeb0e885c075c890ba8e9a3ab03ffbc1c2982bd6ee943fef41",
+    "assets/ml-planet-BJ7gwVyW.glb": "1a4498db77a2ae7d95f516ad95f565ed12181d0eb5bfb9061e05a5d25012f701",
+    "assets/Notes-CU_CZjv2.css": "9ec99c3ed49615a1df570914b381aac2c8e4b875328bf452a53b2cddfec2b3ad",
+    "assets/Notes-EebE_iB5.js": "680b34c01479ad740d44b1ed2ac97ed306e477b8b9ad4fb9250e11345d0bbe1a",
+    "assets/PlanetGraph-C6EWSEbu.css": "2788f64bc330707987c26e5cd9129a6a80e059c40742439ab1ae4885edce0314",
+    "assets/PlanetGraph-DVWqztqB.js": "7dd45d5a10f7e87d6e2353b03afacdf234373c1c494c7b021477a788d0500fb1",
+    "assets/PlanetScene-BaF5Y_3l.js": "2160274f9a8fe9d778c23d1416f2ad7031792254ce2bff98065ccc39a0651d4b",
+    "assets/Planner-CA7k6iAw.js": "38594188df1d74c26fef8cfa5b72dddf1f605c78adcfaf66e72762e85790b958",
+    "assets/saveFile-BBqUFpwg.js": "13f2e8c6454cadd52045531bef3e86680e54df036b27283551c67339618ef18e",
+    "assets/Sharing-9di-E0jY.js": "724fb7d7e5f375e30e63c2f1208b27620f69a2d17b3252bb12090bc11dd7e1ca",
+    "assets/three.module-GadxdxeC.js": "b515355b1e2adc6a08feb6570f5eff7a8733ef2af84c0842da6db81396e73ea9",
+    "assets/tidal-walk-far-DeD4njG_.glb": "18d341180161f949afe666146475571d573cd3329e1aef2492ff58bab7959665",
+    "assets/V2RFlightScene-BnB-ix11.css": "dc4537ecaab9909ad6c21cf911cb48ca76de76573ef7d5a8d760ab8d7a341c1d",
+    "assets/V2RFlightScene-C6bEev5H.js": "ba869f1e7947f64f8fe5a5d67ac91224f819eec9226d8b683baee471fc6d0a8e",
+    "assets/V2RUniverseScene-0X6Dm7ad.css": "b810cb3be85c82fbf07521a7dd66b09596b2ea11cec7dbe2ae3ba2003bf244c8",
+    "assets/V2RUniverseScene-r8hzp5Xn.js": "c7361ac14ef0cec2ce2d444b21f06a180d37f1010dfd2d3eb014dc42993ff56f",
+    "index.html": "c53cafcdf709c8e8417377d14fd4e5585e86eb2c4189404120b13fe538aeb8ee"
+  },
+  "system": "Windows-10-10.0.26100-SP0",
+  "python": "3.10.5",
+  "fixture": "Temporary managed volume; locally synthetic contents (not Docker or real user data).",
+  "boundary": "B4 personal route/semantic identity/reference/learning overlay in production isolated fixture. Synthetic historical verification is not real learning, score, reward or mastery. Not creator G1 acceptance.",
+  "network_policy": "Browser route allowlist plus backend Python audit hook; only production loopback.",
+  "nvidia_samples": [
+    {
+      "elapsed_ms": 2446.72,
+      "devices": [
+        [
+          56,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "elapsed_ms": 3620.82,
+      "devices": [
+        [
+          56,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "elapsed_ms": 4706.52,
+      "devices": [
+        [
+          56,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "elapsed_ms": 5870.96,
+      "devices": [
+        [
+          57,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "elapsed_ms": 7657.8,
+      "devices": [
+        [
+          58,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "elapsed_ms": 8808.33,
+      "devices": [
+        [
+          58,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "elapsed_ms": 9975.46,
+      "devices": [
+        [
+          58,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "elapsed_ms": 11054.23,
+      "devices": [
+        [
+          58,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "elapsed_ms": 12148.17,
+      "devices": [
+        [
+          58,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "elapsed_ms": 13441.5,
+      "devices": [
+        [
+          59,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "elapsed_ms": 15257.75,
+      "devices": [
+        [
+          59,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "elapsed_ms": 17074.29,
+      "devices": [
+        [
+          59,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "elapsed_ms": 18961.17,
+      "devices": [
+        [
+          60,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "elapsed_ms": 20767.29,
+      "devices": [
+        [
+          60,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "elapsed_ms": 21998.93,
+      "devices": [
+        [
+          60,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "elapsed_ms": 23797.73,
+      "devices": [
+        [
+          60,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "elapsed_ms": 25599.38,
+      "devices": [
+        [
+          60,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "elapsed_ms": 26752.34,
+      "devices": [
+        [
+          60,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "elapsed_ms": 28314.2,
+      "devices": [
+        [
+          60,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "elapsed_ms": 29466.15,
+      "devices": [
+        [
+          60,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "elapsed_ms": 30600.28,
+      "devices": [
+        [
+          60,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "elapsed_ms": 31798.35,
+      "devices": [
+        [
+          60,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "elapsed_ms": 33583.45,
+      "devices": [
+        [
+          60,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "elapsed_ms": 34922.05,
+      "devices": [
+        [
+          60,
+          0,
+          0
+        ]
+      ]
+    }
+  ],
+  "runtime": {
+    "browser": "159.0.8154.113",
+    "viewport": {
+      "width": 1366,
+      "height": 768
+    },
+    "gpu_devices": [
+      {
+        "device": "Intel(R) UHD Graphics",
+        "driver": "32.0.101.6651"
+      },
+      {
+        "device": "NVIDIA GeForce RTX 5070 Laptop GPU",
+        "driver": "32.0.15.9621"
+      },
+      {
+        "device": "Intel(R) UHD Graphics",
+        "driver": "32.0.101.6651"
+      },
+      {
+        "device": "Intel(R) UHD Graphics",
+        "driver": "32.0.101.6651"
+      },
+      {
+        "device": "Microsoft Basic Render Driver",
+        "driver": "10.0.26100.10248"
+      }
+    ],
+    "gl_renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A78B) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.101.6651)"
+  },
+  "nvidia_peak_c": 60,
+  "timeline": [
+    {
+      "step": "workspace_nonempty_rejection",
+      "elapsed_ms": 5756.22
+    },
+    {
+      "step": "empty_personal_first_visit",
+      "elapsed_ms": 6011.24
+    },
+    {
+      "step": "default_after_create",
+      "elapsed_ms": 6298.71,
+      "click_to_workbench_ms": 211.32,
+      "graphics": {
+        "contexts": [],
+        "adapters": [],
+        "draws": 0,
+        "installed": [
+          "HTMLCanvasElement.getContext",
+          "OffscreenCanvas.getContext",
+          "GPU.requestAdapter",
+          "WebGLRenderingContext.drawArrays",
+          "WebGLRenderingContext.drawElements",
+          "WebGL2RenderingContext.drawArrays",
+          "WebGL2RenderingContext.drawElements",
+          "WebGL2RenderingContext.drawArraysInstanced",
+          "WebGL2RenderingContext.drawElementsInstanced",
+          "WebGL2RenderingContext.drawRangeElements"
+        ],
+        "canvases": 0,
+        "resource_count": 12,
+        "3d_resource_count": 0
+      }
+    },
+    {
+      "step": "explicit_formal_placement",
+      "elapsed_ms": 9075.59,
+      "plot": {
+        "id": "plot:84600048-f0d3-5d18-b7e6-55234bbab149",
+        "knowledgeId": "84600048-f0d3-5d18-b7e6-55234bbab149",
+        "sourceNoteId": "69052c79-9482-49af-bc2a-12186a5423e1",
+        "noteRefs": [
+          "69052c79-9482-49af-bc2a-12186a5423e1"
+        ],
+        "planetId": "cb734c47-f20d-451c-afb0-dbf668da9ac9",
+        "x": -60,
+        "z": -64,
+        "scale": 1,
+        "name": "矩阵乘法共享唯一原文",
+        "recipe": {
+          "version": 1,
+          "artRevision": 2,
+          "seed": 4260576067,
+          "archetype": "rotunda",
+          "style": "jade",
+          "components": {
+            "window": 0,
+            "roof": 0,
+            "equipment": 2
+          }
+        },
+        "regionId": "region:cb734c47-f20d-451c-afb0-dbf668da9ac9:0:0",
+        "cityId": "city:cb734c47-f20d-451c-afb0-dbf668da9ac9:0:0",
+        "districtId": "district:cb734c47-f20d-451c-afb0-dbf668da9ac9:0:0",
+        "noteId": "69052c79-9482-49af-bc2a-12186a5423e1",
+        "noteIds": [
+          "69052c79-9482-49af-bc2a-12186a5423e1"
+        ],
+        "sourceMissing": false,
+        "evidenceTaskIds": [],
+        "status": "pending",
+        "stage": 0
+      },
+      "oldCount": 0,
+      "newCount": 1
+    },
+    {
+      "step": "authorized_shared_original_reference",
+      "elapsed_ms": 9241.15,
+      "plot": {
+        "id": "plot:3f5aed79-8a8d-5dde-8da6-806b019638e3",
+        "knowledgeId": "3f5aed79-8a8d-5dde-8da6-806b019638e3",
+        "sourceNoteId": "a2828176-b1be-4276-b91d-9a7f5e9ec3a9",
+        "noteRefs": [
+          "a2828176-b1be-4276-b91d-9a7f5e9ec3a9",
+          "69052c79-9482-49af-bc2a-12186a5423e1"
+        ],
+        "planetId": "ab8a902b-c753-4133-a017-88c1f5cac0d9",
+        "x": -60,
+        "z": -64,
+        "scale": 1,
+        "name": "线性映射应用记录",
+        "recipe": {
+          "version": 1,
+          "artRevision": 2,
+          "seed": 4231787349,
+          "archetype": "terrace",
+          "style": "copper",
+          "components": {
+            "window": 0,
+            "roof": 2,
+            "equipment": 2
+          }
+        },
+        "regionId": "region:ab8a902b-c753-4133-a017-88c1f5cac0d9:0:0",
+        "cityId": "city:ab8a902b-c753-4133-a017-88c1f5cac0d9:0:0",
+        "districtId": "district:ab8a902b-c753-4133-a017-88c1f5cac0d9:0:0",
+        "noteId": "a2828176-b1be-4276-b91d-9a7f5e9ec3a9",
+        "noteIds": [
+          "a2828176-b1be-4276-b91d-9a7f5e9ec3a9",
+          "69052c79-9482-49af-bc2a-12186a5423e1"
+        ],
+        "sourceMissing": false,
+        "evidenceTaskIds": [],
+        "status": "pending",
+        "stage": 0
+      },
+      "originalNoteId": "69052c79-9482-49af-bc2a-12186a5423e1"
+    },
+    {
+      "step": "authorized_shared_original_reference",
+      "elapsed_ms": 9429.79,
+      "plot": {
+        "id": "plot:2406551b-cb9c-5106-a0c0-92094b45ed1e",
+        "knowledgeId": "2406551b-cb9c-5106-a0c0-92094b45ed1e",
+        "sourceNoteId": "35519894-5271-4406-99cf-f2467a3c5fa0",
+        "noteRefs": [
+          "35519894-5271-4406-99cf-f2467a3c5fa0",
+          "69052c79-9482-49af-bc2a-12186a5423e1"
+        ],
+        "planetId": "350a7e4b-64a5-4e2a-a8cf-84ff2baf614f",
+        "x": -60,
+        "z": -64,
+        "scale": 1,
+        "name": "概率分布应用记录",
+        "recipe": {
+          "version": 1,
+          "artRevision": 2,
+          "seed": 483442468,
+          "archetype": "terrace",
+          "style": "jade",
+          "components": {
+            "window": 0,
+            "roof": 0,
+            "equipment": 0
+          }
+        },
+        "regionId": "region:350a7e4b-64a5-4e2a-a8cf-84ff2baf614f:0:0",
+        "cityId": "city:350a7e4b-64a5-4e2a-a8cf-84ff2baf614f:0:0",
+        "districtId": "district:350a7e4b-64a5-4e2a-a8cf-84ff2baf614f:0:0",
+        "noteId": "35519894-5271-4406-99cf-f2467a3c5fa0",
+        "noteIds": [
+          "35519894-5271-4406-99cf-f2467a3c5fa0",
+          "69052c79-9482-49af-bc2a-12186a5423e1"
+        ],
+        "sourceMissing": false,
+        "evidenceTaskIds": [],
+        "status": "pending",
+        "stage": 0
+      },
+      "originalNoteId": "69052c79-9482-49af-bc2a-12186a5423e1"
+    },
+    {
+      "step": "explicit_synthetic_imported_historical_verification",
+      "elapsed_ms": 9741.13,
+      "task": {
+        "id": "81d4bab6-a3de-4d41-a44d-60b832ab181d",
+        "core": false,
+        "body_id": "84600048-f0d3-5d18-b7e6-55234bbab149",
+        "source": "学习日志",
+        "evidence": "B3 QA synthetic historical proof fixture; not a real graded result",
+        "scope": "矩阵乘法共享唯一原文",
+        "difficulty": "普通知识学习",
+        "output": "B3 QA 合成核验历史",
+        "criteria": [
+          {
+            "dimension": "理解",
+            "standard": "能独立说明测试材料的机制"
+          }
+        ]
+      },
+      "verification": {
+        "revision": 1,
+        "count": 0,
+        "current": null,
+        "history": [
+          {
+            "index": 0,
+            "question": "说明此合成材料标注的机制。",
+            "answer": "B3 QA synthetic historic answer",
+            "mode": "独立",
+            "score": 4,
+            "reason": "B3 QA synthetic fixture only, no model called",
+            "confidence": "high",
+            "critical_error": false,
+            "sufficient": true,
+            "passed": true,
+            "at": "2026-12-01T00:00:00+00:00"
+          }
+        ]
+      },
+      "modelCalled": false,
+      "liveGradingClaim": false
+    },
+    {
+      "step": "explicit_synthetic_imported_historical_verification",
+      "elapsed_ms": 9776.09,
+      "task": {
+        "id": "1169d1c9-e0f0-4b61-a640-b86d6c948084",
+        "core": false,
+        "body_id": "3f5aed79-8a8d-5dde-8da6-806b019638e3",
+        "source": "学习日志",
+        "evidence": "B3 QA synthetic historical proof fixture; not a real graded result",
+        "scope": "线性映射应用记录",
+        "difficulty": "普通知识学习",
+        "output": "B3 QA 合成核验历史",
+        "criteria": [
+          {
+            "dimension": "理解",
+            "standard": "能独立说明测试材料的机制"
+          }
+        ]
+      },
+      "verification": {
+        "revision": 1,
+        "count": 0,
+        "current": null,
+        "history": [
+          {
+            "index": 0,
+            "question": "说明此合成材料标注的机制。",
+            "answer": "B3 QA synthetic historic answer",
+            "mode": "独立",
+            "score": 4,
+            "reason": "B3 QA synthetic fixture only, no model called",
+            "confidence": "high",
+            "critical_error": false,
+            "sufficient": true,
+            "passed": true,
+            "at": "2026-12-01T00:00:00+00:00"
+          }
+        ]
+      },
+      "modelCalled": false,
+      "liveGradingClaim": false
+    },
+    {
+      "step": "explicit_synthetic_imported_historical_verification",
+      "elapsed_ms": 9832.69,
+      "task": {
+        "id": "0a7ca0e3-89bf-4e4c-8114-e826b7ca6845",
+        "core": false,
+        "body_id": "2406551b-cb9c-5106-a0c0-92094b45ed1e",
+        "source": "学习日志",
+        "evidence": "B3 QA synthetic historical proof fixture; not a real graded result",
+        "scope": "概率分布应用记录",
+        "difficulty": "普通知识学习",
+        "output": "B3 QA 合成核验历史",
+        "criteria": [
+          {
+            "dimension": "理解",
+            "standard": "能独立说明测试材料的机制"
+          }
+        ]
+      },
+      "verification": {
+        "revision": 1,
+        "count": 0,
+        "current": null,
+        "history": [
+          {
+            "index": 0,
+            "question": "说明此合成材料标注的机制。",
+            "answer": "B3 QA synthetic historic answer",
+            "mode": "独立",
+            "score": 4,
+            "reason": "B3 QA synthetic fixture only, no model called",
+            "confidence": "high",
+            "critical_error": false,
+            "sufficient": true,
+            "passed": true,
+            "at": "2026-12-01T00:00:00+00:00"
+          }
+        ]
+      },
+      "modelCalled": false,
+      "liveGradingClaim": false
+    },
+    {
+      "step": "actual_goal_and_plan_created",
+      "elapsed_ms": 10084.41,
+      "goal": {
+        "id": "4755441b-07ee-435d-88d5-08534a181f53",
+        "stages": [
+          {
+            "node": "2406551b-cb9c-5106-a0c0-92094b45ed1e",
+            "done": false,
+            "skipped": ""
+          },
+          {
+            "node": "84600048-f0d3-5d18-b7e6-55234bbab149",
+            "done": false,
+            "skipped": ""
+          },
+          {
+            "node": "3f5aed79-8a8d-5dde-8da6-806b019638e3",
+            "done": false,
+            "skipped": ""
+          }
+        ],
+        "types": [
+          "考试",
+          "知识"
+        ],
+        "scope": "B4 实际合成备考路线",
+        "deadline": "2027-01-01",
+        "budget": "20分钟",
+        "outcome": "按实际批准的三知识目标复习（QA synthetic only）"
+      },
+      "plannedTask": {
+        "title": "B4 跨域备考合成任务",
+        "goal": "4755441b-07ee-435d-88d5-08534a181f53",
+        "shared": [],
+        "day": "2026-12-25",
+        "minutes": 20,
+        "done": false
+      },
+      "navigationRoute": {
+        "id": "4755441b-07ee-435d-88d5-08534a181f53",
+        "scope": "B4 实际合成备考路线",
+        "deadline": "2027-01-01",
+        "scheduled": true,
+        "steps": [
+          {
+            "number": 1,
+            "nodeId": "2406551b-cb9c-5106-a0c0-92094b45ed1e",
+            "knowledgeId": "2406551b-cb9c-5106-a0c0-92094b45ed1e",
+            "plotId": "plot:2406551b-cb9c-5106-a0c0-92094b45ed1e",
+            "planetId": "350a7e4b-64a5-4e2a-a8cf-84ff2baf614f",
+            "name": "概率分布应用记录",
+            "done": false,
+            "skipped": "",
+            "missing": false
+          },
+          {
+            "number": 2,
+            "nodeId": "84600048-f0d3-5d18-b7e6-55234bbab149",
+            "knowledgeId": "84600048-f0d3-5d18-b7e6-55234bbab149",
+            "plotId": "plot:84600048-f0d3-5d18-b7e6-55234bbab149",
+            "planetId": "cb734c47-f20d-451c-afb0-dbf668da9ac9",
+            "name": "矩阵乘法共享唯一原文",
+            "done": false,
+            "skipped": "",
+            "missing": false
+          },
+          {
+            "number": 3,
+            "nodeId": "3f5aed79-8a8d-5dde-8da6-806b019638e3",
+            "knowledgeId": "3f5aed79-8a8d-5dde-8da6-806b019638e3",
+            "plotId": "plot:3f5aed79-8a8d-5dde-8da6-806b019638e3",
+            "planetId": "ab8a902b-c753-4133-a017-88c1f5cac0d9",
+            "name": "线性映射应用记录",
+            "done": false,
+            "skipped": "",
+            "missing": false
+          }
+        ]
+      }
+    },
+    {
+      "step": "actual_noncontiguous_plan_created",
+      "elapsed_ms": 10164.43,
+      "goal": {
+        "id": "7878c155-ed9d-4a04-b91c-d0f268925525",
+        "stages": [
+          {
+            "node": "84600048-f0d3-5d18-b7e6-55234bbab149",
+            "done": true,
+            "skipped": ""
+          },
+          {
+            "node": "3f5aed79-8a8d-5dde-8da6-806b019638e3",
+            "done": false,
+            "skipped": ""
+          },
+          {
+            "node": "2406551b-cb9c-5106-a0c0-92094b45ed1e",
+            "done": false,
+            "skipped": "3f5aed79-8a8d-5dde-8da6-806b019638e3"
+          },
+          {
+            "node": "cb734c47-f20d-451c-afb0-dbf668da9ac9",
+            "done": true,
+            "skipped": ""
+          },
+          {
+            "node": "ab8a902b-c753-4133-a017-88c1f5cac0d9",
+            "done": false,
+            "skipped": ""
+          },
+          {
+            "node": "350a7e4b-64a5-4e2a-a8cf-84ff2baf614f",
+            "done": false,
+            "skipped": ""
+          }
+        ],
+        "types": [
+          "考试"
+        ],
+        "scope": "B4 合成备考先修跳过路线",
+        "deadline": "2027-01-01",
+        "budget": "20分钟",
+        "outcome": "QA synthetic prerequisite-order evidence"
+      },
+      "route": {
+        "id": "7878c155-ed9d-4a04-b91c-d0f268925525",
+        "scope": "B4 合成备考先修跳过路线",
+        "deadline": "2027-01-01",
+        "scheduled": true,
+        "steps": [
+          {
+            "number": 3,
+            "nodeId": "2406551b-cb9c-5106-a0c0-92094b45ed1e",
+            "knowledgeId": "2406551b-cb9c-5106-a0c0-92094b45ed1e",
+            "plotId": "plot:2406551b-cb9c-5106-a0c0-92094b45ed1e",
+            "planetId": "350a7e4b-64a5-4e2a-a8cf-84ff2baf614f",
+            "name": "概率分布应用记录",
+            "done": false,
+            "skipped": "3f5aed79-8a8d-5dde-8da6-806b019638e3",
+            "missing": false
+          },
+          {
+            "number": 5,
+            "nodeId": "ab8a902b-c753-4133-a017-88c1f5cac0d9",
+            "knowledgeId": null,
+            "plotId": null,
+            "planetId": "ab8a902b-c753-4133-a017-88c1f5cac0d9",
+            "name": "线性代数行星",
+            "done": false,
+            "skipped": "",
+            "missing": false
+          },
+          {
+            "number": 6,
+            "nodeId": "350a7e4b-64a5-4e2a-a8cf-84ff2baf614f",
+            "knowledgeId": null,
+            "plotId": null,
+            "planetId": "350a7e4b-64a5-4e2a-a8cf-84ff2baf614f",
+            "name": "概率论行星",
+            "done": false,
+            "skipped": "",
+            "missing": false
+          }
+        ]
+      },
+      "scheduledTask": {
+        "title": "B4 非连续编号合成任务",
+        "goal": "7878c155-ed9d-4a04-b91c-d0f268925525",
+        "shared": [],
+        "day": "2026-12-25",
+        "minutes": 20,
+        "done": false
+      }
+    },
+    {
+      "step": "actual_three_galaxies_and_single_shared_note",
+      "elapsed_ms": 10164.5,
+      "workspaceId": "bbbe2175-1392-466b-a556-ffabd290cddf",
+      "noteId": "69052c79-9482-49af-bc2a-12186a5423e1",
+      "plotIds": [
+        "plot:84600048-f0d3-5d18-b7e6-55234bbab149",
+        "plot:3f5aed79-8a8d-5dde-8da6-806b019638e3",
+        "plot:2406551b-cb9c-5106-a0c0-92094b45ed1e"
+      ],
+      "reference": {
+        "noteId": "69052c79-9482-49af-bc2a-12186a5423e1",
+        "name": "矩阵乘法共享唯一原文",
+        "missing": false,
+        "ownerKnowledgeId": "84600048-f0d3-5d18-b7e6-55234bbab149",
+        "plotIds": [
+          "plot:84600048-f0d3-5d18-b7e6-55234bbab149",
+          "plot:3f5aed79-8a8d-5dde-8da6-806b019638e3",
+          "plot:2406551b-cb9c-5106-a0c0-92094b45ed1e"
+        ]
+      },
+      "formalEdge": {
+        "id": "ca4e93d4-32f1-4134-984c-6b818404c732",
+        "node": "84600048-f0d3-5d18-b7e6-55234bbab149",
+        "target": "3f5aed79-8a8d-5dde-8da6-806b019638e3",
+        "kind": "依赖",
+        "sourceNoteId": "69052c79-9482-49af-bc2a-12186a5423e1",
+        "targetNoteId": "a2828176-b1be-4276-b91d-9a7f5e9ec3a9"
+      }
+    },
+    {
+      "step": "read_only_storage_verified",
+      "elapsed_ms": 11307.49,
+      "tag": "JR102 existing unsaved draft reference return",
+      "workspaceDigest": "39d1b16dcef58d692a11480b22d09b27ed55ca2c9fee4fa5b76d9fa3d118e5a9",
+      "mutatingRequests": 0
+    },
+    {
+      "step": "existing_draft_reference_exact_return",
+      "elapsed_ms": 11307.55,
+      "originalNoteId": "69052c79-9482-49af-bc2a-12186a5423e1",
+      "referenceId": "a2828176-b1be-4276-b91d-9a7f5e9ec3a9",
+      "draftSha256": "645dc3ffce9a61118cf162039a90e042c9ef8084358873b17cf5c5231a86cc14",
+      "caret": 1393,
+      "scroll": 852
+    },
+    {
+      "step": "actual_aggregate_formal_route",
+      "elapsed_ms": 12364.75,
+      "scope": "universe",
+      "aggregateId": "ca4e93d4-32f1-4134-984c-6b818404c732",
+      "underlyingEdge": "ca4e93d4-32f1-4134-984c-6b818404c732",
+      "nativeDrawn": [
+        "ca4e93d4-32f1-4134-984c-6b818404c732"
+      ],
+      "hideAndRestoreSameCamera": true,
+      "sourceTargetLabel": "B4 机器学习 → B4 数学 · 1 条正式关系"
+    },
+    {
+      "step": "actual_aggregate_formal_route",
+      "elapsed_ms": 12888.56,
+      "scope": "galaxy",
+      "aggregateId": "ca4e93d4-32f1-4134-984c-6b818404c732",
+      "underlyingEdge": "ca4e93d4-32f1-4134-984c-6b818404c732",
+      "nativeDrawn": [
+        "ca4e93d4-32f1-4134-984c-6b818404c732"
+      ],
+      "hideAndRestoreSameCamera": true,
+      "sourceTargetLabel": "机器学习行星 → 通往 B4 数学 · 1 条正式关系"
+    },
+    {
+      "step": "read_only_storage_verified",
+      "elapsed_ms": 13011.04,
+      "tag": "formal aggregate universe/galaxy toggle",
+      "workspaceDigest": "39d1b16dcef58d692a11480b22d09b27ed55ca2c9fee4fa5b76d9fa3d118e5a9",
+      "mutatingRequests": 0
+    },
+    {
+      "step": "actual_personal_orbit",
+      "elapsed_ms": 14235.89,
+      "planet": "cb734c47-f20d-451c-afb0-dbf668da9ac9",
+      "camera": {
+        "position": [
+          4.846785479032571e-06,
+          31.874754901002525,
+          3.1504105613711694e-05
+        ],
+        "target": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "step": "actual_canvas_geometry_pick",
+      "elapsed_ms": 15071.35,
+      "tag": "b4-source",
+      "hit": {
+        "knowledgeId": "84600048-f0d3-5d18-b7e6-55234bbab149",
+        "buildingId": "building:84600048-f0d3-5d18-b7e6-55234bbab149",
+        "plotId": "plot:84600048-f0d3-5d18-b7e6-55234bbab149",
+        "regionId": "region:cb734c47-f20d-451c-afb0-dbf668da9ac9:0:0",
+        "cityId": "city:cb734c47-f20d-451c-afb0-dbf668da9ac9:0:0",
+        "districtId": "district:cb734c47-f20d-451c-afb0-dbf668da9ac9:0:0",
+        "state": "building",
+        "normal": [
+          -0.0016666650171472661,
+          0.9999970308656668,
+          -0.0017777760182904171
+        ],
+        "position": [
+          -60.0350185580329,
+          36020.93983394231,
+          -64.03735312856843
+        ],
+        "distance": 59.27432984486984,
+        "point": [
+          -60.49484129313505,
+          36021.39319655235,
+          -64.52805825399078
+        ],
+        "mesh": "merged:box:darktile",
+        "instanceId": 0,
+        "geometryWorldScale": [
+          1,
+          1,
+          1
+        ],
+        "geometryPalette": [
+          "396e75",
+          "3d5153",
+          "9e7960",
+          "af875d",
+          "bb9b75"
+        ],
+        "visualStyle": "jade"
+      },
+      "screenPoint": {
+        "plotId": "plot:84600048-f0d3-5d18-b7e6-55234bbab149",
+        "knowledgeId": "84600048-f0d3-5d18-b7e6-55234bbab149",
+        "state": "building",
+        "x": 681.9999999999985,
+        "y": 234.93729036200477
+      },
+      "attempts": [
+        {
+          "x": 682.9999999999985,
+          "y": 362.6247903620048
+        }
+      ],
+      "actualPose": {
+        "planetId": "cb734c47-f20d-451c-afb0-dbf668da9ac9",
+        "frame": 6,
+        "position": [
+          -31.335955407148614,
+          36062.5625939874,
+          -33.41075973240612
+        ],
+        "quaternion": [
+          -0.34697614217241435,
+          0.34108357539608714,
+          0.1371646216268058,
+          0.8628182994884528
+        ],
+        "forward": [
+          -0.49340059850417073,
+          -0.6923239290291772,
+          -0.5265391027163405
+        ],
+        "up": [
+          -0.4733920174626515,
+          0.7215868466742474,
+          -0.5051855307798876
+        ],
+        "target": [
+          -43.6890654177194,
+          36045.22910536948,
+          -46.593547674782734
+        ],
+        "normal": [
+          -0.000868932429497433,
+          0.9999991933084035,
+          -0.0009264658520356365
+        ],
+        "heading": [
+          -0.6837714514061451,
+          -0.0012701898373658517,
+          -0.7296951341894168
+        ],
+        "pitch": -0.7634344888510196,
+        "elapsed": 0,
+        "travelMeters": 0,
+        "altitude": 62.59168537705409,
+        "terrainHeight": 26.591685377061623,
+        "analyticTerrainHeight": 26.591685377061623,
+        "clearance": 35.99999999999247,
+        "radius": 36000,
+        "cloudAltitudeBand": [
+          430,
+          1000
+        ],
+        "insideCloudBand": false,
+        "insideCloud": false,
+        "cloudDensity": 0,
+        "cloudInsideCount": 0,
+        "cloudInstanceIds": [],
+        "meshGroundHeight": 26.561193111854664,
+        "meshClearance": 36.03049226519943,
+        "worldGenerationId": "sphere-a8-v2r:cb734c47-f20d-451c-afb0-dbf668da9ac9",
+        "speed": 0,
+        "drawCalls": 16,
+        "triangles": 164036,
+        "terrainDraws": 1,
+        "cloudDraws": 1,
+        "renderedAssetIds": [
+          "A8-nested-sphere-terrain-v2r-adapted",
+          "G0-art-revision-1-2",
+          "A8-cloud-banks-v2r-adapted"
+        ],
+        "selectedPlotId": "plot:84600048-f0d3-5d18-b7e6-55234bbab149",
+        "relatedPlotIds": [],
+        "renderedPlotIds": [
+          "plot:84600048-f0d3-5d18-b7e6-55234bbab149"
+        ],
+        "landscapeDraws": 7,
+        "drawnRelationIds": [
+          "ca4e93d4-32f1-4134-984c-6b818404c732"
+        ],
+        "relationshipDraws": 1,
+        "landscapeRevision": "1871bf94e4ee2936f3f79037da6cf3f230d04837bb25a266bf7931208eb6095d",
+        "navigationLayers": {
+          "relations": true,
+          "jump": false,
+          "learning": false
+        },
+        "drawnNavigation": {
+          "relations": [
+            "ca4e93d4-32f1-4134-984c-6b818404c732"
+          ],
+          "jump": [],
+          "learning": []
+        },
+        "learningRouteId": "",
+        "activeView": "surface",
+        "drawingBuffer": [
+          1366,
+          468
+        ],
+        "paused": false,
+        "input": {
+          "forward": 0,
+          "strafe": 0,
+          "lift": 0,
+          "yaw": 0,
+          "pitch": 0
+        }
+      }
+    },
+    {
+      "step": "shared_note_from_actual_building",
+      "elapsed_ms": 15772.39,
+      "entryPlotId": "plot:84600048-f0d3-5d18-b7e6-55234bbab149",
+      "entryKnowledgeId": "84600048-f0d3-5d18-b7e6-55234bbab149",
+      "actualNoteId": "69052c79-9482-49af-bc2a-12186a5423e1",
+      "source": "B3 合成测试材料（不是用户学习记录）",
+      "version": "c7f767926dc1bd2cdab99bd0172cd5d91796c1fa5bc3df869a129d2e6b959b39",
+      "rawBodySha256": "8fdf3e2348569e14ce49533df1c977cb7791c29de4af452c730a2e1f82ca8801",
+      "restoredCamera": true
+    },
+    {
+      "step": "three_independent_native_route_layers",
+      "elapsed_ms": 16048.52,
+      "actualPose": {
+        "planetId": "cb734c47-f20d-451c-afb0-dbf668da9ac9",
+        "frame": 11,
+        "position": [
+          -31.335955407148614,
+          36062.5625939874,
+          -33.41075973240612
+        ],
+        "quaternion": [
+          -0.34697614217241435,
+          0.34108357539608714,
+          0.1371646216268058,
+          0.8628182994884528
+        ],
+        "forward": [
+          -0.49340059850417073,
+          -0.6923239290291772,
+          -0.5265391027163405
+        ],
+        "up": [
+          -0.4733920174626515,
+          0.7215868466742474,
+          -0.5051855307798876
+        ],
+        "target": [
+          -43.6890654177194,
+          36045.22910536948,
+          -46.593547674782734
+        ],
+        "normal": [
+          -0.000868932429497433,
+          0.9999991933084035,
+          -0.0009264658520356365
+        ],
+        "heading": [
+          -0.6837714514061451,
+          -0.0012701898373658517,
+          -0.7296951341894168
+        ],
+        "pitch": -0.7634344888510196,
+        "elapsed": 0,
+        "travelMeters": 0,
+        "altitude": 62.59168537705409,
+        "terrainHeight": 26.591685377061623,
+        "analyticTerrainHeight": 26.591685377061623,
+        "clearance": 35.99999999999247,
+        "radius": 36000,
+        "cloudAltitudeBand": [
+          430,
+          1000
+        ],
+        "insideCloudBand": false,
+        "insideCloud": false,
+        "cloudDensity": 0,
+        "cloudInsideCount": 0,
+        "cloudInstanceIds": [],
+        "meshGroundHeight": 26.561193111854664,
+        "meshClearance": 36.03049226519943,
+        "worldGenerationId": "sphere-a8-v2r:cb734c47-f20d-451c-afb0-dbf668da9ac9",
+        "speed": 0,
+        "drawCalls": 27,
+        "triangles": 164096,
+        "terrainDraws": 1,
+        "cloudDraws": 1,
+        "renderedAssetIds": [
+          "A8-nested-sphere-terrain-v2r-adapted",
+          "G0-art-revision-1-2",
+          "A8-cloud-banks-v2r-adapted"
+        ],
+        "selectedPlotId": "plot:84600048-f0d3-5d18-b7e6-55234bbab149",
+        "relatedPlotIds": [],
+        "renderedPlotIds": [
+          "plot:84600048-f0d3-5d18-b7e6-55234bbab149"
+        ],
+        "landscapeDraws": 7,
+        "drawnRelationIds": [
+          "ca4e93d4-32f1-4134-984c-6b818404c732"
+        ],
+        "relationshipDraws": 1,
+        "landscapeRevision": "1871bf94e4ee2936f3f79037da6cf3f230d04837bb25a266bf7931208eb6095d",
+        "navigationLayers": {
+          "relations": true,
+          "jump": true,
+          "learning": true
+        },
+        "drawnNavigation": {
+          "relations": [
+            "ca4e93d4-32f1-4134-984c-6b818404c732"
+          ],
+          "jump": [
+            "jump:84600048-f0d3-5d18-b7e6-55234bbab149→plot:2406551b-cb9c-5106-a0c0-92094b45ed1e"
+          ],
+          "learning": [
+            "learning:1:2406551b-cb9c-5106-a0c0-92094b45ed1e",
+            "learning:2:84600048-f0d3-5d18-b7e6-55234bbab149"
+          ]
+        },
+        "learningRouteId": "4755441b-07ee-435d-88d5-08534a181f53",
+        "activeView": "surface",
+        "drawingBuffer": [
+          1366,
+          468
+        ],
+        "paused": false,
+        "input": {
+          "forward": 0,
+          "strafe": 0,
+          "lift": 0,
+          "yaw": 0,
+          "pitch": 0
+        }
+      },
+      "serviceOrder": [
+        {
+          "number": 1,
+          "nodeId": "2406551b-cb9c-5106-a0c0-92094b45ed1e",
+          "knowledgeId": "2406551b-cb9c-5106-a0c0-92094b45ed1e",
+          "plotId": "plot:2406551b-cb9c-5106-a0c0-92094b45ed1e",
+          "planetId": "350a7e4b-64a5-4e2a-a8cf-84ff2baf614f",
+          "name": "概率分布应用记录",
+          "done": false,
+          "skipped": "",
+          "missing": false
+        },
+        {
+          "number": 2,
+          "nodeId": "84600048-f0d3-5d18-b7e6-55234bbab149",
+          "knowledgeId": "84600048-f0d3-5d18-b7e6-55234bbab149",
+          "plotId": "plot:84600048-f0d3-5d18-b7e6-55234bbab149",
+          "planetId": "cb734c47-f20d-451c-afb0-dbf668da9ac9",
+          "name": "矩阵乘法共享唯一原文",
+          "done": false,
+          "skipped": "",
+          "missing": false
+        },
+        {
+          "number": 3,
+          "nodeId": "3f5aed79-8a8d-5dde-8da6-806b019638e3",
+          "knowledgeId": "3f5aed79-8a8d-5dde-8da6-806b019638e3",
+          "plotId": "plot:3f5aed79-8a8d-5dde-8da6-806b019638e3",
+          "planetId": "ab8a902b-c753-4133-a017-88c1f5cac0d9",
+          "name": "线性映射应用记录",
+          "done": false,
+          "skipped": "",
+          "missing": false
+        }
+      ]
+    },
+    {
+      "step": "independent_layers_toggle_no_pose_or_semantics_change",
+      "elapsed_ms": 16336.73,
+      "relations": [
+        "ca4e93d4-32f1-4134-984c-6b818404c732"
+      ],
+      "temporary": [
+        "jump:84600048-f0d3-5d18-b7e6-55234bbab149→plot:2406551b-cb9c-5106-a0c0-92094b45ed1e"
+      ],
+      "learning": [
+        "learning:1:2406551b-cb9c-5106-a0c0-92094b45ed1e",
+        "learning:2:84600048-f0d3-5d18-b7e6-55234bbab149"
+      ]
+    },
+    {
+      "step": "source_real_camera_and_filters",
+      "elapsed_ms": 16407.93,
+      "snapshot": {
+        "eye": {
+          "position": [
+            -31.335955407148614,
+            36062.5625939874,
+            -33.41075973240612
+          ],
+          "quaternion": [
+            -0.34697614217241435,
+            0.34108357539608714,
+            0.1371646216268058,
+            0.8628182994884528
+          ],
+          "forward": [
+            -0.49340059850417073,
+            -0.6923239290291772,
+            -0.5265391027163405
+          ],
+          "up": [
+            -0.4733920174626515,
+            0.7215868466742474,
+            -0.5051855307798876
+          ],
+          "target": [
+            -43.6890654177194,
+            36045.22910536948,
+            -46.593547674782734
+          ],
+          "normal": [
+            -0.000868932429497433,
+            0.9999991933084035,
+            -0.0009264658520356365
+          ],
+          "heading": [
+            -0.6837714514061451,
+            -0.0012701898373658517,
+            -0.7296951341894168
+          ],
+          "pitch": -0.7634344888510196,
+          "selectedPlotId": "plot:84600048-f0d3-5d18-b7e6-55234bbab149"
+        },
+        "world": "sphere-a8-v2r:cb734c47-f20d-451c-afb0-dbf668da9ac9",
+        "plot": "plot:84600048-f0d3-5d18-b7e6-55234bbab149",
+        "filters": {
+          "地区": "region:cb734c47-f20d-451c-afb0-dbf668da9ac9:0:0",
+          "城市": "city:cb734c47-f20d-451c-afb0-dbf668da9ac9:0:0",
+          "街区": "district:cb734c47-f20d-451c-afb0-dbf668da9ac9:0:0",
+          "搜索地块": "矩阵乘法",
+          "搜索自由目的地": "概率",
+          "自由目的地": "plot:2406551b-cb9c-5106-a0c0-92094b45ed1e",
+          "学习计划": "4755441b-07ee-435d-88d5-08534a181f53"
+        },
+        "layers": {
+          "relations": true,
+          "jump": true,
+          "learning": true
+        },
+        "view": "surface",
+        "route": "4755441b-07ee-435d-88d5-08534a181f53",
+        "navigation": {
+          "relations": [
+            "ca4e93d4-32f1-4134-984c-6b818404c732"
+          ],
+          "jump": [
+            "jump:84600048-f0d3-5d18-b7e6-55234bbab149→plot:2406551b-cb9c-5106-a0c0-92094b45ed1e"
+          ],
+          "learning": [
+            "learning:1:2406551b-cb9c-5106-a0c0-92094b45ed1e",
+            "learning:2:84600048-f0d3-5d18-b7e6-55234bbab149"
+          ]
+        },
+        "pose": {
+          "planetId": "cb734c47-f20d-451c-afb0-dbf668da9ac9",
+          "frame": 15,
+          "position": [
+            -31.335955407148614,
+            36062.5625939874,
+            -33.41075973240612
+          ],
+          "quaternion": [
+            -0.34697614217241435,
+            0.34108357539608714,
+            0.1371646216268058,
+            0.8628182994884528
+          ],
+          "forward": [
+            -0.49340059850417073,
+            -0.6923239290291772,
+            -0.5265391027163405
+          ],
+          "up": [
+            -0.4733920174626515,
+            0.7215868466742474,
+            -0.5051855307798876
+          ],
+          "target": [
+            -43.6890654177194,
+            36045.22910536948,
+            -46.593547674782734
+          ],
+          "normal": [
+            -0.000868932429497433,
+            0.9999991933084035,
+            -0.0009264658520356365
+          ],
+          "heading": [
+            -0.6837714514061451,
+            -0.0012701898373658517,
+            -0.7296951341894168
+          ],
+          "pitch": -0.7634344888510196,
+          "elapsed": 0,
+          "travelMeters": 0,
+          "altitude": 62.59168537705409,
+          "terrainHeight": 26.591685377061623,
+          "analyticTerrainHeight": 26.591685377061623,
+          "clearance": 35.99999999999247,
+          "radius": 36000,
+          "cloudAltitudeBand": [
+            430,
+            1000
+          ],
+          "insideCloudBand": false,
+          "insideCloud": false,
+          "cloudDensity": 0,
+          "cloudInsideCount": 0,
+          "cloudInstanceIds": [],
+          "meshGroundHeight": 26.561193111854664,
+          "meshClearance": 36.03049226519943,
+          "worldGenerationId": "sphere-a8-v2r:cb734c47-f20d-451c-afb0-dbf668da9ac9",
+          "speed": 0,
+          "drawCalls": 27,
+          "triangles": 164096,
+          "terrainDraws": 1,
+          "cloudDraws": 1,
+          "renderedAssetIds": [
+            "A8-nested-sphere-terrain-v2r-adapted",
+            "G0-art-revision-1-2",
+            "A8-cloud-banks-v2r-adapted"
+          ],
+          "selectedPlotId": "plot:84600048-f0d3-5d18-b7e6-55234bbab149",
+          "relatedPlotIds": [],
+          "renderedPlotIds": [
+            "plot:84600048-f0d3-5d18-b7e6-55234bbab149"
+          ],
+          "landscapeDraws": 7,
+          "drawnRelationIds": [
+            "ca4e93d4-32f1-4134-984c-6b818404c732"
+          ],
+          "relationshipDraws": 1,
+          "landscapeRevision": "1871bf94e4ee2936f3f79037da6cf3f230d04837bb25a266bf7931208eb6095d",
+          "navigationLayers": {
+            "relations": true,
+            "jump": true,
+            "learning": true
+          },
+          "drawnNavigation": {
+            "relations": [
+              "ca4e93d4-32f1-4134-984c-6b818404c732"
+            ],
+            "jump": [
+              "jump:84600048-f0d3-5d18-b7e6-55234bbab149→plot:2406551b-cb9c-5106-a0c0-92094b45ed1e"
+            ],
+            "learning": [
+              "learning:1:2406551b-cb9c-5106-a0c0-92094b45ed1e",
+              "learning:2:84600048-f0d3-5d18-b7e6-55234bbab149"
+            ]
+          },
+          "learningRouteId": "4755441b-07ee-435d-88d5-08534a181f53",
+          "activeView": "surface",
+          "drawingBuffer": [
+            1366,
+            468
+          ],
+          "paused": false,
+          "input": {
+            "forward": 0,
+            "strafe": 0,
+            "lift": 0,
+            "yaw": 0,
+            "pitch": 0
+          }
+        },
+        "scrollY": 1266,
+        "plotListScroll": 0
+      }
+    },
+    {
+      "step": "actual_trusted_route_click_origin",
+      "elapsed_ms": 16441.68,
+      "tag": "formal-A-to-B",
+      "preLocatorScroll": 1266,
+      "actualClickScroll": 1266,
+      "actualPlotListScroll": 0,
+      "input": {
+        "at": 3513,
+        "trusted": true,
+        "label": "沿正式关系前往 · 线性映射应用记录",
+        "kind": "relation",
+        "routeId": "ca4e93d4-32f1-4134-984c-6b818404c732",
+        "targetPlot": "plot:3f5aed79-8a8d-5dde-8da6-806b019638e3",
+        "scrollY": 1266,
+        "plotListScroll": 0
+      }
+    },
+    {
+      "step": "actual_native_cross_world_route",
+      "elapsed_ms": 18504.96,
+      "tag": "formal-A-to-B",
+      "kind": "relation",
+      "sourcePlanet": "cb734c47-f20d-451c-afb0-dbf668da9ac9",
+      "destinationPlanet": "ab8a902b-c753-4133-a017-88c1f5cac0d9",
+      "sourcePlot": "plot:84600048-f0d3-5d18-b7e6-55234bbab149",
+      "destinationPlot": "plot:3f5aed79-8a8d-5dde-8da6-806b019638e3",
+      "actualRouteId": "ca4e93d4-32f1-4134-984c-6b818404c732",
+      "samples": 295,
+      "nativeLayer": "relations",
+      "begin": {
+        "runtime": 1,
+        "at": 3585.2000000001863,
+        "kind": "relation",
+        "routeId": "ca4e93d4-32f1-4134-984c-6b818404c732",
+        "origin": "cb734c47-f20d-451c-afb0-dbf668da9ac9",
+        "destination": "ab8a902b-c753-4133-a017-88c1f5cac0d9",
+        "source": [
+          -2.14661367353569,
+          6.424818459129522,
+          -2.777777313675361
+        ],
+        "target": [
+          -9.726414810065634,
+          -1.7485804209369475,
+          -0.5150017817975803
+        ],
+        "progress": 0,
+        "position": [
+          -2.14661367353569,
+          6.808818459129522,
+          -2.777777313675361
+        ],
+        "camera": [
+          -2.2591249923747374,
+          12.989950718889542,
+          15.735094115084284
+        ],
+        "drawn": {
+          "relations": [
+            "ca4e93d4-32f1-4134-984c-6b818404c732"
+          ],
+          "jump": [],
+          "learning": []
+        },
+        "nativeDraws": 383,
+        "buffer": [
+          1366,
+          368
+        ]
+      },
+      "end": {
+        "runtime": 1,
+        "at": 5362.200000000186,
+        "kind": "relation",
+        "routeId": "ca4e93d4-32f1-4134-984c-6b818404c732",
+        "origin": "cb734c47-f20d-451c-afb0-dbf668da9ac9",
+        "destination": "ab8a902b-c753-4133-a017-88c1f5cac0d9",
+        "source": [
+          -2.14661367353569,
+          6.424818459129522,
+          -2.777777313675361
+        ],
+        "target": [
+          -9.726414810065634,
+          -1.7485804209369475,
+          -0.5150017817975803
+        ],
+        "progress": 1,
+        "position": [
+          -9.726414810065634,
+          -1.3645804209369479,
+          -0.5150017817975803
+        ],
+        "camera": [
+          -3.9266812424113255,
+          11.19180296527492,
+          16.232904732097396
+        ],
+        "drawn": {
+          "relations": [
+            "ca4e93d4-32f1-4134-984c-6b818404c732"
+          ],
+          "jump": [],
+          "learning": []
+        },
+        "nativeDraws": 3029,
+        "buffer": [
+          1366,
+          368
+        ]
+      },
+      "skipped": false
+    },
+    {
+      "step": "actual_arrived_world_and_plot",
+      "elapsed_ms": 18842.07,
+      "tag": "formal-A-to-B",
+      "planetId": "ab8a902b-c753-4133-a017-88c1f5cac0d9",
+      "selected": "plot:3f5aed79-8a8d-5dde-8da6-806b019638e3",
+      "world": "sphere-a8-v2r:ab8a902b-c753-4133-a017-88c1f5cac0d9",
+      "nativePlotDraw": true
+    },
+    {
+      "step": "shared_note_from_actual_building",
+      "elapsed_ms": 19507.58,
+      "entryPlotId": "plot:3f5aed79-8a8d-5dde-8da6-806b019638e3",
+      "entryKnowledgeId": "3f5aed79-8a8d-5dde-8da6-806b019638e3",
+      "actualNoteId": "69052c79-9482-49af-bc2a-12186a5423e1",
+      "source": "B3 合成测试材料（不是用户学习记录）",
+      "version": "c7f767926dc1bd2cdab99bd0172cd5d91796c1fa5bc3df869a129d2e6b959b39",
+      "rawBodySha256": "8fdf3e2348569e14ce49533df1c977cb7791c29de4af452c730a2e1f82ca8801",
+      "restoredCamera": true
+    },
+    {
+      "step": "actual_three_projections_same_focus",
+      "elapsed_ms": 21376.82,
+      "plotId": "plot:3f5aed79-8a8d-5dde-8da6-806b019638e3",
+      "views": [
+        "知识树",
+        "关系网络",
+        "列表"
+      ],
+      "restored": {
+        "cameraError": 0.0,
+        "worldId": "sphere-a8-v2r:ab8a902b-c753-4133-a017-88c1f5cac0d9",
+        "plotId": "plot:3f5aed79-8a8d-5dde-8da6-806b019638e3",
+        "filters": {
+          "地区": "",
+          "城市": "",
+          "街区": "",
+          "搜索地块": "",
+          "搜索自由目的地": "",
+          "自由目的地": "",
+          "学习计划": ""
+        },
+        "layers": {
+          "relations": true,
+          "jump": false,
+          "learning": false
+        },
+        "view": "surface"
+      }
+    },
+    {
+      "step": "actual_trusted_route_click_origin",
+      "elapsed_ms": 21493.09,
+      "tag": "free-B-to-C",
+      "preLocatorScroll": 1587,
+      "actualClickScroll": 1587,
+      "actualPlotListScroll": 0,
+      "input": {
+        "at": 8572,
+        "trusted": true,
+        "label": "自由前往",
+        "kind": "free",
+        "routeId": null,
+        "targetPlot": "plot:2406551b-cb9c-5106-a0c0-92094b45ed1e",
+        "scrollY": 1587,
+        "plotListScroll": 0
+      }
+    },
+    {
+      "step": "actual_native_cross_world_route",
+      "elapsed_ms": 23680.05,
+      "tag": "free-B-to-C",
+      "kind": "free",
+      "sourcePlanet": "ab8a902b-c753-4133-a017-88c1f5cac0d9",
+      "destinationPlanet": "350a7e4b-64a5-4e2a-a8cf-84ff2baf614f",
+      "sourcePlot": "plot:3f5aed79-8a8d-5dde-8da6-806b019638e3",
+      "destinationPlot": "plot:2406551b-cb9c-5106-a0c0-92094b45ed1e",
+      "actualRouteId": null,
+      "samples": 180,
+      "nativeLayer": "jump",
+      "begin": {
+        "runtime": 2,
+        "at": 8620.200000000186,
+        "kind": "free",
+        "routeId": "",
+        "origin": "ab8a902b-c753-4133-a017-88c1f5cac0d9",
+        "destination": "350a7e4b-64a5-4e2a-a8cf-84ff2baf614f",
+        "source": [
+          -9.726414810065634,
+          -1.7485804209369475,
+          -0.5150017817975803
+        ],
+        "target": [
+          6.170733993074537,
+          -6.141878710085815,
+          -2.6346363378370086
+        ],
+        "progress": 0,
+        "position": [
+          -9.726414810065634,
+          -1.3645804209369476,
+          -0.5150017817975803
+        ],
+        "camera": [
+          0.6306451929133492,
+          10.75689794345967,
+          24.432806953823807
+        ],
+        "drawn": {
+          "relations": [],
+          "jump": [
+            "jump:3f5aed79-8a8d-5dde-8da6-806b019638e3→2406551b-cb9c-5106-a0c0-92094b45ed1e"
+          ],
+          "learning": []
+        },
+        "nativeDraws": 3163,
+        "buffer": [
+          1366,
+          368
+        ]
+      },
+      "end": {
+        "runtime": 2,
+        "at": 10409.100000000559,
+        "kind": "free",
+        "routeId": "",
+        "origin": "ab8a902b-c753-4133-a017-88c1f5cac0d9",
+        "destination": "350a7e4b-64a5-4e2a-a8cf-84ff2baf614f",
+        "source": [
+          -9.726414810065634,
+          -1.7485804209369475,
+          -0.5150017817975803
+        ],
+        "target": [
+          6.170733993074537,
+          -6.141878710085815,
+          -2.6346363378370086
+        ],
+        "progress": 1,
+        "position": [
+          6.170733993074537,
+          -5.757878710085816,
+          -2.6346363378370086
+        ],
+        "camera": [
+          4.128017929604187,
+          9.79037231984692,
+          23.966487351495132
+        ],
+        "drawn": {
+          "relations": [],
+          "jump": [
+            "jump:3f5aed79-8a8d-5dde-8da6-806b019638e3→2406551b-cb9c-5106-a0c0-92094b45ed1e"
+          ],
+          "learning": []
+        },
+        "nativeDraws": 4595,
+        "buffer": [
+          1366,
+          368
+        ]
+      },
+      "skipped": false
+    },
+    {
+      "step": "actual_arrived_world_and_plot",
+      "elapsed_ms": 24170.44,
+      "tag": "free-B-to-C",
+      "planetId": "350a7e4b-64a5-4e2a-a8cf-84ff2baf614f",
+      "selected": "plot:2406551b-cb9c-5106-a0c0-92094b45ed1e",
+      "world": "sphere-a8-v2r:350a7e4b-64a5-4e2a-a8cf-84ff2baf614f",
+      "nativePlotDraw": true
+    },
+    {
+      "step": "shared_note_from_actual_building",
+      "elapsed_ms": 24846.98,
+      "entryPlotId": "plot:2406551b-cb9c-5106-a0c0-92094b45ed1e",
+      "entryKnowledgeId": "2406551b-cb9c-5106-a0c0-92094b45ed1e",
+      "actualNoteId": "69052c79-9482-49af-bc2a-12186a5423e1",
+      "source": "B3 合成测试材料（不是用户学习记录）",
+      "version": "c7f767926dc1bd2cdab99bd0172cd5d91796c1fa5bc3df869a129d2e6b959b39",
+      "rawBodySha256": "8fdf3e2348569e14ce49533df1c977cb7791c29de4af452c730a2e1f82ca8801",
+      "restoredCamera": true
+    },
+    {
+      "step": "real_cross_world_back_exact",
+      "elapsed_ms": 25474.03,
+      "tag": "free-C-back-B",
+      "restored": {
+        "cameraError": 0.0,
+        "worldId": "sphere-a8-v2r:ab8a902b-c753-4133-a017-88c1f5cac0d9",
+        "plotId": "plot:3f5aed79-8a8d-5dde-8da6-806b019638e3",
+        "filters": {
+          "地区": "",
+          "城市": "",
+          "街区": "",
+          "搜索地块": "",
+          "搜索自由目的地": "",
+          "自由目的地": "plot:2406551b-cb9c-5106-a0c0-92094b45ed1e",
+          "学习计划": ""
+        },
+        "layers": {
+          "relations": true,
+          "jump": true,
+          "learning": false
+        },
+        "view": "surface"
+      },
+      "originalScroll": 1587,
+      "restoredScroll": 1587
+    },
+    {
+      "step": "real_cross_world_back_exact",
+      "elapsed_ms": 26176.36,
+      "tag": "formal-B-back-A",
+      "restored": {
+        "cameraError": 0.0,
+        "worldId": "sphere-a8-v2r:cb734c47-f20d-451c-afb0-dbf668da9ac9",
+        "plotId": "plot:84600048-f0d3-5d18-b7e6-55234bbab149",
+        "filters": {
+          "地区": "region:cb734c47-f20d-451c-afb0-dbf668da9ac9:0:0",
+          "城市": "city:cb734c47-f20d-451c-afb0-dbf668da9ac9:0:0",
+          "街区": "district:cb734c47-f20d-451c-afb0-dbf668da9ac9:0:0",
+          "搜索地块": "矩阵乘法",
+          "搜索自由目的地": "概率",
+          "自由目的地": "plot:2406551b-cb9c-5106-a0c0-92094b45ed1e",
+          "学习计划": "4755441b-07ee-435d-88d5-08534a181f53"
+        },
+        "layers": {
+          "relations": true,
+          "jump": true,
+          "learning": true
+        },
+        "view": "surface"
+      },
+      "originalScroll": 1266,
+      "restoredScroll": 1266
+    },
+    {
+      "step": "read_only_storage_verified",
+      "elapsed_ms": 26265.57,
+      "tag": "directed and independent free routes; all same original reads",
+      "workspaceDigest": "39d1b16dcef58d692a11480b22d09b27ed55ca2c9fee4fa5b76d9fa3d118e5a9",
+      "mutatingRequests": 0
+    },
+    {
+      "step": "actual_sparse_ordinal_and_eligible_current_step",
+      "elapsed_ms": 26359.42,
+      "route": {
+        "id": "7878c155-ed9d-4a04-b91c-d0f268925525",
+        "scope": "B4 合成备考先修跳过路线",
+        "deadline": "2027-01-01",
+        "scheduled": true,
+        "steps": [
+          {
+            "number": 3,
+            "nodeId": "2406551b-cb9c-5106-a0c0-92094b45ed1e",
+            "knowledgeId": "2406551b-cb9c-5106-a0c0-92094b45ed1e",
+            "plotId": "plot:2406551b-cb9c-5106-a0c0-92094b45ed1e",
+            "planetId": "350a7e4b-64a5-4e2a-a8cf-84ff2baf614f",
+            "name": "概率分布应用记录",
+            "done": false,
+            "skipped": "3f5aed79-8a8d-5dde-8da6-806b019638e3",
+            "missing": false
+          },
+          {
+            "number": 5,
+            "nodeId": "ab8a902b-c753-4133-a017-88c1f5cac0d9",
+            "knowledgeId": null,
+            "plotId": null,
+            "planetId": "ab8a902b-c753-4133-a017-88c1f5cac0d9",
+            "name": "线性代数行星",
+            "done": false,
+            "skipped": "",
+            "missing": false
+          },
+          {
+            "number": 6,
+            "nodeId": "350a7e4b-64a5-4e2a-a8cf-84ff2baf614f",
+            "knowledgeId": null,
+            "plotId": null,
+            "planetId": "350a7e4b-64a5-4e2a-a8cf-84ff2baf614f",
+            "name": "概率论行星",
+            "done": false,
+            "skipped": "",
+            "missing": false
+          }
+        ]
+      },
+      "drawnNativeLearning": [
+        "learning:5:planet:ab8a902b-c753-4133-a017-88c1f5cac0d9",
+        "learning:3:2406551b-cb9c-5106-a0c0-92094b45ed1e",
+        "learning:6:planet:350a7e4b-64a5-4e2a-a8cf-84ff2baf614f"
+      ],
+      "eligibleStep": 3
+    },
+    {
+      "step": "actual_trusted_route_click_origin",
+      "elapsed_ms": 26430.81,
+      "tag": "learning-A-to-C",
+      "preLocatorScroll": 1746,
+      "actualClickScroll": 1746,
+      "actualPlotListScroll": 0,
+      "input": {
+        "at": 13511.100000000559,
+        "trusted": true,
+        "label": "前往此步",
+        "kind": "learning",
+        "routeId": "7878c155-ed9d-4a04-b91c-d0f268925525",
+        "targetPlot": "plot:2406551b-cb9c-5106-a0c0-92094b45ed1e",
+        "scrollY": 1746,
+        "plotListScroll": 0
+      }
+    },
+    {
+      "step": "actual_native_cross_world_route",
+      "elapsed_ms": 26554.72,
+      "tag": "learning-A-to-C",
+      "kind": "learning",
+      "sourcePlanet": "cb734c47-f20d-451c-afb0-dbf668da9ac9",
+      "destinationPlanet": "350a7e4b-64a5-4e2a-a8cf-84ff2baf614f",
+      "sourcePlot": "plot:84600048-f0d3-5d18-b7e6-55234bbab149",
+      "destinationPlot": "plot:2406551b-cb9c-5106-a0c0-92094b45ed1e",
+      "actualRouteId": "7878c155-ed9d-4a04-b91c-d0f268925525",
+      "samples": 7,
+      "nativeLayer": "learning",
+      "begin": {
+        "runtime": 3,
+        "at": 13553.5,
+        "kind": "learning",
+        "routeId": "7878c155-ed9d-4a04-b91c-d0f268925525",
+        "origin": "cb734c47-f20d-451c-afb0-dbf668da9ac9",
+        "destination": "350a7e4b-64a5-4e2a-a8cf-84ff2baf614f",
+        "source": [
+          -2.14661367353569,
+          6.424818459129522,
+          -2.777777313675361
+        ],
+        "target": [
+          6.170733993074537,
+          -6.141878710085815,
+          -2.6346363378370086
+        ],
+        "progress": 0,
+        "position": [
+          -2.14661367353569,
+          6.808818459129522,
+          -2.777777313675361
+        ],
+        "camera": [
+          4.864782465681728,
+          14.4182304305496,
+          20.637357072186063
+        ],
+        "drawn": {
+          "relations": [],
+          "jump": [],
+          "learning": [
+            "learning:3:2406551b-cb9c-5106-a0c0-92094b45ed1e"
+          ]
+        },
+        "nativeDraws": 4815,
+        "buffer": [
+          1366,
+          368
+        ]
+      },
+      "end": {
+        "runtime": 3,
+        "at": 13586.5,
+        "kind": "learning",
+        "routeId": "7878c155-ed9d-4a04-b91c-d0f268925525",
+        "origin": "cb734c47-f20d-451c-afb0-dbf668da9ac9",
+        "destination": "350a7e4b-64a5-4e2a-a8cf-84ff2baf614f",
+        "source": [
+          -2.14661367353569,
+          6.424818459129522,
+          -2.777777313675361
+        ],
+        "target": [
+          6.170733993074537,
+          -6.141878710085815,
+          -2.6346363378370086
+        ],
+        "progress": 1,
+        "position": [
+          6.170733993074537,
+          -5.757878710085816,
+          -2.6346363378370086
+        ],
+        "camera": [
+          6.694598952335978,
+          11.653557053322228,
+          20.6688480868705
+        ],
+        "drawn": {
+          "relations": [],
+          "jump": [],
+          "learning": [
+            "learning:3:2406551b-cb9c-5106-a0c0-92094b45ed1e"
+          ]
+        },
+        "nativeDraws": 4869,
+        "buffer": [
+          1366,
+          368
+        ]
+      },
+      "skipped": true
+    },
+    {
+      "step": "actual_arrived_world_and_plot",
+      "elapsed_ms": 26902.56,
+      "tag": "learning-A-to-C",
+      "planetId": "350a7e4b-64a5-4e2a-a8cf-84ff2baf614f",
+      "selected": "plot:2406551b-cb9c-5106-a0c0-92094b45ed1e",
+      "world": "sphere-a8-v2r:350a7e4b-64a5-4e2a-a8cf-84ff2baf614f",
+      "nativePlotDraw": true
+    },
+    {
+      "step": "real_cross_world_back_exact",
+      "elapsed_ms": 27645.51,
+      "tag": "learning-C-back-A",
+      "restored": {
+        "cameraError": 0.0,
+        "worldId": "sphere-a8-v2r:cb734c47-f20d-451c-afb0-dbf668da9ac9",
+        "plotId": "plot:84600048-f0d3-5d18-b7e6-55234bbab149",
+        "filters": {
+          "地区": "region:cb734c47-f20d-451c-afb0-dbf668da9ac9:0:0",
+          "城市": "city:cb734c47-f20d-451c-afb0-dbf668da9ac9:0:0",
+          "街区": "district:cb734c47-f20d-451c-afb0-dbf668da9ac9:0:0",
+          "搜索地块": "矩阵乘法",
+          "搜索自由目的地": "概率",
+          "自由目的地": "plot:2406551b-cb9c-5106-a0c0-92094b45ed1e",
+          "学习计划": "7878c155-ed9d-4a04-b91c-d0f268925525"
+        },
+        "layers": {
+          "relations": true,
+          "jump": true,
+          "learning": true
+        },
+        "view": "surface"
+      },
+      "originalScroll": 1746,
+      "restoredScroll": 1746
+    },
+    {
+      "step": "exit_learning_focus_restores_actual_pose",
+      "elapsed_ms": 27710.68,
+      "current": {
+        "position": [
+          -31.335955407148614,
+          36062.5625939874,
+          -33.41075973240612
+        ],
+        "quaternion": [
+          -0.34697614217241435,
+          0.34108357539608714,
+          0.1371646216268058,
+          0.8628182994884528
+        ],
+        "forward": [
+          -0.49340059850417073,
+          -0.6923239290291772,
+          -0.5265391027163405
+        ],
+        "up": [
+          -0.4733920174626515,
+          0.7215868466742474,
+          -0.5051855307798876
+        ],
+        "target": [
+          -43.6890654177194,
+          36045.22910536948,
+          -46.593547674782734
+        ],
+        "normal": [
+          -0.000868932429497433,
+          0.9999991933084035,
+          -0.0009264658520356365
+        ],
+        "heading": [
+          -0.6837714514061451,
+          -0.0012701898373658517,
+          -0.7296951341894168
+        ],
+        "pitch": -0.7634344888510196,
+        "selectedPlotId": "plot:84600048-f0d3-5d18-b7e6-55234bbab149"
+      },
+      "original": {
+        "position": [
+          -31.335955407148614,
+          36062.5625939874,
+          -33.41075973240612
+        ],
+        "quaternion": [
+          -0.34697614217241435,
+          0.34108357539608714,
+          0.1371646216268058,
+          0.8628182994884528
+        ],
+        "forward": [
+          -0.49340059850417073,
+          -0.6923239290291772,
+          -0.5265391027163405
+        ],
+        "up": [
+          -0.4733920174626515,
+          0.7215868466742474,
+          -0.5051855307798876
+        ],
+        "target": [
+          -43.6890654177194,
+          36045.22910536948,
+          -46.593547674782734
+        ],
+        "normal": [
+          -0.000868932429497433,
+          0.9999991933084035,
+          -0.0009264658520356365
+        ],
+        "heading": [
+          -0.6837714514061451,
+          -0.0012701898373658517,
+          -0.7296951341894168
+        ],
+        "pitch": -0.7634344888510196,
+        "selectedPlotId": "plot:84600048-f0d3-5d18-b7e6-55234bbab149"
+      },
+      "goalId": "4755441b-07ee-435d-88d5-08534a181f53"
+    },
+    {
+      "step": "read_only_storage_verified",
+      "elapsed_ms": 27754.55,
+      "tag": "temporary numbered learning route and exit",
+      "workspaceDigest": "39d1b16dcef58d692a11480b22d09b27ed55ca2c9fee4fa5b76d9fa3d118e5a9",
+      "mutatingRequests": 0
+    },
+    {
+      "step": "read_only_storage_verified",
+      "elapsed_ms": 28093.69,
+      "tag": "return original orbit and light workbench",
+      "workspaceDigest": "39d1b16dcef58d692a11480b22d09b27ed55ca2c9fee4fa5b76d9fa3d118e5a9",
+      "mutatingRequests": 0
+    },
+    {
+      "step": "stable_cold_link_after_rename_file_migration",
+      "elapsed_ms": 29527.82,
+      "noteId": "69052c79-9482-49af-bc2a-12186a5423e1",
+      "href": "/?workspace=bbbe2175-1392-466b-a556-ffabd290cddf&note=69052c79-9482-49af-bc2a-12186a5423e1",
+      "originalVersion": "c7f767926dc1bd2cdab99bd0172cd5d91796c1fa5bc3df869a129d2e6b959b39",
+      "updatedVersion": "2d8755fc0b3e50b722d71445e3ce24dafe87524588f271de106204458630514d",
+      "movedBytesSha256": "2d8755fc0b3e50b722d71445e3ce24dafe87524588f271de106204458630514d"
+    },
+    {
+      "step": "lightweight_same_original_entry",
+      "elapsed_ms": 30786.96,
+      "entryPlotId": "plot:84600048-f0d3-5d18-b7e6-55234bbab149",
+      "entryKnowledgeId": "84600048-f0d3-5d18-b7e6-55234bbab149",
+      "noteId": "69052c79-9482-49af-bc2a-12186a5423e1",
+      "version": "2d8755fc0b3e50b722d71445e3ce24dafe87524588f271de106204458630514d",
+      "source": "B3 合成测试材料（不是用户学习记录）",
+      "sameOriginalHash": "3eb4d9ba1cf8ff09222f6ed20aba2a5d18aee0e6e534a696d749d1b06efb76df",
+      "deskRestored": {
+        "plot": "plot:84600048-f0d3-5d18-b7e6-55234bbab149",
+        "knowledge": "84600048-f0d3-5d18-b7e6-55234bbab149",
+        "note": "69052c79-9482-49af-bc2a-12186a5423e1",
+        "mode": "network",
+        "query": "",
+        "activeRoute": ""
+      },
+      "originalScroll": 359
+    },
+    {
+      "step": "lightweight_same_original_entry",
+      "elapsed_ms": 30928.21,
+      "entryPlotId": "plot:3f5aed79-8a8d-5dde-8da6-806b019638e3",
+      "entryKnowledgeId": "3f5aed79-8a8d-5dde-8da6-806b019638e3",
+      "noteId": "69052c79-9482-49af-bc2a-12186a5423e1",
+      "version": "2d8755fc0b3e50b722d71445e3ce24dafe87524588f271de106204458630514d",
+      "source": "B3 合成测试材料（不是用户学习记录）",
+      "sameOriginalHash": "3eb4d9ba1cf8ff09222f6ed20aba2a5d18aee0e6e534a696d749d1b06efb76df",
+      "deskRestored": {
+        "plot": "plot:3f5aed79-8a8d-5dde-8da6-806b019638e3",
+        "knowledge": "3f5aed79-8a8d-5dde-8da6-806b019638e3",
+        "note": "a2828176-b1be-4276-b91d-9a7f5e9ec3a9",
+        "mode": "network",
+        "query": "",
+        "activeRoute": ""
+      },
+      "originalScroll": 359
+    },
+    {
+      "step": "lightweight_same_original_entry",
+      "elapsed_ms": 31090.04,
+      "entryPlotId": "plot:2406551b-cb9c-5106-a0c0-92094b45ed1e",
+      "entryKnowledgeId": "2406551b-cb9c-5106-a0c0-92094b45ed1e",
+      "noteId": "69052c79-9482-49af-bc2a-12186a5423e1",
+      "version": "2d8755fc0b3e50b722d71445e3ce24dafe87524588f271de106204458630514d",
+      "source": "B3 合成测试材料（不是用户学习记录）",
+      "sameOriginalHash": "3eb4d9ba1cf8ff09222f6ed20aba2a5d18aee0e6e534a696d749d1b06efb76df",
+      "deskRestored": {
+        "plot": "plot:2406551b-cb9c-5106-a0c0-92094b45ed1e",
+        "knowledge": "2406551b-cb9c-5106-a0c0-92094b45ed1e",
+        "note": "35519894-5271-4406-99cf-f2467a3c5fa0",
+        "mode": "network",
+        "query": "",
+        "activeRoute": ""
+      },
+      "originalScroll": 331
+    },
+    {
+      "step": "lightweight_all_views_and_actual_learning_plan",
+      "elapsed_ms": 31100.5,
+      "graphics": {
+        "contexts": [],
+        "adapters": [],
+        "draws": 0,
+        "installed": [
+          "HTMLCanvasElement.getContext",
+          "OffscreenCanvas.getContext",
+          "GPU.requestAdapter",
+          "WebGLRenderingContext.drawArrays",
+          "WebGLRenderingContext.drawElements",
+          "WebGL2RenderingContext.drawArrays",
+          "WebGL2RenderingContext.drawElements",
+          "WebGL2RenderingContext.drawArraysInstanced",
+          "WebGL2RenderingContext.drawElementsInstanced",
+          "WebGL2RenderingContext.drawRangeElements"
+        ],
+        "canvases": 0,
+        "resource_count": 11,
+        "3d_resource_count": 0
+      },
+      "originalNoteId": "69052c79-9482-49af-bc2a-12186a5423e1",
+      "routeId": "4755441b-07ee-435d-88d5-08534a181f53",
+      "routeOrder": [
+        "2406551b-cb9c-5106-a0c0-92094b45ed1e",
+        "84600048-f0d3-5d18-b7e6-55234bbab149",
+        "3f5aed79-8a8d-5dde-8da6-806b019638e3"
+      ]
+    },
+    {
+      "step": "read_only_storage_verified",
+      "elapsed_ms": 31114.26,
+      "tag": "same stable original via three lightweight building entries",
+      "workspaceDigest": "c27302c0e289341dcd137c1c20d797ca8701ff2ed0bfe8262c9769dcdda46722",
+      "mutatingRequests": 0
+    },
+    {
+      "step": "explicit_planned_task_done_not_learning_score",
+      "elapsed_ms": 31738.33,
+      "goalId": "4755441b-07ee-435d-88d5-08534a181f53",
+      "done": true,
+      "actualPlanVersion": 3,
+      "onlyPlannerChanged": true,
+      "noMasteryClaim": true
+    },
+    {
+      "step": "single_reference_detached_original_and_learning_unchanged",
+      "elapsed_ms": 32167.96,
+      "note": "69052c79-9482-49af-bc2a-12186a5423e1",
+      "removedPlot": "plot:2406551b-cb9c-5106-a0c0-92094b45ed1e",
+      "remaining": {
+        "noteId": "69052c79-9482-49af-bc2a-12186a5423e1",
+        "name": "矩阵乘法共享唯一原文（改名更新）",
+        "missing": false,
+        "ownerKnowledgeId": "84600048-f0d3-5d18-b7e6-55234bbab149",
+        "plotIds": [
+          "plot:84600048-f0d3-5d18-b7e6-55234bbab149",
+          "plot:3f5aed79-8a8d-5dde-8da6-806b019638e3"
+        ]
+      },
+      "changedTables": [
+        "surface_knowledge_history",
+        "surface_knowledge_layout"
+      ],
+      "originalVersion": "2d8755fc0b3e50b722d71445e3ce24dafe87524588f271de106204458630514d"
+    },
+    {
+      "step": "lightweight_same_original_entry",
+      "elapsed_ms": 32336.06,
+      "entryPlotId": "plot:84600048-f0d3-5d18-b7e6-55234bbab149",
+      "entryKnowledgeId": "84600048-f0d3-5d18-b7e6-55234bbab149",
+      "noteId": "69052c79-9482-49af-bc2a-12186a5423e1",
+      "version": "2d8755fc0b3e50b722d71445e3ce24dafe87524588f271de106204458630514d",
+      "source": "B3 合成测试材料（不是用户学习记录）",
+      "sameOriginalHash": "3eb4d9ba1cf8ff09222f6ed20aba2a5d18aee0e6e534a696d749d1b06efb76df",
+      "deskRestored": {
+        "plot": "plot:84600048-f0d3-5d18-b7e6-55234bbab149",
+        "knowledge": "84600048-f0d3-5d18-b7e6-55234bbab149",
+        "note": "69052c79-9482-49af-bc2a-12186a5423e1",
+        "mode": "tree",
+        "query": "",
+        "activeRoute": ""
+      },
+      "originalScroll": 234
+    },
+    {
+      "step": "lightweight_same_original_entry",
+      "elapsed_ms": 32486.04,
+      "entryPlotId": "plot:3f5aed79-8a8d-5dde-8da6-806b019638e3",
+      "entryKnowledgeId": "3f5aed79-8a8d-5dde-8da6-806b019638e3",
+      "noteId": "69052c79-9482-49af-bc2a-12186a5423e1",
+      "version": "2d8755fc0b3e50b722d71445e3ce24dafe87524588f271de106204458630514d",
+      "source": "B3 合成测试材料（不是用户学习记录）",
+      "sameOriginalHash": "3eb4d9ba1cf8ff09222f6ed20aba2a5d18aee0e6e534a696d749d1b06efb76df",
+      "deskRestored": {
+        "plot": "plot:3f5aed79-8a8d-5dde-8da6-806b019638e3",
+        "knowledge": "3f5aed79-8a8d-5dde-8da6-806b019638e3",
+        "note": "a2828176-b1be-4276-b91d-9a7f5e9ec3a9",
+        "mode": "tree",
+        "query": "",
+        "activeRoute": ""
+      },
+      "originalScroll": 234
+    },
+    {
+      "step": "lightweight_same_original_entry",
+      "elapsed_ms": 33088.33,
+      "entryPlotId": "plot:84600048-f0d3-5d18-b7e6-55234bbab149",
+      "entryKnowledgeId": "84600048-f0d3-5d18-b7e6-55234bbab149",
+      "noteId": "69052c79-9482-49af-bc2a-12186a5423e1",
+      "version": "2d8755fc0b3e50b722d71445e3ce24dafe87524588f271de106204458630514d",
+      "source": "B3 合成测试材料（不是用户学习记录）",
+      "sameOriginalHash": "3eb4d9ba1cf8ff09222f6ed20aba2a5d18aee0e6e534a696d749d1b06efb76df",
+      "deskRestored": {
+        "plot": "plot:84600048-f0d3-5d18-b7e6-55234bbab149",
+        "knowledge": "84600048-f0d3-5d18-b7e6-55234bbab149",
+        "note": "69052c79-9482-49af-bc2a-12186a5423e1",
+        "mode": "tree",
+        "query": "",
+        "activeRoute": ""
+      },
+      "originalScroll": 0
+    },
+    {
+      "step": "lightweight_same_original_entry",
+      "elapsed_ms": 33308.87,
+      "entryPlotId": "plot:3f5aed79-8a8d-5dde-8da6-806b019638e3",
+      "entryKnowledgeId": "3f5aed79-8a8d-5dde-8da6-806b019638e3",
+      "noteId": "69052c79-9482-49af-bc2a-12186a5423e1",
+      "version": "2d8755fc0b3e50b722d71445e3ce24dafe87524588f271de106204458630514d",
+      "source": "B3 合成测试材料（不是用户学习记录）",
+      "sameOriginalHash": "3eb4d9ba1cf8ff09222f6ed20aba2a5d18aee0e6e534a696d749d1b06efb76df",
+      "deskRestored": {
+        "plot": "plot:3f5aed79-8a8d-5dde-8da6-806b019638e3",
+        "knowledge": "3f5aed79-8a8d-5dde-8da6-806b019638e3",
+        "note": "a2828176-b1be-4276-b91d-9a7f5e9ec3a9",
+        "mode": "tree",
+        "query": "",
+        "activeRoute": ""
+      },
+      "originalScroll": 0
+    },
+    {
+      "step": "lightweight_same_original_entry",
+      "elapsed_ms": 34335.69,
+      "entryPlotId": "plot:84600048-f0d3-5d18-b7e6-55234bbab149",
+      "entryKnowledgeId": "84600048-f0d3-5d18-b7e6-55234bbab149",
+      "noteId": "69052c79-9482-49af-bc2a-12186a5423e1",
+      "version": "2d8755fc0b3e50b722d71445e3ce24dafe87524588f271de106204458630514d",
+      "source": "B3 合成测试材料（不是用户学习记录）",
+      "sameOriginalHash": "3eb4d9ba1cf8ff09222f6ed20aba2a5d18aee0e6e534a696d749d1b06efb76df",
+      "deskRestored": {
+        "plot": "plot:84600048-f0d3-5d18-b7e6-55234bbab149",
+        "knowledge": "84600048-f0d3-5d18-b7e6-55234bbab149",
+        "note": "69052c79-9482-49af-bc2a-12186a5423e1",
+        "mode": "network",
+        "query": "",
+        "activeRoute": ""
+      },
+      "originalScroll": 42
+    },
+    {
+      "step": "small_viewport_actual_network_and_reader",
+      "elapsed_ms": 34352.88,
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "horizontalOverflow": 0
+    },
+    {
+      "step": "no_webgl_semantic_navigation_preserved",
+      "elapsed_ms": 34352.92,
+      "sameOriginalId": "69052c79-9482-49af-bc2a-12186a5423e1",
+      "sameFormalTarget": "plot:3f5aed79-8a8d-5dde-8da6-806b019638e3",
+      "realGPUContexts": 0,
+      "nativeDraws": 0,
+      "identityAndDataUnchanged": true
+    },
+    {
+      "step": "explicit_deleted_fixture_original_link_invalid",
+      "elapsed_ms": 34939.05,
+      "original": "69052c79-9482-49af-bc2a-12186a5423e1",
+      "sharedEntriesStillIdentified": [
+        "plot:84600048-f0d3-5d18-b7e6-55234bbab149",
+        "plot:3f5aed79-8a8d-5dde-8da6-806b019638e3"
+      ],
+      "noFakeNavigationHistory": true,
+      "noArbitraryNoteRedirect": true
+    }
+  ],
+  "external_attempts": [],
+  "page_errors": [],
+  "loopback_responses": 257
+}

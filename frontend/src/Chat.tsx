@@ -15,7 +15,7 @@ export function Chat(props:Parameters<typeof Conversation>[0]) {
   return <Conversation key={props.path} {...props}/>
 }
 
-function Conversation({settingsRequest=0,token,path,commit,bodies=[],locate}: {settingsRequest?:number,locate:(body:Body)=>void,bodies?:Body[],token:string,path?:string,commit?:(added:Body[])=>Promise<void>}) {
+function Conversation({settingsRequest=0,token,path,commit,bodies=[],locate,onLocateKnowledge}: {settingsRequest?:number,locate:(body:Body)=>void,bodies?:Body[],token:string,path?:string,commit?:(added:Body[])=>Promise<void>,onLocateKnowledge?:(plot:import('./V2RSurfaceClient').KnowledgePlot)=>void}) {
   const t=useText()
   const scope=path?'?path='+encodeURIComponent(path):''
   const recordKey = 'galaxy-discussions:' + path
@@ -365,7 +365,7 @@ function Conversation({settingsRequest=0,token,path,commit,bodies=[],locate}: {s
       {records.map(({name,discussion},i) => <article key={i}><strong>{name}</strong><p>{discussion}</p></article>)}
     </details>}
       </details>
-    {path && <Goals bodies={bodies} locate={locate} token={token} draft={goal} interview={interview}/>}
+    {path && <Goals bodies={bodies} locate={locate} token={token} path={path} onLocateKnowledge={onLocateKnowledge} draft={goal} interview={interview}/>}
     </>}
     <div className="guide-compose">
       <textarea aria-label={t('消息')} placeholder={t('我想学人工智能，从注意力机制开始')} rows={3}

@@ -81,3 +81,24 @@
   background:#0b1526; padding:.8rem; font:inherit; line-height:1.7; }
 .v2rf .v2rf-reader { max-width:66rem; width:100%; margin:auto; }
 .v2rf .v2rf-reader h2 { margin:.85rem 0 .6rem; }
+
+.v2rf .v2rf-navigation{padding:.9rem;background:#14223a;border:1px solid #4a6281;border-radius:.75rem;min-width:0;display:grid;gap:.7rem}
+.v2rf .v2rf-navigation h3,.v2rf .v2rf-navigation h4{margin:0}
+.v2rf .v2rf-navigation .v2rf-layer-controls{display:flex;gap:.4rem;flex-wrap:wrap}
+.v2rf .v2rf-layer-controls label{padding:.35rem .7rem;background:#22334b;border-radius:.55rem;border:1px solid #4b657f}
+.v2rf .v2rf-layer-controls label:nth-child(1){border-left:4px double #f4cca0}
+.v2rf .v2rf-layer-controls label:nth-child(2){border-left:3px dashed #9bb8fd}
+.v2rf .v2rf-layer-controls label:nth-child(3){border-left:3px dashed #daf9dc}
+.v2rf .v2rf-route-card{border-top:1px solid #3f5974;padding-top:.65rem;min-width:0}
+.v2rf .v2rf-route-card ul,.v2rf .v2rf-learning-route{margin:.4rem 0;padding-left:1.05rem;display:grid;gap:.35rem;max-height:18rem;overflow:auto}
+.v2rf .v2rf-route-card ul small{display:block;color:#b8cbe0}
+.v2rf .v2rf-route-card p{margin:.4rem 0}
+.v2rf .v2rf-route-card label{display:grid;min-width:0;gap:.2rem;margin:.3rem 0}
+.v2rf .v2rf-learning-route li{padding:.35rem;border-bottom:1px solid #3c5270}
+.v2rf .v2rf-learning-route li button{display:inline-block;margin-inline-start:.5rem}
+.v2rf .v2rf-network{display:block;width:100%;max-width:40rem;background:#0a1526;border-radius:.65rem}
+.v2rf .v2rf-network text{fill:#e8f2ff;font-size:10px}
+.v2rf .v2rf-network line{stroke-width:1.5}
+.v2rf .v2rf-navigation button[data-route-kind="relation"]{border-color:#b38b66}
+.v2rf .v2rf-navigation button[data-route-kind="free"]{border-color:#7698cf}
+.v2rf .v2rf-navigation button[data-route-kind="learning"]{border-color:#8eb89c}
