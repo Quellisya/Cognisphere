@@ -1,0 +1,17 @@
+30943a1deef0abcbf4c5ec1e4193eb0d56c67da7d0d8f0fb2a4a8ce7d571f0c5  01-course-and-AI/actual-attention-clarification-no-proposal.png
+5aed382e083f758948f4c267785303a918bf3108c3c1cf62b337073bee8e6f13  01-course-and-AI/actual-course-selected-knowledge-unselected-relation-desktop.png
+af6398612175d8b4b8ec907e1da40404d6680f42f151369fe736ba4ce8429d14  01-course-and-AI/actual-course-selected-knowledge-unselected-relation-mobile.png
+6a67d495117cfa0102264de5614a12b2cd2669809351a4e48ae5ecac4bb60195  01-course-and-AI/actual-G2-AT05-native-domain-preview-short-command.png
+d9c7d4f66e4e730eebaa2d793085698fa82f2c9f7e7a959bb969bd3516cfa0b5  01-course-and-AI/actual-G2-AT05-natural-discovery-before-scope.png
+1eea873859149665a1ca57ab5d1bc13d637a157e5e06d0ea82bb1f4b2c3ee394  01-course-and-AI/actual-G2-AT05-study-inspect-only-native-receipt.png
+418014acd928de3159bf12fb6f15444c46fbc57fda2d898ad8258188314d746d  01-course-and-AI/actual-G2-AT07-ninth-chapter-incremental-difference.png
+3ac0324afa59b8b0a03f264973385b17d1c735f5343f068ac120a55413dfccf1  01-course-and-AI/actual-G2-empty-lightweight-workbench.png
+2c88e4387191cf3d192a44032b00090d7313a5c89fa3fa7031e70ae4b876fb9b  01-course-and-AI/actual-incremental-ambiguous-branch-blocked-independent-chapter.png
+1815213087aeddd4e49b9307193883fdd574239b1b62f7b1d9dfa0e708edc3cb  01-course-and-AI/actual-native-ordinary-planet-knowledge-candidates.png
+3fd054a402d59972f23672957e845a7a2d8ba7f0d4d693731dfe392197126e78  01-course-and-AI/actual-old-parent-scope-new-cache-not-inherited.png
+27635cb510b7de9ee4a327395a77812ec45d3988dfa2a1452a14397345554e21  01-course-and-AI/actual-revise-second-course-candidate.png
+fb683f6fca4d156ad932cf3d43fa8912438b01c1a115cc4dce7f09e64ddc9920  01-course-and-AI/failed-last-visible.png
+5c49d74ad7735ad34ef12f6276e3142f2902e7cd559273bf0a4b7ea4927e456a  browser.log
+8780cc883e59a5d0ffb266e7a4c9d85ce0e249f423118d05a8b7743ef07a4ee6  g2-browser-result.json
+ab988ff4cfe889738ca77ab13e62713296565d7b7e63fee1357d986ac62ae384  trusted-browser-events.jsonl
+f628848337225200104564d039a60b50b862dabecb42a5c0f49a01c5d994d741  videos/01-course-and-AI-01-raw-screencast.zip

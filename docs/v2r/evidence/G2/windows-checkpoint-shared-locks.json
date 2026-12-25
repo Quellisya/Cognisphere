@@ -1,0 +1,281 @@
+{
+  "actualProductionHTTP": true,
+  "noExternalProvider": true,
+  "marks": [
+    {
+      "case": "C4-pause",
+      "pathLength": 258,
+      "proposalId": "a43f5bf7-036d-4001-8eb9-0fff163a289c",
+      "version": 2,
+      "businessUnchanged": true
+    },
+    {
+      "case": "C4-permanent-lock-no-false-pause",
+      "route": "direct",
+      "http": 409,
+      "priorVersionKept": true,
+      "checkpointBytesUnchanged": true,
+      "businessUnchanged": true
+    },
+    {
+      "case": "C4-permanent-lock-no-false-pause",
+      "route": "journal",
+      "http": 409,
+      "priorVersionKept": true,
+      "checkpointBytesUnchanged": true,
+      "businessUnchanged": true
+    },
+    {
+      "case": "C5-actual-persistent-candidate",
+      "pathLength": 260,
+      "taskId": "8b2cd066-0b99-4738-b82f-e35d4f4fb685",
+      "status": "ready",
+      "sourcePointer": "5b73a88d-2119-495d-aa3b-ca0d5ad3396c",
+      "businessUnchanged": true,
+      "loopbackCalls": 3
+    },
+    {
+      "case": "C5-start-persistent-lock-no-ghost-no-dispatch",
+      "http": 409,
+      "originalCheckpointBytesUnchanged": true,
+      "oldTaskIdsPreserved": true,
+      "blockedDispatches": 0,
+      "explicitSamePreviewRetrySucceeded": true
+    },
+    {
+      "case": "C5-pause-persistent-lock-fail-closed",
+      "http": 409,
+      "taskInvalidated": true,
+      "noFollowupAfterFailedPause": true,
+      "businessUnchanged": true
+    },
+    {
+      "case": "C6-actual-journal",
+      "pathLength": 250,
+      "conversationId": "49a85b42-861e-4877-b9ca-21a4a33a2d6c",
+      "recording": "allow"
+    },
+    {
+      "case": "actual-shared-restart",
+      "C4SameIdAndVersion": true,
+      "C5OldTaskScopeInvalidated": true,
+      "C5ActualPointerHistory": true,
+      "C6SameConversation": true,
+      "businessUnchanged": true
+    },
+    {
+      "case": "C6-beyond-MAX_PATH-sqlite",
+      "pathLength": 297,
+      "conversationId": "f8af724e-8e07-4981-a58c-c8b57cb6f130"
+    },
+    {
+      "case": "C6-beyond-MAX_PATH-actual-restart",
+      "sameConversation": true
+    },
+    {
+      "case": "actual-windows-induced-lock-errors",
+      "errors": [
+        {
+          "operation": "replace",
+          "winerror": 5,
+          "errno": 13,
+          "errorType": "PermissionError",
+          "sourceLength": 235,
+          "targetLength": 262,
+          "sourceExists": true,
+          "targetExists": true
+        },
+        {
+          "operation": "replace",
+          "winerror": 5,
+          "errno": 13,
+          "errorType": "PermissionError",
+          "sourceLength": 235,
+          "targetLength": 262,
+          "sourceExists": true,
+          "targetExists": true
+        },
+        {
+          "operation": "replace",
+          "winerror": 5,
+          "errno": 13,
+          "errorType": "PermissionError",
+          "sourceLength": 235,
+          "targetLength": 262,
+          "sourceExists": true,
+          "targetExists": true
+        },
+        {
+          "operation": "replace",
+          "winerror": 5,
+          "errno": 13,
+          "errorType": "PermissionError",
+          "sourceLength": 235,
+          "targetLength": 262,
+          "sourceExists": true,
+          "targetExists": true
+        },
+        {
+          "operation": "replace",
+          "winerror": 5,
+          "errno": 13,
+          "errorType": "PermissionError",
+          "sourceLength": 235,
+          "targetLength": 262,
+          "sourceExists": true,
+          "targetExists": true
+        },
+        {
+          "operation": "replace",
+          "winerror": 5,
+          "errno": 13,
+          "errorType": "PermissionError",
+          "sourceLength": 235,
+          "targetLength": 262,
+          "sourceExists": true,
+          "targetExists": true
+        },
+        {
+          "operation": "replace",
+          "winerror": 5,
+          "errno": 13,
+          "errorType": "PermissionError",
+          "sourceLength": 235,
+          "targetLength": 262,
+          "sourceExists": true,
+          "targetExists": true
+        },
+        {
+          "operation": "replace",
+          "winerror": 5,
+          "errno": 13,
+          "errorType": "PermissionError",
+          "sourceLength": 235,
+          "targetLength": 262,
+          "sourceExists": true,
+          "targetExists": true
+        },
+        {
+          "operation": "replace",
+          "winerror": 5,
+          "errno": 13,
+          "errorType": "PermissionError",
+          "sourceLength": 235,
+          "targetLength": 262,
+          "sourceExists": true,
+          "targetExists": true
+        },
+        {
+          "operation": "replace",
+          "winerror": 5,
+          "errno": 13,
+          "errorType": "PermissionError",
+          "sourceLength": 235,
+          "targetLength": 262,
+          "sourceExists": true,
+          "targetExists": true
+        },
+        {
+          "operation": "replace",
+          "winerror": 5,
+          "errno": 13,
+          "errorType": "PermissionError",
+          "sourceLength": 237,
+          "targetLength": 264,
+          "sourceExists": true,
+          "targetExists": true
+        },
+        {
+          "operation": "replace",
+          "winerror": 5,
+          "errno": 13,
+          "errorType": "PermissionError",
+          "sourceLength": 237,
+          "targetLength": 264,
+          "sourceExists": true,
+          "targetExists": true
+        },
+        {
+          "operation": "replace",
+          "winerror": 5,
+          "errno": 13,
+          "errorType": "PermissionError",
+          "sourceLength": 237,
+          "targetLength": 264,
+          "sourceExists": true,
+          "targetExists": true
+        },
+        {
+          "operation": "replace",
+          "winerror": 5,
+          "errno": 13,
+          "errorType": "PermissionError",
+          "sourceLength": 237,
+          "targetLength": 264,
+          "sourceExists": true,
+          "targetExists": true
+        },
+        {
+          "operation": "replace",
+          "winerror": 5,
+          "errno": 13,
+          "errorType": "PermissionError",
+          "sourceLength": 237,
+          "targetLength": 264,
+          "sourceExists": true,
+          "targetExists": true
+        },
+        {
+          "operation": "replace",
+          "winerror": 5,
+          "errno": 13,
+          "errorType": "PermissionError",
+          "sourceLength": 237,
+          "targetLength": 264,
+          "sourceExists": true,
+          "targetExists": true
+        },
+        {
+          "operation": "replace",
+          "winerror": 5,
+          "errno": 13,
+          "errorType": "PermissionError",
+          "sourceLength": 237,
+          "targetLength": 264,
+          "sourceExists": true,
+          "targetExists": true
+        },
+        {
+          "operation": "replace",
+          "winerror": 5,
+          "errno": 13,
+          "errorType": "PermissionError",
+          "sourceLength": 237,
+          "targetLength": 264,
+          "sourceExists": true,
+          "targetExists": true
+        },
+        {
+          "operation": "replace",
+          "winerror": 5,
+          "errno": 13,
+          "errorType": "PermissionError",
+          "sourceLength": 237,
+          "targetLength": 264,
+          "sourceExists": true,
+          "targetExists": true
+        },
+        {
+          "operation": "replace",
+          "winerror": 5,
+          "errno": 13,
+          "errorType": "PermissionError",
+          "sourceLength": 237,
+          "targetLength": 264,
+          "sourceExists": true,
+          "targetExists": true
+        }
+      ]
+    }
+  ]
+}

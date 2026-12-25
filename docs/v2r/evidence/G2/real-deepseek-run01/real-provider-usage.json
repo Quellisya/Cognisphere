@@ -1,0 +1,82 @@
+{
+  "records": [
+    {
+      "ordinal": 1,
+      "status": "received",
+      "provider": "DeepSeek official HTTPS",
+      "model": "deepseek-flash",
+      "requestSha256": "e2bdc98f100889969ad6a6512ef9bac3d32ebbf85e5d7fe3ad9ce32a268d8243",
+      "requestBytes": 102,
+      "maxTokens": 2000,
+      "tools": [],
+      "toolReceiptCallIdHashes": [],
+      "usage": {
+        "prompt_tokens": 32,
+        "completion_tokens": 19
+      },
+      "peakReservationMicroYuan": 36000,
+      "httpStatus": 200,
+      "responseSha256": "b469412a7469880e0884f7af7dd7669357ed5b793430b20d39aacd9b5f48673f",
+      "nativeCallIdHashes": [],
+      "nativeToolNames": [],
+      "reasoningPresent": true,
+      "peakCostMicroYuan": 216
+    },
+    {
+      "ordinal": 2,
+      "status": "received",
+      "provider": "DeepSeek official HTTPS",
+      "model": "deepseek-flash",
+      "requestSha256": "b37575824894745880121ea035e59d0f1c4cd9edaf86ab27bfdc4044be01a2a5",
+      "requestBytes": 587,
+      "maxTokens": 2000,
+      "tools": [
+        "cognisphere_connection_probe"
+      ],
+      "toolReceiptCallIdHashes": [],
+      "usage": {
+        "prompt_tokens": 327,
+        "completion_tokens": 64
+      },
+      "peakReservationMicroYuan": 36000,
+      "httpStatus": 200,
+      "responseSha256": "832cb6d936fe0d2ff589f22f7cc27e2211cee0c244e28bb94119b55d580e556f",
+      "nativeCallIdHashes": [
+        "cd9b0dfbebc4a0132cb31cc092e0d4d031ffa6eb23d570192c548b4e93e970ef"
+      ],
+      "nativeToolNames": [
+        "cognisphere_connection_probe"
+      ],
+      "reasoningPresent": true,
+      "peakCostMicroYuan": 1166
+    },
+    {
+      "ordinal": 3,
+      "status": "received",
+      "provider": "DeepSeek official HTTPS",
+      "model": "deepseek-flash",
+      "requestSha256": "daca648879e4299908c56e8765556566eb710ba6075345a40d553244baa17bd7",
+      "requestBytes": 203,
+      "maxTokens": 2000,
+      "tools": [],
+      "toolReceiptCallIdHashes": [],
+      "usage": {
+        "prompt_tokens": 55,
+        "completion_tokens": 239
+      },
+      "peakReservationMicroYuan": 36000,
+      "httpStatus": 200,
+      "responseSha256": "ca77ab354d7b724b45028fa8eaa45c096fb6790a86a39ea4c45c1e5dd47757a3",
+      "nativeCallIdHashes": [],
+      "nativeToolNames": [],
+      "reasoningPresent": true,
+      "peakCostMicroYuan": 2022
+    }
+  ],
+  "stopped": false,
+  "limitCalls": 20,
+  "maxRequestBytes": 9000,
+  "maxInputTokens": 10000,
+  "maxOutputTokens": 2000,
+  "peakReservationMicroYuan": 36000
+}

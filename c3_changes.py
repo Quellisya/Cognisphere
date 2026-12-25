@@ -7,10 +7,12 @@ instance, never to the backup or the model.
 from datetime import datetime, timezone
 from hashlib import sha256
 import json
+import os
 import re
+from pathlib import Path
 from urllib.parse import urlsplit
 from threading import RLock
-from time import time
+from time import time, sleep
 from typing import Annotated, Literal
 from uuid import NAMESPACE_URL, uuid4, uuid5
 
@@ -126,9 +128,36 @@ def derived_id(plan_id, op_id):
     return str(uuid5(NAMESPACE_URL, "cognisphere:c3:" + plan_id + ":" + op_id))
 
 
+def local_state_path(file):
+    """Use the same local state file even past Win32 MAX_PATH.
+
+    Only filesystem access is normalized: workspace identity and the hashed
+    instance key are unchanged. The prefix also applies to the staging file
+    in the same directory, preserving the atomic replacement contract.
+    """
+    path=Path(file)
+    if os.name!="nt":return path
+    absolute=os.path.abspath(path)
+    if absolute.startswith("\\\\?\\"):return Path(absolute)
+    if absolute.startswith("\\\\"):return Path("\\\\?\\UNC\\"+absolute[2:])
+    return Path("\\\\?\\"+absolute)
+
+
+def local_state_io(action):
+    # Windows file scanners/readers can hold a briefly incompatible share
+    # handle. Retry only the real transient share/access codes, at the same
+    # path and privileges, for a bounded time. Persistent denial still fails.
+    for delay in (.02,.05,.10,.20,None):
+        try:return action()
+        except OSError as exc:
+            if os.name!="nt" or getattr(exc,"winerror",None) not in {5,32,33} or delay is None:raise
+            sleep(delay)
+
+
 def read_json(file, default):
     try:
-        return json.loads(file.read_text("utf8"))
+        file=local_state_path(file)
+        return json.loads(local_state_io(lambda:file.read_text("utf8")))
     except FileNotFoundError:
         return default
     except (OSError, TypeError, ValueError):
@@ -136,15 +165,20 @@ def read_json(file, default):
 
 
 def write_json(file, value):
+    file=local_state_path(file)
     temp=file.with_name("stage-"+uuid4().hex+".tmp")
+    failed=False
     try:
-        file.parent.mkdir(parents=True,exist_ok=True)
-        temp.write_text(canonical(value),"utf8")
-        temp.replace(file)
+        local_state_io(lambda:file.parent.mkdir(parents=True,exist_ok=True))
+        content=canonical(value)
+        local_state_io(lambda:temp.write_text(content,"utf8"))
+        local_state_io(lambda:temp.replace(file))
     except OSError:
-        fail(409,"local-state","无法保存变更检查点或权限")
+        failed=True
     finally:
-        temp.unlink(missing_ok=True)
+        try:local_state_io(lambda:temp.unlink(missing_ok=True))
+        except OSError:failed=True
+    if failed:fail(409,"local-state","无法保存变更检查点或权限")
 
 
 def policy_path(home, root):
@@ -344,7 +378,7 @@ class Service:
         return library_api.instance_key(root)
 
     def checkpoint(self,root):
-        return self.home/"approval-checkpoints"/(self.identity(root)+".json")
+        return local_state_path(self.home/"approval-checkpoints"/(self.identity(root)+".json"))
 
     def local_plans(self,root):
         current=self.plans.get(self.identity(root))
@@ -437,7 +471,10 @@ class Service:
             list(p.get("selected",[])) if old and data.operations is None else [op["id"] for op in p["operations"]])
         result,_,_=self.build(root,db,p)
         p["preview"]=result;plans[p["proposalId"]]=p
-        if old and old["status"]=="paused":self.save_checkpoints(root)
+        if old and old["status"]=="paused":
+            try:self.save_checkpoints(root)
+            except Exception:
+                plans[p["proposalId"]]=old;raise
         if getattr(self,"journal_hook",None):self.journal_hook(root,p)
         return result
 

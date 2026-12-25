@@ -1,0 +1,132 @@
+{
+  "head": "36353ad901106e763ec5b3260ed2f4efc5246401",
+  "sourceSha256": {
+    "server.py": "a65992f1ddc466fd32db09a0886b731c2b1cebb2acbbef2f1a5ad2a13bca4483",
+    "ai.py": "eea6b08477f511155ff5ecae2014d07cfe37d253658d43ca385b81ad6a20b910",
+    "guide_api.py": "b8611e58b33625b20968c599773745df99e468b82197f355ebbc77c15be4650e",
+    "guide_scopes.py": "193e75fdb381a68b3c3ae7c6da0706ee2be683e3e2538252360bdc1acb28b3de",
+    "guide_skills.py": "d009b7d6441b10426fe83e04d434ac378773078e5636cfb32bb0e512002cc8b5",
+    "library_api.py": "965c5e5d58b8e1cf72876b87bdbacf655adf6375e5e8166b6ed3c7bdd17f40a0",
+    "c3_changes.py": "1fdbd5db00780fd76c05c0f820556592b1a6b207485fff02cbd799ce6346b26d",
+    "c4_domain.py": "2af5a1e054ddc56d9eca69135e7e4a000c3307f6b7157b4a1721b20edfd611dc",
+    "c5_analysis.py": "7806cd183d61c2492ad06ec9cc7d122c5f81d94d3cda5b5eb31bf290bd847b3c",
+    "c6_journal.py": "05cae26622f7ed1d6595b87be58f8f8d554fe8fd2019ec5690b7853e4de86672",
+    "budget.py": "694f58329d4829e4766df1543c90991fa8ee9b9e1a9f55475d65489774d54828",
+    "notes.py": "c89a9269f432271ab0f07881a47e77be729c584709378f7700d659ecf87d980b",
+    "qa/g2_local_api.py": "98543212b7ae900c9ce0f9835f2639b98a0621feaab9d8daf79c70c4fa229958"
+  },
+  "tests": [
+    {
+      "script": "qa/c1_model_api.py",
+      "exitCode": 0,
+      "elapsedSeconds": 7.532,
+      "scriptSha256": "a892add0ee36e79d49e8aed810e696c18f0d8700272080a0f08f06a149067714",
+      "log": "local-api-logs/qa-c1_model_api.py.log",
+      "logSha256": "5ec67c97ab58697f91018e70d521373fb704c98a4a208c0118fcf3ce794475cb"
+    },
+    {
+      "script": "qa/c2_library_api.py",
+      "exitCode": 0,
+      "elapsedSeconds": 6.86,
+      "scriptSha256": "889cacda9391165eebd98b5eca47e079e8ba081ad3491fac85c2742a4b0df315",
+      "log": "local-api-logs/qa-c2_library_api.py.log",
+      "logSha256": "9dfad7ea95feda7536a0b500f34bfb9097139e69d2e76c952a591ad1684ad08f"
+    },
+    {
+      "script": "qa/c3_approval_api.py",
+      "exitCode": 0,
+      "elapsedSeconds": 7.906,
+      "scriptSha256": "0f2255562d9756708ac22bdfe82b4c0ad2382b2dcd60b770c28cc8785167606b",
+      "log": "local-api-logs/qa-c3_approval_api.py.log",
+      "logSha256": "7b57ba4017201ba5d71611f2c87c57c008f847e613226a40a1e4748ec6a4f651"
+    },
+    {
+      "script": "qa/c4_domain_api.py",
+      "exitCode": 0,
+      "elapsedSeconds": 5.938,
+      "scriptSha256": "ebdb9b80f0ca0082860126fa89277de2b6962c90fa949318094a609781a87be8",
+      "log": "local-api-logs/qa-c4_domain_api.py.log",
+      "logSha256": "10911c3b8fdc7d6cc309cc0e70562fdc08f271cc1eef6f9515eacfd930a18673"
+    },
+    {
+      "script": "qa/c5_core_api.py",
+      "exitCode": 0,
+      "elapsedSeconds": 6.844,
+      "scriptSha256": "0ade2bb61c5ad589fd744e217d5ca8cc63771c9b5bfce3254670f319a57f6751",
+      "log": "local-api-logs/qa-c5_core_api.py.log",
+      "logSha256": "c0a2c94d802c10c8ed32d8cdd156ded9533d46440e0bc084d620d1528a48e3dd"
+    },
+    {
+      "script": "qa/c6_core_api.py",
+      "exitCode": 0,
+      "elapsedSeconds": 7.547,
+      "scriptSha256": "75a8ae3b8a72b01fd436389dc6cb9f920947ec60fa52a19c8e169e1cdb9c136f",
+      "log": "local-api-logs/qa-c6_core_api.py.log",
+      "logSha256": "2e2352e630f1afb8997e34515c4b0d187049b073c220fe4f3de049934cb0e051"
+    },
+    {
+      "script": "qa/c6_draft_privacy_api.py",
+      "exitCode": 0,
+      "elapsedSeconds": 7.922,
+      "scriptSha256": "ae9dab5d5ba0b96a95a564b5233bf2d81630cd170c575e6ccfafd3c0d8720530",
+      "log": "local-api-logs/qa-c6_draft_privacy_api.py.log",
+      "logSha256": "457a4e9031f852a6054e484a6f40d0fd3f4d9bb1ea24f3bd943d62810473a1de"
+    },
+    {
+      "script": "qa/b1_workspace_api.py",
+      "exitCode": 0,
+      "elapsedSeconds": 4.391,
+      "scriptSha256": "044bbc4223f66c876cc97d22de115d0e17586a36fcbad8bae9c2bdb866bdb1c9",
+      "log": "local-api-logs/qa-b1_workspace_api.py.log",
+      "logSha256": "3d4be8623bf5491c4f8841b657d9aa31c4d5d29ded5d4031fd168b0552474339"
+    },
+    {
+      "script": "qa/b3_layout_api.py",
+      "exitCode": 0,
+      "elapsedSeconds": 13.718,
+      "scriptSha256": "52e089719caebfb3a7825debc433fe6e3b60025e3e1739c1d2af5acbcca29712",
+      "log": "local-api-logs/qa-b3_layout_api.py.log",
+      "logSha256": "5bbf4aa55605ac4825e8981bfbb1accd025f13bb610b61ec008b9e543c1726a0"
+    },
+    {
+      "script": "qa/b4_navigation_api.py",
+      "exitCode": 0,
+      "elapsedSeconds": 5.391,
+      "scriptSha256": "bbe16e8ac30af71f93177261bfacad4a08767451f524a17a53f3049c949e714d",
+      "log": "local-api-logs/qa-b4_navigation_api.py.log",
+      "logSha256": "aebdf6aa8fc0aedb121d7a7c975df1354e84ab524f2da8df177ae0d8f4075df7"
+    },
+    {
+      "script": "approval_test.py",
+      "exitCode": 0,
+      "elapsedSeconds": 4.422,
+      "scriptSha256": "d50f0c9d6f78ec8f95d2d13153a0bfc8578004ab8f716c6067cb294f2ee5a54b",
+      "log": "local-api-logs/approval_test.py.log",
+      "logSha256": "6b24a29d35c78c371650f18d5b645715ce6434f6304c8baa377b5fe9670081d0"
+    },
+    {
+      "script": "sharing_test.py",
+      "exitCode": 0,
+      "elapsedSeconds": 0.172,
+      "scriptSha256": "ad50b089e927d71fadacba37bb3582edb239ff29281673406b33f9fc3f618dc9",
+      "log": "local-api-logs/sharing_test.py.log",
+      "logSha256": "08f07c200fe08be877a48d252af2e8b01593c006f7d71aa9adce28183d7242e4"
+    },
+    {
+      "script": "backup_e2e.py",
+      "exitCode": 0,
+      "elapsedSeconds": 2.172,
+      "scriptSha256": "436ae9bc371580b758423f72b4ece3bfe8fab63725d452e9ec0cdbee5098261c",
+      "log": "local-api-logs/backup_e2e.py.log",
+      "logSha256": "dd35ddfa65bc1f10071f95639ac5f21726349f0d535f75e41f2f8c8837f0c6f6"
+    },
+    {
+      "script": "docs/v2r/check.py",
+      "exitCode": 0,
+      "elapsedSeconds": 0.141,
+      "scriptSha256": "1c95f41c0938c717103a5c3cc8aa0726d4af75d6ea5bc19162eaf770279e55e7",
+      "log": "local-api-logs/docs-v2r-check.py.log",
+      "logSha256": "36aa49ae001a96e1809730f026d9046a7b7e22fa02782f51470bc58cab339126"
+    }
+  ]
+}

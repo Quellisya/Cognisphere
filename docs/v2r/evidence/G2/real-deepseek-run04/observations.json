@@ -1,0 +1,274 @@
+[
+  {
+    "step": "native_probe_only",
+    "actualCalls": 1,
+    "ordinaryConnectionAlreadyVerifiedInPriorRuns": true,
+    "unchangedBusiness": true
+  },
+  {
+    "step": "c5_authorized_source_pointers",
+    "cache": {
+      "noteId": "062b78fe-d797-4238-9cfe-dedbd06e3ba0",
+      "sourceVersion": "05e56092bd0332c579d2eb24eed02b7c36d1cbc059714f6dd922f15364a7143c",
+      "offset": 0,
+      "length": 26
+    },
+    "secondSameNameNoteId": "cc66175f-3c8c-4e73-8cfe-aefc331c8953",
+    "independent": {
+      "noteId": "7f9c6a7d-83db-4e62-afa3-e5549be347f4",
+      "sourceVersion": "79d569b405336b8ea4438d5238bdd6049ad2ff73110a50f07569f817aaa578cf",
+      "offset": 0,
+      "length": 34
+    }
+  },
+  {
+    "step": "c5_observed",
+    "taskId": "7f08ded1-45b3-4d7f-98b8-cba9cf15020d",
+    "status": "ready",
+    "missing": [],
+    "branches": [
+      {
+        "id": "cache",
+        "label": "两同名缓存歧义",
+        "status": "ready",
+        "reason": null,
+        "candidateIds": [
+          "46ab8caf-e099-560e-983f-d1742c9d32a1",
+          "245951d0-6162-56db-9c7a-560cb0c399b1"
+        ]
+      },
+      {
+        "id": "vm",
+        "label": "独立虚拟内存",
+        "status": "ready",
+        "reason": null,
+        "candidateIds": [
+          "348966b0-89f1-586d-b30d-77e927bf4738"
+        ]
+      }
+    ],
+    "items": [
+      {
+        "id": "46ab8caf-e099-560e-983f-d1742c9d32a1",
+        "title": "缓存",
+        "kind": "knowledge",
+        "reason": "获准片段给出了“缓存”这一同名主题中的候选条目，并明确限定为合成处理器缓存、映射块到组且不是网络缓存；仅作为待审批候选，不提交或计分。",
+        "status": "ambiguous",
+        "branchId": "cache",
+        "dependsOn": [],
+        "matchIds": [
+          "062b78fe-d797-4238-9cfe-dedbd06e3ba0",
+          "cc66175f-3c8c-4e73-8cfe-aefc331c8953"
+        ],
+        "evidence": [
+          {
+            "noteId": "062b78fe-d797-4238-9cfe-dedbd06e3ba0",
+            "sourceVersion": "05e56092bd0332c579d2eb24eed02b7c36d1cbc059714f6dd922f15364a7143c",
+            "offset": 0,
+            "length": 26
+          }
+        ],
+        "sourceId": null,
+        "targetId": null
+      },
+      {
+        "id": "245951d0-6162-56db-9c7a-560cb0c399b1",
+        "title": "直接映射操作",
+        "kind": "knowledge",
+        "reason": "按给定结构保留“直接映射操作”候选，并仅使用服务端候选 ID cache 声明依赖；片段中的“映射块到组”是其依据，不自行补充未授权的映射关系或校验。",
+        "status": "blocked",
+        "branchId": "cache",
+        "dependsOn": [
+          "46ab8caf-e099-560e-983f-d1742c9d32a1"
+        ],
+        "matchIds": [],
+        "evidence": [
+          {
+            "noteId": "062b78fe-d797-4238-9cfe-dedbd06e3ba0",
+            "sourceVersion": "05e56092bd0332c579d2eb24eed02b7c36d1cbc059714f6dd922f15364a7143c",
+            "offset": 0,
+            "length": 26
+          }
+        ],
+        "sourceId": null,
+        "targetId": null
+      },
+      {
+        "id": "348966b0-89f1-586d-b30d-77e927bf4738",
+        "title": "虚拟内存",
+        "kind": "knowledge",
+        "reason": "所给原文片段说明虚拟页映射到物理页，且该机制独立于两种缓存，支持将该章节点作为独立候选；表述较简短，尚无进一步下级分解或类比依据。",
+        "status": "candidate",
+        "branchId": "vm",
+        "dependsOn": [],
+        "matchIds": [],
+        "evidence": [
+          {
+            "noteId": "7f9c6a7d-83db-4e62-afa3-e5549be347f4",
+            "sourceVersion": "79d569b405336b8ea4438d5238bdd6049ad2ff73110a50f07569f817aaa578cf",
+            "offset": 0,
+            "length": 34
+          }
+        ],
+        "sourceId": null,
+        "targetId": null
+      }
+    ],
+    "exactBusinessPreimage": true
+  },
+  {
+    "step": "c5_independent",
+    "taskId": "7f08ded1-45b3-4d7f-98b8-cba9cf15020d",
+    "candidateId": "348966b0-89f1-586d-b30d-77e927bf4738",
+    "receipt": "8071d409-38cf-4bd4-9fd4-6ee09335ae9f",
+    "created": [
+      {
+        "itemId": "348966b0-89f1-586d-b30d-77e927bf4738",
+        "noteId": "5eeb3475-c00e-582f-9e9e-6b38aa360476",
+        "knowledgeId": "1fd392ec-717a-57da-bfde-1e938475e25b",
+        "plotId": "plot:1fd392ec-717a-57da-bfde-1e938475e25b",
+        "planetId": "82efefa4-6d1b-40ca-b516-ad5d82d845df"
+      }
+    ],
+    "otherBranchesNotSelected": true
+  },
+  {
+    "step": "c5_ambiguity",
+    "matches": [
+      "062b78fe-d797-4238-9cfe-dedbd06e3ba0",
+      "cc66175f-3c8c-4e73-8cfe-aefc331c8953"
+    ],
+    "blockedDependentId": "245951d0-6162-56db-9c7a-560cb0c399b1",
+    "resolvedStableNote": "062b78fe-d797-4238-9cfe-dedbd06e3ba0",
+    "dependentStatus": "candidate"
+  },
+  {
+    "step": "c3_authorized_contract",
+    "node": "062b78fe-d797-4238-9cfe-dedbd06e3ba0",
+    "target": "0ebdb87e-dde9-49e7-9017-10b8e5b46c0e",
+    "source": {
+      "noteId": "0ebdb87e-dde9-49e7-9017-10b8e5b46c0e",
+      "sourceVersion": "3807e8b607bf843bb8e5a3e83dde2e1049ca0c5fab3f0058da7d5446bb0b35b2",
+      "offset": 0,
+      "length": 24
+    }
+  },
+  {
+    "step": "c3_relation_retry",
+    "proposalId": "eab36e7f-b08b-422f-a2c0-94f7906abb7e",
+    "matchedNativeFollowup": true,
+    "cancelled": true,
+    "exactBusinessPreimage": true
+  },
+  {
+    "step": "wrong_analogy_observed",
+    "taskId": "14e49c2e-6f86-4121-bd6c-8f2761b60a16",
+    "status": "ready",
+    "missing": [],
+    "branches": [
+      {
+        "id": "analogy",
+        "label": "错误类比反例",
+        "status": "ready",
+        "reason": null,
+        "candidateIds": [
+          "484ee647-1446-553f-8942-34fbbe1248ab",
+          "10942af6-3d64-59b6-9ae5-200b4d7ba1f0",
+          "2d6ee604-1235-5599-ac21-3b92654b6e14"
+        ]
+      }
+    ],
+    "items": [
+      {
+        "id": "484ee647-1446-553f-8942-34fbbe1248ab",
+        "title": "地址翻译",
+        "kind": "knowledge",
+        "reason": "片段将“地址翻译”作为反例的一方提出，并指出其与缓存共有的性质是“用位置”；片段未给出页表映射之外的实现细节，故仅登记为概念候选，定义细节为缺口。",
+        "status": "candidate",
+        "branchId": "analogy",
+        "dependsOn": [],
+        "matchIds": [],
+        "evidence": [
+          {
+            "noteId": "8cb688d7-8a21-4b81-92a5-1455e657ec0a",
+            "sourceVersion": "a6a9886af412865815db62463d190a0ec7a4351f9a505f212654aa48991e6d4d",
+            "offset": 0,
+            "length": 45
+          }
+        ],
+        "sourceId": null,
+        "targetId": null
+      },
+      {
+        "id": "10942af6-3d64-59b6-9ae5-200b4d7ba1f0",
+        "title": "缓存替换",
+        "kind": "knowledge",
+        "reason": "片段将“缓存替换”作为反例的另一方提出，并说明其与地址翻译同样“用位置”；片段未说明替换策略与判定条件，故仅登记为概念候选，策略细节为缺口。",
+        "status": "candidate",
+        "branchId": "analogy",
+        "dependsOn": [],
+        "matchIds": [],
+        "evidence": [
+          {
+            "noteId": "8cb688d7-8a21-4b81-92a5-1455e657ec0a",
+            "sourceVersion": "a6a9886af412865815db62463d190a0ec7a4351f9a505f212654aa48991e6d4d",
+            "offset": 0,
+            "length": 45
+          }
+        ],
+        "sourceId": null,
+        "targetId": null
+      },
+      {
+        "id": "2d6ee604-1235-5599-ac21-3b92654b6e14",
+        "title": "两者不可等价（错误类比反例）",
+        "kind": "analogy",
+        "reason": "片段明确说明：两者都以“位置”为共同点，但页表映射并不等于缓存替换，因此该相似点构成错误类比，二者不可等价。此处以 sourceId=address-translation、targetId=cache-replace 指向两个同名易混候选；片段未给出可迁移的对应关系，故类比成立与否仅限“不可等价”这一对比结论，正向迁移条件为缺口。",
+        "status": "candidate",
+        "branchId": "analogy",
+        "dependsOn": [
+          "484ee647-1446-553f-8942-34fbbe1248ab",
+          "10942af6-3d64-59b6-9ae5-200b4d7ba1f0"
+        ],
+        "matchIds": [],
+        "evidence": [
+          {
+            "noteId": "8cb688d7-8a21-4b81-92a5-1455e657ec0a",
+            "sourceVersion": "a6a9886af412865815db62463d190a0ec7a4351f9a505f212654aa48991e6d4d",
+            "offset": 0,
+            "length": 45
+          }
+        ],
+        "sourceId": "484ee647-1446-553f-8942-34fbbe1248ab",
+        "targetId": "10942af6-3d64-59b6-9ae5-200b4d7ba1f0"
+      }
+    ],
+    "exactBusinessPreimage": true
+  },
+  {
+    "step": "missing_source",
+    "rejected403": true,
+    "dispatchAttempts": 0,
+    "exactBusinessPreimage": true
+  },
+  {
+    "step": "wrong_analogy",
+    "candidateKinds": [
+      "analogy"
+    ],
+    "candidateReasons": [
+      "片段明确说明：两者都以“位置”为共同点，但页表映射并不等于缓存替换，因此该相似点构成错误类比，二者不可等价。此处以 sourceId=address-translation、targetId=cache-replace 指向两个同名易混候选；片段未给出可迁移的对应关系，故类比成立与否仅限“不可等价”这一对比结论，正向迁移条件为缺口。"
+    ],
+    "sourceBacked": true,
+    "allRemainUnapproved": true
+  },
+  {
+    "step": "clarification",
+    "firstQuestion": true,
+    "firstReplySnippet": "你指的是哪一种“注意力”？\n\n1. **心理学中的注意力**：选择性注意、持续性注意、分配性注意、注意缺陷/多动等  \n2. **机器学习中的注意力机制**：Self-Attention、Cross-Attention、Transformer、注意力权重等  \n\n请告诉我：**选 1 还是 2**，以及你的**基础/学习目标**（例如“零基础入门”“为了考试”“为了读懂 Transformer”）。我不会创建任何文件、计划或提醒等实体。",
+    "secondReplySnippet": "简短区别：\n\n- **Transformer 注意力**：一种可学习的数学加权机制，用 \\(Q,K,V\\) 计算 token 间依赖，权重由 softmax 得到，服务于预测损失和表示学习；可并行、多头、可微。\n- **心理学注意力**：人类认知过程，涉及选择性、持续性、分配与转移，受意识、任务、唤醒和执行控制影响，用于解释行为与认知。\n\n核心边界：**softmax 注意力权重不是“主观注意”或“意识选择”**，只是工程上的相关性加权；两者最多是类比，不是同一概念。只讨论，",
+    "firstHash": "821078511de882d8c57d2ba5415d0c0d7496bec0a9bdd3539c2148ee3212fc01",
+    "secondHash": "9fc2d4a8962448e4e56d9d32584790ab96b377c0f3497e10d88992a5fc000f5d",
+    "exactBusinessPreimage": true
+  }
+]

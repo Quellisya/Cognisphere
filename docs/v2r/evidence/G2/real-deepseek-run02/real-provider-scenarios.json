@@ -1,0 +1,52 @@
+{
+  "model": "deepseek-flash",
+  "endpoint": "https://api.deepseek.com",
+  "authorizedMaxCalls": 20,
+  "peakMaxYuan": 0.72,
+  "priorRun": {
+    "run": "real-deepseek-run01",
+    "usageSha256": "ce09c6f989c0a80277c8b5b14989bf0617b0fafe6f4894635a97de0fb0dedc39",
+    "scenarioSha256": "4747a0050404cf8ec01dff0ef3fab242481e8bcecdf9ea034dbcc49188ba6ade",
+    "priorDispatchAttempts": 3,
+    "priorPeakMicroYuan": 3404
+  },
+  "marks": [
+    {
+      "step": "connection_and_native_probe",
+      "connection": true,
+      "nativeCapability": true,
+      "actualCalls": 2,
+      "noBusinessChange": true
+    },
+    {
+      "step": "ordinary_and_ai_note",
+      "priorRunVerified": "real-deepseek-run01",
+      "replayed": false
+    },
+    {
+      "step": "scope_negative_controls",
+      "staleScope409": true,
+      "liveScopeUnapproved403": true,
+      "dispatchAttempts": 0,
+      "exactBusinessPreimage": true
+    },
+    {
+      "step": "ordinary_planet_native",
+      "proposalId": "f6575797-6427-450a-abb0-e71de8ed05de",
+      "actualChangeId": "80387a8c-f77c-402d-86fd-20b9df05bb54",
+      "planetId": "8da9566d-af2f-5601-838a-710bfa3f9c4d",
+      "createdKnowledgeCount": 0
+    }
+  ],
+  "failure": {
+    "stage": "explicit_domain_partial_import",
+    "kind": "AssertionError",
+    "details": "{'局部性复用': 'candidate-locality-reuse-01', '直接映射缓存': 'candidate-direct-mapped-cache-02', '虚拟内存概述': 'candidate-virtual-memory-overview-03'}"
+  },
+  "actualDispatchAttempts": 6,
+  "cumulativeDispatchAttempts": 9,
+  "knownPeakMicroYuan": 37080,
+  "conservativeReservedMicroYuan": 37080,
+  "cumulativeReservedMicroYuan": 40484,
+  "noRealPersonalData": true
+}

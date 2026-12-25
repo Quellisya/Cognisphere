@@ -1,0 +1,23 @@
+{
+  "mode": "original",
+  "case": "natural-pause-failure-no-artificial-lock",
+  "normalPausesBeforeFailure": 0,
+  "http": 409,
+  "detail": {
+    "code": "local-state",
+    "message": "无法保存变更检查点或权限"
+  },
+  "actualWindowsErrors": [
+    {
+      "operation": "replace",
+      "winerror": 3,
+      "errno": 2,
+      "errorType": "FileNotFoundError",
+      "sourceLength": 233,
+      "targetLength": 260,
+      "sourceExists": true,
+      "targetExists": false
+    }
+  ],
+  "businessUnchanged": true
+}

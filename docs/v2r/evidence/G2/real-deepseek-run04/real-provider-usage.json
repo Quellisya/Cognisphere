@@ -1,0 +1,552 @@
+{
+  "records": [
+    {
+      "ordinal": 1,
+      "status": "received",
+      "provider": "DeepSeek official HTTPS",
+      "model": "deepseek-flash",
+      "requestSha256": "b37575824894745880121ea035e59d0f1c4cd9edaf86ab27bfdc4044be01a2a5",
+      "requestBytes": 587,
+      "maxTokens": 2000,
+      "tools": [
+        "cognisphere_connection_probe"
+      ],
+      "toolReceiptCallIdHashes": [],
+      "usage": {
+        "prompt_tokens": 327,
+        "completion_tokens": 65
+      },
+      "peakReservationMicroYuan": 36000,
+      "httpStatus": 200,
+      "responseSha256": "852474f04e343baba44362ab4a28ceb64a6884eee4f68731effbee00887b63b9",
+      "nativeCallIdHashes": [
+        "9a437d9c439bebec20d86823f33737138d0ab987c66cc8f6e03e0cd8af5383f8"
+      ],
+      "nativeToolNames": [
+        "cognisphere_connection_probe"
+      ],
+      "reasoningPresent": true,
+      "toolArgumentTopology": [
+        {
+          "tool": "cognisphere_connection_probe",
+          "argumentKeys": [
+            "challenge"
+          ],
+          "argumentSha256": "015a340137b7039cf18ecfe9509204ac044786c87c90f21612f5b5623c1790ec"
+        }
+      ],
+      "peakCostMicroYuan": 1174
+    },
+    {
+      "ordinal": 2,
+      "status": "received",
+      "provider": "DeepSeek official HTTPS",
+      "model": "deepseek-flash",
+      "requestSha256": "bcc8cbca563b94ab796d63b1f81eb33a747866ab694da550e05ffd226fc823ae",
+      "requestBytes": 3956,
+      "maxTokens": 2000,
+      "tools": [
+        "analyze_candidates"
+      ],
+      "toolReceiptCallIdHashes": [],
+      "usage": {
+        "prompt_tokens": 1383,
+        "completion_tokens": 552
+      },
+      "peakReservationMicroYuan": 36000,
+      "httpStatus": 200,
+      "responseSha256": "ca158dcef807eee2412505c5da6260117778af44b34860896fdd07e38eb02892",
+      "nativeCallIdHashes": [
+        "17f2e1b0a90dd7a67b6fff92448baa3bef18bb55ca0505b8e247d9a5bda66c2c"
+      ],
+      "nativeToolNames": [
+        "analyze_candidates"
+      ],
+      "reasoningPresent": true,
+      "toolArgumentTopology": [
+        {
+          "tool": "analyze_candidates",
+          "argumentKeys": [
+            "items"
+          ],
+          "argumentSha256": "104bd9cf95ef16845f9977fc43d27013106bbfab979152ebeeee48f5576de8fa",
+          "items": [
+            {
+              "id": "cache",
+              "kind": "knowledge",
+              "title": "缓存",
+              "dependsOn": [],
+              "keys": [
+                "dependsOn",
+                "evidence",
+                "id",
+                "kind",
+                "reason",
+                "title"
+              ],
+              "evidence": [
+                {
+                  "noteId": "062b78fe-d797-4238-9cfe-dedbd06e3ba0",
+                  "sourceVersion": "05e56092bd0332c579d2eb24eed02b7c36d1cbc059714f6dd922f15364a7143c",
+                  "offset": 0,
+                  "length": 26
+                }
+              ]
+            },
+            {
+              "id": "mapping",
+              "kind": "knowledge",
+              "title": "直接映射操作",
+              "dependsOn": [
+                "cache"
+              ],
+              "keys": [
+                "dependsOn",
+                "evidence",
+                "id",
+                "kind",
+                "reason",
+                "title"
+              ],
+              "evidence": [
+                {
+                  "noteId": "062b78fe-d797-4238-9cfe-dedbd06e3ba0",
+                  "sourceVersion": "05e56092bd0332c579d2eb24eed02b7c36d1cbc059714f6dd922f15364a7143c",
+                  "offset": 0,
+                  "length": 26
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "peakCostMicroYuan": 7182
+    },
+    {
+      "ordinal": 3,
+      "status": "received",
+      "provider": "DeepSeek official HTTPS",
+      "model": "deepseek-flash",
+      "requestSha256": "70766559423680a52670af7ec6ea5008468123c2362395e929b341041b793594",
+      "requestBytes": 4150,
+      "maxTokens": 2000,
+      "tools": [],
+      "toolReceiptCallIdHashes": [
+        "17f2e1b0a90dd7a67b6fff92448baa3bef18bb55ca0505b8e247d9a5bda66c2c"
+      ],
+      "usage": {
+        "prompt_tokens": 1101,
+        "completion_tokens": 492
+      },
+      "peakReservationMicroYuan": 36000,
+      "httpStatus": 200,
+      "responseSha256": "606bb5a592e1cb60bcfa559e01fed7bc8684c09f7fef6f39f883b651a0df9747",
+      "nativeCallIdHashes": [],
+      "nativeToolNames": [],
+      "reasoningPresent": true,
+      "toolArgumentTopology": [],
+      "peakCostMicroYuan": 6138
+    },
+    {
+      "ordinal": 4,
+      "status": "received",
+      "provider": "DeepSeek official HTTPS",
+      "model": "deepseek-flash",
+      "requestSha256": "c4ddcd0e66e537089406d326ebde6e4823a124de351478a813693c0f5f78b073",
+      "requestBytes": 3859,
+      "maxTokens": 2000,
+      "tools": [
+        "analyze_candidates"
+      ],
+      "toolReceiptCallIdHashes": [],
+      "usage": {
+        "prompt_tokens": 1360,
+        "completion_tokens": 231
+      },
+      "peakReservationMicroYuan": 36000,
+      "httpStatus": 200,
+      "responseSha256": "6f1d6cd323a5237138fa876b82d8d2e1fb304bdcd1f45e5bf646cadbde909465",
+      "nativeCallIdHashes": [
+        "0f2a7db811b8a3b679689c6ca2d1284b6ed524883db9c7f3301a8bbb92e941c2"
+      ],
+      "nativeToolNames": [
+        "analyze_candidates"
+      ],
+      "reasoningPresent": true,
+      "toolArgumentTopology": [
+        {
+          "tool": "analyze_candidates",
+          "argumentKeys": [
+            "items"
+          ],
+          "argumentSha256": "34d4fe6968c24a78cd55f07ae46a89f5ae1af037c8ac38a53588d5d64af88855",
+          "items": [
+            {
+              "id": "vm",
+              "kind": "knowledge",
+              "title": "虚拟内存",
+              "level": "concept",
+              "dependsOn": [],
+              "keys": [
+                "dependsOn",
+                "evidence",
+                "id",
+                "kind",
+                "level",
+                "reason",
+                "title"
+              ],
+              "evidence": [
+                {
+                  "noteId": "7f9c6a7d-83db-4e62-afa3-e5549be347f4",
+                  "sourceVersion": "79d569b405336b8ea4438d5238bdd6049ad2ff73110a50f07569f817aaa578cf",
+                  "offset": 0,
+                  "length": 34
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "peakCostMicroYuan": 4568
+    },
+    {
+      "ordinal": 5,
+      "status": "received",
+      "provider": "DeepSeek official HTTPS",
+      "model": "deepseek-flash",
+      "requestSha256": "fbb89dc9e00d33fe0e0e9874ed20f9beee4d60067de51711601f103da66e5310",
+      "requestBytes": 2745,
+      "maxTokens": 2000,
+      "tools": [],
+      "toolReceiptCallIdHashes": [
+        "0f2a7db811b8a3b679689c6ca2d1284b6ed524883db9c7f3301a8bbb92e941c2"
+      ],
+      "usage": {
+        "prompt_tokens": 758,
+        "completion_tokens": 195
+      },
+      "peakReservationMicroYuan": 36000,
+      "httpStatus": 200,
+      "responseSha256": "d6bff35a4a89ca7b62d34c7bee1596c9ee3e5c953f2827e08f8f771dd21b2aa1",
+      "nativeCallIdHashes": [],
+      "nativeToolNames": [],
+      "reasoningPresent": false,
+      "toolArgumentTopology": [],
+      "peakCostMicroYuan": 3076
+    },
+    {
+      "ordinal": 6,
+      "status": "received",
+      "provider": "DeepSeek official HTTPS",
+      "model": "deepseek-flash",
+      "requestSha256": "98628f4651fec53f26f75340ce9c5194649f963f60a197a13fca73fce9cc49f7",
+      "requestBytes": 5706,
+      "maxTokens": 2000,
+      "tools": [
+        "propose_changes"
+      ],
+      "toolReceiptCallIdHashes": [],
+      "usage": {
+        "prompt_tokens": 1911,
+        "completion_tokens": 377
+      },
+      "peakReservationMicroYuan": 36000,
+      "httpStatus": 200,
+      "responseSha256": "ac71db8fdf9d2c5dc65f0c25d680fa3cba85a344698413687451ae6bf50ea23d",
+      "nativeCallIdHashes": [
+        "88a48cfb1894c05ab0de417e5091f9c30e1bb3ae664708124e7fae3fb7b7f173"
+      ],
+      "nativeToolNames": [
+        "propose_changes"
+      ],
+      "reasoningPresent": true,
+      "toolArgumentTopology": [
+        {
+          "tool": "propose_changes",
+          "argumentKeys": [
+            "operations",
+            "title"
+          ],
+          "argumentSha256": "af47cd9b19ad501bc869735cfa05fdf13a97f95ff0f1f6d70d3d94f807e5b6a2",
+          "operations": [
+            {
+              "id": "edge",
+              "kind": "relation",
+              "action": "create",
+              "keys": [
+                "action",
+                "id",
+                "kind",
+                "reason",
+                "relation"
+              ],
+              "relation": {
+                "node": "062b78fe-d797-4238-9cfe-dedbd06e3ba0",
+                "target": "0ebdb87e-dde9-49e7-9017-10b8e5b46c0e",
+                "kind": "依赖"
+              },
+              "evidence": null
+            },
+            {
+              "id": "proof",
+              "kind": "evidence",
+              "action": "attach",
+              "dependsOn": [
+                "edge"
+              ],
+              "keys": [
+                "action",
+                "dependsOn",
+                "evidence",
+                "id",
+                "kind",
+                "reason"
+              ],
+              "relation": null,
+              "evidence": {
+                "relationId": "edge",
+                "noteId": "0ebdb87e-dde9-49e7-9017-10b8e5b46c0e",
+                "sourceVersion": "3807e8b607bf843bb8e5a3e83dde2e1049ca0c5fab3f0058da7d5446bb0b35b2",
+                "offset": 0,
+                "length": 24,
+                "method": "original",
+                "originIds": [],
+                "stance": "support",
+                "keys": [
+                  "claim",
+                  "conditions",
+                  "length",
+                  "method",
+                  "noteId",
+                  "offset",
+                  "originIds",
+                  "relationId",
+                  "sourceVersion",
+                  "stance"
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "peakCostMicroYuan": 6838
+    },
+    {
+      "ordinal": 7,
+      "status": "received",
+      "provider": "DeepSeek official HTTPS",
+      "model": "deepseek-flash",
+      "requestSha256": "fba5d48652b375759bad0b65c13b14e4e92e0571aa925165e39cdaf160c9e309",
+      "requestBytes": 3452,
+      "maxTokens": 2000,
+      "tools": [],
+      "toolReceiptCallIdHashes": [
+        "88a48cfb1894c05ab0de417e5091f9c30e1bb3ae664708124e7fae3fb7b7f173"
+      ],
+      "usage": {
+        "prompt_tokens": 1031,
+        "completion_tokens": 448
+      },
+      "peakReservationMicroYuan": 36000,
+      "httpStatus": 200,
+      "responseSha256": "b9d6bcfd611b2e63011f9dda1b1f37b56306e123159ca0aba53948090c451c71",
+      "nativeCallIdHashes": [],
+      "nativeToolNames": [],
+      "reasoningPresent": true,
+      "toolArgumentTopology": [],
+      "peakCostMicroYuan": 5646
+    },
+    {
+      "ordinal": 8,
+      "status": "received",
+      "provider": "DeepSeek official HTTPS",
+      "model": "deepseek-flash",
+      "requestSha256": "ea2f14fd0183ae2d7d30029b96eee05f5f8399fa98be2e6d84e5edb21221f6e1",
+      "requestBytes": 4025,
+      "maxTokens": 2000,
+      "tools": [
+        "analyze_candidates"
+      ],
+      "toolReceiptCallIdHashes": [],
+      "usage": {
+        "prompt_tokens": 1403,
+        "completion_tokens": 875
+      },
+      "peakReservationMicroYuan": 36000,
+      "httpStatus": 200,
+      "responseSha256": "291f048da0de664a478df840bd45f6d64b52fc8a079e22bb0f3ad2e917635275",
+      "nativeCallIdHashes": [
+        "d339113916d1f2e7a63e7a3440319698650c43df3f99369a954bea215522abe6"
+      ],
+      "nativeToolNames": [
+        "analyze_candidates"
+      ],
+      "reasoningPresent": true,
+      "toolArgumentTopology": [
+        {
+          "tool": "analyze_candidates",
+          "argumentKeys": [
+            "items"
+          ],
+          "argumentSha256": "f7e38e1ee9c343b79424c7b23c73d90d3eac53a9a14da4e138c1db8259ed1807",
+          "items": [
+            {
+              "id": "address-translation",
+              "kind": "knowledge",
+              "title": "地址翻译",
+              "level": "concept",
+              "keys": [
+                "evidence",
+                "id",
+                "kind",
+                "level",
+                "reason",
+                "title"
+              ],
+              "evidence": [
+                {
+                  "noteId": "8cb688d7-8a21-4b81-92a5-1455e657ec0a",
+                  "sourceVersion": "a6a9886af412865815db62463d190a0ec7a4351f9a505f212654aa48991e6d4d",
+                  "offset": 0,
+                  "length": 45
+                }
+              ]
+            },
+            {
+              "id": "cache-replace",
+              "kind": "knowledge",
+              "title": "缓存替换",
+              "level": "concept",
+              "keys": [
+                "evidence",
+                "id",
+                "kind",
+                "level",
+                "reason",
+                "title"
+              ],
+              "evidence": [
+                {
+                  "noteId": "8cb688d7-8a21-4b81-92a5-1455e657ec0a",
+                  "sourceVersion": "a6a9886af412865815db62463d190a0ec7a4351f9a505f212654aa48991e6d4d",
+                  "offset": 0,
+                  "length": 45
+                }
+              ]
+            },
+            {
+              "id": "contrast",
+              "kind": "analogy",
+              "title": "两者不可等价（错误类比反例）",
+              "level": "cross-domain",
+              "dependsOn": [
+                "address-translation",
+                "cache-replace"
+              ],
+              "sourceId": "address-translation",
+              "targetId": "cache-replace",
+              "keys": [
+                "dependsOn",
+                "evidence",
+                "id",
+                "kind",
+                "level",
+                "reason",
+                "sourceId",
+                "targetId",
+                "title"
+              ],
+              "evidence": [
+                {
+                  "noteId": "8cb688d7-8a21-4b81-92a5-1455e657ec0a",
+                  "sourceVersion": "a6a9886af412865815db62463d190a0ec7a4351f9a505f212654aa48991e6d4d",
+                  "offset": 0,
+                  "length": 45
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "peakCostMicroYuan": 9806
+    },
+    {
+      "ordinal": 9,
+      "status": "received",
+      "provider": "DeepSeek official HTTPS",
+      "model": "deepseek-flash",
+      "requestSha256": "6a9a900fd4075fbd47c05cbdfb9eb2d44e2d3ccec2a57d246fe697bf89686f3c",
+      "requestBytes": 5154,
+      "maxTokens": 2000,
+      "tools": [],
+      "toolReceiptCallIdHashes": [
+        "d339113916d1f2e7a63e7a3440319698650c43df3f99369a954bea215522abe6"
+      ],
+      "usage": {
+        "prompt_tokens": 1445,
+        "completion_tokens": 188
+      },
+      "peakReservationMicroYuan": 36000,
+      "httpStatus": 200,
+      "responseSha256": "698054fc1a71a120eb17bca31c071745c129995e542bd2f07edb7927ca9c50b1",
+      "nativeCallIdHashes": [],
+      "nativeToolNames": [],
+      "reasoningPresent": true,
+      "toolArgumentTopology": [],
+      "peakCostMicroYuan": 4394
+    },
+    {
+      "ordinal": 10,
+      "status": "received",
+      "provider": "DeepSeek official HTTPS",
+      "model": "deepseek-flash",
+      "requestSha256": "eeb304d8cb5f0042520914d5ab233eab458b506b0f3bfe3b983f8f9db25ddc13",
+      "requestBytes": 235,
+      "maxTokens": 2000,
+      "tools": [],
+      "toolReceiptCallIdHashes": [],
+      "usage": {
+        "prompt_tokens": 56,
+        "completion_tokens": 272
+      },
+      "peakReservationMicroYuan": 36000,
+      "httpStatus": 200,
+      "responseSha256": "247b9dec7fa8aaa7db4e72847c369e492bbe92e574d5361729ed0314a714c6d0",
+      "nativeCallIdHashes": [],
+      "nativeToolNames": [],
+      "reasoningPresent": true,
+      "toolArgumentTopology": [],
+      "peakCostMicroYuan": 2288
+    },
+    {
+      "ordinal": 11,
+      "status": "received",
+      "provider": "DeepSeek official HTTPS",
+      "model": "deepseek-flash",
+      "requestSha256": "c4cdff2cc4d9fc568621353f4f2071aeb88ba2a266d32aaa4f602d71985e26a0",
+      "requestBytes": 218,
+      "maxTokens": 2000,
+      "tools": [],
+      "toolReceiptCallIdHashes": [],
+      "usage": {
+        "prompt_tokens": 54,
+        "completion_tokens": 455
+      },
+      "peakReservationMicroYuan": 36000,
+      "httpStatus": 200,
+      "responseSha256": "7b2f44ab8aadce357ca3cb7301ea81ca7ec8d67525926bb54944032e1db1f2ad",
+      "nativeCallIdHashes": [],
+      "nativeToolNames": [],
+      "reasoningPresent": true,
+      "toolArgumentTopology": [],
+      "peakCostMicroYuan": 3748
+    }
+  ],
+  "stopped": false,
+  "limitCalls": 11,
+  "maxRequestBytes": 9000,
+  "maxInputTokens": 10000,
+  "maxOutputTokens": 2000,
+  "peakReservationMicroYuan": 36000
+}

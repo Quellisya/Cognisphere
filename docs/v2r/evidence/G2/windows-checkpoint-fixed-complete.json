@@ -1,0 +1,121 @@
+{
+  "mode": "fixed",
+  "actualWindowsHandle": true,
+  "actualProductionHTTP": true,
+  "marks": [
+    {
+      "case": "normal-real-path",
+      "successfulPauses": 6,
+      "checkpointPathLength": 260,
+      "businessUnchanged": true
+    },
+    {
+      "case": "transient-real-windows-target-lock",
+      "http": 200,
+      "actualWindowsErrors": [
+        {
+          "operation": "replace",
+          "winerror": 5,
+          "errno": 13,
+          "errorType": "PermissionError",
+          "sourceLength": 237,
+          "targetLength": 264,
+          "sourceExists": true,
+          "targetExists": true
+        },
+        {
+          "operation": "replace",
+          "winerror": 5,
+          "errno": 13,
+          "errorType": "PermissionError",
+          "sourceLength": 237,
+          "targetLength": 264,
+          "sourceExists": true,
+          "targetExists": true
+        },
+        {
+          "operation": "replace",
+          "winerror": 5,
+          "errno": 13,
+          "errorType": "PermissionError",
+          "sourceLength": 237,
+          "targetLength": 264,
+          "sourceExists": true,
+          "targetExists": true
+        }
+      ],
+      "stableProposalId": "a4701210-82d0-4c76-b640-94843a4ed907",
+      "businessUnchanged": true,
+      "oldVersion": 1,
+      "newVersion": 2,
+      "oldCheckpointPreservedOnFailure": false
+    },
+    {
+      "case": "persistent-windows-target-lock-fail-closed",
+      "http": 409,
+      "actualWindowsErrors": [
+        {
+          "operation": "replace",
+          "winerror": 5,
+          "errno": 13,
+          "errorType": "PermissionError",
+          "sourceLength": 237,
+          "targetLength": 264,
+          "sourceExists": true,
+          "targetExists": true
+        },
+        {
+          "operation": "replace",
+          "winerror": 5,
+          "errno": 13,
+          "errorType": "PermissionError",
+          "sourceLength": 237,
+          "targetLength": 264,
+          "sourceExists": true,
+          "targetExists": true
+        },
+        {
+          "operation": "replace",
+          "winerror": 5,
+          "errno": 13,
+          "errorType": "PermissionError",
+          "sourceLength": 237,
+          "targetLength": 264,
+          "sourceExists": true,
+          "targetExists": true
+        },
+        {
+          "operation": "replace",
+          "winerror": 5,
+          "errno": 13,
+          "errorType": "PermissionError",
+          "sourceLength": 237,
+          "targetLength": 264,
+          "sourceExists": true,
+          "targetExists": true
+        },
+        {
+          "operation": "replace",
+          "winerror": 5,
+          "errno": 13,
+          "errorType": "PermissionError",
+          "sourceLength": 237,
+          "targetLength": 264,
+          "sourceExists": true,
+          "targetExists": true
+        }
+      ],
+      "checkpointBytesUnchanged": true,
+      "oldVersionStillUsable": true,
+      "noStageResidue": true,
+      "businessUnchanged": true
+    },
+    {
+      "case": "actual-process-restart-paused-no-replay",
+      "stablePausedCount": 8,
+      "freshSameIdPreview": true,
+      "oldConfirmation409": true,
+      "businessUnchanged": true
+    }
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "authorizedCumulativeDispatchLimit": 28,
+  "actualDispatchAttempts": 28,
+  "actualHTTP200Count": 28,
+  "completeUsageCount": 28,
+  "knownInputTokens": 26870,
+  "knownOutputTokens": 11867,
+  "peakCostMicroYuan": 148676,
+  "actualMatchedNativeFollowups": 8,
+  "actualUnmatchedNativeFollowups": 0,
+  "maxObservedRequestBytes": 5706,
+  "maxObservedPromptTokens": 1911,
+  "maxObservedCompletionTokens": 1347,
+  "files": [
+    {
+      "path": "docs/v2r/evidence/G2/real-deepseek-run01/real-provider-scenarios.json",
+      "sha256": "4747a0050404cf8ec01dff0ef3fab242481e8bcecdf9ea034dbcc49188ba6ade",
+      "bytes": 1008
+    },
+    {
+      "path": "docs/v2r/evidence/G2/real-deepseek-run01/real-provider-usage.json",
+      "sha256": "ce09c6f989c0a80277c8b5b14989bf0617b0fafe6f4894635a97de0fb0dedc39",
+      "bytes": 2559
+    },
+    {
+      "path": "docs/v2r/evidence/G2/real-deepseek-run02/real-provider-scenarios.json",
+      "sha256": "6cc3773e820e2c8a9b38b0ac7c1fbe6608677a0703eec87126bb1da829927940",
+      "bytes": 1730
+    },
+    {
+      "path": "docs/v2r/evidence/G2/real-deepseek-run02/real-provider-usage.json",
+      "sha256": "abe9b2f938485b7d68f1940dc2aef53abb6e74c5e0103ee2a6840b66ac1a78c2",
+      "bytes": 5237
+    },
+    {
+      "path": "docs/v2r/evidence/G2/real-deepseek-run03/observations.json",
+      "sha256": "5ab6bbb79732dcac4843f7619c46341315717b7a5910506b07d0b2af34b59932",
+      "bytes": 4384
+    },
+    {
+      "path": "docs/v2r/evidence/G2/real-deepseek-run03/real-provider-scenarios.json",
+      "sha256": "91a275af699075b6b6ea31441137041a24c8a430df9ce124ec2095e78ccad2e6",
+      "bytes": 6197
+    },
+    {
+      "path": "docs/v2r/evidence/G2/real-deepseek-run03/real-provider-usage.json",
+      "sha256": "0d3b29932541cd3b8e5c2782e0534cb661bb2dabd761ce6bb689749fd6a9df28",
+      "bytes": 7030
+    },
+    {
+      "path": "docs/v2r/evidence/G2/real-deepseek-run04/c3-actual-validation.json",
+      "sha256": "19adc23e81e6addbe6d2e8bc1c406bcf512260e29b562f4f11dd53ee6d42f235",
+      "bytes": 891
+    },
+    {
+      "path": "docs/v2r/evidence/G2/real-deepseek-run04/observations.json",
+      "sha256": "c58ef82c181c3ef0f870f9bcc7c0fe749b482906faafef837a121343369fe453",
+      "bytes": 11050
+    },
+    {
+      "path": "docs/v2r/evidence/G2/real-deepseek-run04/real-provider-scenarios.json",
+      "sha256": "07403b0d4f74b80f1053faca14699b9f47b3234ac6b5de5185088ea862391fcf",
+      "bytes": 12766
+    },
+    {
+      "path": "docs/v2r/evidence/G2/real-deepseek-run04/real-provider-usage.json",
+      "sha256": "08f082639bd0219130bc666b24fbfd6f6d2763a1c37f14caf2c402b336441398",
+      "bytes": 17504
+    },
+    {
+      "path": "docs/v2r/evidence/G2/real-deepseek-report.md",
+      "sha256": "07f33b48d29591c253534de39b6eff8d9d18f2da4fa7cd67dbb052371ad4ab91",
+      "bytes": 9363
+    },
+    {
+      "path": "qa/g2_deepseek_authorized.py",
+      "sha256": "8f2404593fab8a3e4506b1550a54169808b26646dd2a516c4b142b76e210c964",
+      "bytes": 32621
+    },
+    {
+      "path": "qa/g2_deepseek_diagnostic.py",
+      "sha256": "ca99e93147a855c3760f6bbf98bff93c6fcb506846a562f0a4f83530d1c89414",
+      "bytes": 18441
+    }
+  ]
+}

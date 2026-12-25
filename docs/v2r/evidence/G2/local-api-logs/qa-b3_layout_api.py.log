@@ -1,0 +1,2 @@
+B3 real-loopback API: explicit formal identity, no implicit placement, readonly preview, verified fixture vs pending, persistent non-overlapping plots, aliases, stale preview and scope, restart PASS
+B3 startup regression: absent maintenance untouched; existing local pending job resumes, online pending pauses

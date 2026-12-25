@@ -159,7 +159,7 @@ class Service:
         self.domains=domains;self.home=domains.home;self.active=domains.active;self.db=domains.db;self.usage=usage
         self.plans={};self.tasks={};self.ignored={}
     def root_key(self,root):return guide_api.profile_id(root)
-    def file(self,key):return self.home/'analysis-checkpoints'/(key+'.json')
+    def file(self,key):return c3.local_state_path(self.home/'analysis-checkpoints'/(key+'.json'))
     def task_map(self,key):
         if key not in self.tasks:
             data=c3.read_json(self.file(key),{'tasks':{},'ignored':[]})
@@ -307,7 +307,12 @@ class Service:
         for b in t['branches']:
             sc=guide_scopes.SCOPES.get(b['scopeId'])
             if sc and sc['identity']==self.root_key(root):sc['active']=False
-        self.save(self.root_key(root))
+        try:self.save(self.root_key(root))
+        except Exception:
+            # A failed durable pause cannot be advertised as resumable. Do
+            # not reactivate revoked child scopes merely to roll back the UI.
+            if action=='pause':self.invalidate(t,'检查点保存失败，已停止当前任务；请重新授权并分析')
+            raise
     def resume(self,root,db,t,token):
         if t['status']!='paused' or not t.get('checkpoint'):fail(409,'task-state','仅暂停检查点可恢复')
         if t.get('_reserved',0):fail(409,'inflight','此前已发出的请求仍在结束；请稍后恢复')
@@ -333,6 +338,7 @@ class Service:
             child=guide_scopes.create(guide_scopes.ScopeRequest(path=str(root),label=b['label'],galaxyIds=childgids,noteIds=nids,maxCalls=min(3 if b['nativeProbeRequired'] else 2,p['maxCalls']),maxInputChars=p['maxInputChars']),key,profile,ctx,p['scopeId'])
             guide_scopes.SCOPES[child['id']]['model']=b['model']
             branches.append(dict(id=b['id'],label=b['label'],model=b['model'],scopeId=child['id'],nativeProbeRequired=b['nativeProbeRequired'],status='queued',candidateIds=[],usage=blank_usage()))
+        new_children=[b['scopeId'] for b in branches]
         t={**p,'id':uid,'status':'running','version':1,'branches':branches,'items':[],'missing':[],'usage':blank_usage(),'model':guide_api.active_model(profile),'service':guide_api.destination(profile),'createdAt':int(time()),'_reserved':0,'_raw':{},'_resolutions':{},'_ignoredItems':set(),'handoffs':[],'applied':[],'provenance':[],'candidateStructure':[]}
         t['_runId']=uuid4().hex
         if prior:
@@ -347,7 +353,15 @@ class Service:
             t['_historicalStructure']=[i for i in prior.get('candidateStructure',[]) if i['branchId'] in prior['checkpoint']['completedBranchIds']]
             t['candidateStructure']=list(t['_historicalStructure'])
         t['_prompt']=t.pop('prompt');t.pop('allowPaid',None)
-        self.plans.pop(data.previewToken,None);tasks[uid]=t;self.save(key)
+        tasks[uid]=t
+        try:self.save(key)
+        except Exception:
+            if prior:tasks[uid]=prior
+            else:tasks.pop(uid,None)
+            for child in new_children:
+                if child in guide_scopes.SCOPES:guide_scopes.SCOPES[child]['active']=False
+            raise
+        self.plans.pop(data.previewToken,None)
         Thread(target=self.coordinate,args=(str(root),key,uid,t['_runId']),daemon=True,name='c5-analysis-'+uid[:8]).start()
         return self.snapshot(t)
     def running(self,root,db,t,branch):

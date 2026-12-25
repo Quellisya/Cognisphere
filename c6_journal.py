@@ -72,13 +72,14 @@ class Service:
         self.home=home;self.active=active;self.database=database;self.changes=changes;self.domains=domains;self.analyses=analyses
         self.clean_previews={};self.grant_previews={};self.grants={}
     def key(self,root):return guide_api.profile_id(root)
-    def exists(self,root):return (self.home/"journal"/(self.key(root)+".sqlite3")).is_file()
+    def journal_file(self,root):return c3.local_state_path(self.home/"journal"/(self.key(root)+".sqlite3"))
+    def exists(self,root):return self.journal_file(root).is_file()
     def check_secret(self,root,value):
         key=guide_api.load_profile(self.home,self.key(root))["key"]
         if key and key in c3.canonical(value):fail(422,"secret","请勿在记忆、名称或风格中保存服务密钥")
     @contextmanager
     def store(self,root):
-        file=self.home/'journal'/ (self.key(root)+'.sqlite3')
+        file=self.journal_file(root)
         file.parent.mkdir(parents=True,exist_ok=True)
         db=sqlite3.connect(file,timeout=10);db.row_factory=sqlite3.Row
         try:
@@ -535,8 +536,11 @@ CREATE TABLE IF NOT EXISTS submitted_draft_edits (conversation_id TEXT NOT NULL 
                 p.update(origin='manual',scopeId=None,grantRevision=None)
                 result=self.changes.revise(root,db,c3.PreviewRequest(path=str(root),proposalId=uid,expectedVersion=data.version))
                 return dict(task=self.task_detail(root,db,kind,uid),preview=result)
+            prior=p.copy()
             p.update(status='paused' if action=='pause' else 'cancelled',version=p['version']+1,expiresAt=0,grantRevision=None,scopeId=None)
-            self.changes.save_checkpoints(root)
+            try:self.changes.save_checkpoints(root)
+            except Exception:
+                p.clear();p.update(prior);raise
         else:
             p=self.domains.saved(root,db,uid)
             if action=='resume':
@@ -546,8 +550,11 @@ CREATE TABLE IF NOT EXISTS submitted_draft_edits (conversation_id TEXT NOT NULL 
                 cls={'domain':c4.DomainRequest,'material':c4.MaterialRequest,'public':c4.PublicRequest}[p['kind']]
                 result=self.domains.revise(root,db,cls(path=str(root),proposalId=uid,expectedVersion=data.version),p['kind'])
                 return dict(task=self.task_detail(root,db,kind,uid),preview=result)
+            prior=p.copy()
             p.update(status='paused' if action=='pause' else 'cancelled',version=p['version']+1,expiresAt=0,grantRevision=None,scopeId=None)
-            self.domains.pause_save(root)
+            try:self.domains.pause_save(root)
+            except Exception:
+                p.clear();p.update(prior);raise
             if p['kind']=='domain' and db.dialect.has_table(db,'c4_blueprints'):
                 db.execute(text('UPDATE c4_blueprints SET state=:s WHERE instance=:i AND id=:id'),dict(s=c3.canonical({**p,'preview':None}),i=self.domains.ident(root),id=uid))
         self.note_plan(root,kind,p)

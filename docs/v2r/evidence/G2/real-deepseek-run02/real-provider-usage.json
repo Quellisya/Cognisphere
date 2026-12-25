@@ -1,0 +1,164 @@
+{
+  "records": [
+    {
+      "ordinal": 1,
+      "status": "received",
+      "provider": "DeepSeek official HTTPS",
+      "model": "deepseek-flash",
+      "requestSha256": "e2bdc98f100889969ad6a6512ef9bac3d32ebbf85e5d7fe3ad9ce32a268d8243",
+      "requestBytes": 102,
+      "maxTokens": 2000,
+      "tools": [],
+      "toolReceiptCallIdHashes": [],
+      "usage": {
+        "prompt_tokens": 32,
+        "completion_tokens": 12
+      },
+      "peakReservationMicroYuan": 36000,
+      "httpStatus": 200,
+      "responseSha256": "3f21c5eed23ddccaeb67d6eb0e5794a9b87abf57e5cef7ebb64a479f24f60b42",
+      "nativeCallIdHashes": [],
+      "nativeToolNames": [],
+      "reasoningPresent": true,
+      "peakCostMicroYuan": 160
+    },
+    {
+      "ordinal": 2,
+      "status": "received",
+      "provider": "DeepSeek official HTTPS",
+      "model": "deepseek-flash",
+      "requestSha256": "b37575824894745880121ea035e59d0f1c4cd9edaf86ab27bfdc4044be01a2a5",
+      "requestBytes": 587,
+      "maxTokens": 2000,
+      "tools": [
+        "cognisphere_connection_probe"
+      ],
+      "toolReceiptCallIdHashes": [],
+      "usage": {
+        "prompt_tokens": 327,
+        "completion_tokens": 75
+      },
+      "peakReservationMicroYuan": 36000,
+      "httpStatus": 200,
+      "responseSha256": "5c0f7a2678ce9ce26ca3ec75f299cb781f67c835f9563d219d0da487ea692eaf",
+      "nativeCallIdHashes": [
+        "232218ba3ee5aca8bb897e2a1b7415a2d018a00da4001c94200a5e2c81ccf737"
+      ],
+      "nativeToolNames": [
+        "cognisphere_connection_probe"
+      ],
+      "reasoningPresent": true,
+      "peakCostMicroYuan": 1254
+    },
+    {
+      "ordinal": 3,
+      "status": "received",
+      "provider": "DeepSeek official HTTPS",
+      "model": "deepseek-flash",
+      "requestSha256": "c1e9a9de32cfbc7fd5909de5af9823c85dc08553ef706aa4bafcdcbb67ee3f38",
+      "requestBytes": 4764,
+      "maxTokens": 2000,
+      "tools": [
+        "propose_domain"
+      ],
+      "toolReceiptCallIdHashes": [],
+      "usage": {
+        "prompt_tokens": 1679,
+        "completion_tokens": 567
+      },
+      "peakReservationMicroYuan": 36000,
+      "httpStatus": 200,
+      "responseSha256": "2d6cc9a530e3d916abd1f7aebe357038ff6be86b1009abe545e3dc79bfe8f05a",
+      "nativeCallIdHashes": [
+        "9464108c61bb1143ec1a662c1f5262f59ec4edc933cf04cb059777a847dd17ab"
+      ],
+      "nativeToolNames": [
+        "propose_domain"
+      ],
+      "reasoningPresent": true,
+      "peakCostMicroYuan": 7894
+    },
+    {
+      "ordinal": 4,
+      "status": "received",
+      "provider": "DeepSeek official HTTPS",
+      "model": "deepseek-flash",
+      "requestSha256": "24aa5d1dffffb82e8017175d7516bc2ed26150ccd6ca192667cf8cc66dd81433",
+      "requestBytes": 1883,
+      "maxTokens": 2000,
+      "tools": [],
+      "toolReceiptCallIdHashes": [
+        "9464108c61bb1143ec1a662c1f5262f59ec4edc933cf04cb059777a847dd17ab"
+      ],
+      "usage": {
+        "prompt_tokens": 925,
+        "completion_tokens": 302
+      },
+      "peakReservationMicroYuan": 36000,
+      "httpStatus": 200,
+      "responseSha256": "5f71ff0f54a934fd57b00fc033df9809729be7275acbc384deba022b863c5d00",
+      "nativeCallIdHashes": [],
+      "nativeToolNames": [],
+      "reasoningPresent": true,
+      "peakCostMicroYuan": 4266
+    },
+    {
+      "ordinal": 5,
+      "status": "received",
+      "provider": "DeepSeek official HTTPS",
+      "model": "deepseek-flash",
+      "requestSha256": "39021ee077977462cfc96b19b8eef848db393aeadf0b7a56513f6c5475477242",
+      "requestBytes": 4939,
+      "maxTokens": 2000,
+      "tools": [
+        "propose_domain"
+      ],
+      "toolReceiptCallIdHashes": [],
+      "usage": {
+        "prompt_tokens": 1742,
+        "completion_tokens": 1347
+      },
+      "peakReservationMicroYuan": 36000,
+      "httpStatus": 200,
+      "responseSha256": "29ff14d8051ec9ef4b99b394d739d71a687f0040651c70f0234b6590818e8942",
+      "nativeCallIdHashes": [
+        "7ed68d56b7ef0dc4ea5fa546d4e44db12750015bc6eebdb7dbd74b173cd2eeb2"
+      ],
+      "nativeToolNames": [
+        "propose_domain"
+      ],
+      "reasoningPresent": true,
+      "peakCostMicroYuan": 14260
+    },
+    {
+      "ordinal": 6,
+      "status": "received",
+      "provider": "DeepSeek official HTTPS",
+      "model": "deepseek-flash",
+      "requestSha256": "e8944369e06e66bb7231a2a76209cd96c49d92684b87ceaf797b5d311f1d463a",
+      "requestBytes": 4149,
+      "maxTokens": 2000,
+      "tools": [],
+      "toolReceiptCallIdHashes": [
+        "7ed68d56b7ef0dc4ea5fa546d4e44db12750015bc6eebdb7dbd74b173cd2eeb2"
+      ],
+      "usage": {
+        "prompt_tokens": 1771,
+        "completion_tokens": 713
+      },
+      "peakReservationMicroYuan": 36000,
+      "httpStatus": 200,
+      "responseSha256": "977d5e9cb8cb09680c4b490afd1f5240809d99bfea3a8951e118c38ee880af2a",
+      "nativeCallIdHashes": [],
+      "nativeToolNames": [],
+      "reasoningPresent": true,
+      "peakCostMicroYuan": 9246
+    }
+  ],
+  "stopped": false,
+  "limitCalls": 17,
+  "maxRequestBytes": 9000,
+  "maxInputTokens": 10000,
+  "maxOutputTokens": 2000,
+  "peakReservationMicroYuan": 36000
+}

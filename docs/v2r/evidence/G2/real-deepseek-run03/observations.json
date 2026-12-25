@@ -1,0 +1,135 @@
+[
+  {
+    "step": "connection_and_native_probe",
+    "connection": true,
+    "nativeCapability": true,
+    "actualCalls": 2,
+    "noBusinessChange": true
+  },
+  {
+    "step": "ordinary_and_ai_note",
+    "priorRunVerified": "real-deepseek-run02",
+    "replayed": false
+  },
+  {
+    "step": "ordinary_planet_native",
+    "priorRunVerified": "real-deepseek-run02",
+    "replayed": false,
+    "newSyntheticManualTarget": "9e4b7fb7-7508-45cb-9d5b-f65fd8fb0e70"
+  },
+  {
+    "step": "explicit_domain_observed_candidate",
+    "proposalId": "4e9ce16e-400b-42dc-8ca5-db2dd1102e04",
+    "nativeReceipt": 0,
+    "blocking": [],
+    "candidateRows": [
+      {
+        "id": "candidate:locality-reuse-458cac42",
+        "name": "局部性复用",
+        "action": "project",
+        "beforeNoteId": "458cac42-5320-473d-9d1f-c2e8b95f93f2",
+        "afterNoteId": "458cac42-5320-473d-9d1f-c2e8b95f93f2",
+        "dependsOn": [
+          "planet"
+        ],
+        "allowed": true
+      },
+      {
+        "id": "candidate:direct-mapped-cache",
+        "name": "直接映射缓存",
+        "action": "create",
+        "beforeNoteId": null,
+        "afterNoteId": "bd1c141e-b64a-515b-b209-2ca181b8750d",
+        "dependsOn": [
+          "planet"
+        ],
+        "allowed": true
+      },
+      {
+        "id": "candidate:virtual-memory-overview",
+        "name": "虚拟内存概述",
+        "action": "create",
+        "beforeNoteId": null,
+        "afterNoteId": "8fd6ca62-5e58-5bb7-aaa8-5b69fa28cc6a",
+        "dependsOn": [
+          "planet"
+        ],
+        "allowed": true
+      }
+    ],
+    "exactBusinessPreimage": true
+  },
+  {
+    "step": "explicit_domain_partial_import",
+    "proposalId": "4e9ce16e-400b-42dc-8ca5-db2dd1102e04",
+    "actualChangeId": "176aac2e-cfae-45a5-bdff-d2be474c9a07",
+    "created": [
+      {
+        "itemId": "candidate:direct-mapped-cache",
+        "noteId": "bd1c141e-b64a-515b-b209-2ca181b8750d",
+        "knowledgeId": "4bc30103-8afc-56e3-aba7-ed02881ec77e",
+        "plotId": "plot:4bc30103-8afc-56e3-aba7-ed02881ec77e",
+        "planetId": "9e4b7fb7-7508-45cb-9d5b-f65fd8fb0e70"
+      }
+    ],
+    "reused": [
+      {
+        "itemId": "candidate:locality-reuse-458cac42",
+        "noteId": "458cac42-5320-473d-9d1f-c2e8b95f93f2",
+        "knowledgeId": "cb0bedb1-27bc-5a44-866b-34a75aa7157c",
+        "plotId": "plot:cb0bedb1-27bc-5a44-866b-34a75aa7157c",
+        "planetId": "3f9057e7-34d0-4648-9d59-dbb4601591af"
+      }
+    ],
+    "excludedCandidate": "candidate:virtual-memory-overview"
+  },
+  {
+    "step": "c5_ambiguity_observed_candidates",
+    "taskId": "94c219e2-f24c-48d7-84fa-d61386ef51b3",
+    "status": "partial",
+    "branches": [
+      {
+        "id": "cache",
+        "status": "failed",
+        "error": null,
+        "candidateIds": []
+      },
+      {
+        "id": "vm",
+        "status": "ready",
+        "error": null,
+        "candidateIds": [
+          "e678376c-ebbd-51e0-bac2-fab3107ee425"
+        ]
+      }
+    ],
+    "items": [
+      {
+        "id": "e678376c-ebbd-51e0-bac2-fab3107ee425",
+        "title": "虚拟内存（独立于缓存）",
+        "kind": "knowledge",
+        "reason": "依据给定片段，虚拟内存以“虚拟页映射到物理页”为基本说明，并明确独立于两种缓存；因此按分支要求仅形成单独的虚拟内存知识候选，不建立任何缓存依赖。缺口：片段未说明地址转换机制、页表结构、缺页处理、置换策略，也未指明“两种缓存”的具体类型。",
+        "status": "candidate",
+        "branchId": "vm",
+        "dependsOn": [],
+        "matchIds": [],
+        "evidence": [
+          {
+            "noteId": "dc8187bc-705e-495b-a079-ea4c7da15b60",
+            "sourceVersion": "d1bc83e360e5fe6208a9c7c07555412c411b5d93adeada74a2b038729b391a5d",
+            "offset": 0,
+            "length": 34
+          }
+        ],
+        "sourceId": null,
+        "targetId": null
+      }
+    ],
+    "exactBusinessPreimage": true
+  },
+  {
+    "step": "c5_real_ambiguity_and_independent_not_accepted",
+    "reason": "Actual candidate graph did not give exact two stable cache match IDs, blocked dependent, and original-fragment independent VM; no confirmation",
+    "notTreatedAsPass": true
+  }
+]

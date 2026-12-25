@@ -1,0 +1,142 @@
+[
+  {
+    "name": "real_wall_clock_expired_approval_rejects_without_DB_write",
+    "acceleratedTTLSeconds": 3,
+    "status": 409,
+    "expiredStatusReturned": true,
+    "exactDBAndFiles": true
+  },
+  {
+    "name": "real_process_exit_SQLite_single_transaction_rollback_after_writing_3_tables_and_receipt",
+    "exitCode": 71,
+    "stoppedAfterNativeDBWrites": true,
+    "actualSkyLinkEvidenceRowsTouched": true,
+    "noPartialDatabaseOrOriginalFileChange": true,
+    "actualHealthyRestart": true,
+    "staleReplayRejected": true
+  },
+  {
+    "name": "C4_real_precommit_process_exit_no_formal_partial_data",
+    "exitCode": 73,
+    "exactDBVisibleFiles": true,
+    "oldApprovalRejected": true,
+    "internalUncommittedStageCount": 1,
+    "internalOrphanCount": 0,
+    "notVisibleNote": true
+  },
+  {
+    "name": "C4_real_postcommit_process_exit_actual_recovery_exact_idempotent",
+    "exitCode": 74,
+    "noteId": "788be2cf-71a5-505a-b3a7-8c2370523cc7",
+    "changeId": "dd11d2d2-c5c3-4969-ae2e-35f453623d80",
+    "stagedFileRecovered": true,
+    "oldOriginalRetained": true,
+    "exactlyOneStableReceipt": true
+  },
+  {
+    "name": "AT04_AT08_fixed_protocol_actual_admissions_and_failure_cost",
+    "providerRequests": 6,
+    "meterRows": [
+      {
+        "model": "synthetic-G2",
+        "feeCents": 1
+      },
+      {
+        "model": "synthetic-G2",
+        "feeCents": 1
+      },
+      {
+        "model": "synthetic-G2",
+        "feeCents": 1
+      },
+      {
+        "model": "synthetic-G2",
+        "feeCents": 1
+      },
+      {
+        "model": "synthetic-G2",
+        "feeCents": 1
+      },
+      {
+        "model": "synthetic-G2",
+        "feeCents": 1
+      }
+    ],
+    "totalSyntheticFeeCents": 6,
+    "realMoneySpent": 0,
+    "failedNativeCalls": 1,
+    "failedHTTPCalls": 1,
+    "capRejectedStatus": 429,
+    "capRejectedRequests": 0,
+    "exactBusinessPreimage": true,
+    "wireToolNames": [
+      [
+        "cognisphere_connection_probe"
+      ],
+      [],
+      [
+        "inspect_scope"
+      ],
+      [
+        "inspect_scope"
+      ],
+      [],
+      []
+    ]
+  },
+  {
+    "name": "AT08_unknown_online_fee_blocks_before_any_transport",
+    "unapprovedStatus": 403,
+    "unknownFeeUnderCapStatus": 429,
+    "providerRequests": 0,
+    "meterRows": 0,
+    "realMoneySpent": 0,
+    "exactBusinessPreimage": true
+  },
+  {
+    "name": "AT05_scope_discovery_and_dynamic_selected_wire_tools",
+    "beforeGrant": [
+      "inspect_scope",
+      "read_source",
+      "search_sources"
+    ],
+    "afterGrant": [
+      "inspect_scope",
+      "propose_domain",
+      "read_source",
+      "search_sources"
+    ],
+    "ordinaryShortTools": [],
+    "ordinaryShortIsOnlyText": true,
+    "withoutGrantStatus": 403,
+    "withoutGrantRequests": 0,
+    "explicitNativeTools": [
+      "propose_domain"
+    ],
+    "followupTools": [],
+    "studyLoaded": [
+      "inspect_scope"
+    ],
+    "studyPlanExecutionAvailable": false,
+    "exactBusinessPreimage": true,
+    "limitation": "short instruction is read-only discussion; actual plan execution E1 not available"
+  },
+  {
+    "name": "AT08_branch_hard_fee_budget_actual_charge_before_followup",
+    "actualTaskUsage": {
+      "calls": 1,
+      "estimatedFeeCents": 2,
+      "feeUnknown": false,
+      "inputChars": 2996,
+      "outputEstimated": false,
+      "outputTokens": 31
+    },
+    "providerRequests": 1,
+    "additionalMeterRows": 1,
+    "additionalSyntheticFeeCents": 2,
+    "followupRejectedRequests": 0,
+    "branchStatus": "failed",
+    "exactBusinessPreimage": true,
+    "realMoneySpent": 0
+  }
+]

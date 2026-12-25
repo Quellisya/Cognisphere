@@ -1,0 +1,31 @@
+{
+  "model": "deepseek-flash",
+  "endpoint": "https://api.deepseek.com",
+  "authorizedMaxCalls": 20,
+  "peakMaxYuan": 0.72,
+  "marks": [
+    {
+      "step": "connection_and_native_probe",
+      "connection": true,
+      "nativeCapability": true,
+      "actualCalls": 2,
+      "noBusinessChange": true
+    },
+    {
+      "step": "ordinary_and_ai_note",
+      "ordinaryReplyHash": "62ad229227aa6a0ae9c55f9fa1ff64910651ae1b7c6a725db9d6b2d23949cb3e",
+      "aiNoteId": "f77d5cb2-9fa2-593d-8aa5-fb492bbc8d63",
+      "ordinaryNoWrites": true,
+      "explicitIndependentNote": true
+    }
+  ],
+  "failure": {
+    "stage": "ordinary_planet_native",
+    "kind": "AssertionError",
+    "details": "(URL('http://127.0.0.1:59837/api/v2/guide/chat'), 403, 409, '{\"detail\":\"任务已取消、过期或权限/服务配置已变化，请重新授权\"}')"
+  },
+  "actualDispatchAttempts": 3,
+  "knownPeakMicroYuan": 3404,
+  "conservativeReservedMicroYuan": 3404,
+  "noRealPersonalData": true
+}

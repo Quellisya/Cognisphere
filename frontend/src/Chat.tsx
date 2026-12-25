@@ -13,10 +13,12 @@ import { OnlineSettings, ScopedGuideSettings } from './OnlineSettings'
 import {guideSettings,addSuggestion,type GuideSettings} from './GuideClient'
 import {useC6Draft,type C6DraftState} from './C6GuideDraft'
 import {V2RSkillEditor} from './V2RSkillEditor'
+import {V2RSkillRecommendation,recommendationIntent} from './V2RSkillRecommendation'
 import {GuideAccess,type GuideScope,type GuideMaterialGrant} from './V2RGuideAccess'
 import {C6GuideVisual,type C6GuideForm} from './C6GuideVisual'
 import {useC6ChatJournal} from './C6ChatJournal'
 import type {C6Settings,C6Turn} from './C6MemoryClient'
+type RecommendedMode='planet'|'domain'|'relation'|'analysis'|'study'
 type ReplyOrigin={replyId:string;receipt:string}
 type GuideMessage={question:string;answer:string;rawReply?:string;origin?:ReplyOrigin;proposalId?:string;domainProposalId?:string;domainMode?:'planet'|'domain'}
 
@@ -50,7 +52,8 @@ function Conversation({settingsRequest=0,token,path,commit,bodies=[],locate,onLo
   const [profileError,setProfileError]=useState(''),[profileRetry,retryProfile]=useState(0)
   const [paid,setPaid]=useState(false)
   const [accessScope,setAccessScope]=useState<GuideScope>(),[materialGrant,setMaterialGrant]=useState<GuideMaterialGrant>(),[accessRevision,refreshAccess]=useState(0)
-  const [activeSkill,setActiveSkill]=useState<{id:string,version:number,selector:string,capabilities:string[]}>()
+  const [activeSkill,setActiveSkill]=useState<{id:string,version:number,selector:string,capabilities:string[],recommendedMode?:RecommendedMode}>()
+  const [scopeOpenRequest,requestScopeOpen]=useState(0)
   const [notePreview,previewNote]=useState<number>()
   const [candidateTopic,setCandidateTopic]=useState('')
   const [savedNotes,setSavedNotes]=useState<number[]>([]),[savedSuggestions,setSavedSuggestions]=useState<number[]>([])
@@ -127,6 +130,7 @@ function Conversation({settingsRequest=0,token,path,commit,bodies=[],locate,onLo
     clarify(undefined)
     if(!scoped){preview(undefined);setTree(undefined);remember([])}
   },[service,model])
+  const naturalRecommendation=scoped?recommendationIntent(prompt):'none'
   const asksRecall=scoped&&/上次.{0,16}(?:定了什么|目标|讨论|决定|说过|做了什么)|还有什么没做|回忆上次|你(?:还)?记得|我(?:以前|之前)的?学习目标/i.test(prompt)
   async function send(test: boolean, galaxy=false, structure=false, longTerm=false, analogy=false, proposalMode=false,domainMode?:'planet'|'domain') {
 
@@ -148,6 +152,15 @@ function Conversation({settingsRequest=0,token,path,commit,bodies=[],locate,onLo
     if(ordinary&&asksRecall&&!proposalMode&&!domainMode&&!activeSkill){
       if(accessScope||materialGrant)return show('当前资料任务已有独立范围；请先退出任务，再向本地记忆询问跨会话历史。')
       wait(true);try{answer(await journal.recallPrompt(prompt))}catch(e){show(e instanceof Error?e.message:'本地回忆读取失败。')}finally{journal.resetGrant();wait(false)};return
+    }
+    if(scoped&&ordinary&&!proposalMode&&!domainMode&&!explicitSkill&&naturalRecommendation!=='none'){
+      if(naturalRecommendation==='clarify')return show('请明确这次希望建立、分析或规划的具体对象；未调用模型，也未创建候选。')
+      return show('已按这次请求发现相关 Skill；请先审阅推荐、明确加载并建立当前任务范围，然后使用对应操作。未调用模型。')
+    }
+    if(scoped&&explicitSkill?.recommendedMode){
+      if(!accessScope){requestScopeOpen(n=>n+1);return show('请先明确建立本次任务范围；未调用模型或生成提案。')}
+      if(!proposalMode&&!domainMode&&explicitSkill.recommendedMode!=='study')return show('请使用当前推荐的独立候选操作按钮；普通发送不替代本次明确行动确认。')
+      if(domainMode&&domainMode!==explicitSkill.recommendedMode||proposalMode&&explicitSkill.recommendedMode!=='relation')return show('本次推荐目标已变化，请重新加载对应 Skill。')
     }
     if(scoped&&journal.grant&&(proposalMode||domainMode||test||!ordinary||intent!=='chat'||accessScope||activeSkill||materialGrant))return show('记忆授权仅限当前普通消息，不能与工具任务、派生提示或其他资料授权合并。')
     if(proposalMode&&(!canPropose||!explicitSkill||personal.context.memories.length||materialGrant))return show('请在已授权的父任务中明确选择关系 Skill；不能把其他记忆或资料合并发送。')
@@ -311,19 +324,32 @@ function Conversation({settingsRequest=0,token,path,commit,bodies=[],locate,onLo
 
   const enabled = mode==='local' || mode==='online'
   const configured = enabled && !!model.trim() && (scoped?!!profile?.configured:(mode==='local'||ready))
-  const relationSkill=scoped&&!!onOpenProposal&&!!activeSkill?.capabilities.includes('create_relation')&&prompt.includes(activeSkill.selector)
-  const analysisSkill=scoped&&!!onOpenAnalysis&&!!activeSkill?.capabilities.includes('analyze_candidates')&&prompt.includes(activeSkill.selector)
+  const relationSkill=scoped&&!!onOpenProposal&&!!activeSkill?.capabilities.includes('create_relation')&&prompt.includes(activeSkill.selector)&&(!activeSkill.recommendedMode||activeSkill.recommendedMode==='relation')
+  const analysisSkill=scoped&&!!onOpenAnalysis&&!!activeSkill?.capabilities.includes('analyze_candidates')&&prompt.includes(activeSkill.selector)&&(!activeSkill.recommendedMode||activeSkill.recommendedMode==='analysis')
   const canOpenAnalysis=!!(analysisSkill&&configured&&profile?.nativeTools==='supported'&&accessScope&&!accessScope.parentId&&prompt.trim()&&durable.loaded)
-  const planetSkill=scoped&&!!onOpenDomain&&!!activeSkill?.capabilities.includes('create_planet')&&prompt.includes(activeSkill.selector)
-  const domainSkill=planetSkill&&!!activeSkill?.capabilities.includes('create_knowledge')
+  const planetSkill=scoped&&!!onOpenDomain&&!!activeSkill?.capabilities.includes('create_planet')&&prompt.includes(activeSkill.selector)&&(!activeSkill.recommendedMode||activeSkill.recommendedMode==='planet'||activeSkill.recommendedMode==='domain')
+  const domainSkill=planetSkill&&!!activeSkill?.capabilities.includes('create_knowledge')&&(!activeSkill.recommendedMode||activeSkill.recommendedMode==='domain')
   const canProposeDomain=!!(planetSkill&&configured&&profile?.nativeTools==='supported'&&accessScope&&!accessScope.parentId&&accessScope.changeActions?.includes('domain')&&prompt.trim()&&durable.loaded&&(mode!=='online'||paid))
   const canPropose=!!(relationSkill&&configured&&profile?.nativeTools==='supported'&&accessScope&&!accessScope.parentId&&accessScope.changeActions?.includes('relation')&&prompt.trim()&&durable.loaded&&(mode!=='online'||paid))
-  const localAction = path && !(scoped&&activeSkill&&prompt.includes(activeSkill.selector))&&(asksRecall||['lookup','inspect','review','clarify'].includes(guideIntent(prompt)))
+  const localAction = path && !(scoped&&activeSkill&&prompt.includes(activeSkill.selector))&&(asksRecall||naturalRecommendation!=='none'||['lookup','inspect','review','clarify'].includes(guideIntent(prompt)))
   useEffect(()=>{if(activeSkill&&!prompt.includes(activeSkill.selector))setActiveSkill(undefined)},[prompt,activeSkill])
-  const invokeSkill=(text:string,skill?:{id:string,version:number,capabilities:string[]})=>{
-    const field=composer.current,start=field?.selectionStart??prompt.length,end=field?.selectionEnd??start
-    const prefix=prompt.slice(0,start),suffix=prompt.slice(end),insertion=(prefix&&!/\s$/.test(prefix)?' ':'')+text+' '
-    draft(prefix+insertion+suffix);if(skill){setActiveSkill({...skill,selector:text.trim()});personal.reset();allow(false);pick('')}
+  const stripRecommended=(value:string,selector:string)=>value.replace(selector,'').trimEnd()
+  function changePrompt(value:string){
+    if(activeSkill?.recommendedMode){
+      const original=stripRecommended(value,activeSkill.selector)
+      if(recommendationIntent(original)!==activeSkill.recommendedMode){
+        setActiveSkill(undefined);draft(original);show('请求目标已变化，旧推荐 Skill 已解除。请重新选择当前实际推荐。');return
+      }
+    }
+    draft(value)
+  }
+  function cancelSkill(){if(activeSkill?.recommendedMode)draft(stripRecommended(prompt,activeSkill.selector));setActiveSkill(undefined)}
+  const invokeSkill=(text:string,skill?:{id:string,version:number,capabilities:string[]},recommendedMode?:RecommendedMode)=>{
+    const field=composer.current
+    const original=recommendedMode&&activeSkill?.recommendedMode?stripRecommended(prompt,activeSkill.selector):prompt
+    const start=recommendedMode?original.length:field?.selectionStart??original.length,end=recommendedMode?start:field?.selectionEnd??start
+    const prefix=original.slice(0,start),suffix=original.slice(end),insertion=(prefix&&!/\s$/.test(prefix)?' ':'')+text.trim()+' '
+    draft(prefix+insertion+suffix);if(skill){setActiveSkill({...skill,selector:text.trim(),recommendedMode});personal.reset();allow(false);pick('');if(recommendedMode)requestScopeOpen(n=>n+1)}
     requestAnimationFrame(()=>{field?.focus();field?.setSelectionRange(prefix.length+insertion.length,prefix.length+insertion.length)})
   }
   async function saveAINote(index:number){
@@ -504,20 +530,22 @@ function Conversation({settingsRequest=0,token,path,commit,bodies=[],locate,onLo
       </details>
     {path && <Goals bodies={bodies} locate={locate} token={token} path={path} onLocateKnowledge={onLocateKnowledge} draft={goal} interview={interview}/>}
     </>}
-    {scoped&&path&&<GuideAccess path={path} token={token} bodies={bodies} profile={profile} purpose={prompt} usage={usage} scope={accessScope} grant={materialGrant} onScope={setAccessScope} onGrant={setMaterialGrant} refreshRevision={accessRevision} enabled={configured}/>}
+    {scoped&&path&&<GuideAccess path={path} token={token} bodies={bodies} profile={profile} purpose={prompt} usage={usage} scope={accessScope} grant={materialGrant} onScope={setAccessScope} onGrant={setMaterialGrant} refreshRevision={accessRevision} enabled={configured} openRequest={scopeOpenRequest}/>}
+    {scoped&&path&&<V2RSkillRecommendation path={path} token={token} prompt={prompt} scope={accessScope} activeSkill={activeSkill?{id:activeSkill.id,mode:activeSkill.recommendedMode}:undefined} onLoad={(skill,mode)=>invokeSkill('@Skill '+skill.id,skill,mode)} onOpenScope={()=>requestScopeOpen(n=>n+1)}/>}
     {scoped&&path&&<details className="cg-skill-panel"><summary>Skill 工作流</summary><V2RSkillEditor path={path} token={token} onInvoke={invokeSkill}/></details>}
-    {scoped&&activeSkill&&<p data-testid="v2r-loaded-skill">已选择 Skill · {activeSkill.selector} · 版本 {activeSkill.version} {profile?.nativeTools!=='supported'?'（需要通过原生工具调用测试）':''}<button onClick={()=>setActiveSkill(undefined)}>取消 Skill</button></p>}
+    {scoped&&activeSkill&&<p data-testid="v2r-loaded-skill">已选择 Skill · {activeSkill.selector} · 版本 {activeSkill.version} {profile?.nativeTools!=='supported'?'（需要通过原生工具调用测试）':''}<button onClick={cancelSkill}>取消 Skill</button></p>}
+    {scoped&&activeSkill?.recommendedMode==='study'&&<p data-testid="v2r-guide-study-boundary">当前只执行实际已开放的范围检查；草拟正式学习计划及写入排程属于后续 E1，不执行、不计分。</p>}
     {scoped&&activeSkill&&<small>{relationSkill?'普通发送仍仅检查范围。生成关系提案需要先在「资料、权限与预算」中授权当前父任务，再使用独立按钮；不会自动提交。':'当前 Skill 只读预览；Skill 本身不授予资料权限，不创建或修改任何知识。'}</small>}
     {scoped&&<div className="cg-draft-status"><small role="status">{durable.status}</small>{/失败|冲突|另一处|保护尚未就绪/.test(durable.status)&&<button onClick={durable.retry}>重试保存草稿</button>}{durable.hasLegacy&&<button type="button" disabled={!!prompt||journal.busy} onClick={()=>void durable.restoreLegacy()}>恢复独立旧版正常草稿</button>}</div>}
     {scoped&&mode==='online'&&<label className="cg-inline-check"><input type="checkbox" checked={paid} onChange={e=>setPaid(e.target.checked)}/>授权本次在线调用（可能产生费用）</label>}
     <div className="guide-compose">
       <textarea ref={composer} maxLength={32000} aria-label={t('消息')} placeholder={t('我想学人工智能，从注意力机制开始')} rows={3}
-        value={prompt} disabled={scoped&&(journal.busy||!durable.loaded)} onChange={e => draft(e.target.value)} onBlur={()=>{if(scoped)void durable.flush()}} />
+        value={prompt} disabled={scoped&&(journal.busy||!durable.loaded)} onChange={e => changePrompt(e.target.value)} onBlur={()=>{if(scoped)void durable.flush()}} />
       <button disabled={!prompt.trim()||scoped&&(!durable.loaded||journal.busy)||(!localAction&&(!configured||!!item&&!allowed||scoped&&mode==='online'&&!paid||scoped&&!!activeSkill&&profile?.nativeTools!=='supported'))} onClick={() => send(false)}>{t('发送')}</button>
     </div>
     {analysisSkill&&<div className="cg-service-actions"><button type="button" data-testid="v2r-guide-open-analysis" disabled={!canOpenAnalysis||!!materialGrant||personal.context.memories.length>0}
        onClick={()=>{if(accessScope&&activeSkill&&canOpenAnalysis)onOpenAnalysis?.({scopeId:accessScope.id,skillId:activeSkill.id,skillVersion:activeSkill.version,initialPrompt:prompt,initialMode:'chapters'})}}>打开候选分析与协作</button><small>先审阅具体分支、证据片段、模型和预算，不直接发送或提交。</small></div>}
-     {planetSkill&&<div className="cg-service-actions"><button type="button" data-testid="v2r-guide-propose-planet" disabled={!canProposeDomain||!!materialGrant||personal.context.memories.length>0} onClick={()=>void send(false,false,false,false,false,false,'planet')}>生成普通建星提案</button>
+     {planetSkill&&<div className="cg-service-actions">{activeSkill?.recommendedMode!=='domain'&&<button type="button" data-testid="v2r-guide-propose-planet" disabled={!canProposeDomain||!!materialGrant||personal.context.memories.length>0} onClick={()=>void send(false,false,false,false,false,false,'planet')}>生成普通建星提案</button>}
        {domainSkill&&<button type="button" data-testid="v2r-guide-propose-domain" disabled={!canProposeDomain||!!materialGrant||personal.context.memories.length>0} onClick={()=>void send(false,false,false,false,false,false,'domain')}>生成组合建域提案</button>}
        <small>普通建星仅确认星球及必要上层；组合建域可明确选择知识和获准关系。</small></div>}
      {relationSkill&&<div className="cg-service-actions"><button type="button" data-testid="v2r-guide-propose-changes" disabled={!canPropose||!!materialGrant||personal.context.memories.length>0} onClick={()=>void send(false,false,false,false,false,true)}>生成关系变更提案</button></div>}

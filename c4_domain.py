@@ -119,7 +119,7 @@ class Service:
         self.active=changes.active;self.db=changes.database
 
     def ident(self,root):return self.c3.identity(root)
-    def checkpoint(self,root):return self.home/"domain-checkpoints"/(self.ident(root)+".json")
+    def checkpoint(self,root):return c3.local_state_path(self.home/"domain-checkpoints"/(self.ident(root)+".json"))
     def local(self,root):
         key=self.ident(root)
         if key not in self.plans:self.plans[key]=c3.read_json(self.checkpoint(root),{})
@@ -180,7 +180,10 @@ class Service:
         result,_=self.build(root,db,p);p["preview"]=result;p["selected"]=result["selected"]
         if not old and len(self.local(root))>=100: error("candidate-limit","请先取消旧候选",409)
         self.local(root)[p["proposalId"]]=p
-        if old and old["status"]=="paused":self.pause_save(root)
+        if old and old["status"]=="paused":
+            try:self.pause_save(root)
+            except Exception:
+                self.local(root)[p["proposalId"]]=old;raise
         if getattr(self,"journal_hook",None):self.journal_hook(root,p)
         return result
     def build(self,root,db,p):
@@ -591,8 +594,11 @@ class Service:
                 root=self.active(data.path)
                 with self.db(root).begin() as db:p=self.saved(root,db,proposal)
                 if p["version"]!=data.version or p["status"]=="cancelled":error("version-conflict","候选版本已变",409)
+                prior=p.copy()
                 p.update(status=phase,expiresAt=0,version=p["version"]+1)
-                self.pause_save(root)
+                try:self.pause_save(root)
+                except Exception:
+                    p.clear();p.update(prior);raise
                 # Already-committed domain candidates keep their data, but an
                 # explicitly cancelled continuation must stay cancelled.
                 if p["kind"]=="domain":

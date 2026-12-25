@@ -1,0 +1,45 @@
+{
+  "actualProductionHTTP": true,
+  "noExternalProvider": true,
+  "marks": [
+    {
+      "case": "C4-pause",
+      "pathLength": 258,
+      "proposalId": "c00003e4-2b02-4ffe-b3da-6870bbb5bbd2",
+      "version": 2,
+      "businessUnchanged": true
+    },
+    {
+      "case": "C5-actual-persistent-candidate",
+      "pathLength": 260,
+      "taskId": "6a5b17c1-ddf3-4211-af85-fe56d119a090",
+      "status": "ready",
+      "sourcePointer": "c9fc5eb5-0cc4-4db4-baab-150f8315a2a7",
+      "businessUnchanged": true,
+      "loopbackCalls": 3
+    },
+    {
+      "case": "C6-actual-journal",
+      "pathLength": 250,
+      "conversationId": "021fbfc0-9e60-4b36-9279-2a2be3d12353",
+      "recording": "allow"
+    },
+    {
+      "case": "actual-shared-restart",
+      "C4SameIdAndVersion": true,
+      "C5OldTaskScopeInvalidated": true,
+      "C5ActualPointerHistory": true,
+      "C6SameConversation": true,
+      "businessUnchanged": true
+    },
+    {
+      "case": "C6-beyond-MAX_PATH-sqlite",
+      "pathLength": 297,
+      "conversationId": "809742e5-d109-4842-aa94-027c1d41b9a3"
+    },
+    {
+      "case": "C6-beyond-MAX_PATH-actual-restart",
+      "sameConversation": true
+    }
+  ]
+}

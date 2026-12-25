@@ -1,0 +1,46 @@
+[
+  {
+    "proposalId": "eab36e7f-b08b-422f-a2c0-94f7906abb7e",
+    "blocking": [],
+    "items": [
+      {
+        "id": "edge",
+        "kind": "relation",
+        "action": "create",
+        "allowed": true,
+        "dependsOn": []
+      },
+      {
+        "id": "proof",
+        "kind": "evidence",
+        "action": "attach",
+        "allowed": true,
+        "dependsOn": [
+          "edge"
+        ]
+      }
+    ]
+  },
+  {
+    "proposalId": "eab36e7f-b08b-422f-a2c0-94f7906abb7e",
+    "blocking": [],
+    "items": [
+      {
+        "id": "edge",
+        "kind": "relation",
+        "action": "create",
+        "allowed": true,
+        "dependsOn": []
+      },
+      {
+        "id": "proof",
+        "kind": "evidence",
+        "action": "attach",
+        "allowed": true,
+        "dependsOn": [
+          "edge"
+        ]
+      }
+    ]
+  }
+]
