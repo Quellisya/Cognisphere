@@ -16,11 +16,13 @@ CATALOG=(
     dict(id="create_planet",name="创建星球",description="C4 正式星球需经用户显式选择、领域预览及确认；原生调用仅草拟。",confirmation="required",availableInC1=False,availableInC4=True),
     dict(id="create_knowledge",name="收录知识",description="C4 显式建域仅批准已选闭包，收录后待核验，未选仍为候选。",confirmation="required",availableInC1=False,availableInC4=True),
     dict(id="create_relation",name="建立关系",description="正式关系需依据及两端权限确认；C3 原生调用只起草关系提案，不会提交。",confirmation="required",availableInC1=False,availableInC3=True),
+    dict(id="analyze_candidates",name="分支分析候选",description="C5 只读子任务使用明确批准的原始片段，输出待确认候选和依据，不提交。",confirmation="none",availableInC1=False,availableInC5=True),
     dict(id="draft_learning_plan",name="草拟学习计划",description="学习计划须经预算、目标及锁定项校验；C1 尚不开放执行。",confirmation="required",availableInC1=False),
 )
 BY_CAPABILITY={item["id"]:item for item in CATALOG}
 BUILTINS=(
     dict(id="builtin:domain",name="课程建域",version=1,instructions="明确课程范围，区分已有知识与新增候选，整理章节、概念及关系；先生成差异预览，等待用户确认。未核验仅待建。不要自动生成 AI 笔记。",capabilities=["inspect_scope","create_planet","create_knowledge","create_relation"],builtin=True),
+    dict(id="builtin:analysis",name="章节与类比分析",version=1,instructions="按获准原文片段分解章节、概念、操作和类比；说明每项理由、依赖、依据及缺口。不同同名对象须明确选择，不提交或计分。",capabilities=["inspect_scope","analyze_candidates"],builtin=True),
     dict(id="builtin:study-plan",name="学习计划",version=1,instructions="先澄清考试或实践目标、可投入时间和既有知识，草拟候选复习范围；不得改动锁定计划或自动提交。",capabilities=["inspect_scope","draft_learning_plan"],builtin=True),
 )
 

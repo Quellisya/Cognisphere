@@ -181,6 +181,9 @@ class Service:
         if old and old["status"]=="paused":self.pause_save(root)
         return result
     def build(self,root,db,p):
+        if p.get("c5Guard"):
+            if not getattr(self,"c5_guard",None):error("c5-stale","分析任务授权已失效",409)
+            self.c5_guard(root,db,p)
         ctx,policy,links,proofs,rev=self.c3.state(root,db)
         sky={k:v.copy() for k,v in ctx["sky"].items()}
         records=dict(ctx["records"]);plots=surf.rows(db)

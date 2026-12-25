@@ -35,7 +35,8 @@ export function authorizeTransition(snapshot:NavigationSnapshot,source:Navigatio
     sourcePlotId:origin?.id,targetPlotId:destination?.id}
   if(request.kind==='free')return common
   if(request.kind==='relation'){
-    const edge=snapshot.links.find(e=>e.id===request.routeId&&e.node===origin?.knowledgeId&&e.target===destination?.knowledgeId&&e.kind!=='投影')
+    const denied=new Set(['invalid','pending','candidate','review','revoked','ignored','dismissed','proposed','待复核','失效','待证','候选','未确认'])
+    const edge=snapshot.links.find(e=>e.id===request.routeId&&e.node===origin?.knowledgeId&&e.target===destination?.knowledgeId&&e.kind!=='投影'&&!denied.has((e as SurfaceLink&{status?:string}).status??'')&&!denied.has((e as SurfaceLink&{state?:string}).state??''))
     return origin&&destination&&edge?{...common,edgeId:edge.id}:undefined
   }
   const route=snapshot.routes.find(r=>r.id===request.routeId)

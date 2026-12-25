@@ -1,0 +1,1648 @@
+{
+  "status": "failed",
+  "source_inputs_sha256": {
+    "approval.py": "f859dd5126f8e5e9dd1b1d680662ee898d27a0b2f55807b33e2a5d6658d2d2a4",
+    "frontend/index.html": "6720e98548ce879585b920a8cce198f61b17672eb0f87f076bd3b7cea240041e",
+    "frontend/package-lock.json": "cb54893832acb85d15575edccb4f4ad9ccf21b7af5c26935de3dd10340ace2fa",
+    "frontend/src/Analogy.tsx": "242ef90ceab2b6e6bd99111d1c7ec59d30aad4e447b1fc00dce8d4e25f734cb5",
+    "frontend/src/App.test.tsx": "2c8d5a670c19bd61ed7d66aeb5d0d8b244214d401332136ce89f592ec9cb390e",
+    "frontend/src/App.tsx": "2e57fbaae394092d37ad86a2e52488f8ca83812aae5f4f5def400088e0a332aa",
+    "frontend/src/Approval.test.tsx": "360da9763a172ac0030d18a49d568f1547ac6c8f222956a20fc1f045bf657ce5",
+    "frontend/src/Approval.tsx": "4047808e2dd4c122f5bc9524cbb5948959cf10bd635ae000eeae30883b1146a9",
+    "frontend/src/Assistant.test.tsx": "385eed0003cb180de928b6089dc49ea0e97fc5bc9e04763e9ab95297ef6e2877",
+    "frontend/src/Backup.tsx": "ec8005fecf01d4a8f41fc5e4f6c94d0f07047e1e867dd1343a6b38ee599590b3",
+    "frontend/src/BodyEditor.tsx": "98ce144a59f2f0e227f250a5f158f977942562772906ea42b01146ef28d750c7",
+    "frontend/src/C3AppRoute.test.tsx": "496f7dbca77bdcfc6a006c4f6937fde2570c4a7dd1258b5029fdbb54fef69cb4",
+    "frontend/src/C3ApprovalClient.ts": "1338dab8f42d6c58b776d13b41840b425c1f267e971f1d334559344f9fad422d",
+    "frontend/src/C3ApprovalFlow.test.tsx": "1985b63d168c98db74bc8a7d36db9c2946537709444a6a7eeca7a512d44f6074",
+    "frontend/src/C3ApprovalFlow.tsx": "5acd06f8675322354af3420b181231124a430446445eb157a6627da97f0e8409",
+    "frontend/src/C3ChangeComposer.tsx": "713834c55765b786e37608b97e99cbee034e2b9ff8df5141cf82198249b9221b",
+    "frontend/src/C3ChangesMap.test.tsx": "85fe62f50d7105037137278e0b50937b0340295d9cb7ff985d19e63e3a373506",
+    "frontend/src/C3ChangesMap.tsx": "33ce5f958fa9479566f2b657be1307f6c68e1eb917d20f9879954f0f4ba4c433",
+    "frontend/src/C3EvidenceReader.tsx": "896becd7bb580d4ca55c36c3b3a43e0d60b9bb47163611db1517bbb16866c8d1",
+    "frontend/src/C3GuideIntegration.test.tsx": "5fa9860f9c9e5deaf598b68f63228911dccf5ff7b75f336c56b2bfb7f6c27b65",
+    "frontend/src/C3ProposalCard.test.tsx": "f226b884a30d2ed1f7d628579bbd43e4be7548e816463dd7ad90a440ce6a8c68",
+    "frontend/src/C3ProposalCard.tsx": "25a45518320963093190ad5a1def63db07893e2184dbdf8562145490b7cbee5b",
+    "frontend/src/C3RelationPolicy.tsx": "646e35c6c2bc79598430806aaec50954658587f2c51e918185d6e5eefbc1e584",
+    "frontend/src/C4DomainClient.ts": "b0bc1d5357a1b1667781e7341e704f07626ecba58225c5b0d51fa141a0dbc721",
+    "frontend/src/C4DomainEditor.tsx": "6bf9e1bacfca38624000a2f55201405461161592799caa7c667d7016837822cc",
+    "frontend/src/C4DomainFlow.test.tsx": "14b7c9199025cc6025a2cc13e0866c78ed802678eae87a15d1a041d65dcf8419",
+    "frontend/src/C4DomainFlow.tsx": "bd8dedcbfca2c3cdfd72f74aebda40dfbad7d4d2a3093dc5c8a9d5d3d122be0a",
+    "frontend/src/C4GuideIntegration.test.tsx": "1b50965160196f0dd2ce1d79ff17e959923234cc2b337ff00f218653157dffae",
+    "frontend/src/C4MaterialImport.tsx": "df0333b2cd0b25d1f76932a885e645d9daf85fe5ed710d6368479e93ac288605",
+    "frontend/src/C4PlanReview.tsx": "0bb6282347529bc8742b87d89933fc513ab935719e58220944cf84d1500c3a83",
+    "frontend/src/C4PlanetPicker.tsx": "6ebcc2326175a3c5d2b9eca515f98fdd8239bab72bb35bdad5518eeaff96ef6e",
+    "frontend/src/C5CandidateOverlay.test.ts": "f46ea1debdce13e67d587d22ec3b8baf2b9185a74de5c30a66afd34c846d63a0",
+    "frontend/src/C5CandidateOverlay.ts": "03322af485c2cd487652434d74370f0f8b926faa2060214ebc9a6448f511c9c8",
+    "frontend/src/C5CelestialArt.test.ts": "f6e6c39a06cb70a68d6a3b5b4847cca7012c51065f8657fbea4de3ea80e5332a",
+    "frontend/src/C5Client.ts": "f5744059c1dbdd59724791ed3ae1d1aa885897ff5b436233f4a47de474e9b89c",
+    "frontend/src/C5CognitionCore.ts": "c2983d935568ad33678ee2a1628723a60a5f6d49965e2986ec871df29e981286",
+    "frontend/src/C5Editor.tsx": "e7df1d718ab62e6abc8734d1e0a07e8d9ec691937c4111616424e549709cdb1c",
+    "frontend/src/C5Flow.test.tsx": "898a42cc77f364e8e895d08a9eb5fc61304ae13414af62d6f1c7e164801cc622",
+    "frontend/src/C5Flow.tsx": "83191d825d3b6404a2e4a81a0c20493d69460f41d6113658b70b4e01eccb2af1",
+    "frontend/src/C5GalaxyArt.ts": "fce9f6ca18ba52ef5fcb26ad52e7350d5026e8d1484ae2a6e428d679aa2c1da4",
+    "frontend/src/C5GuideIntegration.test.tsx": "45d1bdbccc29465f10ac89ca878c263fe616772feb70e552ae9731c6cff12f41",
+    "frontend/src/C5OrbitArt.test.ts": "dc15613efc2afb6fc04a2652a0fd489279420b7e02acfed7a3f96b40daa26c4b",
+    "frontend/src/C5OrbitArt.ts": "9a561484159fd506bb37d6a0212281ed1ea5925b03ca59c8579b3be7447f4564",
+    "frontend/src/C5Review.tsx": "1738b6e0ec186d7f820dd0092bab138fd85be4168493bc5b048923ccd56d2645",
+    "frontend/src/Camera.test.tsx": "1cb2c1529170f952480c3f92e724a572247001c08e2f44b65e49be8ffd13b5f9",
+    "frontend/src/Camera.tsx": "518a8fd90f5ba78209428302ac47d0a66709b1d4fc82f3c05e410e98816f7b33",
+    "frontend/src/Celestials.tsx": "2dbe9fbcfb25ccb4cc2b63592d9ad6a11e8a89f06150d3f47addfcb21dbb43cc",
+    "frontend/src/Chat.tsx": "6e8a94747f856b256098f6e61190316d43fc467facf16f4d117129eeda269341",
+    "frontend/src/Chronicle.tsx": "c7fc757292253e4d05422b1da29488276013eb47c0cab607b43dee0cca89fddc",
+    "frontend/src/Contributions.tsx": "fa76b1f5c4a43b8303d7d12b4b14d9119fb6a57a0d036a40b5ce2087c3145cd9",
+    "frontend/src/Controls.test.tsx": "39dbbeff95b1e7a7a8683c2f55ab942958e24cba8f8d20209e6a0ef2b00be509",
+    "frontend/src/Controls.tsx": "b5bb549e3b19455b91be1e84b8d4fa4dbfeb475aa7463a6a14ffdca27ace53d5",
+    "frontend/src/CreateWorkspace.tsx": "e398f78e5595f5f69fc1842a9f7ffa5cf2e89f305b0037acc5cf47f3ff58f7d2",
+    "frontend/src/DemoPlanets.tsx": "1a511729896af1ad07d478d31df587e074f65eed64ea5c40b7a5c03e386517aa",
+    "frontend/src/Details.test.tsx": "dca841144ebd597edfebd5403afe036323635ab85675ebac80757e2de311ba76",
+    "frontend/src/Display.test.tsx": "8dbf357d5085ef36d7478d9afa9b862a97f0e3c569d1ecbfab77a750211a7583",
+    "frontend/src/Display.tsx": "f1928e8b7c05b29339a3db54b57ba167c7eeb61e6ac444634acc7b4342d073c0",
+    "frontend/src/Echoes.tsx": "ee4224bc08437442a4dd871f93dbf6b2d9083f744ea8027f258e2d23f5df66bb",
+    "frontend/src/Exam.tsx": "29bf2df7541665c57131f6bec4305779146be76806956b324cb92ea79e0d0f1f",
+    "frontend/src/ExternalResources.tsx": "56c4aa313fb5e3f9e15c337f53a7d49f21f8a8b54f74941f9355f6e1f484aea4",
+    "frontend/src/Goals.tsx": "e35acdacca233c1c2e4590b9da33723e4ffd86541062adbc586be47381ab4d9c",
+    "frontend/src/Graph.test.tsx": "5f48807d32a3aefc06a54f69f1a3b6aaf712930e04e60f34a17da5e708032d04",
+    "frontend/src/Graph.tsx": "22128de1e695990f203a9f5693db28bb03cc143966a861c8824b031282a49500",
+    "frontend/src/Growth.tsx": "5ad32f99e7af87643fa7a3ef8fec4d6d3168ba5a471e169983f5c6bf288ebb29",
+    "frontend/src/Guide.test.tsx": "ea412782105a99fe7e80ca74de109120919888ac8fd33bdd5894bc347de69cc2",
+    "frontend/src/GuideClient.ts": "0627af66a71f727522e8c9261653949c41b0654e0c672303efd10e5506eb72f9",
+    "frontend/src/GuideConversation.test.tsx": "6b461538644c295d185fcb129fb4b31c0bb2402b7d09370c26e7a83fd02c21a1",
+    "frontend/src/LegacyApp.tsx": "1a08b615dc430b1cd4e975f57a6c541cc3fccd1909931c0136a45a4507f8f02f",
+    "frontend/src/Maintenance.tsx": "20710807e26b1799344c38f13ee05f773381fabba793918a2daf98af1353eba2",
+    "frontend/src/Notes.tsx": "bfceba488dd216b5feb6984c2ea637e784ad7c881610c34ac02428778777c879",
+    "frontend/src/OnlineSettings.tsx": "4f28af7ca3ace84136c3d3990ab18f553be81df3069d04087395fb767a66e19f",
+    "frontend/src/Papers.tsx": "15421764a4438a3478913a68d8cf8af68db62ab72fd8cdba4bd673682de172e0",
+    "frontend/src/Personalization.tsx": "410af7e9581429c63aa860ba411ac88699013c7dc72bd30cd85f809a9ce5db6b",
+    "frontend/src/PlanetGraph.test.tsx": "0c61c9c4e47b9b14c14664cc0508f6f008ff355691a7864ce72095cf4be61859",
+    "frontend/src/PlanetGraph.tsx": "9bdf7f16ed877af3af05612b917866337ea27eb4153a1388e0bb6631eebd11ec",
+    "frontend/src/PlanetScene.tsx": "b098114b64a3ab38ec426e679601e049517ef1ce0c0c5426e75b1e2e6c7a8bf7",
+    "frontend/src/Planner.tsx": "bf4fe36c534f97e0698bd6935574d71a6b17b8c728f053db1d18c40f36835a81",
+    "frontend/src/Profile.tsx": "299963ee835a56ce1f6d42ac5d71a982ed9ccdaefe327d6f9cd2e8f6d9063cb5",
+    "frontend/src/Projection.test.tsx": "e950a2bbe0716534aa4843dd074350fa810c09f1a87d00377b0778184780e81d",
+    "frontend/src/Proposal.tsx": "8fac54d92629fdd9c27de31b7cd9682401d5da2ffebd8f15fb9d9481726fe21a",
+    "frontend/src/Resources.tsx": "b21fc2c7824596b7342b14c153dc10370d1855321f6ca8a71c3b35746aa51b92",
+    "frontend/src/Scene.test.tsx": "b8188a402e865da76c1ca96352d8ab057e97cc18c8f1192be24a68bbb3376973",
+    "frontend/src/Sharing.tsx": "ef585d809e855dc51af9c6a3f017c78e7c0e1c69a01fc83b053cdc6f662e0bc1",
+    "frontend/src/SharingScale.test.tsx": "8de330ccf47022a0f8340141982f93101ef7525e66e6adc7622aad8edb10ee4e",
+    "frontend/src/Space.test.tsx": "33283068eaf098d5136b94e86e2e032ae6c7d5c3b6efc667220232060d68af31",
+    "frontend/src/Space.tsx": "4e5cb0a47ce2b5fdd05cb60f98f909512ef640fa37ab89ef60780412c2967289",
+    "frontend/src/StableNoteLink.test.ts": "a271815e8815003a1de7d9b770cd288142262d76feaf4efdbd012d4f1870ae0d",
+    "frontend/src/StableNoteLink.ts": "bd6b884b35cf721f9ba8314ce7c5933dd455a11b4257e4c0ad40432ecb98ed7e",
+    "frontend/src/StableNoteNavigation.test.tsx": "28f5fa4d4f0c156277cbbe0cfdfaf1cff5d055395c58270e6f4d3a2981a2e3ba",
+    "frontend/src/StagePath.tsx": "bb5800352836f9babdc8378d9734d80f088bb407128788f37eeba274591719fe",
+    "frontend/src/Structure.tsx": "71bad70917e34740b6193f5ad2ae14ece3a0e6685aa643bb6293944170cd127d",
+    "frontend/src/Tasks.tsx": "ad9f1d0e513a2e703117012cd44b30739bd2d29979c98611e8c534855bda3850",
+    "frontend/src/V2RApp.test.tsx": "d74bbaabc6de5c06f7b4a78cee8446e6d189d23b65f4f838099e7a896ce01fde",
+    "frontend/src/V2RC2Access.test.tsx": "090e8dd15d7a9a1d9fefdf534bae2f5f42e9993b4671931e900ac0de18e46416",
+    "frontend/src/V2RDeepSpace.test.ts": "bdbabaa856e766b09315362945ca54ebe0d36a94bb0ccb2ac1a9f9ebd3aa91ea",
+    "frontend/src/V2RDeepSpace.ts": "4168f222590ba5761e79d7ca5207225f45274d224fcd8fb103971e52750a0615",
+    "frontend/src/V2RDisplayScope.test.tsx": "f09195fa621dacc63b7f31fcd312f78d89849b71d8e590d50419471f0d69a1bb",
+    "frontend/src/V2RFeatureFlight.test.ts": "cba835bbc028ed97ebdd25a44186007d6ad92b1fe9ec0e5e3e15fba61144d19d",
+    "frontend/src/V2RFeatureFlight.ts": "73326ebbdf9ec8a82b7cfc2e7dcf6060dbdb9fed5c1abb31deb9ab4e4dabbbb0",
+    "frontend/src/V2RFlightEntry.test.ts": "b2785c3a88dcb23348ce3dab9b3a584f970352ce3617b8712d605cf70d26fdd5",
+    "frontend/src/V2RFlightEntry.ts": "b3317d927861494d1b705a4bd565ea0996addab71edc7920257bf9e652357f58",
+    "frontend/src/V2RFlightModel.test.ts": "307e251aad12abd7c929f129b01543f5e17020f0fe4fb6557a5d3173dc0f2710",
+    "frontend/src/V2RFlightModel.ts": "3901f4c040e6d13b18277c2518d5e7485fc50064ddaade23c691900694b75aef",
+    "frontend/src/V2RFlightScene.test.tsx": "fdcc5a4f575b8f9fb4ed15705a5a399e973f41ddf0f3d39bf61c591086a6cf07",
+    "frontend/src/V2RFlightScene.tsx": "0b39434bb83a3fb5f4439e3822c275e083936bf981cd6eeb27be1d4e2ce82094",
+    "frontend/src/V2RFlightTerrain.test.ts": "c7c1aaed6d4072eb715b631ec1fa5021ee004ace233f08d0fa8459ced6d61089",
+    "frontend/src/V2RFlightTerrain.ts": "3c259705210f132b4c70ebf407a44a51ef071bcd3ba7f944ccba052770f525f3",
+    "frontend/src/V2RGuideAccess.tsx": "92617b0126e9e0dac8316c5618eaf88451831413d5d2ea69fe3f021f27019974",
+    "frontend/src/V2RGuideDraft.ts": "5e806f94cbe2d7137984743796016936420a1d0cd8b5a3bf18912feef36439de",
+    "frontend/src/V2RGuideIntegration.test.tsx": "05f757e0a767b5c1e18cc6cdf78049ff7a492433ae45746cec053f9484668b20",
+    "frontend/src/V2RGuideSuggestions.tsx": "d693254d6e30ab4334ce03241d5acc716dab90e15dc7dfaaf92742269d90bce0",
+    "frontend/src/V2RKnowledgeLandscape.test.ts": "2322952c260fa8c1d06400d9e114e193cdf4e8c5be2230926517946aa7b7d2d8",
+    "frontend/src/V2RKnowledgeLandscape.ts": "75febc1e6e29ae87c3e076f53a444093a7dee82f7159c1ef6601b1939212ca5d",
+    "frontend/src/V2RLibraryClient.ts": "ad6a024420bc0b0a7ec3a531ba958586e9a6e35d7760499a878b310b9170578f",
+    "frontend/src/V2RLibraryFlow.test.tsx": "d9587568623d2f2cbd5936f220fde05b88b8c4b4f428b58b6733c477a1ddd527",
+    "frontend/src/V2RLibraryPanels.tsx": "64bcca1fc49d92867cbcbc3ecc53e6e6ed39ab8868d71c3bedfc418097f33bf3",
+    "frontend/src/V2RMacroMap.test.tsx": "981ece7c82c748a7f17c10fd5e568b04dec839b41cbd13351d5e5c62e8d9a941",
+    "frontend/src/V2RMacroMap.tsx": "dfb58d0bd33cc95da71a17809d2d45989030671c8c12aed93b0524c069d40f32",
+    "frontend/src/V2RNavigationClient.test.ts": "a39c75c17462582848e71378694fe8cf42b67272514bbd33bc06cb8659ebd097",
+    "frontend/src/V2RNavigationClient.ts": "459d7965b6ad3d6ae205bb1fd2b30838643599df95743b7a29cdd4f415fcd32d",
+    "frontend/src/V2RNavigationDesk.test.tsx": "b1ba83d462109f5b5cbdfbc04825b1ee7405b39d199e60c207e2d19bceeaeb13",
+    "frontend/src/V2RNavigationDesk.tsx": "2e0e76700160fec2368fa5d4dc610ed39b721c5c3c3039fa3b8d83c0c89f1393",
+    "frontend/src/V2RNavigationLayers.test.ts": "83c6db850f8f71094380228e61b78a29be33303e0ddd70e44bdcbabc132a4721",
+    "frontend/src/V2RNavigationLayers.ts": "2f13ab5879ab06400688b88c7f171e4238eed482847862b44674c49128980df4",
+    "frontend/src/V2RNoteReader.test.tsx": "ee1e3ceaf8d82f058edc6ef766d30e71eebf189f2857be0dbec61041681b600a",
+    "frontend/src/V2RNoteReader.tsx": "b96e8d7e95ead694a7576f46d51ed8fcb3961ab7d422eb7217bc789bc69f5c1a",
+    "frontend/src/V2ROrbitRouteModel.test.ts": "5ef500299aebabff10460133f9b346345d1b472dcd2a53c7bf6e392f814f4efb",
+    "frontend/src/V2ROrbitRouteModel.ts": "de368852b64466d81deb8ed618a14738700048f1e267e366a70f30b833882166",
+    "frontend/src/V2RReferenceLabel.ts": "5a1f4624025ae1a7b8bb6e781f5e6ee5082128073f2281a471f99fdee05a2065",
+    "frontend/src/V2RSceneModel.test.ts": "484f263462e11895d4a5bfeb03c196b34357924d3611afe5a6568af4a8811ac6",
+    "frontend/src/V2RSceneModel.ts": "a772ddcb0d8f1e8edf9d2e2856a7612bfcaaaeef6fc5ea13a0dca7fa0c4bf5cb",
+    "frontend/src/V2RSkillEditor.test.tsx": "f74fe69994d11812f64029d61855c634cc3f926c2eb0a228e91ef5c59902588f",
+    "frontend/src/V2RSkillEditor.tsx": "25aa8bb37c502097946c5371a61e06698e0d643446a4bd54085ee3cb5b424475",
+    "frontend/src/V2RSpaceTransfer.tsx": "cf1e2c62e55008c5e375ddd9db044bfd015b07bf387ae152bb4eae97349a0861",
+    "frontend/src/V2RSurfaceClient.ts": "e3a59ef0ef1606124d54259f54e9daabb1bb6ace89d74c6b1eb8c3283a98ae2c",
+    "frontend/src/V2RSurfacePanels.test.tsx": "0121178d67de0f3157c53f0b3901937e25bc9925c0ff391c7a99465c075c99ff",
+    "frontend/src/V2RSurfacePanels.tsx": "18fa989315995990885f0688e7764e75a5e112edc926058b9a970f36cdc9d1cc",
+    "frontend/src/V2RUniverseScene.tsx": "98a0f7c24f50d16e4294b279fb930710df9c0355148fe3a7bec69c6b64223f47",
+    "frontend/src/V2RWorkbench.test.tsx": "eafbf52e7f610ac76f03b64066b3a57cbe62a8c4723c7c7b0bfea2fbbe32d229",
+    "frontend/src/V2RWorkbench.tsx": "dc812461ba48cbc9363f420e2fbe0ec35a1e6b0253ca402af257291ff98184b2",
+    "frontend/src/V2RWorkbenchOverview.tsx": "045f532ae9cfc40b7c0ab60ff8506ac5d8bc0756f4906cdcdafd9140b88a9ad4",
+    "frontend/src/V2RWorkspaceFlight.tsx": "d9897f3f70c5fde54aca10a6736d169ed6edebae5121de5b603efb2fb7ef4020",
+    "frontend/src/Verification.tsx": "f29d0c7dfa6bf01655a8fe3f86524ef0940b6d45278cac04ce18af277eaabcfa",
+    "frontend/src/Weekly.tsx": "7c40774de422bd40c22c2af21a4e4a07441b8f9bf885bfd77568dab6719ce7a7",
+    "frontend/src/WorkspacePicker.tsx": "132b8c47c19247ba2d99127d3635b2112cf950dd4cde33b5855fb1716ff3fa81",
+    "frontend/src/c3-approval-flow.css": "3e8fbd6c89fa56d20d02c0e0f9d6117c679940bbcb3cd53d0acfb87ea8a4fd42",
+    "frontend/src/c3-proposal-card.css": "295473e51a411ae5a0d172ca69a918f0b9645d97de4fe9f66834f01239dfe528",
+    "frontend/src/c3-relation-access.css": "8b1f9566f7a9a4108ef45ddd486d23b30b7f42410d7e0438ed69634b33a557e1",
+    "frontend/src/c4-domain.css": "5a2eb5e576115f39f214359dde0b277fe87ed976fa6f30bb1bc1f64aed7645fb",
+    "frontend/src/c5-analysis.css": "b7779828a9f2ebd43e36a480296ae4747d9af5b5172e162a0e8b4c0edbb7e0cc",
+    "frontend/src/chat.css": "2a00ec6f08f3cd1a148d79a43d02a80232dcd089e0d73b35389c9302d7b24eda",
+    "frontend/src/cognisphere-tokens.css": "53da0b7bc5ea7ae45b3608bcc0428554da1480552544ed6055bae0bcd11b06f8",
+    "frontend/src/controls.css": "803d7e7965e13391477983c382e52ad305b33fccf7ae4cfa0bd82c613f76300f",
+    "frontend/src/display.css": "ff19de26cb3978bb8c28bbf3b458dddcc54ba744ddb3ce968c251be177a07ee9",
+    "frontend/src/exam.css": "8f479114a1c8bc638ef7cd1b3a8ad9eaba2b75ec14a1038caba6fe9ca2631d7a",
+    "frontend/src/guideIntent.ts": "8393cffd551986bfc48ff8ba6e5fbf547147ea02887c7a6bcdf16155726b576e",
+    "frontend/src/main.tsx": "519ebbdcbf3eaa247a84d0aea97e810944cab47f5318e55745d7d156d6990961",
+    "frontend/src/planet-graph.css": "e7bf2fa2199154e5c39a050d1e9ef5a8087f0f22ed8fa18a83107570ba083483",
+    "frontend/src/planets.css": "9905f8c6f6d7db281b6dc7644fa12156d7e1e6d486e540e0733fde6b85e91015",
+    "frontend/src/saveFile.ts": "b1089267fc6e7f1c4c52fac59921b38418117c148629b279c67df13844473ff5",
+    "frontend/src/sky-shell.css": "f4f2498eade0adfc23512ccafb22a368ae3a5805c7fc739817e6ff7555320289",
+    "frontend/src/space.css": "d469097fea083da85338e9a33d6ab3e4186b9fe0d354f801ee10a76e4cf4a5ca",
+    "frontend/src/universe.css": "52d7723885d2724b1aefd031c9f7f90edf524a3d811251261f9f76a953bfb3ff",
+    "frontend/src/v2r-app.css": "ac2b4605baa1e8d3ffa2e55f05cf4a256bc69a1e2f09b959c61fd8ab779c797d",
+    "frontend/src/v2r-flight-scene.css": "c29282ff7f1209eaf802b88202d7b1aec7446a0618fb0d1e1b3534428ac86e51",
+    "frontend/src/v2r-guide-access.css": "0356a82fc633def039dff6007f2ac525880af98254c078ed566392fdb8d6a19b",
+    "frontend/src/v2r-library.css": "035768791c5d20679de853869752f993990516162915c31ab0f83e6325fd85c4",
+    "frontend/src/v2r-macro-map.css": "979e5d181fdd4f441e5697ffe7ac4f2e3a5325da3692e9c6a67d79b0a69d993b",
+    "frontend/src/v2r-navigation-desk.css": "985468367d7db787980e05f15695184b6a3ee4b7c8b6665f6f5a6d5b92dc961b",
+    "frontend/src/v2r-note-reader.css": "eee414d1bcdcb1d6f9b5c9eecd4ba3165022f4b33a1ca46598bcf538e60cacb4",
+    "frontend/src/v2r-notes.css": "08fb4aa1c72a36c10bb8ddbc8658c06833e3bcc97030d7220e1b7aac85c179b0",
+    "frontend/src/v2r-sharing.css": "be371649bcaeedf3a83529db1679e78863217da701f0ecc42edb9785d2cac20a",
+    "frontend/src/v2r-skill-editor.css": "7d9871467b3962920ac7628282d023c028c2f56e26d9cb757703ff10c7536809",
+    "frontend/src/v2r-surface-panels.css": "1c2644822b1952576088bc22c04b0e81150cdf331ca03c6095af54c3f20ebc3f",
+    "frontend/src/v2r-universe-scene.css": "751645f3969452d72f1efefd21b4e3b5cbdcf594e94263367bcf28ba3a0aeee8",
+    "frontend/src/v2r-workbench.css": "72c1360950cf8f126e892a3ad1172d3063da47b61db2bd64fb29115d9d8de7f8",
+    "notes.py": "c89a9269f432271ab0f07881a47e77be729c584709378f7700d659ecf87d980b",
+    "server.py": "d74cf52dbfb640857cb0cfc9cbcbda69a67b416b41f79314a4c81004b6dcd070",
+    "workspace_picker.py": "abdb04f6381985517db20858eba59935726d14480a3bd93a84ae9af07ed31e0e",
+    "ai.py": "e56b5de3fb2421567f3a85de593f9ea14cb9e5952b8ab91685dc593263d88931",
+    "ai_e2e.py": "34cb7ac873738e0cec15fcaf93e59814ffc09f9bd116f4885873047d4a4efaa9",
+    "analogy_e2e.py": "c5451f4978b1c1f0b0997811a7e1477335b9834baad162d050f94e3fe925bf7a",
+    "approval_test.py": "d50f0c9d6f78ec8f95d2d13153a0bfc8578004ab8f716c6067cb294f2ee5a54b",
+    "backup_browser.py": "48503ac6cbbd8dc9b4cf63b150bc7e2f398bcf7cfd046582c3994218cd69250b",
+    "backup_e2e.py": "436ae9bc371580b758423f72b4ece3bfe8fab63725d452e9ec0cdbee5098261c",
+    "budget.py": "694f58329d4829e4766df1543c90991fa8ee9b9e1a9f55475d65489774d54828",
+    "c3_changes.py": "42aa59afc8b9026d8316deb3992a83671d2b9c743eb805b5eced4335bbf62475",
+    "c4_domain.py": "a2895e7882b957ea4e4f428ee733aa42a0f785e2aed84d4aecec063fe9cd11e0",
+    "c5_analysis.py": "0e032eb96e7f51b0951ffe1f22e3c1fcebf2d2fbf07df7bd3e9e9ef459fa3da6",
+    "chronicle.py": "8344b1ffc6e62400922e784d72b661cd8cf675cdd4d88ca82971081666ef762c",
+    "chronicle_e2e.py": "be0aa94951890c9e7311ec00ae1bc881b0fa643b206dbc6124c111bf6adc23cf",
+    "contributions.py": "54edcc67e4fd549692c69410bb80da13693f1373fc18386d1b036d97eb3be491",
+    "contributions_e2e.py": "f48fd561292ddb8d6772e614c64354a037e420e70004ca06b1dcb6b4cb0d1194",
+    "coordination_e2e.py": "e4b6715588a23442d6b66e0671e5b366619fc348a8bdea66ca1b343de5b3197f",
+    "credit_e2e.py": "30d5150d1117f5a65a3143d5b82238e80c5b86f0aaf57fc7c1f4b42a34b5d680",
+    "echoes.py": "8999d90866aadb31bec1b98fb206c9dbb8a9f79fab184eed01fe2770af27964b",
+    "exam_e2e.py": "69aac4e8c2bb92b48d11b05f8d8b6ad503d4fe13d054a0406eb0eafca4121715",
+    "external_e2e.py": "19fbc17551dd6907b3e537cc5216778b2a10f9848088d21eed6b6330375a865a",
+    "frontend/public/planet-atlas/arid-sandstone.svg": "3c1bf6c43ecc2cc559f1047ef18fb4e132a3da26a924f3318167b71e22bdeb46",
+    "frontend/public/planet-atlas/polar-ice.svg": "50fe82747aa691a6801511655a032c26e58f0c2d7f8172f996c407ddc17cb31c",
+    "frontend/public/planet-atlas/rocky-highland.svg": "67d76690d96f84fbf656e137ed0b6ec304429b048c78438e9f46cd737413932a",
+    "frontend/public/planet-atlas/temperate-coast.svg": "52be1ca3011b3816d4edb8ac2ff6ebdf5b76b054597967053d5dfca8f7774f29",
+    "frontend/public/planet-atlas/volcanic-geothermal.svg": "f85e9053066561ed4fca285f2b6f63af35e74579930cc7cfdb14d83329baaf79",
+    "frontend/public/planet-atlas/wetland-archipelago.svg": "e9fb88288658a4a34abbbbf4087bb96f89ffbbc23aab934a8e0ed79992695224",
+    "galaxy_e2e.py": "1ad591590e5d4fbb55a430ff4305e25b508194672499235c2c63a336f1d50b81",
+    "goals_e2e.py": "42dbe767e7a7ed6c5e19e06dbf0cac016b9121a3d950d0b9977087d977814d59",
+    "guide_api.py": "a96e3b9cf4aa90c055a49209424f4f4b306c22b6eb9a363398c299408c5a253f",
+    "guide_scopes.py": "193e75fdb381a68b3c3ae7c6da0706ee2be683e3e2538252360bdc1acb28b3de",
+    "guide_skills.py": "d009b7d6441b10426fe83e04d434ac378773078e5636cfb32bb0e512002cc8b5",
+    "history_e2e.py": "3d3233fb1d10c463b02682b9b3868fa3935e8196b7a89ca3a19d7a2e39db2437",
+    "library_api.py": "965c5e5d58b8e1cf72876b87bdbacf655adf6375e5e8166b6ed3c7bdd17f40a0",
+    "links_e2e.py": "31052993b63f59b61399ba0e24e1adfd698f3d922daba4907aafc8b408fc5f6a",
+    "maintenance.py": "1a4f1db2ece4bd10dd3cdc1f4533b9af99268913a66ab1648710d454cc3aa772",
+    "maintenance_e2e.py": "c62122d982bdd30c3dbc9ca911f06e6ca40188360752fa139d5b36209a737ee5",
+    "migration_e2e.py": "d9383c11627d11959e5f4f93417bb2210d3b2111a3077f46d7d5f77fefaece58",
+    "navigation_e2e.py": "36fdf4faaaa860ab483ac120dcfb53224f40fa0028cbc89fbb198729bb08b830",
+    "neighborhood_test.py": "b888f747face085225e1230f191a80719ae87171f280e4281d207acdf68c98d1",
+    "notes_e2e.py": "b27fc9bd18ff73a63165def23484de12eb295fecfa454441fdf22d99e47e144a",
+    "papers.py": "0a67d464b4559437b0dff301c940177e87e5c28add719fcecd02d9ecb3826157",
+    "personalization_e2e.py": "f1d16cbca4742959f87a33050463ffec5227f24c4d8dd8b51c8211afdf02d416",
+    "picker_browser.py": "7574e537a86f45426d81ce6bf85ea5c869adca1144359f4618f37b5483d63093",
+    "planet_environment.py": "d4f98a81eff11b325918d0ddfe0ff808dd1551b92a869bc059f595f548cfaea9",
+    "planner_e2e.py": "93dfd8105076ffe015489b8ca9affd8716392fcf343e54dd9c84f349fd5128d7",
+    "portable.py": "056a9ddff8e2b18cc4d93a967ebd0344e014f3633372922cca991f41005bcc7d",
+    "privacy_e2e.py": "07449aaec0e4b815a56d78aa8de0e2a7dd25b4138ee3434d98df82a308f02c25",
+    "profile_e2e.py": "ba142168dcfb3d18d0f5cbfe27855b8025492844b9429999ee524219d12710fb",
+    "provider_settings.py": "e5511dfe535a7f51ed062a5bb71b7c3d97d9aaaa3fa1bad8a8c19289be4e6d7a",
+    "public_sharing.py": "ae22adf26331afb94f0417bf11220f8f88625e585e0f77b2fc55e67a3355ef17",
+    "qa/c3_browser.py": "abaa9c3d51cd1c12bdf0966ccf796829efa5563ac872e1b10f3144cc8c6d7448",
+    "qa/c4_browser.py": "d9b8c9b75e2b2aa45595d811fd266fa5de1657ee50169d1eec073fdb93f6f048",
+    "qa/c5_browser.py": "9fefa1a4828ac353806783b87a4db6d76291eaf6ee2e19fb4ef004ae5d8c3584",
+    "recovery_e2e.py": "312da202d219dd9fad937e9c7cf66d9bcf62b55c920dec80b354b5c022e1ce37",
+    "release_e2e.py": "def29103b2c89df3a42998e9c2a3e6c093397dc7d0c2b9c14f978ac30c98ef0e",
+    "resources_e2e.py": "917ca40a71ab43556d06e468902a0834bf7f590891303e77e83836afbf4dc25e",
+    "retrieval.py": "e220ea27f7f38c42dc1c6a8c40c75f456256280c3c3dd06cfa1645ff0af947a2",
+    "retrieval_test.py": "77537cd3b850acc614034cd9122023277805fb09a3a9188febaf5f72eee4bc29",
+    "search_e2e.py": "eae477218029a29c7bad5623bab4cfb511c70704947d29d2ce93e4012c6df0cd",
+    "sharing_e2e.py": "48731825d896e9cc3ea8a6e5321dd7de34cbff47f0124ab5c05b942fdee91a0f",
+    "sharing_test.py": "ad50b089e927d71fadacba37bb3582edb239ff29281673406b33f9fc3f618dc9",
+    "structure_e2e.py": "d3f38d53af7baffe1fe22d1f4242228e1254471b4fdbaf990b53c1249d6a97ea",
+    "surface_layout.py": "a5709ecb5b41f921e880760b34a168e424217bee33e20c342d1ef13ea4aa5c5f",
+    "tasks_e2e.py": "599ccd4a35393f037f8f3892d992f15da370d65db6dfa61135a8ad2e35295e63",
+    "test_chronicle.py": "b0e1295bb6d67112cd5de907b9b5f66c9f9a24842211ea20fb5506eef3c45e53",
+    "v2_test.py": "6d94a425a7cf1e8b70072d123a1288a50d87d26bb0c5e7c7294f40e950ade761",
+    "verification.py": "9088a8b0aa7a09f7819c081562872b087414c2f20381a7b50ed84ce605788260",
+    "verify_e2e.py": "50221bda4d1f9b0b9239b7288c5d6fdf0a155158eb82e014252ac431867eeec1",
+    "weekly.py": "bc3c7b294b105caa07c4ceddb902594b8be9b4deef492efebe90e2449acf4a45",
+    "workspace_e2e.py": "0382edaa111b620a13e869d1665b4fd8a621ad13c26850727f359e8e25018577",
+    "docs/v2r/evidence/A10/universe/universe.mjs": "4509115e0fd87cfd2f2672105b46382720e57399338fd54de2a14d8580fb1fa3",
+    "docs/v2r/evidence/A2/visual/visual.mjs": "05aad37c08dfda1546b1b809c52c994a71348bc22a47c506d7f1cac24ac4dd7e",
+    "docs/v2r/evidence/A7/celestial/management-star.glb": "7deb424c5664a6aeb0e885c075c890ba8e9a3ab03ffbc1c2982bd6ee943fef41",
+    "docs/v2r/evidence/A7/celestial/ml-planet.glb": "1a4498db77a2ae7d95f516ad95f565ed12181d0eb5bfb9061e05a5d25012f701",
+    "docs/v2r/evidence/B4/browser-run/initial-actual-navigation.json": "92a6d355ad12feb96d95a04ea8b5f51b92a9afe15501fdb38f607012826722a3",
+    "docs/v2r/evidence/B4/browser-run/universe-actual-formal-route.png": "48991f99f45fb2fc1b23a61ca0303e8d874bb52038596fbf272216440a1b6f44"
+  },
+  "source_head": "80c90ce82410cf589620090abffc9b8a131f11bc",
+  "production_source_uncommitted": true,
+  "dist_sha256": {
+    "assets/Backup-QgS6laPB.js": "687cc73d30e45b15e2cc6c83b0a7b84438891efe9dc258c0e50614d79f34ed55",
+    "assets/C3ApprovalFlow-Bx_O7a5C.js": "6d783dd31c17ba97ec1bb4084c84a0db161ac592ab45fe64b04a1d5f962e6062",
+    "assets/C3ApprovalFlow-DQlik26c.css": "2dc84212a43003927b5c4486079701d13887f9d02078e313e09aeb4d3e0d9c53",
+    "assets/C3EvidenceReader-rI2fO5jD.js": "635fe10f1819574fb9e6690b1f52eddbae4d6a8bd6e418b73c7a6dad7c00cd16",
+    "assets/C3RelationPolicy-DQqOvhMT.js": "7c9c55d95d16c2a3a3d75c3aa1ed1499915f032813071fce5a5cc381d3faf02c",
+    "assets/C3RelationPolicy-DyN-BeRG.css": "8b782e53d705b205b2df286186c69738912be9bee6f2ffd7aaa16fc59548fdc1",
+    "assets/C4DomainFlow-BURYI64h.js": "76eca3f915338a3c73313228c53d44b0e70d8d25d9c7abf784083cef0e5731f4",
+    "assets/C4PlanReview-BW_vZLBS.js": "792f5244071db6fa12cd87fc1dd31db2af8fe81acd959a168d5927485eaf0cc2",
+    "assets/C5Client-Svwku3XI.js": "e8992d6194ceeb4d6fe8d1e3e889b0c820351a12ecf3c9ea001ff9b84b7fa7cc",
+    "assets/C5Flow-BhB0qIw5.css": "9fdf826e4b49beb0ffe44f2995da69a9a1f96e8fd7db2ddecbcf3ecbd0bcea49",
+    "assets/C5Flow-HGjPvuqV.js": "b7c8c5419e22e27bdbc2757bd6957481ee16e2ba30c578e47c2024841d84652d",
+    "assets/Chat-B6kcTEVm.css": "d5076dd6c7e4bc1c9d7cc92331b68104355a9c212a8e88b4c2d9f660df45e319",
+    "assets/Chat-D-yNqM7d.js": "32a8f4bc6a354d0bfe4173906f34044e8e90b61ef79b5ea99792df8d74f744b2",
+    "assets/Controls-CaX-JyaQ.js": "bfd64e10f38ff0e6a51bdda5e47c48a99b5d2a9f46ac629f1e5449b5234ba3ef",
+    "assets/Controls-DNF7UTLe.css": "0a86c3e301baf28be6053b37a3c31e1cff7d7f855de91029a17543f5f52cdc0d",
+    "assets/Echoes-DTtDVfMc.js": "830be2d5369684a0d4d9c585e26989b2b469cd6bad53d5da03121d264cd34c38",
+    "assets/GuideClient-UO_xtuS6.js": "c5e1b91eef0b98c53e66c210a6bdc7e83d63e511b4f9dee7840209509e7a7206",
+    "assets/index-DGMeWEan.js": "f73c01c8bb675d092fccea1cc76e99804d876be28a1ef664e982396c8638e7a8",
+    "assets/index-DyaS5HDc.css": "0e276743d807121d97515649ed3fa651e603b3bcf619262e245418345bbdda05",
+    "assets/LegacyApp-BqRBfFpJ.css": "54fdc00ebab6e3c79d28660a3f09440627e6fddedb0634550e561b406e563734",
+    "assets/LegacyApp-u0cXJpHa.js": "b8da34032e4288cca8d9b5443fedc0f033895c240faf55a591fcb73cbcd10b59",
+    "assets/management-star-CFAUgXcr.glb": "7deb424c5664a6aeb0e885c075c890ba8e9a3ab03ffbc1c2982bd6ee943fef41",
+    "assets/ml-planet-BJ7gwVyW.glb": "1a4498db77a2ae7d95f516ad95f565ed12181d0eb5bfb9061e05a5d25012f701",
+    "assets/Notes-Dg9uLHGg.js": "49e507ad22e1187b067637939638df9071f172b3993d2e5a7008fdf8e6d1d5b9",
+    "assets/Notes-dSmRgChA.css": "ce203b627cb71d1865a869478072b6d3333fbbffa43872ce592b54f2dab5cc81",
+    "assets/PlanetGraph-C6EWSEbu.css": "2788f64bc330707987c26e5cd9129a6a80e059c40742439ab1ae4885edce0314",
+    "assets/PlanetGraph-CCSQpbFI.js": "fa91e3ced15716cef7d384ce316df76629a79a1b2164867e08b3381d607a4e92",
+    "assets/PlanetScene-CTRwdqNm.js": "7c71991278ae01f97d8cebf0354a58e5cb462d04fe285ce1b5b810c5fedba021",
+    "assets/Planner-DPAEuIvT.js": "2c3c6f882e54e2f2568cea207f2fdc3cb86e0004999571a5892c8542766e0d2e",
+    "assets/saveFile-BBqUFpwg.js": "13f2e8c6454cadd52045531bef3e86680e54df036b27283551c67339618ef18e",
+    "assets/Sharing-CBtc9Nvq.js": "7d92e29318cddc827f7025b9756f2858009e197c1c44f69107c8888bf5d3ac07",
+    "assets/Sharing-PSRYDb7Z.css": "5a1905fe1183a380dfdf03a65363312fd341415448ef0aeb5037b4717b7effa5",
+    "assets/three.module-fS_H_SI6.js": "f296d8a34ceb949cab849f54e3018e053b3eb2bce3d9932f75651f5c364d14af",
+    "assets/tidal-walk-far-DeD4njG_.glb": "18d341180161f949afe666146475571d573cd3329e1aef2492ff58bab7959665",
+    "assets/V2RFlightScene-anHqr3A7.js": "a19b4e84e29314f2842a97f575ed69b748c97c4cab1d077f40d8c2f48c186523",
+    "assets/V2RFlightScene-rLH7avNU.css": "2042a5f8e3d9e200a2657ab40d4bc6af0f9ef1444c4008bacd7024804bcabb7a",
+    "assets/V2RGuideSuggestions-BMO0qnlk.js": "5f99b66572e00a1c4fc50175592de69833349ad51b05c801294c6d86a7fda06c",
+    "assets/V2RUniverseScene-1Vv65mk5.css": "9fe2913b19534c7550f6fd54d04afd2103947f0183f1d8e49abb24e477124b28",
+    "assets/V2RUniverseScene-Cr36L_k7.js": "896c2272c9d547d098e7c472815bfe94b55c73755d30cafe40d16535455ee54c",
+    "index.html": "c80dfb0d5c929643d0e70ab763ba9aa11931a0331772a467265fb362220c0235",
+    "concepts.json": "ce9aafc5025f0bc161bac200581fd10751f62cbd1df1eb4ddd1bca92bc5dc072",
+    "assets/KaTeX_AMS-Regular-BQhdFMY1.woff2": "0cdd387c9590a1a9f9794560022dbb59654a7d86f187aa0c81495ad42d3a7308",
+    "assets/KaTeX_AMS-Regular-DMm9YOAa.woff": "30da91e84c893f875e252689faebdc590b2871145e8adc7f9a9d4dbd8ce0b251",
+    "assets/KaTeX_AMS-Regular-DRggAlZN.ttf": "68534840bcfdd2bffb6f0e8deb48684dd01e7f04ea2813267577afb906de1d13",
+    "assets/KaTeX_Caligraphic-Bold-ATXxdsX0.ttf": "07d8e303ce4fc12b4bb54f1004170dd190a1f3db45d400fe68060df3e0897268",
+    "assets/KaTeX_Caligraphic-Bold-BEiXGLvX.woff": "1ae6bd7475590e97e7f145a89e09ccde322f7a6bc0b91607b1c8b8ee28290fed",
+    "assets/KaTeX_Caligraphic-Bold-Dq_IR9rO.woff2": "de7701e42cf1f4cf0b766c03fb27977207eee2f4fd5d76fa82188406da43ea4c",
+    "assets/KaTeX_Caligraphic-Regular-CTRA-rTL.woff": "3398dd02302557a793f2863f88e02d96ce10df2abffa07c8e9fa90775116e65c",
+    "assets/KaTeX_Caligraphic-Regular-Di6jR-x-.woff2": "5d53e70ad607c2352162dec9e0923fb54ecdafaccbf604cd8dcf7d00facb989b",
+    "assets/KaTeX_Caligraphic-Regular-wX97UBjC.ttf": "ed0b74372feefcbb9c0666b2e210da37b7e49fa7fbbf3eeb11db5f693dacfbb7",
+    "assets/KaTeX_Fraktur-Bold-BdnERNNW.ttf": "9163df9c7122432e6495b4229fa9071cf9ae86a758ae5efc4924ec2e1a6dbce1",
+    "assets/KaTeX_Fraktur-Bold-BsDP51OF.woff": "9be7ceb88004ab8ad124082246fbfcca4091e36385d4ec6ed1df67375dad50fb",
+    "assets/KaTeX_Fraktur-Bold-CL6g_b3V.woff2": "74444efd593c005e3f4573b44524704c0af0a937fe911cca9e94068d0d140d3f",
+    "assets/KaTeX_Fraktur-Regular-CB_wures.ttf": "1e6f9579e90e2cac37f8f60a597c436e075c114385652b7cbeb0dec0421291b3",
+    "assets/KaTeX_Fraktur-Regular-CTYiF6lA.woff2": "51814d270d06ff0255dba0799994fa4d8c84d11f09951d47595f4abb1f3602dc",
+    "assets/KaTeX_Fraktur-Regular-Dxdc4cR9.woff": "5e28753be717dac97f559f49bc10be9cf3c124ddcabda6659d11cb68febc6463",
+    "assets/KaTeX_Main-Bold-Cx986IdX.woff2": "0f60d1b897938ec918c8ce073092411baf9438f6739465693ff18b0f9d20b021",
+    "assets/KaTeX_Main-Bold-Jm3AIy58.woff": "c76c5d696297d51b9cb1639c7da4334f0e7dec81b42b11213b5e25ef671bb822",
+    "assets/KaTeX_Main-Bold-waoOVXN0.ttf": "138ac28d1663b3037e9c5f52371fa5c63d8324f4a38d22cd573e6ea3a3fd0cf8",
+    "assets/KaTeX_Main-BoldItalic-DxDJ3AOS.woff2": "99cd42a3c072d918f2f44984a807cf7aa16e13545fd0875fc07c6c65f99e715b",
+    "assets/KaTeX_Main-BoldItalic-DzxPMmG6.ttf": "70ee1f64a20f2048c21940ef46d0144fd215baa953ca69afd1e31e98544f708f",
+    "assets/KaTeX_Main-BoldItalic-SpSLRI95.woff": "a6f7ec0d846ac7ad975adb8959c37ed49b94acbc4ae436db9ce9e20287e4a64c",
+    "assets/KaTeX_Main-Italic-3WenGoN9.ttf": "0d85ae7cc30f23790a7f1a58c4a112fdca8aae769b6ba11429af1d98b1b6cb3a",
+    "assets/KaTeX_Main-Italic-BMLOBm91.woff": "f1d6ef86f3b11a528bd5185199bd2443ecb2b0dead96d88674b5a2c12be24bdf",
+    "assets/KaTeX_Main-Italic-NWA7e6Wa.woff2": "97479ca6cce906abc961ecac96faa5f9ca2e61b8e7670d475826bcdee9a7c267",
+    "assets/KaTeX_Main-Regular-B22Nviop.woff2": "c2342cd8b869e01752a9321dc17213fc40d4d04c79688c1d43f2cf316abd7866",
+    "assets/KaTeX_Main-Regular-Dr94JaBh.woff": "c6368d87e8a1a3a5d337623d83d8dc4b868f242a9ad476237d6f8d1e0f168cdc",
+    "assets/KaTeX_Main-Regular-ypZvNtVU.ttf": "d0332f52868370fd83ae7fa46470f90c8f2eab2fcf12bc4f88080b340c95a830",
+    "assets/KaTeX_Math-BoldItalic-B3XSjfu4.ttf": "f9377ab0271cda59af24bcffbd46a4d0c8a3572ffafdbb38de2ad5ea7b0d5ee5",
+    "assets/KaTeX_Math-BoldItalic-CZnvNsCZ.woff2": "dc47344dbb6cb5b655c8460d561f4df5f501b90c804ad3c6cec65fe322351ab1",
+    "assets/KaTeX_Math-BoldItalic-iY-2wyZ7.woff": "850c0af5c2238497febaf5e461d880bf458c341f42f4f330f1b1ab5698b1998e",
+    "assets/KaTeX_Math-Italic-DA0__PXp.woff": "8a8d244581371912b8f3f5a23e2437cb2a59cd9bcaebb0346e722c05737a2571",
+    "assets/KaTeX_Math-Italic-flOr_0UB.ttf": "08ce98e51b04d58945a301e639e02b6998af29fdfd61a7b8afdd07bbfc479d4a",
+    "assets/KaTeX_Math-Italic-t53AETM-.woff2": "7af58c5ec8f132a2ddde9027c6d7814decce4d3b822a11192a42a20e2e973264",
+    "assets/KaTeX_SansSerif-Bold-CFMepnvq.ttf": "1ece03f79f95277d57dc7f6b435a74e1379b0d46104a8530286b60ff49369ea0",
+    "assets/KaTeX_SansSerif-Bold-D1sUS0GD.woff2": "e99ae51144bf1232efcc1bfe5add36262c6866b0faab24fa75740e1b98577a62",
+    "assets/KaTeX_SansSerif-Bold-DbIhKOiC.woff": "ece03cfd83e22c212cdef66feb8442d25a083beb988db3f1883f3f9738d750ba",
+    "assets/KaTeX_SansSerif-Italic-C3H0VqGB.woff2": "00b26ac825e2095056396e0553b8ac26d3f8ad158c3826e28b4c45b385c4714a",
+    "assets/KaTeX_SansSerif-Italic-DN2j7dab.woff": "91ee67500cc0129aa0ace3ac5c61ff1692102f0f31d02b69347fba35dcb75bf2",
+    "assets/KaTeX_SansSerif-Italic-YYjJ1zSn.ttf": "3931dd81faed86ba021bb2bbdc36f5bed9a38d6b4f4077aca59b265aa1b02083",
+    "assets/KaTeX_SansSerif-Regular-BNo7hRIc.ttf": "f36ea897e19f4a2e571d1e900e4e3710e438deb05a842486045ba0a3e616a4ad",
+    "assets/KaTeX_SansSerif-Regular-CS6fqUqJ.woff": "11e4dc8a6471ff6d6ee561d53d10fde8f7489e798257ff449c5d37c197435605",
+    "assets/KaTeX_SansSerif-Regular-DDBCnlJ7.woff2": "68e8c73ef42afd3ccec58bf0fba302cce448938e7fc020a5e31f8a952eee1342",
+    "assets/KaTeX_Script-Regular-C5JkGWo-.ttf": "1c67f068fea8bb09bf099c088b1cf64bd27516a6e07f4684344873564bb66a67",
+    "assets/KaTeX_Script-Regular-D3wIWfF6.woff2": "036d4e95149b69ff9bcc0cd55771efeb25ffa3947293e69acd78d5ac328c684b",
+    "assets/KaTeX_Script-Regular-D5yQViql.woff": "d96cdf2b3bdd4d64a8fd5f74a4c467f123a8a73931cd435889f08ffaf9bf947a",
+    "assets/KaTeX_Size1-Regular-C195tn64.woff": "c943cc986384f59e86bea5fd7dc50a9c4dfe567a7c05eb40d6790720dead97c9",
+    "assets/KaTeX_Size1-Regular-Dbsnue_I.ttf": "95b6d2f1a50173bfedb8c63e1d1c99b10427d0a4df4201cb44513b226951a22b",
+    "assets/KaTeX_Size1-Regular-mCD8mA8B.woff2": "6b47c40166b6dbe21a5dfca7718413f2147fd2399be1ba605d8ad39cedf25dfe",
+    "assets/KaTeX_Size2-Regular-B7gKUWhC.ttf": "a6b2099fb555c60e3a0db3a08842ebf1d732c6eb4e4bf44913613bed4fc4e39b",
+    "assets/KaTeX_Size2-Regular-Dy4dx90m.woff2": "d04c54219f9eaec6d4d4fd42dfb28785975a4794d6b2fc71e566b9cd6db842dd",
+    "assets/KaTeX_Size2-Regular-oD1tc_U0.woff": "2014c523c3210bcc166648c4d4cc57f05b747df07a24277bf71c51e67dc79e3d",
+    "assets/KaTeX_Size3-Regular-CTq5MqoE.woff": "6ab6b62e9b62dae2c00dd90f791bd10950be0ecc3490d7d6045f51c2e8fe0949",
+    "assets/KaTeX_Size3-Regular-DgpXs0kz.ttf": "500e04d54f0d51666332c9d2089aa803be22aa878eca539e59fa53c6e522b082",
+    "assets/KaTeX_Size4-Regular-BF-4gkZK.woff": "99f9c6750b489c9462bf04900bd3f939df9b829339daaaaa99ef5495cdddea58",
+    "assets/KaTeX_Size4-Regular-Dl5lxZxV.woff2": "a4af7d414440a1c1790825cfb700cf9cf43b0f2c4b04f0ebc523011ad9853ec0",
+    "assets/KaTeX_Size4-Regular-DWFBv043.ttf": "c647367d1dd4e162468717d020e1fc0f1dc5c26ebfdffbe55261713bf88c5877",
+    "assets/KaTeX_Typewriter-Regular-C0xS9mPB.woff": "e14fed02b1aba7ce9f5afd5844b5d0321b22351febc720e0de8b8723527609f7",
+    "assets/KaTeX_Typewriter-Regular-CO6r4hn1.woff2": "71d517d67827787cfabdf186914cc3358eda539e37931941f2b2fd4a21f68c0b",
+    "assets/KaTeX_Typewriter-Regular-D3Ib7_Hf.ttf": "f01f3e87d9c6a61c0c081ceb577abd864eb00a612f7ac1620dd6915fad2ef5aa",
+    "planet-atlas/arid-sandstone.svg": "3c1bf6c43ecc2cc559f1047ef18fb4e132a3da26a924f3318167b71e22bdeb46",
+    "planet-atlas/polar-ice.svg": "50fe82747aa691a6801511655a032c26e58f0c2d7f8172f996c407ddc17cb31c",
+    "planet-atlas/rocky-highland.svg": "67d76690d96f84fbf656e137ed0b6ec304429b048c78438e9f46cd737413932a",
+    "planet-atlas/temperate-coast.svg": "52be1ca3011b3816d4edb8ac2ff6ebdf5b76b054597967053d5dfca8f7774f29",
+    "planet-atlas/volcanic-geothermal.svg": "f85e9053066561ed4fca285f2b6f63af35e74579930cc7cfdb14d83329baaf79",
+    "planet-atlas/wetland-archipelago.svg": "e9fb88288658a4a34abbbbf4087bb96f89ffbbc23aab934a8e0ed79992695224"
+  },
+  "system": "Windows-10-10.0.26100-SP0",
+  "python": "3.10.5",
+  "fixture": "Temporary managed volume; locally synthetic contents (not Docker or real user data).",
+  "boundary": "C5 synthetic isolated actual production HTTP and native Chrome rendering; controlled loopback only, no user data or live paid provider. C5 art milestone is not D1/G2/#124/final release acceptance.",
+  "network_policy": "Browser route allowlist plus backend Python audit hook; only production loopback.",
+  "nvidia_samples": [
+    {
+      "elapsed_ms": 55.12,
+      "devices": [
+        [
+          52,
+          0,
+          14
+        ]
+      ]
+    },
+    {
+      "elapsed_ms": 1113.92,
+      "devices": [
+        [
+          52,
+          0,
+          14
+        ]
+      ]
+    },
+    {
+      "elapsed_ms": 2192.65,
+      "devices": [
+        [
+          52,
+          0,
+          14
+        ]
+      ]
+    },
+    {
+      "elapsed_ms": 3272.46,
+      "devices": [
+        [
+          52,
+          0,
+          14
+        ]
+      ]
+    },
+    {
+      "elapsed_ms": 4342.55,
+      "devices": [
+        [
+          53,
+          0,
+          14
+        ]
+      ]
+    },
+    {
+      "elapsed_ms": 5414.44,
+      "devices": [
+        [
+          53,
+          0,
+          14
+        ]
+      ]
+    },
+    {
+      "elapsed_ms": 6489.58,
+      "devices": [
+        [
+          52,
+          0,
+          14
+        ]
+      ]
+    },
+    {
+      "elapsed_ms": 7577.34,
+      "devices": [
+        [
+          52,
+          0,
+          14
+        ]
+      ]
+    },
+    {
+      "elapsed_ms": 8638.81,
+      "devices": [
+        [
+          53,
+          0,
+          14
+        ]
+      ]
+    },
+    {
+      "elapsed_ms": 9720.8,
+      "devices": [
+        [
+          53,
+          0,
+          14
+        ]
+      ]
+    },
+    {
+      "elapsed_ms": 10777.23,
+      "devices": [
+        [
+          53,
+          0,
+          14
+        ]
+      ]
+    },
+    {
+      "elapsed_ms": 11868.86,
+      "devices": [
+        [
+          53,
+          0,
+          14
+        ]
+      ]
+    },
+    {
+      "elapsed_ms": 12963.35,
+      "devices": [
+        [
+          53,
+          0,
+          14
+        ]
+      ]
+    },
+    {
+      "elapsed_ms": 14024.81,
+      "devices": [
+        [
+          53,
+          0,
+          14
+        ]
+      ]
+    },
+    {
+      "elapsed_ms": 15097.98,
+      "devices": [
+        [
+          53,
+          0,
+          14
+        ]
+      ]
+    },
+    {
+      "elapsed_ms": 16168.5,
+      "devices": [
+        [
+          53,
+          0,
+          14
+        ]
+      ]
+    },
+    {
+      "elapsed_ms": 17244.94,
+      "devices": [
+        [
+          54,
+          0,
+          14
+        ]
+      ]
+    },
+    {
+      "elapsed_ms": 18339.91,
+      "devices": [
+        [
+          54,
+          0,
+          14
+        ]
+      ]
+    },
+    {
+      "elapsed_ms": 19425.21,
+      "devices": [
+        [
+          54,
+          0,
+          14
+        ]
+      ]
+    },
+    {
+      "elapsed_ms": 20487.57,
+      "devices": [
+        [
+          54,
+          0,
+          14
+        ]
+      ]
+    },
+    {
+      "elapsed_ms": 21549.43,
+      "devices": [
+        [
+          54,
+          0,
+          14
+        ]
+      ]
+    },
+    {
+      "elapsed_ms": 22610.54,
+      "devices": [
+        [
+          54,
+          0,
+          14
+        ]
+      ]
+    },
+    {
+      "elapsed_ms": 23665.64,
+      "devices": [
+        [
+          54,
+          0,
+          14
+        ]
+      ]
+    },
+    {
+      "elapsed_ms": 24728.81,
+      "devices": [
+        [
+          54,
+          0,
+          14
+        ]
+      ]
+    },
+    {
+      "elapsed_ms": 25795.84,
+      "devices": [
+        [
+          54,
+          0,
+          14
+        ]
+      ]
+    },
+    {
+      "elapsed_ms": 26860.12,
+      "devices": [
+        [
+          54,
+          0,
+          14
+        ]
+      ]
+    },
+    {
+      "elapsed_ms": 27944.41,
+      "devices": [
+        [
+          54,
+          0,
+          14
+        ]
+      ]
+    }
+  ],
+  "runtime": {
+    "browser": "159.0.8154.113",
+    "viewports": [
+      {
+        "width": 1366,
+        "height": 768
+      },
+      {
+        "width": 390,
+        "height": 844
+      }
+    ],
+    "gl_renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A78B) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.101.6651)"
+  },
+  "nvidia_peak_c": 54,
+  "failure": {
+    "step": "same_source_ignored_candidate_does_not_reprompt_or_write",
+    "kind": "AssertionError",
+    "details": ""
+  },
+  "loopback_provider_protocol_calls": [
+    {
+      "endpointAlias": "alpha",
+      "path": "/v1/chat/completions",
+      "model": "c2-synthetic-alpha",
+      "mode": "normal",
+      "messageRoles": [
+        "user"
+      ],
+      "messageCount": 1,
+      "toolNames": [
+        "cognisphere_connection_probe"
+      ],
+      "payloadSha256": "544ed80297b041216e3bd329c284b2bf5cc39d391e103dbe5aad19be4e48a206",
+      "presentMarkers": [],
+      "credentialInPayload": false,
+      "credentialInHeader": false,
+      "toolReceiptIds": [],
+      "neutralConnection": false
+    },
+    {
+      "endpointAlias": "alpha",
+      "path": "/v1/chat/completions",
+      "model": "c2-synthetic-alpha",
+      "mode": "skill-native",
+      "messageRoles": [
+        "user"
+      ],
+      "messageCount": 1,
+      "toolNames": [],
+      "payloadSha256": "7b87c9b28122330e084a8b7bf5f3ae5c2c20ca585bd3b35254b2a12d3d3d7716",
+      "presentMarkers": [],
+      "credentialInPayload": false,
+      "credentialInHeader": false,
+      "toolReceiptIds": [],
+      "neutralConnection": false
+    },
+    {
+      "endpointAlias": "alpha",
+      "path": "/v1/chat/completions",
+      "model": "c2-synthetic-alpha",
+      "mode": "skill-native",
+      "messageRoles": [
+        "user"
+      ],
+      "messageCount": 1,
+      "toolNames": [],
+      "payloadSha256": "54748097703488e575f90211a26c2ae457e19676469fb472ff38205b8f076c80",
+      "presentMarkers": [],
+      "credentialInPayload": false,
+      "credentialInHeader": false,
+      "toolReceiptIds": [],
+      "neutralConnection": false
+    },
+    {
+      "endpointAlias": "alpha",
+      "path": "/v1/chat/completions",
+      "model": "c2-synthetic-alpha",
+      "mode": "skill-native",
+      "messageRoles": [
+        "user"
+      ],
+      "messageCount": 1,
+      "toolNames": [],
+      "payloadSha256": "39d2e72561d860e10363fd47e3a3cde7052a8d1f50aae56aa6b564b972e60039",
+      "presentMarkers": [],
+      "credentialInPayload": false,
+      "credentialInHeader": false,
+      "toolReceiptIds": [],
+      "neutralConnection": false
+    },
+    {
+      "endpointAlias": "alpha",
+      "path": "/v1/chat/completions",
+      "model": "c2-synthetic-alpha",
+      "mode": "skill-native",
+      "messageRoles": [
+        "system",
+        "user"
+      ],
+      "messageCount": 2,
+      "toolNames": [
+        "analyze_candidates"
+      ],
+      "payloadSha256": "cfc7ee03701605f9603375a1a1ae98c123bd2ec7648eb542a505abedc00cf401",
+      "presentMarkers": [],
+      "credentialInPayload": false,
+      "credentialInHeader": false,
+      "toolReceiptIds": [],
+      "neutralConnection": false,
+      "c5BranchId": "branch-1",
+      "c5ExactFragmentScope": [
+        {
+          "noteId": "a692a99e-d39b-4511-a447-c2faaa65037b",
+          "sourceVersion": "848c8f90d95ca76714b4ed8c27a3018a2494e0b66daaa4deed6afcfa6e54c827",
+          "offset": 9,
+          "length": 45,
+          "fragmentSha": "36a0f9d4037bb3a10423732d557c80550de441b2d1969cc755515717182fb19a"
+        },
+        {
+          "noteId": "cdaf09a6-4ca5-4fb7-9536-0a6f78aef643",
+          "sourceVersion": "d34ae0dd2a0c6dbed5e005228d339e2e9271ed69ba0d6b16fc0cf527aeab2d94",
+          "offset": 8,
+          "length": 34,
+          "fragmentSha": "1842af3a4dae6c99cd249eaac7f85cfe55dd2a583040c43581ec1e5d1c64be2f"
+        }
+      ],
+      "c5Model": "c2-synthetic-alpha"
+    },
+    {
+      "endpointAlias": "alpha",
+      "path": "/v1/chat/completions",
+      "model": "c2-synthetic-alpha",
+      "mode": "skill-native",
+      "messageRoles": [
+        "system",
+        "user",
+        "assistant",
+        "tool"
+      ],
+      "messageCount": 4,
+      "toolNames": [],
+      "payloadSha256": "6c85fae77457a6c8061d9244e2454147680ca5d4d7e9eaf2dd4e8eb600ebc56d",
+      "presentMarkers": [],
+      "credentialInPayload": false,
+      "credentialInHeader": false,
+      "toolReceiptIds": [
+        "c5-473a15a75cac-branch-1"
+      ],
+      "neutralConnection": false,
+      "c5BranchId": "branch-1",
+      "c5ExactFragmentScope": [
+        {
+          "noteId": "a692a99e-d39b-4511-a447-c2faaa65037b",
+          "sourceVersion": "848c8f90d95ca76714b4ed8c27a3018a2494e0b66daaa4deed6afcfa6e54c827",
+          "offset": 9,
+          "length": 45,
+          "fragmentSha": "36a0f9d4037bb3a10423732d557c80550de441b2d1969cc755515717182fb19a"
+        },
+        {
+          "noteId": "cdaf09a6-4ca5-4fb7-9536-0a6f78aef643",
+          "sourceVersion": "d34ae0dd2a0c6dbed5e005228d339e2e9271ed69ba0d6b16fc0cf527aeab2d94",
+          "offset": 8,
+          "length": 34,
+          "fragmentSha": "1842af3a4dae6c99cd249eaac7f85cfe55dd2a583040c43581ec1e5d1c64be2f"
+        }
+      ],
+      "c5Model": "c2-synthetic-alpha",
+      "c5MatchedNativeReceipt": true
+    },
+    {
+      "endpointAlias": "alpha",
+      "path": "/v1/chat/completions",
+      "model": "c2-synthetic-beta",
+      "mode": "skill-native",
+      "messageRoles": [
+        "user"
+      ],
+      "messageCount": 1,
+      "toolNames": [
+        "cognisphere_connection_probe"
+      ],
+      "payloadSha256": "b27a04fadf5b9f4632853a7e7d2c1abac9442eeeac904939d2c5c7c0a78789f4",
+      "presentMarkers": [],
+      "credentialInPayload": false,
+      "credentialInHeader": false,
+      "toolReceiptIds": [],
+      "neutralConnection": false,
+      "c5BranchId": "branch-1",
+      "c5ExactFragmentScope": [],
+      "c5Probe": true,
+      "c5Model": "c2-synthetic-beta"
+    },
+    {
+      "endpointAlias": "alpha",
+      "path": "/v1/chat/completions",
+      "model": "c2-synthetic-beta",
+      "mode": "skill-native",
+      "messageRoles": [
+        "system",
+        "user"
+      ],
+      "messageCount": 2,
+      "toolNames": [
+        "analyze_candidates"
+      ],
+      "payloadSha256": "d444f5de0ab061923bbb5b169ac52db849f4df478920e488c3c9698743b570af",
+      "presentMarkers": [],
+      "credentialInPayload": false,
+      "credentialInHeader": false,
+      "toolReceiptIds": [],
+      "neutralConnection": false,
+      "c5BranchId": "branch-1",
+      "c5ExactFragmentScope": [
+        {
+          "noteId": "a692a99e-d39b-4511-a447-c2faaa65037b",
+          "sourceVersion": "848c8f90d95ca76714b4ed8c27a3018a2494e0b66daaa4deed6afcfa6e54c827",
+          "offset": 9,
+          "length": 45,
+          "fragmentSha": "36a0f9d4037bb3a10423732d557c80550de441b2d1969cc755515717182fb19a"
+        },
+        {
+          "noteId": "cdaf09a6-4ca5-4fb7-9536-0a6f78aef643",
+          "sourceVersion": "d34ae0dd2a0c6dbed5e005228d339e2e9271ed69ba0d6b16fc0cf527aeab2d94",
+          "offset": 8,
+          "length": 34,
+          "fragmentSha": "1842af3a4dae6c99cd249eaac7f85cfe55dd2a583040c43581ec1e5d1c64be2f"
+        }
+      ],
+      "c5Model": "c2-synthetic-beta"
+    },
+    {
+      "endpointAlias": "alpha",
+      "path": "/v1/chat/completions",
+      "model": "c2-synthetic-beta",
+      "mode": "skill-native",
+      "messageRoles": [
+        "system",
+        "user",
+        "assistant",
+        "tool"
+      ],
+      "messageCount": 4,
+      "toolNames": [],
+      "payloadSha256": "8b94779c777022fce965de7cd57310d3aab614d489a680861f34566d2dcc447f",
+      "presentMarkers": [],
+      "credentialInPayload": false,
+      "credentialInHeader": false,
+      "toolReceiptIds": [
+        "c5-8ec9f4d9e38a-branch-1"
+      ],
+      "neutralConnection": false,
+      "c5BranchId": "branch-1",
+      "c5ExactFragmentScope": [
+        {
+          "noteId": "a692a99e-d39b-4511-a447-c2faaa65037b",
+          "sourceVersion": "848c8f90d95ca76714b4ed8c27a3018a2494e0b66daaa4deed6afcfa6e54c827",
+          "offset": 9,
+          "length": 45,
+          "fragmentSha": "36a0f9d4037bb3a10423732d557c80550de441b2d1969cc755515717182fb19a"
+        },
+        {
+          "noteId": "cdaf09a6-4ca5-4fb7-9536-0a6f78aef643",
+          "sourceVersion": "d34ae0dd2a0c6dbed5e005228d339e2e9271ed69ba0d6b16fc0cf527aeab2d94",
+          "offset": 8,
+          "length": 34,
+          "fragmentSha": "1842af3a4dae6c99cd249eaac7f85cfe55dd2a583040c43581ec1e5d1c64be2f"
+        }
+      ],
+      "c5Model": "c2-synthetic-beta",
+      "c5MatchedNativeReceipt": true
+    }
+  ],
+  "timeline": [
+    {
+      "step": "empty-core-interactive_actual_native_render_intervals",
+      "elapsed_ms": 7021.87,
+      "samples": {
+        "count": 39,
+        "durationMs": 2460,
+        "p50Ms": 74.9,
+        "p95Ms": 113.2,
+        "maxMs": 121.2,
+        "over33ms": 28,
+        "actualDrawDelta": 1788
+      },
+      "onDemandViewer": true,
+      "notSLA": true
+    },
+    {
+      "step": "empty-core_actual_fair_RAF_and_native_draw",
+      "elapsed_ms": 11878.96,
+      "allRAF": {
+        "frames": 661,
+        "durationMs": 3998.9,
+        "p50Ms": 6.1,
+        "p95Ms": 6.4,
+        "maxMs": 6.7,
+        "over33ms": 0
+      },
+      "actualDrawRAF": {
+        "frames": 25,
+        "durationMs": 3841.3,
+        "p50Ms": 157.7,
+        "p95Ms": 163.6,
+        "maxMs": 163.7,
+        "over33ms": 24
+      },
+      "nativeDrawCount": 1050,
+      "trustedPointerMoves": 660,
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "canvasPixels": [
+        972,
+        615
+      ],
+      "initialCamera": {
+        "position": [
+          0,
+          3.5514757175273244e-15,
+          58
+        ],
+        "target": [
+          0,
+          0,
+          0
+        ]
+      },
+      "finalCamera": {
+        "position": [
+          0,
+          3.5514757175273244e-15,
+          58
+        ],
+        "target": [
+          0,
+          0,
+          0
+        ]
+      },
+      "devicePixelRatio": 1
+    },
+    {
+      "step": "empty_real_universe_C5_core_art_only_no_body_creation",
+      "elapsed_ms": 12339.33,
+      "changedTables": [],
+      "changedFiles": [],
+      "noBusinessWrite": true,
+      "tableCount": 13,
+      "fileCount": 1
+    },
+    {
+      "step": "actual_empty_C5_cognition_core_and_original_deep_space",
+      "elapsed_ms": 12339.58,
+      "nativeDrawTag": "cognition-core:cognition-instrument-v1",
+      "farCamera": {
+        "position": [
+          0,
+          0,
+          30
+        ],
+        "target": [
+          0,
+          0,
+          0
+        ]
+      },
+      "nearCamera": {
+        "position": [
+          0,
+          4.598746322828328e-16,
+          7.510322692273649
+        ],
+        "target": [
+          0,
+          0,
+          0
+        ]
+      },
+      "zeroRealBodies": true,
+      "noRenderAfterClose": true
+    },
+    {
+      "step": "explicit_formal_placement",
+      "elapsed_ms": 16937.09,
+      "plot": {
+        "id": "plot:7a051f85-cc03-518f-9d38-6a8022974bec",
+        "knowledgeId": "7a051f85-cc03-518f-9d38-6a8022974bec",
+        "sourceNoteId": "db6d227b-b7a8-41f7-952e-dae930885661",
+        "noteRefs": [
+          "db6d227b-b7a8-41f7-952e-dae930885661"
+        ],
+        "planetId": "5867cbca-0c06-49e9-9b9c-6978784e382c",
+        "x": -60,
+        "z": -64,
+        "scale": 1,
+        "name": "缓存",
+        "recipe": {
+          "version": 1,
+          "artRevision": 2,
+          "seed": 2548800420,
+          "archetype": "rotunda",
+          "style": "jade",
+          "components": {
+            "window": 2,
+            "roof": 1,
+            "equipment": 1
+          }
+        },
+        "regionId": "region:5867cbca-0c06-49e9-9b9c-6978784e382c:0:0",
+        "cityId": "city:5867cbca-0c06-49e9-9b9c-6978784e382c:0:0",
+        "districtId": "district:5867cbca-0c06-49e9-9b9c-6978784e382c:0:0",
+        "noteId": "db6d227b-b7a8-41f7-952e-dae930885661",
+        "noteIds": [
+          "db6d227b-b7a8-41f7-952e-dae930885661"
+        ],
+        "sourceMissing": false,
+        "evidenceTaskIds": [],
+        "status": "pending",
+        "stage": 0
+      },
+      "oldCount": 0,
+      "newCount": 1
+    },
+    {
+      "step": "explicit_formal_placement",
+      "elapsed_ms": 17292.79,
+      "plot": {
+        "id": "plot:f1675061-5be7-51b6-89da-9a4ed3044360",
+        "knowledgeId": "f1675061-5be7-51b6-89da-9a4ed3044360",
+        "sourceNoteId": "cdf5b038-0e03-4e50-a8f2-c883cbc459b3",
+        "noteRefs": [
+          "cdf5b038-0e03-4e50-a8f2-c883cbc459b3"
+        ],
+        "planetId": "5867cbca-0c06-49e9-9b9c-6978784e382c",
+        "x": -36,
+        "z": -64,
+        "scale": 1,
+        "name": "缓存",
+        "recipe": {
+          "version": 1,
+          "artRevision": 2,
+          "seed": 3220482849,
+          "archetype": "terrace",
+          "style": "slate",
+          "components": {
+            "window": 2,
+            "roof": 2,
+            "equipment": 0
+          }
+        },
+        "regionId": "region:5867cbca-0c06-49e9-9b9c-6978784e382c:0:0",
+        "cityId": "city:5867cbca-0c06-49e9-9b9c-6978784e382c:0:0",
+        "districtId": "district:5867cbca-0c06-49e9-9b9c-6978784e382c:0:0",
+        "noteId": "cdf5b038-0e03-4e50-a8f2-c883cbc459b3",
+        "noteIds": [
+          "cdf5b038-0e03-4e50-a8f2-c883cbc459b3"
+        ],
+        "sourceMissing": false,
+        "evidenceTaskIds": [],
+        "status": "pending",
+        "stage": 0
+      },
+      "oldCount": 1,
+      "newCount": 2
+    },
+    {
+      "step": "explicit_formal_placement",
+      "elapsed_ms": 17631.87,
+      "plot": {
+        "id": "plot:fd3dc8ea-8332-585b-9e43-6b73b30dcb2c",
+        "knowledgeId": "fd3dc8ea-8332-585b-9e43-6b73b30dcb2c",
+        "sourceNoteId": "a692a99e-d39b-4511-a447-c2faaa65037b",
+        "noteRefs": [
+          "a692a99e-d39b-4511-a447-c2faaa65037b"
+        ],
+        "planetId": "781485b9-090f-4495-aa2c-348bf1547baf",
+        "x": -60,
+        "z": -64,
+        "scale": 1,
+        "name": "注意力机制",
+        "recipe": {
+          "version": 1,
+          "artRevision": 2,
+          "seed": 2147978706,
+          "archetype": "arcade",
+          "style": "slate",
+          "components": {
+            "window": 1,
+            "roof": 1,
+            "equipment": 1
+          }
+        },
+        "regionId": "region:781485b9-090f-4495-aa2c-348bf1547baf:0:0",
+        "cityId": "city:781485b9-090f-4495-aa2c-348bf1547baf:0:0",
+        "districtId": "district:781485b9-090f-4495-aa2c-348bf1547baf:0:0",
+        "noteId": "a692a99e-d39b-4511-a447-c2faaa65037b",
+        "noteIds": [
+          "a692a99e-d39b-4511-a447-c2faaa65037b"
+        ],
+        "sourceMissing": false,
+        "evidenceTaskIds": [],
+        "status": "pending",
+        "stage": 0
+      },
+      "oldCount": 0,
+      "newCount": 1
+    },
+    {
+      "step": "explicit_formal_placement",
+      "elapsed_ms": 17978.89,
+      "plot": {
+        "id": "plot:477ba950-0a65-5be8-adc4-1bd2b770bad3",
+        "knowledgeId": "477ba950-0a65-5be8-adc4-1bd2b770bad3",
+        "sourceNoteId": "cdaf09a6-4ca5-4fb7-9536-0a6f78aef643",
+        "noteRefs": [
+          "cdaf09a6-4ca5-4fb7-9536-0a6f78aef643"
+        ],
+        "planetId": "4c6c0b27-c77a-4bba-8c52-2fb8d06dd5d5",
+        "x": -60,
+        "z": -64,
+        "scale": 1,
+        "name": "矩阵乘法",
+        "recipe": {
+          "version": 1,
+          "artRevision": 2,
+          "seed": 846092757,
+          "archetype": "terrace",
+          "style": "jade",
+          "components": {
+            "window": 0,
+            "roof": 0,
+            "equipment": 0
+          }
+        },
+        "regionId": "region:4c6c0b27-c77a-4bba-8c52-2fb8d06dd5d5:0:0",
+        "cityId": "city:4c6c0b27-c77a-4bba-8c52-2fb8d06dd5d5:0:0",
+        "districtId": "district:4c6c0b27-c77a-4bba-8c52-2fb8d06dd5d5:0:0",
+        "noteId": "cdaf09a6-4ca5-4fb7-9536-0a6f78aef643",
+        "noteIds": [
+          "cdaf09a6-4ca5-4fb7-9536-0a6f78aef643"
+        ],
+        "sourceMissing": false,
+        "evidenceTaskIds": [],
+        "status": "pending",
+        "stage": 0
+      },
+      "oldCount": 0,
+      "newCount": 1
+    },
+    {
+      "step": "explicit_formal_placement",
+      "elapsed_ms": 18326.22,
+      "plot": {
+        "id": "plot:c2fdfdc1-f3ea-5c3c-a0e1-1f77f41e2bb8",
+        "knowledgeId": "c2fdfdc1-f3ea-5c3c-a0e1-1f77f41e2bb8",
+        "sourceNoteId": "b767e26a-d89b-4ba2-95af-c3acc3c4f907",
+        "noteRefs": [
+          "b767e26a-d89b-4ba2-95af-c3acc3c4f907"
+        ],
+        "planetId": "5867cbca-0c06-49e9-9b9c-6978784e382c",
+        "x": -12,
+        "z": -64,
+        "scale": 1,
+        "name": "地址空间",
+        "recipe": {
+          "version": 1,
+          "artRevision": 2,
+          "seed": 2847397595,
+          "archetype": "terrace",
+          "style": "copper",
+          "components": {
+            "window": 2,
+            "roof": 0,
+            "equipment": 0
+          }
+        },
+        "regionId": "region:5867cbca-0c06-49e9-9b9c-6978784e382c:0:0",
+        "cityId": "city:5867cbca-0c06-49e9-9b9c-6978784e382c:0:0",
+        "districtId": "district:5867cbca-0c06-49e9-9b9c-6978784e382c:0:0",
+        "noteId": "b767e26a-d89b-4ba2-95af-c3acc3c4f907",
+        "noteIds": [
+          "b767e26a-d89b-4ba2-95af-c3acc3c4f907"
+        ],
+        "sourceMissing": false,
+        "evidenceTaskIds": [],
+        "status": "pending",
+        "stage": 0
+      },
+      "oldCount": 2,
+      "newCount": 3
+    },
+    {
+      "step": "explicit_synthetic_imported_historical_verification",
+      "elapsed_ms": 18407.34,
+      "task": {
+        "id": "62c9a27e-55c0-45a8-9954-cd938e1851a4",
+        "core": false,
+        "body_id": "7a051f85-cc03-518f-9d38-6a8022974bec",
+        "source": "学习日志",
+        "evidence": "B3 QA synthetic historical proof fixture; not a real graded result",
+        "scope": "缓存",
+        "difficulty": "普通知识学习",
+        "output": "B3 QA 合成核验历史",
+        "criteria": [
+          {
+            "dimension": "理解",
+            "standard": "能独立说明测试材料的机制"
+          }
+        ]
+      },
+      "verification": {
+        "revision": 1,
+        "count": 0,
+        "current": null,
+        "history": [
+          {
+            "index": 0,
+            "question": "说明此合成材料标注的机制。",
+            "answer": "B3 QA synthetic historic answer",
+            "mode": "独立",
+            "score": 4,
+            "reason": "B3 QA synthetic fixture only, no model called",
+            "confidence": "high",
+            "critical_error": false,
+            "sufficient": true,
+            "passed": true,
+            "at": "2026-12-01T00:00:00+00:00"
+          }
+        ]
+      },
+      "modelCalled": false,
+      "liveGradingClaim": false
+    },
+    {
+      "step": "real_C5_distinct_same_name_cache_precise_fragments_and_existing_history",
+      "elapsed_ms": 18564.66,
+      "galaxies": [
+        "galaxy-test-0",
+        "galaxy-test-1",
+        "galaxy-test-4"
+      ],
+      "planets": [
+        "5867cbca-0c06-49e9-9b9c-6978784e382c",
+        "781485b9-090f-4495-aa2c-348bf1547baf",
+        "4c6c0b27-c77a-4bba-8c52-2fb8d06dd5d5"
+      ],
+      "noteIds": {
+        "a": "db6d227b-b7a8-41f7-952e-dae930885661",
+        "b": "cdf5b038-0e03-4e50-a8f2-c883cbc459b3",
+        "t": "a692a99e-d39b-4511-a447-c2faaa65037b",
+        "m": "cdaf09a6-4ca5-4fb7-9536-0a6f78aef643",
+        "v": "b767e26a-d89b-4ba2-95af-c3acc3c4f907"
+      },
+      "plotIds": {
+        "a": "plot:7a051f85-cc03-518f-9d38-6a8022974bec",
+        "b": "plot:f1675061-5be7-51b6-89da-9a4ed3044360",
+        "t": "plot:fd3dc8ea-8332-585b-9e43-6b73b30dcb2c",
+        "m": "plot:477ba950-0a65-5be8-adc4-1bd2b770bad3",
+        "v": "plot:c2fdfdc1-f3ea-5c3c-a0e1-1f77f41e2bb8"
+      },
+      "sharedFragmentHashes": {
+        "a": "e500659b261e2b83f3767c1f8fcdbf9d5c2fa6fe4be5bd53d96d47e103e882d6",
+        "b": "2d10ed04ab8637b461a3f56717089d053d0024ce0b496a7223ef58d2d2b310f9",
+        "t": "36a0f9d4037bb3a10423732d557c80550de441b2d1969cc755515717182fb19a",
+        "m": "1842af3a4dae6c99cd249eaac7f85cfe55dd2a583040c43581ec1e5d1c64be2f",
+        "v": "85decb8569a7afa9d72d3d7d4de3ec2745e13a4c39f5ef3177ccebc42600cb4b"
+      },
+      "noFormalEdges": true,
+      "syntheticHistoricalFixture": true
+    },
+    {
+      "step": "visual_formal_fixture_actual_C3_preview_no_write",
+      "elapsed_ms": 18654.49,
+      "changedTables": [],
+      "changedFiles": [],
+      "noBusinessWrite": true,
+      "tableCount": 21,
+      "fileCount": 6
+    },
+    {
+      "step": "actual_goal_and_plan_created",
+      "elapsed_ms": 19782.24,
+      "goal": {
+        "id": "36246f2d-d9d0-4295-b16a-4eb69ec03725",
+        "stages": [
+          {
+            "node": "fd3dc8ea-8332-585b-9e43-6b73b30dcb2c",
+            "done": false,
+            "skipped": ""
+          },
+          {
+            "node": "7a051f85-cc03-518f-9d38-6a8022974bec",
+            "done": false,
+            "skipped": ""
+          },
+          {
+            "node": "477ba950-0a65-5be8-adc4-1bd2b770bad3",
+            "done": false,
+            "skipped": ""
+          }
+        ],
+        "types": [
+          "考试",
+          "知识"
+        ],
+        "scope": "B4 实际合成备考路线",
+        "deadline": "2027-01-01",
+        "budget": "20分钟",
+        "outcome": "按实际批准的三知识目标复习（QA synthetic only）"
+      },
+      "plannedTask": {
+        "title": "B4 跨域备考合成任务",
+        "goal": "36246f2d-d9d0-4295-b16a-4eb69ec03725",
+        "shared": [],
+        "day": "2026-12-25",
+        "minutes": 20,
+        "done": false
+      },
+      "navigationRoute": {
+        "id": "36246f2d-d9d0-4295-b16a-4eb69ec03725",
+        "scope": "B4 实际合成备考路线",
+        "deadline": "2027-01-01",
+        "scheduled": true,
+        "steps": [
+          {
+            "number": 1,
+            "nodeId": "fd3dc8ea-8332-585b-9e43-6b73b30dcb2c",
+            "knowledgeId": "fd3dc8ea-8332-585b-9e43-6b73b30dcb2c",
+            "plotId": "plot:fd3dc8ea-8332-585b-9e43-6b73b30dcb2c",
+            "planetId": "781485b9-090f-4495-aa2c-348bf1547baf",
+            "name": "注意力机制",
+            "done": false,
+            "skipped": "",
+            "missing": false
+          },
+          {
+            "number": 2,
+            "nodeId": "7a051f85-cc03-518f-9d38-6a8022974bec",
+            "knowledgeId": "7a051f85-cc03-518f-9d38-6a8022974bec",
+            "plotId": "plot:7a051f85-cc03-518f-9d38-6a8022974bec",
+            "planetId": "5867cbca-0c06-49e9-9b9c-6978784e382c",
+            "name": "缓存",
+            "done": false,
+            "skipped": "",
+            "missing": false
+          },
+          {
+            "number": 3,
+            "nodeId": "477ba950-0a65-5be8-adc4-1bd2b770bad3",
+            "knowledgeId": "477ba950-0a65-5be8-adc4-1bd2b770bad3",
+            "plotId": "plot:477ba950-0a65-5be8-adc4-1bd2b770bad3",
+            "planetId": "4c6c0b27-c77a-4bba-8c52-2fb8d06dd5d5",
+            "name": "矩阵乘法",
+            "done": false,
+            "skipped": "",
+            "missing": false
+          }
+        ]
+      }
+    },
+    {
+      "step": "C5_actual_existing_formal_and_learning_route_fixture",
+      "elapsed_ms": 19782.31,
+      "edgeId": "f27d134c-f207-5ff2-b4c4-e8e4f7a32c11",
+      "goalId": "36246f2d-d9d0-4295-b16a-4eb69ec03725",
+      "routeId": "36246f2d-d9d0-4295-b16a-4eb69ec03725",
+      "formalSource": "db6d227b-b7a8-41f7-952e-dae930885661",
+      "formalTarget": "cdaf09a6-4ca5-4fb7-9536-0a6f78aef643",
+      "notAI": true
+    },
+    {
+      "step": "real_local_native_protocol_capability_probe",
+      "elapsed_ms": 20408.39,
+      "toolNames": [
+        "cognisphere_connection_probe"
+      ]
+    },
+    {
+      "step": "ordinary_attention_three_turns_and_JSON_never_create_domain",
+      "elapsed_ms": 22317.98,
+      "changedTables": [
+        "guide_state"
+      ],
+      "changedFiles": [],
+      "noBusinessWrite": true,
+      "tableCount": 26,
+      "fileCount": 6
+    },
+    {
+      "step": "manual_Skill_discovery_opens_analysis_without_calls_or_writes",
+      "elapsed_ms": 23214.93,
+      "changedTables": [
+        "guide_state"
+      ],
+      "changedFiles": [],
+      "noBusinessWrite": true,
+      "tableCount": 26,
+      "fileCount": 6
+    },
+    {
+      "step": "attention-multilevel_actual_branch_preview_zero_provider_and_business_writes",
+      "elapsed_ms": 23696.17,
+      "changedTables": [],
+      "changedFiles": [],
+      "noBusinessWrite": true,
+      "tableCount": 26,
+      "fileCount": 6
+    },
+    {
+      "step": "attention-multilevel_actual_explicit_start",
+      "elapsed_ms": 23892.01,
+      "taskId": "bd958c73-21f9-4293-81f7-2e2515836bdf",
+      "scopeId": "4f3c5d2b-0e54-408c-bd32-bfc640077545",
+      "previewNoProviderCalls": true,
+      "branchIds": [
+        "branch-1"
+      ],
+      "allowedCallLimit": 3,
+      "allowedConcurrent": 1,
+      "allowedChars": 150000,
+      "allowedOutputTokens": 300
+    },
+    {
+      "step": "ordinary_multilevel_plan_analogy_visibility_and_original_read_no_formal_write",
+      "elapsed_ms": 25550.04,
+      "changedTables": [],
+      "changedFiles": [],
+      "noBusinessWrite": true,
+      "tableCount": 26,
+      "fileCount": 6
+    },
+    {
+      "step": "attention_actual_supplier_parallel_budget_and_scope",
+      "elapsed_ms": 25550.26,
+      "actualCalls": 2,
+      "usage": {
+        "calls": 2,
+        "estimatedFeeCents": 0,
+        "feeUnknown": false,
+        "inputChars": 7623,
+        "outputEstimated": false,
+        "outputTokens": 16
+      },
+      "actualPeak": 1,
+      "provider": {
+        "peakConcurrent": 1,
+        "started": [
+          {
+            "branch": "branch-1",
+            "stage": "tool",
+            "model": "c2-synthetic-alpha",
+            "t": 0.765,
+            "active": 1
+          },
+          {
+            "branch": "branch-1",
+            "stage": "followup",
+            "model": "c2-synthetic-alpha",
+            "t": 0.875,
+            "active": 1
+          }
+        ],
+        "finished": [
+          {
+            "branch": "branch-1",
+            "stage": "tool",
+            "t": 0.765,
+            "active": 0
+          },
+          {
+            "branch": "branch-1",
+            "stage": "followup",
+            "t": 0.875,
+            "active": 0
+          }
+        ],
+        "receiptIds": [
+          "c5-473a15a75cac-branch-1"
+        ],
+        "callsByBranch": {
+          "branch-1": 2
+        }
+      },
+      "onlyAuthorizedFragments": true,
+      "noPaidFallback": true
+    },
+    {
+      "step": "ignore_candidate_current_source_version_zero_formal_write",
+      "elapsed_ms": 26025.33,
+      "changedTables": [],
+      "changedFiles": [],
+      "noBusinessWrite": true,
+      "tableCount": 26,
+      "fileCount": 6
+    },
+    {
+      "step": "same-source-repeat_actual_branch_preview_zero_provider_and_business_writes",
+      "elapsed_ms": 27013.98,
+      "changedTables": [],
+      "changedFiles": [],
+      "noBusinessWrite": true,
+      "tableCount": 26,
+      "fileCount": 6
+    },
+    {
+      "step": "same-source-repeat_actual_explicit_start",
+      "elapsed_ms": 27203.24,
+      "taskId": "ad002141-7c86-4dab-8680-d3669bf0b00d",
+      "scopeId": "4f3c5d2b-0e54-408c-bd32-bfc640077545",
+      "previewNoProviderCalls": true,
+      "branchIds": [
+        "branch-1"
+      ],
+      "allowedCallLimit": 3,
+      "allowedConcurrent": 1,
+      "allowedChars": 150000,
+      "allowedOutputTokens": 300
+    },
+    {
+      "step": "same_source_repeat_alternate_model_actual_supplier_parallel_budget_and_scope",
+      "elapsed_ms": 27678.71,
+      "actualCalls": 3,
+      "usage": {
+        "calls": 3,
+        "estimatedFeeCents": 0,
+        "feeUnknown": false,
+        "inputChars": 8201,
+        "outputEstimated": false,
+        "outputTokens": 24
+      },
+      "actualPeak": 1,
+      "provider": {
+        "peakConcurrent": 1,
+        "started": [
+          {
+            "branch": "branch-1",
+            "stage": "probe",
+            "model": "c2-synthetic-beta",
+            "t": 0.953,
+            "active": 1
+          },
+          {
+            "branch": "branch-1",
+            "stage": "tool",
+            "model": "c2-synthetic-beta",
+            "t": 1.016,
+            "active": 1
+          },
+          {
+            "branch": "branch-1",
+            "stage": "followup",
+            "model": "c2-synthetic-beta",
+            "t": 1.047,
+            "active": 1
+          }
+        ],
+        "finished": [
+          {
+            "branch": "branch-1",
+            "stage": "probe",
+            "t": 0.953,
+            "active": 0
+          },
+          {
+            "branch": "branch-1",
+            "stage": "tool",
+            "t": 1.016,
+            "active": 0
+          },
+          {
+            "branch": "branch-1",
+            "stage": "followup",
+            "t": 1.047,
+            "active": 0
+          }
+        ],
+        "receiptIds": [
+          "c5-8ec9f4d9e38a-branch-1"
+        ],
+        "callsByBranch": {
+          "branch-1": 3
+        }
+      },
+      "onlyAuthorizedFragments": true,
+      "noPaidFallback": true
+    },
+    {
+      "step": "same_source_ignored_candidate_does_not_reprompt_or_write",
+      "elapsed_ms": 27687.53,
+      "changedTables": [],
+      "changedFiles": [],
+      "noBusinessWrite": true,
+      "tableCount": 26,
+      "fileCount": 6
+    }
+  ],
+  "external_attempts": [],
+  "page_errors": [],
+  "loopback_responses": 331
+}

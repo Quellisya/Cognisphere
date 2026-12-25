@@ -1,0 +1,5951 @@
+[
+  {
+    "ms": 2521.5,
+    "progress": 0,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [],
+    "position": [
+      -6.531083528237676,
+      4.657844698195559,
+      1.48832252317763
+    ],
+    "nativeDraws": 876
+  },
+  {
+    "ms": 2524.6999999955297,
+    "progress": 0.045426666666666685,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [],
+    "position": [
+      -5.809532446087879,
+      4.2905479719103585,
+      1.3146924540604457
+    ],
+    "nativeDraws": 960
+  },
+  {
+    "ms": 2529.5999999940395,
+    "progress": 0.04881555555555552,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [],
+    "position": [
+      -5.753791799144478,
+      4.265067545040148,
+      1.3017394232707136
+    ],
+    "nativeDraws": 1044
+  },
+  {
+    "ms": 2534.39999999851,
+    "progress": 0.05220444444444461,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [],
+    "position": [
+      -5.697774657975551,
+      4.239864827154712,
+      1.2887863924809808
+    ],
+    "nativeDraws": 1128
+  },
+  {
+    "ms": 2538.39999999851,
+    "progress": 0.05553777777777794,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [],
+    "position": [
+      -5.642675830596282,
+      4.2150752685788735,
+      1.2760457064582933
+    ],
+    "nativeDraws": 1212
+  },
+  {
+    "ms": 2563.5,
+    "progress": 0.05892666666666679,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      -5.5866586894273595,
+      4.189872550693438,
+      1.2630926756685612
+    ],
+    "nativeDraws": 1298
+  },
+  {
+    "ms": 2564.89999999851,
+    "progress": 0.06898222222222229,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      -5.419625115028244,
+      4.1159130913775135,
+      1.2246582728334543
+    ],
+    "nativeDraws": 1384
+  },
+  {
+    "ms": 2568.5,
+    "progress": 0.07242666666666664,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      -5.362254587518737,
+      4.090734198196139,
+      1.2114928972766776
+    ],
+    "nativeDraws": 1470
+  },
+  {
+    "ms": 2574.6999999955297,
+    "progress": 0.07575999999999997,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      -5.306734722186954,
+      4.066367527375454,
+      1.1987522112539901
+    ],
+    "nativeDraws": 1556
+  },
+  {
+    "ms": 2580.6999999955297,
+    "progress": 0.0790933333333333,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      -5.2511365799563885,
+      4.042079477357975,
+      1.1860115252313028
+    ],
+    "nativeDraws": 1642
+  },
+  {
+    "ms": 2586.7999999970198,
+    "progress": 0.08248222222222239,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      -5.1944174368446445,
+      4.017581845614864,
+      1.1730584944415698
+    ],
+    "nativeDraws": 1728
+  },
+  {
+    "ms": 2592.5999999940395,
+    "progress": 0.08581555555555573,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      -5.138628115751128,
+      3.993485814392135,
+      1.1603178084188823
+    ],
+    "nativeDraws": 1814
+  },
+  {
+    "ms": 2598.6999999955297,
+    "progress": 0.08926000000000006,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      -5.080979150621164,
+      3.968586582128648,
+      1.1471524328621059
+    ],
+    "nativeDraws": 1900
+  },
+  {
+    "ms": 2604.5999999940395,
+    "progress": 0.0925377777777779,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      -5.026119651545873,
+      3.9448921514262967,
+      1.134624091606463
+    ],
+    "nativeDraws": 1986
+  },
+  {
+    "ms": 2610.89999999851,
+    "progress": 0.09592666666666673,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      -4.96930262854091,
+      3.9204928296053043,
+      1.121671060816731
+    ],
+    "nativeDraws": 2072
+  },
+  {
+    "ms": 2616.6999999955297,
+    "progress": 0.09931555555555557,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      -4.912431094579589,
+      3.896148258230983,
+      1.108718030026999
+    ],
+    "nativeDraws": 2158
+  },
+  {
+    "ms": 2622.5999999940395,
+    "progress": 0.1026488888888889,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      -4.856491880847142,
+      3.8722027781906663,
+      1.0959773440043115
+    ],
+    "nativeDraws": 2244
+  },
+  {
+    "ms": 2629.1999999955297,
+    "progress": 0.10603777777777774,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      -4.799620346885821,
+      3.847858206816345,
+      1.0830243132145796
+    ],
+    "nativeDraws": 2330
+  },
+  {
+    "ms": 2635.0999999940395,
+    "progress": 0.10942666666666684,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      -4.742748054244275,
+      3.8235143974554555,
+      1.0700712824248466
+    ],
+    "nativeDraws": 2416
+  },
+  {
+    "ms": 2641.0999999940395,
+    "progress": 0.11281555555555567,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      -4.685826757386668,
+      3.7992198076074435,
+      1.0571182516351145
+    ],
+    "nativeDraws": 2502
+  },
+  {
+    "ms": 2647,
+    "progress": 0.11614888888888901,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      -4.629838596543118,
+      3.775323489724152,
+      1.044377565612427
+    ],
+    "nativeDraws": 2588
+  },
+  {
+    "ms": 2653.0999999940395,
+    "progress": 0.11953777777777784,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      -4.5729172996855105,
+      3.75102889987614,
+      1.031424534822695
+    ],
+    "nativeDraws": 2674
+  },
+  {
+    "ms": 2659.2999999970198,
+    "progress": 0.12287111111111118,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      -4.516929138841961,
+      3.727132581992849,
+      1.0186838488000074
+    ],
+    "nativeDraws": 2760
+  },
+  {
+    "ms": 2665.1999999955297,
+    "progress": 0.12626,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      -4.460022966608711,
+      3.702822801071435,
+      1.0057308180102755
+    ],
+    "nativeDraws": 2846
+  },
+  {
+    "ms": 2671.0999999940395,
+    "progress": 0.12959333333333334,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      -4.404074817998909,
+      3.6788862951632706,
+      0.9929901319875881
+    ],
+    "nativeDraws": 2932
+  },
+  {
+    "ms": 2677.5999999940395,
+    "progress": 0.1329266666666667,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      -4.348126669389107,
+      3.6549497892551064,
+      0.9802494459649006
+    ],
+    "nativeDraws": 3018
+  },
+  {
+    "ms": 2683.0999999940395,
+    "progress": 0.13631555555555552,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      -4.2912460516358095,
+      3.6306143415818064,
+      0.9672964151751685
+    ],
+    "nativeDraws": 3104
+  },
+  {
+    "ms": 2689.5999999940395,
+    "progress": 0.1397044444444446,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      -4.234365433882508,
+      3.606278893908505,
+      0.9543433843854356
+    ],
+    "nativeDraws": 3190
+  },
+  {
+    "ms": 2695.6999999955297,
+    "progress": 0.14309333333333346,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      -4.17757412848576,
+      3.5818537414906726,
+      0.9413903535957034
+    ],
+    "nativeDraws": 3276
+  },
+  {
+    "ms": 2701.5,
+    "progress": 0.1464266666666668,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      -4.121746590755835,
+      3.557796094806638,
+      0.928649667573016
+    ],
+    "nativeDraws": 3362
+  },
+  {
+    "ms": 2707.5,
+    "progress": 0.14981555555555562,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      -4.064988594063747,
+      3.5333374873445362,
+      0.9156966367832841
+    ],
+    "nativeDraws": 3448
+  },
+  {
+    "ms": 2713.89999999851,
+    "progress": 0.15320444444444445,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      -4.008230597371659,
+      3.508878879882434,
+      0.9027436059935521
+    ],
+    "nativeDraws": 3534
+  },
+  {
+    "ms": 2719.5999999940395,
+    "progress": 0.1565377777777778,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      -3.9524198917752313,
+      3.484804327114027,
+      0.8900029199708646
+    ],
+    "nativeDraws": 3620
+  },
+  {
+    "ms": 2725.6999999955297,
+    "progress": 0.15992666666666663,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      -3.8958601113270275,
+      3.460146632557969,
+      0.8770498891811325
+    ],
+    "nativeDraws": 3706
+  },
+  {
+    "ms": 2732,
+    "progress": 0.1633155555555557,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      -3.8393003308788196,
+      3.4354889380019094,
+      0.8640968583913995
+    ],
+    "nativeDraws": 3792
+  },
+  {
+    "ms": 2738.1999999955297,
+    "progress": 0.16664888888888907,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      -3.7836677599461583,
+      3.41123546794677,
+      0.851356172368712
+    ],
+    "nativeDraws": 3878
+  },
+  {
+    "ms": 2744.1999999955297,
+    "progress": 0.1699822222222224,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      -3.728035189013498,
+      3.3869819978916307,
+      0.8386154863460246
+    ],
+    "nativeDraws": 3964
+  },
+  {
+    "ms": 2750.1999999955297,
+    "progress": 0.17337111111111123,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      -3.671594067878617,
+      3.362205122700336,
+      0.8256624555562926
+    ],
+    "nativeDraws": 4050
+  },
+  {
+    "ms": 2755.7999999970198,
+    "progress": 0.17670444444444455,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      -3.6162258697197918,
+      3.3376861183669133,
+      0.8129217695336052
+    ],
+    "nativeDraws": 4136
+  },
+  {
+    "ms": 2762.5,
+    "progress": 0.1800933333333334,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      -3.5599348682583196,
+      3.312758463961267,
+      0.799968738743873
+    ],
+    "nativeDraws": 4222
+  },
+  {
+    "ms": 2768.1999999955297,
+    "progress": 0.18353777777777774,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      -3.502721063494202,
+      3.287422159483397,
+      0.7868033631870964
+    ],
+    "nativeDraws": 4308
+  },
+  {
+    "ms": 2774,
+    "progress": 0.18681555555555557,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      -3.448275668638023,
+      3.263311805222197,
+      0.7742750219314536
+    ],
+    "nativeDraws": 4394
+  },
+  {
+    "ms": 2780.1999999955297,
+    "progress": 0.19026000000000018,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      -3.391334805146734,
+      3.237701360321905,
+      0.7611096463746759
+    ],
+    "nativeDraws": 4480
+  },
+  {
+    "ms": 2787,
+    "progress": 0.1935933333333335,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      -3.336296246206306,
+      3.212851268521791,
+      0.7483689603519885
+    ],
+    "nativeDraws": 4566
+  },
+  {
+    "ms": 2792.39999999851,
+    "progress": 0.19698222222222234,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      -3.2803403779502056,
+      3.187587008525009,
+      0.7354159295622565
+    ],
+    "nativeDraws": 4652
+  },
+  {
+    "ms": 2799.0999999940395,
+    "progress": 0.20075999999999997,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      -3.21796334448439,
+      3.159423571151547,
+      0.7209764854032114
+    ],
+    "nativeDraws": 4738
+  },
+  {
+    "ms": 2804.5999999940395,
+    "progress": 0.20364888888888902,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      -3.1703247562288936,
+      3.1378250585858916,
+      0.7099345575168816
+    ],
+    "nativeDraws": 4824
+  },
+  {
+    "ms": 2810.7999999970198,
+    "progress": 0.20703777777777785,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      -3.1147666892169235,
+      3.1121612496312934,
+      0.6969815267271496
+    ],
+    "nativeDraws": 4910
+  },
+  {
+    "ms": 2816.6999999955297,
+    "progress": 0.21042666666666668,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      -3.0592086222049537,
+      3.086497440676695,
+      0.6840284959374177
+    ],
+    "nativeDraws": 4996
+  },
+  {
+    "ms": 2822.6999999955297,
+    "progress": 0.2137044444444445,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      -3.005472131160588,
+      3.0616750680812634,
+      0.6715001546817748
+    ],
+    "nativeDraws": 5082
+  },
+  {
+    "ms": 2828.7999999970198,
+    "progress": 0.21709333333333336,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      -2.9499140641486177,
+      3.0360112591266653,
+      0.6585471238920427
+    ],
+    "nativeDraws": 5168
+  },
+  {
+    "ms": 2835.2999999970198,
+    "progress": 0.22053777777777794,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      -2.89368635476902,
+      3.0096845269188495,
+      0.6453817483352652
+    ],
+    "nativeDraws": 5254
+  },
+  {
+    "ms": 2841.1999999955297,
+    "progress": 0.22387111111111127,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      -2.8394886946647393,
+      2.9839898418486843,
+      0.6326410623125778
+    ],
+    "nativeDraws": 5340
+  },
+  {
+    "ms": 2847.39999999851,
+    "progress": 0.22731555555555563,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      -2.783484445890317,
+      2.9574386672761808,
+      0.6194756867558011
+    ],
+    "nativeDraws": 5426
+  },
+  {
+    "ms": 2852.7999999970198,
+    "progress": 0.23059333333333346,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      -2.730190080121107,
+      2.9321722269571846,
+      0.6069473455001583
+    ],
+    "nativeDraws": 5512
+  },
+  {
+    "ms": 2859.0999999940395,
+    "progress": 0.23398222222222229,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      -2.675089125681756,
+      2.90604929713585,
+      0.5939943147104263
+    ],
+    "nativeDraws": 5598
+  },
+  {
+    "ms": 2865.2999999970198,
+    "progress": 0.23737111111111112,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      -2.620441951992475,
+      2.879470592908472,
+      0.5810412839206943
+    ],
+    "nativeDraws": 5684
+  },
+  {
+    "ms": 2871.0999999940395,
+    "progress": 0.24064888888888897,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      -2.5676440272441092,
+      2.8537055304875545,
+      0.5685129426650514
+    ],
+    "nativeDraws": 5770
+  },
+  {
+    "ms": 2877.0999999940395,
+    "progress": 0.2440377777777778,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      -2.5130563423347834,
+      2.827067076120166,
+      0.5555599118753194
+    ],
+    "nativeDraws": 5856
+  },
+  {
+    "ms": 2883.39999999851,
+    "progress": 0.24742666666666663,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      -2.458468657425458,
+      2.800428621752778,
+      0.5426068810855873
+    ],
+    "nativeDraws": 5942
+  },
+  {
+    "ms": 2889.1999999955297,
+    "progress": 0.25081555555555574,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      -2.404017277226636,
+      2.7736532638290705,
+      0.5296538502958543
+    ],
+    "nativeDraws": 6028
+  },
+  {
+    "ms": 2895.7999999970198,
+    "progress": 0.25414888888888904,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      -2.350881576119213,
+      2.746891954114822,
+      0.516913164273167
+    ],
+    "nativeDraws": 6114
+  },
+  {
+    "ms": 2901.5,
+    "progress": 0.2574822222222224,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      -2.2977458750117887,
+      2.7201306444005726,
+      0.5041724782504795
+    ],
+    "nativeDraws": 6200
+  },
+  {
+    "ms": 2907.7999999970198,
+    "progress": 0.2608711111111112,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      -2.243724578885909,
+      2.6929233128577534,
+      0.49121944746074747
+    ],
+    "nativeDraws": 6286
+  },
+  {
+    "ms": 2914,
+    "progress": 0.26426000000000005,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      -2.189703282760029,
+      2.6657159813149343,
+      0.47826641667101544
+    ],
+    "nativeDraws": 6372
+  },
+  {
+    "ms": 2920.0999999940395,
+    "progress": 0.2675933333333334,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      -2.1369256734891784,
+      2.6385950065111055,
+      0.4655257306483279
+    ],
+    "nativeDraws": 6458
+  },
+  {
+    "ms": 2925.5999999940395,
+    "progress": 0.27098222222222224,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      -2.0835209057864144,
+      2.610768437867965,
+      0.45257269985859594
+    ],
+    "nativeDraws": 6544
+  },
+  {
+    "ms": 2931.5999999940395,
+    "progress": 0.2743155555555556,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      -2.030991626078776,
+      2.58339804248127,
+      0.4398320138359084
+    ],
+    "nativeDraws": 6630
+  },
+  {
+    "ms": 2937.89999999851,
+    "progress": 0.2777600000000002,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      -1.9767113703808814,
+      2.5551153005816833,
+      0.42666663827913087
+    ],
+    "nativeDraws": 6716
+  },
+  {
+    "ms": 2944.2999999970198,
+    "progress": 0.28109333333333353,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      -1.9241820906732432,
+      2.5277449051949876,
+      0.41392595225644335
+    ],
+    "nativeDraws": 6802
+  },
+  {
+    "ms": 2949.7999999970198,
+    "progress": 0.2844266666666668,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      -1.8722749539538421,
+      2.4997496334756275,
+      0.40118526623375605
+    ],
+    "nativeDraws": 6888
+  },
+  {
+    "ms": 2956.2999999970198,
+    "progress": 0.2878711111111112,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      -1.8186692849168575,
+      2.47078934116287,
+      0.3880198906769794
+    ],
+    "nativeDraws": 6974
+  },
+  {
+    "ms": 2962,
+    "progress": 0.291148888888889,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      -1.767657438575209,
+      2.443230353316858,
+      0.37549154942133656
+    ],
+    "nativeDraws": 7060
+  },
+  {
+    "ms": 2968,
+    "progress": 0.2945933333333334,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      -1.7140517695382245,
+      2.4142700610041,
+      0.3623261738645599
+    ],
+    "nativeDraws": 7146
+  },
+  {
+    "ms": 2974.1999999955297,
+    "progress": 0.2979266666666667,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      -1.6623950005594563,
+      2.3860233215698536,
+      0.3495854878418726
+    ],
+    "nativeDraws": 7232
+  },
+  {
+    "ms": 2980.1999999955297,
+    "progress": 0.30126000000000003,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      -1.611214853872955,
+      2.357297865834547,
+      0.3368448018191851
+    ],
+    "nativeDraws": 7318
+  },
+  {
+    "ms": 2986.2999999970198,
+    "progress": 0.3045933333333333,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      -1.5600347071864546,
+      2.328572410099241,
+      0.3241041157964978
+    ],
+    "nativeDraws": 7404
+  },
+  {
+    "ms": 2992.2999999970198,
+    "progress": 0.3079822222222222,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      -1.5080015580551787,
+      2.2993681967683464,
+      0.3111510850067656
+    ],
+    "nativeDraws": 7490
+  },
+  {
+    "ms": 2999.39999999851,
+    "progress": 0.31137111111111127,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      -1.4559684089239,
+      2.2701639834374503,
+      0.2981980542170327
+    ],
+    "nativeDraws": 7576
+  },
+  {
+    "ms": 3005,
+    "progress": 0.3148155555555556,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      -1.4035941138689079,
+      2.239966907181844,
+      0.28503267866025606
+    ],
+    "nativeDraws": 7662
+  },
+  {
+    "ms": 3010.2999999970198,
+    "progress": 0.31809333333333345,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      -1.3539915266027662,
+      2.2109924687729734,
+      0.2725043374046132
+    ],
+    "nativeDraws": 7748
+  },
+  {
+    "ms": 3016.39999999851,
+    "progress": 0.3214822222222223,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      -1.3027074957004858,
+      2.18103584601126,
+      0.2595513066148812
+    ],
+    "nativeDraws": 7834
+  },
+  {
+    "ms": 3022.6999999955297,
+    "progress": 0.32481555555555564,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      -1.2522641866162745,
+      2.1515703154259684,
+      0.2468106205921937
+    ],
+    "nativeDraws": 7920
+  },
+  {
+    "ms": 3028.5999999940395,
+    "progress": 0.32820444444444447,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      -1.200998611698187,
+      2.121595155594906,
+      0.23385758980246169
+    ],
+    "nativeDraws": 8006
+  },
+  {
+    "ms": 3035.0999999940395,
+    "progress": 0.3315933333333333,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      -1.1505018640377005,
+      2.0908477907140934,
+      0.2209045590127297
+    ],
+    "nativeDraws": 8092
+  },
+  {
+    "ms": 3040.89999999851,
+    "progress": 0.3350377777777779,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      -1.099177300841793,
+      2.059596370671299,
+      0.2077391834559522
+    ],
+    "nativeDraws": 8178
+  },
+  {
+    "ms": 3046.89999999851,
+    "progress": 0.3383155555555557,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      -1.0503361842521406,
+      2.0298571161144467,
+      0.19521084220030938
+    ],
+    "nativeDraws": 8264
+  },
+  {
+    "ms": 3053.6999999955297,
+    "progress": 0.34164888888888906,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      -1.0006672521270707,
+      1.999613806395614,
+      0.18247015617762188
+    ],
+    "nativeDraws": 8350
+  },
+  {
+    "ms": 3058.7999999970198,
+    "progress": 0.3449822222222224,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      -0.9512973352808656,
+      1.9690701676938935,
+      0.1697294701549344
+    ],
+    "nativeDraws": 8436
+  },
+  {
+    "ms": 3065,
+    "progress": 0.3484266666666667,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      -0.9008086128103734,
+      1.9369792347142643,
+      0.1565640945981579
+    ],
+    "nativeDraws": 8522
+  },
+  {
+    "ms": 3071.2999999970198,
+    "progress": 0.35181555555555555,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      -0.851134224573275,
+      1.9054058974278543,
+      0.1436110638084259
+    ],
+    "nativeDraws": 8608
+  },
+  {
+    "ms": 3077.5,
+    "progress": 0.3551488888888889,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      -0.8022741705695706,
+      1.8743501558346631,
+      0.13087037778573837
+    ],
+    "nativeDraws": 8694
+  },
+  {
+    "ms": 3083.2999999970198,
+    "progress": 0.35853777777777773,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      -0.7525997823324724,
+      1.8427768185482531,
+      0.11791734699600637
+    ],
+    "nativeDraws": 8780
+  },
+  {
+    "ms": 3089.5,
+    "progress": 0.3618711111111111,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      -0.7043689657257349,
+      1.8110890750448467,
+      0.10517666097331885
+    ],
+    "nativeDraws": 8866
+  },
+  {
+    "ms": 3095.5,
+    "progress": 0.3652044444444444,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      -0.6563492020362539,
+      1.779189351377031,
+      0.09243597495063155
+    ],
+    "nativeDraws": 8952
+  },
+  {
+    "ms": 3101.2999999970198,
+    "progress": 0.368648888888889,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      -0.6067287795571201,
+      1.7462263035869523,
+      0.07927059939385378
+    ],
+    "nativeDraws": 9038
+  },
+  {
+    "ms": 3107.2999999970198,
+    "progress": 0.37192666666666685,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      -0.5595093452624627,
+      1.7148582419802658,
+      0.06674225813821097
+    ],
+    "nativeDraws": 9124
+  },
+  {
+    "ms": 3113.5999999940395,
+    "progress": 0.37537111111111116,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      -0.5099856226737172,
+      1.6817980694551786,
+      0.053576882581434476
+    ],
+    "nativeDraws": 9210
+  },
+  {
+    "ms": 3119.6999999955297,
+    "progress": 0.3787044444444445,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      -0.4628344208739069,
+      1.6490259679279746,
+      0.04083619655874696
+    ],
+    "nativeDraws": 9296
+  },
+  {
+    "ms": 3126.2999999970198,
+    "progress": 0.38209333333333334,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      -0.4148973657107677,
+      1.6157076647086512,
+      0.027883165769014954
+    ],
+    "nativeDraws": 9382
+  },
+  {
+    "ms": 3131.89999999851,
+    "progress": 0.38548222222222217,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      -0.36696031054762845,
+      1.582389361489328,
+      0.014930134979282951
+    ],
+    "nativeDraws": 9468
+  },
+  {
+    "ms": 3137.5999999940395,
+    "progress": 0.38876,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      -0.320594962111148,
+      1.550163461654244,
+      0.0024017937236401263
+    ],
+    "nativeDraws": 9554
+  },
+  {
+    "ms": 3143.89999999851,
+    "progress": 0.39220444444444463,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      -0.2722954911600499,
+      1.515873658822198,
+      -0.010763581833137633
+    ],
+    "nativeDraws": 9640
+  },
+  {
+    "ms": 3149.89999999851,
+    "progress": 0.39553777777777793,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      -0.2260379317985975,
+      1.482203988697175,
+      -0.023504267855824938
+    ],
+    "nativeDraws": 9726
+  },
+  {
+    "ms": 3156.5999999940395,
+    "progress": 0.39892666666666676,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      -0.1790094131144545,
+      1.447973157403402,
+      -0.03645729864555694
+    ],
+    "nativeDraws": 9812
+  },
+  {
+    "ms": 3161.89999999851,
+    "progress": 0.4022600000000001,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      -0.1327518537530013,
+      1.4143034872783788,
+      -0.04919798466824446
+    ],
+    "nativeDraws": 9898
+  },
+  {
+    "ms": 3168.5,
+    "progress": 0.4057044444444445,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      -0.08495237574616779,
+      1.3795114948158558,
+      -0.06236336022502116
+    ],
+    "nativeDraws": 9984
+  },
+  {
+    "ms": 3174.6999999955297,
+    "progress": 0.4093711111111111,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      -0.034926259042697506,
+      1.3416138930383819,
+      -0.07637811484997707
+    ],
+    "nativeDraws": 10070
+  },
+  {
+    "ms": 3180.5999999940395,
+    "progress": 0.41237111111111113,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      0.005881608389680049,
+      1.3104836340241648,
+      -0.08784473227039599
+    ],
+    "nativeDraws": 10156
+  },
+  {
+    "ms": 3186.2999999970198,
+    "progress": 0.41575999999999996,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      0.05197938456329004,
+      1.2753179710636617,
+      -0.100797763060128
+    ],
+    "nativeDraws": 10242
+  },
+  {
+    "ms": 3192.39999999851,
+    "progress": 0.4190933333333333,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      0.0973214594881534,
+      1.2407287943811989,
+      -0.1135384490828155
+    ],
+    "nativeDraws": 10328
+  },
+  {
+    "ms": 3198.5999999940395,
+    "progress": 0.4225377777777779,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      0.14398921772176013,
+      1.2048001100088197,
+      -0.12670382463959304
+    ],
+    "nativeDraws": 10414
+  },
+  {
+    "ms": 3204.6999999955297,
+    "progress": 0.42587111111111126,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      0.18839724810972325,
+      1.1692727851260236,
+      -0.13944451066228056
+    ],
+    "nativeDraws": 10500
+  },
+  {
+    "ms": 3210.89999999851,
+    "progress": 0.4293711111111111,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      0.23502568001708207,
+      1.1319690939990896,
+      -0.1528222309861017
+    ],
+    "nativeDraws": 10586
+  },
+  {
+    "ms": 3216.5,
+    "progress": 0.4325933333333334,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      0.2779534427254471,
+      1.0976260132790527,
+      -0.1651382274746998
+    ],
+    "nativeDraws": 10672
+  },
+  {
+    "ms": 3222.39999999851,
+    "progress": 0.4358711111111112,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      0.32162133927361114,
+      1.0626908104776362,
+      -0.17766656873034262
+    ],
+    "nativeDraws": 10758
+  },
+  {
+    "ms": 3228.7999999970198,
+    "progress": 0.4393711111111111,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      0.36771690610394614,
+      1.024851913165898,
+      -0.191044289054164
+    ],
+    "nativeDraws": 10844
+  },
+  {
+    "ms": 3234.7999999970198,
+    "progress": 0.4426488888888889,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      0.41045133948273815,
+      0.9889791460858762,
+      -0.20357263030980685
+    ],
+    "nativeDraws": 10930
+  },
+  {
+    "ms": 3240.89999999851,
+    "progress": 0.44603777777777776,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      0.45463439772182684,
+      0.951890353003143,
+      -0.21652566109953889
+    ],
+    "nativeDraws": 11016
+  },
+  {
+    "ms": 3246.6999999955297,
+    "progress": 0.44937111111111105,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      0.49809314353076684,
+      0.9154095729217658,
+      -0.2292663471222262
+    ],
+    "nativeDraws": 11102
+  },
+  {
+    "ms": 3252.7999999970198,
+    "progress": 0.4528155555555557,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      0.5430005142000078,
+      0.8777127668376736,
+      -0.24243172267900398
+    ],
+    "nativeDraws": 11188
+  },
+  {
+    "ms": 3259.0999999940395,
+    "progress": 0.4563711111111113,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      0.5884204880306236,
+      0.8378598007019842,
+      -0.2560217877698707
+    ],
+    "nativeDraws": 11274
+  },
+  {
+    "ms": 3265.5,
+    "progress": 0.45970444444444464,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      0.6309180614634688,
+      0.8004136253966945,
+      -0.2687624737925582
+    ],
+    "nativeDraws": 11360
+  },
+  {
+    "ms": 3271,
+    "progress": 0.4628711111111112,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      0.6712907562246698,
+      0.7648397588566709,
+      -0.2808661255141108
+    ],
+    "nativeDraws": 11446
+  },
+  {
+    "ms": 3277.1999999955297,
+    "progress": 0.46620444444444453,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      0.713788329657515,
+      0.7273935835513812,
+      -0.29360681153679824
+    ],
+    "nativeDraws": 11532
+  },
+  {
+    "ms": 3283.5,
+    "progress": 0.46959333333333336,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      0.7567488663551611,
+      0.6890768978589662,
+      -0.3065598423265302
+    ],
+    "nativeDraws": 11618
+  },
+  {
+    "ms": 3289.6999999955297,
+    "progress": 0.4729822222222222,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      0.798968888991433,
+      0.6500164447051995,
+      -0.31951287311626225
+    ],
+    "nativeDraws": 11704
+  },
+  {
+    "ms": 3296.39999999851,
+    "progress": 0.47631555555555555,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      0.8404967801090787,
+      0.6115963268490348,
+      -0.3322535591389498
+    ],
+    "nativeDraws": 11790
+  },
+  {
+    "ms": 3301.1999999955297,
+    "progress": 0.47964888888888885,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      0.8820246712267235,
+      0.5731762089928705,
+      -0.3449942451616371
+    ],
+    "nativeDraws": 11876
+  },
+  {
+    "ms": 3307.2999999970198,
+    "progress": 0.48303777777777795,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      0.9242446938629989,
+      0.5341157558391006,
+      -0.3579472759513702
+    ],
+    "nativeDraws": 11962
+  },
+  {
+    "ms": 3313.39999999851,
+    "progress": 0.4864266666666668,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      0.9658647296844101,
+      0.49445267986773944,
+      -0.37090030674110225
+    ],
+    "nativeDraws": 12048
+  },
+  {
+    "ms": 3319.39999999851,
+    "progress": 0.48976000000000014,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      1.0064178250021192,
+      0.45505348351020247,
+      -0.3836409927637897
+    ],
+    "nativeDraws": 12134
+  },
+  {
+    "ms": 3325.5,
+    "progress": 0.49314888888888897,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      1.047646805241789,
+      0.4149976338800409,
+      -0.3965940235535217
+    ],
+    "nativeDraws": 12220
+  },
+  {
+    "ms": 3331.5,
+    "progress": 0.49648222222222227,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      1.0881999005594976,
+      0.37559843752250466,
+      -0.409334709576209
+    ],
+    "nativeDraws": 12306
+  },
+  {
+    "ms": 3337.89999999851,
+    "progress": 0.49992666666666663,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      1.1301047657211292,
+      0.3348859346197177,
+      -0.42250008513298565
+    ],
+    "nativeDraws": 12392
+  },
+  {
+    "ms": 3343.5,
+    "progress": 0.5032599999999999,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      1.1697028425187939,
+      0.29452752393088455,
+      -0.43524077115567295
+    ],
+    "nativeDraws": 12478
+  },
+  {
+    "ms": 3349.7999999970198,
+    "progress": 0.5065933333333333,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      1.2092794362822665,
+      0.2541475358235546,
+      -0.44798145717836063
+    ],
+    "nativeDraws": 12564
+  },
+  {
+    "ms": 3355.89999999851,
+    "progress": 0.5099266666666666,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      1.2488560300457379,
+      0.213767547716226,
+      -0.46072214320104793
+    ],
+    "nativeDraws": 12650
+  },
+  {
+    "ms": 3362.1999999955297,
+    "progress": 0.5133711111111112,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      1.289751843601327,
+      0.17204156000531767,
+      -0.4738875187578255
+    ],
+    "nativeDraws": 12736
+  },
+  {
+    "ms": 3368.1999999955297,
+    "progress": 0.5167600000000001,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      1.3296561292909783,
+      0.13065519586648264,
+      -0.4868405495475577
+    ],
+    "nativeDraws": 12822
+  },
+  {
+    "ms": 3374,
+    "progress": 0.5200377777777779,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      1.367614563955122,
+      0.08998544703459266,
+      -0.4993688908032005
+    ],
+    "nativeDraws": 12908
+  },
+  {
+    "ms": 3380.39999999851,
+    "progress": 0.5235377777777778,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      1.4081464518168323,
+      0.04655842709545853,
+      -0.5127466111270217
+    ],
+    "nativeDraws": 12994
+  },
+  {
+    "ms": 3386.5999999940395,
+    "progress": 0.5269266666666669,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      1.4473916130797624,
+      0.004510042709943013,
+      -0.5256996419167548
+    ],
+    "nativeDraws": 13080
+  },
+  {
+    "ms": 3393.0999999940395,
+    "progress": 0.5303711111111111,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      1.4872801376420801,
+      -0.03822765945237905,
+      -0.5388650174735311
+    ],
+    "nativeDraws": 13166
+  },
+  {
+    "ms": 3398.2999999970198,
+    "progress": 0.5335377777777778,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      1.5232863204117733,
+      -0.07818722196806245,
+      -0.5509686691950841
+    ],
+    "nativeDraws": 13252
+  },
+  {
+    "ms": 3404.5,
+    "progress": 0.5368711111111111,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      1.5609184360601085,
+      -0.12052023112763863,
+      -0.5637093552177714
+    ],
+    "nativeDraws": 13338
+  },
+  {
+    "ms": 3410.5999999940395,
+    "progress": 0.5402600000000002,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      1.599177753635919,
+      -0.16355879043987764,
+      -0.5766623860075044
+    ],
+    "nativeDraws": 13424
+  },
+  {
+    "ms": 3416.5,
+    "progress": 0.543648888888889,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      1.6374370712117259,
+      -0.20659734975211239,
+      -0.5896154167972362
+    ],
+    "nativeDraws": 13510
+  },
+  {
+    "ms": 3422.7999999970198,
+    "progress": 0.5470377777777778,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      1.6756494515365012,
+      -0.24968305253111628,
+      -0.6025684475869684
+    ],
+    "nativeDraws": 13596
+  },
+  {
+    "ms": 3428.6999999955297,
+    "progress": 0.5504266666666667,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      1.712931577196612,
+      -0.2937030969876625,
+      -0.6155214783767006
+    ],
+    "nativeDraws": 13682
+  },
+  {
+    "ms": 3434.7999999970198,
+    "progress": 0.5538155555555555,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      1.7502137028567217,
+      -0.33772314144420734,
+      -0.6284745091664324
+    ],
+    "nativeDraws": 13768
+  },
+  {
+    "ms": 3440.89999999851,
+    "progress": 0.5571488888888888,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      1.7868846461289616,
+      -0.38102154582769504,
+      -0.6412151951891197
+    ],
+    "nativeDraws": 13854
+  },
+  {
+    "ms": 3446.6999999955297,
+    "progress": 0.5604266666666666,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      1.8229444070133316,
+      -0.42359831013812566,
+      -0.6537435364447626
+    ],
+    "nativeDraws": 13940
+  },
+  {
+    "ms": 3452.7999999970198,
+    "progress": 0.5638711111111113,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      1.8604472426711447,
+      -0.46873218257274996,
+      -0.6669089120015406
+    ],
+    "nativeDraws": 14026
+  },
+  {
+    "ms": 3459.5,
+    "progress": 0.5672044444444446,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      1.8961689013643623,
+      -0.5129840421548193,
+      -0.6796495980242279
+    ],
+    "nativeDraws": 14112
+  },
+  {
+    "ms": 3465.0999999940395,
+    "progress": 0.5705377777777779,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      1.9318905600575798,
+      -0.5572359017368885,
+      -0.6923902840469152
+    ],
+    "nativeDraws": 14198
+  },
+  {
+    "ms": 3471.1999999955297,
+    "progress": 0.5739822222222223,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      1.9688029407072372,
+      -0.6029628233050263,
+      -0.7055556596036918
+    ],
+    "nativeDraws": 14284
+  },
+  {
+    "ms": 3477,
+    "progress": 0.5772600000000001,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      2.003929238422235,
+      -0.6464771518940621,
+      -0.7180840008593347
+    ],
+    "nativeDraws": 14370
+  },
+  {
+    "ms": 3483.0999999940395,
+    "progress": 0.580648888888889,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      2.0395390307051504,
+      -0.6921768770148523,
+      -0.7310370316490669
+    ],
+    "nativeDraws": 14456
+  },
+  {
+    "ms": 3489.0999999940395,
+    "progress": 0.5840377777777778,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      2.0749064384307387,
+      -0.7381200515936276,
+      -0.7439900624387986
+    ],
+    "nativeDraws": 14542
+  },
+  {
+    "ms": 3495.2999999970198,
+    "progress": 0.5873711111111112,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      2.109694052587057,
+      -0.7833100593760322,
+      -0.7567307484614864
+    ],
+    "nativeDraws": 14628
+  },
+  {
+    "ms": 3501.39999999851,
+    "progress": 0.59076,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      2.1450614603126454,
+      -0.8292532339548074,
+      -0.7696837792512181
+    ],
+    "nativeDraws": 14714
+  },
+  {
+    "ms": 3507.2999999970198,
+    "progress": 0.5940933333333333,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      2.179754779571994,
+      -0.8745379509126266,
+      -0.7824244652739054
+    ],
+    "nativeDraws": 14800
+  },
+  {
+    "ms": 3513.39999999851,
+    "progress": 0.5974822222222224,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      2.2141914447870525,
+      -0.9214159571581362,
+      -0.7953774960636385
+    ],
+    "nativeDraws": 14886
+  },
+  {
+    "ms": 3519.6999999955297,
+    "progress": 0.6008155555555558,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      2.2480635745067814,
+      -0.9675254714979798,
+      -0.8081181820863264
+    ],
+    "nativeDraws": 14972
+  },
+  {
+    "ms": 3525.89999999851,
+    "progress": 0.6042044444444445,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      2.282500239721837,
+      -1.014403477743485,
+      -0.8210712128760581
+    ],
+    "nativeDraws": 15058
+  },
+  {
+    "ms": 3531.5999999940395,
+    "progress": 0.6075933333333334,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      2.316936904936893,
+      -1.0612814839889915,
+      -0.8340242436657903
+    ],
+    "nativeDraws": 15144
+  },
+  {
+    "ms": 3537.5,
+    "progress": 0.6109822222222222,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      2.3509426855562543,
+      -1.1085922678934117,
+      -0.8469772744555222
+    ],
+    "nativeDraws": 15230
+  },
+  {
+    "ms": 3544.0999999940395,
+    "progress": 0.6143711111111111,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      2.3844708142923143,
+      -1.1563828022133678,
+      -0.8599303052452544
+    ],
+    "nativeDraws": 15316
+  },
+  {
+    "ms": 3549.6999999955297,
+    "progress": 0.6177044444444444,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      2.417449301573685,
+      -1.2033898851510292,
+      -0.8726709912679416
+    ],
+    "nativeDraws": 15402
+  },
+  {
+    "ms": 3555.5,
+    "progress": 0.6210377777777777,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      2.4504277888550554,
+      -1.2503969680886906,
+      -0.8854116772906289
+    ],
+    "nativeDraws": 15488
+  },
+  {
+    "ms": 3562.39999999851,
+    "progress": 0.6244822222222224,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      2.484505559045808,
+      -1.2989709537909448,
+      -0.8985770528474069
+    ],
+    "nativeDraws": 15574
+  },
+  {
+    "ms": 3567.89999999851,
+    "progress": 0.6277600000000002,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      2.5162152356278416,
+      -1.3459169142138858,
+      -0.9111053941030497
+    ],
+    "nativeDraws": 15660
+  },
+  {
+    "ms": 3574.2999999970198,
+    "progress": 0.63126,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      2.549930657289124,
+      -1.3961903480507856,
+      -0.9244831144268708
+    ],
+    "nativeDraws": 15746
+  },
+  {
+    "ms": 3580.39999999851,
+    "progress": 0.6347044444444446,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      2.5831109135272143,
+      -1.4456657908744053,
+      -0.9376484899836484
+    ],
+    "nativeDraws": 15832
+  },
+  {
+    "ms": 3586.0999999940395,
+    "progress": 0.6378711111111112,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      2.613615342649327,
+      -1.4911512786316004,
+      -0.9497521417052008
+    ],
+    "nativeDraws": 15918
+  },
+  {
+    "ms": 3592,
+    "progress": 0.64126,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      2.646100358159362,
+      -1.5399895090271503,
+      -0.9627051724949331
+    ],
+    "nativeDraws": 16004
+  },
+  {
+    "ms": 3598.5,
+    "progress": 0.6447044444444446,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      2.678412314406089,
+      -1.5903370666612162,
+      -0.9758705480517107
+    ],
+    "nativeDraws": 16090
+  },
+  {
+    "ms": 3604.2999999970198,
+    "progress": 0.6479822222222222,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      2.7091607888989393,
+      -1.638248452151694,
+      -0.9883988893073526
+    ],
+    "nativeDraws": 16176
+  },
+  {
+    "ms": 3610.5999999940395,
+    "progress": 0.6514266666666668,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      2.7414727451456664,
+      -1.6885960097857602,
+      -1.0015642648641303
+    ],
+    "nativeDraws": 16262
+  },
+  {
+    "ms": 3616.2999999970198,
+    "progress": 0.6547044444444446,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      2.772221219638519,
+      -1.736507395276241,
+      -1.014092606119773
+    ],
+    "nativeDraws": 16348
+  },
+  {
+    "ms": 3623.5,
+    "progress": 0.6580933333333334,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      2.8035647056995043,
+      -1.7864921703556293,
+      -1.027045636909505
+    ],
+    "nativeDraws": 16434
+  },
+  {
+    "ms": 3628.6999999955297,
+    "progress": 0.6614822222222223,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      2.834533141938217,
+      -1.8368536430140967,
+      -1.039998667699237
+    ],
+    "nativeDraws": 16520
+  },
+  {
+    "ms": 3635,
+    "progress": 0.6648711111111111,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      2.865501578176929,
+      -1.8872151156725627,
+      -1.0529516984889689
+    ],
+    "nativeDraws": 16606
+  },
+  {
+    "ms": 3641.0999999940395,
+    "progress": 0.6681488888888889,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      2.895454655850439,
+      -1.9359253925061632,
+      -1.0654800397446116
+    ],
+    "nativeDraws": 16692
+  },
+  {
+    "ms": 3646.7999999970198,
+    "progress": 0.6714822222222223,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      2.925915412806551,
+      -1.9854612672521978,
+      -1.0782207257672993
+    ],
+    "nativeDraws": 16778
+  },
+  {
+    "ms": 3653,
+    "progress": 0.6749266666666667,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      2.956682586221771,
+      -2.037360394619854,
+      -1.091386101324076
+    ],
+    "nativeDraws": 16864
+  },
+  {
+    "ms": 3659,
+    "progress": 0.67826,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      2.98636896621874,
+      -2.0876740484994274,
+      -1.1041267873467633
+    ],
+    "nativeDraws": 16950
+  },
+  {
+    "ms": 3665,
+    "progress": 0.6817044444444446,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      3.0170448922156097,
+      -2.1396648241749894,
+      -1.1172921629035408
+    ],
+    "nativeDraws": 17036
+  },
+  {
+    "ms": 3671.0999999940395,
+    "progress": 0.6849822222222224,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      3.04623649921263,
+      -2.189139917156571,
+      -1.1298205041591836
+    ],
+    "nativeDraws": 17122
+  },
+  {
+    "ms": 3677.2999999970198,
+    "progress": 0.6884266666666667,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      3.076707584356061,
+      -2.2413364336404253,
+      -1.1429858797159602
+    ],
+    "nativeDraws": 17208
+  },
+  {
+    "ms": 3683.1999999955297,
+    "progress": 0.69176,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      3.1056571267507405,
+      -2.292390162369984,
+      -1.1557265657386477
+    ],
+    "nativeDraws": 17294
+  },
+  {
+    "ms": 3689.5,
+    "progress": 0.6951488888888889,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      3.1350891615186645,
+      -2.344294786578369,
+      -1.1686795965283798
+    ],
+    "nativeDraws": 17380
+  },
+  {
+    "ms": 3695.39999999851,
+    "progress": 0.6984822222222222,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      3.1640387039133437,
+      -2.3953485153079277,
+      -1.1814202825510671
+    ],
+    "nativeDraws": 17466
+  },
+  {
+    "ms": 3701.39999999851,
+    "progress": 0.7018155555555555,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      3.1929882463080226,
+      -2.446402244037486,
+      -1.1941609685737546
+    ],
+    "nativeDraws": 17552
+  },
+  {
+    "ms": 3707.7999999970198,
+    "progress": 0.7052044444444444,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      3.2219859014217085,
+      -2.4987431563186417,
+      -1.2071139993634867
+    ],
+    "nativeDraws": 17638
+  },
+  {
+    "ms": 3713.39999999851,
+    "progress": 0.7085377777777777,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      3.2502391365961287,
+      -2.55049625144858,
+      -1.219854685386174
+    ],
+    "nativeDraws": 17724
+  },
+  {
+    "ms": 3719.6999999955297,
+    "progress": 0.7119266666666668,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      3.2789632590234583,
+      -2.603111898164021,
+      -1.232807716175907
+    ],
+    "nativeDraws": 17810
+  },
+  {
+    "ms": 3725.6999999955297,
+    "progress": 0.7152600000000001,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      3.3072164941978786,
+      -2.6548649932939594,
+      -1.2455484021985943
+    ],
+    "nativeDraws": 17896
+  },
+  {
+    "ms": 3731.6999999955297,
+    "progress": 0.7187044444444445,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      3.336411503878112,
+      -2.708343191594895,
+      -1.258713777755371
+    ],
+    "nativeDraws": 17982
+  },
+  {
+    "ms": 3737.5,
+    "progress": 0.7220377777777779,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      3.3640208352042675,
+      -2.7607430195224403,
+      -1.2714544637780587
+    ],
+    "nativeDraws": 18068
+  },
+  {
+    "ms": 3744.0999999940395,
+    "progress": 0.7254266666666667,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      3.392081251400702,
+      -2.8140252884185784,
+      -1.2844074945677906
+    ],
+    "nativeDraws": 18154
+  },
+  {
+    "ms": 3750,
+    "progress": 0.72876,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      3.419681660774245,
+      -2.866434077496748,
+      -1.2971481805904779
+    ],
+    "nativeDraws": 18240
+  },
+  {
+    "ms": 3755.5999999940395,
+    "progress": 0.7320933333333334,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      3.4472820701477884,
+      -2.9188428665749195,
+      -1.3098888666131656
+    ],
+    "nativeDraws": 18326
+  },
+  {
+    "ms": 3761.7999999970198,
+    "progress": 0.7354822222222221,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      3.4751410533692604,
+      -2.9723274534285884,
+      -1.3228418974028975
+    ],
+    "nativeDraws": 18412
+  },
+  {
+    "ms": 3767.89999999851,
+    "progress": 0.7389266666666667,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      3.5030348409421435,
+      -3.0271125906708947,
+      -1.336007272959675
+    ],
+    "nativeDraws": 18498
+  },
+  {
+    "ms": 3774.0999999940395,
+    "progress": 0.7422600000000001,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      3.530028828915901,
+      -3.0801304654215125,
+      -1.3487479589823628
+    ],
+    "nativeDraws": 18584
+  },
+  {
+    "ms": 3779.89999999851,
+    "progress": 0.7455933333333334,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      3.5570228168896576,
+      -3.133148340172129,
+      -1.36148864500505
+    ],
+    "nativeDraws": 18670
+  },
+  {
+    "ms": 3786.5,
+    "progress": 0.7490377777777778,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      3.584916604462539,
+      -3.1879334774144317,
+      -1.3746540205618267
+    ],
+    "nativeDraws": 18756
+  },
+  {
+    "ms": 3791.89999999851,
+    "progress": 0.7523155555555556,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      3.611073691251586,
+      -3.2404564225695656,
+      -1.3871823618174695
+    ],
+    "nativeDraws": 18842
+  },
+  {
+    "ms": 3798.2999999970198,
+    "progress": 0.7556488888888889,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      3.6375105755039203,
+      -3.294033848640278,
+      -1.3999230478401568
+    ],
+    "nativeDraws": 18928
+  },
+  {
+    "ms": 3804.39999999851,
+    "progress": 0.7590933333333333,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      3.6648286892313324,
+      -3.349397188913347,
+      -1.4130884233969334
+    ],
+    "nativeDraws": 19014
+  },
+  {
+    "ms": 3810.1999999955297,
+    "progress": 0.7624266666666666,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      3.6912655734836672,
+      -3.402974614984059,
+      -1.4258291094196207
+    ],
+    "nativeDraws": 19100
+  },
+  {
+    "ms": 3816.2999999970198,
+    "progress": 0.7658711111111113,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      3.7185464120632457,
+      -3.4583753941708877,
+      -1.4389944849763987
+    ],
+    "nativeDraws": 19186
+  },
+  {
+    "ms": 3822.39999999851,
+    "progress": 0.7692044444444446,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      3.7444784410401453,
+      -3.5124598935655875,
+      -1.451735170999086
+    ],
+    "nativeDraws": 19272
+  },
+  {
+    "ms": 3828.2999999970198,
+    "progress": 0.7724822222222224,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      3.7699782695340973,
+      -3.5656429846370434,
+      -1.4642635122547287
+    ],
+    "nativeDraws": 19358
+  },
+  {
+    "ms": 3834.39999999851,
+    "progress": 0.7758711111111112,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      3.796342498993945,
+      -3.620628892354987,
+      -1.4772165430444606
+    ],
+    "nativeDraws": 19444
+  },
+  {
+    "ms": 3840.7999999970198,
+    "progress": 0.7793155555555555,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      3.8231389289367406,
+      -3.676516208396176,
+      -1.4903819186012375
+    ],
+    "nativeDraws": 19530
+  },
+  {
+    "ms": 3846.7999999970198,
+    "progress": 0.7825933333333334,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      3.8484575610043663,
+      -3.729881291968578,
+      -1.5029102598568802
+    ],
+    "nativeDraws": 19616
+  },
+  {
+    "ms": 3852.5,
+    "progress": 0.7859822222222222,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      3.874364677891596,
+      -3.78532632055326,
+      -1.5158632906466125
+    ],
+    "nativeDraws": 19702
+  },
+  {
+    "ms": 3858.5999999940395,
+    "progress": 0.789371111111111,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      3.900271794778825,
+      -3.8407713491379396,
+      -1.5288163214363442
+    ],
+    "nativeDraws": 19788
+  },
+  {
+    "ms": 3864.7999999970198,
+    "progress": 0.7928155555555557,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      3.9266036185002737,
+      -3.8971253126174563,
+      -1.5419816969931224
+    ],
+    "nativeDraws": 19874
+  },
+  {
+    "ms": 3870.89999999851,
+    "progress": 0.7960377777777777,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      3.9512366148848517,
+      -3.9498435365176423,
+      -1.5542976934817194
+    ],
+    "nativeDraws": 19960
+  },
+  {
+    "ms": 3877.0999999940395,
+    "progress": 0.7994822222222223,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      3.977262392501593,
+      -4.006504890695359,
+      -1.567463069038497
+    ],
+    "nativeDraws": 20046
+  },
+  {
+    "ms": 3882.6999999955297,
+    "progress": 0.8028155555555557,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      4.002353522642347,
+      -4.061433983360111,
+      -1.5802037550611847
+    ],
+    "nativeDraws": 20132
+  },
+  {
+    "ms": 3888.89999999851,
+    "progress": 0.8062044444444445,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      4.027862838285444,
+      -4.117278560902606,
+      -1.5931567858509166
+    ],
+    "nativeDraws": 20218
+  },
+  {
+    "ms": 3895.1999999955297,
+    "progress": 0.8095933333333334,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      4.053372153928542,
+      -4.173123138445103,
+      -1.6061098166406487
+    ],
+    "nativeDraws": 20304
+  },
+  {
+    "ms": 3901.0999999940395,
+    "progress": 0.8128711111111112,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      4.078008398733968,
+      -4.227173607303401,
+      -1.6186381578962916
+    ],
+    "nativeDraws": 20390
+  },
+  {
+    "ms": 3907.0999999940395,
+    "progress": 0.8163711111111113,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      4.104007964202442,
+      -4.285196796441417,
+      -1.6320158782201135
+    ],
+    "nativeDraws": 20476
+  },
+  {
+    "ms": 3913.0999999940395,
+    "progress": 0.8196488888888889,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      4.128356763609423,
+      -4.3395359735706664,
+      -1.6445442194757554
+    ],
+    "nativeDraws": 20562
+  },
+  {
+    "ms": 3919.5,
+    "progress": 0.823037777777778,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      4.153530946047152,
+      -4.395717156704303,
+      -1.6574972502654883
+    ],
+    "nativeDraws": 20648
+  },
+  {
+    "ms": 3925.5999999940395,
+    "progress": 0.8264266666666668,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      4.178705128484879,
+      -4.4518983398379355,
+      -1.6704502810552202
+    ],
+    "nativeDraws": 20734
+  },
+  {
+    "ms": 3931.2999999970198,
+    "progress": 0.8297600000000002,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      4.203336944561669,
+      -4.507288764532877,
+      -1.683190967077908
+    ],
+    "nativeDraws": 20820
+  },
+  {
+    "ms": 3937.5,
+    "progress": 0.8332044444444444,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      4.228650633315138,
+      -4.5646653360895915,
+      -1.6963563426346842
+    ],
+    "nativeDraws": 20906
+  },
+  {
+    "ms": 3943.39999999851,
+    "progress": 0.8364822222222222,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      4.2527394661611835,
+      -4.619265621925823,
+      -1.7088846838903269
+    ],
+    "nativeDraws": 20992
+  },
+  {
+    "ms": 3949.89999999851,
+    "progress": 0.8398155555555556,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      4.277236584309705,
+      -4.67479133633555,
+      -1.7216253699130148
+    ],
+    "nativeDraws": 21078
+  },
+  {
+    "ms": 3955.5999999940395,
+    "progress": 0.8432044444444444,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      4.3021419877607,
+      -4.73124247931877,
+      -1.7345784007027465
+    ],
+    "nativeDraws": 21164
+  },
+  {
+    "ms": 3961.89999999851,
+    "progress": 0.846648888888889,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      4.327286120389485,
+      -4.788789351933894,
+      -1.747743776259524
+    ],
+    "nativeDraws": 21250
+  },
+  {
+    "ms": 3967.7999999970198,
+    "progress": 0.8499266666666666,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      4.351183235884886,
+      -4.843582197418375,
+      -1.760272117515166
+    ],
+    "nativeDraws": 21336
+  },
+  {
+    "ms": 3973.7999999970198,
+    "progress": 0.8533711111111112,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      4.376295458947852,
+      -4.901161119791903,
+      -1.7734374930719436
+    ],
+    "nativeDraws": 21422
+  },
+  {
+    "ms": 3980,
+    "progress": 0.8567600000000001,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      4.4010026461549625,
+      -4.957811349869081,
+      -1.786390523861676
+    ],
+    "nativeDraws": 21508
+  },
+  {
+    "ms": 3985.7999999970198,
+    "progress": 0.8600377777777779,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      4.424875780187083,
+      -5.012628282177834,
+      -1.7989188651173187
+    ],
+    "nativeDraws": 21594
+  },
+  {
+    "ms": 3991.89999999851,
+    "progress": 0.8634266666666668,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      4.449460346332985,
+      -5.069401672043814,
+      -1.811871895907051
+    ],
+    "nativeDraws": 21680
+  },
+  {
+    "ms": 3997.89999999851,
+    "progress": 0.8667600000000001,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      4.473641886804364,
+      -5.125244350600515,
+      -1.824612581929738
+    ],
+    "nativeDraws": 21766
+  },
+  {
+    "ms": 4004.2999999970198,
+    "progress": 0.8701488888888889,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      4.498226452950265,
+      -5.182017740466493,
+      -1.83756561271947
+    ],
+    "nativeDraws": 21852
+  },
+  {
+    "ms": 4010.2999999970198,
+    "progress": 0.8734822222222223,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      4.522407993421644,
+      -5.237860419023196,
+      -1.8503062987421575
+    ],
+    "nativeDraws": 21938
+  },
+  {
+    "ms": 4016.5,
+    "progress": 0.876871111111111,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      4.546970099367001,
+      -5.294656367767136,
+      -1.8632593295318893
+    ],
+    "nativeDraws": 22024
+  },
+  {
+    "ms": 4022.2999999970198,
+    "progress": 0.8802600000000002,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      4.571513986408594,
+      -5.351470615458407,
+      -1.8762123603216223
+    ],
+    "nativeDraws": 22110
+  },
+  {
+    "ms": 4028.39999999851,
+    "progress": 0.8835933333333335,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      4.595655514646226,
+      -5.407353482039982,
+      -1.8889530463443098
+    ],
+    "nativeDraws": 22196
+  },
+  {
+    "ms": 4035.5999999940395,
+    "progress": 0.8873711111111111,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      4.62301591331554,
+      -5.4706873974990975,
+      -1.903392490503355
+    ],
+    "nativeDraws": 22282
+  },
+  {
+    "ms": 4040.5,
+    "progress": 0.8903155555555556,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      4.644340929925448,
+      -5.5200505963128235,
+      -1.9146467631567292
+    ],
+    "nativeDraws": 22368
+  },
+  {
+    "ms": 4046.6999999955297,
+    "progress": 0.8938155555555555,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      4.669736385118137,
+      -5.578680549845507,
+      -1.9280244834805504
+    ],
+    "nativeDraws": 22454
+  },
+  {
+    "ms": 4053,
+    "progress": 0.8971488888888889,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      4.693926860466871,
+      -5.634514254270059,
+      -1.9407651695032382
+    ],
+    "nativeDraws": 22540
+  },
+  {
+    "ms": 4058.7999999970198,
+    "progress": 0.900537777777778,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      4.718520510404752,
+      -5.69127852043502,
+      -1.9537182002929714
+    ],
+    "nativeDraws": 22626
+  },
+  {
+    "ms": 4064.6999999955297,
+    "progress": 0.9038155555555555,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      4.742307811164338,
+      -5.746181663119156,
+      -1.966246541548613
+    ],
+    "nativeDraws": 22712
+  },
+  {
+    "ms": 4070.89999999851,
+    "progress": 0.9072044444444446,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      4.766944380361166,
+      -5.80290282146222,
+      -1.979199572338346
+    ],
+    "nativeDraws": 22798
+  },
+  {
+    "ms": 4077.0999999940395,
+    "progress": 0.91076,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      4.792907439548008,
+      -5.862298184920496,
+      -1.9927896374292122
+    ],
+    "nativeDraws": 22884
+  },
+  {
+    "ms": 4082.89999999851,
+    "progress": 0.9138711111111113,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      4.815625116336497,
+      -5.9142691279464925,
+      -2.004680944383721
+    ],
+    "nativeDraws": 22970
+  },
+  {
+    "ms": 4089.0999999940395,
+    "progress": 0.9172600000000001,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      4.840371157123956,
+      -5.970880333742662,
+      -2.017633975173453
+    ],
+    "nativeDraws": 23056
+  },
+  {
+    "ms": 4095.1999999955297,
+    "progress": 0.9205933333333335,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      4.8647115251116215,
+      -6.0265634869847995,
+      -2.0303746611961406
+    ],
+    "nativeDraws": 23142
+  },
+  {
+    "ms": 4101,
+    "progress": 0.9240377777777781,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      4.890038070578947,
+      -6.083927145342536,
+      -2.043540036752918
+    ],
+    "nativeDraws": 23228
+  },
+  {
+    "ms": 4107.0999999940395,
+    "progress": 0.9273711111111114,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      4.914647894328345,
+      -6.1393396589867155,
+      -2.0562807227756053
+    ],
+    "nativeDraws": 23314
+  },
+  {
+    "ms": 4113.39999999851,
+    "progress": 0.9307599999999999,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      4.939667881806897,
+      -6.195675714524961,
+      -2.0692337535653365
+    ],
+    "nativeDraws": 23400
+  },
+  {
+    "ms": 4119.19999999553,
+    "progress": 0.934148888888889,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      4.964687869285453,
+      -6.2520117700632145,
+      -2.0821867843550694
+    ],
+    "nativeDraws": 23486
+  },
+  {
+    "ms": 4125.39999999851,
+    "progress": 0.9374822222222224,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      4.989297693034852,
+      -6.307424283707396,
+      -2.094927470377757
+    ],
+    "nativeDraws": 23572
+  },
+  {
+    "ms": 4131.39999999851,
+    "progress": 0.940871111111111,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      5.014743490229379,
+      -6.363332658762595,
+      -2.1078805011674877
+    ],
+    "nativeDraws": 23658
+  },
+  {
+    "ms": 4137.29999999702,
+    "progress": 0.9442044444444443,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      5.03977435193129,
+      -6.418322284651622,
+      -2.1206211871901752
+    ],
+    "nativeDraws": 23744
+  },
+  {
+    "ms": 4143.79999999702,
+    "progress": 0.9475933333333334,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      5.065222394661568,
+      -6.474228404305471,
+      -2.133574217979908
+    ],
+    "nativeDraws": 23830
+  },
+  {
+    "ms": 4149.89999999851,
+    "progress": 0.9510377777777778,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      5.091087618420209,
+      -6.53105101772413,
+      -2.146739593536685
+    ],
+    "nativeDraws": 23916
+  },
+  {
+    "ms": 4156,
+    "progress": 0.9543155555555558,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      5.1159285822258225,
+      -6.584895868162741,
+      -2.1592679347923287
+    ],
+    "nativeDraws": 24002
+  },
+  {
+    "ms": 4161.89999999851,
+    "progress": 0.9576488888888891,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      5.141595794274161,
+      -6.639246347941816,
+      -2.1720086208150162
+    ],
+    "nativeDraws": 24088
+  },
+  {
+    "ms": 4168.19999999553,
+    "progress": 0.9612044444444445,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      5.168974153792387,
+      -6.697220193039494,
+      -2.185598685905882
+    ],
+    "nativeDraws": 24174
+  },
+  {
+    "ms": 4174.29999999702,
+    "progress": 0.9645933333333336,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      5.1950691527082,
+      -6.752476514148225,
+      -2.1985517166956154
+    ],
+    "nativeDraws": 24260
+  },
+  {
+    "ms": 4179.69999999553,
+    "progress": 0.9677600000000002,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      5.21945300415412,
+      -6.804109469938345,
+      -2.210655368417168
+    ],
+    "nativeDraws": 24346
+  },
+  {
+    "ms": 4185.89999999851,
+    "progress": 0.9710933333333335,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      5.245833937384784,
+      -6.8577430928478735,
+      -2.223396054439855
+    ],
+    "nativeDraws": 24432
+  },
+  {
+    "ms": 4192.19999999553,
+    "progress": 0.9745377777777778,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      5.273405815470205,
+      -6.912851553865864,
+      -2.2365614299966317
+    ],
+    "nativeDraws": 24518
+  },
+  {
+    "ms": 4198,
+    "progress": 0.9779266666666669,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      5.300532985844572,
+      -6.967071168738409,
+      -2.2495144607863646
+    ],
+    "nativeDraws": 24604
+  },
+  {
+    "ms": 4204.0999999940395,
+    "progress": 0.9812600000000002,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      5.327215448507882,
+      -7.020401937465498,
+      -2.262255146809052
+    ],
+    "nativeDraws": 24690
+  },
+  {
+    "ms": 4210.29999999702,
+    "progress": 0.9845933333333337,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      5.354053652080456,
+      -7.0735762810458525,
+      -2.2749958328317397
+    ],
+    "nativeDraws": 24776
+  },
+  {
+    "ms": 4216.39999999851,
+    "progress": 0.9879822222222222,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      5.383598174990439,
+      -7.125367922902894,
+      -2.2879488636214704
+    ],
+    "nativeDraws": 24862
+  },
+  {
+    "ms": 4222.69999999553,
+    "progress": 0.9913711111111113,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      5.413142697900428,
+      -7.177159564759944,
+      -2.300901894411204
+    ],
+    "nativeDraws": 24948
+  },
+  {
+    "ms": 4228.19999999553,
+    "progress": 0.9947044444444446,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      5.442202884369267,
+      -7.228102163307859,
+      -2.313642580433891
+    ],
+    "nativeDraws": 25034
+  },
+  {
+    "ms": 4234.29999999702,
+    "progress": 0.9980377777777779,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      5.471263070838106,
+      -7.279044761855773,
+      -2.3263832664565784
+    ],
+    "nativeDraws": 25120
+  },
+  {
+    "ms": 4240.19999999553,
+    "progress": 1,
+    "art": [
+      "cognition-core:cognition-instrument-v1",
+      "c5-transit-beacon",
+      "galaxy-test-1:elliptical",
+      "galaxy-test-4:ring",
+      "galaxy-test-0:spiral"
+    ],
+    "planets": [
+      "a875588c-3c08-4280-ace2-83af284349c6",
+      "583437cd-7dfe-425c-a764-c1de070af04e"
+    ],
+    "position": [
+      5.488369833939427,
+      -7.30903297153431,
+      -2.3338832836286
+    ],
+    "nativeDraws": 25206
+  }
+]

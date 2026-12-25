@@ -6,6 +6,7 @@ import {makeFlightTerrain, terrainSampler, PLANET_RADIUS} from './V2RFlightTerra
 import {makeKnowledgeLandscape, type LandscapePlot, type LandscapeTarget} from './V2RKnowledgeLandscape'
 import {copyFlight, locateFeature, lookAtFeature} from './V2RFeatureFlight'
 import {makeNavigationLayers,isFormal,type NavigationEndpoint} from './V2RNavigationLayers'
+import type {BoundCandidateEdge} from './C5CandidateOverlay'
 import type {NavigationSnapshot,NavStep} from './V2RNavigationClient'
 import {V2RNoteReader,type ReaderReference} from './V2RNoteReader'
 import {LibraryPrivacyCard,LibraryOwnership,LibraryHistory} from './V2RLibraryPanels'
@@ -20,7 +21,7 @@ type Plot=LandscapePlot & {noteId?:string;sourceNoteId?:string;sourceMissing?:bo
 type Props = {planet:SceneBody; onReturn:()=>void; startDirection?:Direction;
   workspacePath?:string; token?:string; plots?:readonly Plot[]; links?:readonly FlightLink[];
   plotRevision?:string|number; initialPlotId?:string; onAdjustPlot?:(plotId:string)=>void;
-  navigation?:NavigationSnapshot;restoreNavigation?:FlightNavigationFrame;initialNavigationKind?:FlightNavigationRequest['kind'];initialRelationsVisible?:boolean;
+  navigation?:NavigationSnapshot;candidateEdges?:readonly BoundCandidateEdge[];initialCandidateVisible?:boolean;onRefreshCandidates?:()=>void;restoreNavigation?:FlightNavigationFrame;initialNavigationKind?:FlightNavigationRequest['kind'];initialRelationsVisible?:boolean;
   onNavigate?:(request:FlightNavigationRequest,frame:FlightNavigationFrame)=>void;
   onBackNavigation?:()=>void;hasNavigationBack?:boolean}
 type PlotPick = LandscapeTarget & {
@@ -29,7 +30,7 @@ type PlotPick = LandscapeTarget & {
 }
 export type FlightVisit = {pose:FlightState; selectedId:string; source:'ray'|'locate'|''}
 type FlightView='surface'|'reader'|'tree'|'network'|'list'
-type LayerState={relations:boolean;jump:boolean;learning:boolean}
+type LayerState={relations:boolean;jump:boolean;learning:boolean;candidates?:boolean}
 export type FlightNavigationRequest={kind:'relation'|'free'|'learning';targetPlanetId:string;targetPlotId?:string;knowledgeId?:string;routeId?:string;routeNumber?:number}
 export type FlightNavigationFrame={
   planetId:string;pose:FlightState;selectedPlotId:string;selectionSource:'ray'|'locate'|'';
@@ -43,6 +44,7 @@ const noteHeading=(body:string)=>(body.trim().split(/\r?\n/)[0]??'').replace(/^#
 type GroupKind='regionId'|'cityId'|'districtId'
 const EMPTY_PLOTS:readonly Plot[]=[]
 const EMPTY_LINKS:readonly FlightLink[]=[]
+const EMPTY_CANDIDATES:readonly BoundCandidateEdge[]=[]
 type Motion = 'forward'|'back'|'left'|'right'|'down'|'up'|'yawLeft'|'yawRight'|'pitchUp'|'pitchDown'
 type Drag = {x:number;y:number}
 type Trace = {
@@ -57,7 +59,7 @@ type Trace = {
   renderedAssetIds:string[]; drawingBuffer:[number,number]; paused:boolean;
   selectedPlotId:string; relatedPlotIds:string[]; renderedPlotIds:string[]; landscapeDraws:number;
   drawnRelationIds:string[]; relationshipDraws:number; landscapeRevision?:string|number;
-  navigationLayers:LayerState;drawnNavigation:{relations:string[];jump:string[];learning:string[]};
+  navigationLayers:LayerState;drawnNavigation:{relations:string[];jump:string[];learning:string[];candidates:string[]};
   learningRouteId?:string;activeView:FlightView;
   input:FlightInput
 }
@@ -172,7 +174,7 @@ export function refreshLandscapeAtPose(rows:readonly LandscapePlot[],pose:Flight
 }
 
 export function V2RFlightScene({planet,onReturn,startDirection,workspacePath,token,plots=EMPTY_PLOTS,links=EMPTY_LINKS,
-  plotRevision,initialPlotId,onAdjustPlot,navigation,restoreNavigation,initialNavigationKind,initialRelationsVisible,onNavigate,onBackNavigation,hasNavigationBack}:Props){
+  plotRevision,initialPlotId,onAdjustPlot,navigation,candidateEdges=EMPTY_CANDIDATES,initialCandidateVisible,onRefreshCandidates,restoreNavigation,initialNavigationKind,initialRelationsVisible,onNavigate,onBackNavigation,hasNavigationBack}:Props){
   const restored=restoreNavigation?.planetId===planet.id&&restoreNavigation.pose.planetId===planet.id?restoreNavigation:undefined
   const [status,setStatus]=useState<'starting'|'webgl2'|'unavailable'|'lost'>('starting')
   const [paused,setPaused]=useState(restored?.paused??false)
@@ -194,13 +196,13 @@ export function V2RFlightScene({planet,onReturn,startDirection,workspacePath,tok
   const [requestedNoteId,setRequestedNoteId]=useState<string|undefined>(restored?.requestedNoteId)
   const [readerTrail,setReaderTrail]=useState<ReaderVisit[]>(()=>restored?.readerTrail?.map(v=>({...v}))??[])
   const readerArea=useRef<HTMLElement>(null),readerRestore=useRef<{scroll:number;focusedId?:string}|undefined>(restored?.readerScroll!==undefined?{scroll:restored.readerScroll}:undefined)
-  const [layers,setLayers]=useState<LayerState>(restored?.layers??{relations:initialRelationsVisible??true,jump:false,learning:false})
+  const [layers,setLayers]=useState<LayerState>(restored?.layers??{relations:initialRelationsVisible??true,jump:false,learning:false,candidates:initialCandidateVisible??false})
   const [learningRouteId,setLearningRouteId]=useState(restored?.learningRouteId??'')
   const [freeDestination,setFreeDestination]=useState(restored?.freeDestination??'')
   const [freeQuery,setFreeQuery]=useState(restored?.freeQuery??'')
   const [jumpTargetId,setJumpTargetId]=useState(restored?.jumpTargetId??'')
-  const navigationRef=useRef(navigation),layerRef=useRef(layers),learningRef=useRef(learningRouteId),jumpRef=useRef(jumpTargetId)
-  navigationRef.current=navigation;layerRef.current=layers;learningRef.current=learningRouteId;jumpRef.current=jumpTargetId
+  const navigationRef=useRef(navigation),candidateRef=useRef(candidateEdges),layerRef=useRef(layers),learningRef=useRef(learningRouteId),jumpRef=useRef(jumpTargetId)
+  navigationRef.current=navigation;candidateRef.current=candidateEdges;layerRef.current=layers;learningRef.current=learningRouteId;jumpRef.current=jumpTargetId
   const arrivedRef=useRef(!!restored),scrollRestoredRef=useRef(false),restoreScrollRequest=useRef<number>(0)
   const [library,setLibrary]=useState<LibraryDetail>(),[noteFailed,setNoteFailed]=useState(false),[noteRetry,reloadNote]=useState(0)
   const [regionFilter,setRegionFilter]=useState(restored?.regionFilter??''),[cityFilter,setCityFilter]=useState(restored?.cityFilter??'')
@@ -269,7 +271,7 @@ export function V2RFlightScene({planet,onReturn,startDirection,workspacePath,tok
   })},[activeView,note,noteFailed])
 
   useEffect(()=>{runtime.current?.highlight(selectedRef.current)},[navigation])
-  useEffect(()=>{runtime.current?.syncNavigation()},[learningRouteId,jumpTargetId])
+  useEffect(()=>{runtime.current?.syncNavigation()},[learningRouteId,jumpTargetId,candidateEdges])
   useEffect(()=>{runtime.current?.setLayers(layers)},[layers])
   useEffect(()=>{
     if(!initialNavigationKind||arrivedRef.current||status!=='webgl2'||!runtime.current)return
@@ -479,6 +481,7 @@ export function V2RFlightScene({planet,onReturn,startDirection,workspacePath,tok
       const selected=plotsRef.current.find(p=>p.id===selectedRef.current)
       const incident=data&&selected?data.links.filter(e=>isFormal(e)&&(e.node===selected.knowledgeId||e.target===selected.knowledgeId)).slice(0,96):[]
       navigationLayers.setRelations(incident)
+      navigationLayers.setCandidates(selected?candidateRef.current.filter(e=>e.node===selected.knowledgeId||e.target===selected.knowledgeId).slice(0,96):[])
       navigationLayers.setJump(jumpRef.current?{from:selected?.knowledgeId??currentEndpoint,to:jumpRef.current}:null)
       const plan=data?.routes.find(r=>r.id===learningRef.current)
       navigationLayers.setLearning(learningGeometryRows(plan?.steps??[]))
@@ -887,13 +890,15 @@ export function V2RFlightScene({planet,onReturn,startDirection,workspacePath,tok
             aria-pressed={activeView===view} onClick={()=>openView(view)}>{view==='tree'?'知识树':view==='network'?'关系网络':'列表'}</button>)}
         </div>
       </header>
-      <p>三类路径独立显示，切换不会创建正式关系、改变位置或更新学习结果。</p>
+      <p>正式、临时、学习与候选独立显示；切换不会创建正式关系、改变位置或更新学习结果。灰色候选不可航行。</p>
       <div className="v2rf-layer-controls">
         <label><input type="checkbox" checked={layers.relations} onChange={e=>selectLayer('relations',e.target.checked)}/> 正式关系</label>
         <label><input type="checkbox" checked={layers.jump} onChange={e=>selectLayer('jump',e.target.checked)}/> 临时跃迁</label>
         <label><input type="checkbox" checked={layers.learning} onChange={e=>selectLayer('learning',e.target.checked)}/> 学习路线</label>
+          <label><input type="checkbox" checked={!!layers.candidates} data-testid="v2r-flight-candidate-toggle" onChange={e=>selectLayer('candidates',e.target.checked)}/> 候选关系（只读）</label>
       </div>
-      <section className="v2rf-route-card" aria-label="正式关系目标">
+      {layers.candidates&&<section className="v2rf-route-card" aria-label="只读候选关系"><h4>灰色候选 · 不可航行</h4>{onRefreshCandidates&&<button type="button" onClick={onRefreshCandidates}>刷新候选</button>}{selected&&candidateEdges.some(e=>e.node===selected.knowledgeId||e.target===selected.knowledgeId)?<ul>{candidateEdges.filter(e=>e.node===selected.knowledgeId||e.target===selected.knowledgeId).map(e=><li key={e.id} data-candidate-id={e.candidateId}>{e.label} · 待独立审批</li>)}</ul>:<p>当前选中的真实地块没有已绑定两端的候选。</p>}</section>}
+        <section className="v2rf-route-card" aria-label="正式关系目标">
         <h4>正式关系 · 已有有向航道</h4>
         {!selected?<p>选择真实知识地块后可查看出发的正式关系。</p>:!outgoing.length?<p>当前知识没有可直接沿行的正式关系；仍可自由前往其他星球。</p>:null}
         <ul>

@@ -1,0 +1,452 @@
+[
+  {
+    "ms": 1345.7999999970198,
+    "scope": "",
+    "camera": [
+      0,
+      6.03739390915903e-16,
+      9.859812499999999
+    ],
+    "target": [
+      0,
+      0,
+      0
+    ],
+    "art": [
+      "cognition-core:cognition-instrument-v1:near"
+    ],
+    "draws": 240
+  },
+  {
+    "ms": 1449.3999999985099,
+    "scope": "",
+    "camera": [
+      0,
+      5.176310602865224e-16,
+      8.453556742187498
+    ],
+    "target": [
+      0,
+      0,
+      0
+    ],
+    "art": [
+      "cognition-core:cognition-instrument-v1:near"
+    ],
+    "draws": 288
+  },
+  {
+    "ms": 1547.2999999970198,
+    "scope": "",
+    "camera": [
+      0,
+      4.43803930313157e-16,
+      7.247868211833005
+    ],
+    "target": [
+      0,
+      0,
+      0
+    ],
+    "art": [
+      "cognition-core:cognition-instrument-v1:near"
+    ],
+    "draws": 336
+  },
+  {
+    "ms": 1656.1999999955297,
+    "scope": "",
+    "camera": [
+      0,
+      3.8050639475224295e-16,
+      6.214141008120322
+    ],
+    "target": [
+      0,
+      0,
+      0
+    ],
+    "art": [
+      "cognition-core:cognition-instrument-v1:near"
+    ],
+    "draws": 384
+  },
+  {
+    "ms": 1765.5,
+    "scope": "",
+    "camera": [
+      0,
+      3.2623667020070427e-16,
+      5.327849146837161
+    ],
+    "target": [
+      0,
+      0,
+      0
+    ],
+    "art": [
+      "cognition-core:cognition-instrument-v1:near"
+    ],
+    "draws": 432
+  },
+  {
+    "ms": 1855,
+    "scope": "",
+    "camera": [
+      0,
+      2.797071651133288e-16,
+      4.56796466226951
+    ],
+    "target": [
+      0,
+      0,
+      0
+    ],
+    "art": [
+      "cognition-core:cognition-instrument-v1:near"
+    ],
+    "draws": 480
+  },
+  {
+    "ms": 1958.5,
+    "scope": "",
+    "camera": [
+      0,
+      2.4492935982947064e-16,
+      4
+    ],
+    "target": [
+      0,
+      0,
+      0
+    ],
+    "art": [
+      "cognition-core:cognition-instrument-v1:near"
+    ],
+    "draws": 528
+  },
+  {
+    "ms": 2363.7999999970198,
+    "scope": "",
+    "camera": [
+      0,
+      2.856735498812896e-16,
+      4.665403119988337
+    ],
+    "target": [
+      0,
+      0,
+      0
+    ],
+    "art": [
+      "cognition-core:cognition-instrument-v1:near"
+    ],
+    "draws": 576
+  },
+  {
+    "ms": 2467.2999999970198,
+    "scope": "",
+    "camera": [
+      0,
+      3.3319556772857805e-16,
+      5.441496567999227
+    ],
+    "target": [
+      0,
+      0,
+      0
+    ],
+    "art": [
+      "cognition-core:cognition-instrument-v1:near"
+    ],
+    "draws": 624
+  },
+  {
+    "ms": 2581.2999999970198,
+    "scope": "",
+    "camera": [
+      0,
+      3.886229103117983e-16,
+      6.3466937664373555
+    ],
+    "target": [
+      0,
+      0,
+      0
+    ],
+    "art": [
+      "cognition-core:cognition-instrument-v1:near"
+    ],
+    "draws": 672
+  },
+  {
+    "ms": 2684.89999999851,
+    "scope": "",
+    "camera": [
+      0,
+      4.532706345669029e-16,
+      7.402471224886842
+    ],
+    "target": [
+      0,
+      0,
+      0
+    ],
+    "art": [
+      "cognition-core:cognition-instrument-v1:near"
+    ],
+    "draws": 720
+  },
+  {
+    "ms": 2781.2999999970198,
+    "scope": "",
+    "camera": [
+      0,
+      5.286725581768805e-16,
+      8.63387808705274
+    ],
+    "target": [
+      0,
+      0,
+      0
+    ],
+    "art": [
+      "cognition-core:cognition-instrument-v1:near"
+    ],
+    "draws": 768
+  },
+  {
+    "ms": 2885.1999999955297,
+    "scope": "",
+    "camera": [
+      0,
+      6.166176505926585e-16,
+      10.070130441233696
+    ],
+    "target": [
+      0,
+      0,
+      0
+    ],
+    "art": [
+      "cognition-core:cognition-instrument-v1:near"
+    ],
+    "draws": 816
+  },
+  {
+    "ms": 2981.6999999955297,
+    "scope": "",
+    "camera": [
+      0,
+      7.191924777287167e-16,
+      11.745304494805303
+    ],
+    "target": [
+      0,
+      0,
+      0
+    ],
+    "art": [
+      "cognition-core:cognition-instrument-v1:near"
+    ],
+    "draws": 864
+  },
+  {
+    "ms": 3103.89999999851,
+    "scope": "",
+    "camera": [
+      0,
+      8.388307073669244e-16,
+      13.699145058819425
+    ],
+    "target": [
+      0,
+      0,
+      0
+    ],
+    "art": [
+      "cognition-core:cognition-instrument-v1:near"
+    ],
+    "draws": 912
+  },
+  {
+    "ms": 3203.5,
+    "scope": "",
+    "camera": [
+      0,
+      9.783708498229183e-16,
+      15.97800852464724
+    ],
+    "target": [
+      0,
+      0,
+      0
+    ],
+    "art": [
+      "cognition-core:cognition-instrument-v1:near"
+    ],
+    "draws": 960
+  },
+  {
+    "ms": 3314,
+    "scope": "",
+    "camera": [
+      0,
+      1.141123603817371e-15,
+      18.63596270552237
+    ],
+    "target": [
+      0,
+      0,
+      0
+    ],
+    "art": [
+      "cognition-core:cognition-instrument-v1:near"
+    ],
+    "draws": 1008
+  },
+  {
+    "ms": 3417.60000000149,
+    "scope": "",
+    "camera": [
+      0,
+      1.3309504053854743e-15,
+      21.736069637582588
+    ],
+    "target": [
+      0,
+      0,
+      0
+    ],
+    "art": [
+      "cognition-core:cognition-instrument-v1:near"
+    ],
+    "draws": 1056
+  },
+  {
+    "ms": 3532.89999999851,
+    "scope": "",
+    "camera": [
+      0,
+      1.5523550434587835e-15,
+      25.351881775865394
+    ],
+    "target": [
+      0,
+      0,
+      0
+    ],
+    "art": [
+      "cognition-core:cognition-instrument-v1:near"
+    ],
+    "draws": 1104
+  },
+  {
+    "ms": 3640,
+    "scope": "",
+    "camera": [
+      0,
+      1.8105905157705597e-15,
+      29.569187083674468
+    ],
+    "target": [
+      0,
+      0,
+      0
+    ],
+    "art": [
+      "cognition-core:cognition-instrument-v1:near"
+    ],
+    "draws": 1152
+  },
+  {
+    "ms": 3750,
+    "scope": "",
+    "camera": [
+      0,
+      2.1117836603243156e-15,
+      34.48804441892342
+    ],
+    "target": [
+      0,
+      0,
+      0
+    ],
+    "art": [
+      "cognition-core:cognition-instrument-v1:near"
+    ],
+    "draws": 1200
+  },
+  {
+    "ms": 3887.39999999851,
+    "scope": "",
+    "camera": [
+      0,
+      2.463080519404363e-15,
+      40.225157508585426
+    ],
+    "target": [
+      0,
+      0,
+      0
+    ],
+    "art": [
+      "cognition-core:cognition-instrument-v1:far"
+    ],
+    "draws": 1242
+  },
+  {
+    "ms": 4000,
+    "scope": "",
+    "camera": [
+      0,
+      2.872815885002902e-15,
+      46.91664383564418
+    ],
+    "target": [
+      0,
+      0,
+      0
+    ],
+    "art": [
+      "cognition-core:cognition-instrument-v1:far"
+    ],
+    "draws": 1284
+  },
+  {
+    "ms": 4110.69999999553,
+    "scope": "",
+    "camera": [
+      0,
+      3.3507110482611488e-15,
+      54.72126413254898
+    ],
+    "target": [
+      0,
+      0,
+      0
+    ],
+    "art": [
+      "cognition-core:cognition-instrument-v1:far"
+    ],
+    "draws": 1326
+  },
+  {
+    "ms": 4217.79999999702,
+    "scope": "",
+    "camera": [
+      0,
+      3.5514757175273244e-15,
+      58
+    ],
+    "target": [
+      0,
+      0,
+      0
+    ],
+    "art": [
+      "cognition-core:cognition-instrument-v1:far"
+    ],
+    "draws": 1368
+  }
+]

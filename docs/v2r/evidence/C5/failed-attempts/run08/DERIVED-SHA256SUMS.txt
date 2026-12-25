@@ -1,0 +1,4 @@
+d2c1df9542632163f65cf1a81abec037c870cce4afd6f293bb5ebeb865300602  derived-actual-C5-four-orbit-overlays-native-grayscale.png
+0f34ac1131645ae967dd896efebb4f44a7d767a63d4027b645bd0dcb2231aba1  derived-actual-C5-scope-CSAPP-native-near-both-grayscale.png
+a04fbf50c8a5a9ac4d902c4f819b60466f803d5eefd22b0839353198979322bd  derived-actual-C5-scope-math-native-candidate-only-grayscale.png
+90c0da7c013b5163925514005e5e38c97c41553b392772b314166037216adb14  derived-core-clearance-audit.json

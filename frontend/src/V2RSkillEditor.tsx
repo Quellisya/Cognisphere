@@ -1,7 +1,7 @@
 import {useEffect,useRef,useState} from 'react'
 import './v2r-skill-editor.css'
 export type SkillSummary={id:string;name:string;version:number;builtin:boolean;baseId?:string}
-export type Capability={id:string;name?:string;description?:string;confirmation?:string;parameters?:unknown;availableInC1?:boolean;availableInC3?:boolean;availableInC4?:boolean}
+export type Capability={id:string;name?:string;description?:string;confirmation?:string;parameters?:unknown;availableInC1?:boolean;availableInC3?:boolean;availableInC4?:boolean;availableInC5?:boolean}
 export type SkillDefinition=SkillSummary&{instructions:string;capabilities:string[]}
 export type SkillRegistry={skills:SkillSummary[];capabilities:Capability[]}
 type Props={path:string;token:string;onInvoke:(text:string,skill?:{id:string;version:number;capabilities:string[]})=>void;language?:'zh-CN'|'en'}
@@ -105,7 +105,7 @@ export function V2RSkillEditor({path,token,onInvoke,language='zh-CN'}:Props){
    {!draft.fromId&&<>
    <label>{text('自然语言说明','Natural-language instructions')}<textarea required value={draft.instructions} rows={5} maxLength={12000} onChange={e=>field('instructions',e.target.value)} /></label>
    <fieldset><legend>{text('可声明的本产品能力（不是授权）','Product capabilities (not authorization)')}</legend>
-    {caps.map(c=><label key={c.id} className="v2r-skill-cap"><input type="checkbox" checked={draft.capabilities.includes(c.id)} onChange={e=>field('capabilities',e.target.checked?[...draft.capabilities,c.id]:draft.capabilities.filter(id=>id!==c.id))}/><span><code>{c.id}</code>{c.description&&<small>{c.description}</small>}{c.confirmation&&<small>{text('确认：','Confirmation: ')}{c.confirmation==='required'?text('必须确认','Required'):text('无独立确认','None')}</small>}{c.availableInC1===false&&c.availableInC3!==true&&c.availableInC4!==true&&<small>{text('当前阶段只声明，尚不可执行','Declaration only at this stage')}</small>}{c.parameters!==undefined&&<small>{text('参数：','Parameters: ')}{JSON.stringify(c.parameters)}</small>}</span></label>)}
+    {caps.map(c=><label key={c.id} className="v2r-skill-cap"><input type="checkbox" checked={draft.capabilities.includes(c.id)} onChange={e=>field('capabilities',e.target.checked?[...draft.capabilities,c.id]:draft.capabilities.filter(id=>id!==c.id))}/><span><code>{c.id}</code>{c.description&&<small>{c.description}</small>}{c.confirmation&&<small>{text('确认：','Confirmation: ')}{c.confirmation==='required'?text('必须确认','Required'):text('无独立确认','None')}</small>}{c.availableInC1===false&&c.availableInC3!==true&&c.availableInC4!==true&&c.availableInC5!==true&&<small>{text('当前阶段只声明，尚不可执行','Declaration only at this stage')}</small>}{c.parameters!==undefined&&<small>{text('参数：','Parameters: ')}{JSON.stringify(c.parameters)}</small>}</span></label>)}
    </fieldset></>}
    <p>{text('不接受脚本、网络地址、任意命令或额外权限；运行前仍由系统校验。','Scripts, network addresses, arbitrary commands and extra privileges are not supported. Execution remains checked by the system.')}</p>
    <div className="v2r-skill-actions"><button disabled={saving||!draft.name.trim()||(!draft.fromId&&(!draft.instructions.trim()||!draft.capabilities.length))} type="submit">{draft.fromId?text('确认复制并编辑','Copy and edit'):text('保存私有 Skill','Save private Skill')}</button><button type="button" disabled={saving} onClick={()=>{setDraft(undefined);setError('')}}>{text('取消','Cancel')}</button></div>

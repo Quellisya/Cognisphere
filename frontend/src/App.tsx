@@ -20,6 +20,7 @@ const Notes = lazy(() => import('./Notes').then(module => ({default:module.Notes
 const Planner = lazy(() => import('./Planner').then(module => ({default:module.Planner})))
 const PlanetGraph = lazy(() => import('./PlanetGraph').then(module => ({default:module.PlanetGraph})))
 const GuideSuggestions = lazy(() => import('./V2RGuideSuggestions').then(module=>({default:module.GuideSuggestions})))
+const C5Flow = lazy(() => import('./C5Flow').then(module=>({default:module.C5Flow})))
 const C4DomainFlow = lazy(() => import('./C4DomainFlow').then(module=>({default:module.C4DomainFlow})))
 const C3ApprovalFlow = lazy(() => import('./C3ApprovalFlow').then(module=>({default:module.C3ApprovalFlow})))
 const C3EvidenceReader = lazy(() => import('./C3EvidenceReader').then(module=>({default:module.C3EvidenceReader})))
@@ -31,10 +32,12 @@ type NoteTarget = { noteId?: string, bodyId?: string, query?: string, create?: b
 type ApprovalTarget=Pick<C3ApprovalProps,'proposalId'|'relationId'|'initialBodyId'|'initialDraft'|'initialRelationAction'|'initialTab'>
 type GraphPanel={kind:'graph';id:string}
 type NotesPanel={kind:'notes';target?:NoteTarget;id:number}
-type ApprovalPanel={kind:'approval';target:ApprovalTarget;returnTo?:GraphPanel|NotesPanel|{kind:'guide'}}
+type AnalysisTarget={scopeId?:string;skillId?:string;skillVersion?:number;taskId?:string;candidateId?:string;initialPrompt?:string;initialMode?:'chapters'|'analogy'|'planning';initialBodyId?:string}
+type AnalysisPanel={kind:'analysis';target:AnalysisTarget;returnTo?:{kind:'guide'|'manage'}}
+type ApprovalPanel={kind:'approval';target:ApprovalTarget;returnTo?:GraphPanel|NotesPanel|AnalysisPanel|{kind:'guide'}}
 type DomainTarget={proposalId?:string;initialMode?:'planet'|'domain'|'material'|'public';initialBodyId?:string;initialTitle?:string}
-type DomainPanel={kind:'domain';target:DomainTarget;returnTo?:{kind:'guide'|'manage'}}
-type Panel = DomainPanel | NotesPanel | {kind:'evidence';noteId:string;source?:C3EvidenceSource;returnTo:ApprovalPanel|DomainPanel} | GraphPanel | ApprovalPanel | {kind:'manage'|'guide'|'today'|'suggestions'}
+type DomainPanel={kind:'domain';target:DomainTarget;returnTo?:AnalysisPanel|{kind:'guide'|'manage'}}
+type Panel = AnalysisPanel | DomainPanel | NotesPanel | {kind:'evidence';noteId:string;source?:C3EvidenceSource;returnTo:ApprovalPanel|DomainPanel|AnalysisPanel} | GraphPanel | ApprovalPanel | {kind:'manage'|'guide'|'today'|'suggestions'}
 type Viewer =
   | {kind:'personal',focusId?:string,plotId?:string}
   | {kind:'demo'|'compare',bodies:Body[],focusId?:string}
@@ -77,10 +80,13 @@ export function App({session}:{session?:Session}) {
   const [panel,show]=useState<Panel>()
   const [body,edit]=useState<Body>()
   const [approvalPolicyRevision,bumpApprovalPolicy]=useState(0)
+  const [analysisNoteError,setAnalysisNoteError]=useState('')
   const currentInstance=useRef(instanceScope)
   currentInstance.current=instanceScope
   const approval=panel?.kind==='approval'?panel:panel?.kind==='evidence'&&panel.returnTo.kind==='approval'?panel.returnTo:undefined
   const domain=panel?.kind==='domain'?panel:panel?.kind==='evidence'&&panel.returnTo.kind==='domain'?panel.returnTo:undefined
+  const nestedParent=approval?.returnTo??domain?.returnTo
+  const analysis=panel?.kind==='analysis'?panel:panel?.kind==='evidence'&&panel.returnTo.kind==='analysis'?panel.returnTo:nestedParent?.kind==='analysis'?nestedParent:undefined
   const openGraph=panel?.kind==='graph'?panel:approval?.returnTo?.kind==='graph'?approval.returnTo:undefined
   const [settingsRequest,settings]=useState(0)
   const [guideLoaded,loadGuide]=useState(false)
@@ -94,6 +100,7 @@ export function App({session}:{session?:Session}) {
   const drawerOrigin=useRef<HTMLElement|null>(null)
   const approvalOrigin=useRef<HTMLElement|null>(null)
   const domainOrigin=useRef<HTMLElement|null>(null)
+  const analysisOrigin=useRef<HTMLElement|null>(null)
   const evidenceOrigin=useRef<{element:HTMLElement|null;scroll:number}>({element:null,scroll:0})
   const sceneHeading=useRef<HTMLHeadingElement>(null)
   const drawerHeading=useRef<HTMLHeadingElement>(null)
@@ -125,6 +132,9 @@ export function App({session}:{session?:Session}) {
       returnFocus(saved.element)
       return
     }
+    if(panel?.kind==='analysis'&&panel.returnTo){
+      show(panel.returnTo);returnFocus(analysisOrigin.current);return
+    }
     if(panel?.kind==='domain'&&panel.returnTo){
       show(panel.returnTo)
       returnFocus(domainOrigin.current)
@@ -149,14 +159,29 @@ export function App({session}:{session?:Session}) {
     }
   }
   function openApproval(target:ApprovalTarget={}){
-    const returnTo=panel?.kind==='guide'?{kind:'guide' as const}:panel?.kind==='graph'?panel:undefined
+    const returnTo=panel?.kind==='guide'?{kind:'guide' as const}:panel?.kind==='graph'||panel?.kind==='analysis'?panel:undefined
     if(returnTo) remember(approvalOrigin)
     openPanel({kind:'approval',target,returnTo})
   }
   function openDomain(target:DomainTarget={}){
-    const returnTo:DomainPanel['returnTo']=panel?.kind==='guide'||panel?.kind==='manage'?{kind:panel.kind}:undefined
+    const returnTo:DomainPanel['returnTo']=panel?.kind==='guide'||panel?.kind==='manage'?{kind:panel.kind}:panel?.kind==='analysis'?panel:undefined
     if(returnTo)remember(domainOrigin)
     openPanel({kind:'domain',target,returnTo})
+  }
+  function openAnalysis(target:AnalysisTarget={}){
+    setAnalysisNoteError('')
+    const returnTo:AnalysisPanel['returnTo']=panel?.kind==='guide'||panel?.kind==='manage'?{kind:panel.kind}:undefined
+    if(returnTo)remember(analysisOrigin)
+    openPanel({kind:'analysis',target,returnTo})
+  }
+  function openAnalysisNote(noteId:string,anchor?:{version?:string;offset?:number;length?:number;excerpt?:string}){
+    if(panel?.kind!=='analysis'||!noteId)return
+    if(anchor&&(typeof anchor.version!=='string'||!Number.isInteger(anchor.offset)||!Number.isInteger(anchor.length)||(anchor.length??0)<=0||(anchor.offset??-1)<0)){setAnalysisNoteError('当前候选的原始版本定位不完整；未读取当前正文替代。');return}
+    setAnalysisNoteError('')
+    const source=anchor?{version:anchor.version!,offset:anchor.offset!,length:anchor.length!,excerpt:anchor.excerpt}:undefined
+    evidenceOrigin.current={element:document.activeElement instanceof HTMLElement?document.activeElement:null,scroll:panelHost?.scrollTop??0}
+    show({kind:'evidence',noteId,source,returnTo:panel})
+    requestAnimationFrame(()=>{if(panelHost)panelHost.scrollTop=0})
   }
   function reviewNoteRelation(event:C3NoteReview){
     if(panel?.kind!=='notes')return
@@ -299,7 +324,7 @@ export function App({session}:{session?:Session}) {
           onCloseWorkspace={()=>{choose(true);show(undefined)}} onOpenNotes={openNotes}
           onOpenToday={()=>openPanel({kind:'today'})} onOpenGraph={item=>openPanel({kind:'graph',id:item.id})}
           onOpenGuide={()=>openPanel({kind:'guide'})} onOpenManagement={()=>openPanel({kind:'manage'})}
-          onOpenSuggestions={()=>openPanel({kind:'suggestions'})} onOpenApproval={initialBodyId=>openApproval({initialBodyId})} onOpenDomain={initialBodyId=>openDomain({initialMode:'domain',initialBodyId})} dashboardRevision={dashboardRevision}
+          onOpenSuggestions={()=>openPanel({kind:'suggestions'})} onOpenApproval={initialBodyId=>openApproval({initialBodyId})} onOpenDomain={initialBodyId=>openDomain({initialMode:'domain',initialBodyId})} onOpenAnalysis={initialBodyId=>openAnalysis({initialBodyId})} dashboardRevision={dashboardRevision}
           language={lang as 'zh-CN'|'en'} notesRevision={notesRevision}
           initialBodyId={locateId} locateRevision={locateRevision}
           workspaceId={workspaceId} coldNote={coldNote} onCloseColdNote={closeColdNote}
@@ -312,8 +337,8 @@ export function App({session}:{session?:Session}) {
         {(panel || guideLoaded) && !choosing && <aside hidden={!panel} className="v2r-panel" data-panel-kind={panel?.kind} aria-label={t('工作台工具')} ref={mountPanel}>
           <header>
             <h2 ref={drawerHeading} tabIndex={-1}>{t(panel?.kind==='guide'?'AI 向导':panel?.kind==='notes'?'列表与笔记':
-              panel?.kind==='today'?'学习计划':panel?.kind==='graph'?'知识关系图':panel?.kind==='suggestions'?'统一建议区':panel?.kind==='approval'?'关系与变更审批':panel?.kind==='evidence'?panel.returnTo.kind==='domain'?'资料原文':'原始依据':panel?.kind==='domain'?'建星与建域审批':'管理')}</h2>
-            <button onClick={closePanel}>{t(panel?.kind==='guide'?'收起向导':panel?.kind==='evidence'?panel.returnTo.kind==='domain'?'返回建域审批':'返回变更审批':(panel?.kind==='approval'||panel?.kind==='domain')&&panel.returnTo?.kind==='guide'?'返回向导':panel?.kind==='domain'&&panel.returnTo?.kind==='manage'?'返回管理':panel?.kind==='approval'&&panel.returnTo?.kind==='graph'?'返回关系图':panel?.kind==='approval'&&panel.returnTo?.kind==='notes'?'返回笔记档案':'返回工作台')}</button>
+              panel?.kind==='today'?'学习计划':panel?.kind==='graph'?'知识关系图':panel?.kind==='suggestions'?'统一建议区':panel?.kind==='approval'?'关系与变更审批':panel?.kind==='evidence'?panel.returnTo.kind==='domain'||panel.returnTo.kind==='analysis'?'资料原文':'原始依据':panel?.kind==='domain'?'建星与建域审批':panel?.kind==='analysis'?'候选分析与协作':'管理')}</h2>
+            <button onClick={closePanel}>{t(panel?.kind==='guide'?'收起向导':panel?.kind==='evidence'?panel.returnTo.kind==='domain'?'返回建域审批':panel.returnTo.kind==='analysis'?'返回候选分析':'返回变更审批':(panel?.kind==='approval'||panel?.kind==='domain'||panel?.kind==='analysis')&&panel.returnTo?.kind==='guide'?'返回向导':(panel?.kind==='domain'||panel?.kind==='analysis')&&panel.returnTo?.kind==='manage'?'返回管理':(panel?.kind==='approval'||panel?.kind==='domain')&&panel.returnTo?.kind==='analysis'?'返回候选分析':panel?.kind==='approval'&&panel.returnTo?.kind==='graph'?'返回关系图':panel?.kind==='approval'&&panel.returnTo?.kind==='notes'?'返回笔记档案':'返回工作台')}</button>
           </header>
           <LoadBoundary key={workspace.path} fallback={<p role="alert">{t('无法加载工作台工具，请刷新后重试。')}</p>}>
             <Suspense fallback={<p role="status">{t('正在加载…')}</p>}>
@@ -339,9 +364,15 @@ export function App({session}:{session?:Session}) {
               {guideLoaded && <div hidden={panel?.kind!=='guide'}>
                 <Chat key={instanceScope} token={token} path={workspace.path} bodies={bodies} scopedGuide={true} workspaceIdentity={instanceScope}
                   onOpenSuggestions={()=>openPanel({kind:'suggestions'})} onNotesChanged={()=>reloadNotes(v=>v+1)} onOpenProposal={proposalId=>openApproval({proposalId})}
-                  settingsRequest={settingsRequest} locate={locateBody} onOpenDomain={openDomain}
+                  settingsRequest={settingsRequest} locate={locateBody} onOpenDomain={openDomain} onOpenAnalysis={openAnalysis}
                   onLocateKnowledge={plot=>openNotes({noteId:plot.noteId,bodyId:plot.planetId})}/>
               </div>}
+              {analysis&&<section hidden={panel?.kind!=='analysis'} aria-label="候选分析与协作" data-testid="v2r-analysis-drawer">
+                {analysisNoteError&&<p role="alert">{analysisNoteError}</p>}
+                <C5Flow key={'analysis:'+instanceScope+':'+(analysis.target.taskId??'manual')} path={workspace.path} token={token} workspaceIdentity={instanceScope} bodies={bodies} refreshRevision={dashboardRevision} {...analysis.target}
+                  onOpenRelation={proposalId=>openApproval({proposalId})} onOpenDomain={proposalId=>openDomain({proposalId})} onOpenNote={openAnalysisNote} onDismiss={closePanel}
+                  onLocate={target=>{if(target.noteId){openAnalysisNote(target.noteId);return}const real=bodies.find(b=>b.id===target.bodyId);if(real){locate(real.id);requestLocate(n=>n+1);show(undefined);reloadDashboard(n=>n+1);returnFocus(drawerOrigin.current)}}}/>
+              </section>}
               {domain&&<section hidden={panel?.kind!=='domain'} aria-label="建星与建域审批" data-testid="v2r-domain-drawer">
                 <C4DomainFlow key={'domain:'+instanceScope+':'+(domain.target.proposalId??domain.target.initialMode??'manual')} path={workspace.path} token={token} workspaceIdentity={instanceScope} bodies={bodies} {...domain.target} onApplied={applyChange} onOpenNote={openDomainNote} onDismiss={closePanel}/>
               </section>}

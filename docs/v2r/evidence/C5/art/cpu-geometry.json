@@ -1,0 +1,90 @@
+{
+  "status": "actual CPU geometry source; no GPU/product acceptance",
+  "sha256": {
+    "frontend/src/C5CognitionCore.ts": "c2983d935568ad33678ee2a1628723a60a5f6d49965e2986ec871df29e981286",
+    "frontend/src/C5GalaxyArt.ts": "4c17dab9206a90dfd56e195e82dba460132c95ee41ac904417d95d7d68e4fa4c",
+    "frontend/src/C5CelestialArt.test.ts": "4703ae0997f9e437cb42346c48c2d896e9d301f969d5eecc3f535e723ce26bc5"
+  },
+  "core": {
+    "near": {
+      "drawables": 41,
+      "triangles": 28596,
+      "points": 0,
+      "instances": 312,
+      "geometryCount": 36,
+      "materialCount": 9,
+      "radius": 1.5127040871345114
+    },
+    "far": {
+      "drawables": 35,
+      "triangles": 13280,
+      "points": 0,
+      "instances": 150,
+      "geometryCount": 30,
+      "materialCount": 9,
+      "radius": 1.512947094223631
+    }
+  },
+  "galaxy": {
+    "status": "R04 actual distant screenshot insufficient; source revision adds real continuous translucent triangle meshes; pending browser visual review",
+    "representativeIds": {
+      "spiral": "galaxy-test-0",
+      "elliptical": "galaxy-test-1",
+      "ring": "galaxy-test-4"
+    },
+    "spiral": {
+      "near": {
+        "drawables": 6,
+        "triangles": 15264,
+        "points": 2050,
+        "maxRadius": 2.0800001194469204,
+        "softVolumeVertices": 8532
+      },
+      "far": {
+        "drawables": 6,
+        "triangles": 7776,
+        "points": 840,
+        "maxRadius": 2.0800001090849114,
+        "softVolumeVertices": 4320
+      }
+    },
+    "elliptical": {
+      "near": {
+        "drawables": 6,
+        "triangles": 9984,
+        "points": 2050,
+        "maxRadius": 2.0085688605364798,
+        "softVolumeVertices": 5328
+      },
+      "far": {
+        "drawables": 6,
+        "triangles": 5136,
+        "points": 840,
+        "maxRadius": 2.0085688605364798,
+        "softVolumeVertices": 2700
+      }
+    },
+    "ring": {
+      "near": {
+        "drawables": 6,
+        "triangles": 8592,
+        "points": 2050,
+        "maxRadius": 2.0257199358699243,
+        "softVolumeVertices": 4656
+      },
+      "far": {
+        "drawables": 6,
+        "triangles": 4800,
+        "points": 840,
+        "maxRadius": 2.0257199358699243,
+        "softVolumeVertices": 2556
+      }
+    },
+    "note": "Triangle counts include 288 transparent central pick surface triangles. Other triangles are actual curved emission structure and nucleus with RGBA vertex alpha; anchors and business ID unchanged."
+  },
+  "test": {
+    "command": "npx vitest run src/C5CelestialArt.test.ts --environment node",
+    "passed": 2,
+    "failed": 0
+  }
+}

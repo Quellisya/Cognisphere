@@ -1,0 +1,275 @@
+[
+  {
+    "ms": 2201.7999999970198,
+    "scope": "",
+    "camera": [
+      -0.3071756738758529,
+      -1.3096416598847875,
+      18.442595040109484
+    ],
+    "target": [
+      -0.3071756738758529,
+      -1.3096416598847886,
+      0
+    ],
+    "art": [
+      "cognition-core:cognition-instrument-v1:near",
+      "galaxy-test-4:galaxy-archetypes-v1:ring:near",
+      "galaxy-test-0:galaxy-archetypes-v1:spiral:near",
+      "galaxy-test-1:galaxy-archetypes-v1:elliptical:near"
+    ],
+    "draws": 3450
+  },
+  {
+    "ms": 2291.60000000149,
+    "scope": "",
+    "camera": [
+      -0.3071756738758529,
+      -1.3096416598847875,
+      16.816070510495923
+    ],
+    "target": [
+      -0.3071756738758529,
+      -1.3096416598847886,
+      0
+    ],
+    "art": [
+      "cognition-core:cognition-instrument-v1:near",
+      "galaxy-test-4:galaxy-archetypes-v1:ring:near",
+      "galaxy-test-0:galaxy-archetypes-v1:spiral:near",
+      "galaxy-test-1:galaxy-archetypes-v1:elliptical:near"
+    ],
+    "draws": 3550
+  },
+  {
+    "ms": 2388.6999999955297,
+    "scope": "",
+    "camera": [
+      -0.3071756738758529,
+      -1.3096416598847878,
+      15.33299553555083
+    ],
+    "target": [
+      -0.3071756738758529,
+      -1.3096416598847886,
+      0
+    ],
+    "art": [
+      "cognition-core:cognition-instrument-v1:near",
+      "galaxy-test-4:galaxy-archetypes-v1:ring:near",
+      "galaxy-test-0:galaxy-archetypes-v1:spiral:near",
+      "galaxy-test-1:galaxy-archetypes-v1:elliptical:near"
+    ],
+    "draws": 3650
+  },
+  {
+    "ms": 2486.89999999851,
+    "scope": "",
+    "camera": [
+      -0.3071756738758529,
+      -1.3096416598847878,
+      13.980718738452076
+    ],
+    "target": [
+      -0.3071756738758529,
+      -1.3096416598847886,
+      0
+    ],
+    "art": [
+      "cognition-core:cognition-instrument-v1:near",
+      "galaxy-test-4:galaxy-archetypes-v1:ring:near",
+      "galaxy-test-0:galaxy-archetypes-v1:spiral:near",
+      "galaxy-test-1:galaxy-archetypes-v1:elliptical:near"
+    ],
+    "draws": 3749
+  },
+  {
+    "ms": 2679.2999999970198,
+    "scope": "",
+    "camera": [
+      -0.3071756738758529,
+      -1.3096416598847878,
+      15.812219922513865
+    ],
+    "target": [
+      -0.3071756738758529,
+      -1.3096416598847886,
+      0
+    ],
+    "art": [
+      "cognition-core:cognition-instrument-v1:near",
+      "galaxy-test-4:galaxy-archetypes-v1:ring:near",
+      "galaxy-test-0:galaxy-archetypes-v1:spiral:near",
+      "galaxy-test-1:galaxy-archetypes-v1:elliptical:near"
+    ],
+    "draws": 3849
+  },
+  {
+    "ms": 2776.39999999851,
+    "scope": "",
+    "camera": [
+      -0.3071756738758529,
+      -1.3096416598847875,
+      17.883651302581523
+    ],
+    "target": [
+      -0.3071756738758529,
+      -1.3096416598847886,
+      0
+    ],
+    "art": [
+      "cognition-core:cognition-instrument-v1:near",
+      "galaxy-test-4:galaxy-archetypes-v1:ring:near",
+      "galaxy-test-0:galaxy-archetypes-v1:spiral:near",
+      "galaxy-test-1:galaxy-archetypes-v1:elliptical:near"
+    ],
+    "draws": 3949
+  },
+  {
+    "ms": 2873.1999999955297,
+    "scope": "",
+    "camera": [
+      -0.3071756738758529,
+      -1.3096416598847873,
+      20.22644419819575
+    ],
+    "target": [
+      -0.3071756738758529,
+      -1.3096416598847886,
+      0
+    ],
+    "art": [
+      "cognition-core:cognition-instrument-v1:near",
+      "galaxy-test-4:galaxy-archetypes-v1:ring:near",
+      "galaxy-test-0:galaxy-archetypes-v1:spiral:near",
+      "galaxy-test-1:galaxy-archetypes-v1:elliptical:near"
+    ],
+    "draws": 4049
+  },
+  {
+    "ms": 2964.10000000149,
+    "scope": "",
+    "camera": [
+      -0.3071756738758529,
+      -1.3096416598847873,
+      22.876147492524147
+    ],
+    "target": [
+      -0.3071756738758529,
+      -1.3096416598847886,
+      0
+    ],
+    "art": [
+      "cognition-core:cognition-instrument-v1:near",
+      "galaxy-test-4:galaxy-archetypes-v1:ring:near",
+      "galaxy-test-0:galaxy-archetypes-v1:spiral:near",
+      "galaxy-test-1:galaxy-archetypes-v1:elliptical:near"
+    ],
+    "draws": 4149
+  },
+  {
+    "ms": 3062.1999999955297,
+    "scope": "",
+    "camera": [
+      -0.3071756738758529,
+      -1.309641659884787,
+      25.872967041156947
+    ],
+    "target": [
+      -0.3071756738758529,
+      -1.3096416598847886,
+      0
+    ],
+    "art": [
+      "cognition-core:cognition-instrument-v1:near",
+      "galaxy-test-4:galaxy-archetypes-v1:ring:near",
+      "galaxy-test-0:galaxy-archetypes-v1:spiral:near",
+      "galaxy-test-1:galaxy-archetypes-v1:elliptical:near"
+    ],
+    "draws": 4249
+  },
+  {
+    "ms": 3163.89999999851,
+    "scope": "",
+    "camera": [
+      -0.3071756738758529,
+      -1.3096416598847869,
+      29.26237574449784
+    ],
+    "target": [
+      -0.3071756738758529,
+      -1.3096416598847886,
+      0
+    ],
+    "art": [
+      "cognition-core:cognition-instrument-v1:near",
+      "galaxy-test-4:galaxy-archetypes-v1:ring:near",
+      "galaxy-test-0:galaxy-archetypes-v1:spiral:near",
+      "galaxy-test-1:galaxy-archetypes-v1:elliptical:near"
+    ],
+    "draws": 4349
+  },
+  {
+    "ms": 3262.7999999970198,
+    "scope": "",
+    "camera": [
+      -0.3071756738758529,
+      -1.3096416598847866,
+      33.095803540817464
+    ],
+    "target": [
+      -0.3071756738758529,
+      -1.3096416598847886,
+      0
+    ],
+    "art": [
+      "cognition-core:cognition-instrument-v1:near",
+      "galaxy-test-4:galaxy-archetypes-v1:ring:near",
+      "galaxy-test-0:galaxy-archetypes-v1:spiral:near",
+      "galaxy-test-1:galaxy-archetypes-v1:elliptical:near"
+    ],
+    "draws": 4449
+  },
+  {
+    "ms": 3374.1999999955297,
+    "scope": "",
+    "camera": [
+      -0.3071756738758529,
+      -1.3096416598847864,
+      37.43141778973087
+    ],
+    "target": [
+      -0.3071756738758529,
+      -1.3096416598847886,
+      0
+    ],
+    "art": [
+      "cognition-core:cognition-instrument-v1:far",
+      "galaxy-test-0:galaxy-archetypes-v1:spiral:far",
+      "galaxy-test-4:galaxy-archetypes-v1:ring:far",
+      "galaxy-test-1:galaxy-archetypes-v1:elliptical:far"
+    ],
+    "draws": 4543
+  },
+  {
+    "ms": 3462.89999999851,
+    "scope": "",
+    "camera": [
+      -0.3071756738758529,
+      -1.309641659884786,
+      42.33500588741933
+    ],
+    "target": [
+      -0.3071756738758529,
+      -1.3096416598847886,
+      0
+    ],
+    "art": [
+      "cognition-core:cognition-instrument-v1:far",
+      "galaxy-test-0:galaxy-archetypes-v1:spiral:far",
+      "galaxy-test-4:galaxy-archetypes-v1:ring:far",
+      "galaxy-test-1:galaxy-archetypes-v1:elliptical:far"
+    ],
+    "draws": 4637
+  }
+]

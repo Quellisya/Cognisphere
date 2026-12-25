@@ -1,0 +1,136 @@
+{
+  "boundary": "CPU recomputation of actual R06 real coordinates and camera; native screenshot separately proves apparent separation. Conservative sphere bound; not an exact per-art-pixel mask.",
+  "sourceFile": "frontend/src/V2RNavigationLayers.ts",
+  "sourceSha": "46dc5806c4c360114927bcb653a1f45f22690f1d99f7a048e7ae3720ae02ba4b",
+  "coreRadius": 1.62,
+  "camera": {
+    "position": [
+      -0.3071756738758529,
+      -1.3096416598847873,
+      20.226444198195754
+    ],
+    "target": [
+      -0.3071756738758529,
+      -1.3096416598847886,
+      0
+    ]
+  },
+  "canvas": [
+    970.0,
+    613.0
+  ],
+  "projectedCoreCenter": [
+    495.9659390810828,
+    259.74678390337306
+  ],
+  "conservativeCoreRadiusPx": 62.86807746511273,
+  "routes": [
+    {
+      "layer": "relations",
+      "start": [
+        -5.0235504521782275,
+        4.551456189215396,
+        -0.35697189485654235
+      ],
+      "end": [
+        4.409199104426522,
+        -7.1707395089849735,
+        -0.3882226455025375
+      ],
+      "bend": 3.035711266655563,
+      "railCoreWorldClearance": 0.13558553406850452,
+      "screenConservativeGapPx": -3.4363711471378076,
+      "minimumRailDistanceFromCore": 1.7905855340685046
+    },
+    {
+      "layer": "jump",
+      "start": [
+        -5.0235504521782275,
+        4.551456189215396,
+        -0.35697189485654235
+      ],
+      "end": [
+        -2.801716538041733,
+        -5.354790133963882,
+        -0.36478458251804113
+      ],
+      "bend": 1.07625,
+      "railCoreWorldClearance": 3.310059483162788,
+      "screenConservativeGapPx": 110.0295765137643,
+      "minimumRailDistanceFromCore": 4.965059483162788
+    },
+    {
+      "layer": "learning",
+      "start": [
+        -2.801716538041733,
+        -5.354790133963882,
+        -0.36478458251804113
+      ],
+      "end": [
+        -5.0235504521782275,
+        4.551456189215396,
+        -0.35697189485654235
+      ],
+      "bend": 1.5211,
+      "railCoreWorldClearance": 0.7695709351103678,
+      "screenConservativeGapPx": 20.31423498418909,
+      "minimumRailDistanceFromCore": 2.424570935110368
+    },
+    {
+      "layer": "learning",
+      "start": [
+        -5.0235504521782275,
+        4.551456189215396,
+        -0.35697189485654235
+      ],
+      "end": [
+        4.409199104426522,
+        -7.1707395089849735,
+        -0.3882226455025375
+      ],
+      "bend": 3.536447145691532,
+      "railCoreWorldClearance": 0.7469942225298208,
+      "screenConservativeGapPx": 18.32857715804029,
+      "minimumRailDistanceFromCore": 2.401994222529821
+    },
+    {
+      "layer": "candidates",
+      "start": [
+        -2.801716538041733,
+        -5.354790133963882,
+        -0.36478458251804113
+      ],
+      "end": [
+        4.409199104426522,
+        -7.1707395089849735,
+        -0.3882226455025375
+      ],
+      "bend": 1.9659499999999996,
+      "railCoreWorldClearance": 5.201977716856868,
+      "screenConservativeGapPx": 176.8179628167106,
+      "minimumRailDistanceFromCore": 6.848227716856869
+    }
+  ],
+  "actualPixelAudit": {
+    "sourceImage": "actual-C5-native-only-relations.png",
+    "sourceImageSha": "2072636eb0d90018157ae4baf8648cba13113157b4fdf36fc80743d08e753259",
+    "imagePx": [
+      970,
+      613
+    ],
+    "coreBrightSampleCount": 1012,
+    "routeGoldSampleCount": 330,
+    "coreBrightMaxRadiusPx": 55.269095872395766,
+    "routeGoldMinRadiusPx": 60.26484543490145,
+    "closestBrightPixelSeparationPx": 5.0,
+    "closestCorePixel": [
+      531,
+      217
+    ],
+    "closestRoutePixel": [
+      534,
+      213
+    ],
+    "maskBoundary": "Original PNG actual bright instrument pixels in fixed 57px disk, actual gold pixels outside it and within 4px of replayed true rail. Thresholds are explicit; not a claim of zero faint bloom overlap."
+  }
+}

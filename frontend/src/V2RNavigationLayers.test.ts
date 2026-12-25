@@ -50,7 +50,7 @@ describe('B4 real navigation geometry',()=>{
   expect(portal.position.toArray()).toEqual([...b.position])
   expect(portal.userData.plotId).toBeUndefined()
   expect(portal.userData.portal).toBe(true)
-  expect(nav.drawn()).toEqual({relations:[],jump:[],learning:[]})
+  expect(nav.drawn()).toEqual({relations:[],jump:[],learning:[],candidates:[]})
   nav.dispose()
  })
 })
@@ -78,4 +78,22 @@ describe('B4 backend practice ordinals',()=>{
   expect(layer.children.length).toBeGreaterThan(2)
   nav.dispose()
  })
+})
+
+it('candidate overlay is a grey dotted line without navigable portal or direction marker; formal admission unchanged',()=>{
+ const nav=makeNavigationLayers({resolve})
+ nav.setRelations([edge,{id:'candidate-c',node:'b',target:'c',kind:'类比',status:'candidate'}])
+ nav.setCandidates([{id:'candidate-c',node:'b',target:'c',kind:'类比',status:'candidate'},edge])
+ const layer=nav.root.getObjectByName('candidates-navigation-layer')!
+ expect(layer.visible).toBe(false)
+ nav.setVisible({candidates:true})
+ expect(layer.children.map(x=>x.userData.navigationId)).toEqual(['candidate-c'])
+ expect(layer.getObjectByName('off-world-navigation-portal')).toBeUndefined()
+ expect(layer.getObjectByName('slender-direction-chevron')).toBeUndefined()
+ const dots=layer.getObjectByName('candidate-grey-open-dot-chain') as T.Points<T.BufferGeometry,T.PointsMaterial>
+ const ends=layer.getObjectByName('candidate-grey-hollow-endpoints') as T.Points<T.BufferGeometry,T.PointsMaterial>
+ expect(dots).toBeInstanceOf(T.Points);expect(dots.material.sizeAttenuation).toBe(false);expect(dots.material.size).toBe(5.2)
+ expect(ends.geometry.attributes.position.count).toBe(2);expect(ends.material.size).toBe(13);expect(ends.material.sizeAttenuation).toBe(false)
+ expect(nav.root.getObjectByName('relations-navigation-layer')?.children.length).toBe(3)
+ nav.dispose()
 })

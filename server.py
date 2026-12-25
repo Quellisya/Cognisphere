@@ -970,6 +970,10 @@ app.include_router(changes.routes(authorize))
 import c4_domain
 domains=c4_domain.Service(changes)
 app.include_router(domains.routes(authorize))
+import c5_analysis
+analyses=c5_analysis.Service(domains,usage)
+domains.c5_guard=analyses.check_handoff
+app.include_router(analyses.routes(authorize))
 app.include_router(guide_api.router(home,active_workspace,database,authorize,usage,materials,changes,domains))
 app.include_router(library_api.router(home,active_workspace,database,authorize))
 app.include_router(public_sharing.c2_router(home,active_workspace,database,authorize))

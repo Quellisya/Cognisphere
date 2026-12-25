@@ -34,6 +34,7 @@ export type V2RWorkbenchProps = {
   onOpenSuggestions?:()=>void
   onOpenApproval?:(bodyId?:string)=>void
   onOpenDomain?:(bodyId?:string)=>void
+  onOpenAnalysis?:(bodyId?:string)=>void
   headerActions?: ReactNode
   language?: 'zh-CN' | 'en'
   initialBodyId?: string
@@ -229,7 +230,7 @@ export function V2RWorkbench(props: V2RWorkbenchProps) {
 function Workbench(props: V2RWorkbenchProps) {
   const {workspace, bodies, token, onCreate, onEditBody, onOpenUniverse, onExploreDemo,
     onCloseWorkspace, onOpenNotes, onOpenToday, onOpenGraph, onOpenGuide, onOpenManagement,
-    notesRevision,dashboardRevision, initialBodyId, locateRevision, language, headerActions,workspaceId,coldNote,onCloseColdNote,onOpenPlot,onSurfaceChanged,onOpenSuggestions,onOpenApproval,onOpenDomain} = props
+    notesRevision,dashboardRevision, initialBodyId, locateRevision, language, headerActions,workspaceId,coldNote,onCloseColdNote,onOpenPlot,onSurfaceChanged,onOpenSuggestions,onOpenApproval,onOpenDomain,onOpenAnalysis} = props
   const fallback = useText()
   const t = (text: string) => language === 'en' ? english[text] ?? fallback(text) : fallback(text)
   const [destination, setDestination] = useState<Destination>(() => initialBodyId ? {...home, scopeId: initialBodyId,section:'knowledge'} : home)
@@ -543,6 +544,7 @@ function Workbench(props: V2RWorkbenchProps) {
           {onOpenManagement && <button type="button" aria-label={t('管理')} onClick={onOpenManagement}>{t('设置')}</button>}
           <details className="v2rw-menu v2rw-global-menu"><summary>{t('更多')}</summary><div className="v2rw-menu-items">
             {headerActions}
+            {onOpenAnalysis&&<button type="button" data-testid="v2r-open-analysis" onClick={()=>onOpenAnalysis()}>候选分析与协作</button>}
             {onOpenDomain&&<button type="button" data-testid="v2r-open-domain" onClick={()=>onOpenDomain()}>建星与建域审批</button>}
             {onOpenApproval&&<button type="button" data-testid="v2r-open-changes" onClick={()=>onOpenApproval()}>{t('关系与变更审批')}</button>}
             <button type="button" onClick={onCloseWorkspace}>{t('关闭工作区')}</button>
@@ -607,7 +609,8 @@ function Workbench(props: V2RWorkbenchProps) {
                   {!firstCreate&&!query&&createKind&&<button type="button" className="v2rw-add-body" onClick={()=>onCreate(createKind,scope?.id??'')}>{t(createLabel)}</button>}
                   {!query&&scope&&<details className="v2rw-menu"><summary>{t('天体操作')}</summary><div className="v2rw-menu-items">
                     {onOpenGraph&&<button type="button" onClick={()=>onOpenGraph(scope)}>{t('知识关系图')}</button>}
-                    {onOpenDomain&&<button type="button" onClick={()=>onOpenDomain(scope.id)}>建星与建域审批</button>}
+                    {onOpenAnalysis&&<button type="button" onClick={()=>onOpenAnalysis(scope.id)}>候选分析与协作</button>}
+                     {onOpenDomain&&<button type="button" onClick={()=>onOpenDomain(scope.id)}>建星与建域审批</button>}
                      {onOpenApproval&&<button type="button" onClick={()=>onOpenApproval(scope.id)}>{t('关系与变更审批')}</button>}
                     <button type="button" onClick={()=>onEditBody(scope)}>{t('编辑天体')}</button>
                   </div></details>}

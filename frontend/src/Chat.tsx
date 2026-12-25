@@ -21,7 +21,7 @@ export function Chat(props:Parameters<typeof Conversation>[0]) {
   return <Conversation key={props.path} {...props}/>
 }
 
-function Conversation({settingsRequest=0,token,path,commit,bodies=[],locate,onLocateKnowledge,scopedGuide=false,workspaceIdentity,onOpenSuggestions,onNotesChanged,onOpenProposal,onOpenDomain}: {settingsRequest?:number,locate:(body:Body)=>void,bodies?:Body[],token:string,path?:string,commit?:(added:Body[])=>Promise<void>,onLocateKnowledge?:(plot:import('./V2RSurfaceClient').KnowledgePlot)=>void,scopedGuide?:boolean,workspaceIdentity?:string,onOpenSuggestions?:()=>void,onNotesChanged?:()=>void,onOpenProposal?:(id:string)=>void,onOpenDomain?:(target:{proposalId?:string;initialMode?:'planet'|'domain';initialTitle?:string})=>void}) {
+function Conversation({settingsRequest=0,token,path,commit,bodies=[],locate,onLocateKnowledge,scopedGuide=false,workspaceIdentity,onOpenSuggestions,onNotesChanged,onOpenProposal,onOpenDomain,onOpenAnalysis}: {settingsRequest?:number,locate:(body:Body)=>void,bodies?:Body[],token:string,path?:string,commit?:(added:Body[])=>Promise<void>,onLocateKnowledge?:(plot:import('./V2RSurfaceClient').KnowledgePlot)=>void,scopedGuide?:boolean,workspaceIdentity?:string,onOpenSuggestions?:()=>void,onNotesChanged?:()=>void,onOpenProposal?:(id:string)=>void,onOpenDomain?:(target:{proposalId?:string;initialMode?:'planet'|'domain';initialTitle?:string})=>void,onOpenAnalysis?:(target:{scopeId:string;skillId:string;skillVersion:number;initialPrompt:string;initialMode?:'chapters'|'analogy'|'planning'})=>void}) {
   const t=useText()
   const scoped=!!(scopedGuide&&path)
   const scope=path?'?path='+encodeURIComponent(path):''
@@ -285,6 +285,8 @@ function Conversation({settingsRequest=0,token,path,commit,bodies=[],locate,onLo
   const enabled = mode==='local' || mode==='online'
   const configured = enabled && !!model.trim() && (scoped?!!profile?.configured:(mode==='local'||ready))
   const relationSkill=scoped&&!!onOpenProposal&&!!activeSkill?.capabilities.includes('create_relation')&&prompt.includes(activeSkill.selector)
+  const analysisSkill=scoped&&!!onOpenAnalysis&&!!activeSkill?.capabilities.includes('analyze_candidates')&&prompt.includes(activeSkill.selector)
+  const canOpenAnalysis=!!(analysisSkill&&configured&&profile?.nativeTools==='supported'&&accessScope&&!accessScope.parentId&&prompt.trim()&&durable.loaded)
   const planetSkill=scoped&&!!onOpenDomain&&!!activeSkill?.capabilities.includes('create_planet')&&prompt.includes(activeSkill.selector)
   const domainSkill=planetSkill&&!!activeSkill?.capabilities.includes('create_knowledge')
   const canProposeDomain=!!(planetSkill&&configured&&profile?.nativeTools==='supported'&&accessScope&&!accessScope.parentId&&accessScope.changeActions?.includes('domain')&&prompt.trim()&&durable.loaded&&(mode!=='online'||paid))
@@ -484,7 +486,9 @@ function Conversation({settingsRequest=0,token,path,commit,bodies=[],locate,onLo
         value={prompt} onChange={e => draft(e.target.value)} onBlur={()=>{if(scoped)void durable.flush()}} />
       <button disabled={!prompt.trim()||scoped&&!durable.loaded||(!localAction&&(!configured||!!item&&!allowed||scoped&&mode==='online'&&!paid||scoped&&!!activeSkill&&profile?.nativeTools!=='supported'))} onClick={() => send(false)}>{t('发送')}</button>
     </div>
-    {planetSkill&&<div className="cg-service-actions"><button type="button" data-testid="v2r-guide-propose-planet" disabled={!canProposeDomain||!!materialGrant||personal.context.memories.length>0} onClick={()=>void send(false,false,false,false,false,false,'planet')}>生成普通建星提案</button>
+    {analysisSkill&&<div className="cg-service-actions"><button type="button" data-testid="v2r-guide-open-analysis" disabled={!canOpenAnalysis||!!materialGrant||personal.context.memories.length>0}
+       onClick={()=>{if(accessScope&&activeSkill&&canOpenAnalysis)onOpenAnalysis?.({scopeId:accessScope.id,skillId:activeSkill.id,skillVersion:activeSkill.version,initialPrompt:prompt,initialMode:'chapters'})}}>打开候选分析与协作</button><small>先审阅具体分支、证据片段、模型和预算，不直接发送或提交。</small></div>}
+     {planetSkill&&<div className="cg-service-actions"><button type="button" data-testid="v2r-guide-propose-planet" disabled={!canProposeDomain||!!materialGrant||personal.context.memories.length>0} onClick={()=>void send(false,false,false,false,false,false,'planet')}>生成普通建星提案</button>
        {domainSkill&&<button type="button" data-testid="v2r-guide-propose-domain" disabled={!canProposeDomain||!!materialGrant||personal.context.memories.length>0} onClick={()=>void send(false,false,false,false,false,false,'domain')}>生成组合建域提案</button>}
        <small>普通建星仅确认星球及必要上层；组合建域可明确选择知识和获准关系。</small></div>}
      {relationSkill&&<div className="cg-service-actions"><button type="button" data-testid="v2r-guide-propose-changes" disabled={!canPropose||!!materialGrant||personal.context.memories.length>0} onClick={()=>void send(false,false,false,false,false,true)}>生成关系变更提案</button></div>}

@@ -1,24 +1,27 @@
-import {lazy,Suspense,useEffect,useRef,useState} from 'react'
+import {lazy,Suspense,useEffect,useMemo,useRef,useState} from 'react'
 import type {SceneBody} from './V2RSceneModel'
 import {readSurface,type KnowledgePlot,type SurfaceView} from './V2RSurfaceClient'
 import {MovePlotDialog} from './V2RSurfacePanels'
 import {readNavigation,type NavigationSnapshot,type NavigationRequest} from './V2RNavigationClient'
+import {boundCandidateEdges} from './C5CandidateOverlay'
+import type {C5Task} from './C5Client'
 import type {FlightNavigationFrame} from './V2RFlightScene'
 
 const FlightScene=lazy(()=>import('./V2RFlightScene'))
 type Props={
   planet:SceneBody,startDirection:[number,number,number],onReturn:()=>void,
   workspacePath?:string,token?:string,initialPlotId?:string,restoreNavigation?:FlightNavigationFrame,
-  initialNavigationKind?:NavigationRequest['kind'],initialRelationsVisible?:boolean,hasNavigationBack?:boolean,onBackNavigation?:()=>void,
+  initialNavigationKind?:NavigationRequest['kind'],initialRelationsVisible?:boolean,candidateTasks?:readonly C5Task[],initialCandidateVisible?:boolean,onRefreshCandidates?:()=>void,hasNavigationBack?:boolean,onBackNavigation?:()=>void,
   onNavigate?:(request:NavigationRequest,frame:FlightNavigationFrame)=>void
 }
 /** A flight uses only the current real workspace/planet. Demo and comparison
  * views receive neither credential nor workspace path and cannot access plots. */
-export function WorkspaceFlight({planet,startDirection,onReturn,workspacePath,token,initialPlotId,restoreNavigation,initialNavigationKind,initialRelationsVisible,hasNavigationBack,onBackNavigation,onNavigate}:Props){
+export function WorkspaceFlight({planet,startDirection,onReturn,workspacePath,token,initialPlotId,restoreNavigation,initialNavigationKind,initialRelationsVisible,candidateTasks,initialCandidateVisible,onRefreshCandidates,hasNavigationBack,onBackNavigation,onNavigate}:Props){
   const [surface,setSurface]=useState<SurfaceView>()
   const [error,fail]=useState('')
   const [navigation,setNavigation]=useState<NavigationSnapshot>()
   const [navError,failNav]=useState('')
+  const candidateEdges=useMemo(()=>navigation&&candidateTasks?boundCandidateEdges(candidateTasks,navigation):[],[navigation,candidateTasks])
   const [moving,setMoving]=useState<KnowledgePlot>()
   const origin=useRef<HTMLElement|null>(null)
   const enabled=!!(workspacePath&&token)
@@ -64,7 +67,7 @@ export function WorkspaceFlight({planet,startDirection,onReturn,workspacePath,to
         workspacePath={enabled?workspacePath:undefined}
         plots={surface?.plots} links={surface?.links} plotRevision={surface?.revision}
         initialPlotId={surface?.plots.some(plot=>plot.id===initialPlotId)?initialPlotId:undefined}
-        onAdjustPlot={enabled&&surface?adjust:undefined} navigation={navigation}
+        onAdjustPlot={enabled&&surface?adjust:undefined} navigation={navigation} candidateEdges={candidateEdges} initialCandidateVisible={initialCandidateVisible} onRefreshCandidates={onRefreshCandidates}
         restoreNavigation={restoreNavigation} initialNavigationKind={initialNavigationKind} initialRelationsVisible={initialRelationsVisible}
         hasNavigationBack={hasNavigationBack} onBackNavigation={onBackNavigation}
         onNavigate={enabled&&navigation?onNavigate:undefined}/>

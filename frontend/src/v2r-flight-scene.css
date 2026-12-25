@@ -127,3 +127,5 @@
 /* Distinguish real, identical-titled canonical reference entrances without
    altering their stable note IDs or reading actions. */
 .v2rf .v2rf-reference-entry{display:grid;gap:.24rem;text-align:start;width:100%;min-width:0;max-width:100%;white-space:normal;overflow-wrap:anywhere;min-height:44px;padding:.55rem .66rem;align-items:start}.v2rf .v2rf-reference-entry span{font-weight:620;line-height:1.4;min-width:0;overflow-wrap:anywhere}.v2rf .v2rf-reference-entry small,.v2rf .v2rf-note-origin{display:block;color:var(--cg-muted,#b9cde4);font-size:.78rem;line-height:1.43;overflow-wrap:anywhere;white-space:normal;min-width:0;max-width:100%;font-weight:400}
+
+.v2rf .v2rf-layer-controls label:nth-child(4){border-left:3px dotted #aab0bc}

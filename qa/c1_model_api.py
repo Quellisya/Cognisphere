@@ -99,7 +99,8 @@ def main():
                 before=snapshot(one)
                 default=settings(c);assert default["mode"]=="skip" and not default["configured"] and not default["onlineConfigured"]
                 assert state(c)==dict(revision=0,prompt="",suggestions=[])
-                skills=registry(c); assert [s["id"] for s in skills["skills"]]==["builtin:domain","builtin:study-plan"]
+                skills=registry(c); assert [s["id"] for s in skills["skills"]]==["builtin:domain","builtin:analysis","builtin:study-plan"]
+                assert next(s for s in skills["skills"] if s["id"]=="builtin:analysis")["capabilities"]==["inspect_scope","analyze_candidates"]
                 assert snapshot(one)==before and not (home/"guide-profiles").exists()
                 status(test(c,"connection"),409);status(chat(c,prompt="offline"),409);assert calls()==[]
                 # An explicitly saved, fake legacy setting remains untouched.
