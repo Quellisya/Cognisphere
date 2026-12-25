@@ -160,8 +160,11 @@ def tools(scope_id,identity,profile,ctx):
     ids,_=allowed(scope_id,identity,profile,ctx)
     capabilities=[dict(id="inspect_scope",name="检查任务范围",available=True),
         dict(id="search_sources",name="限定范围检索",available=bool(ids)),dict(id="read_source",name="原文最小片段",available=bool(ids))]
-    if "relation" in get(uid=scope_id,identity=identity,profile=profile,ctx=ctx)["changeActions"]:
+    changes=get(uid=scope_id,identity=identity,profile=profile,ctx=ctx)["changeActions"]
+    if "relation" in changes:
         capabilities.append(dict(id="propose_changes",name="生成关系变更提案",available=True))
+    if "domain" in changes:
+        capabilities.append(dict(id="propose_domain",name="生成建域候选",available=True))
     return dict(scopeId=scope_id,capabilities=capabilities)
 
 

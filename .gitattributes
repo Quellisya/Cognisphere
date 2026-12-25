@@ -1,3 +1,5 @@
 # Preserve exact bytes of signed C2 evidence and original failed runs.
 docs/v2r/evidence/C2/** -text -whitespace
 docs/v2r/evidence/C3/** -text -whitespace
+docs/v2r/evidence/C4/** -text -whitespace
+frontend/public/planet-atlas/** -text -whitespace

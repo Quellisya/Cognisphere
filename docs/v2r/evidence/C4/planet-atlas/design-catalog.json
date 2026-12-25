@@ -1,0 +1,103 @@
+{
+  "schema": "cognisphere.c4.planet-atlas.design.v1",
+  "status": "concept-only",
+  "recipeContract": {
+    "version": 1,
+    "visualType": "stable key",
+    "seed": "uint32 from persisted planet identity, not learning data"
+  },
+  "families": [
+    {
+      "key": "temperate-coast",
+      "name": "温带滨海",
+      "tag": "潮湾 · 山脊 · 港口台地",
+      "profile": "大陆弧湾、潮滩与两翼山脊；岸上连续台地",
+      "cloud_note": "断续积云、海风卷云与雨后薄雾",
+      "water_note": "海水物理裁切、湾内缓波、潮池和排水",
+      "settlements": "沿海主街+分坡支路｜港口集市、会馆、研究区、公寓、仓库、能源码头",
+      "details": "潮尺栈桥、海堤、货台、路灯、坡道、海滨松林和湿草；保留天然空地",
+      "motion": "海浪反光、移动云影、风杯；地块分件组装",
+      "generator": "大陆低频场+弧湾凹岸+两翼山脊+保底港口台地；seaLevel=0，岸线水面共用符号裁剪",
+      "city_recipe": "A8原台地兼容；沿岸骨架→坡边转折→海堤和潮尺；A7研究中心/潮尺、A9市场/公寓/会馆/作业仓同城。"
+    },
+    {
+      "key": "rocky-highland",
+      "name": "岩谷高地",
+      "tag": "峡谷 · 阶地 · 深湖",
+      "profile": "纵深岩谷与狭长湖穿过高原；两侧阶地分层",
+      "cloud_note": "山脊帽云、薄谷雾和高层卷云",
+      "water_note": "内陆狭长深湖，瀑布/溪流从高程排水",
+      "settlements": "两岸台地+阶梯支道+跨湖桥｜高台观测与低谷商业分区",
+      "details": "挡墙、阶梯、隧道口、桥台、缆车设施、露岩层、湖边草甸与针叶林",
+      "motion": "谷雾流动、湖波和微雪尘；桥台先于跨谷道路装配",
+      "generator": "ridged multifractal 山脊+宽度变化峡谷切槽+封闭湖盆；阶台沿等高线取样，坡度不合格不建",
+      "city_recipe": "保留地貌高差；双岸主路沿等高线，公用桥穿越湖面；A9观测所、会馆、作业仓，A7折页馆改退台外构。"
+    },
+    {
+      "key": "wetland-archipelago",
+      "name": "湿地群岛",
+      "tag": "岛链 · 河口 · 潮道",
+      "profile": "岛链、分汊河口、潮沟和浅滩构成多个聚落",
+      "cloud_note": "低层湿团云、高空散积云、低薄雾",
+      "water_note": "潮道深浅变化、波纹、水草、浮台及潮湿滩地",
+      "settlements": "群岛多核心，以桥、渡口、步道串联｜会馆、研究、观测、集市、住宅岛",
+      "details": "芦苇、泥滩、红树林状植被、桥栏、漂浮码头、排水及蓄水设施",
+      "motion": "潮道波纹、浮标缓移、湿地风；桥与码头施工按真实阶段",
+      "generator": "多个可控中心岛核 Voronoi/距离场+海陆阈值+河口分汊带；浅滩按海底深度赋材质",
+      "city_recipe": "岛核连通网络只建必要桥台，保留潮道；A7潮尺及折页馆/A9集市、仓库、会馆，水边设施不计知识。"
+    },
+    {
+      "key": "arid-sandstone",
+      "name": "干旱沙岩",
+      "tag": "风蚀台地 · 干谷 · 绿洲",
+      "profile": "风蚀台地、层状断崖与沙丘走向; 绿洲为稀缺水源",
+      "cloud_note": "稀疏薄卷云、低空尘霭，不画厚白云壳",
+      "water_note": "小型绿洲和深井；季节性干谷不当永久河",
+      "settlements": "遮阴环廊串联绿洲与高台｜狭街、庭院、市场、研究馆和太阳能站",
+      "details": "遮阳棚、通风塔、砂岩层、碎石、耐旱灌丛、蓄水池、光伏边站",
+      "motion": "微尘、沙纹、不遮挡的热扰动；遮棚随组装落位",
+      "generator": "mesa 分层高度量化+风向锯齿侵蚀沟+长波沙丘；局部绿洲洼地，云覆盖低",
+      "city_recipe": "紧凑内向庭院环+抗风弯街，向绿洲外侧稳定扩张；A9集市/仓库模块加遮阳，A7折页馆厚石与高窗。"
+    },
+    {
+      "key": "polar-ice",
+      "name": "冰雪高纬",
+      "tag": "冰川 · 峡湾 · 极地台地",
+      "profile": "冰川高原、雪线、裂谷和深蓝峡湾，裸岩肩部可居住",
+      "cloud_note": "层云、吹雪与低烟状雾；晴夜留星空",
+      "water_note": "峡湾盐水、岸缘浮冰与季节性融水沟",
+      "settlements": "背风台地双岸组合｜紧凑供暖廊道、低体量温室、观测与仓储",
+      "details": "挡风墙、雪檐、覆管、检修棚、标识桩、温室、低矮耐寒植物",
+      "motion": "极光缓移、稀疏吹雪、水面浮冰；不遮挡道路/学区",
+      "generator": "极区帽层+冰川流槽+深切峡湾+局部裸岩坡度阈值；冰/水/雪具独立采样",
+      "city_recipe": "背风台地优先、保留冰川区为自然留白；连接短廊、桥与供热管，A9热交换/会馆/仓库及A7研究中心防寒变体。"
+    },
+    {
+      "key": "volcanic-geothermal",
+      "name": "火山地热",
+      "tag": "破火山口 · 玄武岩 · 热泉",
+      "profile": "破火山口、玄武岩台地、热泉和火山口湖；安全城址远离热点",
+      "cloud_note": "自然风云+局地地热蒸汽；不将蒸汽当全球云",
+      "water_note": "火山口湖、矿化温泉与地热管路；限定地热区域",
+      "settlements": "玄岩缓坡弧街避开活跃口｜地热能源、研究与住宅、补给分区",
+      "details": "黑岩柱、矿物沉积、热泉护栏、耐热管线、稀疏耐性草及冷却林缘",
+      "motion": "少量地热蒸汽、热泉波纹、设备低频循环；无持续灾害阻断日常",
+      "generator": "caldera 环状隆起+径向侵蚀槽+玄武岩坡面+独立热区掩码；避热区稳定候选锚",
+      "city_recipe": "安全坡台环街+能源远置；A9换热站/作业仓/会馆和A7折页馆，导管通路仅公设装饰。"
+    }
+  ],
+  "sha256": {
+    "docs/v2r/evidence/C4/planet-atlas/temperate-coast.svg": "1c96537b58a1f2d36bb56f016c3774b8a08477367978391308afdb991cfa8755",
+    "frontend/public/planet-atlas/temperate-coast.svg": "52be1ca3011b3816d4edb8ac2ff6ebdf5b76b054597967053d5dfca8f7774f29",
+    "docs/v2r/evidence/C4/planet-atlas/rocky-highland.svg": "d6ce99879d6bbb95304f0aa95fc765c3dd9c9ef211f651c05c04323512ddab8b",
+    "frontend/public/planet-atlas/rocky-highland.svg": "67d76690d96f84fbf656e137ed0b6ec304429b048c78438e9f46cd737413932a",
+    "docs/v2r/evidence/C4/planet-atlas/wetland-archipelago.svg": "6f24f4d816756a0bc6a030b127551e81ffecb4bd5d0a3259d84695197f4d9363",
+    "frontend/public/planet-atlas/wetland-archipelago.svg": "e9fb88288658a4a34abbbbf4087bb96f89ffbbc23aab934a8e0ed79992695224",
+    "docs/v2r/evidence/C4/planet-atlas/arid-sandstone.svg": "5dc2f6ad50965d224ef4935dd7d20403dd8da7d737bf4e7af8d02d55ae043f9e",
+    "frontend/public/planet-atlas/arid-sandstone.svg": "3c1bf6c43ecc2cc559f1047ef18fb4e132a3da26a924f3318167b71e22bdeb46",
+    "docs/v2r/evidence/C4/planet-atlas/polar-ice.svg": "5fcf5bf88eb75222deddcc37b1623f3c95d7cde054c061d175b95e8d2782a10d",
+    "frontend/public/planet-atlas/polar-ice.svg": "50fe82747aa691a6801511655a032c26e58f0c2d7f8172f996c407ddc17cb31c",
+    "docs/v2r/evidence/C4/planet-atlas/volcanic-geothermal.svg": "5e141d06ddf5be38d700ac065563978695667a539d167da320082dbda501d1ff",
+    "frontend/public/planet-atlas/volcanic-geothermal.svg": "f85e9053066561ed4fca285f2b6f63af35e74579930cc7cfdb14d83329baaf79"
+  }
+}

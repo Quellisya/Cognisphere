@@ -1,0 +1,19 @@
+{
+  "format": "cognisphere.public.v1",
+  "nodes": [
+    {
+      "id": "1",
+      "parent": "",
+      "name": "公开节点 1",
+      "kind": "星系"
+    },
+    {
+      "id": "2",
+      "parent": "1",
+      "name": "C3 合成缓存站",
+      "kind": "天体"
+    }
+  ],
+  "resources": [],
+  "routes": []
+}

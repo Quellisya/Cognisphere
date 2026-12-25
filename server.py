@@ -1,4 +1,5 @@
 import chronicle
+import planet_environment
 import weekly
 import papers
 import verification
@@ -193,6 +194,8 @@ class Body(BaseModel):
     form: Literal["自动", "星云", "星团", "双星"] = "自动"
     color: Literal["#88ccff", "#ffbb55", "#de99ff"]
     celestial: Literal["行星", "卫星"] | None = None
+    visualType: planet_environment.VisualType | None = None
+    environmentRecipe: planet_environment.Recipe | None = None
 
 
 def bind_celestial_types(bodies, old):
@@ -211,6 +214,26 @@ def bind_celestial_types(bodies, old):
                     body = body.model_copy(update={"celestial": old_type})
                 elif body.celestial != old_type:
                     raise HTTPException(409, "不能直接变更既有天体类型")
+            # Existing explicit recipes are part of the stable identity;
+            # an ordinary editor that omits these fields cannot erase them
+            # or use a knowledge edit to change their type.
+            prior_type=saved.get("visualType")
+            prior_recipe=saved.get("environmentRecipe")
+            if prior_type is not None:
+                if body.visualType not in (None,prior_type) or (body.environmentRecipe is not None and body.environmentRecipe.model_dump()!=prior_recipe):
+                    raise HTTPException(409,"既有行星类型须保留；当前版本不支持静默重置环境")
+                body=body.model_copy(update={"visualType":prior_type,
+                      "environmentRecipe":planet_environment.Recipe.model_validate(prior_recipe) if prior_recipe else None})
+            elif body.visualType is not None or body.environmentRecipe is not None:
+                raise HTTPException(409,"历史行星使用兼容配方，不通过普通编辑暗改历史")
+        elif body.visualType is not None or body.environmentRecipe is not None:
+            if body.celestial!="行星":
+                raise HTTPException(422,"只有明确的行星可选择环境配方")
+            typ=body.visualType or planet_environment.DEFAULT
+            expected=planet_environment.recipe(body.id,typ)
+            if body.environmentRecipe is not None and body.environmentRecipe.model_dump()!=expected:
+                raise HTTPException(422,"环境配方的类型或稳定种子不一致")
+            body=body.model_copy(update={"visualType":typ,"environmentRecipe":planet_environment.Recipe.model_validate(expected)})
         result.append(body)
 
     by_id = {body.id: body for body in result}
@@ -906,7 +929,32 @@ app.include_router(maintenance.routes(current, database, authorize,lambda root,m
 import portable
 app.include_router(portable.routes(current, authorize, active_workspace))
 import workspace_picker
-app.include_router(workspace_picker.routes(current, authorize))
+def recover_pending(root):
+    engine=database(root)
+    with engine.begin() as db:
+        pending=db.dialect.has_table(db,"note_operations") and db.scalar(text("SELECT 1 FROM note_operations WHERE done=0 LIMIT 1"))
+    if pending:notes.recover(root/"knowledge",engine)
+    # Reserved C4 journal staging files can remain after a terminated
+    # pre-commit process. Only recognized regular orphan staging paths are
+    # removed; committed sources and all normal user files stay untouched.
+    import re
+    folder=root/"knowledge"
+    with engine.begin() as db:
+        issued=set(db.scalars(text("SELECT request_id FROM note_operations"))) if db.dialect.has_table(db,"note_operations") else set()
+    if folder.is_dir() and folder.resolve()==root.resolve()/"knowledge":
+        for stage in folder.glob("c4-*.tmp"):
+            if (re.fullmatch(r"c4-[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}",stage.stem)
+                and stage.stem not in issued and not stage.is_symlink() and stage.is_file()
+                and stage.resolve().parent==folder.resolve()):
+                stage.unlink()
+
+@app.on_event("startup")
+def recover_domain_stages():
+    if current.exists():
+        with notes.lock:
+            recover_pending(active_workspace())
+
+app.include_router(workspace_picker.routes(current, authorize,recover_pending))
 
 import approval
 app.include_router(approval.router(current, database, authorize, Body, persist_sky))
@@ -919,7 +967,10 @@ import guide_scopes
 import c3_changes
 changes=c3_changes.Service(home,active_workspace,database,Body,persist_sky,structure,record)
 app.include_router(changes.routes(authorize))
-app.include_router(guide_api.router(home,active_workspace,database,authorize,usage,materials,changes))
+import c4_domain
+domains=c4_domain.Service(changes)
+app.include_router(domains.routes(authorize))
+app.include_router(guide_api.router(home,active_workspace,database,authorize,usage,materials,changes,domains))
 app.include_router(library_api.router(home,active_workspace,database,authorize))
 app.include_router(public_sharing.c2_router(home,active_workspace,database,authorize))
 

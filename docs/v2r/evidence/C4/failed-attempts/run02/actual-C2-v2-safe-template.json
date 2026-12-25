@@ -1,0 +1,33 @@
+{
+  "format": "cognisphere.public.v2",
+  "nodes": [
+    {
+      "id": "1",
+      "parent": "",
+      "name": "C4 中性公开学习星系",
+      "kind": "星系"
+    },
+    {
+      "id": "2",
+      "parent": "1",
+      "name": "既有系统基础",
+      "kind": "天体"
+    },
+    {
+      "id": "3",
+      "parent": "1",
+      "name": "CSAPP",
+      "kind": "天体"
+    }
+  ],
+  "resources": [],
+  "routes": [],
+  "attachments": [
+    {
+      "node": "3",
+      "name": "公共课程资料目录",
+      "mediaType": "text/markdown",
+      "kind": "metadata-only"
+    }
+  ]
+}

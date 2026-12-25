@@ -1,0 +1,28 @@
+{
+  "status": "diagnostic-pass",
+  "timeline": [
+    {
+      "step": "C4_real_precommit_process_exit_no_formal_partial_data",
+      "elapsed_ms": 2679.53,
+      "exitCode": 73,
+      "exactDBVisibleFiles": true,
+      "oldApprovalRejected": true,
+      "internalUncommittedStageCount": 1,
+      "internalOrphanCount": 0,
+      "notVisibleNote": true
+    },
+    {
+      "step": "C4_real_postcommit_process_exit_actual_recovery_exact_idempotent",
+      "elapsed_ms": 5397.84,
+      "exitCode": 74,
+      "noteId": "19e69872-3aea-5def-9a1e-e8dc46401151",
+      "changeId": "dadb3eee-d1ed-48bc-9c45-0d812eb89876",
+      "stagedFileRecovered": true,
+      "oldOriginalRetained": true,
+      "exactlyOneStableReceipt": true
+    }
+  ],
+  "external_attempts": [],
+  "page_errors": [],
+  "loopback_responses": 0
+}

@@ -106,7 +106,7 @@ class Policy(PathRequest):
 
 class ScopeGrant(PathRequest):
     scopeId: KEY
-    actions: list[Literal["relation"]] = Field(min_length=1, max_length=1)
+    actions: list[Literal["relation","domain"]] = Field(min_length=1, max_length=2)
     allowed: bool
 
 
@@ -381,18 +381,19 @@ class Service:
         links=link_rows(db);proofs=evidence_rows(db)
         head=db.scalar(text("SELECT MAX(rowid) FROM c3_commits")) if db.dialect.has_table(db,"c3_commits") else None
         legacy=db.scalar(text("SELECT MAX(rowid) FROM graph_changes")) if db.dialect.has_table(db,"graph_changes") else None
+        domain_head=db.scalar(text("SELECT MAX(rowid) FROM c4_commits")) if db.dialect.has_table(db,"c4_commits") else None
         rev={"工作区实例":self.identity(root),"星图":digest(list(ctx["sky"].values())),
-             "关系":digest([links,proofs,ctx["membershipEpoch"],head,legacy]),
+             "关系":digest([links,proofs,ctx["membershipEpoch"],head,legacy,domain_head]),
              "笔记":digest([{k:v[1]["expected_version"] for k,v in ctx["records"].items()},ctx["epochs"]]),
              "权限":digest([ctx["policy"]["revision"],policy["revision"]])}
         return ctx,policy,links,proofs,rev
 
-    def grant_check(self,root,ctx,scope_id,prior=None):
+    def grant_check(self,root,ctx,scope_id,prior=None,action="relation"):
         identity=guide_api.profile_id(root)
         profile=guide_api.load_profile(self.home,identity)
         scope,chain=guide_scopes.get_scope(scope_id,identity,profile,ctx)
         if scope["parentId"]:fail(403,"child-readonly","子任务只能提交候选和证据，不能独立拥有结构批准权限")
-        if ("relation" not in scope.get("changeActions",[]) or scope.get("changePolicyRevision")!=load_policy(self.home,root)["revision"]
+        if (action not in scope.get("changeActions",[]) or scope.get("changePolicyRevision")!=load_policy(self.home,root)["revision"]
             or (prior is not None and prior!=scope.get("changeRevision"))):
             fail(403,"task-authority","当前任务未获关系提案许可或原许可已撤回")
         return scope,guide_scopes.eligible_chain(chain,ctx)
@@ -835,8 +836,11 @@ class Service:
                 with self.database(root).begin() as db:ctx=library_api.context(self.home,root,db)
                 scope,_=guide_scopes.get_scope(data.scopeId,identity,guide_api.load_profile(self.home,identity),ctx)
                 if scope["parentId"]:fail(403,"child-readonly","不向子任务授予独立结构权限")
-                prior=scope.get("changeActions",[]);actions=data.actions if data.allowed else []
+                prior=scope.get("changeActions",[])
+                if len(set(data.actions))!=len(data.actions):fail(422,"scope-actions","任务能力重复")
                 policy_rev=load_policy(self.home,root)["revision"]
+                current=set(prior) if scope.get("changePolicyRevision")==policy_rev else set()
+                actions=sorted(current|set(data.actions) if data.allowed else current-set(data.actions))
                 if prior!=actions or actions and scope.get("changePolicyRevision")!=policy_rev:
                     scope["changeActions"]=list(actions)
                     scope["changePolicyRevision"]=policy_rev if actions else None

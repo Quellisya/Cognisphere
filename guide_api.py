@@ -227,6 +227,7 @@ class GuideChat(BaseModel):
     scopeId:str|None=Field(default=None,max_length=160)
     materialGrant:str|None=Field(default=None,max_length=128)
     proposalMode:bool=Field(default=False,strict=True)
+    domainMode:Literal["planet","domain"]|None=None
 
 
 
@@ -405,7 +406,7 @@ class RedactedRoute(APIRoute):
         return redacted
 
 
-def router(home,active_workspace,database,authorize,usage,materials,changes=None):
+def router(home,active_workspace,database,authorize,usage,materials,changes=None,domains=None):
     api=APIRouter(prefix="/api/v2/guide",route_class=RedactedRoute)
 
     def scoped(path):
@@ -531,6 +532,8 @@ def router(home,active_workspace,database,authorize,usage,materials,changes=None
             raise HTTPException(403,"资料外发须经当前任务的预览及显式确认，旧授权不可重用")
         if data.scopeId and data.memories:
             raise HTTPException(403,"任务只允许已批准的原始资料片段，不继承其他记忆")
+        if data.domainMode and (domains is None or data.proposalMode or not data.scopeId or not data.skillId):
+            raise HTTPException(403,"建域须明确选择受权父任务与 Skill")
         if data.proposalMode and (changes is None or not data.scopeId or not data.skillId):
             raise HTTPException(403,"关系提案须由明确选择的 Skill 和授权父任务发起")
         msg=message(profile,prompt=data.prompt,language=data.language,style=data.style,memories=data.memories)
@@ -575,6 +578,39 @@ def router(home,active_workspace,database,authorize,usage,materials,changes=None
             result=await await_call(request,lambda:ai.complete(msg,admission["evidence"],provider=provider))
             late(admission)
             return {**result,"replyOrigin":origin_receipt(identity,profile,data.prompt,result["reply"])}
+        if data.domainMode:
+            import c3_changes,c4_domain
+            authorized_revision=None
+            def native_gate(ctx,db,callback):
+                with guide_scopes.LOCK,c3_changes.LOCK:
+                    sc,_=domains.native_gate(root,db,ctx,data.scopeId,skill,authorized_revision,data.domainMode)
+                    return callback(sc.get("changeRevision"),ctx,db)
+            authorized_revision=latest_gate(lambda ctx,db:native_gate(ctx,db,lambda rev,*_:rev),True)
+            tool={"type":"function","function":{"name":"propose_domain",
+                 "description":"仅草拟本次明确的建星或建域。原生调用不能创建正式图谱或读出私有材料；获选项仍须用户审批。",
+                 "parameters":c4_domain.DomainDraft.model_json_schema()}}
+            kwargs=dict(provider=provider,skill=skill,tool=tool)
+            def scoped_admit(cost):
+                return latest_gate(lambda ctx,db:native_gate(ctx,db,lambda _rev,live,_db:
+                    guide_scopes.admit(data.scopeId,None,data.prompt,cost,identity,profile,live,lambda:usage(home,msg))),True)
+            first_admission=scoped_admit(lambda _:ai.wire_chars(ai.skill_first_payload(msg,skill,tool)))
+            first=await await_call(request,lambda:ai.skill_first(msg,**kwargs))
+            late(first_admission)
+            try:
+                draft=c4_domain.DomainDraft.model_validate(first["arguments"])
+                if draft.mode!=data.domainMode:raise ValueError
+            except (ValidationError,ValueError):
+                raise HTTPException(422,"原生候选与用户选择的建域模式不一致，不执行") from None
+            plan,preview=latest_gate(lambda ctx,db:native_gate(ctx,db,lambda rev,live,conn:
+                domains.native(root,conn,live,draft,data.scopeId,skill,rev)),True)
+            receipt=dict(callId=first["callId"],tool="propose_domain",status="preview-only",confirmationRequired=True,
+                         skillId=skill["id"],skillVersion=skill["version"],writesPerformed=0,proposalId=preview["proposalId"],version=preview["version"])
+            second_admission=scoped_admit(lambda _:ai.wire_chars(ai.skill_followup_payload(msg,first,receipt,skill)))
+            result=await await_call(request,lambda:ai.skill_followup(msg,first,receipt,**kwargs))
+            late(second_admission)
+            preview=latest_gate(lambda ctx,db:native_gate(ctx,db,lambda _rev,_live,conn:domains.register_native(root,conn,plan)),True)
+            return dict(reply=result["reply"],skill=dict(id=skill["id"],version=skill["version"]),toolReceipt=receipt,
+                        followup=True,domainProposal=preview,replyOrigin=origin_receipt(identity,profile,data.prompt,result["reply"],skill))
         if data.proposalMode:
             import c3_changes
             selected_revision=None

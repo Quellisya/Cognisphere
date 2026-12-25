@@ -1,0 +1,3583 @@
+{
+  "status": "passed",
+  "source_inputs_sha256": {
+    "approval.py": "f859dd5126f8e5e9dd1b1d680662ee898d27a0b2f55807b33e2a5d6658d2d2a4",
+    "frontend/index.html": "6720e98548ce879585b920a8cce198f61b17672eb0f87f076bd3b7cea240041e",
+    "frontend/package-lock.json": "cb54893832acb85d15575edccb4f4ad9ccf21b7af5c26935de3dd10340ace2fa",
+    "frontend/src/Analogy.tsx": "242ef90ceab2b6e6bd99111d1c7ec59d30aad4e447b1fc00dce8d4e25f734cb5",
+    "frontend/src/App.test.tsx": "2c8d5a670c19bd61ed7d66aeb5d0d8b244214d401332136ce89f592ec9cb390e",
+    "frontend/src/App.tsx": "e6785eaac5d2f95a099ce9fce0f079087ac9dc49900fd9e9950494646e1b0f35",
+    "frontend/src/Approval.test.tsx": "360da9763a172ac0030d18a49d568f1547ac6c8f222956a20fc1f045bf657ce5",
+    "frontend/src/Approval.tsx": "4047808e2dd4c122f5bc9524cbb5948959cf10bd635ae000eeae30883b1146a9",
+    "frontend/src/Assistant.test.tsx": "385eed0003cb180de928b6089dc49ea0e97fc5bc9e04763e9ab95297ef6e2877",
+    "frontend/src/Backup.tsx": "ec8005fecf01d4a8f41fc5e4f6c94d0f07047e1e867dd1343a6b38ee599590b3",
+    "frontend/src/BodyEditor.tsx": "98ce144a59f2f0e227f250a5f158f977942562772906ea42b01146ef28d750c7",
+    "frontend/src/C3AppRoute.test.tsx": "496f7dbca77bdcfc6a006c4f6937fde2570c4a7dd1258b5029fdbb54fef69cb4",
+    "frontend/src/C3ApprovalClient.ts": "1338dab8f42d6c58b776d13b41840b425c1f267e971f1d334559344f9fad422d",
+    "frontend/src/C3ApprovalFlow.test.tsx": "1985b63d168c98db74bc8a7d36db9c2946537709444a6a7eeca7a512d44f6074",
+    "frontend/src/C3ApprovalFlow.tsx": "5acd06f8675322354af3420b181231124a430446445eb157a6627da97f0e8409",
+    "frontend/src/C3ChangeComposer.tsx": "713834c55765b786e37608b97e99cbee034e2b9ff8df5141cf82198249b9221b",
+    "frontend/src/C3ChangesMap.test.tsx": "85fe62f50d7105037137278e0b50937b0340295d9cb7ff985d19e63e3a373506",
+    "frontend/src/C3ChangesMap.tsx": "33ce5f958fa9479566f2b657be1307f6c68e1eb917d20f9879954f0f4ba4c433",
+    "frontend/src/C3EvidenceReader.tsx": "896becd7bb580d4ca55c36c3b3a43e0d60b9bb47163611db1517bbb16866c8d1",
+    "frontend/src/C3GuideIntegration.test.tsx": "5fa9860f9c9e5deaf598b68f63228911dccf5ff7b75f336c56b2bfb7f6c27b65",
+    "frontend/src/C3ProposalCard.test.tsx": "f226b884a30d2ed1f7d628579bbd43e4be7548e816463dd7ad90a440ce6a8c68",
+    "frontend/src/C3ProposalCard.tsx": "25a45518320963093190ad5a1def63db07893e2184dbdf8562145490b7cbee5b",
+    "frontend/src/C3RelationPolicy.tsx": "646e35c6c2bc79598430806aaec50954658587f2c51e918185d6e5eefbc1e584",
+    "frontend/src/C4DomainClient.ts": "b0bc1d5357a1b1667781e7341e704f07626ecba58225c5b0d51fa141a0dbc721",
+    "frontend/src/C4DomainEditor.tsx": "6bf9e1bacfca38624000a2f55201405461161592799caa7c667d7016837822cc",
+    "frontend/src/C4DomainFlow.test.tsx": "14b7c9199025cc6025a2cc13e0866c78ed802678eae87a15d1a041d65dcf8419",
+    "frontend/src/C4DomainFlow.tsx": "bd8dedcbfca2c3cdfd72f74aebda40dfbad7d4d2a3093dc5c8a9d5d3d122be0a",
+    "frontend/src/C4GuideIntegration.test.tsx": "1b50965160196f0dd2ce1d79ff17e959923234cc2b337ff00f218653157dffae",
+    "frontend/src/C4MaterialImport.tsx": "df0333b2cd0b25d1f76932a885e645d9daf85fe5ed710d6368479e93ac288605",
+    "frontend/src/C4PlanReview.tsx": "0bb6282347529bc8742b87d89933fc513ab935719e58220944cf84d1500c3a83",
+    "frontend/src/C4PlanetPicker.tsx": "6ebcc2326175a3c5d2b9eca515f98fdd8239bab72bb35bdad5518eeaff96ef6e",
+    "frontend/src/Camera.test.tsx": "1cb2c1529170f952480c3f92e724a572247001c08e2f44b65e49be8ffd13b5f9",
+    "frontend/src/Camera.tsx": "518a8fd90f5ba78209428302ac47d0a66709b1d4fc82f3c05e410e98816f7b33",
+    "frontend/src/Celestials.tsx": "2dbe9fbcfb25ccb4cc2b63592d9ad6a11e8a89f06150d3f47addfcb21dbb43cc",
+    "frontend/src/Chat.tsx": "78fd8fea1b63778fa8993b08ea35de92675d0be144a660a105e5adcec28a47ca",
+    "frontend/src/Chronicle.tsx": "c7fc757292253e4d05422b1da29488276013eb47c0cab607b43dee0cca89fddc",
+    "frontend/src/Contributions.tsx": "fa76b1f5c4a43b8303d7d12b4b14d9119fb6a57a0d036a40b5ce2087c3145cd9",
+    "frontend/src/Controls.test.tsx": "39dbbeff95b1e7a7a8683c2f55ab942958e24cba8f8d20209e6a0ef2b00be509",
+    "frontend/src/Controls.tsx": "b5bb549e3b19455b91be1e84b8d4fa4dbfeb475aa7463a6a14ffdca27ace53d5",
+    "frontend/src/CreateWorkspace.tsx": "e398f78e5595f5f69fc1842a9f7ffa5cf2e89f305b0037acc5cf47f3ff58f7d2",
+    "frontend/src/DemoPlanets.tsx": "1a511729896af1ad07d478d31df587e074f65eed64ea5c40b7a5c03e386517aa",
+    "frontend/src/Details.test.tsx": "dca841144ebd597edfebd5403afe036323635ab85675ebac80757e2de311ba76",
+    "frontend/src/Display.test.tsx": "8dbf357d5085ef36d7478d9afa9b862a97f0e3c569d1ecbfab77a750211a7583",
+    "frontend/src/Display.tsx": "f1928e8b7c05b29339a3db54b57ba167c7eeb61e6ac444634acc7b4342d073c0",
+    "frontend/src/Echoes.tsx": "ee4224bc08437442a4dd871f93dbf6b2d9083f744ea8027f258e2d23f5df66bb",
+    "frontend/src/Exam.tsx": "29bf2df7541665c57131f6bec4305779146be76806956b324cb92ea79e0d0f1f",
+    "frontend/src/ExternalResources.tsx": "56c4aa313fb5e3f9e15c337f53a7d49f21f8a8b54f74941f9355f6e1f484aea4",
+    "frontend/src/Goals.tsx": "e35acdacca233c1c2e4590b9da33723e4ffd86541062adbc586be47381ab4d9c",
+    "frontend/src/Graph.test.tsx": "5f48807d32a3aefc06a54f69f1a3b6aaf712930e04e60f34a17da5e708032d04",
+    "frontend/src/Graph.tsx": "22128de1e695990f203a9f5693db28bb03cc143966a861c8824b031282a49500",
+    "frontend/src/Growth.tsx": "5ad32f99e7af87643fa7a3ef8fec4d6d3168ba5a471e169983f5c6bf288ebb29",
+    "frontend/src/Guide.test.tsx": "ea412782105a99fe7e80ca74de109120919888ac8fd33bdd5894bc347de69cc2",
+    "frontend/src/GuideClient.ts": "0627af66a71f727522e8c9261653949c41b0654e0c672303efd10e5506eb72f9",
+    "frontend/src/GuideConversation.test.tsx": "6b461538644c295d185fcb129fb4b31c0bb2402b7d09370c26e7a83fd02c21a1",
+    "frontend/src/LegacyApp.tsx": "1a08b615dc430b1cd4e975f57a6c541cc3fccd1909931c0136a45a4507f8f02f",
+    "frontend/src/Maintenance.tsx": "20710807e26b1799344c38f13ee05f773381fabba793918a2daf98af1353eba2",
+    "frontend/src/Notes.tsx": "bfceba488dd216b5feb6984c2ea637e784ad7c881610c34ac02428778777c879",
+    "frontend/src/OnlineSettings.tsx": "4f28af7ca3ace84136c3d3990ab18f553be81df3069d04087395fb767a66e19f",
+    "frontend/src/Papers.tsx": "15421764a4438a3478913a68d8cf8af68db62ab72fd8cdba4bd673682de172e0",
+    "frontend/src/Personalization.tsx": "410af7e9581429c63aa860ba411ac88699013c7dc72bd30cd85f809a9ce5db6b",
+    "frontend/src/PlanetGraph.test.tsx": "0c61c9c4e47b9b14c14664cc0508f6f008ff355691a7864ce72095cf4be61859",
+    "frontend/src/PlanetGraph.tsx": "9bdf7f16ed877af3af05612b917866337ea27eb4153a1388e0bb6631eebd11ec",
+    "frontend/src/PlanetScene.tsx": "b098114b64a3ab38ec426e679601e049517ef1ce0c0c5426e75b1e2e6c7a8bf7",
+    "frontend/src/Planner.tsx": "bf4fe36c534f97e0698bd6935574d71a6b17b8c728f053db1d18c40f36835a81",
+    "frontend/src/Profile.tsx": "299963ee835a56ce1f6d42ac5d71a982ed9ccdaefe327d6f9cd2e8f6d9063cb5",
+    "frontend/src/Projection.test.tsx": "e950a2bbe0716534aa4843dd074350fa810c09f1a87d00377b0778184780e81d",
+    "frontend/src/Proposal.tsx": "8fac54d92629fdd9c27de31b7cd9682401d5da2ffebd8f15fb9d9481726fe21a",
+    "frontend/src/Resources.tsx": "b21fc2c7824596b7342b14c153dc10370d1855321f6ca8a71c3b35746aa51b92",
+    "frontend/src/Scene.test.tsx": "b8188a402e865da76c1ca96352d8ab057e97cc18c8f1192be24a68bbb3376973",
+    "frontend/src/Sharing.tsx": "ef585d809e855dc51af9c6a3f017c78e7c0e1c69a01fc83b053cdc6f662e0bc1",
+    "frontend/src/SharingScale.test.tsx": "8de330ccf47022a0f8340141982f93101ef7525e66e6adc7622aad8edb10ee4e",
+    "frontend/src/Space.test.tsx": "33283068eaf098d5136b94e86e2e032ae6c7d5c3b6efc667220232060d68af31",
+    "frontend/src/Space.tsx": "4e5cb0a47ce2b5fdd05cb60f98f909512ef640fa37ab89ef60780412c2967289",
+    "frontend/src/StableNoteLink.test.ts": "a271815e8815003a1de7d9b770cd288142262d76feaf4efdbd012d4f1870ae0d",
+    "frontend/src/StableNoteLink.ts": "bd6b884b35cf721f9ba8314ce7c5933dd455a11b4257e4c0ad40432ecb98ed7e",
+    "frontend/src/StableNoteNavigation.test.tsx": "28f5fa4d4f0c156277cbbe0cfdfaf1cff5d055395c58270e6f4d3a2981a2e3ba",
+    "frontend/src/StagePath.tsx": "bb5800352836f9babdc8378d9734d80f088bb407128788f37eeba274591719fe",
+    "frontend/src/Structure.tsx": "71bad70917e34740b6193f5ad2ae14ece3a0e6685aa643bb6293944170cd127d",
+    "frontend/src/Tasks.tsx": "ad9f1d0e513a2e703117012cd44b30739bd2d29979c98611e8c534855bda3850",
+    "frontend/src/V2RApp.test.tsx": "d74bbaabc6de5c06f7b4a78cee8446e6d189d23b65f4f838099e7a896ce01fde",
+    "frontend/src/V2RC2Access.test.tsx": "090e8dd15d7a9a1d9fefdf534bae2f5f42e9993b4671931e900ac0de18e46416",
+    "frontend/src/V2RDeepSpace.test.ts": "bdbabaa856e766b09315362945ca54ebe0d36a94bb0ccb2ac1a9f9ebd3aa91ea",
+    "frontend/src/V2RDeepSpace.ts": "4168f222590ba5761e79d7ca5207225f45274d224fcd8fb103971e52750a0615",
+    "frontend/src/V2RDisplayScope.test.tsx": "f09195fa621dacc63b7f31fcd312f78d89849b71d8e590d50419471f0d69a1bb",
+    "frontend/src/V2RFeatureFlight.test.ts": "cba835bbc028ed97ebdd25a44186007d6ad92b1fe9ec0e5e3e15fba61144d19d",
+    "frontend/src/V2RFeatureFlight.ts": "73326ebbdf9ec8a82b7cfc2e7dcf6060dbdb9fed5c1abb31deb9ab4e4dabbbb0",
+    "frontend/src/V2RFlightEntry.test.ts": "b2785c3a88dcb23348ce3dab9b3a584f970352ce3617b8712d605cf70d26fdd5",
+    "frontend/src/V2RFlightEntry.ts": "b3317d927861494d1b705a4bd565ea0996addab71edc7920257bf9e652357f58",
+    "frontend/src/V2RFlightModel.test.ts": "307e251aad12abd7c929f129b01543f5e17020f0fe4fb6557a5d3173dc0f2710",
+    "frontend/src/V2RFlightModel.ts": "3901f4c040e6d13b18277c2518d5e7485fc50064ddaade23c691900694b75aef",
+    "frontend/src/V2RFlightScene.test.tsx": "fdcc5a4f575b8f9fb4ed15705a5a399e973f41ddf0f3d39bf61c591086a6cf07",
+    "frontend/src/V2RFlightScene.tsx": "30fee12ef6c6a94bea52bbdea4d5170787649f57147bb43bcbb1a3ca51623159",
+    "frontend/src/V2RFlightTerrain.test.ts": "c7c1aaed6d4072eb715b631ec1fa5021ee004ace233f08d0fa8459ced6d61089",
+    "frontend/src/V2RFlightTerrain.ts": "3c259705210f132b4c70ebf407a44a51ef071bcd3ba7f944ccba052770f525f3",
+    "frontend/src/V2RGuideAccess.tsx": "92617b0126e9e0dac8316c5618eaf88451831413d5d2ea69fe3f021f27019974",
+    "frontend/src/V2RGuideDraft.ts": "5e806f94cbe2d7137984743796016936420a1d0cd8b5a3bf18912feef36439de",
+    "frontend/src/V2RGuideIntegration.test.tsx": "05f757e0a767b5c1e18cc6cdf78049ff7a492433ae45746cec053f9484668b20",
+    "frontend/src/V2RGuideSuggestions.tsx": "d693254d6e30ab4334ce03241d5acc716dab90e15dc7dfaaf92742269d90bce0",
+    "frontend/src/V2RKnowledgeLandscape.test.ts": "2322952c260fa8c1d06400d9e114e193cdf4e8c5be2230926517946aa7b7d2d8",
+    "frontend/src/V2RKnowledgeLandscape.ts": "75febc1e6e29ae87c3e076f53a444093a7dee82f7159c1ef6601b1939212ca5d",
+    "frontend/src/V2RLibraryClient.ts": "ad6a024420bc0b0a7ec3a531ba958586e9a6e35d7760499a878b310b9170578f",
+    "frontend/src/V2RLibraryFlow.test.tsx": "d9587568623d2f2cbd5936f220fde05b88b8c4b4f428b58b6733c477a1ddd527",
+    "frontend/src/V2RLibraryPanels.tsx": "64bcca1fc49d92867cbcbc3ecc53e6e6ed39ab8868d71c3bedfc418097f33bf3",
+    "frontend/src/V2RMacroMap.test.tsx": "981ece7c82c748a7f17c10fd5e568b04dec839b41cbd13351d5e5c62e8d9a941",
+    "frontend/src/V2RMacroMap.tsx": "dfb58d0bd33cc95da71a17809d2d45989030671c8c12aed93b0524c069d40f32",
+    "frontend/src/V2RNavigationClient.test.ts": "a39c75c17462582848e71378694fe8cf42b67272514bbd33bc06cb8659ebd097",
+    "frontend/src/V2RNavigationClient.ts": "6fa50ef2bd312e2133820b2e3daf10db80b3349e705f3b9e111c5d6b779377b6",
+    "frontend/src/V2RNavigationDesk.test.tsx": "b1ba83d462109f5b5cbdfbc04825b1ee7405b39d199e60c207e2d19bceeaeb13",
+    "frontend/src/V2RNavigationDesk.tsx": "2e0e76700160fec2368fa5d4dc610ed39b721c5c3c3039fa3b8d83c0c89f1393",
+    "frontend/src/V2RNavigationLayers.test.ts": "b19b46a55ca104b60050ed9d1aa20bc52a2d815b5e1155bd1aae3bef04d9897b",
+    "frontend/src/V2RNavigationLayers.ts": "28df5854e4ec67bc2027cac174d4bf1bf1dd280d1af69f39da2ba09fcb2ee0ef",
+    "frontend/src/V2RNoteReader.test.tsx": "ee1e3ceaf8d82f058edc6ef766d30e71eebf189f2857be0dbec61041681b600a",
+    "frontend/src/V2RNoteReader.tsx": "b96e8d7e95ead694a7576f46d51ed8fcb3961ab7d422eb7217bc789bc69f5c1a",
+    "frontend/src/V2ROrbitRouteModel.test.ts": "5ef500299aebabff10460133f9b346345d1b472dcd2a53c7bf6e392f814f4efb",
+    "frontend/src/V2ROrbitRouteModel.ts": "b62cf80e99ef71659c777fc809a876bdcf49d15cf56a4a77f7f5f087b7f5d305",
+    "frontend/src/V2RReferenceLabel.ts": "5a1f4624025ae1a7b8bb6e781f5e6ee5082128073f2281a471f99fdee05a2065",
+    "frontend/src/V2RSceneModel.test.ts": "484f263462e11895d4a5bfeb03c196b34357924d3611afe5a6568af4a8811ac6",
+    "frontend/src/V2RSceneModel.ts": "a772ddcb0d8f1e8edf9d2e2856a7612bfcaaaeef6fc5ea13a0dca7fa0c4bf5cb",
+    "frontend/src/V2RSkillEditor.test.tsx": "f74fe69994d11812f64029d61855c634cc3f926c2eb0a228e91ef5c59902588f",
+    "frontend/src/V2RSkillEditor.tsx": "d2ae0b89252c21d840aa3808ec83e724b503648c8ff535e4a954fa1e8de79964",
+    "frontend/src/V2RSpaceTransfer.tsx": "fd493080f3adef13dc887801322179d4308b9999aae6cced2db13c4c7f8bbb9f",
+    "frontend/src/V2RSurfaceClient.ts": "e3a59ef0ef1606124d54259f54e9daabb1bb6ace89d74c6b1eb8c3283a98ae2c",
+    "frontend/src/V2RSurfacePanels.test.tsx": "0121178d67de0f3157c53f0b3901937e25bc9925c0ff391c7a99465c075c99ff",
+    "frontend/src/V2RSurfacePanels.tsx": "18fa989315995990885f0688e7764e75a5e112edc926058b9a970f36cdc9d1cc",
+    "frontend/src/V2RUniverseScene.tsx": "d8e94fa378a599aff3b158071fa0503a78d7e6e5b6344240e39f97fa55dbd368",
+    "frontend/src/V2RWorkbench.test.tsx": "eafbf52e7f610ac76f03b64066b3a57cbe62a8c4723c7c7b0bfea2fbbe32d229",
+    "frontend/src/V2RWorkbench.tsx": "dc4b1745cae2a3c2bcc7cb55042b4bd86b8364cdf53d20447d71456e09f99a03",
+    "frontend/src/V2RWorkbenchOverview.tsx": "045f532ae9cfc40b7c0ab60ff8506ac5d8bc0756f4906cdcdafd9140b88a9ad4",
+    "frontend/src/V2RWorkspaceFlight.tsx": "14201a4c573146791080415548070c16c4314f15309ba579a1f2cba065773ac7",
+    "frontend/src/Verification.tsx": "f29d0c7dfa6bf01655a8fe3f86524ef0940b6d45278cac04ce18af277eaabcfa",
+    "frontend/src/Weekly.tsx": "7c40774de422bd40c22c2af21a4e4a07441b8f9bf885bfd77568dab6719ce7a7",
+    "frontend/src/WorkspacePicker.tsx": "132b8c47c19247ba2d99127d3635b2112cf950dd4cde33b5855fb1716ff3fa81",
+    "frontend/src/c3-approval-flow.css": "3e8fbd6c89fa56d20d02c0e0f9d6117c679940bbcb3cd53d0acfb87ea8a4fd42",
+    "frontend/src/c3-proposal-card.css": "295473e51a411ae5a0d172ca69a918f0b9645d97de4fe9f66834f01239dfe528",
+    "frontend/src/c3-relation-access.css": "8b1f9566f7a9a4108ef45ddd486d23b30b7f42410d7e0438ed69634b33a557e1",
+    "frontend/src/c4-domain.css": "5a2eb5e576115f39f214359dde0b277fe87ed976fa6f30bb1bc1f64aed7645fb",
+    "frontend/src/chat.css": "2a00ec6f08f3cd1a148d79a43d02a80232dcd089e0d73b35389c9302d7b24eda",
+    "frontend/src/cognisphere-tokens.css": "015630de9aaf15f52e2ba8cde379dadc93d9981bdbfe7e8544442df9abf4c04f",
+    "frontend/src/controls.css": "803d7e7965e13391477983c382e52ad305b33fccf7ae4cfa0bd82c613f76300f",
+    "frontend/src/display.css": "ff19de26cb3978bb8c28bbf3b458dddcc54ba744ddb3ce968c251be177a07ee9",
+    "frontend/src/exam.css": "8f479114a1c8bc638ef7cd1b3a8ad9eaba2b75ec14a1038caba6fe9ca2631d7a",
+    "frontend/src/guideIntent.ts": "8393cffd551986bfc48ff8ba6e5fbf547147ea02887c7a6bcdf16155726b576e",
+    "frontend/src/main.tsx": "519ebbdcbf3eaa247a84d0aea97e810944cab47f5318e55745d7d156d6990961",
+    "frontend/src/planet-graph.css": "e7bf2fa2199154e5c39a050d1e9ef5a8087f0f22ed8fa18a83107570ba083483",
+    "frontend/src/planets.css": "9905f8c6f6d7db281b6dc7644fa12156d7e1e6d486e540e0733fde6b85e91015",
+    "frontend/src/saveFile.ts": "b1089267fc6e7f1c4c52fac59921b38418117c148629b279c67df13844473ff5",
+    "frontend/src/sky-shell.css": "f4f2498eade0adfc23512ccafb22a368ae3a5805c7fc739817e6ff7555320289",
+    "frontend/src/space.css": "d469097fea083da85338e9a33d6ab3e4186b9fe0d354f801ee10a76e4cf4a5ca",
+    "frontend/src/universe.css": "52d7723885d2724b1aefd031c9f7f90edf524a3d811251261f9f76a953bfb3ff",
+    "frontend/src/v2r-app.css": "ac2b4605baa1e8d3ffa2e55f05cf4a256bc69a1e2f09b959c61fd8ab779c797d",
+    "frontend/src/v2r-flight-scene.css": "724e64bad6a152038ffccfc26f0dc02efedd05a0338bda2d4aa35765ee502961",
+    "frontend/src/v2r-guide-access.css": "0356a82fc633def039dff6007f2ac525880af98254c078ed566392fdb8d6a19b",
+    "frontend/src/v2r-library.css": "035768791c5d20679de853869752f993990516162915c31ab0f83e6325fd85c4",
+    "frontend/src/v2r-macro-map.css": "979e5d181fdd4f441e5697ffe7ac4f2e3a5325da3692e9c6a67d79b0a69d993b",
+    "frontend/src/v2r-navigation-desk.css": "985468367d7db787980e05f15695184b6a3ee4b7c8b6665f6f5a6d5b92dc961b",
+    "frontend/src/v2r-note-reader.css": "eee414d1bcdcb1d6f9b5c9eecd4ba3165022f4b33a1ca46598bcf538e60cacb4",
+    "frontend/src/v2r-notes.css": "08fb4aa1c72a36c10bb8ddbc8658c06833e3bcc97030d7220e1b7aac85c179b0",
+    "frontend/src/v2r-sharing.css": "be371649bcaeedf3a83529db1679e78863217da701f0ecc42edb9785d2cac20a",
+    "frontend/src/v2r-skill-editor.css": "7d9871467b3962920ac7628282d023c028c2f56e26d9cb757703ff10c7536809",
+    "frontend/src/v2r-surface-panels.css": "1c2644822b1952576088bc22c04b0e81150cdf331ca03c6095af54c3f20ebc3f",
+    "frontend/src/v2r-universe-scene.css": "d909e7aba1554ac1f7f20bf8d0b37d6805f89743bcd0c3407ad4867b03bc734a",
+    "frontend/src/v2r-workbench.css": "72c1360950cf8f126e892a3ad1172d3063da47b61db2bd64fb29115d9d8de7f8",
+    "notes.py": "c89a9269f432271ab0f07881a47e77be729c584709378f7700d659ecf87d980b",
+    "server.py": "e713c6cf47d1c1ecf2058baa1a16cb55a9689ac89619b9b006769d348dfe726d",
+    "workspace_picker.py": "abdb04f6381985517db20858eba59935726d14480a3bd93a84ae9af07ed31e0e",
+    "ai.py": "e56b5de3fb2421567f3a85de593f9ea14cb9e5952b8ab91685dc593263d88931",
+    "ai_e2e.py": "34cb7ac873738e0cec15fcaf93e59814ffc09f9bd116f4885873047d4a4efaa9",
+    "analogy_e2e.py": "c5451f4978b1c1f0b0997811a7e1477335b9834baad162d050f94e3fe925bf7a",
+    "approval_test.py": "d50f0c9d6f78ec8f95d2d13153a0bfc8578004ab8f716c6067cb294f2ee5a54b",
+    "backup_browser.py": "48503ac6cbbd8dc9b4cf63b150bc7e2f398bcf7cfd046582c3994218cd69250b",
+    "backup_e2e.py": "436ae9bc371580b758423f72b4ece3bfe8fab63725d452e9ec0cdbee5098261c",
+    "budget.py": "694f58329d4829e4766df1543c90991fa8ee9b9e1a9f55475d65489774d54828",
+    "c3_changes.py": "42aa59afc8b9026d8316deb3992a83671d2b9c743eb805b5eced4335bbf62475",
+    "c4_domain.py": "568177ce395a60237022d7ae2a909cf302a61fccab667e7edebf8d806f9e1306",
+    "chronicle.py": "8344b1ffc6e62400922e784d72b661cd8cf675cdd4d88ca82971081666ef762c",
+    "chronicle_e2e.py": "be0aa94951890c9e7311ec00ae1bc881b0fa643b206dbc6124c111bf6adc23cf",
+    "contributions.py": "54edcc67e4fd549692c69410bb80da13693f1373fc18386d1b036d97eb3be491",
+    "contributions_e2e.py": "f48fd561292ddb8d6772e614c64354a037e420e70004ca06b1dcb6b4cb0d1194",
+    "coordination_e2e.py": "e4b6715588a23442d6b66e0671e5b366619fc348a8bdea66ca1b343de5b3197f",
+    "credit_e2e.py": "30d5150d1117f5a65a3143d5b82238e80c5b86f0aaf57fc7c1f4b42a34b5d680",
+    "echoes.py": "8999d90866aadb31bec1b98fb206c9dbb8a9f79fab184eed01fe2770af27964b",
+    "exam_e2e.py": "69aac4e8c2bb92b48d11b05f8d8b6ad503d4fe13d054a0406eb0eafca4121715",
+    "external_e2e.py": "19fbc17551dd6907b3e537cc5216778b2a10f9848088d21eed6b6330375a865a",
+    "frontend/public/planet-atlas/arid-sandstone.svg": "3c1bf6c43ecc2cc559f1047ef18fb4e132a3da26a924f3318167b71e22bdeb46",
+    "frontend/public/planet-atlas/polar-ice.svg": "50fe82747aa691a6801511655a032c26e58f0c2d7f8172f996c407ddc17cb31c",
+    "frontend/public/planet-atlas/rocky-highland.svg": "67d76690d96f84fbf656e137ed0b6ec304429b048c78438e9f46cd737413932a",
+    "frontend/public/planet-atlas/temperate-coast.svg": "52be1ca3011b3816d4edb8ac2ff6ebdf5b76b054597967053d5dfca8f7774f29",
+    "frontend/public/planet-atlas/volcanic-geothermal.svg": "f85e9053066561ed4fca285f2b6f63af35e74579930cc7cfdb14d83329baaf79",
+    "frontend/public/planet-atlas/wetland-archipelago.svg": "e9fb88288658a4a34abbbbf4087bb96f89ffbbc23aab934a8e0ed79992695224",
+    "galaxy_e2e.py": "1ad591590e5d4fbb55a430ff4305e25b508194672499235c2c63a336f1d50b81",
+    "goals_e2e.py": "42dbe767e7a7ed6c5e19e06dbf0cac016b9121a3d950d0b9977087d977814d59",
+    "guide_api.py": "a96e3b9cf4aa90c055a49209424f4f4b306c22b6eb9a363398c299408c5a253f",
+    "guide_scopes.py": "193e75fdb381a68b3c3ae7c6da0706ee2be683e3e2538252360bdc1acb28b3de",
+    "guide_skills.py": "055da60149a348932a2fdbfe00b03d98036cdb79a4f40a81607cee57899fa53e",
+    "history_e2e.py": "3d3233fb1d10c463b02682b9b3868fa3935e8196b7a89ca3a19d7a2e39db2437",
+    "library_api.py": "965c5e5d58b8e1cf72876b87bdbacf655adf6375e5e8166b6ed3c7bdd17f40a0",
+    "links_e2e.py": "31052993b63f59b61399ba0e24e1adfd698f3d922daba4907aafc8b408fc5f6a",
+    "maintenance.py": "1a4f1db2ece4bd10dd3cdc1f4533b9af99268913a66ab1648710d454cc3aa772",
+    "maintenance_e2e.py": "c62122d982bdd30c3dbc9ca911f06e6ca40188360752fa139d5b36209a737ee5",
+    "migration_e2e.py": "d9383c11627d11959e5f4f93417bb2210d3b2111a3077f46d7d5f77fefaece58",
+    "navigation_e2e.py": "36fdf4faaaa860ab483ac120dcfb53224f40fa0028cbc89fbb198729bb08b830",
+    "neighborhood_test.py": "b888f747face085225e1230f191a80719ae87171f280e4281d207acdf68c98d1",
+    "notes_e2e.py": "b27fc9bd18ff73a63165def23484de12eb295fecfa454441fdf22d99e47e144a",
+    "papers.py": "0a67d464b4559437b0dff301c940177e87e5c28add719fcecd02d9ecb3826157",
+    "personalization_e2e.py": "f1d16cbca4742959f87a33050463ffec5227f24c4d8dd8b51c8211afdf02d416",
+    "picker_browser.py": "7574e537a86f45426d81ce6bf85ea5c869adca1144359f4618f37b5483d63093",
+    "planet_environment.py": "d4f98a81eff11b325918d0ddfe0ff808dd1551b92a869bc059f595f548cfaea9",
+    "planner_e2e.py": "93dfd8105076ffe015489b8ca9affd8716392fcf343e54dd9c84f349fd5128d7",
+    "portable.py": "056a9ddff8e2b18cc4d93a967ebd0344e014f3633372922cca991f41005bcc7d",
+    "privacy_e2e.py": "07449aaec0e4b815a56d78aa8de0e2a7dd25b4138ee3434d98df82a308f02c25",
+    "profile_e2e.py": "ba142168dcfb3d18d0f5cbfe27855b8025492844b9429999ee524219d12710fb",
+    "provider_settings.py": "e5511dfe535a7f51ed062a5bb71b7c3d97d9aaaa3fa1bad8a8c19289be4e6d7a",
+    "public_sharing.py": "ae22adf26331afb94f0417bf11220f8f88625e585e0f77b2fc55e67a3355ef17",
+    "qa/c3_browser.py": "abaa9c3d51cd1c12bdf0966ccf796829efa5563ac872e1b10f3144cc8c6d7448",
+    "qa/c4_browser.py": "d9b8c9b75e2b2aa45595d811fd266fa5de1657ee50169d1eec073fdb93f6f048",
+    "recovery_e2e.py": "312da202d219dd9fad937e9c7cf66d9bcf62b55c920dec80b354b5c022e1ce37",
+    "release_e2e.py": "def29103b2c89df3a42998e9c2a3e6c093397dc7d0c2b9c14f978ac30c98ef0e",
+    "resources_e2e.py": "917ca40a71ab43556d06e468902a0834bf7f590891303e77e83836afbf4dc25e",
+    "retrieval.py": "e220ea27f7f38c42dc1c6a8c40c75f456256280c3c3dd06cfa1645ff0af947a2",
+    "retrieval_test.py": "77537cd3b850acc614034cd9122023277805fb09a3a9188febaf5f72eee4bc29",
+    "search_e2e.py": "eae477218029a29c7bad5623bab4cfb511c70704947d29d2ce93e4012c6df0cd",
+    "sharing_e2e.py": "48731825d896e9cc3ea8a6e5321dd7de34cbff47f0124ab5c05b942fdee91a0f",
+    "sharing_test.py": "ad50b089e927d71fadacba37bb3582edb239ff29281673406b33f9fc3f618dc9",
+    "structure_e2e.py": "d3f38d53af7baffe1fe22d1f4242228e1254471b4fdbaf990b53c1249d6a97ea",
+    "surface_layout.py": "a5709ecb5b41f921e880760b34a168e424217bee33e20c342d1ef13ea4aa5c5f",
+    "tasks_e2e.py": "599ccd4a35393f037f8f3892d992f15da370d65db6dfa61135a8ad2e35295e63",
+    "test_chronicle.py": "b0e1295bb6d67112cd5de907b9b5f66c9f9a24842211ea20fb5506eef3c45e53",
+    "v2_test.py": "6d94a425a7cf1e8b70072d123a1288a50d87d26bb0c5e7c7294f40e950ade761",
+    "verification.py": "9088a8b0aa7a09f7819c081562872b087414c2f20381a7b50ed84ce605788260",
+    "verify_e2e.py": "50221bda4d1f9b0b9239b7288c5d6fdf0a155158eb82e014252ac431867eeec1",
+    "weekly.py": "bc3c7b294b105caa07c4ceddb902594b8be9b4deef492efebe90e2449acf4a45",
+    "workspace_e2e.py": "0382edaa111b620a13e869d1665b4fd8a621ad13c26850727f359e8e25018577",
+    "docs/v2r/evidence/A10/universe/universe.mjs": "4509115e0fd87cfd2f2672105b46382720e57399338fd54de2a14d8580fb1fa3",
+    "docs/v2r/evidence/A2/visual/visual.mjs": "05aad37c08dfda1546b1b809c52c994a71348bc22a47c506d7f1cac24ac4dd7e",
+    "docs/v2r/evidence/A7/celestial/management-star.glb": "7deb424c5664a6aeb0e885c075c890ba8e9a3ab03ffbc1c2982bd6ee943fef41",
+    "docs/v2r/evidence/A7/celestial/ml-planet.glb": "1a4498db77a2ae7d95f516ad95f565ed12181d0eb5bfb9061e05a5d25012f701"
+  },
+  "source_head": "b91ea31327fe16b8fd8c747e2946f030c656b3d6",
+  "production_source_uncommitted": true,
+  "dist_sha256": {
+    "assets/Backup-VttURghE.js": "d1cc287729a6f291ed4f61946f75acbae05bf76cefa6e8b0677a47532de048f1",
+    "assets/C3ApprovalFlow--OhSLC8C.js": "c042988ed4481febdb975d8cb4affa0d821e199f97b173a4953ca0c4b568d54a",
+    "assets/C3ApprovalFlow-DQlik26c.css": "2dc84212a43003927b5c4486079701d13887f9d02078e313e09aeb4d3e0d9c53",
+    "assets/C3EvidenceReader-NxK69z0G.js": "07f4f4fa84109f385fa708c91e59cf4b316e46d738ee15d761cdb517e3091677",
+    "assets/C3RelationPolicy-Dejgyn5H.js": "6ec04c3c9923a370bd2f94f6dd2c38729900f81ac182aca1a9753bfea31d62b7",
+    "assets/C3RelationPolicy-DyN-BeRG.css": "8b782e53d705b205b2df286186c69738912be9bee6f2ffd7aaa16fc59548fdc1",
+    "assets/C4DomainFlow-CgQrFTPx.js": "09b3e8e9e69bed1d02593f6b07a6ce3d817282624b54cc3d956e50bfeb76d87e",
+    "assets/C4PlanReview-D6MqQ8Ax.js": "30e6cfe80b7869e808e1ed33262fc9ce5a693e12632ed65d91e93705404f5ba7",
+    "assets/Chat-B6kcTEVm.css": "d5076dd6c7e4bc1c9d7cc92331b68104355a9c212a8e88b4c2d9f660df45e319",
+    "assets/Chat-DqkgmdG9.js": "8b24ec21c1268bfa3dc9a9db5ce8998e946c0455af6238b1fd20c8d5ba5b8694",
+    "assets/Controls-C7jpR7T9.js": "7cd8bb4c628604baa5dcc3690c53aa9e458df890a816d9c9adce4cec2ed2db45",
+    "assets/Controls-DNF7UTLe.css": "0a86c3e301baf28be6053b37a3c31e1cff7d7f855de91029a17543f5f52cdc0d",
+    "assets/Echoes-BbLNZK9F.js": "616de557b5608a491596bbd88f7949dcb7390d8cb91249ba575f415181e16973",
+    "assets/GuideClient-UO_xtuS6.js": "c5e1b91eef0b98c53e66c210a6bdc7e83d63e511b4f9dee7840209509e7a7206",
+    "assets/index-BeQ6cK6L.css": "7be802badc6ebf2d98a9e3802b8cc78c8a07fe92a102dd443b67f0171cce3fb7",
+    "assets/index-C0Yi4i4w.js": "e1cba22487f45dde7fb9ae36593c9a24210b84d663cb960dcdc30c81aa2832b9",
+    "assets/LegacyApp-BqRBfFpJ.css": "54fdc00ebab6e3c79d28660a3f09440627e6fddedb0634550e561b406e563734",
+    "assets/LegacyApp-j6h9JyEt.js": "47877141c97d6d00f3269e351f12ba1c5e159ff4a57d36e91cff2abfb876381e",
+    "assets/management-star-CFAUgXcr.glb": "7deb424c5664a6aeb0e885c075c890ba8e9a3ab03ffbc1c2982bd6ee943fef41",
+    "assets/ml-planet-BJ7gwVyW.glb": "1a4498db77a2ae7d95f516ad95f565ed12181d0eb5bfb9061e05a5d25012f701",
+    "assets/Notes-dSmRgChA.css": "ce203b627cb71d1865a869478072b6d3333fbbffa43872ce592b54f2dab5cc81",
+    "assets/Notes-ZqsPlsuM.js": "a67d1e04a264ae7e7c9d56c532d5f4ddc4a81c8594aa6131bca07731699d56fe",
+    "assets/PlanetGraph-Bfc9W47u.js": "ed467114c2f9d2f93c4f28617003e659a86f38945467634b3cfa3a8a13214e43",
+    "assets/PlanetGraph-C6EWSEbu.css": "2788f64bc330707987c26e5cd9129a6a80e059c40742439ab1ae4885edce0314",
+    "assets/PlanetScene-GrPPNh6F.js": "af05c7604f8a8a5cc8b89df8b796f106a2aa466b64945341b78953a3ea972105",
+    "assets/Planner-ds48C7-8.js": "6b9fe38122d1f93f4591af9eabea172d5a9622766dabca46fa135e493da75544",
+    "assets/saveFile-BBqUFpwg.js": "13f2e8c6454cadd52045531bef3e86680e54df036b27283551c67339618ef18e",
+    "assets/Sharing-CgnxMOjE.js": "8cd1e9df64b66a7529b98594cc471e62329abc890d2910a7aef15c71fb610eac",
+    "assets/Sharing-PSRYDb7Z.css": "5a1905fe1183a380dfdf03a65363312fd341415448ef0aeb5037b4717b7effa5",
+    "assets/three.module-BH0qDpdL.js": "69353665d4b2a0e6abf39f6426201c42701cb28089aa7663888ac53bca4c27ca",
+    "assets/tidal-walk-far-DeD4njG_.glb": "18d341180161f949afe666146475571d573cd3329e1aef2492ff58bab7959665",
+    "assets/V2RFlightScene-Bh5ABf9T.js": "7e434a690bba4d4b4688bedf64496376eb94a996efeeafd4cd2b8fbed492117d",
+    "assets/V2RFlightScene-DX4KNXR7.css": "7e5fde84e9ae07296827ce388fa94ef70e6db8677f3e5ab05b54ed826b21d31e",
+    "assets/V2RGuideSuggestions-DsDSPscW.js": "e00e0e60d420d73cb006dbc1ad3032d70a006b55ca498eeef2ff9a6062e40edf",
+    "assets/V2RUniverseScene-DGMo7kO7.css": "1e23398937f8312dc7b69f39ad1192a5f66b07c03f3c119122dadb5e2f2f07ae",
+    "assets/V2RUniverseScene-DGy95BT8.js": "f3c6a85903f5207f086e4b93ba93748358bad766f80e03fa206b9586e880c561",
+    "index.html": "c651e2b63b8700d842fe7e967496e0fec5aa57e8471899ce88580eae508c0c61",
+    "planet-atlas/arid-sandstone.svg": "3c1bf6c43ecc2cc559f1047ef18fb4e132a3da26a924f3318167b71e22bdeb46",
+    "planet-atlas/polar-ice.svg": "50fe82747aa691a6801511655a032c26e58f0c2d7f8172f996c407ddc17cb31c",
+    "planet-atlas/rocky-highland.svg": "67d76690d96f84fbf656e137ed0b6ec304429b048c78438e9f46cd737413932a",
+    "planet-atlas/temperate-coast.svg": "52be1ca3011b3816d4edb8ac2ff6ebdf5b76b054597967053d5dfca8f7774f29",
+    "planet-atlas/volcanic-geothermal.svg": "f85e9053066561ed4fca285f2b6f63af35e74579930cc7cfdb14d83329baaf79",
+    "planet-atlas/wetland-archipelago.svg": "e9fb88288658a4a34abbbbf4087bb96f89ffbbc23aab934a8e0ed79992695224"
+  },
+  "system": "Windows-10-10.0.26100-SP0",
+  "python": "3.10.5",
+  "fixture": "Temporary managed volume; locally synthetic contents (not Docker or real user data).",
+  "boundary": "C4 synthetic actual production HTTP/Chrome; only controlled loopback models. C3 regression separately isolated. C4 design family choice/old art initial integration does not prove D1 complete ground or G2/#124/final release.",
+  "network_policy": "Browser route allowlist plus backend Python audit hook; only production loopback.",
+  "nvidia_samples": [
+    {
+      "elapsed_ms": 55.6,
+      "devices": [
+        [
+          46,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "elapsed_ms": 1176.46,
+      "devices": [
+        [
+          46,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "elapsed_ms": 2251.86,
+      "devices": [
+        [
+          46,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "elapsed_ms": 3795.02,
+      "devices": [
+        [
+          46,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "elapsed_ms": 4897.88,
+      "devices": [
+        [
+          47,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "elapsed_ms": 5960.96,
+      "devices": [
+        [
+          47,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "elapsed_ms": 7018.75,
+      "devices": [
+        [
+          47,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "elapsed_ms": 8078.14,
+      "devices": [
+        [
+          47,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "elapsed_ms": 9133.48,
+      "devices": [
+        [
+          47,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "elapsed_ms": 10208.2,
+      "devices": [
+        [
+          47,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "elapsed_ms": 11750.52,
+      "devices": [
+        [
+          48,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "elapsed_ms": 13311.43,
+      "devices": [
+        [
+          48,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "elapsed_ms": 14366.74,
+      "devices": [
+        [
+          48,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "elapsed_ms": 15468.29,
+      "devices": [
+        [
+          48,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "elapsed_ms": 16997.6,
+      "devices": [
+        [
+          48,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "elapsed_ms": 18060.61,
+      "devices": [
+        [
+          48,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "elapsed_ms": 19119.21,
+      "devices": [
+        [
+          48,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "elapsed_ms": 20180.29,
+      "devices": [
+        [
+          48,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "elapsed_ms": 21780.21,
+      "devices": [
+        [
+          48,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "elapsed_ms": 22941.66,
+      "devices": [
+        [
+          48,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "elapsed_ms": 24007.66,
+      "devices": [
+        [
+          48,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "elapsed_ms": 25069.75,
+      "devices": [
+        [
+          48,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "elapsed_ms": 26144.43,
+      "devices": [
+        [
+          48,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "elapsed_ms": 27217.3,
+      "devices": [
+        [
+          48,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "elapsed_ms": 28294.99,
+      "devices": [
+        [
+          48,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "elapsed_ms": 29361.76,
+      "devices": [
+        [
+          48,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "elapsed_ms": 30427.94,
+      "devices": [
+        [
+          49,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "elapsed_ms": 31503.73,
+      "devices": [
+        [
+          49,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "elapsed_ms": 32577.08,
+      "devices": [
+        [
+          49,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "elapsed_ms": 33713.22,
+      "devices": [
+        [
+          49,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "elapsed_ms": 35450.56,
+      "devices": [
+        [
+          50,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "elapsed_ms": 36523.02,
+      "devices": [
+        [
+          50,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "elapsed_ms": 37581.28,
+      "devices": [
+        [
+          50,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "elapsed_ms": 38643.41,
+      "devices": [
+        [
+          50,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "elapsed_ms": 39728.81,
+      "devices": [
+        [
+          50,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "elapsed_ms": 41169.92,
+      "devices": [
+        [
+          50,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "elapsed_ms": 42293.22,
+      "devices": [
+        [
+          51,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "elapsed_ms": 43365.32,
+      "devices": [
+        [
+          51,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "elapsed_ms": 44426.35,
+      "devices": [
+        [
+          51,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "elapsed_ms": 45485.7,
+      "devices": [
+        [
+          51,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "elapsed_ms": 46542.48,
+      "devices": [
+        [
+          51,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "elapsed_ms": 47602.83,
+      "devices": [
+        [
+          50,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "elapsed_ms": 48657.14,
+      "devices": [
+        [
+          50,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "elapsed_ms": 49809.02,
+      "devices": [
+        [
+          50,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "elapsed_ms": 51362.41,
+      "devices": [
+        [
+          50,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "elapsed_ms": 52431.82,
+      "devices": [
+        [
+          50,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "elapsed_ms": 53994.09,
+      "devices": [
+        [
+          51,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "elapsed_ms": 55079.59,
+      "devices": [
+        [
+          51,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "elapsed_ms": 56162.59,
+      "devices": [
+        [
+          51,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "elapsed_ms": 57217.53,
+      "devices": [
+        [
+          51,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "elapsed_ms": 58782.14,
+      "devices": [
+        [
+          51,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "elapsed_ms": 59861.44,
+      "devices": [
+        [
+          51,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "elapsed_ms": 61007.9,
+      "devices": [
+        [
+          51,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "elapsed_ms": 62491.6,
+      "devices": [
+        [
+          51,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "elapsed_ms": 63560.75,
+      "devices": [
+        [
+          51,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "elapsed_ms": 64641.56,
+      "devices": [
+        [
+          51,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "elapsed_ms": 65696.89,
+      "devices": [
+        [
+          51,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "elapsed_ms": 66752.88,
+      "devices": [
+        [
+          51,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "elapsed_ms": 67823.82,
+      "devices": [
+        [
+          51,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "elapsed_ms": 68895.12,
+      "devices": [
+        [
+          51,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "elapsed_ms": 69967.23,
+      "devices": [
+        [
+          51,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "elapsed_ms": 71022.34,
+      "devices": [
+        [
+          51,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "elapsed_ms": 72081.24,
+      "devices": [
+        [
+          51,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "elapsed_ms": 73152.74,
+      "devices": [
+        [
+          51,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "elapsed_ms": 74559.62,
+      "devices": [
+        [
+          51,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "elapsed_ms": 75710.46,
+      "devices": [
+        [
+          51,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "elapsed_ms": 76770.56,
+      "devices": [
+        [
+          51,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "elapsed_ms": 77829.45,
+      "devices": [
+        [
+          51,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "elapsed_ms": 78889.8,
+      "devices": [
+        [
+          51,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "elapsed_ms": 79959.61,
+      "devices": [
+        [
+          51,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "elapsed_ms": 81032.33,
+      "devices": [
+        [
+          51,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "elapsed_ms": 82464.18,
+      "devices": [
+        [
+          51,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "elapsed_ms": 83522.8,
+      "devices": [
+        [
+          51,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "elapsed_ms": 84581.79,
+      "devices": [
+        [
+          51,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "elapsed_ms": 86092.31,
+      "devices": [
+        [
+          51,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "elapsed_ms": 88165.21,
+      "devices": [
+        [
+          52,
+          0,
+          0
+        ]
+      ]
+    }
+  ],
+  "runtime": {
+    "browser": "159.0.8154.113",
+    "viewports": [
+      {
+        "width": 1366,
+        "height": 768
+      },
+      {
+        "width": 390,
+        "height": 844
+      }
+    ],
+    "gl_renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A78B) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.101.6651)"
+  },
+  "nvidia_peak_c": 52,
+  "sameCandidateByteHashesVerified": true,
+  "loopback_provider_protocol_calls": [
+    {
+      "endpointAlias": "alpha",
+      "path": "/v1/chat/completions",
+      "model": "c2-synthetic-alpha",
+      "mode": "normal",
+      "messageRoles": [
+        "user"
+      ],
+      "messageCount": 1,
+      "toolNames": [
+        "cognisphere_connection_probe"
+      ],
+      "payloadSha256": "544ed80297b041216e3bd329c284b2bf5cc39d391e103dbe5aad19be4e48a206",
+      "presentMarkers": [],
+      "credentialInPayload": false,
+      "credentialInHeader": false,
+      "toolReceiptIds": [],
+      "neutralConnection": false
+    },
+    {
+      "endpointAlias": "alpha",
+      "path": "/v1/chat/completions",
+      "model": "c2-synthetic-alpha",
+      "mode": "skill-native",
+      "messageRoles": [
+        "user"
+      ],
+      "messageCount": 1,
+      "toolNames": [],
+      "payloadSha256": "7b87c9b28122330e084a8b7bf5f3ae5c2c20ca585bd3b35254b2a12d3d3d7716",
+      "presentMarkers": [],
+      "credentialInPayload": false,
+      "credentialInHeader": false,
+      "toolReceiptIds": [],
+      "neutralConnection": false
+    },
+    {
+      "endpointAlias": "alpha",
+      "path": "/v1/chat/completions",
+      "model": "c2-synthetic-alpha",
+      "mode": "skill-native",
+      "messageRoles": [
+        "user"
+      ],
+      "messageCount": 1,
+      "toolNames": [],
+      "payloadSha256": "54748097703488e575f90211a26c2ae457e19676469fb472ff38205b8f076c80",
+      "presentMarkers": [],
+      "credentialInPayload": false,
+      "credentialInHeader": false,
+      "toolReceiptIds": [],
+      "neutralConnection": false
+    },
+    {
+      "endpointAlias": "alpha",
+      "path": "/v1/chat/completions",
+      "model": "c2-synthetic-alpha",
+      "mode": "skill-native",
+      "messageRoles": [
+        "user"
+      ],
+      "messageCount": 1,
+      "toolNames": [],
+      "payloadSha256": "39d2e72561d860e10363fd47e3a3cde7052a8d1f50aae56aa6b564b972e60039",
+      "presentMarkers": [],
+      "credentialInPayload": false,
+      "credentialInHeader": false,
+      "toolReceiptIds": [],
+      "neutralConnection": false
+    },
+    {
+      "endpointAlias": "alpha",
+      "path": "/v1/chat/completions",
+      "model": "c2-synthetic-alpha",
+      "mode": "skill-native",
+      "messageRoles": [
+        "system",
+        "user"
+      ],
+      "messageCount": 2,
+      "toolNames": [
+        "propose_domain"
+      ],
+      "payloadSha256": "f53a6d16cdf3fc89709b991c9653e29a8a8ba69b2b7414072a758c88b1aaadb8",
+      "presentMarkers": [],
+      "credentialInPayload": false,
+      "credentialInHeader": false,
+      "toolReceiptIds": [],
+      "neutralConnection": false,
+      "C4NativeToolShape": true
+    },
+    {
+      "endpointAlias": "alpha",
+      "path": "/v1/chat/completions",
+      "model": "c2-synthetic-alpha",
+      "mode": "skill-native",
+      "messageRoles": [
+        "system",
+        "user",
+        "assistant",
+        "tool"
+      ],
+      "messageCount": 4,
+      "toolNames": [],
+      "payloadSha256": "01f3e8e9de7c44c217de25e95db1efdacd396b0295bc770498623eb54b1fe434",
+      "presentMarkers": [],
+      "credentialInPayload": false,
+      "credentialInHeader": false,
+      "toolReceiptIds": [
+        "c4-native-a6764ef4a6d84ea4931a273439a70438"
+      ],
+      "neutralConnection": false,
+      "matchedC4NativeReceipt": true
+    },
+    {
+      "endpointAlias": "alpha",
+      "path": "/v1/chat/completions",
+      "model": "c2-synthetic-alpha",
+      "mode": "skill-native",
+      "messageRoles": [
+        "system",
+        "user"
+      ],
+      "messageCount": 2,
+      "toolNames": [
+        "propose_domain"
+      ],
+      "payloadSha256": "6ded84924d3059c037b8c532f367a16bf350fddd90cbd4addc1faeb8c10ecb3a",
+      "presentMarkers": [],
+      "credentialInPayload": false,
+      "credentialInHeader": false,
+      "toolReceiptIds": [],
+      "neutralConnection": false,
+      "C4NativeToolShape": true
+    },
+    {
+      "endpointAlias": "alpha",
+      "path": "/v1/chat/completions",
+      "model": "c2-synthetic-alpha",
+      "mode": "skill-native",
+      "messageRoles": [
+        "system",
+        "user",
+        "assistant",
+        "tool"
+      ],
+      "messageCount": 4,
+      "toolNames": [],
+      "payloadSha256": "7d00d4acb9ac100a6c9d259da3a3b54edf09072e8eda5398928314dd4299f84e",
+      "presentMarkers": [],
+      "credentialInPayload": false,
+      "credentialInHeader": false,
+      "toolReceiptIds": [
+        "c4-native-6907f6e563e04215b981d85ce783753a"
+      ],
+      "neutralConnection": false,
+      "matchedC4NativeReceipt": true
+    },
+    {
+      "endpointAlias": "alpha",
+      "path": "/v1/chat/completions",
+      "model": "c2-synthetic-alpha",
+      "mode": "skill-native",
+      "messageRoles": [
+        "system",
+        "user"
+      ],
+      "messageCount": 2,
+      "toolNames": [
+        "propose_domain"
+      ],
+      "payloadSha256": "6ded84924d3059c037b8c532f367a16bf350fddd90cbd4addc1faeb8c10ecb3a",
+      "presentMarkers": [],
+      "credentialInPayload": false,
+      "credentialInHeader": false,
+      "toolReceiptIds": [],
+      "neutralConnection": false,
+      "C4NativeToolShape": true
+    },
+    {
+      "endpointAlias": "alpha",
+      "path": "/v1/chat/completions",
+      "model": "c2-synthetic-alpha",
+      "mode": "skill-native",
+      "messageRoles": [
+        "system",
+        "user",
+        "assistant",
+        "tool"
+      ],
+      "messageCount": 4,
+      "toolNames": [],
+      "payloadSha256": "77f69471a5efc620c02f040cc64528cd5c92c332ea16505e398501636bb1a1c2",
+      "presentMarkers": [],
+      "credentialInPayload": false,
+      "credentialInHeader": false,
+      "toolReceiptIds": [
+        "c4-native-595b70dcecb144509c4236ee71ed1da0"
+      ],
+      "neutralConnection": false,
+      "matchedC4NativeReceipt": true
+    },
+    {
+      "endpointAlias": "alpha",
+      "path": "/v1/chat/completions",
+      "model": "c2-synthetic-alpha",
+      "mode": "skill-native",
+      "messageRoles": [
+        "system",
+        "user"
+      ],
+      "messageCount": 2,
+      "toolNames": [
+        "propose_domain"
+      ],
+      "payloadSha256": "6ded84924d3059c037b8c532f367a16bf350fddd90cbd4addc1faeb8c10ecb3a",
+      "presentMarkers": [],
+      "credentialInPayload": false,
+      "credentialInHeader": false,
+      "toolReceiptIds": [],
+      "neutralConnection": false,
+      "C4NativeToolShape": true
+    },
+    {
+      "endpointAlias": "alpha",
+      "path": "/v1/chat/completions",
+      "model": "c2-synthetic-alpha",
+      "mode": "skill-native",
+      "messageRoles": [
+        "system",
+        "user",
+        "assistant",
+        "tool"
+      ],
+      "messageCount": 4,
+      "toolNames": [],
+      "payloadSha256": "468af097b1456b6262369b0517af90ac21839a4d601c606b93528baa3ddf7da5",
+      "presentMarkers": [],
+      "credentialInPayload": false,
+      "credentialInHeader": false,
+      "toolReceiptIds": [
+        "c4-native-a1bdeb0f51014329958120d67a8a3c17"
+      ],
+      "neutralConnection": false,
+      "matchedC4NativeReceipt": true
+    },
+    {
+      "endpointAlias": "alpha",
+      "path": "/v1/chat/completions",
+      "model": "c2-synthetic-alpha",
+      "mode": "skill-native",
+      "messageRoles": [
+        "system",
+        "user"
+      ],
+      "messageCount": 2,
+      "toolNames": [
+        "propose_domain"
+      ],
+      "payloadSha256": "6ded84924d3059c037b8c532f367a16bf350fddd90cbd4addc1faeb8c10ecb3a",
+      "presentMarkers": [],
+      "credentialInPayload": false,
+      "credentialInHeader": false,
+      "toolReceiptIds": [],
+      "neutralConnection": false,
+      "C4NativeToolShape": true
+    },
+    {
+      "endpointAlias": "alpha",
+      "path": "/v1/chat/completions",
+      "model": "c2-synthetic-alpha",
+      "mode": "skill-native",
+      "messageRoles": [
+        "system",
+        "user",
+        "assistant",
+        "tool"
+      ],
+      "messageCount": 4,
+      "toolNames": [],
+      "payloadSha256": "c9bfbf2d2e8ff1be7012f50fa2f6722769ca3d5cb53ca3ac8db34524a41959c0",
+      "presentMarkers": [],
+      "credentialInPayload": false,
+      "credentialInHeader": false,
+      "toolReceiptIds": [
+        "c4-native-70272cf7ea3e4681a9ea5d2b33414313"
+      ],
+      "neutralConnection": false,
+      "matchedC4NativeReceipt": true
+    },
+    {
+      "endpointAlias": "alpha",
+      "path": "/v1/chat/completions",
+      "model": "c2-synthetic-alpha",
+      "mode": "skill-native",
+      "messageRoles": [
+        "system",
+        "user"
+      ],
+      "messageCount": 2,
+      "toolNames": [
+        "propose_domain"
+      ],
+      "payloadSha256": "6ded84924d3059c037b8c532f367a16bf350fddd90cbd4addc1faeb8c10ecb3a",
+      "presentMarkers": [],
+      "credentialInPayload": false,
+      "credentialInHeader": false,
+      "toolReceiptIds": [],
+      "neutralConnection": false,
+      "C4NativeToolShape": true
+    },
+    {
+      "endpointAlias": "alpha",
+      "path": "/v1/chat/completions",
+      "model": "c2-synthetic-alpha",
+      "mode": "skill-native",
+      "messageRoles": [
+        "system",
+        "user",
+        "assistant",
+        "tool"
+      ],
+      "messageCount": 4,
+      "toolNames": [],
+      "payloadSha256": "dbd3a45c423d7ec610ca52fcda8c08fcfe9ab1739cf883d6c70be30a6c2e7cd2",
+      "presentMarkers": [],
+      "credentialInPayload": false,
+      "credentialInHeader": false,
+      "toolReceiptIds": [
+        "c4-native-9a8d0b4edcf147b6b4031a6aa3d6419b"
+      ],
+      "neutralConnection": false,
+      "matchedC4NativeReceipt": true
+    },
+    {
+      "endpointAlias": "alpha",
+      "path": "/v1/chat/completions",
+      "model": "c2-synthetic-alpha",
+      "mode": "skill-native",
+      "messageRoles": [
+        "system",
+        "user"
+      ],
+      "messageCount": 2,
+      "toolNames": [
+        "propose_domain"
+      ],
+      "payloadSha256": "6ded84924d3059c037b8c532f367a16bf350fddd90cbd4addc1faeb8c10ecb3a",
+      "presentMarkers": [],
+      "credentialInPayload": false,
+      "credentialInHeader": false,
+      "toolReceiptIds": [],
+      "neutralConnection": false,
+      "C4NativeToolShape": true
+    },
+    {
+      "endpointAlias": "alpha",
+      "path": "/v1/chat/completions",
+      "model": "c2-synthetic-alpha",
+      "mode": "skill-native",
+      "messageRoles": [
+        "system",
+        "user",
+        "assistant",
+        "tool"
+      ],
+      "messageCount": 4,
+      "toolNames": [],
+      "payloadSha256": "4cd9b4babe96ba26ed9c0670a640fe865a2b624c1b60fef91e49687f50c3ce37",
+      "presentMarkers": [],
+      "credentialInPayload": false,
+      "credentialInHeader": false,
+      "toolReceiptIds": [
+        "c4-native-d2019cc5c15b4916bba6c096ab779a82"
+      ],
+      "neutralConnection": false,
+      "matchedC4NativeReceipt": true
+    },
+    {
+      "endpointAlias": "alpha",
+      "path": "/v1/chat/completions",
+      "model": "c2-synthetic-alpha",
+      "mode": "normal",
+      "messageRoles": [
+        "user"
+      ],
+      "messageCount": 1,
+      "toolNames": [],
+      "payloadSha256": "67b735c3c87515e12085bbf17f2276047029f5458a6b9e734b36284fb5ade365",
+      "presentMarkers": [],
+      "credentialInPayload": false,
+      "credentialInHeader": false,
+      "toolReceiptIds": [],
+      "neutralConnection": false
+    },
+    {
+      "endpointAlias": "alpha",
+      "path": "/v1/chat/completions",
+      "model": "c2-synthetic-alpha",
+      "mode": "normal",
+      "messageRoles": [
+        "user"
+      ],
+      "messageCount": 1,
+      "toolNames": [],
+      "payloadSha256": "458c6c1f7c14413c1b83dc80a616c79bd1eb1dfd98ebd1f4a59cb9464a1cdd9b",
+      "presentMarkers": [],
+      "credentialInPayload": false,
+      "credentialInHeader": false,
+      "toolReceiptIds": [],
+      "neutralConnection": false
+    },
+    {
+      "endpointAlias": "alpha",
+      "path": "/v1/chat/completions",
+      "model": "c2-synthetic-alpha",
+      "mode": "normal",
+      "messageRoles": [
+        "user"
+      ],
+      "messageCount": 1,
+      "toolNames": [
+        "cognisphere_connection_probe"
+      ],
+      "payloadSha256": "544ed80297b041216e3bd329c284b2bf5cc39d391e103dbe5aad19be4e48a206",
+      "presentMarkers": [],
+      "credentialInPayload": false,
+      "credentialInHeader": false,
+      "toolReceiptIds": [],
+      "neutralConnection": false
+    },
+    {
+      "endpointAlias": "alpha",
+      "path": "/v1/chat/completions",
+      "model": "c2-synthetic-alpha",
+      "mode": "skill-native",
+      "messageRoles": [
+        "user"
+      ],
+      "messageCount": 1,
+      "toolNames": [],
+      "payloadSha256": "31427458d77d22c8ab6cb1050dbb53294b7fed85e22c40031f62a6d6d953e8b6",
+      "presentMarkers": [],
+      "credentialInPayload": false,
+      "credentialInHeader": false,
+      "toolReceiptIds": [],
+      "neutralConnection": false
+    },
+    {
+      "endpointAlias": "alpha",
+      "path": "/v1/chat/completions",
+      "model": "c2-synthetic-alpha",
+      "mode": "skill-native",
+      "messageRoles": [
+        "system",
+        "user"
+      ],
+      "messageCount": 2,
+      "toolNames": [
+        "propose_changes"
+      ],
+      "payloadSha256": "fe356648ead23e3c832c22b4939a47b2af52c61715bc327131fe36708a725381",
+      "presentMarkers": [],
+      "credentialInPayload": false,
+      "credentialInHeader": false,
+      "toolReceiptIds": [],
+      "neutralConnection": false,
+      "nativeProposalShape": true
+    },
+    {
+      "endpointAlias": "alpha",
+      "path": "/v1/chat/completions",
+      "model": "c2-synthetic-alpha",
+      "mode": "skill-native",
+      "messageRoles": [
+        "system",
+        "user",
+        "assistant",
+        "tool"
+      ],
+      "messageCount": 4,
+      "toolNames": [],
+      "payloadSha256": "f8e82032845728be9a720edc0fc5790d6145c7e55b33fa3375fd7552779b70dc",
+      "presentMarkers": [],
+      "credentialInPayload": false,
+      "credentialInHeader": false,
+      "toolReceiptIds": [
+        "c3-native-actual-ff55be554a394a88bea6d67eaeb8d3b5"
+      ],
+      "neutralConnection": false,
+      "actualMatchedProposalReceipt": true
+    },
+    {
+      "endpointAlias": "alpha",
+      "path": "/v1/chat/completions",
+      "model": "c2-synthetic-alpha",
+      "mode": "skill-native",
+      "messageRoles": [
+        "user"
+      ],
+      "messageCount": 1,
+      "toolNames": [],
+      "payloadSha256": "31427458d77d22c8ab6cb1050dbb53294b7fed85e22c40031f62a6d6d953e8b6",
+      "presentMarkers": [],
+      "credentialInPayload": false,
+      "credentialInHeader": false,
+      "toolReceiptIds": [],
+      "neutralConnection": false
+    },
+    {
+      "endpointAlias": "alpha",
+      "path": "/v1/chat/completions",
+      "model": "c2-synthetic-alpha",
+      "mode": "skill-native",
+      "messageRoles": [
+        "system",
+        "user"
+      ],
+      "messageCount": 2,
+      "toolNames": [
+        "propose_changes"
+      ],
+      "payloadSha256": "fe356648ead23e3c832c22b4939a47b2af52c61715bc327131fe36708a725381",
+      "presentMarkers": [],
+      "credentialInPayload": false,
+      "credentialInHeader": false,
+      "toolReceiptIds": [],
+      "neutralConnection": false,
+      "nativeProposalShape": true
+    },
+    {
+      "endpointAlias": "alpha",
+      "path": "/v1/chat/completions",
+      "model": "c2-synthetic-alpha",
+      "mode": "skill-native",
+      "messageRoles": [
+        "system",
+        "user",
+        "assistant",
+        "tool"
+      ],
+      "messageCount": 4,
+      "toolNames": [],
+      "payloadSha256": "b386c1adb4411c2b17bbaf8439b34433c15c77d0d2899672fe1a6b18f322ba4b",
+      "presentMarkers": [],
+      "credentialInPayload": false,
+      "credentialInHeader": false,
+      "toolReceiptIds": [
+        "c3-native-actual-a9fcb245af0a4a05a9f558169f7a4ab8"
+      ],
+      "neutralConnection": false,
+      "actualMatchedProposalReceipt": true
+    }
+  ],
+  "timeline": [
+    {
+      "step": "pre_C4_legacy_planet_real_API_read_only_default_recipe",
+      "elapsed_ms": 4829.68,
+      "planetId": "15b80ac2-260e-4602-a4f3-d8aae0613e74",
+      "visualType": "temperate-coast",
+      "recipe": {
+        "version": 1,
+        "visualType": "temperate-coast",
+        "seed": 4218242986
+      },
+      "legacy": true,
+      "zeroWrites": true
+    },
+    {
+      "step": "explicit_formal_placement",
+      "elapsed_ms": 6163.49,
+      "plot": {
+        "id": "plot:112c6f83-e961-50d1-b8f4-5b9ca8762583",
+        "knowledgeId": "112c6f83-e961-50d1-b8f4-5b9ca8762583",
+        "sourceNoteId": "05f0b6c4-fa34-4117-94d4-baf57fad8ac1",
+        "noteRefs": [
+          "05f0b6c4-fa34-4117-94d4-baf57fad8ac1"
+        ],
+        "planetId": "15b80ac2-260e-4602-a4f3-d8aae0613e74",
+        "x": -60,
+        "z": -64,
+        "scale": 1,
+        "name": "局部性",
+        "recipe": {
+          "version": 1,
+          "artRevision": 2,
+          "seed": 4041539385,
+          "archetype": "terrace",
+          "style": "slate",
+          "components": {
+            "window": 2,
+            "roof": 1,
+            "equipment": 0
+          }
+        },
+        "regionId": "region:15b80ac2-260e-4602-a4f3-d8aae0613e74:0:0",
+        "cityId": "city:15b80ac2-260e-4602-a4f3-d8aae0613e74:0:0",
+        "districtId": "district:15b80ac2-260e-4602-a4f3-d8aae0613e74:0:0",
+        "noteId": "05f0b6c4-fa34-4117-94d4-baf57fad8ac1",
+        "noteIds": [
+          "05f0b6c4-fa34-4117-94d4-baf57fad8ac1"
+        ],
+        "sourceMissing": false,
+        "evidenceTaskIds": [],
+        "status": "pending",
+        "stage": 0
+      },
+      "oldCount": 0,
+      "newCount": 1
+    },
+    {
+      "step": "explicit_synthetic_imported_historical_verification",
+      "elapsed_ms": 6245.97,
+      "task": {
+        "id": "74259875-fe6c-4213-8e67-e7db7bc25b02",
+        "core": false,
+        "body_id": "112c6f83-e961-50d1-b8f4-5b9ca8762583",
+        "source": "学习日志",
+        "evidence": "B3 QA synthetic historical proof fixture; not a real graded result",
+        "scope": "局部性",
+        "difficulty": "普通知识学习",
+        "output": "B3 QA 合成核验历史",
+        "criteria": [
+          {
+            "dimension": "理解",
+            "standard": "能独立说明测试材料的机制"
+          }
+        ]
+      },
+      "verification": {
+        "revision": 1,
+        "count": 0,
+        "current": null,
+        "history": [
+          {
+            "index": 0,
+            "question": "说明此合成材料标注的机制。",
+            "answer": "B3 QA synthetic historic answer",
+            "mode": "独立",
+            "score": 4,
+            "reason": "B3 QA synthetic fixture only, no model called",
+            "confidence": "high",
+            "critical_error": false,
+            "sufficient": true,
+            "passed": true,
+            "at": "2026-12-01T00:00:00+00:00"
+          }
+        ]
+      },
+      "modelCalled": false,
+      "liveGradingClaim": false
+    },
+    {
+      "step": "existing_CSAPP_domain_locality_identity_and_history",
+      "elapsed_ms": 6404.75,
+      "galaxy": "a12494d9-2732-4744-8fa3-f8a22cd58f97",
+      "legacyPlanet": "15b80ac2-260e-4602-a4f3-d8aae0613e74",
+      "noteId": "05f0b6c4-fa34-4117-94d4-baf57fad8ac1",
+      "knowledgeId": "112c6f83-e961-50d1-b8f4-5b9ca8762583",
+      "plotId": "plot:112c6f83-e961-50d1-b8f4-5b9ca8762583",
+      "historicalTaskId": "74259875-fe6c-4213-8e67-e7db7bc25b02",
+      "syntheticHistoricalFixture": true,
+      "modelGrade": false
+    },
+    {
+      "step": "real_local_native_protocol_capability_probe",
+      "elapsed_ms": 7270.19,
+      "toolNames": [
+        "cognisphere_connection_probe"
+      ]
+    },
+    {
+      "step": "ordinary_attention_three_turns_and_JSON_never_create_domain",
+      "elapsed_ms": 8894.44,
+      "changedTables": [
+        "guide_state"
+      ],
+      "changedFiles": [],
+      "noBusinessWrite": true,
+      "tableCount": 24,
+      "fileCount": 2
+    },
+    {
+      "step": "actual_native_planet_proposal_preview_zero_business_write",
+      "elapsed_ms": 10484.18,
+      "changedTables": [
+        "guide_state"
+      ],
+      "changedFiles": [],
+      "noBusinessWrite": true,
+      "tableCount": 24,
+      "fileCount": 2
+    },
+    {
+      "step": "actual_C4_native_tool_proposal_two_HTTP_calls",
+      "elapsed_ms": 11050.08,
+      "proposalId": "48a4de2c-5105-490a-adb7-34fb4a43af30",
+      "mode": "planet",
+      "scopeId": "b882b052-ef87-4658-9730-ae76f3e3bbf6",
+      "callId": "c4-native-a6764ef4a6d84ea4931a273439a70438",
+      "matchedReceipt": true
+    },
+    {
+      "step": "real_exact_approved_receipt_replay_no_second_write",
+      "elapsed_ms": 12638.53,
+      "changedTables": [],
+      "changedFiles": [],
+      "noBusinessWrite": true,
+      "tableCount": 26,
+      "fileCount": 2
+    },
+    {
+      "step": "ordinary_native_build_star_exactly_one_body_no_knowledge_or_edges",
+      "elapsed_ms": 12727.16,
+      "star": "b95a8a9e-f4cb-549b-b3fb-8cee140d3a08",
+      "receipt": "61354fa8-993b-4ac2-b7d0-042c946e1656",
+      "remaining": [
+        "locality",
+        "cache",
+        "locality-edge"
+      ],
+      "recipe": {
+        "version": 1,
+        "visualType": "temperate-coast",
+        "seed": 2071043901
+      },
+      "oldLearningPreserved": true
+    },
+    {
+      "step": "actual_native_domain_proposal_preview_zero_business_write",
+      "elapsed_ms": 13634.44,
+      "changedTables": [
+        "guide_state"
+      ],
+      "changedFiles": [],
+      "noBusinessWrite": true,
+      "tableCount": 26,
+      "fileCount": 2
+    },
+    {
+      "step": "actual_C4_native_tool_proposal_two_HTTP_calls",
+      "elapsed_ms": 13857.84,
+      "proposalId": "b8164f26-c531-4d58-aa66-821b50e8b901",
+      "mode": "domain",
+      "scopeId": "b882b052-ef87-4658-9730-ae76f3e3bbf6",
+      "callId": "c4-native-6907f6e563e04215b981d85ce783753a",
+      "matchedReceipt": true
+    },
+    {
+      "step": "actual_second_course_item_revision_changes_only_candidate",
+      "elapsed_ms": 14327.34,
+      "changedTables": [],
+      "changedFiles": [],
+      "noBusinessWrite": true,
+      "tableCount": 26,
+      "fileCount": 2
+    },
+    {
+      "step": "real_pause_resume_edited_second_item_zero_business_write",
+      "elapsed_ms": 14447.23,
+      "changedTables": [],
+      "changedFiles": [],
+      "noBusinessWrite": true,
+      "tableCount": 26,
+      "fileCount": 2
+    },
+    {
+      "step": "actual_cancelled_edited_domain_never_writes",
+      "elapsed_ms": 14534.03,
+      "changedTables": [],
+      "changedFiles": [],
+      "noBusinessWrite": true,
+      "tableCount": 26,
+      "fileCount": 2
+    },
+    {
+      "step": "actual_native_domain_proposal_preview_zero_business_write",
+      "elapsed_ms": 15426.21,
+      "changedTables": [
+        "guide_state"
+      ],
+      "changedFiles": [],
+      "noBusinessWrite": true,
+      "tableCount": 26,
+      "fileCount": 2
+    },
+    {
+      "step": "actual_C4_native_tool_proposal_two_HTTP_calls",
+      "elapsed_ms": 15491.05,
+      "proposalId": "a655ff3a-06ce-4cf3-87e5-9645521cae5a",
+      "mode": "domain",
+      "scopeId": "b882b052-ef87-4658-9730-ae76f3e3bbf6",
+      "callId": "c4-native-595b70dcecb144509c4236ee71ed1da0",
+      "matchedReceipt": true
+    },
+    {
+      "step": "real_dependency_closure_and_relation_deselect_zero_business_write",
+      "elapsed_ms": 16209.72,
+      "changedTables": [],
+      "changedFiles": [],
+      "noBusinessWrite": true,
+      "tableCount": 26,
+      "fileCount": 2
+    },
+    {
+      "step": "real_exact_approved_receipt_replay_no_second_write",
+      "elapsed_ms": 16637.09,
+      "changedTables": [],
+      "changedFiles": [],
+      "noBusinessWrite": true,
+      "tableCount": 26,
+      "fileCount": 3
+    },
+    {
+      "step": "explicit_native_domain_once_applies_chosen_closure_and_reuses_locality",
+      "elapsed_ms": 16734.13,
+      "changeId": "cfc2b663-cdfd-4169-9193-01fc9de48789",
+      "originalNote": "05f0b6c4-fa34-4117-94d4-baf57fad8ac1",
+      "originalKnowledge": "112c6f83-e961-50d1-b8f4-5b9ca8762583",
+      "projectedPlot": "plot:112c6f83-e961-50d1-b8f4-5b9ca8762583",
+      "newNote": "b341bebd-a9f5-5b84-9e90-0aa3898699c2",
+      "newKnowledge": "c19695d0-3d09-5fa1-b274-4cf97f7eed6c",
+      "newPlot": "plot:c19695d0-3d09-5fa1-b274-4cf97f7eed6c",
+      "deselectedRelation": "locality-edge",
+      "notMastery": true,
+      "cancelledOldProposal": "b8164f26-c531-4d58-aa66-821b50e8b901",
+      "editOldVersion": 1,
+      "editedVersion": 2,
+      "selected": [
+        "galaxy",
+        "planet",
+        "locality",
+        "cache"
+      ],
+      "oneExactReceipt": true
+    },
+    {
+      "step": "actual_native_domain_proposal_preview_zero_business_write",
+      "elapsed_ms": 17709.52,
+      "changedTables": [
+        "guide_state"
+      ],
+      "changedFiles": [],
+      "noBusinessWrite": true,
+      "tableCount": 26,
+      "fileCount": 3
+    },
+    {
+      "step": "actual_C4_native_tool_proposal_two_HTTP_calls",
+      "elapsed_ms": 17787.64,
+      "proposalId": "4541e21e-8719-4a7e-b82b-9abdcd2219d4",
+      "mode": "domain",
+      "scopeId": "b882b052-ef87-4658-9730-ae76f3e3bbf6",
+      "callId": "c4-native-a1bdeb0f51014329958120d67a8a3c17",
+      "matchedReceipt": true
+    },
+    {
+      "step": "old_task_cannot_inherit_new_note_then_real_refresh_reauthorizes",
+      "elapsed_ms": 18227.75,
+      "changedTables": [],
+      "changedFiles": [],
+      "noBusinessWrite": true,
+      "tableCount": 26,
+      "fileCount": 3
+    },
+    {
+      "step": "actual_native_domain_proposal_preview_zero_business_write",
+      "elapsed_ms": 19224.61,
+      "changedTables": [
+        "guide_state"
+      ],
+      "changedFiles": [],
+      "noBusinessWrite": true,
+      "tableCount": 26,
+      "fileCount": 3
+    },
+    {
+      "step": "actual_C4_native_tool_proposal_two_HTTP_calls",
+      "elapsed_ms": 19291.16,
+      "proposalId": "f644129d-d844-4abe-8694-d3c082f4703c",
+      "mode": "domain",
+      "scopeId": "021fd3b8-3ed4-4954-97ab-17a7a18e6f05",
+      "callId": "c4-native-70272cf7ea3e4681a9ea5d2b33414313",
+      "matchedReceipt": true
+    },
+    {
+      "step": "real_exact_approved_receipt_replay_no_second_write",
+      "elapsed_ms": 19535.0,
+      "changedTables": [],
+      "changedFiles": [],
+      "noBusinessWrite": true,
+      "tableCount": 26,
+      "fileCount": 3
+    },
+    {
+      "step": "same_course_explicit_reapproval_only_no_duplicates",
+      "elapsed_ms": 19576.15,
+      "changedTables": [
+        "c4_blueprints",
+        "c4_commits"
+      ],
+      "changedFiles": [],
+      "noBusinessWrite": true,
+      "tableCount": 26,
+      "fileCount": 3
+    },
+    {
+      "step": "actual_native_domain_proposal_preview_zero_business_write",
+      "elapsed_ms": 22266.69,
+      "changedTables": [
+        "guide_state"
+      ],
+      "changedFiles": [],
+      "noBusinessWrite": true,
+      "tableCount": 26,
+      "fileCount": 5
+    },
+    {
+      "step": "actual_C4_native_tool_proposal_two_HTTP_calls",
+      "elapsed_ms": 22346.96,
+      "proposalId": "619f9d28-4099-49a6-9d3a-80b871fe6817",
+      "mode": "domain",
+      "scopeId": "021fd3b8-3ed4-4954-97ab-17a7a18e6f05",
+      "callId": "c4-native-9a8d0b4edcf147b6b4031a6aa3d6419b",
+      "matchedReceipt": true
+    },
+    {
+      "step": "ambiguity_blocks_selected_branch_and_direct_API",
+      "elapsed_ms": 22403.61,
+      "changedTables": [],
+      "changedFiles": [],
+      "noBusinessWrite": true,
+      "tableCount": 26,
+      "fileCount": 5
+    },
+    {
+      "step": "incremental_independent_choice_preview_still_zero_write",
+      "elapsed_ms": 22653.46,
+      "changedTables": [],
+      "changedFiles": [],
+      "noBusinessWrite": true,
+      "tableCount": 26,
+      "fileCount": 5
+    },
+    {
+      "step": "real_exact_approved_receipt_replay_no_second_write",
+      "elapsed_ms": 22826.38,
+      "changedTables": [],
+      "changedFiles": [],
+      "noBusinessWrite": true,
+      "tableCount": 26,
+      "fileCount": 6
+    },
+    {
+      "step": "actual_incremental_reuses_course_only_independent_new_chapter_written",
+      "elapsed_ms": 22919.86,
+      "changeId": "f7a3d404-1bb9-4df4-9427-de26d1d0fbe9",
+      "ambiguousIds": [
+        "a17765d0-be3c-405a-bb26-a658d1ee17ee",
+        "a8b6fe25-cc81-4627-aece-7a52f38c3ee0"
+      ],
+      "retainedCandidates": [
+        "ambiguous",
+        "ambiguous-child",
+        "locality-edge"
+      ],
+      "vm": {
+        "itemId": "vm",
+        "noteId": "71a4cac5-6556-5249-a8d8-c5e7d3328481",
+        "knowledgeId": "f4bdafb7-349a-5c45-b6f3-36f3b733bb95",
+        "plotId": "plot:f4bdafb7-349a-5c45-b6f3-36f3b733bb95",
+        "planetId": "b95a8a9e-f4cb-549b-b3fb-8cee140d3a08"
+      },
+      "sameCourseIdentity": "b95a8a9e-f4cb-549b-b3fb-8cee140d3a08",
+      "oldCacheKnowledge": "c19695d0-3d09-5fa1-b274-4cf97f7eed6c",
+      "oldPlotUnchanged": true
+    },
+    {
+      "step": "actual_native_domain_proposal_preview_zero_business_write",
+      "elapsed_ms": 23837.55,
+      "changedTables": [
+        "guide_state"
+      ],
+      "changedFiles": [],
+      "noBusinessWrite": true,
+      "tableCount": 26,
+      "fileCount": 6
+    },
+    {
+      "step": "actual_C4_native_tool_proposal_two_HTTP_calls",
+      "elapsed_ms": 23901.65,
+      "proposalId": "bd54a7e1-07a6-47bb-b1ef-b29d648ec921",
+      "mode": "domain",
+      "scopeId": "021fd3b8-3ed4-4954-97ab-17a7a18e6f05",
+      "callId": "c4-native-d2019cc5c15b4916bba6c096ab779a82",
+      "matchedReceipt": true
+    },
+    {
+      "step": "actual_domain_scope_revocation_invalidates_old_confirm",
+      "elapsed_ms": 23997.31,
+      "changedTables": [],
+      "changedFiles": [],
+      "noBusinessWrite": true,
+      "tableCount": 26,
+      "fileCount": 6
+    },
+    {
+      "step": "actual_domain_regrant_cannot_resurrect_prior_candidate",
+      "elapsed_ms": 24082.2,
+      "changedTables": [],
+      "changedFiles": [],
+      "noBusinessWrite": true,
+      "tableCount": 26,
+      "fileCount": 6
+    },
+    {
+      "step": "actual_parent_task_end_old_domain_approval_refused",
+      "elapsed_ms": 24167.61,
+      "changedTables": [],
+      "changedFiles": [],
+      "noBusinessWrite": true,
+      "tableCount": 26,
+      "fileCount": 6
+    },
+    {
+      "step": "unknown_material_must_clarify_no_write",
+      "elapsed_ms": 24792.09,
+      "changedTables": [],
+      "changedFiles": [],
+      "noBusinessWrite": true,
+      "tableCount": 26,
+      "fileCount": 6
+    },
+    {
+      "step": "ordinary_material_selective_preview_no_write",
+      "elapsed_ms": 24935.78,
+      "changedTables": [],
+      "changedFiles": [],
+      "noBusinessWrite": true,
+      "tableCount": 26,
+      "fileCount": 6
+    },
+    {
+      "step": "real_exact_approved_receipt_replay_no_second_write",
+      "elapsed_ms": 25308.48,
+      "changedTables": [],
+      "changedFiles": [],
+      "noBusinessWrite": true,
+      "tableCount": 27,
+      "fileCount": 7
+    },
+    {
+      "step": "ordinary_material_only_archived_and_selected_existing_reference",
+      "elapsed_ms": 25384.9,
+      "noteId": "6ab6e27d-4522-5568-a950-2ddd0b535da7",
+      "selectedPlot": "plot:112c6f83-e961-50d1-b8f4-5b9ca8762583",
+      "excludedPlot": "plot:c19695d0-3d09-5fa1-b274-4cf97f7eed6c",
+      "noNewKnowledgeOrRewards": true
+    },
+    {
+      "step": "historic_achievement_pending_preview_zero_write",
+      "elapsed_ms": 25490.44,
+      "changedTables": [],
+      "changedFiles": [],
+      "noBusinessWrite": true,
+      "tableCount": 27,
+      "fileCount": 7
+    },
+    {
+      "step": "real_exact_approved_receipt_replay_no_second_write",
+      "elapsed_ms": 25815.23,
+      "changedTables": [],
+      "changedFiles": [],
+      "noBusinessWrite": true,
+      "tableCount": 27,
+      "fileCount": 8
+    },
+    {
+      "step": "historical_achievement_creates_actual_pending_task_not_grade_or_building",
+      "elapsed_ms": 25835.49,
+      "noteId": "abfc322d-874e-5ed9-9618-086f3772b593",
+      "taskId": "45c079f5-3da8-5f58-a261-1e8bce3e3930",
+      "noVerificationGrowth": true
+    },
+    {
+      "step": "explicit_inbox_preview_no_write",
+      "elapsed_ms": 25933.44,
+      "changedTables": [],
+      "changedFiles": [],
+      "noBusinessWrite": true,
+      "tableCount": 27,
+      "fileCount": 8
+    },
+    {
+      "step": "real_exact_approved_receipt_replay_no_second_write",
+      "elapsed_ms": 26210.88,
+      "changedTables": [],
+      "changedFiles": [],
+      "noBusinessWrite": true,
+      "tableCount": 27,
+      "fileCount": 9
+    },
+    {
+      "step": "actual_unassigned_inbox_raw_note_no_graph",
+      "elapsed_ms": 26251.02,
+      "noteId": "1f13538f-95cb-5623-b170-a23d623197c1"
+    },
+    {
+      "step": "ordinary_guide_no_original_or_write",
+      "elapsed_ms": 26468.85,
+      "supplierCall": {
+        "endpointAlias": "alpha",
+        "path": "/v1/chat/completions",
+        "model": "c2-synthetic-alpha",
+        "mode": "normal",
+        "messageRoles": [
+          "user"
+        ],
+        "messageCount": 1,
+        "toolNames": [],
+        "payloadSha256": "67b735c3c87515e12085bbf17f2276047029f5458a6b9e734b36284fb5ade365",
+        "presentMarkers": [],
+        "credentialInPayload": false,
+        "credentialInHeader": false,
+        "toolReceiptIds": [],
+        "neutralConnection": false
+      },
+      "exactNotes": true,
+      "exactGraph": true
+    },
+    {
+      "step": "explicit_AI_note_separate_pending",
+      "elapsed_ms": 26851.43,
+      "noteId": "8002de78-4986-54bb-993c-032f8176270a",
+      "replyId": "99ab6fc0-e410-4fdc-8210-34c57dba32db",
+      "noteVersion": "31d4ca08b2c2cd85f25581a1627390174655fd80233a9c383131dedcf2dc96c0",
+      "originalsAndFormalGraphUnchanged": true
+    },
+    {
+      "step": "actual_AI_note_explicit_human_edit_restore_immutable_origin",
+      "elapsed_ms": 27744.21,
+      "noteId": "8002de78-4986-54bb-993c-032f8176270a",
+      "originalVersion": "31d4ca08b2c2cd85f25581a1627390174655fd80233a9c383131dedcf2dc96c0",
+      "editedVersion": "368e1208c4c0c073a736453c4c81740b0dc7235e4c54a50b30e799f6491e08c6",
+      "restoredVersion": "31d4ca08b2c2cd85f25581a1627390174655fd80233a9c383131dedcf2dc96c0",
+      "originUnchanged": true,
+      "formalGraphUnchanged": true,
+      "providerCalls": 0
+    },
+    {
+      "step": "AI_inbox_migration_preview_same_note_no_file_write",
+      "elapsed_ms": 28008.21,
+      "changedTables": [],
+      "changedFiles": [],
+      "noBusinessWrite": true,
+      "tableCount": 27,
+      "fileCount": 10
+    },
+    {
+      "step": "real_exact_approved_receipt_replay_no_second_write",
+      "elapsed_ms": 28292.72,
+      "changedTables": [],
+      "changedFiles": [],
+      "noBusinessWrite": true,
+      "tableCount": 27,
+      "fileCount": 10
+    },
+    {
+      "step": "explicit_AI_inbox_migration_preserves_ID_version_AI_origin_no_mastery",
+      "elapsed_ms": 28360.23,
+      "noteId": "8002de78-4986-54bb-993c-032f8176270a",
+      "version": "31d4ca08b2c2cd85f25581a1627390174655fd80233a9c383131dedcf2dc96c0",
+      "replyId": "99ab6fc0-e410-4fdc-8210-34c57dba32db",
+      "plot": "plot:068a0761-2a04-5d12-9e34-4c34ed16a2f3",
+      "pending": true,
+      "exactPersonalAndAIRecords": true
+    },
+    {
+      "step": "actual_resource_import_association",
+      "elapsed_ms": 28745.77,
+      "noteId": "b341bebd-a9f5-5b84-9e90-0aa3898699c2",
+      "name": "C4_PRIVATE_ATTACHMENT.md",
+      "bodyDigest": "681663d2ec994d0f9cb193ef4aa41d29d4fdf3d1c3515430d81f254dfc25b0fb",
+      "receiptFields": [
+        "items",
+        "preview"
+      ]
+    },
+    {
+      "step": "actual_C2_v2_export_source_preserved_byte_exact",
+      "elapsed_ms": 29374.49,
+      "changedTables": [],
+      "changedFiles": [],
+      "noBusinessWrite": true,
+      "tableCount": 28,
+      "fileCount": 10
+    },
+    {
+      "step": "actual_C4_public_import_selective_metadata_preview_no_write",
+      "elapsed_ms": 29596.19,
+      "changedTables": [],
+      "changedFiles": [],
+      "noBusinessWrite": true,
+      "tableCount": 28,
+      "fileCount": 10
+    },
+    {
+      "step": "legacy_public_direct_import_cannot_bypass_C4_approval",
+      "elapsed_ms": 29701.77,
+      "changedTables": [],
+      "changedFiles": [],
+      "noBusinessWrite": true,
+      "tableCount": 28,
+      "fileCount": 10
+    },
+    {
+      "step": "real_exact_approved_receipt_replay_no_second_write",
+      "elapsed_ms": 29948.02,
+      "changedTables": [],
+      "changedFiles": [],
+      "noBusinessWrite": true,
+      "tableCount": 29,
+      "fileCount": 10
+    },
+    {
+      "step": "real_C2_v2_export_to_C4_selective_import_safe_metadata_only",
+      "elapsed_ms": 29981.83,
+      "exportSha256": "a59939306533e796241c88ad24a51a8c9989b0c1d0b6120b4156392a17672f38",
+      "metadataCount": 1,
+      "newGalaxy": "2a7ecffd-07d4-5ae1-b5c8-d3ae88b86700",
+      "selectedPlanet": "884d8384-aabf-5edf-8d02-b8f418adf2eb",
+      "excludedPlanet": "既有系统基础",
+      "noPrivateBytes": true,
+      "noFormalRelationsOrMastery": true
+    },
+    {
+      "step": "all_six_manual_type_previews_and_cancel_zero_business_writes",
+      "elapsed_ms": 31114.42,
+      "changedTables": [],
+      "changedFiles": [],
+      "noBusinessWrite": true,
+      "tableCount": 29,
+      "fileCount": 10
+    },
+    {
+      "step": "manual_selected_type_before_confirm_temperate-coast",
+      "elapsed_ms": 31764.03,
+      "changedTables": [],
+      "changedFiles": [],
+      "noBusinessWrite": true,
+      "tableCount": 29,
+      "fileCount": 10
+    },
+    {
+      "step": "manual_selected_type_before_confirm_rocky-highland",
+      "elapsed_ms": 32190.22,
+      "changedTables": [],
+      "changedFiles": [],
+      "noBusinessWrite": true,
+      "tableCount": 29,
+      "fileCount": 10
+    },
+    {
+      "step": "manual_selected_type_before_confirm_wetland-archipelago",
+      "elapsed_ms": 32689.51,
+      "changedTables": [],
+      "changedFiles": [],
+      "noBusinessWrite": true,
+      "tableCount": 29,
+      "fileCount": 10
+    },
+    {
+      "step": "manual_selected_type_before_confirm_arid-sandstone",
+      "elapsed_ms": 33117.3,
+      "changedTables": [],
+      "changedFiles": [],
+      "noBusinessWrite": true,
+      "tableCount": 29,
+      "fileCount": 10
+    },
+    {
+      "step": "manual_selected_type_before_confirm_polar-ice",
+      "elapsed_ms": 33571.05,
+      "changedTables": [],
+      "changedFiles": [],
+      "noBusinessWrite": true,
+      "tableCount": 29,
+      "fileCount": 10
+    },
+    {
+      "step": "manual_selected_type_before_confirm_volcanic-geothermal",
+      "elapsed_ms": 34489.07,
+      "changedTables": [],
+      "changedFiles": [],
+      "noBusinessWrite": true,
+      "tableCount": 29,
+      "fileCount": 10
+    },
+    {
+      "step": "same_actual_study_domain_independently_creates_all_six_types",
+      "elapsed_ms": 34701.38,
+      "created": [
+        {
+          "id": "50ec52ca-aa0f-4c55-a114-948d8c3c4ecb",
+          "name": "C4 温带滨海 · 同一计算机系统学科",
+          "type": "temperate-coast",
+          "seed": 670895102,
+          "environment": {
+            "planetId": "50ec52ca-aa0f-4c55-a114-948d8c3c4ecb",
+            "visualType": "temperate-coast",
+            "environmentRecipe": {
+              "version": 1,
+              "visualType": "temperate-coast",
+              "seed": 670895102
+            },
+            "legacy": false,
+            "types": [
+              {
+                "key": "temperate-coast",
+                "label": "温带滨海"
+              },
+              {
+                "key": "rocky-highland",
+                "label": "岩谷高地"
+              },
+              {
+                "key": "wetland-archipelago",
+                "label": "湿地群岛"
+              },
+              {
+                "key": "arid-sandstone",
+                "label": "干旱沙岩"
+              },
+              {
+                "key": "polar-ice",
+                "label": "冰雪高纬"
+              },
+              {
+                "key": "volcanic-geothermal",
+                "label": "火山地热"
+              }
+            ]
+          }
+        },
+        {
+          "id": "1505b8d2-3916-462b-94bf-8eade75469b3",
+          "name": "C4 岩谷高地 · 同一计算机系统学科",
+          "type": "rocky-highland",
+          "seed": 907259653,
+          "environment": {
+            "planetId": "1505b8d2-3916-462b-94bf-8eade75469b3",
+            "visualType": "rocky-highland",
+            "environmentRecipe": {
+              "version": 1,
+              "visualType": "rocky-highland",
+              "seed": 907259653
+            },
+            "legacy": false,
+            "types": [
+              {
+                "key": "temperate-coast",
+                "label": "温带滨海"
+              },
+              {
+                "key": "rocky-highland",
+                "label": "岩谷高地"
+              },
+              {
+                "key": "wetland-archipelago",
+                "label": "湿地群岛"
+              },
+              {
+                "key": "arid-sandstone",
+                "label": "干旱沙岩"
+              },
+              {
+                "key": "polar-ice",
+                "label": "冰雪高纬"
+              },
+              {
+                "key": "volcanic-geothermal",
+                "label": "火山地热"
+              }
+            ]
+          }
+        },
+        {
+          "id": "e24952f5-b3d9-44c3-9637-1df13cf84a99",
+          "name": "C4 湿地群岛 · 同一计算机系统学科",
+          "type": "wetland-archipelago",
+          "seed": 572462603,
+          "environment": {
+            "planetId": "e24952f5-b3d9-44c3-9637-1df13cf84a99",
+            "visualType": "wetland-archipelago",
+            "environmentRecipe": {
+              "version": 1,
+              "visualType": "wetland-archipelago",
+              "seed": 572462603
+            },
+            "legacy": false,
+            "types": [
+              {
+                "key": "temperate-coast",
+                "label": "温带滨海"
+              },
+              {
+                "key": "rocky-highland",
+                "label": "岩谷高地"
+              },
+              {
+                "key": "wetland-archipelago",
+                "label": "湿地群岛"
+              },
+              {
+                "key": "arid-sandstone",
+                "label": "干旱沙岩"
+              },
+              {
+                "key": "polar-ice",
+                "label": "冰雪高纬"
+              },
+              {
+                "key": "volcanic-geothermal",
+                "label": "火山地热"
+              }
+            ]
+          }
+        },
+        {
+          "id": "8fc87078-b43c-4296-8e9e-c2064cee452b",
+          "name": "C4 干旱沙岩 · 同一计算机系统学科",
+          "type": "arid-sandstone",
+          "seed": 3157953482,
+          "environment": {
+            "planetId": "8fc87078-b43c-4296-8e9e-c2064cee452b",
+            "visualType": "arid-sandstone",
+            "environmentRecipe": {
+              "version": 1,
+              "visualType": "arid-sandstone",
+              "seed": 3157953482
+            },
+            "legacy": false,
+            "types": [
+              {
+                "key": "temperate-coast",
+                "label": "温带滨海"
+              },
+              {
+                "key": "rocky-highland",
+                "label": "岩谷高地"
+              },
+              {
+                "key": "wetland-archipelago",
+                "label": "湿地群岛"
+              },
+              {
+                "key": "arid-sandstone",
+                "label": "干旱沙岩"
+              },
+              {
+                "key": "polar-ice",
+                "label": "冰雪高纬"
+              },
+              {
+                "key": "volcanic-geothermal",
+                "label": "火山地热"
+              }
+            ]
+          }
+        },
+        {
+          "id": "04ca4401-33dc-40b1-aca5-461639130174",
+          "name": "C4 冰雪高纬 · 同一计算机系统学科",
+          "type": "polar-ice",
+          "seed": 123995759,
+          "environment": {
+            "planetId": "04ca4401-33dc-40b1-aca5-461639130174",
+            "visualType": "polar-ice",
+            "environmentRecipe": {
+              "version": 1,
+              "visualType": "polar-ice",
+              "seed": 123995759
+            },
+            "legacy": false,
+            "types": [
+              {
+                "key": "temperate-coast",
+                "label": "温带滨海"
+              },
+              {
+                "key": "rocky-highland",
+                "label": "岩谷高地"
+              },
+              {
+                "key": "wetland-archipelago",
+                "label": "湿地群岛"
+              },
+              {
+                "key": "arid-sandstone",
+                "label": "干旱沙岩"
+              },
+              {
+                "key": "polar-ice",
+                "label": "冰雪高纬"
+              },
+              {
+                "key": "volcanic-geothermal",
+                "label": "火山地热"
+              }
+            ]
+          }
+        },
+        {
+          "id": "d8d1798a-711f-4f4f-8f26-2aac7a39fe38",
+          "name": "C4 火山地热 · 同一计算机系统学科",
+          "type": "volcanic-geothermal",
+          "seed": 3688552282,
+          "environment": {
+            "planetId": "d8d1798a-711f-4f4f-8f26-2aac7a39fe38",
+            "visualType": "volcanic-geothermal",
+            "environmentRecipe": {
+              "version": 1,
+              "visualType": "volcanic-geothermal",
+              "seed": 3688552282
+            },
+            "legacy": false,
+            "types": [
+              {
+                "key": "temperate-coast",
+                "label": "温带滨海"
+              },
+              {
+                "key": "rocky-highland",
+                "label": "岩谷高地"
+              },
+              {
+                "key": "wetland-archipelago",
+                "label": "湿地群岛"
+              },
+              {
+                "key": "arid-sandstone",
+                "label": "干旱沙岩"
+              },
+              {
+                "key": "polar-ice",
+                "label": "冰雪高纬"
+              },
+              {
+                "key": "volcanic-geothermal",
+                "label": "火山地热"
+              }
+            ]
+          }
+        }
+      ],
+      "allDistinctSeeds": true,
+      "noNewKnowledgeOrLearning": true,
+      "allUISelectedAndConfirmed": true
+    },
+    {
+      "step": "actual_C4_default_no_GPU_before_opt_in",
+      "elapsed_ms": 34865.4,
+      "probe": {
+        "contexts": [],
+        "adapters": [],
+        "draws": 0,
+        "installed": [
+          "HTMLCanvasElement.getContext",
+          "OffscreenCanvas.getContext",
+          "GPU.requestAdapter",
+          "WebGLRenderingContext.drawArrays",
+          "WebGLRenderingContext.drawElements",
+          "WebGL2RenderingContext.drawArrays",
+          "WebGL2RenderingContext.drawElements",
+          "WebGL2RenderingContext.drawArraysInstanced",
+          "WebGL2RenderingContext.drawElementsInstanced",
+          "WebGL2RenderingContext.drawRangeElements"
+        ],
+        "canvases": 0,
+        "resource_count": 4,
+        "3d_resource_count": 0
+      }
+    },
+    {
+      "step": "actual_old_shared_assets_render_and_exact_bytes",
+      "elapsed_ms": 35721.75,
+      "drawnAssetIds": [
+        "management-star:a12494d9-2732-4744-8fa3-f8a22cd58f97",
+        "15b80ac2-260e-4602-a4f3-d8aae0613e74",
+        "50ec52ca-aa0f-4c55-a114-948d8c3c4ecb",
+        "b95a8a9e-f4cb-549b-b3fb-8cee140d3a08"
+      ],
+      "deepSpaceLayers": [
+        "A10 diffuse filaments",
+        "A2 distant dust",
+        "A10 star layer 1",
+        "A10 star layer 0",
+        "A10 star layer 2"
+      ],
+      "legacyAssetReceipt": {
+        "management-star": {
+          "url": "/assets/management-star-CFAUgXcr.glb",
+          "sha256": "7deb424c5664a6aeb0e885c075c890ba8e9a3ab03ffbc1c2982bd6ee943fef41",
+          "bytes": 1137032
+        },
+        "ml-planet": {
+          "url": "/assets/ml-planet-BJ7gwVyW.glb",
+          "sha256": "1a4498db77a2ae7d95f516ad95f565ed12181d0eb5bfb9061e05a5d25012f701",
+          "bytes": 1337056
+        }
+      },
+      "graphics": {
+        "contexts": [
+          {
+            "kind": "webgl2",
+            "success": true
+          }
+        ],
+        "adapters": [],
+        "draws": 42,
+        "installed": [
+          "HTMLCanvasElement.getContext",
+          "OffscreenCanvas.getContext",
+          "GPU.requestAdapter",
+          "WebGLRenderingContext.drawArrays",
+          "WebGLRenderingContext.drawElements",
+          "WebGL2RenderingContext.drawArrays",
+          "WebGL2RenderingContext.drawElements",
+          "WebGL2RenderingContext.drawArraysInstanced",
+          "WebGL2RenderingContext.drawElementsInstanced",
+          "WebGL2RenderingContext.drawRangeElements"
+        ],
+        "canvases": 1
+      },
+      "coordinateReceipts": {
+        "15b80ac2-260e-4602-a4f3-d8aae0613e74": [
+          "34",
+          "47",
+          "-8.175450035687108",
+          "0.21216433588415384",
+          "4.010040178621737"
+        ],
+        "b95a8a9e-f4cb-549b-b3fb-8cee140d3a08": [
+          "50",
+          "50",
+          "-1.9517950003447668",
+          "0.01023634523153305",
+          "-9.42410329347159"
+        ]
+      },
+      "actualSourceA10": "docs/v2r/evidence/A10/universe/universe.mjs",
+      "actualSourceA2": "docs/v2r/evidence/A2/visual/visual.mjs"
+    },
+    {
+      "step": "real_opt_in_assets_and_return_never_change_business",
+      "elapsed_ms": 35933.16,
+      "changedTables": [],
+      "changedFiles": [],
+      "noBusinessWrite": true,
+      "tableCount": 29,
+      "fileCount": 10
+    },
+    {
+      "step": "C4_noncoastal_type_truthful_concept_only_no_final_D1_claim",
+      "elapsed_ms": 35933.24,
+      "planetId": "e24952f5-b3d9-44c3-9637-1df13cf84a99",
+      "type": "wetland-archipelago",
+      "stableSeed": 572462603,
+      "realGPUOptInOnly": true,
+      "priorA7AssetsRetained": true
+    },
+    {
+      "step": "start_real_C4_server_restart",
+      "elapsed_ms": 35971.25
+    },
+    {
+      "step": "real_restart_all_environment_recipes_stable_and_legacy_not_rewritten",
+      "elapsed_ms": 37669.42,
+      "types": [
+        "50ec52ca-aa0f-4c55-a114-948d8c3c4ecb",
+        "1505b8d2-3916-462b-94bf-8eade75469b3",
+        "e24952f5-b3d9-44c3-9637-1df13cf84a99",
+        "8fc87078-b43c-4296-8e9e-c2064cee452b",
+        "04ca4401-33dc-40b1-aca5-461639130174",
+        "d8d1798a-711f-4f4f-8f26-2aac7a39fe38"
+      ],
+      "legacy": "15b80ac2-260e-4602-a4f3-d8aae0613e74",
+      "star": "b95a8a9e-f4cb-549b-b3fb-8cee140d3a08",
+      "exactBusinessPreimage": true,
+      "sameRecipe": true
+    },
+    {
+      "step": "start_C3_critical_actual_product_regression",
+      "elapsed_ms": 37690.66
+    },
+    {
+      "step": "actual_resource_import_association",
+      "elapsed_ms": 44929.89,
+      "noteId": "6ebd3e30-64f3-4a07-b8b4-4c126859caed",
+      "name": "C3_SYNTHETIC_PRIVATE_ATTACHMENT_39.md",
+      "bodyDigest": "fa0ca4638647b1bbee2e17d6f03c3e0635895db2a51bcc2f7e55424ce38e0dc6",
+      "receiptFields": [
+        "items",
+        "preview"
+      ]
+    },
+    {
+      "step": "real_C3_two_galaxy_notes_projection_and_attachment",
+      "elapsed_ms": 45000.8,
+      "galaxies": [
+        "14acc359-220f-41ff-91fd-c67ba0a78e29",
+        "79331c88-f574-47ca-ae0b-4977ea210064"
+      ],
+      "planets": [
+        "c75dac6d-8483-46cf-b58c-42563f82fbad",
+        "deaddc21-4e47-41e0-a93f-ba425a7f1a52"
+      ],
+      "noteIds": [
+        "6ebd3e30-64f3-4a07-b8b4-4c126859caed",
+        "e7773d6b-d901-4900-8f71-9968008dacec",
+        "da1f97b0-69ac-4911-abdc-d4ff789f36d2",
+        "4469c758-a27a-4a2c-9c75-57676f85a98c",
+        "7c853893-a203-4a93-972d-8fe3f032624f"
+      ],
+      "formalRelations": 0
+    },
+    {
+      "step": "real_local_native_protocol_capability_probe",
+      "elapsed_ms": 45604.44,
+      "toolNames": [
+        "cognisphere_connection_probe"
+      ]
+    },
+    {
+      "step": "start_manual_compose_and_keyboard_approve",
+      "elapsed_ms": 45635.2
+    },
+    {
+      "step": "actual_native_selection_diagnostic",
+      "elapsed_ms": 46813.32,
+      "keyboardExact": false,
+      "priorStart": 0,
+      "priorEnd": 0,
+      "priorQuote": ""
+    },
+    {
+      "step": "actual_original_text_selection",
+      "elapsed_ms": 46814.63,
+      "keyboardExact": false,
+      "offset": 0,
+      "length": 32,
+      "sha256": "d387956aa3a57e3a9b06473794abf0294744842ee79d9892afe1b0a6dd1ed2db"
+    },
+    {
+      "step": "manual_actual_candidate_preview_without_business_write",
+      "elapsed_ms": 46942.89,
+      "changedTables": [],
+      "changedFiles": [],
+      "noBusinessWrite": true,
+      "tableCount": 22,
+      "fileCount": 6
+    },
+    {
+      "step": "actual_manual_keyboard_commit_and_idempotent_exact_replay",
+      "elapsed_ms": 47944.56,
+      "changeId": "3edff984-6994-4133-94b8-886ccbfa4deb",
+      "relationship": "9fbc8dd1-6dac-5dae-80fb-870e6a7db303",
+      "exactSameReceipt": true,
+      "mobile": {
+        "viewport": [
+          390,
+          844
+        ],
+        "documentWidth": 390,
+        "documentHeight": 2347,
+        "bodyWidth": 390,
+        "scope": {
+          "scrollWidth": 369,
+          "clientWidth": 369,
+          "rect": {
+            "x": 11,
+            "y": -524,
+            "width": 369,
+            "height": 1679.015625,
+            "top": -524,
+            "right": 380,
+            "bottom": 1155.015625,
+            "left": 11
+          }
+        }
+      },
+      "trustedKeyboard": true
+    },
+    {
+      "step": "actual_scoped_inverse_undo_preserves_later_personal_note",
+      "elapsed_ms": 49445.5,
+      "original": "3edff984-6994-4133-94b8-886ccbfa4deb",
+      "undo": "8beba0b0-9e65-41e2-99f6-00ac1ef37328",
+      "lateNoteId": "22af2a0c-d695-40b9-bfdf-60721c0d655c",
+      "lateNoteSha256": "ab6873b8e4412138b326ca416a9307c58bd20fc423854566e387c7d6949cfdb4"
+    },
+    {
+      "step": "start_equivalent_native_candidate_same_user_approval",
+      "elapsed_ms": 49707.39
+    },
+    {
+      "step": "actual_native_scope_only_guide_draft_state_may_change",
+      "elapsed_ms": 51294.23,
+      "beforeRevision": 0,
+      "afterRevision": 4,
+      "draftCleared": true,
+      "suggestionsUnchanged": true
+    },
+    {
+      "step": "actual_native_proposal_and_text_JSON_do_not_write",
+      "elapsed_ms": 51302.41,
+      "changedTables": [
+        "guide_state"
+      ],
+      "changedFiles": [],
+      "noBusinessWrite": true,
+      "tableCount": 25,
+      "fileCount": 7
+    },
+    {
+      "step": "actual_native_proposal_matched_call_and_successful_followup",
+      "elapsed_ms": 51334.61,
+      "scopeId": "88ce0b78-1c3c-41f2-83f6-f97fb05c5a77",
+      "proposalId": "9e1ec4c8-03f3-4435-b12c-d672a3f0717b",
+      "nativeCall": "c3-native-actual-ff55be554a394a88bea6d67eaeb8d3b5",
+      "twoActualProviderStages": true,
+      "noFormalRelation": true
+    },
+    {
+      "step": "actual_native_and_manual_same_relationship_operation",
+      "elapsed_ms": 52165.72,
+      "changeId": "4c082834-a15f-443b-bf7c-7e582d07db69",
+      "relationId": "323b0b2d-f88b-54ba-882f-2e76fc303805",
+      "operation": {
+        "node": "6ebd3e30-64f3-4a07-b8b4-4c126859caed",
+        "target": "e7773d6b-d901-4900-8f71-9968008dacec",
+        "kind": "依赖"
+      },
+      "sharedApproval": true
+    },
+    {
+      "step": "actual_escape_returns_same_native_guide_and_focus",
+      "elapsed_ms": 52177.48,
+      "sameProposalId": "9e1ec4c8-03f3-4435-b12c-d672a3f0717b",
+      "sameGuide": true,
+      "focusedOriginalButton": true,
+      "draftValueRetained": true
+    },
+    {
+      "step": "J11_note_body_edit_and_legacy_remove_do_not_change_managed_edge",
+      "elapsed_ms": 52756.05,
+      "changedTables": [],
+      "changedFiles": [],
+      "noBusinessWrite": true,
+      "tableCount": 25,
+      "fileCount": 7
+    },
+    {
+      "step": "actual_note_entry_preselects_stable_ids_without_legacy_write",
+      "elapsed_ms": 53067.96,
+      "changedTables": [],
+      "changedFiles": [],
+      "noBusinessWrite": true,
+      "tableCount": 25,
+      "fileCount": 7
+    },
+    {
+      "step": "actual_note_context_cancel_recovers_unsaved_draft",
+      "elapsed_ms": 53274.1,
+      "changedTables": [],
+      "changedFiles": [],
+      "noBusinessWrite": true,
+      "tableCount": 25,
+      "fileCount": 7
+    },
+    {
+      "step": "start_strict_global_domain_and_child_boundaries",
+      "elapsed_ms": 53345.96
+    },
+    {
+      "step": "permission_change_only_updates_local_application_settings",
+      "elapsed_ms": 53920.39,
+      "changedTables": [],
+      "changedFiles": [],
+      "noBusinessWrite": true,
+      "tableCount": 25,
+      "fileCount": 7
+    },
+    {
+      "step": "cross_domain_stricter_side_invalidates_previous_approval",
+      "elapsed_ms": 53968.72,
+      "changedTables": [],
+      "changedFiles": [],
+      "noBusinessWrite": true,
+      "tableCount": 25,
+      "fileCount": 7
+    },
+    {
+      "step": "new_cross_domain_proposal_and_legacy_relation_both_denied",
+      "elapsed_ms": 54091.46,
+      "changedTables": [],
+      "changedFiles": [],
+      "noBusinessWrite": true,
+      "tableCount": 25,
+      "fileCount": 7
+    },
+    {
+      "step": "cancelled_preview_cannot_apply",
+      "elapsed_ms": 54395.26,
+      "changedTables": [],
+      "changedFiles": [],
+      "noBusinessWrite": true,
+      "tableCount": 25,
+      "fileCount": 7
+    },
+    {
+      "step": "native_child_explicitly_cannot_acquire_write_or_proposal_authority",
+      "elapsed_ms": 54739.54,
+      "changedTables": [],
+      "changedFiles": [],
+      "noBusinessWrite": true,
+      "tableCount": 25,
+      "fileCount": 7
+    },
+    {
+      "step": "C3_global_domain_and_child_contract_checked",
+      "elapsed_ms": 54910.66,
+      "bothDirections": true,
+      "priorApprovalInvalidated": true,
+      "legacyReject": 403,
+      "childProviderCalls": 0
+    },
+    {
+      "step": "start_grouped_and_true_concurrent_mutations",
+      "elapsed_ms": 54910.72
+    },
+    {
+      "step": "actual_grouped_preview_validates_closure_and_writes_nothing",
+      "elapsed_ms": 55015.3,
+      "changedTables": [],
+      "changedFiles": [],
+      "noBusinessWrite": true,
+      "tableCount": 25,
+      "fileCount": 7
+    },
+    {
+      "step": "actual_coincident_map_preserves_world_points_and_separates_clickable_names",
+      "elapsed_ms": 56747.12,
+      "before": [
+        {
+          "id": "c3-group-parent-b77ae59dfd58",
+          "anchor": [
+            173.72,
+            103.12
+          ],
+          "box": {
+            "x": 939.454833984375,
+            "y": 559.97314453125,
+            "width": 121.225830078125,
+            "height": 19.71246337890625
+          },
+          "absent": "true"
+        },
+        {
+          "id": "c3-group-child-7aa9bb0497af",
+          "anchor": [
+            109.4,
+            103.12
+          ],
+          "box": {
+            "x": 869.4342651367188,
+            "y": 511.57720947265625,
+            "width": 109.42193603515625,
+            "height": 19.71246337890625
+          },
+          "absent": "true"
+        },
+        {
+          "id": "c3-group-independent-5aad181c3a25",
+          "anchor": [
+            173.72,
+            103.12
+          ],
+          "box": {
+            "x": 1011.45849609375,
+            "y": 511.57720947265625,
+            "width": 133.02978515625,
+            "height": 19.71246337890625
+          },
+          "absent": "true"
+        }
+      ],
+      "after": [
+        {
+          "id": "c3-group-parent-b77ae59dfd58",
+          "anchor": [
+            173.72,
+            103.12
+          ],
+          "box": {
+            "x": 938.982666015625,
+            "y": 549.5009765625,
+            "width": 122.170166015625,
+            "height": 20.65673828125
+          },
+          "absent": "false"
+        },
+        {
+          "id": "c3-group-child-7aa9bb0497af",
+          "anchor": [
+            109.4,
+            103.12
+          ],
+          "box": {
+            "x": 869.4342651367188,
+            "y": 501.57720947265625,
+            "width": 109.42193603515625,
+            "height": 19.71246337890625
+          },
+          "absent": "false"
+        },
+        {
+          "id": "c3-group-independent-5aad181c3a25",
+          "anchor": [
+            173.72,
+            103.12
+          ],
+          "box": {
+            "x": 1011.45849609375,
+            "y": 501.57720947265625,
+            "width": 133.02978515625,
+            "height": 19.71246337890625
+          },
+          "absent": "false"
+        }
+      ],
+      "mobile": [
+        {
+          "id": "c3-group-parent-b77ae59dfd58",
+          "anchor": [
+            173.72,
+            103.12
+          ],
+          "box": {
+            "x": 114.29124450683594,
+            "y": 551.3340454101562,
+            "width": 77.80345153808594,
+            "height": 13.15521240234375
+          },
+          "absent": "false"
+        },
+        {
+          "id": "c3-group-child-7aa9bb0497af",
+          "anchor": [
+            109.4,
+            103.12
+          ],
+          "box": {
+            "x": 69.9996566772461,
+            "y": 520.8140869140625,
+            "width": 69.68482208251953,
+            "height": 12.55377197265625
+          },
+          "absent": "false"
+        },
+        {
+          "id": "c3-group-independent-5aad181c3a25",
+          "anchor": [
+            173.72,
+            103.12
+          ],
+          "box": {
+            "x": 160.4470977783203,
+            "y": 520.8140869140625,
+            "width": 84.71931457519531,
+            "height": 12.55377197265625
+          },
+          "absent": "false"
+        }
+      ],
+      "sameViewThroughToggle": "1.25,22,0",
+      "threeActualMouseTargets": true,
+      "keyboardOriginalMapTarget": true,
+      "mobileDenseNameTargets": true,
+      "allHitBoxesNonoverlapping": true
+    },
+    {
+      "step": "actual_map_view_does_not_move_world_or_change_plan",
+      "elapsed_ms": 56757.29,
+      "changedTables": [],
+      "changedFiles": [],
+      "noBusinessWrite": true,
+      "tableCount": 25,
+      "fileCount": 7
+    },
+    {
+      "step": "old_version_after_closure_reselection_reject",
+      "elapsed_ms": 56831.66,
+      "changedTables": [],
+      "changedFiles": [],
+      "noBusinessWrite": true,
+      "tableCount": 25,
+      "fileCount": 7
+    },
+    {
+      "step": "actual_user_deselects_parent_dependents_and_only_independent_commits",
+      "elapsed_ms": 57493.78,
+      "changeId": "18249b30-fb86-4241-a018-15975ac4c9b4",
+      "oldVersion": 1,
+      "newVersion": 2,
+      "realRemainingEntityIds": [
+        "c3-group-independent-5aad181c3a25"
+      ],
+      "mobileGeometry": {
+        "viewport": [
+          390,
+          844
+        ],
+        "documentWidth": 390,
+        "documentHeight": 2407,
+        "bodyWidth": 390,
+        "scope": {
+          "scrollWidth": 369,
+          "clientWidth": 369,
+          "rect": {
+            "x": 11,
+            "y": -723,
+            "width": 369,
+            "height": 1998.53125,
+            "top": -723,
+            "right": 380,
+            "bottom": 1275.53125,
+            "left": 11
+          }
+        }
+      }
+    },
+    {
+      "step": "old_confirmation_refused_after_actual_pause",
+      "elapsed_ms": 57740.72,
+      "changedTables": [],
+      "changedFiles": [],
+      "noBusinessWrite": true,
+      "tableCount": 25,
+      "fileCount": 7
+    },
+    {
+      "step": "actual_pause_resume_has_no_formal_write",
+      "elapsed_ms": 57949.05,
+      "changedTables": [],
+      "changedFiles": [],
+      "noBusinessWrite": true,
+      "tableCount": 25,
+      "fileCount": 7
+    },
+    {
+      "step": "actual_cancelled_proposal_cannot_replay",
+      "elapsed_ms": 58050.03,
+      "changedTables": [],
+      "changedFiles": [],
+      "noBusinessWrite": true,
+      "tableCount": 25,
+      "fileCount": 7
+    },
+    {
+      "step": "real_simultaneous_identical_confirm_two_TCP_same_receipt",
+      "elapsed_ms": 58528.7,
+      "changeId": "8f5a2af2-dcdf-4bac-abdd-6ef1e7d3fb5b",
+      "status": [
+        200,
+        200
+      ],
+      "exactResponseEquality": true,
+      "createdEntities": 1
+    },
+    {
+      "step": "conflict_repreview_only_rebases_draft",
+      "elapsed_ms": 59640.08,
+      "changedTables": [],
+      "changedFiles": [],
+      "noBusinessWrite": true,
+      "tableCount": 25,
+      "fileCount": 7
+    },
+    {
+      "step": "actual_parallel_distinct_proposals_conflict_then_explicit_revision_recovery",
+      "elapsed_ms": 59747.24,
+      "concurrentStatuses": [
+        200,
+        409
+      ],
+      "losingProposal": "d172e886-628e-4187-b8d0-28ef3aed96a4",
+      "oldVersion": 1,
+      "newVersion": 2,
+      "newReceipt": "aa8aab47-2aaa-4feb-9a3b-aecac5d3cb4a"
+    },
+    {
+      "step": "start_actual_native_revoke_permission",
+      "elapsed_ms": 59936.56
+    },
+    {
+      "step": "actual_native_scope_only_guide_draft_state_may_change",
+      "elapsed_ms": 61389.69,
+      "beforeRevision": 4,
+      "afterRevision": 8,
+      "draftCleared": true,
+      "suggestionsUnchanged": true
+    },
+    {
+      "step": "actual_native_proposal_and_text_JSON_do_not_write",
+      "elapsed_ms": 61402.5,
+      "changedTables": [
+        "guide_state"
+      ],
+      "changedFiles": [],
+      "noBusinessWrite": true,
+      "tableCount": 25,
+      "fileCount": 7
+    },
+    {
+      "step": "actual_native_proposal_matched_call_and_successful_followup",
+      "elapsed_ms": 61429.7,
+      "scopeId": "3091eaa2-5ede-40f7-b77d-9ba0b758ef0d",
+      "proposalId": "00f75e24-ca82-46c7-9a93-8f4556f77fc2",
+      "nativeCall": "c3-native-actual-a9fcb245af0a4a05a9f558169f7a4ab8",
+      "twoActualProviderStages": true,
+      "noFormalRelation": true
+    },
+    {
+      "step": "revoked_temporary_permission_rejects_native_confirm",
+      "elapsed_ms": 61523.86,
+      "changedTables": [],
+      "changedFiles": [],
+      "noBusinessWrite": true,
+      "tableCount": 25,
+      "fileCount": 7
+    },
+    {
+      "step": "revocation_sticks_after_new_permission_same_task",
+      "elapsed_ms": 61611.18,
+      "changedTables": [],
+      "changedFiles": [],
+      "noBusinessWrite": true,
+      "tableCount": 25,
+      "fileCount": 7
+    },
+    {
+      "step": "end_of_task_expires_native_confirm",
+      "elapsed_ms": 61722.9,
+      "changedTables": [],
+      "changedFiles": [],
+      "noBusinessWrite": true,
+      "tableCount": 25,
+      "fileCount": 7
+    },
+    {
+      "step": "real_task_permission_epoch_and_end_no_formal_writes",
+      "elapsed_ms": 61758.95,
+      "changedTables": [],
+      "changedFiles": [],
+      "noBusinessWrite": true,
+      "tableCount": 25,
+      "fileCount": 7
+    },
+    {
+      "step": "start_real_sources_JR93_workflow",
+      "elapsed_ms": 61924.75
+    },
+    {
+      "step": "actual_claim_bound_provenance_approval_no_formal_write",
+      "elapsed_ms": 62916.44,
+      "changedTables": [],
+      "changedFiles": [],
+      "noBusinessWrite": true,
+      "tableCount": 25,
+      "fileCount": 20
+    },
+    {
+      "step": "JR93_actual_ten_derivatives_no_independence_and_scope_restored_only_for_X",
+      "elapsed_ms": 65642.52,
+      "appliedProofChange": "4b949dae-ed5e-4220-9734-ace0a65e0916",
+      "tenActualDerivativeOriginals": true,
+      "exactDuplicateNotIndependent": true,
+      "unknownNotSupport": true,
+      "sourceId": "7c853893-a203-4a93-972d-8fe3f032624f",
+      "postWithdrawSameSourceId": true,
+      "edgeX": "323b0b2d-f88b-54ba-882f-2e76fc303805",
+      "edgeY": "db8089fd-75f2-5478-8f87-8c7dda8dbbac",
+      "XStatus": "confirmed",
+      "XIndependent": 1,
+      "YStatus": "pending",
+      "YIndependent": 0,
+      "YExcludedFromConfirmedNavigation": true,
+      "learningAndHistoricalGeometryUnchanged": true,
+      "mobileGeometry": {
+        "viewport": [
+          390,
+          844
+        ],
+        "documentWidth": 390,
+        "documentHeight": 3427,
+        "bodyWidth": 390,
+        "scope": {
+          "scrollWidth": 369,
+          "clientWidth": 369,
+          "rect": {
+            "x": 11,
+            "y": 137,
+            "width": 369,
+            "height": 924.328125,
+            "top": 137,
+            "right": 380,
+            "bottom": 1061.328125,
+            "left": 11
+          }
+        }
+      }
+    },
+    {
+      "step": "actual_source_read_return_same_stable_relation_without_write",
+      "elapsed_ms": 66298.87,
+      "changedTables": [],
+      "changedFiles": [],
+      "noBusinessWrite": true,
+      "tableCount": 25,
+      "fileCount": 20
+    },
+    {
+      "step": "start_C2_JR101_regression",
+      "elapsed_ms": 66753.72
+    },
+    {
+      "step": "C3_JR101_cancelled_public_preview_no_artifact",
+      "elapsed_ms": 67801.08,
+      "changedTables": [],
+      "changedFiles": [],
+      "noBusinessWrite": true,
+      "tableCount": 25,
+      "fileCount": 20
+    },
+    {
+      "step": "C3_JR101_public_preview_equals_download_originals_unchanged",
+      "elapsed_ms": 68184.97,
+      "changedTables": [],
+      "changedFiles": [],
+      "noBusinessWrite": true,
+      "tableCount": 25,
+      "fileCount": 20
+    },
+    {
+      "step": "actual_C3_public_export_exact_and_anonymous",
+      "elapsed_ms": 68185.01,
+      "sha256": "a1c36c7a454354ec8406110d697a75563671732c9cb7fbd3e3c06ccd5b6b8b4a",
+      "downloadBytes": 306,
+      "noSourceSideEffects": true,
+      "noPrivateAttachment": true
+    },
+    {
+      "step": "start_C2_JR96_regression",
+      "elapsed_ms": 68246.79
+    },
+    {
+      "step": "actual_browser_data_only_backup",
+      "elapsed_ms": 68534.77,
+      "sha256": "1a074694e48d31be939492883d66d4587596fd0da0c20f11d5cc0ce536a341c5",
+      "entries": [
+        "universe.json",
+        "knowledge/067a5b75-eb59-4801-8de7-9f2d2fd8d57b.md",
+        "knowledge/22af2a0c-d695-40b9-bfdf-60721c0d655c.md",
+        "knowledge/22bbbf12-37d7-49f3-8fca-4de26a234541.md",
+        "knowledge/2aec520f-712f-4071-8f3d-10251458a546.md",
+        "knowledge/2c006c16-135c-40db-840e-358f6ece5e6a.md",
+        "knowledge/3e8c65f4-03a9-4407-9e4b-d8207c27fea9.md",
+        "knowledge/4469c758-a27a-4a2c-9c75-57676f85a98c.md",
+        "knowledge/4a61b109-6789-4d6b-9a87-0675335a70d1.md",
+        "knowledge/51cc8f91-75ee-4fd1-bb7b-46c59fce852e.md",
+        "knowledge/62543461-c15b-411f-beee-70ef1e6df58c.md",
+        "knowledge/6d4902f7-fdcb-45bd-832b-81a65efa5c90.md",
+        "knowledge/6ebd3e30-64f3-4a07-b8b4-4c126859caed.md",
+        "knowledge/75d716ed-a1dd-4441-b2aa-09936bc00614.md",
+        "knowledge/7c853893-a203-4a93-972d-8fe3f032624f.md",
+        "knowledge/a78fc155-4664-4ec7-97d9-eebe01a38a01.md",
+        "knowledge/af87cc6f-fde1-46f2-8212-a6868bf01237.md",
+        "knowledge/b6e6619c-e7af-46f8-9477-0f6f2d92bfb6.md",
+        "knowledge/da1f97b0-69ac-4911-abdc-d4ff789f36d2.md",
+        "knowledge/e7773d6b-d901-4900-8f71-9968008dacec.md",
+        "database/cognisphere.db",
+        "manifest.json"
+      ],
+      "credentialPresent": false
+    },
+    {
+      "step": "real_workspace_picker_open",
+      "elapsed_ms": 69526.49,
+      "matchingWorkspace": true
+    },
+    {
+      "step": "actual_JR96_data_history_survive_old_approval_scope_does_not",
+      "elapsed_ms": 69569.98,
+      "stableWorkspaceId": "99769ec3-e2a6-47af-b6dd-17c7b3a24794",
+      "differentInstance": true,
+      "historyCount": 9,
+      "oldApprovalOnCopyRejected": true,
+      "copyOffline": true,
+      "copyApprovalsPolicyReset": true,
+      "originGuideConfigurationPreserved": true,
+      "providerCalls": 0
+    },
+    {
+      "step": "real_volatile_permission_vs_persisted_pause",
+      "elapsed_ms": 70539.97,
+      "changedTables": [],
+      "changedFiles": [],
+      "noBusinessWrite": true,
+      "tableCount": 25,
+      "fileCount": 20
+    },
+    {
+      "step": "start_restart_checkpoint",
+      "elapsed_ms": 70811.89
+    },
+    {
+      "step": "actual_restart_paused_cannot_dispatch_any_old_approval",
+      "elapsed_ms": 73014.03,
+      "changedTables": [],
+      "changedFiles": [],
+      "noBusinessWrite": true,
+      "tableCount": 25,
+      "fileCount": 20
+    },
+    {
+      "step": "real_checkpoint_recovery_requires_fresh_confirmation",
+      "elapsed_ms": 74268.33,
+      "changedTables": [],
+      "changedFiles": [],
+      "noBusinessWrite": true,
+      "tableCount": 25,
+      "fileCount": 20
+    },
+    {
+      "step": "actual_restart_local_settings_and_pause_checkpoint_same_identity",
+      "elapsed_ms": 74398.14,
+      "profileUnchanged": true,
+      "sameProposalId": "27105207-d612-4701-9bee-4d9be393a357",
+      "previousVersion": 2,
+      "nextVersion": 3,
+      "modelSettingPreserved": true,
+      "scopeNotReplayed": true
+    },
+    {
+      "step": "real_wall_clock_expired_approval_rejects_without_DB_write",
+      "elapsed_ms": 79018.43,
+      "acceleratedTTLSeconds": 3,
+      "status": 409,
+      "expiredStatusReturned": true,
+      "exactDBAndFiles": true
+    },
+    {
+      "step": "actual_expired_candidate_clear_action_and_no_confirm",
+      "elapsed_ms": 80583.73
+    },
+    {
+      "step": "real_process_exit_SQLite_single_transaction_rollback_after_writing_3_tables_and_receipt",
+      "elapsed_ms": 83779.36,
+      "exitCode": 71,
+      "stoppedAfterNativeDBWrites": true,
+      "actualSkyLinkEvidenceRowsTouched": true,
+      "noPartialDatabaseOrOriginalFileChange": true,
+      "actualHealthyRestart": true,
+      "staleReplayRejected": true
+    },
+    {
+      "step": "start_C4_real_new_mixed_file_SQL_interruptions",
+      "elapsed_ms": 83784.94
+    },
+    {
+      "step": "C4_real_precommit_process_exit_no_formal_partial_data",
+      "elapsed_ms": 86455.95,
+      "exitCode": 73,
+      "exactDBVisibleFiles": true,
+      "oldApprovalRejected": true,
+      "internalUncommittedStageCount": 1,
+      "internalOrphanCount": 0,
+      "notVisibleNote": true
+    },
+    {
+      "step": "C4_real_postcommit_process_exit_actual_recovery_exact_idempotent",
+      "elapsed_ms": 89153.23,
+      "exitCode": 74,
+      "noteId": "9f22f393-c2fc-5318-9b32-e9e596826560",
+      "changeId": "0b48e7c9-3d9f-4228-94d0-b13a7e5b9af0",
+      "stagedFileRecovered": true,
+      "oldOriginalRetained": true,
+      "exactlyOneStableReceipt": true
+    },
+    {
+      "step": "completed_real_C4_candidate_and_C3_regression",
+      "elapsed_ms": 89308.45,
+      "loopbackProviderCalls": 27,
+      "externalRequests": 0,
+      "pageErrors": 0
+    }
+  ],
+  "external_attempts": [],
+  "page_errors": [],
+  "loopback_responses": 1105
+}

@@ -2,6 +2,8 @@ import {saveError,saveFile} from './saveFile'
 import {flushSync} from 'react-dom'
 import {useMemo,useRef,useState} from 'react'
 import type {Body} from './BodyEditor'
+import {C4PlanReview} from './C4PlanReview'
+import {previewPublic,changeDomainStatus,confirmDomain,listDomain,type C4Plan,type C4Receipt} from './C4DomainClient'
 import './v2r-sharing.css'
 
 type Item={id:string,name:string,parent:string}
@@ -10,7 +12,6 @@ type AttachmentSelection={id:string;nodeId:string;name:string}
 type AttachmentDetail={id:string;name:string;reason:string;nodeIds?:string[];shareEligible?:boolean}
 type Template={format:string,nodes:Item[],resources:{node:string;reference:string}[],routes:{source:string;target:string}[];attachments?:PublicAttachment[]}
 type Pair=[string,string]
-type Plan={added:number,duplicates:string[],resources:number,routes:number}
 type ExportInput={path:string;selected:string[];appearance:boolean;resources:Pair[];routes:Pair[];rename:Record<string,string>;remove:string[];attachments:AttachmentSelection[];attachmentAliases:Record<string,string>}
 type ExportReceipt={previewToken:string;package:Template;items:{id:string;publicId:string;name:string}[];excluded:{personalNotes:number;aiNotes:number;attachments:number;tags?:number|null;tagsAvailable?:boolean;tagNotice?:string;credentials:boolean;attachmentDetails?:AttachmentDetail[]};attachmentDetails?:AttachmentDetail[];includedAttachments?:PublicAttachment[];routeSemantics?:string}
 
@@ -25,10 +26,10 @@ function canonical(value:unknown):string{
  return '{'+Object.entries(value).sort(([a],[b])=>a.localeCompare(b)).map(([k,v])=>JSON.stringify(k)+':'+canonical(v)).join(',')+'}'
 }
 
-export function Sharing({path,token,bodies}:{path:string,token:string,bodies:Body[]}){
+export function Sharing({path,token,bodies,onApplied}:{path:string,token:string,bodies:Body[];onApplied?:(receipt:C4Receipt)=>void}){
   const dialog=useRef<HTMLDialogElement>(null)
   const [mode,setMode]=useState<'export'|'import'>('export'),[chosen,choose]=useState<string[]>([])
-  const [appearance,style]=useState(false),[pkg,show]=useState<Template>(),[plan,review]=useState<Plan>()
+  const [appearance,style]=useState(false),[pkg,show]=useState<Template>(),[plan,review]=useState<C4Plan>()
   const [refs,setRefs]=useState<Pair[]>([]),[routes,setRoutes]=useState<Pair[]>([])
   const [attachmentSelections,setAttachmentSelections]=useState<AttachmentSelection[]>([]),[attachmentAliases,setAttachmentAliases]=useState<Record<string,string>>({}),[attachmentTargets,setAttachmentTargets]=useState<Record<string,string>>({})
   const [rename,setRename]=useState<Record<string,string>>({}),[remove,setRemove]=useState<string[]>([])
@@ -42,6 +43,12 @@ export function Sharing({path,token,bodies}:{path:string,token:string,bodies:Bod
     if(!r.ok){const response=await r.json().catch(()=>null),detail=response?.detail;throw Error(typeof detail==='string'?detail:typeof detail?.message==='string'?detail.message:'操作失败：请检查模板格式、公开标识及工作区后重试。')}return r.json()
   }
   async function run(fn:()=>Promise<void>){wait(true);warn('');setNotice('');try{await fn()}catch(e){warn(e instanceof Error?e.message:'操作失败：请检查模板格式、公开标识及工作区后重试。')}finally{wait(false)}}
+  const importCtx={path,token}
+  function updateImportSelection(ids:string[]){if(!plan)return;void run(async()=>review(await previewPublic(importCtx,{proposalId:plan.proposalId,expectedVersion:plan.version,selected:ids})))}
+  function restoreImport(){if(!plan)return;void run(async()=>{const list=await listDomain(importCtx),latest=list.find(x=>x.proposalId===plan.proposalId);if(!latest)throw Error('无法恢复此候选。');review(await previewPublic(importCtx,{proposalId:latest.proposalId,expectedVersion:latest.version}))})}
+  function stopImport(action:'pause'|'cancel'){if(!plan)return;void run(async()=>{review(await changeDomainStatus(importCtx,plan,action));setNotice(action==='pause'?'已保存暂停检查点，可在建域工作台继续恢复。':'已取消导入，原工作区未改变。')})}
+  const importLock=useRef(false)
+  function commitImport(){if(!plan||importLock.current)return;importLock.current=true;void run(async()=>{try{const result=await confirmDomain(importCtx,plan);review({...plan,status:'committed',summaryOnly:true});setNotice('已正式导入所选项目；模板导航和附件元数据不代表正式知识关系、原文件或学习成果。');onApplied?.(result);if(!onApplied)location.reload()}finally{importLock.current=false}})}
   const [expanded,setExpanded]=useState(false)
   const large=bodies.length>1000
   const renderContents=!large||expanded
@@ -110,19 +117,17 @@ export function Sharing({path,token,bodies}:{path:string,token:string,bodies:Bod
       <section className="cg-public-excluded" aria-label="明确排除的私有内容"><h4>不会公开的内容</h4><p>个人笔记 {receipt.excluded.personalNotes} · AI 笔记 {receipt.excluded.aiNotes} · 排除的附件元数据 {receipt.excluded.attachments}（原件全部不公开）</p>{receipt.excluded.tagsAvailable===false?<p>{receipt.excluded.tagNotice||'当前无独立标签存储，不导出标签。'}</p>:<p>标签 {receipt.excluded.tags??'未提供'}</p>}<p>凭据、隐藏配置、原始笔记、学习记录与附件原件均不进入公开文件。附件仅可按许可单独选中、匿名命名，分享名称与类型元数据，不含文件内容、路径或哈希。</p>
       {attachments.length>0&&<details><summary>核对排除的附件</summary><ul className="cg-public-attachment-list">{attachments.map((a,index)=>{const targets=(a.nodeIds??[]).filter(id=>receipt.items.some(item=>item.id===id)&&!remove.includes(id));const name=attachmentAliases[a.id]??'公开附件 '+(index+1),target=attachmentTargets[a.id]??(targets.length===1?targets[0]:'');return <li key={a.id} data-excluded-attachment={a.id}><p>{a.name} · {a.reason||'私有原件不导出'}</p>{a.shareEligible&&targets.length>0?<><label>公开附件名称 · {a.name}<input maxLength={80} value={name} onChange={e=>setAttachmentAlias(a.id,e.target.value)}/></label><label>附件公开归属 · {a.name}<select value={target} onChange={e=>setAttachmentTargets(old=>({...old,[a.id]:e.target.value}))}><option value="">选择已包含节点</option>{targets.map(id=><option key={id} value={id}>{rename[id]??title(id)}</option>)}</select></label><button disabled={!name.trim()||!target||attachmentSelections.some(x=>x.id===a.id)} onClick={()=>selectAttachment(a,name,target)}>加入附件元数据（不含原件）</button></>:<small>本附件无可公开的元数据范围，继续排除。</small>}</li>})}</ul></details>}</section>
       {(attachmentSelections.length>0||receipt.package.attachments?.length!==undefined)&&<section className="cg-public-excluded" aria-label="已选附件元数据"><h4>已选附件元数据（不含文件内容）</h4>{attachmentSelections.map(a=><article key={a.id} data-selected-attachment={a.id}><label>已选公开附件名 · {a.id}<input value={a.name} maxLength={80} onChange={e=>setAttachmentAlias(a.id,e.target.value)}/></label><p>归属：{rename[a.nodeId]??title(a.nodeId)}</p><button onClick={()=>removeAttachment(a.id)}>移除此附件元数据</button></article>)}{receipt.package.attachments?.map((a,i)=><p key={i}>{a.name} · {a.mediaType} · {nameForPublic(a.node)} · 仅元数据</p>)}</section>}
-      {receipt.package.format==='cognisphere.public.v2'&&<p>附件元数据将生成公开模板 v2；当前导入仅支持 v1。需要当前可直接导入的版本时请移除附件元数据后重新预览。</p>}
+      {receipt.package.format==='cognisphere.public.v2'&&<p>公开模板 v2 支持选择性导入附件名称与类型元数据，不包含可打开的附件原件。</p>}
       <details><summary>核对实际导出 JSON（名称、字段、路线和资源）</summary><pre data-testid="v2r-public-json">{JSON.stringify(receipt.package,null,2)}</pre></details>
       <div className="cg-public-actions"><button className="cg-primary" disabled={dirty||!approvedInput||!receipt.package.nodes.length} onClick={()=>void download()}>确认并下载公开模板</button><button onClick={cancelExport}>取消导出</button></div>
     </section>}
     </>:<>
+    <p>导入模板不会还原私人笔记、真实学习证据或附件原件。公开的导航仅是模板参考。请逐项选择节点、资源、路线及附件元数据，依赖未选时须先解决。</p>
     <label>模板文件<input type="file" accept=".json" onChange={e=>{const f=e.target.files?.[0];clear();e.target.value='';if(f)void run(async()=>{
-      if(f.size>1000000)throw Error('模板过大。');const p:Template=JSON.parse(await f.text());if(p?.format==='cognisphere.public.v2')throw Error('当前导入支持 v1；本文件的公开附件元数据将在后续导入阶段支持。');if(p?.format!=='cognisphere.public.v1'||!Array.isArray(p.nodes)||!p.nodes.length||p.nodes.length>2000)throw Error('模板格式无效。')
-      await api('preview',{template:p,selected:[p.nodes[0].id]});show(p)
+      if(f.size>1000000)throw Error('模板过大。');const p:Template=JSON.parse(await f.text());if(!['cognisphere.public.v1','cognisphere.public.v2'].includes(p?.format)||!Array.isArray(p.nodes)||!p.nodes.length||p.nodes.length>2000)throw Error('模板格式无效。')
+      review(await previewPublic(importCtx,{template:p,selected:[]}));show(p)
     })}}/></label>
-    {pkg&&<><Pick items={pkg.nodes} selected={chosen} change={x=>{review(undefined);choose(x)}}/>
-    <button disabled={!chosen.length} onClick={()=>run(async()=>review(await api('preview',{template:pkg,selected:chosen})))}>检查重复项</button></>}
-    {plan&&<><p>新增 {plan.added} · 重复 {plan.duplicates.length}：{plan.duplicates.join('、')||'无'} · 资源 {plan.resources} · 路线 {plan.routes}</p>
-    <button onClick={()=>run(async()=>{await api('import',{template:pkg,selected:chosen});location.reload()})}>确认导入分支</button></>}
+    {pkg&&plan&&<C4PlanReview plan={plan} busy={busy} onSelect={updateImportSelection} onResume={restoreImport} onStatus={stopImport} onConfirm={commitImport}/>}
     </>}</fieldset>{notice&&<p role="status">{notice}</p>}{err&&<p role="alert">{err}</p>}<button disabled={busy} onClick={()=>dialog.current?.close()}>关闭模板</button>
     </>}
   </dialog></>

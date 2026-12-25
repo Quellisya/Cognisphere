@@ -58,7 +58,7 @@ def inspect_workspace(root):
         db.close()
 
 
-def routes(current, authorize):
+def routes(current, authorize,recover_pending=None):
     router = APIRouter(prefix="/api/workspace", dependencies=[Depends(authorize)])
 
     @router.post("/location")
@@ -92,6 +92,7 @@ def routes(current, authorize):
             pending = current.with_name(str(uuid4()) + ".tmp")
             pending.write_text(json.dumps({"path":str(root)}), "utf8")
             with notes.lock:
+                if recover_pending:recover_pending(root)
                 pending.replace(current)
             return workspace
         except (ValueError, KeyError, TypeError, OSError, sqlite3.Error):

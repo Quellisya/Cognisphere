@@ -13,8 +13,8 @@ from sqlalchemy import text
 
 CATALOG=(
     dict(id="inspect_scope",name="检查任务范围",description="读取本次明确选择的 Skill 能力与确认要求；不读取笔记，不建图。",confirmation="none",availableInC1=True),
-    dict(id="create_planet",name="创建星球",description="正式星球需经领域预览和确认。C1 尚不开放执行。",confirmation="required",availableInC1=False),
-    dict(id="create_knowledge",name="收录知识",description="正式知识收录需经确认，首次核验前仅待建。C1 尚不开放执行。",confirmation="required",availableInC1=False),
+    dict(id="create_planet",name="创建星球",description="C4 正式星球需经用户显式选择、领域预览及确认；原生调用仅草拟。",confirmation="required",availableInC1=False,availableInC4=True),
+    dict(id="create_knowledge",name="收录知识",description="C4 显式建域仅批准已选闭包，收录后待核验，未选仍为候选。",confirmation="required",availableInC1=False,availableInC4=True),
     dict(id="create_relation",name="建立关系",description="正式关系需依据及两端权限确认；C3 原生调用只起草关系提案，不会提交。",confirmation="required",availableInC1=False,availableInC3=True),
     dict(id="draft_learning_plan",name="草拟学习计划",description="学习计划须经预算、目标及锁定项校验；C1 尚不开放执行。",confirmation="required",availableInC1=False),
 )

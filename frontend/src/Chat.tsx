@@ -15,13 +15,13 @@ import {useGuideDraft} from './V2RGuideDraft'
 import {V2RSkillEditor} from './V2RSkillEditor'
 import {GuideAccess,type GuideScope,type GuideMaterialGrant} from './V2RGuideAccess'
 type ReplyOrigin={replyId:string;receipt:string}
-type GuideMessage={question:string;answer:string;rawReply?:string;origin?:ReplyOrigin;proposalId?:string}
+type GuideMessage={question:string;answer:string;rawReply?:string;origin?:ReplyOrigin;proposalId?:string;domainProposalId?:string;domainMode?:'planet'|'domain'}
 
 export function Chat(props:Parameters<typeof Conversation>[0]) {
   return <Conversation key={props.path} {...props}/>
 }
 
-function Conversation({settingsRequest=0,token,path,commit,bodies=[],locate,onLocateKnowledge,scopedGuide=false,workspaceIdentity,onOpenSuggestions,onNotesChanged,onOpenProposal}: {settingsRequest?:number,locate:(body:Body)=>void,bodies?:Body[],token:string,path?:string,commit?:(added:Body[])=>Promise<void>,onLocateKnowledge?:(plot:import('./V2RSurfaceClient').KnowledgePlot)=>void,scopedGuide?:boolean,workspaceIdentity?:string,onOpenSuggestions?:()=>void,onNotesChanged?:()=>void,onOpenProposal?:(id:string)=>void}) {
+function Conversation({settingsRequest=0,token,path,commit,bodies=[],locate,onLocateKnowledge,scopedGuide=false,workspaceIdentity,onOpenSuggestions,onNotesChanged,onOpenProposal,onOpenDomain}: {settingsRequest?:number,locate:(body:Body)=>void,bodies?:Body[],token:string,path?:string,commit?:(added:Body[])=>Promise<void>,onLocateKnowledge?:(plot:import('./V2RSurfaceClient').KnowledgePlot)=>void,scopedGuide?:boolean,workspaceIdentity?:string,onOpenSuggestions?:()=>void,onNotesChanged?:()=>void,onOpenProposal?:(id:string)=>void,onOpenDomain?:(target:{proposalId?:string;initialMode?:'planet'|'domain';initialTitle?:string})=>void}) {
   const t=useText()
   const scoped=!!(scopedGuide&&path)
   const scope=path?'?path='+encodeURIComponent(path):''
@@ -115,11 +115,11 @@ function Conversation({settingsRequest=0,token,path,commit,bodies=[],locate,onLo
     clarify(undefined)
     if(!scoped){preview(undefined);setTree(undefined);remember([])}
   },[service,model])
-  async function send(test: boolean, galaxy=false, structure=false, longTerm=false, analogy=false, proposalMode=false) {
+  async function send(test: boolean, galaxy=false, structure=false, longTerm=false, analogy=false, proposalMode=false,domainMode?:'planet'|'domain') {
 
     const ordinary = !test && !galaxy && !structure && !longTerm && !analogy
     const explicitSkill=scoped&&activeSkill&&prompt.includes(activeSkill.selector)?activeSkill:undefined
-    const intent = ordinary && path && !explicitSkill && !proposalMode ? guideIntent(prompt) : 'chat'
+    const intent = ordinary && path && !explicitSkill && !proposalMode && !domainMode ? guideIntent(prompt) : 'chat'
     function answer(text:string,provenance?:{rawReply:string;origin:ReplyOrigin}) {
       setHistory(previous=>[...previous,{question:prompt,answer:text,...provenance}])
       show('')
@@ -127,6 +127,7 @@ function Conversation({settingsRequest=0,token,path,commit,bodies=[],locate,onLo
       allow(false)
     }
     if(proposalMode&&(!canPropose||!explicitSkill||personal.context.memories.length||materialGrant))return show('请在已授权的父任务中明确选择关系 Skill；不能把其他记忆或资料合并发送。')
+    if(domainMode&&(!canProposeDomain||!explicitSkill||personal.context.memories.length||materialGrant||domainMode==='domain'&&!domainSkill))return show('请明确选择有对应能力且已授权的父任务 Skill；其他记忆和资料不能合并发送。')
     if (ordinary && intent!=='chat') clarify(undefined)
     if (intent==='inspect') return answer(scoped?'可在认知核心的统一建议区查看、暂缓和忽略已有建议。离线不会自动调用模型。':'自动巡检尚未接入，请在更多工具中查看维护功能。')
     if (intent==='review') return answer('对话复习尚未接入，请打开复习面板。')
@@ -146,7 +147,7 @@ function Conversation({settingsRequest=0,token,path,commit,bodies=[],locate,onLo
     if(scoped&&intent!=='lookup'&&mode==='skip')return show('当前仅离线；草稿仍保留。可配置服务或使用本地检索。')
     if(scoped&&intent!=='lookup'&&mode==='online'&&!paid)return show('请授权本次可能付费的在线调用。')
     if (intent!=='lookup' && mode==='online' && !ready) return show(t('请先保存 API 配置'))
-    const continuation = ordinary && intent==='chat'&&!proposalMode ? pending : undefined
+    const continuation = ordinary && intent==='chat'&&!proposalMode&&!domainMode ? pending : undefined
     const ordinal = intent==='revise' && prompt.match(/第([一二三四五六七八九十\d]+)项/)
     const index = ordinal ? (/^\d+$/.test(ordinal[1]) ? Number(ordinal[1])-1 : '一二三四五六七八'.split('').indexOf(ordinal[1])) : -1
     if (ordinal && !plan?.branches[index]) return answer('请指定星系预览中已有的分支序号。')
@@ -173,7 +174,7 @@ function Conversation({settingsRequest=0,token,path,commit,bodies=[],locate,onLo
         return
       }
       const resolved = test||scoped ? model : personal.resolve(analogy?'类比发现':longTerm?'目标提取':structure?'知识结构':galaxy?'星系规划':'对话')
-      const outgoing = proposalMode ? prompt : test ? 'Reply OK' : analogy ?
+      const outgoing = proposalMode||domainMode ? prompt : test ? 'Reply OK' : analogy ?
             '发现输入概念的一条跨领域类比，不可视为等价。只输出 JSON {"target":"另一领域的概念，最多80字","shared":"共同机制","difference":"具体差异","limit":"类比失效条件"}。输入：'+prompt : longTerm ?
             '从用户消息提取长期目标，仅返回 JSON。types 为考试、实践、知识、能力、探索的多选数组，scope 范围，deadline 期限 YYYY-MM-DD，budget 时间预算，outcome 可验证成果。未知字段省略，禁止推测。消息：' + prompt : structure ?
             '为知识补齐从最上层到输入概念的归属路径及直属下游，名称唯一，合计最多16项。仅输出 JSON，示例 {"path":["人工智能","机器学习","深度学习","注意力机制"],"children":["Query","Key","Value"]}。输入：'+input : galaxy ?
@@ -186,18 +187,29 @@ function Conversation({settingsRequest=0,token,path,commit,bodies=[],locate,onLo
       const response = await fetch(scoped?'/api/v2/guide/chat':'/api/chat'+scope, {
         method:'POST',signal:controller.signal,headers:{'Content-Type':'application/json','X-Session':token},
         body:JSON.stringify(scoped?{path,prompt:outgoing,...personal.context,...(accessScope?{scopeId:accessScope.id}:{}),...(materialGrant?{materialGrant:materialGrant.grantToken}:{}),...(mode==='online'&&paid?{allowPaid:true}:{}),
-          ...(selectedSkill?{skillId:selectedSkill.id,skillVersion:selectedSkill.version}:{}),...(proposalMode?{proposalMode:true}:{})}:
+          ...(selectedSkill?{skillId:selectedSkill.id,skillVersion:selectedSkill.version}:{}),...(proposalMode?{proposalMode:true}:{}),...(domainMode?{domainMode}:{})}:
           {mode,endpoint,model:resolved,prompt:outgoing,...(!test&&personal.context),...grant})
       })
       if (controller.signal.aborted) return
       if (response.status === 429) {const data=scoped?await response.json().catch(()=>null):null;return show(typeof data?.detail==='string'?data.detail:"预算不足或费用未知，已停止调用")}
       if ([408,504].includes(response.status)) return show(t('连接超时，请重试'))
       if(!response.ok){if(scoped){const data=await response.json().catch(()=>null);return show(typeof data?.detail==='string'?data.detail:typeof data?.detail?.message==='string'?data.detail.message:'请求失败，请检查配置后重试。')}throw Error()}
-      const {reply,toolReceipt,followup,skill:returnedSkill,replyOrigin,proposal}=await response.json()
+      const {reply,toolReceipt,followup,skill:returnedSkill,replyOrigin,proposal,domainProposal}=await response.json()
       if (controller.signal.aborted) return
       if (typeof reply!=='string' || !reply.trim()) return show('回复格式无效，请重试')
       const provenance=scoped&&typeof replyOrigin?.replyId==='string'&&typeof replyOrigin?.receipt==='string'?{rawReply:reply,origin:{replyId:replyOrigin.replyId,receipt:replyOrigin.receipt}}:undefined
       if(!scoped){localStorage.setItem('ai-mode',mode);localStorage.setItem('ai-model',model);if(mode==='local')localStorage.setItem('ai-address',endpoint)}
+      if(scoped&&selectedSkill&&domainMode){
+        if(toolReceipt?.tool!=='propose_domain'||typeof toolReceipt.callId!=='string'||!toolReceipt.callId||toolReceipt.status!=='preview-only'||toolReceipt.confirmationRequired!==true||toolReceipt.writesPerformed!==0||
+          followup!==true||returnedSkill?.id!==selectedSkill.id||returnedSkill?.version!==selectedSkill.version||toolReceipt.skillId!==selectedSkill.id||toolReceipt.skillVersion!==selectedSkill.version||
+          typeof domainProposal?.proposalId!=='string'||!domainProposal.proposalId||domainProposal.origin!=='native'||domainProposal.scopeId!==accessScope?.id||domainProposal.mode!==domainMode||
+          toolReceipt.proposalId!==domainProposal.proposalId||!Number.isInteger(domainProposal.version)||toolReceipt.version!==domainProposal.version){
+          return show('未取得同一任务的完整原生建域候选回执，草稿保留。')
+        }
+        setHistory(previous=>[...previous,{question:prompt,answer:reply,...provenance,domainProposalId:domainProposal.proposalId,domainMode}])
+        show(domainMode==='planet'?'已生成建星候选；普通建星仅落地目标星球及必要上层。':'已生成建域候选，尚未收录任何知识；可逐项审阅。')
+        setActiveSkill(undefined);draft('');return
+      }
       if(scoped&&selectedSkill&&proposalMode){
         if(toolReceipt?.tool!=='propose_changes'||typeof toolReceipt.callId!=='string'||!toolReceipt.callId||toolReceipt.status!=='preview-only'||toolReceipt.confirmationRequired!==true||toolReceipt.writesPerformed!==0||
           followup!==true||returnedSkill?.id!==selectedSkill.id||returnedSkill?.version!==selectedSkill.version||toolReceipt.skillId!==selectedSkill.id||toolReceipt.skillVersion!==selectedSkill.version||
@@ -273,6 +285,9 @@ function Conversation({settingsRequest=0,token,path,commit,bodies=[],locate,onLo
   const enabled = mode==='local' || mode==='online'
   const configured = enabled && !!model.trim() && (scoped?!!profile?.configured:(mode==='local'||ready))
   const relationSkill=scoped&&!!onOpenProposal&&!!activeSkill?.capabilities.includes('create_relation')&&prompt.includes(activeSkill.selector)
+  const planetSkill=scoped&&!!onOpenDomain&&!!activeSkill?.capabilities.includes('create_planet')&&prompt.includes(activeSkill.selector)
+  const domainSkill=planetSkill&&!!activeSkill?.capabilities.includes('create_knowledge')
+  const canProposeDomain=!!(planetSkill&&configured&&profile?.nativeTools==='supported'&&accessScope&&!accessScope.parentId&&accessScope.changeActions?.includes('domain')&&prompt.trim()&&durable.loaded&&(mode!=='online'||paid))
   const canPropose=!!(relationSkill&&configured&&profile?.nativeTools==='supported'&&accessScope&&!accessScope.parentId&&accessScope.changeActions?.includes('relation')&&prompt.trim()&&durable.loaded&&(mode!=='online'||paid))
   const localAction = path && !(scoped&&activeSkill&&prompt.includes(activeSkill.selector))&&['lookup','inspect','review','clarify'].includes(guideIntent(prompt))
   useEffect(()=>{if(activeSkill&&!prompt.includes(activeSkill.selector))setActiveSkill(undefined)},[prompt,activeSkill])
@@ -337,10 +352,11 @@ function Conversation({settingsRequest=0,token,path,commit,bodies=[],locate,onLo
     {scoped&&<small>输入草稿在当前工作区恢复；完整聊天历史仍仅限当前向导会话。</small>}
     <div role="log" aria-label={t('消息历史')} ref={log}>
       {!history.length && <p>{t('想从哪个概念开始？可以告诉我你的学习目标，或直接提问。')}</p>}
-      {history.map(({question,answer,origin,proposalId},index)=><article key={index}>
+      {history.map(({question,answer,origin,proposalId,domainProposalId,domainMode},index)=><article key={index}>
         <p className="guide-question">{question}</p>
         <small>{t('AI 向导')}</small>
         <p>{answer}</p>
+        {scoped&&domainProposalId&&onOpenDomain&&<div className="cg-reply-actions"><small>{domainMode==='planet'?'建星候选':'建域候选'} · 尚未提交</small><button type="button" data-testid="v2r-guide-open-domain" data-proposal-id={domainProposalId} onClick={()=>onOpenDomain({proposalId:domainProposalId,initialMode:domainMode})}>查看建星与建域提案</button></div>}
         {scoped&&proposalId&&onOpenProposal&&<div className="cg-reply-actions"><small>候选关系 · 尚未提交</small><button type="button" data-testid="v2r-guide-open-proposal" data-proposal-id={proposalId} onClick={()=>onOpenProposal(proposalId)}>查看变更提案</button></div>}
         {scoped&&<div className="cg-reply-actions">{origin&&<><small>实际模型回复 · 来源可追溯</small><button disabled={savedNotes.includes(index)} onClick={()=>{setCandidateTopic('');previewNote(index)}}>{savedNotes.includes(index)?'AI 笔记已保存':'保存为 AI 笔记（待整理）'}</button></>}<button disabled={savedSuggestions.includes(index)} onClick={()=>void saveSuggestion(index)}>{savedSuggestions.includes(index)?'建议已记录':'保存为建议'}</button></div>}
         {scoped&&origin&&notePreview===index&&<div className="cg-confirm"><p>将实际回复原文另存为独立 AI 笔记，保留来源，不建立正式知识或修改个人原文。</p><label>候选主题（可选）<input value={candidateTopic} maxLength={80} onChange={e=>setCandidateTopic(e.target.value)}/></label><small>填写仅作为待整理候选，不会自动归类或创建天体。</small><button onClick={()=>void saveAINote(index)}>确认保存 AI 笔记</button><button onClick={()=>previewNote(undefined)}>取消</button></div>}
@@ -348,7 +364,8 @@ function Conversation({settingsRequest=0,token,path,commit,bodies=[],locate,onLo
     </div>
     <output role="status">{result}</output>
     {enabled && <>
-      {plan && <Proposal key={generation} plan={plan} revise={() => {
+      {scoped&&plan&&<article aria-label="只读讨论方案"><h3>{plan.name} · 讨论候选</h3><p>{plan.discussion}</p><ol>{plan.branches.map(name=><li key={name}>{name}</li>)}</ol><p>普通对话的内容不是原生执行回执，不会创建天体。选择建星或建域 Skill 后才能生成实际批准提案。</p><button onClick={()=>draft('修改方案：')}>继续讨论</button><button onClick={()=>onOpenDomain?.({initialMode:'planet',initialTitle:plan.name})}>打开手工建星预览</button></article>}
+      {!scoped&&plan && <Proposal key={generation} plan={plan} revise={() => {
         draft('修改方案：')
       }} commit={async added => {
         wait(true)
@@ -367,7 +384,8 @@ function Conversation({settingsRequest=0,token,path,commit,bodies=[],locate,onLo
         preview(undefined)
         show('已记录在本浏览器')
       }}>仅记录</button>}
-      {tree && <StructurePreview key={generation} tree={tree} bodies={bodies} cancel={()=>setTree(undefined)} commit={async added=>{
+      {scoped&&tree&&<article aria-label="只读知识结构"><h3>知识结构讨论候选</h3><p>{tree.path.join(' → ')}</p><ul>{tree.children.map((name,i)=><li key={i}>{name}</li>)}</ul><p>仅供阅读、讨论，不写入正式结构。</p><button onClick={()=>setTree(undefined)}>取消预览</button></article>}
+      {!scoped&&tree && <StructurePreview key={generation} tree={tree} bodies={bodies} cancel={()=>setTree(undefined)} commit={async added=>{
         wait(true)
         try {
           await commit!(added)
@@ -466,6 +484,9 @@ function Conversation({settingsRequest=0,token,path,commit,bodies=[],locate,onLo
         value={prompt} onChange={e => draft(e.target.value)} onBlur={()=>{if(scoped)void durable.flush()}} />
       <button disabled={!prompt.trim()||scoped&&!durable.loaded||(!localAction&&(!configured||!!item&&!allowed||scoped&&mode==='online'&&!paid||scoped&&!!activeSkill&&profile?.nativeTools!=='supported'))} onClick={() => send(false)}>{t('发送')}</button>
     </div>
-    {relationSkill&&<div className="cg-service-actions"><button type="button" data-testid="v2r-guide-propose-changes" disabled={!canPropose||!!materialGrant||personal.context.memories.length>0} onClick={()=>void send(false,false,false,false,false,true)}>生成关系变更提案</button></div>}
+    {planetSkill&&<div className="cg-service-actions"><button type="button" data-testid="v2r-guide-propose-planet" disabled={!canProposeDomain||!!materialGrant||personal.context.memories.length>0} onClick={()=>void send(false,false,false,false,false,false,'planet')}>生成普通建星提案</button>
+       {domainSkill&&<button type="button" data-testid="v2r-guide-propose-domain" disabled={!canProposeDomain||!!materialGrant||personal.context.memories.length>0} onClick={()=>void send(false,false,false,false,false,false,'domain')}>生成组合建域提案</button>}
+       <small>普通建星仅确认星球及必要上层；组合建域可明确选择知识和获准关系。</small></div>}
+     {relationSkill&&<div className="cg-service-actions"><button type="button" data-testid="v2r-guide-propose-changes" disabled={!canPropose||!!materialGrant||personal.context.memories.length>0} onClick={()=>void send(false,false,false,false,false,true)}>生成关系变更提案</button></div>}
   </fieldset>
 }

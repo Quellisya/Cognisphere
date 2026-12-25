@@ -20,6 +20,7 @@ const Notes = lazy(() => import('./Notes').then(module => ({default:module.Notes
 const Planner = lazy(() => import('./Planner').then(module => ({default:module.Planner})))
 const PlanetGraph = lazy(() => import('./PlanetGraph').then(module => ({default:module.PlanetGraph})))
 const GuideSuggestions = lazy(() => import('./V2RGuideSuggestions').then(module=>({default:module.GuideSuggestions})))
+const C4DomainFlow = lazy(() => import('./C4DomainFlow').then(module=>({default:module.C4DomainFlow})))
 const C3ApprovalFlow = lazy(() => import('./C3ApprovalFlow').then(module=>({default:module.C3ApprovalFlow})))
 const C3EvidenceReader = lazy(() => import('./C3EvidenceReader').then(module=>({default:module.C3EvidenceReader})))
 const C3RelationPolicy = lazy(() => import('./C3RelationPolicy').then(module=>({default:module.C3RelationPolicy})))
@@ -31,7 +32,9 @@ type ApprovalTarget=Pick<C3ApprovalProps,'proposalId'|'relationId'|'initialBodyI
 type GraphPanel={kind:'graph';id:string}
 type NotesPanel={kind:'notes';target?:NoteTarget;id:number}
 type ApprovalPanel={kind:'approval';target:ApprovalTarget;returnTo?:GraphPanel|NotesPanel|{kind:'guide'}}
-type Panel = NotesPanel | {kind:'evidence';noteId:string;source?:C3EvidenceSource;returnTo:ApprovalPanel} | GraphPanel | ApprovalPanel | {kind:'manage'|'guide'|'today'|'suggestions'}
+type DomainTarget={proposalId?:string;initialMode?:'planet'|'domain'|'material'|'public';initialBodyId?:string;initialTitle?:string}
+type DomainPanel={kind:'domain';target:DomainTarget;returnTo?:{kind:'guide'|'manage'}}
+type Panel = DomainPanel | NotesPanel | {kind:'evidence';noteId:string;source?:C3EvidenceSource;returnTo:ApprovalPanel|DomainPanel} | GraphPanel | ApprovalPanel | {kind:'manage'|'guide'|'today'|'suggestions'}
 type Viewer =
   | {kind:'personal',focusId?:string,plotId?:string}
   | {kind:'demo'|'compare',bodies:Body[],focusId?:string}
@@ -76,7 +79,8 @@ export function App({session}:{session?:Session}) {
   const [approvalPolicyRevision,bumpApprovalPolicy]=useState(0)
   const currentInstance=useRef(instanceScope)
   currentInstance.current=instanceScope
-  const approval=panel?.kind==='approval'?panel:panel?.kind==='evidence'?panel.returnTo:undefined
+  const approval=panel?.kind==='approval'?panel:panel?.kind==='evidence'&&panel.returnTo.kind==='approval'?panel.returnTo:undefined
+  const domain=panel?.kind==='domain'?panel:panel?.kind==='evidence'&&panel.returnTo.kind==='domain'?panel.returnTo:undefined
   const openGraph=panel?.kind==='graph'?panel:approval?.returnTo?.kind==='graph'?approval.returnTo:undefined
   const [settingsRequest,settings]=useState(0)
   const [guideLoaded,loadGuide]=useState(false)
@@ -84,13 +88,12 @@ export function App({session}:{session?:Session}) {
   const [dashboardRevision,reloadDashboard]=useState(0)
   const [locateId,locate]=useState<string>()
   const [locateRevision,requestLocate]=useState(0)
-  const [feedback,setFeedback]=useState('')
-  const [imported,setImported]=useState<Body[]>([])
   const [panelHost,mountPanel]=useState<HTMLElement|null>(null)
   const origin=useRef<HTMLElement|null>(null)
   const editOrigin=useRef<HTMLElement|null>(null)
   const drawerOrigin=useRef<HTMLElement|null>(null)
   const approvalOrigin=useRef<HTMLElement|null>(null)
+  const domainOrigin=useRef<HTMLElement|null>(null)
   const evidenceOrigin=useRef<{element:HTMLElement|null;scroll:number}>({element:null,scroll:0})
   const sceneHeading=useRef<HTMLHeadingElement>(null)
   const drawerHeading=useRef<HTMLHeadingElement>(null)
@@ -122,6 +125,11 @@ export function App({session}:{session?:Session}) {
       returnFocus(saved.element)
       return
     }
+    if(panel?.kind==='domain'&&panel.returnTo){
+      show(panel.returnTo)
+      returnFocus(domainOrigin.current)
+      return
+    }
     if(panel?.kind==='approval'&&panel.returnTo){
       show(panel.returnTo)
       returnFocus(approvalOrigin.current)
@@ -145,6 +153,11 @@ export function App({session}:{session?:Session}) {
     if(returnTo) remember(approvalOrigin)
     openPanel({kind:'approval',target,returnTo})
   }
+  function openDomain(target:DomainTarget={}){
+    const returnTo:DomainPanel['returnTo']=panel?.kind==='guide'||panel?.kind==='manage'?{kind:panel.kind}:undefined
+    if(returnTo)remember(domainOrigin)
+    openPanel({kind:'domain',target,returnTo})
+  }
   function reviewNoteRelation(event:C3NoteReview){
     if(panel?.kind!=='notes')return
     const target:ApprovalTarget=event.kind==='create'?
@@ -157,6 +170,12 @@ export function App({session}:{session?:Session}) {
     if(panel?.kind!=='approval'||!noteId)return
     evidenceOrigin.current={element:document.activeElement instanceof HTMLElement?document.activeElement:null,scroll:panelHost?.scrollTop??0}
     show({kind:'evidence',noteId,source,returnTo:panel})
+    requestAnimationFrame(()=>{if(panelHost)panelHost.scrollTop=0})
+  }
+  function openDomainNote(noteId:string){
+    if(panel?.kind!=='domain'||!noteId)return
+    evidenceOrigin.current={element:document.activeElement instanceof HTMLElement?document.activeElement:null,scroll:panelHost?.scrollTop??0}
+    show({kind:'evidence',noteId,returnTo:panel})
     requestAnimationFrame(()=>{if(panelHost)panelHost.scrollTop=0})
   }
   function applyChange(receipt:{changeId:string;bodies:Body[]}){
@@ -199,8 +218,8 @@ export function App({session}:{session?:Session}) {
       const scoped:Session=await response.json()
       if(scoped.workspace?.path===next.path){setWorkspaceId(scoped.workspaceId);setProfileInstanceId(scoped.profileInstanceId)}
     }).catch(()=>{})
-    show(undefined);edit(undefined);view(undefined);loadGuide(false);settings(0);setImported([])
-    reloadNotes(0);locate(undefined);setFeedback('')
+    show(undefined);edit(undefined);view(undefined);loadGuide(false);settings(0)
+    reloadNotes(0);locate(undefined)
   }
   async function saveBodies(next:Body[]) {
     if(!workspace || !token) throw Error('无法保存，请先打开工作区。')
@@ -223,13 +242,6 @@ export function App({session}:{session?:Session}) {
     setBodies(saved)
     return saved
   }
-  async function importGalaxy(added:Body[]){
-    const next=added.length?[...bodies,...added]:bodies.slice(0,bodies.length-imported.length)
-    const saved=await saveBodies(next)
-    setImported(added.length?saved.slice(-added.length):[])
-    setFeedback('')
-  }
-  const canUndoImport=imported.length>0 && JSON.stringify(bodies.slice(-imported.length))===JSON.stringify(imported)
   async function returnFromCompatibility(){
     try {
       const response=await fetch('/api/session',{cache:'no-store'})
@@ -239,7 +251,7 @@ export function App({session}:{session?:Session}) {
       setWorkspaceId(next.workspaceId);setProfileInstanceId(next.profileInstanceId)
       setBodies(next.bodies ?? [])
       reloadNotes(value=>value+1)
-      if(workspace?.path!==next.workspace?.path||profileInstanceId!==next.profileInstanceId){show(undefined);loadGuide(false);setImported([])}
+      if(workspace?.path!==next.workspace?.path||profileInstanceId!==next.profileInstanceId){show(undefined);loadGuide(false)}
       closeViewer()
     } catch {window.location.reload()}
   }
@@ -287,7 +299,7 @@ export function App({session}:{session?:Session}) {
           onCloseWorkspace={()=>{choose(true);show(undefined)}} onOpenNotes={openNotes}
           onOpenToday={()=>openPanel({kind:'today'})} onOpenGraph={item=>openPanel({kind:'graph',id:item.id})}
           onOpenGuide={()=>openPanel({kind:'guide'})} onOpenManagement={()=>openPanel({kind:'manage'})}
-          onOpenSuggestions={()=>openPanel({kind:'suggestions'})} onOpenApproval={initialBodyId=>openApproval({initialBodyId})} dashboardRevision={dashboardRevision}
+          onOpenSuggestions={()=>openPanel({kind:'suggestions'})} onOpenApproval={initialBodyId=>openApproval({initialBodyId})} onOpenDomain={initialBodyId=>openDomain({initialMode:'domain',initialBodyId})} dashboardRevision={dashboardRevision}
           language={lang as 'zh-CN'|'en'} notesRevision={notesRevision}
           initialBodyId={locateId} locateRevision={locateRevision}
           workspaceId={workspaceId} coldNote={coldNote} onCloseColdNote={closeColdNote}
@@ -300,8 +312,8 @@ export function App({session}:{session?:Session}) {
         {(panel || guideLoaded) && !choosing && <aside hidden={!panel} className="v2r-panel" data-panel-kind={panel?.kind} aria-label={t('工作台工具')} ref={mountPanel}>
           <header>
             <h2 ref={drawerHeading} tabIndex={-1}>{t(panel?.kind==='guide'?'AI 向导':panel?.kind==='notes'?'列表与笔记':
-              panel?.kind==='today'?'学习计划':panel?.kind==='graph'?'知识关系图':panel?.kind==='suggestions'?'统一建议区':panel?.kind==='approval'?'关系与变更审批':panel?.kind==='evidence'?'原始依据':'管理')}</h2>
-            <button onClick={closePanel}>{t(panel?.kind==='guide'?'收起向导':panel?.kind==='evidence'?'返回变更审批':panel?.kind==='approval'&&panel.returnTo?.kind==='guide'?'返回向导':panel?.kind==='approval'&&panel.returnTo?.kind==='graph'?'返回关系图':panel?.kind==='approval'&&panel.returnTo?.kind==='notes'?'返回笔记档案':'返回工作台')}</button>
+              panel?.kind==='today'?'学习计划':panel?.kind==='graph'?'知识关系图':panel?.kind==='suggestions'?'统一建议区':panel?.kind==='approval'?'关系与变更审批':panel?.kind==='evidence'?panel.returnTo.kind==='domain'?'资料原文':'原始依据':panel?.kind==='domain'?'建星与建域审批':'管理')}</h2>
+            <button onClick={closePanel}>{t(panel?.kind==='guide'?'收起向导':panel?.kind==='evidence'?panel.returnTo.kind==='domain'?'返回建域审批':'返回变更审批':(panel?.kind==='approval'||panel?.kind==='domain')&&panel.returnTo?.kind==='guide'?'返回向导':panel?.kind==='domain'&&panel.returnTo?.kind==='manage'?'返回管理':panel?.kind==='approval'&&panel.returnTo?.kind==='graph'?'返回关系图':panel?.kind==='approval'&&panel.returnTo?.kind==='notes'?'返回笔记档案':'返回工作台')}</button>
           </header>
           <LoadBoundary key={workspace.path} fallback={<p role="alert">{t('无法加载工作台工具，请刷新后重试。')}</p>}>
             <Suspense fallback={<p role="status">{t('正在加载…')}</p>}>
@@ -316,9 +328,8 @@ export function App({session}:{session?:Session}) {
                   <button onClick={()=>openViewer({kind:'compat'})}>{t('查看兼容星图')}</button>
                 </div>
                 <p>{t('对照预览仅复制当前天体结构，不写入个人工作区。')}</p>
-                <Sharing path={workspace.path} token={token} bodies={bodies}/>
-                {canUndoImport && <button onClick={()=>void importGalaxy([]).catch(()=>setFeedback('撤销失败，请刷新。'))}>{t('撤销星系导入')}</button>}
-                {feedback && <p role="alert">{feedback}</p>}
+                <Sharing path={workspace.path} token={token} bodies={bodies} onApplied={applyChange}/>
+                <button type="button" data-testid="v2r-open-import-approval" onClick={()=>openDomain({initialMode:'material'})}>选择性资料导入与归类</button>
                 <Controls workspacePath={workspace.path} token={token} bodies={bodies} focusBody={locateBody}/>
                 <h3>{t('备份与工作区')}</h3>
                 <Backup token={token} active workspacePath={workspace.path}/>
@@ -328,9 +339,12 @@ export function App({session}:{session?:Session}) {
               {guideLoaded && <div hidden={panel?.kind!=='guide'}>
                 <Chat key={instanceScope} token={token} path={workspace.path} bodies={bodies} scopedGuide={true} workspaceIdentity={instanceScope}
                   onOpenSuggestions={()=>openPanel({kind:'suggestions'})} onNotesChanged={()=>reloadNotes(v=>v+1)} onOpenProposal={proposalId=>openApproval({proposalId})}
-                  settingsRequest={settingsRequest} locate={locateBody} commit={importGalaxy}
+                  settingsRequest={settingsRequest} locate={locateBody} onOpenDomain={openDomain}
                   onLocateKnowledge={plot=>openNotes({noteId:plot.noteId,bodyId:plot.planetId})}/>
               </div>}
+              {domain&&<section hidden={panel?.kind!=='domain'} aria-label="建星与建域审批" data-testid="v2r-domain-drawer">
+                <C4DomainFlow key={'domain:'+instanceScope+':'+(domain.target.proposalId??domain.target.initialMode??'manual')} path={workspace.path} token={token} workspaceIdentity={instanceScope} bodies={bodies} {...domain.target} onApplied={applyChange} onOpenNote={openDomainNote} onDismiss={closePanel}/>
+              </section>}
               {approval&&<section hidden={panel?.kind!=='approval'} aria-label="关系与变更审批" data-testid="v2r-approval-drawer">
                 <C3RelationPolicy key={'policy:'+instanceScope} path={workspace.path} token={token} initialBodyId={approvalGalaxy(approval.target.initialBodyId)} onChanged={()=>bumpApprovalPolicy(n=>n+1)}/>
                 <C3ApprovalFlow key={'flow:'+instanceScope} path={workspace.path} token={token} workspaceIdentity={instanceScope} bodies={bodies} {...approval.target}

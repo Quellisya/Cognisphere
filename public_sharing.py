@@ -131,21 +131,20 @@ def router(current,database,authorize,persist_sky):
             with database(root).begin() as db:
                 db.exec_driver_sql("BEGIN IMMEDIATE")
                 if action=="import":
-                    db.exec_driver_sql("CREATE TABLE IF NOT EXISTS public_refs (node TEXT, ref TEXT, PRIMARY KEY(node,ref))")
-                    db.exec_driver_sql("CREATE TABLE IF NOT EXISTS public_routes (source TEXT,target TEXT,PRIMARY KEY(source,target))")
+                    raise HTTPException(409,"请使用新版选择性导入预览并明确批准")
                 sky=json.loads(db.scalar(text("SELECT data FROM sky WHERE id=1")) or "[]") if db.dialect.has_table(db,"sky") else []
                 refs=[tuple(r) for r in db.exec_driver_sql("SELECT node,ref FROM public_refs")] if db.dialect.has_table(db,"public_refs") else []
                 paths=[tuple(r) for r in db.exec_driver_sql("SELECT source,target FROM public_routes")] if db.dialect.has_table(db,"public_routes") else []
                 if action=="catalog":
-                    return dict(resources=refs,routes=paths)
+                    result=dict(resources=refs,routes=paths)
+                    if db.dialect.has_table(db,"public_attachment_metadata"):
+                        result["metadata"]=[dict(node=row[0],name=row[1],mediaType=row[2],kind="metadata-only")
+                            for row in db.exec_driver_sql("SELECT node,name,media_type FROM public_attachment_metadata ORDER BY rowid")]
+                    return result
                 if action=="export":
                     raise HTTPException(403,"公开导出须使用新版逐项预览及最终确认，旧直出入口已停止")
-                require(action in ("preview","import"))
+                require(action=="preview")
                 out,refs,paths,duplicates=import_plan(sky,data["template"],data["selected"])
-                if action=="import":
-                    persist_sky(db, out)
-                    for r in refs: db.exec_driver_sql("INSERT OR IGNORE INTO public_refs VALUES (?,?)",r)
-                    for r in paths: db.exec_driver_sql("INSERT OR IGNORE INTO public_routes VALUES (?,?)",r)
                 return dict(added=len(out)-len(sky),duplicates=duplicates,resources=len(refs),routes=len(paths))
         except (TypeError,KeyError,ValueError) as e:
             raise HTTPException(422,"无效的公开模板或分支") from e

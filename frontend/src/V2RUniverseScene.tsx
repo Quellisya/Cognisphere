@@ -5,6 +5,8 @@ import {OrbitControls} from 'three/examples/jsm/controls/OrbitControls.js'
 import {projectBodies,stableValue,type SceneBody,type VisibleBody} from './V2RSceneModel'
 import {isFlightPlanet,prepareFlightLaunch,returnOrbitPose,type OrbitPose,type FlightLaunch} from './V2RFlightEntry'
 import {WorkspaceFlight} from './V2RWorkspaceFlight'
+import {createDeepSpaceBackdrop} from './V2RDeepSpace'
+import {planetTypeLabel} from './C4PlanetPicker'
 import {SpaceTransfer} from './V2RSpaceTransfer'
 import {makeNavigationLayers} from './V2RNavigationLayers'
 import {projectFormalRoutes} from './V2ROrbitRouteModel'
@@ -36,6 +38,7 @@ const localShade=(s:string)=>/^#[0-9a-f]{6}$/i.test(s)?s:'#8dbbdc'
 function disposeObjects(objects:T.Object3D[]){
   const geos=new Set<T.BufferGeometry>(),mats=new Set<T.Material>(),tex=new Set<T.Texture>()
   objects.forEach(root=>root.traverse(o=>{
+    if(o instanceof T.InstancedMesh)o.dispose()
     const mesh=o as T.Mesh
     if(mesh.geometry)geos.add(mesh.geometry)
     if(mesh.material)for(const mat of (Array.isArray(mesh.material)?mesh.material:[mesh.material]))mats.add(mat)
@@ -74,15 +77,6 @@ function wireShape(item:VisibleBody){
     group.add(new T.Points(g,new T.PointsMaterial({size:.1,vertexColors:true,transparent:true,opacity:.9,depthWrite:false})))
   }
   return group
-}
-function stars(){
-  const coords:number[]=[]
-  for(let i=0;i<560;i++){
-    const u=stableValue('a'+i)*2*Math.PI,v=stableValue('v'+i)*2-1,k=Math.sqrt(1-v*v)
-    coords.push(70*k*Math.cos(u),70*v,70*k*Math.sin(u))
-  }
-  const g=new T.BufferGeometry().setAttribute('position',new T.Float32BufferAttribute(coords,3))
-  return new T.Points(g,new T.PointsMaterial({color:0xa6c7e3,size:.11,opacity:.61,transparent:true,depthWrite:false}))
 }
 export default function V2RUniverseScene({bodies,focusId,onSelect,onClose,workspacePath,token,initialPlotId}:Props){
   const [scope,setScope]=useState(()=>bodies.find(b=>b.id===focusId)?.id??'')
@@ -196,12 +190,14 @@ export default function V2RUniverseScene({bodies,focusId,onSelect,onClose,worksp
     let done=false,frame=0,initial=false
     const cameraRestore=restorePose.current;restorePose.current=undefined
     status('starting');assets('loading')
-    const scene=new T.Scene();scene.background=new T.Color('#080f20')
-    const cam=new T.PerspectiveCamera(46,1,.1,180)
+    const scene=new T.Scene();scene.background=new T.Color('#040815')
+    const cam=new T.PerspectiveCamera(46,1,.1,320)
     const controls=new OrbitControls(cam,el);controls.enableDamping=false;controls.minDistance=4;controls.maxDistance=58
     controls.enableRotate=!!scopeId;controls.enablePan=true
     const sunlight=new T.DirectionalLight(0xffecd1,2.2);sunlight.position.set(-10,14,9)
-    scene.add(new T.HemisphereLight(0xd9eaff,0x39445a,1.9),sunlight,stars())
+    const background=createDeepSpaceBackdrop(!scopeId);scene.add(new T.HemisphereLight(0xd9eaff,0x39445a,1.9),sunlight,background)
+    const backdropDrawn=new Set<string>()
+    background.traverse(n=>{if(n instanceof T.Mesh||n instanceof T.Points)n.onAfterRender=()=>backdropDrawn.add(n.name)})
     const hits:T.Group[]=[],removed:T.Object3D[]=[]
     const routeLayers=makeNavigationLayers({resolve:id=>routeModelRef.current?.endpoints.get(id),scale:.35});scene.add(routeLayers.root)
     const drawnIds=new Set<string>(),drawnAssetIds=new Set<string>()
@@ -213,7 +209,8 @@ export default function V2RUniverseScene({bodies,focusId,onSelect,onClose,worksp
       frame=requestAnimationFrame(()=>{
         frame=0;if(done)return
         lastPose.current={position:cam.position.toArray(),target:controls.target.toArray()}
-        drawnIds.clear();drawnAssetIds.clear();routeLayers.clearDrawn();r.render(scene,cam)
+        drawnIds.clear();drawnAssetIds.clear();backdropDrawn.clear();routeLayers.clearDrawn();r.render(scene,cam)
+        el.dataset.deepSpaceLayers=JSON.stringify([...backdropDrawn])
         el.dataset.orbitRouteDrawn=JSON.stringify(routeLayers.drawn().relations)
         paintedFrame.current={scope:scopeId,page}
         el.dataset.renderedIds=JSON.stringify([...drawnIds]);el.dataset.drawnAssetIds=JSON.stringify([...drawnAssetIds])
@@ -229,7 +226,10 @@ export default function V2RUniverseScene({bodies,focusId,onSelect,onClose,worksp
       const root=new T.Group(),proxy=wireShape(item)
       root.position.fromArray(item.xyz);root.name=item.id||'cognition-core';root.userData.entityId=item.id
       root.userData.role=item.role;trace(proxy,item.id,false);root.add(proxy);scene.add(root);hits.push(root)
-      const src=item.role==='management-star'?starURL:item.role==='planet'?planetURL:null
+      const recipe=byId.get(item.id)?.environmentRecipe
+      // Existing planets keep their original A7 model. C4's other family
+      // art is a design preview, not yet the D1 full ecology/flight package.
+      const src=item.role==='management-star'?starURL:item.role==='planet'&&(!recipe||recipe.visualType==='temperate-coast')?planetURL:null
       if(!src)continue
       if(!loaders.has(src))loaders.set(src,gl.loadAsync(src).then(({scene:g})=>{
         if(done){disposeObjects([g]);throw Error('disposed')}
@@ -282,7 +282,7 @@ export default function V2RUniverseScene({bodies,focusId,onSelect,onClose,worksp
       // The browser can recycle this same canvas during scope navigation. Do not
       // forceContextLoss here, which would also erase the next live scene.
       delete el.dataset.renderedIds;delete el.dataset.drawnAssetIds
-      delete el.dataset.cameraPosition;delete el.dataset.cameraTarget;delete el.dataset.orbitRouteDrawn
+      delete el.dataset.cameraPosition;delete el.dataset.cameraTarget;delete el.dataset.orbitRouteDrawn;delete el.dataset.deepSpaceLayers
       paintedFrame.current=undefined
       queueMicrotask(()=>{if(!el.isConnected)r.forceContextLoss()})
     }
@@ -316,6 +316,11 @@ export default function V2RUniverseScene({bodies,focusId,onSelect,onClose,worksp
     </div>
     <aside className="v2r-orbit-side" ref={orbitSide} data-testid="v2r-orbit-side" aria-label="星图详情与导航" tabIndex={0}>
     {rendererStatus==='unavailable'||rendererStatus==='lost'?<p role="alert">当前设备无法显示实时三维场景。可以返回工作台继续学习。</p>:<p>{scopeId?'拖动环绕，滚轮或双指缩放。':'拖动平移，滚轮或双指缩放。'}可点击天体或下方名称。{flightAllowed?'选中星球后可从当前观看方向进入真实比例轨道，自主调整航向和高度。':''}</p>}
+    {current?.environmentRecipe&&<section aria-label="行星类型配方" data-planet-visual-type={current.environmentRecipe.visualType} data-planet-environment-seed={current.environmentRecipe.seed}>
+      <h3>{planetTypeLabel(current.environmentRecipe.visualType)}</h3><img src={'/planet-atlas/'+current.environmentRecipe.visualType+'.svg'} alt={'行星类型概念图：'+planetTypeLabel(current.environmentRecipe.visualType)} style={{width:'100%',maxWidth:'240px'}}/>
+      <p>稳定环境配方 v{current.environmentRecipe.version} · {current.environmentRecipe.seed}。</p>
+      {current.environmentRecipe.visualType!=='temperate-coast'&&<p>当前轨道基础轮廓和通用试飞环境不是该类型的最终实景；真实地貌、云层和城镇将在后续 D1 制作中接入。</p>}
+    </section>}
     {assetState==='error'&&<p role="alert">部分本地模型未能加载；相应位置暂以基础轮廓标出。</p>}
     {orbitNavigation&&<section data-testid="v2r-orbit-route-controls" aria-label="正式星图航道">
       <label><input type="checkbox" checked={formalVisible} onChange={e=>setFormalVisible(e.target.checked)}/> 显示正式航道</label>
