@@ -17,6 +17,7 @@ export function Chat(props:Parameters<typeof Conversation>[0]) {
 
 function Conversation({settingsRequest=0,token,path,commit,bodies=[],locate}: {settingsRequest?:number,locate:(body:Body)=>void,bodies?:Body[],token:string,path?:string,commit?:(added:Body[])=>Promise<void>}) {
   const t=useText()
+  const scope=path?'?path='+encodeURIComponent(path):''
   const recordKey = 'galaxy-discussions:' + path
   const [records, save] = useState<Pick<Plan,'name'|'discussion'>[]>(() =>
     JSON.parse(localStorage.getItem(recordKey) || '[]'))
@@ -56,7 +57,7 @@ function Conversation({settingsRequest=0,token,path,commit,bodies=[],locate}: {s
   useEffect(() => {
     allow(false)
     pick("")
-    if (mode === "local" || mode === "online") fetch("/api/materials").then(r => r.ok ? r.json() : []).then(list).catch(() => list([]))
+    if (mode === "local" || mode === "online") fetch("/api/materials"+scope).then(r => r.ok ? r.json() : []).then(list).catch(() => list([]))
   }, [mode,ready,path])
   useEffect(()=>allow(false),[model,prompt,service])
   const [busy, wait] = useState(false)
@@ -147,7 +148,7 @@ function Conversation({settingsRequest=0,token,path,commit,bodies=[],locate}: {s
             '与用户规划一个星系。discussion 讨论定义、相关性、范围、发展路径和连接。分支按重要性排序，1至8个，每个名称不超过80字。只输出 JSON {"name":"名称","discussion":"讨论","branches":["重点分支"]}。用户需求：' + input :
             mode==='local' && topic && /它|这个|那个|刚才|上面|继续说/.test(prompt)
               ? JSON.stringify({previousQuestion:topic,message:prompt}) : prompt
-      const response = await fetch('/api/chat', {
+      const response = await fetch('/api/chat'+scope, {
         method: 'POST', signal:controller.signal,
         headers: {'Content-Type':'application/json', 'X-Session': token},
         body: JSON.stringify({mode, endpoint,

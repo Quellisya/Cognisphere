@@ -10,10 +10,10 @@ type Graph = {
   evidence:{verification:{history:{passed:boolean}[]}}[]
 }
 type Props = {
-  path:string, root:string, onTarget:(bodyId:string, projectionId:string)=>void, onClose:()=>void
+  path:string, root:string, onTarget:(bodyId:string, projectionId:string)=>void, onClose:()=>void, closeLabel?:string
 }
 
-export function PlanetGraph({path,root,onTarget,onClose}:Props) {
+export function PlanetGraph({path,root,onTarget,onClose,closeLabel}:Props) {
   const [trail,visit] = useState<Entry[]>([{entityId:root}])
   const [edge,highlight] = useState('')
   const [limit,expand] = useState(8)
@@ -46,7 +46,7 @@ export function PlanetGraph({path,root,onTarget,onClose}:Props) {
   return <aside className="planet-graph" aria-label="知识关系图" onKeyDown={event=>{
     if (event.key==='Escape') {event.preventDefault(); back()}
   }}>
-    <div className="graph-heading"><strong>知识关系图</strong><button onClick={back}>{trail.length>1?'返回上一节点':'返回星图'}</button></div>
+    <div className="graph-heading"><strong>知识关系图</strong><button onClick={back}>{trail.length>1?'返回上一节点':closeLabel ?? '返回星图'}</button></div>
     {data===null ? <button onClick={()=>navigate([...trail.slice(0,-1),{...entry}])}>读取失败，重试</button>
       : !data ? <p role="status">正在读取相邻知识…</p> : <>
       <h3 aria-live="polite">{title(data.entityId)}</h3>

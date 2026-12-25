@@ -10,7 +10,11 @@ const levels = ['稳定','待复习','记忆衰退','需重新学习']
 
 type Event = {result:string, stage:number, days:number, reason:string}
 
-function Answer({unit,token,update,done}:{unit:Unit,token:string,update:(q:Queue)=>void,done:(event:Event,queue:Queue)=>void}) {
+function scopedQuery(workspacePath?: string) {
+  return workspacePath === undefined ? '' : '?' + new URLSearchParams({path:workspacePath}).toString()
+}
+
+function Answer({unit,token,workspacePath,update,done}:{unit:Unit,token:string,workspacePath?:string,update:(q:Queue)=>void,done:(event:Event,queue:Queue)=>void}) {
   const tr=useText()
   const [answer, write] = useState('')
   const [hinted, hint] = useState(false)
@@ -19,7 +23,7 @@ function Answer({unit,token,update,done}:{unit:Unit,token:string,update:(q:Queue
   async function predict(independent:boolean) {
     wait(true)
     try {
-      const r = await fetch('/api/v1/echoes/'+unit.id+'/prediction',{
+      const r = await fetch('/api/v1/echoes/'+encodeURIComponent(unit.id)+'/prediction'+scopedQuery(workspacePath),{
         method:'POST', headers:{'X-Session':token,'Content-Type':'application/json'},
         body:JSON.stringify({cycle:unit.cycle, independent})
       })
@@ -31,7 +35,7 @@ function Answer({unit,token,update,done}:{unit:Unit,token:string,update:(q:Queue
   async function submit() {
     wait(true)
     try {
-      const response = await fetch('/api/v1/echoes/'+unit.id,{
+      const response = await fetch('/api/v1/echoes/'+encodeURIComponent(unit.id)+scopedQuery(workspacePath),{
         method:'POST', headers:{'X-Session':token,'Content-Type':'application/json'},
         body:JSON.stringify({cycle:unit.cycle, answer, hinted,
           endpoint:localStorage.getItem('ai-address') || '', model:localStorage.getItem('ai-model') || ''})
@@ -62,7 +66,7 @@ type Policy = {intent:string, frequency:string}
 const intents = ['仅收录','了解','短期','长期','核心']
 const normal = {intent:'长期',frequency:'活跃'}
 
-export function Echoes({token,bodies}:{token:string,bodies:Body[]}) {
+export function Echoes({token,bodies,workspacePath}:{token:string,bodies:Body[],workspacePath?:string}) {
   const tr=useText()
   const [region, choose] = useState('')
   const [goalId, focus] = useState('')
@@ -84,18 +88,30 @@ export function Echoes({token,bodies}:{token:string,bodies:Body[]}) {
   const [batch, setBatch] = useState<string[]>()
   const [skipped, skip] = useState<string[]>([])
   useEffect(() => {
-    fetch('/api/v1/echoes').then(r=>{
-      if (!r.ok) throw Error()
-      return r.json()
-    }).then(async queue=>{
-      const session = await fetch("/api/session").then(r=>r.json())
-      const key = "echo-policy:"+session.workspace.path
+    const controller = new AbortController()
+    setFailed(false)
+    setData(undefined)
+    const read = async (endpoint: string) => {
+      const response = await fetch(endpoint, {signal:controller.signal, cache:'no-store'})
+      if (!response.ok) throw Error()
+      return response.json()
+    }
+    async function load() {
+      const path = workspacePath ?? (await read('/api/session')).workspace?.path
+      if (!path) throw Error()
+      const scope = scopedQuery(path)
+      const [queue, nextGoals] = await Promise.all([read('/api/v1/echoes'+scope),read('/api/v1/goals'+scope)])
+      if (controller.signal.aborted) return
+      const key = 'echo-policy:' + path
       setStorage(key)
-      configure(JSON.parse(localStorage.getItem(key) ?? "{}"))
-      setGoals(await fetch("/api/v1/goals").then(r=>r.json()))
+      try {configure(JSON.parse(localStorage.getItem(key) ?? '{}'))}
+      catch {configure({})}
+      setGoals(nextGoals)
       setData(queue)
-    }).catch(()=>setFailed(true))
-  }, [])
+    }
+    void load().catch(()=>{if (!controller.signal.aborted) setFailed(true)})
+    return () => controller.abort()
+  }, [workspacePath])
   if (!data) return <p>{tr(failed?'无法读取复习记录':'正在读取…')}</p>
   const byId = new Map(bodies.map(b=>[b.id,b]))
   const regions = new Map<string,string>()
@@ -192,7 +208,7 @@ export function Echoes({token,bodies}:{token:string,bodies:Body[]}) {
       <strong>{unit.scope} · {unit.dimension}</strong>
       <p>{unit.standard}</p>
       <p>{unit.question}</p>
-      <Answer update={setData} unit={unit} token={token} done={(event,queue)=>{record(event);setData(queue)}}/>
+      <Answer update={setData} unit={unit} token={token} workspacePath={workspacePath} done={(event,queue)=>{record(event);setData(queue)}}/>
       <details>
         <summary>{tr("预计到期日（按时独立通过）")}</summary>
         <p>{unit.dates.join(' → ')}</p>

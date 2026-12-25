@@ -1,330 +1,291 @@
-import {PlanetGraph} from './PlanetGraph'
-import { StaticScene } from './Celestials'
-import { ActiveBody, VisibleBodies, skyPageSize } from './Growth'
-import { Sharing } from './Sharing'
-import { Backup } from './Backup'
-import { OpenWorkspace, useLocation } from './WorkspacePicker'
-import { DisplayContext, useDisplay, useText } from './Display'
-import { Planner } from './Planner'
-import { useRef, useCallback } from 'react'
-import { Notes } from './Notes'
-import { Chat } from './Chat'
+import { Component, lazy, Suspense, useEffect, useRef, useState, type ReactNode } from 'react'
 import { BodyEditor, type Body } from './BodyEditor'
-import { Camera, type Lens } from './Camera'
-import { DemoPlanets } from './DemoPlanets'
-import { Controls } from './Controls'
-import { Space } from './Space'
-import { useEffect, useState } from 'react'
+import { CreateWorkspace, type Workspace } from './CreateWorkspace'
+import { DisplayContext, useDisplay } from './Display'
+import { OpenWorkspace } from './WorkspacePicker'
+import { V2RWorkbench } from './V2RWorkbench'
+import './v2r-app.css'
 
-import './sky-shell.css'
+const UniverseScene = lazy(() => import('./V2RUniverseScene'))
+const LegacyApp = lazy(() => import('./LegacyApp'))
+const Backup = lazy(() => import('./Backup').then(module => ({default:module.Backup})))
+const Chat = lazy(() => import('./Chat').then(module => ({default:module.Chat})))
+const Controls = lazy(() => import('./Controls').then(module => ({default:module.Controls})))
+const Notes = lazy(() => import('./Notes').then(module => ({default:module.Notes})))
+const Planner = lazy(() => import('./Planner').then(module => ({default:module.Planner})))
+const PlanetGraph = lazy(() => import('./PlanetGraph').then(module => ({default:module.PlanetGraph})))
+const Sharing = lazy(() => import('./Sharing').then(module => ({default:module.Sharing})))
 
-type Workspace = { name: string, path: string }
-type Session = { bodies?: Body[], token: string, workspace: Workspace | null }
+export type Session = { bodies?: Body[], token: string, workspace: Workspace | null }
+type NoteTarget = { noteId?: string, bodyId?: string, query?: string, create?: boolean }
+type Panel = {kind:'notes',target?:NoteTarget,id:number} | {kind:'graph',id:string} | {kind:'manage'|'guide'|'today'}
+type Viewer =
+  | {kind:'personal',focusId?:string}
+  | {kind:'demo'|'compare',bodies:Body[],focusId?:string}
+  | {kind:'classic'}
+  | {kind:'compat'}
+type Creation = '星系'|'行星'|'卫星'
 
-export function App({ session }: { session?: Session }) {
-  const {t,panel,reduced,parallaxOverride}=useDisplay()
-  const [workspace, setWorkspace] = useState(session?.workspace)
-  const [editing, setEditing] = useState(false)
-  const [mode, setMode] = useState<'welcome' | 'personal' | 'demo'>(workspace ? 'personal' : 'welcome')
-  const [core, setCore] = useState<HTMLDivElement | null>(null)
-  const [growth,setGrowth] = useState<React.ReactNode>()
-  const [selected, setSelected] = useState<Body>()
-  const [bodies, setBodies] = useState(session?.bodies ?? [])
-  const [skyPage, setSkyPage] = useState(0)
-  const lens = useRef<Lens>(null)
-  const [trail, setTrail] = useState<{id:string, page:number, view:ReturnType<Lens['read']>}[]>([])
-  const [planet, setPlanet] = useState<string>()
-  const [more, setMore] = useState(false)
-  const current = bodies.find(b=>b.id===trail.at(-1)?.id)
-  const active = bodies.find(b=>b.id===planet) ?? current
-  const scope = bodies.filter(b=>b.parent===(current?.id ?? ''))
-  const pages = Math.ceil(scope.length / skyPageSize)
-  const page = Math.max(0, Math.min(skyPage, pages - 1))
-  const start = page * skyPageSize
-  const visible = scope.slice(start,start+skyPageSize)
-  const [target, focus] = useState<Body>()
-  const explore = useCallback((body:Body) => {
-    setMore(false)
-    if (body.kind==='星系' || bodies.some(b=>b.parent===body.id)) {
-      setTrail([...trail,{id:body.id, page, view:lens.current!.read()}])
-      setSkyPage(0)
-      setPlanet(undefined)
-      lens.current?.move()
-      requestAnimationFrame(()=>document.getElementById('explore-back')?.focus({preventScroll:true}))
-    } else setPlanet(body.id)
-  },[bodies,page,trail])
-  function back(index:number) {
-    const frame = trail[index]
-    setMore(false)
-    setPlanet(undefined)
-    setTrail(trail.slice(0,index))
-    setSkyPage(frame.page)
-    lens.current?.move(frame.view)
-    focus(bodies.find(b=>b.id===frame.id))
-  }
-  function locate(body: Body) {
-    const path:typeof trail = []
-    let cursor = body
-    while(cursor.parent) {
-      const parent = bodies.find(b=>b.id===cursor.parent)
-      if (!parent || path.some(frame=>frame.id===parent.id)) break
-      path.unshift({id:parent.id,page:Math.floor(bodies.filter(b=>b.parent===parent.parent).indexOf(parent)/skyPageSize),
-        view:{x:0,y:0,scale:1}})
-      cursor = parent
-    }
-    setTrail(path)
-    setPlanet(undefined)
-    setMore(false)
-    lens.current?.move()
-    setDrawer(null)
-    setSkyPage(Math.floor(bodies.filter(b=>b.parent===body.parent).indexOf(body) / skyPageSize))
-    focus(body)
-  }
-  useEffect(() => {
-    if (target) {
-      document.getElementById('body-' + target.id)?.focus({preventScroll:true})
-      focus(undefined)
-    }
-  }, [target])
-  const importKey = 'galaxy-import:' + workspace?.path
-  const lastImport = localStorage.getItem(importKey)
-  const [error, fail] = useState('')
-  async function changeGalaxy(added:Body[]) {
-    if (!workspace || !session) return
-    const next = added.length ? [...bodies,...added] : bodies.slice(0,-JSON.parse(lastImport!).length)
-    const response = await fetch('/api/bodies?path=' + encodeURIComponent(workspace.path), {
-      method:'PUT', headers:{'Content-Type':'application/json','X-Session':session.token},
-      body:JSON.stringify(next)
-    })
-    if (!response.ok) throw Error()
-    const saved: Body[] = await response.json()
-    if (added.length) localStorage.setItem(importKey, JSON.stringify(saved.slice(-added.length)))
-    else localStorage.removeItem(importKey)
-    setBodies(saved)
-    fail('')
-  }
-  const related = useRef<(id:string) => string[]>(() => [])
-  const [sky, setSky] = useState<HTMLDivElement | null>(null)
-  const [pure, setPure] = useState(false)
-  useEffect(() => {
-    if (!pure) return
-    function exit(event: KeyboardEvent) {
-      if (event.key === 'Escape') {
-        event.preventDefault()
-        event.stopImmediatePropagation()
-        setPure(false)
-      }
-    }
-    window.addEventListener('keydown', exit, true)
-    return () => window.removeEventListener('keydown', exit, true)
-  }, [pure])
-  const [low, setLow] = useState(false)
-  const demo = mode === 'demo'
-  const welcome = mode === 'welcome'
+const DEMO: Body[] = [
+  {id:'demo-optics',name:'光学星系',kind:'星系',parent:'',x:50,y:50,color:'#88ccff'},
+  {id:'demo-refraction',name:'光的折射',kind:'天体',celestial:'行星',parent:'demo-optics',x:25,y:37,color:'#62c7ff'},
+  {id:'demo-prism',name:'三棱镜',kind:'天体',celestial:'行星',parent:'demo-optics',x:69,y:27,color:'#e9ae78'},
+  {id:'demo-spectrum',name:'可见光谱',kind:'天体',celestial:'行星',parent:'demo-optics',x:72,y:73,color:'#ec7962'},
+]
 
-  const personal = !!workspace && !demo
-  const [settingsRequest, openSettings] = useState(0)
-  const [drawer,setDrawer] = useState<'manage'|'guide'|null>(null)
-  const [shell,setShell] = useState<HTMLElement|null>(null)
-  const [navigation,setNavigation] = useState<HTMLDivElement|null>(null)
-  const opener = useRef<HTMLElement|null>(null)
-  const dismiss = useRef<HTMLButtonElement>(null)
-  function openDrawer(next:'manage'|'guide', trigger:HTMLElement) {
-    if (!drawer) opener.current = trigger
-    setDrawer(next)
-  }
-  function closeDrawer() {
-    setDrawer(null)
-    requestAnimationFrame(()=>opener.current?.focus({preventScroll:true}))
-  }
-  useEffect(() => {
-    if (!drawer) return
-    dismiss.current?.focus()
-    function escape(event:KeyboardEvent) {
-      if (event.key === 'Escape' && !event.defaultPrevented && !document.querySelector('dialog[open], .space-panel')) {
-        event.preventDefault()
-        closeDrawer()
-      }
-    }
-    window.addEventListener('keydown',escape)
-    return () => window.removeEventListener('keydown',escape)
-  },[drawer])
-
-  useEffect(()=>{
-    if (!personal || drawer || selected || !active) return
-    function escape(event:KeyboardEvent) {
-      if (event.key!=='Escape' || event.defaultPrevented || document.querySelector('dialog[open], .space-panel')) return
-      if (more) setMore(false)
-      else if (planet) setPlanet(undefined)
-      else if (trail.length) back(trail.length-1)
-      else setPlanet(undefined)
-      event.preventDefault()
-    }
-    window.addEventListener('keydown',escape)
-    return ()=>window.removeEventListener('keydown',escape)
-  })
-  return (
-    <DisplayContext.Provider value={t}><main ref={setShell} className="universe" data-personal={personal} data-pure={pure} data-reduced={reduced}>
-      {!low && <Space reducedMotion={parallaxOverride}/>}
-      {personal ? <header>
-        <h1>知穹 <span> / </span>{workspace.name}</h1>
-        {panel}
-        <button aria-expanded={drawer==='manage'} onClick={e=>openDrawer('manage',e.currentTarget)}>{t('管理')}</button>
-        <button aria-expanded={drawer==='guide'} onClick={e=>openDrawer('guide',e.currentTarget)}>{t('AI 向导')}</button>
-      </header> : <header>知穹 <span>COGNISPHERE</span>{!pure && panel}</header>}
-      {demo && <div className="display-options">
-        <button onClick={() => setPure(!pure)}>{pure ? t('退出纯净模式') : t('纯净模式')}</button>
-        {!pure && <button aria-pressed={low} onClick={() => setLow(!low)}>{t('低性能模式')}</button>}
-      </div>}
-      <Camera lens={personal ? lens : undefined} key={'camera-' + mode} enabled={!welcome}>
-        {!demo && !welcome && <div ref={setSky} />}
-        {!demo && workspace ? <div ref={setCore} className="core personal-core" /> : <div className="core" aria-hidden="true" />}
-        {!welcome && <span>{t('认知核心')}</span>}
-        {demo && <DemoPlanets low={low || reduced} pure={pure} />}
-        {!demo && !welcome && <ActiveBody.Provider value={planet ?? null}><VisibleBodies.Provider value={visible}><StaticScene.Provider value={low || reduced}>{growth}</StaticScene.Provider></VisibleBodies.Provider></ActiveBody.Provider>}
-      </Camera>
-      {personal && active && <nav className="explore" aria-label="探索路径">
-        {!!trail.length && <>
-          <button id="explore-back" onClick={()=>back(trail.length-1)}>返回上一级</button>
-          <button onClick={()=>back(0)}>返回全景</button>
-          {trail.map(({id},i)=>i===trail.length-1
-            ? <strong key={id}>{current?.name}</strong>
-            : <button key={id} onClick={()=>back(i+1)}>{bodies.find(b=>b.id===id)?.name}</button>)}
-          {!scope.length && <span>空星系</span>}
-        </>}
-        {planet && planet!==current?.id && <strong>{active.name}</strong>}
-        {!planet && <button onClick={()=>setPlanet(active.id)}>知识关系图</button>}
-        <button aria-expanded={more} onClick={()=>setMore(!more)}>更多</button>
-        {more && <button onClick={()=>{setMore(false); setSelected(active)}}>编辑外观</button>}
-      </nav>}
-      {personal && planet && active && workspace && !drawer && !selected &&
-        <PlanetGraph key={workspace.path+':'+planet} path={workspace.path} root={planet}
-          onClose={()=>{setPlanet(undefined); focus(active)}}
-          onTarget={id=>{
-            const destination = bodies.find(body=>body.id===id)
-            if (destination) {locate(destination); setPlanet(id)}
-          }}/>}
-      <section hidden={personal && !drawer} className={personal ? "workspace-tools glass" : undefined} aria-live="polite">
-        {personal && drawer && <div className="drawer-heading">
-            <strong>{t(drawer==='manage'?'管理':'AI 向导')}</strong>
-            <button ref={dismiss} onClick={closeDrawer}>{t(drawer==='manage'?'返回星图':'收起向导')}</button>
-          </div>}
-        <div hidden={personal && drawer!=='manage'}>
-        {personal ? <>
-          <button onClick={()=>{openSettings(n=>n+1); setDrawer('guide')}}>{t('API 配置')}</button>
-          <button aria-pressed={low} onClick={() => setLow(!low)}>{t('低性能模式')}</button>
-          <div ref={setNavigation}/>
-          <h2>{t('任务与计划')}</h2>
-        </> : <h1>{welcome ? t('开启你的知识宇宙') : demo ? t('演示宇宙') : workspace?.name ?? t('我的知识宇宙')}</h1>}
-        {workspace && session && !demo && <Planner shell={shell} key={"planner-"+workspace.path} token={session.token}/>}
-        {personal && <h2>{t('列表与笔记')}</h2>}
-        <>{workspace && session && !demo ? <Notes workspacePath={workspace.path} locate={locate} renderGrowth={setGrowth} choose={explore} related={related} sky={sky} bodies={bodies} key={workspace.path} token={session.token}/> : <p>{welcome ? t('本机使用，无需登录') : demo ? t('示例节点不会写入你的宇宙') : t('尚无知识节点')}</p>}</>
-        {!demo && workspace && session && <>
-          {(['星系', '天体'] as const).map(kind => <button key={kind} onClick={() =>
-            setSelected({kind, name:'', id:'', parent:current?.id ?? '', x:kind === '星系' ? 25 : 75, y:50, color:'#88ccff'})
-          }>{t('新建'+kind)}</button>)}
-          {pages > 1 && <>
-            <button disabled={!page} onClick={() => setSkyPage(page-1)}>{t('上一页星图')}</button>
-            <span>{start+1}–{Math.min(start+skyPageSize,scope.length)} / {scope.length}</span>
-            <button disabled={page+1 >= pages} onClick={() => setSkyPage(page+1)}>{t('下一页星图')}</button>
-          </>}
-          {!!bodies.length && <select aria-label={t('编辑星图')} value="" onChange={event =>
-            setSelected(bodies.find(item => item.id === event.target.value))}>
-            <option value="">{t('编辑星图')}</option>
-            {visible.map(item => <option key={item.id} value={item.id}>{t(item.kind)} · {item.name}</option>)}
-          </select>}
-          <Sharing key={workspace.path} path={workspace.path} token={session.token} bodies={bodies}/>
-          {lastImport && JSON.stringify(bodies.slice(-JSON.parse(lastImport).length)) === lastImport &&
-            <button onClick={() => changeGalaxy([]).catch(() => fail('撤销失败'))}>{t('撤销星系导入')}</button>}
-          {error}
-        </>}
-        {personal && <h2>{t('备份与工作区')}</h2>}
-        {!demo && session && <Backup token={session.token} active={!!workspace}/>}
-        {!demo && workspace && <div>{workspace.path}</div>}
-        {!demo && session && (editing
-          ? <CreateWorkspace token={session.token} cancel={() => setEditing(false)} enter={next => {
-              setDrawer(null)
-              setTrail([])
-              setPlanet(undefined)
-              setBodies([])
-              setWorkspace(next)
-              setMode('personal')
-              setEditing(false)
-            }} />
-          : <><button onClick={() => setEditing(true)}>{t('创建工作区')}</button>
-            <OpenWorkspace token={session.token}/></>)}
-        {welcome && !session && <button onClick={() => setMode('personal')}>{t('进入空白宇宙')}</button>}
-        <button onClick={() => {setDrawer(null); setMode(demo ? session && !workspace ? 'welcome' : 'personal' : 'demo')}}>
-          {demo ? t('退出演示') : t('体验演示宇宙')}
-        </button>
-        </div>
-        <div hidden={personal && drawer!=='guide'}>
-        {!demo && session && <Chat settingsRequest={settingsRequest} locate={locate} bodies={bodies} key={workspace?.path} token={session.token} path={workspace?.path} commit={changeGalaxy} />}
-        </div>
-      </section>
-      {personal && session && <>
-          {selected && <BodyEditor body={selected} bodies={bodies} close={() => {
-              setSelected(undefined)
-              if (!drawer && active) requestAnimationFrame(()=>
-                (document.getElementById('body-'+active.id) ?? document.getElementById('explore-back'))?.focus({preventScroll:true}))
-            }}
-            save={async next => {
-              const result = await fetch('/api/bodies?path=' + encodeURIComponent(workspace.path), {
-                method: 'PUT', headers: {'Content-Type':'application/json', 'X-Session':session.token},
-                body: JSON.stringify(next)
-              })
-              if (!result.ok) throw Error(result.status === 422 ? '请检查归属环和输入内容' : '保存失败，请刷新')
-              setBodies(await result.json())
-            }}/>}
-        {!bodies.length && <div hidden={!!drawer} className="first-galaxy">
-          <p>{t('说说你想学什么，让向导帮你规划第一片星空。')}</p>
-          <button onClick={e=>openDrawer('guide',e.currentTarget)}>{t('和向导创建第一个星系')}</button>
-          <button onClick={()=>setSelected({kind:'星系',name:'',id:'',parent:'',x:25,y:50,color:'#88ccff'})}>{t('手动创建')}</button>
-        </div>}
-      </>}
-      {!welcome && <Controls navigation={personal ? navigation : undefined} focusBody={locate} core={core} workspacePath={workspace?.path} token={!demo && workspace ? session?.token : undefined} bodies={demo ? [] : bodies} related={id => related.current(id)} key={workspace?.path + mode} />}
-    </main></DisplayContext.Provider>
-  )
+class LoadBoundary extends Component<{children:ReactNode,fallback:ReactNode},{failed:boolean}>{
+  state={failed:false}
+  static getDerivedStateFromError(){return {failed:true}}
+  render(){return this.state.failed?this.props.fallback:this.props.children}
 }
 
-function CreateWorkspace({token, enter, cancel}: {
-  token: string, enter: (workspace: Workspace) => void, cancel: () => void
-}) {
-  const t=useText()
-  const [busy, setBusy] = useState(false)
-  const [failed, setFailed] = useState('')
-  const {path,setPath,button,managed} = useLocation(token)
-  return <form onSubmit={async event => {
-    event.preventDefault()
-    const data = new FormData(event.currentTarget)
-    setBusy(true)
-    setFailed('')
+function returnFocus(element: HTMLElement|null) {
+  requestAnimationFrame(() => {
+    if (element?.isConnected && !element.closest('[hidden]')) element.focus({preventScroll:true})
+  })
+}
+
+export function App({session}:{session?:Session}) {
+  const {t,panel:display,lang}=useDisplay()
+  const [workspace,setWorkspace]=useState(session?.workspace ?? null)
+  const [bodies,setBodies]=useState(session?.bodies ?? [])
+  const [choosing,choose]=useState(false)
+  const [creating,create]=useState(false)
+  const [staticOpened,openStatic]=useState(false)
+  const [viewer,view]=useState<Viewer>()
+  const [panel,show]=useState<Panel>()
+  const [body,edit]=useState<Body>()
+  const [settingsRequest,settings]=useState(0)
+  const [guideLoaded,loadGuide]=useState(false)
+  const [notesRevision,reloadNotes]=useState(0)
+  const [locateId,locate]=useState<string>()
+  const [locateRevision,requestLocate]=useState(0)
+  const [feedback,setFeedback]=useState('')
+  const [imported,setImported]=useState<Body[]>([])
+  const [panelHost,mountPanel]=useState<HTMLElement|null>(null)
+  const origin=useRef<HTMLElement|null>(null)
+  const editOrigin=useRef<HTMLElement|null>(null)
+  const drawerOrigin=useRef<HTMLElement|null>(null)
+  const sceneHeading=useRef<HTMLHeadingElement>(null)
+  const drawerHeading=useRef<HTMLHeadingElement>(null)
+  const requestId=useRef(0)
+  const token=session?.token
+  const isPersonal=!!(workspace && token)
+  function remember(ref:{current:HTMLElement|null}) {
+    ref.current=document.activeElement instanceof HTMLElement?document.activeElement:null
+  }
+  function openViewer(next:Viewer) {
+    remember(origin)
+    view(next)
+  }
+  function closeViewer() {view(undefined);returnFocus(origin.current)}
+  function openPanel(next:Panel) {
+    if(!panel) remember(drawerOrigin)
+    if(next.kind==='guide') loadGuide(true)
+    show(next)
+  }
+  function closePanel(){
+    show(undefined)
+    returnFocus(drawerOrigin.current)
+  }
+  function openNotes(target?:NoteTarget) {
+    openPanel({kind:'notes',target,id:++requestId.current})
+  }
+  function locateBody(item:Body){
+    locate(item.id)
+    requestLocate(value=>value+1)
+    closePanel()
+  }
+  function openEditor(item:Body){
+    remember(editOrigin)
+    edit(item)
+  }
+  function closeEditor(){
+    edit(undefined)
+    returnFocus(editOrigin.current)
+  }
+  function createBody(kind:Creation,parent:string){
+    const siblings=bodies.filter(item=>item.parent===parent).length
+    openEditor({id:'',name:'',kind:kind==='星系'?'星系':'天体',
+      ...(kind==='星系'?{}:{celestial:kind}),parent,
+      x:25+(siblings*31)%51,y:30+(siblings*27)%41,color:'#88ccff'})
+  }
+  function enter(next:Workspace) {
+    setWorkspace(next);setBodies([]);create(false);choose(false)
+    show(undefined);edit(undefined);view(undefined);loadGuide(false);settings(0);setImported([])
+    reloadNotes(0);locate(undefined);setFeedback('')
+  }
+  async function saveBodies(next:Body[]) {
+    if(!workspace || !token) throw Error('无法保存，请先打开工作区。')
+    let result:Response
     try {
-      const result = await fetch('/api/workspace', {
-        method: 'POST',
-        headers: {'Content-Type':'application/json', 'X-Session': token},
-        body: JSON.stringify(Object.fromEntries(data))
+      result=await fetch('/api/bodies?path='+encodeURIComponent(workspace.path),{
+        method:'PUT',headers:{'Content-Type':'application/json','X-Session':token},
+        body:JSON.stringify(next)
       })
-      if (!result.ok) {
-        const detail=(await result.json()).detail
-        if (detail==='not_empty') return setFailed('无法创建，目录非空。请选择空目录或打开已有工作区。')
-        if (detail==='not_writable') return setFailed('无法创建，没有写入权限。请选择可写目录。')
-        if (result.status===422) return setFailed('无法创建，请检查名称和目录路径。')
-        throw Error()
+    } catch { throw Error('保存失败，请检查本机服务后重试。') }
+    if(!result.ok){
+      if(result.status===409) {
+        const data=await result.json().catch(()=>null)
+        throw Error(typeof data?.detail==='string'?data.detail:'工作区已变更，请刷新后重试。')
       }
-      enter(await result.json())
-    } catch {
-      setFailed('无法创建工作区，请检查名称、本机服务及目录是否为空且可写。')
-    } finally {
-      setBusy(false)
+      if(result.status===422) throw Error('无法保存：请检查天体类型、上级归属和名称。')
+      throw Error('保存失败，请检查工作区后重试。')
     }
-  }}>
-    <label>{t('主宇宙名称')}<input required name="name" maxLength={80} /></label>
-    {managed ? <><p>{t('自动保存到 Docker 持久卷，无需填写本机路径。')}</p>
-      <input type="hidden" name="path" value={path}/></> :
-      <><label>{t('本地目录')}<input required name="path" value={path} onChange={e=>setPath(e.target.value)} placeholder={t('新目录或空目录的绝对路径')} /></label>{button}</>}
-    <button disabled={busy}>{t('创建并进入')}</button>
-    <button disabled={busy} type="button" onClick={cancel}>{t('取消')}</button>
-    {failed && <p role="alert">{t(failed)}</p>}
-  </form>
+    const saved:Body[]=await result.json()
+    setBodies(saved)
+    return saved
+  }
+  async function importGalaxy(added:Body[]){
+    const next=added.length?[...bodies,...added]:bodies.slice(0,bodies.length-imported.length)
+    const saved=await saveBodies(next)
+    setImported(added.length?saved.slice(-added.length):[])
+    setFeedback('')
+  }
+  const canUndoImport=imported.length>0 && JSON.stringify(bodies.slice(-imported.length))===JSON.stringify(imported)
+  async function returnFromCompatibility(){
+    try {
+      const response=await fetch('/api/session',{cache:'no-store'})
+      if(!response.ok) throw Error()
+      const next:Session=await response.json()
+      setWorkspace(next.workspace)
+      setBodies(next.bodies ?? [])
+      reloadNotes(value=>value+1)
+      if(workspace?.path!==next.workspace?.path){show(undefined);loadGuide(false);setImported([])}
+      closeViewer()
+    } catch {window.location.reload()}
+  }
+
+  useEffect(()=>{
+    if(!workspace || !token) return
+    // Respect the user's existing opt-in without creating a dependency on a 3D view.
+    const controller=new AbortController()
+    fetch('/api/v1/planner?path='+encodeURIComponent(workspace.path),{signal:controller.signal})
+      .then(response=>response.ok?response.json():undefined)
+      .then(preference=>{
+        if(!controller.signal.aborted && preference?.startup===true) show(value=>value ?? {kind:'today'})
+      }).catch(()=>{})
+    return()=>controller.abort()
+  },[workspace?.path,token])
+
+  useEffect(()=>{
+    if(viewer && viewer.kind!=='classic' && viewer.kind!=='compat') sceneHeading.current?.focus({preventScroll:true})
+  },[viewer])
+  useEffect(()=>{
+    if(panel) drawerHeading.current?.focus({preventScroll:true})
+  },[panel?.kind])
+  useEffect(()=>{
+    if(!viewer && !panel) return
+    const action=(e:KeyboardEvent)=>{
+      if(e.key!=='Escape' || e.defaultPrevented || document.querySelector('dialog[open]') || viewer?.kind==='classic' || viewer?.kind==='compat')return
+      e.preventDefault()
+      if(viewer) closeViewer()
+      else closePanel()
+    }
+    window.addEventListener('keydown',action)
+    return()=>window.removeEventListener('keydown',action)
+  },[!!viewer,viewer?.kind,!!panel])
+
+  return <DisplayContext.Provider value={t}>
+    <div hidden={!!viewer}>
+      {isPersonal && workspace && token && <div hidden={choosing}>
+        <V2RWorkbench key={workspace.path} workspace={workspace} token={token} bodies={bodies}
+          onCreate={createBody} onEditBody={openEditor} onOpenUniverse={(focusId)=>openViewer({kind:'personal',focusId})}
+          onExploreDemo={()=>openViewer({kind:'demo',bodies:DEMO.map(item=>({...item}))})}
+          onCloseWorkspace={()=>{choose(true);show(undefined)}} onOpenNotes={openNotes}
+          onOpenToday={()=>openPanel({kind:'today'})} onOpenGraph={item=>openPanel({kind:'graph',id:item.id})}
+          onOpenGuide={()=>openPanel({kind:'guide'})} onOpenManagement={()=>openPanel({kind:'manage'})}
+          headerActions={display} language={lang as 'zh-CN'|'en'} notesRevision={notesRevision}
+          initialBodyId={locateId} locateRevision={locateRevision}/>
+        {body && !choosing && <div className="v2r-dialog">
+          <BodyEditor key={body.id || body.celestial || body.kind} body={body} bodies={bodies}
+            close={closeEditor} save={async next=>{await saveBodies(next)}}/>
+        </div>}
+        {(panel || guideLoaded) && !choosing && <aside hidden={!panel} className="v2r-panel" aria-label={t('工作台工具')} ref={mountPanel}>
+          <header>
+            <h2 ref={drawerHeading} tabIndex={-1}>{t(panel?.kind==='guide'?'AI 向导':panel?.kind==='notes'?'列表与笔记':
+              panel?.kind==='today'?'学习计划':panel?.kind==='graph'?'知识关系图':'管理')}</h2>
+            <button onClick={closePanel}>{t(panel?.kind==='guide'?'收起向导':'返回工作台')}</button>
+          </header>
+          <LoadBoundary key={workspace.path} fallback={<p role="alert">{t('无法加载工作台工具，请刷新后重试。')}</p>}>
+            <Suspense fallback={<p role="status">{t('正在加载…')}</p>}>
+              {panel?.kind==='manage' && <>
+                <div className="v2r-panel-actions">
+                  <button onClick={()=>openPanel({kind:'today'})}>{t('今日工作台')}</button>
+                  <button onClick={()=>openNotes()}>{t('列表与笔记')}</button>
+                  <button onClick={()=>{settings(value=>value+1);openPanel({kind:'guide'})}}>{t('API 配置')}</button>
+                  <button disabled={!bodies.length} onClick={()=>openViewer({kind:'compare',bodies:bodies.map(item=>({...item}))})}>{t('以当前结构预览')}</button>
+                  <button onClick={()=>openViewer({kind:'compat'})}>{t('查看兼容星图')}</button>
+                </div>
+                <p>{t('对照预览仅复制当前天体结构，不写入个人工作区。')}</p>
+                <Sharing path={workspace.path} token={token} bodies={bodies}/>
+                {canUndoImport && <button onClick={()=>void importGalaxy([]).catch(()=>setFeedback('撤销失败，请刷新。'))}>{t('撤销星系导入')}</button>}
+                {feedback && <p role="alert">{feedback}</p>}
+                <Controls workspacePath={workspace.path} token={token} bodies={bodies} focusBody={locateBody}/>
+                <h3>{t('备份与工作区')}</h3>
+                <Backup token={token} active workspacePath={workspace.path}/>
+                <button onClick={()=>{closePanel();choose(true);create(true)}}>{t('创建工作区')}</button>
+                <OpenWorkspace token={token}/>
+              </>}
+              {guideLoaded && <div hidden={panel?.kind!=='guide'}>
+                <Chat key={workspace.path} token={token} path={workspace.path} bodies={bodies}
+                  settingsRequest={settingsRequest} locate={locateBody} commit={importGalaxy}/>
+              </div>}
+              {panel?.kind==='notes' && <Notes key={panel.id} workspacePath={workspace.path} token={token} bodies={bodies}
+                locate={locateBody} requested={panel.target} onSaved={()=>reloadNotes(value=>value+1)}
+                onOpenMap={()=>openViewer({kind:'personal',focusId:panel.target?.bodyId})}/>}
+              {panel?.kind==='today' && <Planner token={token} path={workspace.path} shell={panelHost}
+                autoOpen onDismiss={closePanel}/>}
+              {panel?.kind==='graph' && <PlanetGraph key={panel.id} path={workspace.path} root={panel.id}
+                onClose={closePanel} closeLabel={t('关闭知识关系图')} onTarget={id=>show({kind:'graph',id})}/>}
+            </Suspense>
+          </LoadBoundary>
+        </aside>}
+      </div>}
+      {(!isPersonal || choosing) && <main className="v2r-entry" data-testid="v2r-entry">
+        <header><strong>知穹 <span>COGNISPHERE</span></strong>{display}</header>
+        <article>
+          <p className="v2r-entry-mark" aria-hidden="true">◇</p>
+          <h1>{t(staticOpened?'我的知识宇宙':'开启你的知识宇宙')}</h1>
+          <p>{t(staticOpened?'本机服务未连接，当前不会保存数据。':'本机使用，无需登录')}</p>
+          {workspace && choosing && <button onClick={()=>{choose(false);create(false)}}>{t('返回工作台')}</button>}
+          {token ? <>
+            {creating ? <CreateWorkspace token={token} enter={enter} cancel={()=>create(false)}/>
+              : <><button onClick={()=>create(true)}>{t('创建工作区')}</button><OpenWorkspace token={token}/></>}
+            <Suspense fallback={null}><Backup token={token} active={!!workspace} workspacePath={workspace?.path}/></Suspense>
+          </> : !staticOpened && <button onClick={()=>openStatic(true)}>{t('进入空白宇宙')}</button>}
+          <button onClick={()=>openViewer({kind:'demo',bodies:DEMO.map(item=>({...item}))})}>{t('体验演示宇宙')}</button>
+        </article>
+      </main>}
+    </div>
+    {viewer && viewer.kind!=='classic' && viewer.kind!=='compat' && <main className="v2r-viewer" data-mode={viewer.kind}>
+      <header>
+        <h1 ref={sceneHeading} tabIndex={-1}>{t(viewer.kind==='compare'?'结构对照预览':viewer.kind==='demo'?'演示宇宙':'三维探索')}</h1>
+        {viewer.kind!=='personal' && <>
+          <p>{t(viewer.kind==='demo'?'示例节点不会写入你的宇宙':'对照预览仅复制当前天体结构，不写入个人工作区。')}</p>
+          <button onClick={closeViewer}>{t('退出演示')}</button>
+          {viewer.kind==='demo' && <button onClick={()=>view({kind:'classic'})}>{t('体验经典演示')}</button>}
+        </>}
+      </header>
+      <LoadBoundary fallback={<div role="alert">
+        <p>{t('无法开启三维视图，仍可在知识工作台中学习。')}</p>
+        <button onClick={closeViewer}>{t('返回工作台')}</button>
+      </div>}>
+        <Suspense fallback={<div><p role="status">{t('正在加载三维场景…')}</p>
+          <button onClick={closeViewer}>{t('返回工作台')}</button></div>}>
+          <UniverseScene bodies={viewer.kind==='personal'?bodies:viewer.bodies} focusId={viewer.focusId} onClose={closeViewer}/>
+        </Suspense>
+      </LoadBoundary>
+    </main>}
+    {viewer?.kind==='compat' && <LoadBoundary fallback={<button onClick={closeViewer}>{t('返回工作台')}</button>}>
+      <Suspense fallback={<button onClick={closeViewer}>{t('返回工作台')}</button>}>
+        <LegacyApp session={{workspace,bodies,token:token!}} onExit={()=>void returnFromCompatibility()}/>
+      </Suspense>
+    </LoadBoundary>}
+    {viewer?.kind==='classic' && <LoadBoundary fallback={<button onClick={closeViewer}>{t('退出演示')}</button>}>
+      <Suspense fallback={<button onClick={closeViewer}>{t('退出演示')}</button>}>
+        <LegacyApp initialMode="demo" onExit={closeViewer}/>
+      </Suspense>
+    </LoadBoundary>}
+  </DisplayContext.Provider>
 }

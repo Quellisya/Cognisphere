@@ -1,6 +1,6 @@
 import { expect, test, vi } from 'vitest'
 import { fireEvent, render, screen, within } from '@testing-library/react'
-import { App } from './App'
+import App from './LegacyApp'
 
 test('从星系进入知识树，切换网络筛选关系并返回选中天体', () => {
   vi.stubGlobal('ResizeObserver', class { observe() {} unobserve() {} disconnect() {} })

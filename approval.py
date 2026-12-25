@@ -77,7 +77,7 @@ def router(current, database, authorize, Body, persist):
 
     def commit(data, key):
         root = workspace(data.path)
-        signature = digest(data.model_dump())
+        signature = digest(data.model_dump(exclude_none=True))
         with notes.lock, database(root).begin() as db:
             db.exec_driver_sql("BEGIN IMMEDIATE")
             db.execute(text("""CREATE TABLE IF NOT EXISTS graph_changes (
@@ -117,7 +117,7 @@ def router(current, database, authorize, Body, persist):
                 raise HTTPException(422, "选择无效")
             for op in chosen:
                 uid = op.body.id
-                body = op.body.model_dump()
+                body = op.body.model_dump(exclude_none=True)
                 if op.action == "新建":
                     if uid in original or uid in versions or not uid.strip():
                         raise HTTPException(409, "实体 ID 冲突")
@@ -149,7 +149,7 @@ def router(current, database, authorize, Body, persist):
             persist(db, [Body.model_validate(b) for b in after.values()])
             change = str(uuid4())
             summary = dict(changeId=change, undoOf=undo_of, actor="创造者", proposalId=data.proposalId, version=data.version,
-                           operations=[op.model_dump() for op in chosen])
+                           operations=[op.model_dump(exclude_none=True) for op in chosen])
             db.execute(text("INSERT INTO graph_changes VALUES (:id,:key,:signature,:summary,:delta,NULL)"),
                        dict(id=change, key=key, signature=signature, summary=json.dumps(summary), delta=json.dumps(delta)))
             bodies, _, revision = snapshot(db, root)

@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest'
 import { fireEvent, render, screen } from '@testing-library/react'
-import { App } from './App'
+import App from './LegacyApp'
 
 test('切换天体同步刷新详情，Esc 返回最近选中的天体', () => {
   render(<App />)

@@ -11,11 +11,11 @@ type Snapshot = {
 }
 type Reports = {current:Snapshot, history:Snapshot[][], lifetime:number}
 
-function Summary({week,label}:{week:Snapshot,label:string}) {
+function Summary({week,label,workspacePath}:{week:Snapshot,label:string,workspacePath?:string}) {
   const [preview,setPreview]=useState('')
   const [exportError,setExportError]=useState('')
   async function content(fmt:string):Promise<string>{
-    const response=await fetch('/api/v1/weekly/'+week.start+'/'+week.revision+'/'+fmt+'?preview=true')
+    const response=await fetch('/api/v1/weekly/'+week.start+'/'+week.revision+'/'+fmt+'?preview=true'+(workspacePath?'&path='+encodeURIComponent(workspacePath):''))
     if(!response.ok) throw Error()
     return (await response.json()).content
   }
@@ -44,29 +44,29 @@ function Summary({week,label}:{week:Snapshot,label:string}) {
   </details>
 }
 
-export function Weekly({entries,bodies,locate}:{entries:Award[],bodies:Body[],locate:(b:Body)=>void}) {
+export function Weekly({entries,bodies,locate,workspacePath}:{entries:Award[],bodies:Body[],locate:(b:Body)=>void,workspacePath?:string}) {
   const [data,setData] = useState<Reports>()
   const [error,setError] = useState(false)
   useEffect(()=>{
     const controller = new AbortController()
     const zone = Intl.DateTimeFormat().resolvedOptions().timeZone
-    fetch('/api/v1/weekly?zone='+encodeURIComponent(zone),{signal:controller.signal})
+    fetch('/api/v1/weekly?zone='+encodeURIComponent(zone)+(workspacePath?'&path='+encodeURIComponent(workspacePath):''),{signal:controller.signal})
       .then(response=>{
         if (!response.ok) throw Error()
         return response.json()
       }).then(result=>{setData(result); setError(false)})
       .catch(()=>{if (!controller.signal.aborted) setError(true)})
     return ()=>controller.abort()
-  },[entries])
+  },[entries,workspacePath])
   if (error) return <p role="alert">无法读取周报，请重新打开认知核心</p>
   if (!data) return <p>正在结算…</p>
   return <>
     <h3>累计拓知值 {data.lifetime.toFixed(2)}</h3>
-    <Summary label="本周预估（未累计）" week={data.current}/>
+    <Summary workspacePath={workspacePath} label="本周预估（未累计）" week={data.current}/>
     <h4>有效周报 · {data.history.length}</h4>
     {data.history.map(([latest,...old])=><section key={latest.start}>
-      <Summary week={latest} label={'修订 '+latest.revision}/>
-      {old.map(w=><Summary key={w.revision} week={w} label={'旧版 '+w.revision}/>)}
+      <Summary workspacePath={workspacePath} week={latest} label={'修订 '+latest.revision}/>
+      {old.map(w=><Summary workspacePath={workspacePath} key={w.revision} week={w} label={'旧版 '+w.revision}/>)}
     </section>)}
     <Chronicle entries={entries} bodies={bodies} history={data.history} zone={data.current.timezone} locate={locate}/>
     <small>每周一结算，仅累计有效版本。分项独立四舍五入，合计可能相差 0.01。</small>

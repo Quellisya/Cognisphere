@@ -7,7 +7,7 @@ afterEach(()=>{cleanup(); localStorage.clear(); vi.unstubAllGlobals()})
 test('收起、跳过和测试服务均保留草稿，历史只记录成功的对话',async()=>{
   const requests:unknown[]=[]
   vi.stubGlobal('fetch',async(url:string,init?:RequestInit)=>{
-    if(url==='/api/chat'){
+    if(new URL(url,'http://localhost').pathname==='/api/chat'){
       requests.push(JSON.parse(String(init?.body)))
       if(requests.length===3) throw new DOMException('timeout','TimeoutError')
       return Response.json({reply:'从词向量开始'})
@@ -18,6 +18,7 @@ test('收起、跳过和测试服务均保留草稿，历史只记录成功的�
   const click=(name:string)=>fireEvent.click(screen.getByRole('button',{name}))
   const input=()=>screen.getByRole('textbox',{name:'消息'}) as HTMLTextAreaElement
   click('AI 向导')
+  await screen.findByRole('textbox',{name:'消息'})
   fireEvent.change(input(),{target:{value:'学习注意力'}})
   click('跳过')
   click('收起向导')
@@ -47,7 +48,7 @@ test('管理入口直接打开在线配置，临时密钥过期后提示重新�
     : new Response(null,{status:404}))
   render(<App session={{workspace:{name:'A',path:'one'},token:'t'}}/>)
   fireEvent.click(screen.getByRole('button',{name:'管理'}))
-  fireEvent.click(screen.getByRole('button',{name:'API 配置'}))
-  expect(screen.getByRole('textbox',{name:'模型名称'})).toBeTruthy()
+  fireEvent.click(await screen.findByRole('button',{name:'API 配置'}))
+  expect(await screen.findByRole('textbox',{name:'模型名称'})).toBeTruthy()
   await screen.findByText(/Docker 重启后请重新配置/)
 })

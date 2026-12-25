@@ -4,7 +4,7 @@ import { ExternalResources } from './ExternalResources'
 
 type Resource = {source:string, body:string, duplicate?:string}
 
-export function Resources({node,token,context}:{node:string,token:string,context:string}) {
+export function Resources({node,token,context,workspacePath}:{node:string,token:string,context:string,workspacePath?:string}) {
   const [items,list] = useState<Resource[]>([])
   const [preview,show] = useState<Resource>()
   const [file,choose] = useState<File>()
@@ -19,6 +19,7 @@ export function Resources({node,token,context}:{node:string,token:string,context
     try {
       if (input && input.size > 10000000) throw Error()
       const query = new URLSearchParams({save:String(save)})
+      if(workspacePath) query.set('path',workspacePath)
       const response = await fetch('/api/v1/resources/'+node+'?'+query, {
         method:'POST', headers:{'X-Session':token,'X-Source':encodeURIComponent(input?.name ?? ''),'Content-Type':'application/octet-stream'}, body:input
       })

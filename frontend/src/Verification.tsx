@@ -7,18 +7,18 @@ type Review = {credited?:number,count:number, limit:number, revision:number, cur
   mode:string, answer:string, versions?:Grade[]
 })[]}
 
-export function Verification({id, criteria, token}:{
-  id:string, criteria:{dimension:string, standard:string}[], token:string
+export function Verification({id, criteria, token,workspacePath}:{
+  id:string, criteria:{dimension:string, standard:string}[], token:string, workspacePath?:string
 }) {
   const tr=useText()
-  const url = '/api/v1/tasks/'+id+'/verification'
+  const url = '/api/v1/tasks/'+id+'/verification'+(workspacePath?'?path='+encodeURIComponent(workspacePath):'')
   const [review, update] = useState<Review>()
   const [answer, write] = useState('')
   const [mode, choose] = useState("独立")
   const [busy, wait] = useState(false)
   const [error, report] = useState('')
   useEffect(()=>{
-    fetch(url).then(r=>r.json()).then(update).catch(()=>report('无法读取核验记录'))
+    fetch(url).then(r=>{if(!r.ok)throw Error();return r.json()}).then(update).catch(()=>report('无法读取核验记录'))
   },[url])
   if (!review) return <p>{error || '正在读取记录'}</p>
   const {count,limit,revision, current, history} = review

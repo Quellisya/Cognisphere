@@ -9,6 +9,7 @@ type Task = typeof blank & {id?:string}
 
 export function Tasks({workspacePath, token, logs, bodies}:{workspacePath:string, bodies:{id:string,name:string}[], token:string, logs:{id?:string,body:string}[]}) {
   const t = useText()
+  const tasksUrl='/api/v1/tasks?path='+encodeURIComponent(workspacePath)
   const dialog = useRef<HTMLDialogElement>(null)
   const [tasks, list] = useState<Task[]>([])
   const draftKey = `task-draft:v1:${workspacePath}`
@@ -40,7 +41,7 @@ export function Tasks({workspacePath, token, logs, bodies}:{workspacePath:string
     dialog.current?.showModal()
     report('')
     try {
-      const response = await fetch('/api/v1/tasks')
+      const response = await fetch(tasksUrl)
       if (!response.ok) throw Error()
       list(await response.json())
     } catch { report('无法读取任务') }
@@ -49,7 +50,7 @@ export function Tasks({workspacePath, token, logs, bodies}:{workspacePath:string
     saving(true)
     report('')
     try {
-      const response = await fetch('/api/v1/tasks', {
+      const response = await fetch(tasksUrl, {
         method:'POST', headers:{'Content-Type':'application/json','X-Session':token},
         body:JSON.stringify(task)
       })
@@ -69,7 +70,7 @@ export function Tasks({workspacePath, token, logs, bodies}:{workspacePath:string
       <button disabled={busy} onClick={()=>edit(blank)}>{t('新建任务')}</button>
       {history && draft !== blank && <button onClick={()=>view(null)}>{t('继续编辑草稿')}</button>}
       {tasks.map(t=><button disabled={busy} key={t.id} onClick={()=>view(t)}>{t.scope}</button>)}
-      {task.id ? <Verification key={task.id} id={task.id} criteria={task.criteria} token={token}/> : <h3>{t('待确认核验范围')}</h3>}
+      {task.id ? <Verification key={task.id} id={task.id} criteria={task.criteria} token={token} workspacePath={workspacePath}/> : <h3>{t('待确认核验范围')}</h3>}
       <p>{t('仅阅读不点亮。确认后无法修改，每项标准均需独立通过。')}</p>
       {error && <p role="alert">{t(error)}</p>}
       <form onSubmit={e=>{e.preventDefault(); freeze()}}>

@@ -1,6 +1,6 @@
 import { expect, test, vi } from 'vitest'
 import { fireEvent, render } from '@testing-library/react'
-import { App } from './App'
+import App from './LegacyApp'
 
 test('pointer movement shifts the foreground farther until reduced motion is enabled', () => {
   const motion = new EventTarget()

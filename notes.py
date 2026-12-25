@@ -56,8 +56,8 @@ def recover(folder, engine):
 def routes(current, database, authorize, checked_structure):
     router = APIRouter(prefix="/api/v1")
 
-    def workspace():
-        root = current()
+    def workspace(path=None):
+        root = current(path)
         folder = root / "knowledge"
         if folder.resolve() != root.resolve() / "knowledge":
             raise HTTPException(409)
@@ -66,16 +66,17 @@ def routes(current, database, authorize, checked_structure):
         return folder, engine
 
     @router.get("/notes")
-    def notes():
+    def notes(path: str | None = None):
         with lock:
-            folder, _ = workspace()
+            folder, _ = workspace(path)
             return [note for _, note in scan(folder).values()]
 
     @router.post("/capture", dependencies=[Depends(authorize)])
     def capture(data: Draft,
-                idempotency_key: UUID = Header(), x_revision: int | None = Header(None)):
+                idempotency_key: UUID = Header(), x_revision: int | None = Header(None),
+                path: str | None = None):
         with lock:
-            folder, engine = workspace()
+            folder, engine = workspace(path)
             records = scan(folder)
             request = str(idempotency_key)
             uid = str(data.id or uuid4())

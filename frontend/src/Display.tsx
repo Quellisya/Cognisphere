@@ -344,7 +344,35 @@ const english:Record<string,string> = {
   "确认并冻结": "Confirm and freeze",
   "编辑星图": "Edit map",
   "撤销星系导入": "Undo galaxy import",
-  "无法创建工作区，请检查名称、本机服务及目录是否为空且可写。": "Cannot create workspace. Check the name, local service, and that the folder is empty and writable."
+  "无法创建工作区，请检查名称、本机服务及目录是否为空且可写。": "Cannot create workspace. Check the name, local service, and that the folder is empty and writable.",
+  "名称": "Name",
+  "上级": "Parent",
+  "保存": "Save",
+  "行星": "Planet",
+  "卫星": "Moon",
+  "新建行星": "New planet",
+  "新建卫星": "New moon",
+  "编辑星系": "Edit galaxy",
+  "编辑行星": "Edit planet",
+  "编辑卫星": "Edit moon",
+  "天体编辑器": "Celestial editor",
+  "暂无可选上级": "No eligible parent",
+  "请先移动下级行星或卫星，避免归属失效。": "Move child planets or moons before deleting their parent.",
+  "工作台工具": "Workbench tools",
+  "返回工作台": "Back to workbench",
+  "学习计划": "Study plan",
+  "以当前结构预览": "Preview the current structure",
+  "结构对照预览": "Read-only structure preview",
+  "三维探索": "3D exploration",
+  "对照预览仅复制当前天体结构，不写入个人工作区。": "This preview copies structure only and never writes to your workspace.",
+  "本机服务未连接，当前不会保存数据。": "Local service unavailable. Nothing will be saved.",
+  "体验经典演示": "Open classic demo",
+  "查看兼容星图": "Open the compatibility map",
+  "正在加载…": "Loading…",
+  "正在加载三维场景…": "Loading 3D scene…",
+  "无法开启三维视图，仍可在知识工作台中学习。": "The 3D view failed to load. Continue from the workbench.",
+  "无法加载工作台工具，请刷新后重试。": "Could not load workbench tools. Refresh and try again.",
+  "关闭知识关系图": "Close knowledge graph"
 }
 export const DisplayContext=createContext((s:string)=>s)
 export const useText=()=>useContext(DisplayContext)
@@ -374,5 +402,5 @@ export function useDisplay() {
       <button onClick={()=>{localStorage.removeItem('interface-motion');setOverride(null)}}>{lang==='en'?'Follow system':'跟随系统'}</button>
       <button onClick={()=>dialog.current?.close()}>{lang==='en'?'Close settings':'关闭显示偏好'}</button>
     </dialog></>
-  return {t,panel,reduced,parallaxOverride:override===null?undefined:reduced}
+  return {t,panel,lang,reduced,parallaxOverride:override===null?undefined:reduced}
 }

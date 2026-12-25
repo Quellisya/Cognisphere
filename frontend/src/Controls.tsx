@@ -135,7 +135,7 @@ export function Controls({navigation, focusBody, token, bodies = [], related, co
         matches.length ? matches.map(space => (
           <button key={space} onClick={() => setPanel(space)}>{t(space)}</button>
         )) : <p>{t('没有匹配的空间，请尝试其他关键词。')}</p>
-      ) : panel === '记忆回响' && token ? <Echoes token={token} bodies={bodies}/> : panel === '认知核心' && token ? <Contributions locate={locate} workspacePath={workspacePath ?? ''} bodies={bodies} token={token}/> : <p>{t(descriptions[panel])}</p>}
+      ) : panel === '记忆回响' && token ? <Echoes token={token} bodies={bodies} workspacePath={workspacePath}/> : panel === '认知核心' && token ? <Contributions locate={locate} workspacePath={workspacePath ?? ''} bodies={bodies} token={token}/> : <p>{t(descriptions[panel])}</p>}
       <button ref={closeButton} onClick={close}>{t('关闭')}</button>
     </aside>}
   </>

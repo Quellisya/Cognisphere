@@ -16,3 +16,17 @@ frontend/**
 !frontend/src/**
 !frontend/public
 !frontend/public/**
+
+# The two original GLBs consumed by the opt-in V2R renderer.
+!docs
+docs/*
+!docs/v2r
+docs/v2r/*
+!docs/v2r/evidence
+docs/v2r/evidence/*
+!docs/v2r/evidence/A7
+docs/v2r/evidence/A7/*
+!docs/v2r/evidence/A7/celestial
+docs/v2r/evidence/A7/celestial/*
+!docs/v2r/evidence/A7/celestial/management-star.glb
+!docs/v2r/evidence/A7/celestial/ml-planet.glb

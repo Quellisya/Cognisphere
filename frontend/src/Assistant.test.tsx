@@ -1,6 +1,6 @@
 import { afterEach, expect, test } from 'vitest'
 import { cleanup, fireEvent, render, screen } from '@testing-library/react'
-import { App } from './App'
+import App from './LegacyApp'
 
 afterEach(cleanup)
 

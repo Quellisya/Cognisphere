@@ -26,7 +26,7 @@ test('switching interface language updates the planner in place',()=>{
 })
 
 test('switching language keeps the answer and selected mode', async()=>{
-  vi.stubGlobal('fetch',async()=>({json:async()=>({history:[],count:1,limit:3,current:{index:0,question:'计算'}})}))
+  vi.stubGlobal('fetch',async()=>Response.json({history:[],count:1,limit:3,current:{index:0,question:'计算'}}))
   try {
     render(<Workspace check/>)
     const mode=await screen.findByRole('combobox') as HTMLSelectElement

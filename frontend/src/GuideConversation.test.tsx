@@ -6,7 +6,7 @@ afterEach(()=>{ cleanup(); localStorage.clear(); vi.unstubAllGlobals() })
 function windowFor(chat:()=>Promise<Response>) {
   localStorage.setItem('ai-mode','local')
   localStorage.setItem('ai-model','fixture')
-  vi.stubGlobal('fetch',(url:string)=>url==='/api/chat'?chat():Promise.resolve(Response.json([])))
+  vi.stubGlobal('fetch',(url:string)=>new URL(url,'http://localhost').pathname==='/api/chat'?chat():Promise.resolve(Response.json([])))
   return render(<Chat path="A" token="fixture" locate={()=>{}}/>)
 }
 function send(text:string) {
@@ -58,7 +58,7 @@ test('切换工作区主动中止未完成的发送',async()=>{
   let signal:AbortSignal|undefined
   const view=windowFor(async()=>plan(['旧内容']))
   vi.stubGlobal('fetch',(url:string,options:RequestInit)=>{
-    if(url!=='/api/chat') return Promise.resolve(Response.json([]))
+    if(new URL(url,'http://localhost').pathname!=='/api/chat') return Promise.resolve(Response.json([]))
     signal=options.signal!
     return new Promise(()=>{})
   })
@@ -73,7 +73,7 @@ test('普通指代追问携带本会话的上一条问题',async()=>{
   await screen.findByText('第一轮')
   let prompt=''
   vi.stubGlobal('fetch',async(url:string,options:RequestInit)=>{
-    if(url!=='/api/chat') return Response.json([])
+    if(new URL(url,'http://localhost').pathname!=='/api/chat') return Response.json([])
     prompt=JSON.parse(String(options.body)).prompt
     return Response.json({reply:'第二轮'})
   })

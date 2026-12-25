@@ -9,7 +9,8 @@ function localDay(d = new Date()) {
   return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,10)
 }
 
-export function Planner({token,shell}:{token:string,shell?:HTMLElement|null}) {
+export function Planner({token,shell,path,autoOpen,onDismiss}:{token:string,shell?:HTMLElement|null,path?:string,autoOpen?:boolean,onDismiss?:()=>void}) {
+  const query=path?'?path='+encodeURIComponent(path):''
   const tr=useText()
   const dialog = useRef<HTMLDialogElement>(null)
   const [plan,set] = useState<Plan>()
@@ -27,7 +28,8 @@ export function Planner({token,shell}:{token:string,shell?:HTMLElement|null}) {
   }
   useEffect(()=>{
     let active=true
-    fetch(endpoint).then(r=>r.ok && r.json()).then(p=>{
+    if(autoOpen){void open();return}
+    fetch(endpoint+query).then(r=>r.ok && r.json()).then(p=>{
       if(active && p.startup && !dialog.current?.open) open()
     }).catch(()=>report('读取启动偏好失败'))
     return ()=>{active=false}
@@ -41,7 +43,7 @@ export function Planner({token,shell}:{token:string,shell?:HTMLElement|null}) {
     report('')
     set(undefined)
     try {
-      const [p,g] = await Promise.all([fetch(endpoint),fetch('/api/v1/goals')])
+      const [p,g] = await Promise.all([fetch(endpoint+query),fetch('/api/v1/goals'+query)])
       if (!p.ok || !g.ok) throw Error()
       list(await g.json())
       set(await p.json())
@@ -52,7 +54,7 @@ export function Planner({token,shell}:{token:string,shell?:HTMLElement|null}) {
     lock(true)
     report('')
     try {
-      const r = await fetch(endpoint,{method:'PUT',headers:{'Content-Type':'application/json','X-Session':token},body:JSON.stringify(next)})
+      const r = await fetch(endpoint+query,{method:'PUT',headers:{'Content-Type':'application/json','X-Session':token},body:JSON.stringify(next)})
       if (!r.ok) throw Error()
       set(await r.json())
       return true
@@ -87,8 +89,8 @@ export function Planner({token,shell}:{token:string,shell?:HTMLElement|null}) {
     </div>
   }
   return <>
-    <button onClick={open}>{tr("今日工作台")}</button>
-    {createPortal(<dialog className="notes planner" ref={dialog}>
+    {!autoOpen && <button onClick={open}>{tr("今日工作台")}</button>}
+    {createPortal(<dialog className="notes planner" ref={dialog} onClose={onDismiss}>
       <button onClick={()=>dialog.current?.close()}>{tr("返回宇宙")}</button>
       {error && <p role="alert">{error}</p>}
       {plan && <fieldset disabled={busy}>

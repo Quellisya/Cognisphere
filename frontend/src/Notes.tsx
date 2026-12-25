@@ -1,5 +1,4 @@
 import {useText} from './Display'
-import { Growth } from './Growth'
 import { Resources } from './Resources'
 import { createPortal } from 'react-dom'
 import { ReactFlow, MarkerType, Controls } from '@xyflow/react'
@@ -12,6 +11,14 @@ import type { Body } from './BodyEditor'
 type Link = { id: string, node: string, target: string, kind: string }
 type Structure = {links: Link[], aliases: Record<string,string>, revision:number, history:{label:string}[]}
 type Note = { id?: string, expected_version?: string, source: string, body: string }
+type Target = { noteId?:string, bodyId?:string, query?:string, create?:boolean }
+type GrowthView = {bodies:Body[],choose:(body:Body)=>void,notes:Note[],projected:(id:string|undefined,target:string)=>boolean}
+type NotesProps = {
+  workspacePath:string, locate:(body:Body)=>void, token:string, bodies:Body[],
+  renderGrowth?:(view:GrowthView)=>void, choose?:(body:Body)=>void,
+  related?:React.RefObject<(id:string)=>string[]>, sky?:HTMLDivElement|null,
+  requested?:Target, onSaved?:()=>void, onOpenMap?:()=>void
+}
 const blank = { source: '', body: '' }
 
 type Learning = {
@@ -39,7 +46,9 @@ function NoteEvidence({query}:{query:string}) {
   </section>
 }
 
-export function Notes({workspacePath, locate, token, bodies, sky, renderGrowth, choose: chooseBody, related: lookup}: {workspacePath:string, locate:(body:Body)=>void, renderGrowth:(node:React.ReactNode)=>void, choose:(b:Body)=>void, related: React.RefObject<(id:string) => string[]>, sky: HTMLDivElement | null, token: string, bodies: Body[]}) {
+export function Notes({workspacePath, locate, token, bodies, sky, renderGrowth, choose:chooseBody, related:lookup,
+  requested,onSaved,onOpenMap}:NotesProps) {
+  const scoped=(action:string)=>'/api/v1/'+action+(action.includes('?')?'&':'?')+'path='+encodeURIComponent(workspacePath)
   const tr=useText()
   const [structure, update] = useState<Structure>({links:[], aliases:{}, revision:0, history:[]})
   const {links, aliases} = structure
@@ -47,7 +56,7 @@ export function Notes({workspacePath, locate, token, bodies, sky, renderGrowth, 
   const [records, list] = useState<Note[]>([])
   const notes = records.filter(n => !aliases[n.id!])
   const title = (id:string) => records.find(n => n.id === id)?.body.split('\n')[0] ?? bodies.find(g => g.id === id)?.name ?? id
-  const [filter, setFilter] = useState('')
+  const [filter, setFilter] = useState(requested?.bodyId ?? '')
   const active = bodies.find(g => g.id === filter)
 
   const [view, switchTo] = useState('列表')
@@ -62,16 +71,31 @@ export function Notes({workspacePath, locate, token, bodies, sky, renderGrowth, 
   const [status, report] = useState('')
   const [disk, compare] = useState<Note>()
   const [busy, saving] = useState(false)
+  const [loaded,setLoaded]=useState(false)
   useEffect(() => {
-    fetch('/api/v1/structure').then(async response => {
-      if (!response.ok) throw Error()
-      update(await response.json())
-    }).catch(() => report('无法读取关联'))
-    fetch('/api/v1/notes').then(async response => {
-      if (!response.ok) throw Error()
-      list(await response.json())
-    }).catch(() => report('无法读取笔记，请检查文件'))
-  }, [])
+    const controller=new AbortController()
+    const read=(action:string)=>fetch(scoped(action),{signal:controller.signal}).then(async response=>{
+      if(!response.ok) throw Error()
+      return response.json()
+    })
+    Promise.all([read('structure'),read('notes')]).then(([nextStructure,nextRecords])=>{
+      if(controller.signal.aborted)return
+      update(nextStructure)
+      list(nextRecords)
+      setLoaded(true)
+    }).catch(()=>{if(!controller.signal.aborted)report('无法读取笔记，请检查当前工作区。')})
+    return()=>controller.abort()
+  }, [workspacePath])
+
+  const requestedOpened=useRef(false)
+  useEffect(()=>{
+    if(!loaded || !requested || requestedOpened.current || (!requested.create && !requested.noteId)) return
+    requestedOpened.current=true
+    const target=requested.create?blank:records.find(item=>item.id===(aliases[requested.noteId!] ?? requested.noteId))
+    if(target) open(target)
+    else report('无法找到请求的笔记。')
+  },[loaded,requested,records,aliases])
+
 
   async function conflict(response: Response) {
     if (response.status !== 409) return false
@@ -83,7 +107,7 @@ export function Notes({workspacePath, locate, token, bodies, sky, renderGrowth, 
   async function change(target: string, kind: string, remove = false) {
     saving(true)
     try {
-      const response = await fetch('/api/v1/links?remove=' + remove, {
+      const response = await fetch(scoped('links?remove=' + remove), {
         method: 'PUT', body: JSON.stringify({node:draft.id, target, kind}),
         headers: {'Content-Type':'application/json', 'X-Session':token,'X-Revision':String(structure.revision)}
       })
@@ -91,6 +115,7 @@ export function Notes({workspacePath, locate, token, bodies, sky, renderGrowth, 
       if (!response.ok) throw Error()
       update(await response.json())
       report('关联已更新')
+      onSaved?.()
     } catch {
       report('无法更新关联，请刷新重试')
     } finally {
@@ -100,7 +125,7 @@ export function Notes({workspacePath, locate, token, bodies, sky, renderGrowth, 
 
   const projected = (node: string | undefined, target: string) =>
     links.some(link => link.node === node && link.kind === '投影' && link.target === target)
-  const [query, search] = useState('')
+  const [query, search] = useState(requested?.query ?? '')
   const [natural, enable] = useState(false)
   const [concepts, index] = useState<string[][] | null>([])
   useEffect(() => {
@@ -115,8 +140,8 @@ export function Notes({workspacePath, locate, token, bodies, sky, renderGrowth, 
   const [state, setState] = useState('')
   const [relation, setRelation] = useState('')
   useEffect(() => {
-    renderGrowth(<Growth bodies={bodies} choose={chooseBody} notes={notes} projected={projected}/>)
-    lookup.current = id => notes.filter(n => projected(n.id,id)).map(n => title(n.id!))
+    if(renderGrowth && chooseBody) renderGrowth({bodies,choose:chooseBody,notes,projected})
+    if(lookup) lookup.current = id => notes.filter(n => projected(n.id,id)).map(n => title(n.id!))
   }, [records, structure, lookup, bodies, renderGrowth, chooseBody])
   const hasProjection = (note: Note) => bodies.some(g => projected(note.id, g.id))
   const terms = natural ? (concepts ?? []).filter(group =>
@@ -152,7 +177,7 @@ export function Notes({workspacePath, locate, token, bodies, sky, renderGrowth, 
   async function commit(action: "merge" | "undo") {
     saving(true)
     try {
-      const response = await fetch('/api/v1/' + action, {
+      const response = await fetch(scoped(action), {
         method:'POST', body:JSON.stringify({node:draft.id,target:preview}),
         headers:{'Content-Type':'application/json','X-Session':token,'X-Revision':String(structure.revision)}
       })
@@ -160,6 +185,7 @@ export function Notes({workspacePath, locate, token, bodies, sky, renderGrowth, 
       if (!response.ok) throw Error()
       update(await response.json())
       dialog.current?.close()
+      onSaved?.()
     } catch {
       report('无法变更结构，请刷新重试')
     } finally {
@@ -179,7 +205,7 @@ export function Notes({workspacePath, locate, token, bodies, sky, renderGrowth, 
   async function save() {
     saving(true)
     try {
-      const response = await fetch('/api/v1/capture', {
+      const response = await fetch(scoped('capture'), {
         method: 'POST', body: JSON.stringify(draft),
         headers: {'Content-Type':'application/json', 'X-Session':token, 'Idempotency-Key':crypto.randomUUID(),'X-Revision':String(structure.revision)}
       })
@@ -202,6 +228,7 @@ export function Notes({workspacePath, locate, token, bodies, sky, renderGrowth, 
       paginate(0)
       edit(saved)
       report('已保存')
+      onSaved?.()
     } catch {
       report('无法保存，请检查笔记文件')
     } finally {
@@ -261,6 +288,7 @@ export function Notes({workspacePath, locate, token, bodies, sky, renderGrowth, 
     <nav aria-label={tr("知识视图")}>
       {['星图','知识树','关系网络','列表'].map(name =>
         <button key={name} aria-pressed={view === name} onClick={() => {
+          if (name === '星图' && onOpenMap) return onOpenMap()
           if (name === '星图') sky?.dispatchEvent(new Event('overview', {bubbles:true}))
           switchTo(name)
         }}>{tr(name)}</button>)}
@@ -301,7 +329,7 @@ export function Notes({workspacePath, locate, token, bodies, sky, renderGrowth, 
         <Controls showInteractive={false}/>
       </ReactFlow>
     </div>}
-    <button onClick={() => open(blank)}>{tr("捕获想法")}</button>
+    <button disabled={!loaded} onClick={() => open(blank)}>{tr("捕获想法")}</button>
     <Tasks workspacePath={workspacePath} bodies={bodies} token={token} logs={notes}/>
     {!!structure.history.length && <details>
       <summary>{tr("变更历史")}</summary>
@@ -331,7 +359,7 @@ export function Notes({workspacePath, locate, token, bodies, sky, renderGrowth, 
         <button disabled={busy} type="button" onClick={() => dialog.current?.close()}>{tr("关闭")}</button>
       </form>
       {draft.id && <NoteEvidence key={evidenceQuery.toString()} query={evidenceQuery.toString()}/>}
-      {draft.id && <Resources key={draft.id} node={draft.id} token={token} context={draft.body}/>}
+      {draft.id && <Resources key={draft.id} node={draft.id} token={token} context={draft.body} workspacePath={workspacePath}/>}
       {records.filter(n => draft.id && aliases[n.id!] === draft.id).map(n =>
         <details key={n.id}><summary>{tr("合并来源 ·")} {n.source || title(n.id!)}</summary><pre>{n.body}</pre></details>)}
       {draft.id && !!bodies.length && <form onSubmit={e => {

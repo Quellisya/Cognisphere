@@ -37,6 +37,17 @@ home = Path(os.getenv("COGNISPHERE_HOME", Path.home() / ".cognisphere"))
 current = home / "current.json"
 
 
+def active_workspace(expected: str | None = None):
+    """Bind an operation to the active workspace read once, not a stale tab."""
+    try:
+        root = Path(json.loads(current.read_text("utf8"))["path"])
+    except (FileNotFoundError, KeyError, TypeError, ValueError):
+        raise HTTPException(409, "请先打开有效的工作区") from None
+    if expected is not None and expected != str(root):
+        raise HTTPException(409, "工作区已切换，请重新打开")
+    return root
+
+
 class Workspace(BaseModel):
     model_config = ConfigDict(str_strip_whitespace=True)
     name: str = Field(min_length=1, max_length=80)
@@ -74,10 +85,12 @@ def authorize(origin: str = Header(), x_session: str = Header()):
 app.post("/api/v1/provider", dependencies=[Depends(authorize)])(configure)
 
 
-def materials(address=None):
-    if not current.exists():
-        return []
-    folder = Path(json.loads(current.read_text("utf8"))["path"]) / "knowledge"
+def materials(address=None, root=None):
+    if root is None:
+        if not current.exists():
+            return []
+        root = active_workspace()
+    folder = root / "knowledge"
     if folder.resolve() != folder:
         raise HTTPException(409)
     if address is None:
@@ -95,12 +108,13 @@ def materials(address=None):
 
 
 @app.get("/api/materials")
-def choices():
-    return materials()
+def choices(path: str | None = None):
+    return materials(root=active_workspace(path) if path is not None else None)
 
 
 @app.post("/api/chat", dependencies=[Depends(authorize)])
-def chat(data: Message):
+def chat(data: Message, path: str | None = None):
+    root = active_workspace(path) if path is not None else None
     evidence = ""
     provider = None
     if grant := data.grant:
@@ -109,7 +123,7 @@ def chat(data: Message):
         # Pin the same destination through validation and transport.
         provider = credentials()
         service = data.endpoint if data.mode == "local" else "online"
-        for item in materials(provider[0]):
+        for item in materials(provider[0], root=root):
             if (not item["strict"] and service == grant.service and grant.id == item["id"]
                     and grant.version == item["version"] and grant.region == item["region"]):
                 evidence = item["excerpt"]
@@ -155,7 +169,7 @@ def initialize(data):
     pending = home / f"{uid}.tmp"
     pending.write_text(json.dumps({"path": str(root)}), "utf8")
     pending.replace(current)
-    return data
+    return Workspace(name=data.name, path=str(root))
 
 
 
@@ -169,6 +183,45 @@ class Body(BaseModel):
     y: int = Field(ge=0, le=100)
     form: Literal["自动", "星云", "星团", "双星"] = "自动"
     color: Literal["#88ccff", "#ffbb55", "#de99ff"]
+    celestial: Literal["行星", "卫星"] | None = None
+
+
+def bind_celestial_types(bodies, old):
+    """Type new planet/moon objects without reclassifying legacy hierarchies."""
+    previous = {body["id"]: body for body in old}
+    result = []
+    for body in bodies:
+        saved = previous.get(body.id)
+        if saved:
+            if body.kind != saved["kind"]:
+                raise HTTPException(409, "不能直接变更既有天体类型")
+            old_type = saved.get("celestial")
+            if old_type is not None:
+                if "celestial" not in body.model_fields_set:
+                    # Older clients can edit ordinary fields without dropping the type.
+                    body = body.model_copy(update={"celestial": old_type})
+                elif body.celestial != old_type:
+                    raise HTTPException(409, "不能直接变更既有天体类型")
+        result.append(body)
+
+    by_id = {body.id: body for body in result}
+    for body in result:
+        if body.celestial is None:
+            continue
+        if body.kind != "天体":
+            raise HTTPException(422, "只有天体可以标记为行星或卫星")
+        parent = by_id.get(body.parent)
+        if body.celestial == "行星":
+            if parent is None or parent.kind != "星系":
+                raise HTTPException(422, "行星的上级必须是星系")
+        else:
+            grandparent = by_id.get(parent.parent) if parent else None
+            legacy_planet = (parent is not None and parent.celestial is None
+                             and grandparent is not None and grandparent.kind == "星系")
+            if (parent is None or parent.kind != "天体"
+                    or not (parent.celestial == "行星" or legacy_planet)):
+                raise HTTPException(422, "卫星的上级必须是行星")
+    return result
 
 
 def validate_projections(edges, galaxies):
@@ -179,20 +232,20 @@ def validate_projections(edges, galaxies):
 def persist_sky(db, bodies):
     if db.dialect.has_table(db, "knowledge_links"):
         validate_projections(links(db), {b.id for b in bodies})
+    raw = db.scalar(text("SELECT data FROM sky WHERE id=1")) if db.dialect.has_table(db, "sky") else None
+    old = json.loads(raw or "[]")
+    bodies = bind_celestial_types(bodies, old)
+    rows = [body.model_dump(exclude_none=True) for body in bodies]
     db.execute(text("CREATE TABLE IF NOT EXISTS sky (id INTEGER PRIMARY KEY, data TEXT NOT NULL)"))
-    old = json.loads(db.scalar(text("SELECT data FROM sky WHERE id=1")) or "[]")
-    chronicle.capture(db,"sky",old,[body.model_dump() for body in bodies])
+    chronicle.capture(db,"sky",old,rows)
     contributions.remember(db, bodies)
-    db.execute(text("INSERT OR REPLACE INTO sky VALUES (1,:data)"),
-               {"data": json.dumps([body.model_dump() for body in bodies])})
+    db.execute(text("INSERT OR REPLACE INTO sky VALUES (1,:data)"), {"data": json.dumps(rows)})
+    return rows
 
 
 @app.put("/api/bodies")
 def save_bodies(path: str, bodies: list[Body], origin: str = Header(), x_session: str = Header()):
     authorize(origin, x_session)
-    root = Path(json.loads(current.read_text("utf8"))["path"])
-    if str(root) != path:
-        raise HTTPException(409)
     parents = {body.id: body.parent for body in bodies}
     if "" in parents or len(parents) != len(bodies):
         raise HTTPException(422)
@@ -205,11 +258,12 @@ def save_bodies(path: str, bodies: list[Body], origin: str = Header(), x_session
             chain.add(node)
             node = parents[node]
         checked.update(chain)
-    with notes.lock, database(root).begin() as db:
-        if parents.keys() & notes.scan(root / "knowledge").keys():
-            raise HTTPException(409, "实体 ID 冲突")
-        persist_sky(db, bodies)
-    return bodies
+    with notes.lock:
+        root = active_workspace(path)
+        with database(root).begin() as db:
+            if parents.keys() & notes.scan(root / "knowledge").keys():
+                raise HTTPException(409, "实体 ID 冲突")
+            return persist_sky(db, bodies)
 
 
 
@@ -322,15 +376,16 @@ def neighborhood(path: str, entityId: str, projectionId: str | None = None):
 
 
 @app.get("/api/v1/structure")
-def read_structure():
-    root = Path(json.loads(current.read_text("utf8"))["path"])
-    with notes.lock, database(root).begin() as db:
-        return structure(db)
+def read_structure(path: str | None = None):
+    with notes.lock:
+        root = active_workspace(path)
+        with database(root).begin() as db:
+            return structure(db)
 
 
 @app.post("/api/v1/undo", dependencies=[Depends(authorize)])
-def undo(x_revision: int = Header()):
-    root = Path(json.loads(current.read_text("utf8"))["path"])
+def undo(x_revision: int = Header(), path: str | None = None):
+    root = active_workspace(path)
     with notes.lock, database(root).begin() as db:
         before = checked_structure(db, x_revision)
         if not before["history"]:
@@ -350,8 +405,8 @@ class Merge(BaseModel):
 
 
 @app.post("/api/v1/merge", dependencies=[Depends(authorize)])
-def merge(data: Merge, x_revision: int = Header()):
-    root = Path(json.loads(current.read_text("utf8"))["path"])
+def merge(data: Merge, x_revision: int = Header(), path: str | None = None):
+    root = active_workspace(path)
     with notes.lock, database(root).begin() as db:
         before = checked_structure(db, x_revision)
         nodes = notes.scan(root / "knowledge")
@@ -375,16 +430,16 @@ def merge(data: Merge, x_revision: int = Header()):
 
 
 @app.get("/api/v1/links")
-def read_links():
-    root = Path(json.loads(current.read_text("utf8"))["path"])
+def read_links(path: str | None = None):
+    root = active_workspace(path)
     with database(root).begin() as db:
         link_table(db)
         return links(db)
 
 
 @app.put("/api/v1/links", dependencies=[Depends(authorize)])
-def change_link(link: Link, x_revision: int = Header(), remove: bool = False):
-    root = Path(json.loads(current.read_text("utf8"))["path"])
+def change_link(link: Link, x_revision: int = Header(), remove: bool = False, path: str | None = None):
+    root = active_workspace(path)
     with notes.lock, database(root).begin() as db:
         before = checked_structure(db, x_revision)
         if link.node in before["aliases"] or link.target in before["aliases"]:
@@ -427,9 +482,10 @@ class Task(BaseModel):
     criteria: list[Criterion] = Field(min_length=1, max_length=32)
 
 
-def task_database():
-    root = Path(json.loads(current.read_text("utf8"))["path"])
+def task_database(path: str | None = None):
+    root = active_workspace(path)
     with database(root).begin() as db:
+        db.info["workspace_root"] = root
         db.execute(text("CREATE TABLE IF NOT EXISTS cognitive_tasks (id TEXT PRIMARY KEY, snapshot TEXT NOT NULL)"))
         yield db
 
@@ -538,8 +594,9 @@ from hashlib import sha256
 
 @app.post("/api/v1/resources/{node}", dependencies=[Depends(authorize)])
 def resources(node: str, x_source: str = Header(""), save: bool = False,
-              raw: bytes = Payload(b"", media_type="application/octet-stream")):
-    root = Path(json.loads(current.read_text("utf8"))["path"])
+              raw: bytes = Payload(b"", media_type="application/octet-stream"),
+              path: str | None = None):
+    root = active_workspace(path)
     with notes.lock, database(root).begin() as db:
         if node not in notes.scan(root / "knowledge"):
             raise HTTPException(404)
@@ -615,7 +672,8 @@ def confirm_discovery(data: contributions.Discovery, db=Depends(task_database)):
 
 @app.post("/api/v1/contributions/connection", dependencies=[Depends(authorize)])
 def confirm_connection(data: contributions.Connection, db=Depends(task_database)):
-    root = Path(json.loads(current.read_text("utf8"))["path"])
+    # Use exactly the same workspace for the relation and its Markdown endpoints.
+    root = db.info["workspace_root"]
     link_table(db)
     return contributions.connect(db, data, notes.scan(root / "knowledge"))
 
@@ -653,7 +711,7 @@ def contribution_history(db=Depends(task_database)):
     return contributions.events(db)
 
 
-app.include_router(notes.routes(lambda: Path(json.loads(current.read_text("utf8"))["path"]), database, authorize, checked_structure))
+app.include_router(notes.routes(active_workspace, database, authorize, checked_structure))
 @app.post("/api/v1/echoes/{uid}/prediction", dependencies=[Depends(authorize)])
 def predict_review(uid: str, turn: echoes.Prediction, db=Depends(task_database)):
     return echoes.predict(db, uid, turn)
@@ -756,7 +814,7 @@ import maintenance
 app.include_router(maintenance.routes(current, database, authorize))
 
 import portable
-app.include_router(portable.routes(current, authorize))
+app.include_router(portable.routes(current, authorize, active_workspace))
 import workspace_picker
 app.include_router(workspace_picker.routes(current, authorize))
 

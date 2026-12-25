@@ -3,7 +3,7 @@ import { useText } from './Display'
 import { useState } from 'react'
 import {useLocation} from './WorkspacePicker'
 
-export function Backup({token,active}:{token:string,active:boolean}) {
+export function Backup({token,active,workspacePath}:{token:string,active:boolean,workspacePath?:string}) {
   const t=useText()
   const [file,setFile]=useState<File>()
   const {path,setPath,managed}=useLocation(token)
@@ -15,7 +15,7 @@ export function Backup({token,active}:{token:string,active:boolean}) {
     try {
       if (!restore) {
         const saved=await saveFile('cognisphere.zip',async()=>{
-          const response=await fetch('/api/v1/backup?preview=true',{method:'POST',headers:{'X-Session':token}})
+          const response=await fetch('/api/v1/backup?preview=true'+(workspacePath?'&path='+encodeURIComponent(workspacePath):''),{method:'POST',headers:{'X-Session':token}})
           if (!response.ok) throw Error()
           const {data}=await response.json()
           const chunks:BlobPart[]=[]

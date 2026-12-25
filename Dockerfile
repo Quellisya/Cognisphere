@@ -3,6 +3,8 @@ WORKDIR /web
 COPY frontend/package*.json ./
 RUN npm ci
 COPY frontend/ ./
+# B1 loads these two original project models only after an explicit 3D request.
+COPY docs/v2r/evidence/A7/celestial/management-star.glb docs/v2r/evidence/A7/celestial/ml-planet.glb /docs/v2r/evidence/A7/celestial/
 COPY release_notices.mjs ./release_notices.mjs
 RUN npm run build && node release_notices.mjs .
 

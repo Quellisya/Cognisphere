@@ -150,12 +150,12 @@ def restore(raw,destination,current):
         finally:
             temp.unlink(missing_ok=True)
 
-def routes(current,authorize):
+def routes(current,authorize,active_workspace):
     router=APIRouter(prefix="/api/v1",dependencies=[Depends(authorize)])
     @router.post("/backup")
-    def backup(preview: bool=False):
+    def backup(preview: bool=False, path: str | None = None):
         try:
-            data=pack(Path(json.loads(current.read_text("utf8"))["path"]))
+            data=pack(active_workspace(path))
             if preview:
                 return {"data":base64.b64encode(data).decode("ascii")}
             return Response(data,media_type="application/zip",headers={"Content-Disposition":"attachment; filename=cognisphere.zip"})
