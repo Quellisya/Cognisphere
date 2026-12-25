@@ -1,0 +1,938 @@
+{
+  "status": "failed",
+  "source_inputs_sha256": {
+    "approval.py": "5c8022403a9835e95a7b1b88d476d83f092c990219031e005c453944b5347802",
+    "frontend/index.html": "6720e98548ce879585b920a8cce198f61b17672eb0f87f076bd3b7cea240041e",
+    "frontend/package-lock.json": "cb54893832acb85d15575edccb4f4ad9ccf21b7af5c26935de3dd10340ace2fa",
+    "frontend/src/Analogy.tsx": "242ef90ceab2b6e6bd99111d1c7ec59d30aad4e447b1fc00dce8d4e25f734cb5",
+    "frontend/src/App.test.tsx": "2c8d5a670c19bd61ed7d66aeb5d0d8b244214d401332136ce89f592ec9cb390e",
+    "frontend/src/App.tsx": "f484a07fcfa665b29dfe0f6381eaa1cad4a85d30b8cfd767ad2f15ca5c4f2a3c",
+    "frontend/src/Approval.test.tsx": "360da9763a172ac0030d18a49d568f1547ac6c8f222956a20fc1f045bf657ce5",
+    "frontend/src/Approval.tsx": "4047808e2dd4c122f5bc9524cbb5948959cf10bd635ae000eeae30883b1146a9",
+    "frontend/src/Assistant.test.tsx": "385eed0003cb180de928b6089dc49ea0e97fc5bc9e04763e9ab95297ef6e2877",
+    "frontend/src/Backup.tsx": "ec8005fecf01d4a8f41fc5e4f6c94d0f07047e1e867dd1343a6b38ee599590b3",
+    "frontend/src/BodyEditor.tsx": "29de4dfe9cd5d5227578105a0df19876dfc2073388350b934f1df2275b2f0ffe",
+    "frontend/src/Camera.test.tsx": "1cb2c1529170f952480c3f92e724a572247001c08e2f44b65e49be8ffd13b5f9",
+    "frontend/src/Camera.tsx": "518a8fd90f5ba78209428302ac47d0a66709b1d4fc82f3c05e410e98816f7b33",
+    "frontend/src/Celestials.tsx": "2dbe9fbcfb25ccb4cc2b63592d9ad6a11e8a89f06150d3f47addfcb21dbb43cc",
+    "frontend/src/Chat.tsx": "19b9f795407a7cf69f68f61bc3b3e0961d61eb4d154977f6b79c26b6ba079d74",
+    "frontend/src/Chronicle.tsx": "c7fc757292253e4d05422b1da29488276013eb47c0cab607b43dee0cca89fddc",
+    "frontend/src/Contributions.tsx": "fa76b1f5c4a43b8303d7d12b4b14d9119fb6a57a0d036a40b5ce2087c3145cd9",
+    "frontend/src/Controls.test.tsx": "39dbbeff95b1e7a7a8683c2f55ab942958e24cba8f8d20209e6a0ef2b00be509",
+    "frontend/src/Controls.tsx": "b5bb549e3b19455b91be1e84b8d4fa4dbfeb475aa7463a6a14ffdca27ace53d5",
+    "frontend/src/CreateWorkspace.tsx": "e398f78e5595f5f69fc1842a9f7ffa5cf2e89f305b0037acc5cf47f3ff58f7d2",
+    "frontend/src/DemoPlanets.tsx": "1a511729896af1ad07d478d31df587e074f65eed64ea5c40b7a5c03e386517aa",
+    "frontend/src/Details.test.tsx": "dca841144ebd597edfebd5403afe036323635ab85675ebac80757e2de311ba76",
+    "frontend/src/Display.test.tsx": "8dbf357d5085ef36d7478d9afa9b862a97f0e3c569d1ecbfab77a750211a7583",
+    "frontend/src/Display.tsx": "f1928e8b7c05b29339a3db54b57ba167c7eeb61e6ac444634acc7b4342d073c0",
+    "frontend/src/Echoes.tsx": "ee4224bc08437442a4dd871f93dbf6b2d9083f744ea8027f258e2d23f5df66bb",
+    "frontend/src/Exam.tsx": "29bf2df7541665c57131f6bec4305779146be76806956b324cb92ea79e0d0f1f",
+    "frontend/src/ExternalResources.tsx": "56c4aa313fb5e3f9e15c337f53a7d49f21f8a8b54f74941f9355f6e1f484aea4",
+    "frontend/src/Goals.tsx": "e35acdacca233c1c2e4590b9da33723e4ffd86541062adbc586be47381ab4d9c",
+    "frontend/src/Graph.test.tsx": "5f48807d32a3aefc06a54f69f1a3b6aaf712930e04e60f34a17da5e708032d04",
+    "frontend/src/Graph.tsx": "22128de1e695990f203a9f5693db28bb03cc143966a861c8824b031282a49500",
+    "frontend/src/Growth.tsx": "5ad32f99e7af87643fa7a3ef8fec4d6d3168ba5a471e169983f5c6bf288ebb29",
+    "frontend/src/Guide.test.tsx": "ea412782105a99fe7e80ca74de109120919888ac8fd33bdd5894bc347de69cc2",
+    "frontend/src/GuideClient.ts": "0627af66a71f727522e8c9261653949c41b0654e0c672303efd10e5506eb72f9",
+    "frontend/src/GuideConversation.test.tsx": "6b461538644c295d185fcb129fb4b31c0bb2402b7d09370c26e7a83fd02c21a1",
+    "frontend/src/LegacyApp.tsx": "1a08b615dc430b1cd4e975f57a6c541cc3fccd1909931c0136a45a4507f8f02f",
+    "frontend/src/Maintenance.tsx": "20710807e26b1799344c38f13ee05f773381fabba793918a2daf98af1353eba2",
+    "frontend/src/Notes.tsx": "61732dd1338ce63ca6915a4ecac4d9e3bd1c32f13bc00ca0f3e8199a975bb252",
+    "frontend/src/OnlineSettings.tsx": "4f28af7ca3ace84136c3d3990ab18f553be81df3069d04087395fb767a66e19f",
+    "frontend/src/Papers.tsx": "15421764a4438a3478913a68d8cf8af68db62ab72fd8cdba4bd673682de172e0",
+    "frontend/src/Personalization.tsx": "410af7e9581429c63aa860ba411ac88699013c7dc72bd30cd85f809a9ce5db6b",
+    "frontend/src/PlanetGraph.test.tsx": "0c61c9c4e47b9b14c14664cc0508f6f008ff355691a7864ce72095cf4be61859",
+    "frontend/src/PlanetGraph.tsx": "76be2fbb162c2e1f072fa69af76fc203d57fa99862fda028c3e86b908676ef98",
+    "frontend/src/PlanetScene.tsx": "b098114b64a3ab38ec426e679601e049517ef1ce0c0c5426e75b1e2e6c7a8bf7",
+    "frontend/src/Planner.tsx": "bf4fe36c534f97e0698bd6935574d71a6b17b8c728f053db1d18c40f36835a81",
+    "frontend/src/Profile.tsx": "299963ee835a56ce1f6d42ac5d71a982ed9ccdaefe327d6f9cd2e8f6d9063cb5",
+    "frontend/src/Projection.test.tsx": "e950a2bbe0716534aa4843dd074350fa810c09f1a87d00377b0778184780e81d",
+    "frontend/src/Proposal.tsx": "8fac54d92629fdd9c27de31b7cd9682401d5da2ffebd8f15fb9d9481726fe21a",
+    "frontend/src/Resources.tsx": "b21fc2c7824596b7342b14c153dc10370d1855321f6ca8a71c3b35746aa51b92",
+    "frontend/src/Scene.test.tsx": "b8188a402e865da76c1ca96352d8ab057e97cc18c8f1192be24a68bbb3376973",
+    "frontend/src/Sharing.tsx": "f2dd7f6ccaa6602a89f59dbc84ef0effe0fd91d3584c52b1d508017a8897f1bd",
+    "frontend/src/SharingScale.test.tsx": "8de330ccf47022a0f8340141982f93101ef7525e66e6adc7622aad8edb10ee4e",
+    "frontend/src/Space.test.tsx": "33283068eaf098d5136b94e86e2e032ae6c7d5c3b6efc667220232060d68af31",
+    "frontend/src/Space.tsx": "4e5cb0a47ce2b5fdd05cb60f98f909512ef640fa37ab89ef60780412c2967289",
+    "frontend/src/StableNoteLink.test.ts": "a271815e8815003a1de7d9b770cd288142262d76feaf4efdbd012d4f1870ae0d",
+    "frontend/src/StableNoteLink.ts": "bd6b884b35cf721f9ba8314ce7c5933dd455a11b4257e4c0ad40432ecb98ed7e",
+    "frontend/src/StableNoteNavigation.test.tsx": "28f5fa4d4f0c156277cbbe0cfdfaf1cff5d055395c58270e6f4d3a2981a2e3ba",
+    "frontend/src/StagePath.tsx": "bb5800352836f9babdc8378d9734d80f088bb407128788f37eeba274591719fe",
+    "frontend/src/Structure.tsx": "71bad70917e34740b6193f5ad2ae14ece3a0e6685aa643bb6293944170cd127d",
+    "frontend/src/Tasks.tsx": "ad9f1d0e513a2e703117012cd44b30739bd2d29979c98611e8c534855bda3850",
+    "frontend/src/V2RApp.test.tsx": "f2e436409da7925601cbe440ba23799fd04933148fb6cfb68f22c5374ed7b154",
+    "frontend/src/V2RC2Access.test.tsx": "090e8dd15d7a9a1d9fefdf534bae2f5f42e9993b4671931e900ac0de18e46416",
+    "frontend/src/V2RDisplayScope.test.tsx": "f09195fa621dacc63b7f31fcd312f78d89849b71d8e590d50419471f0d69a1bb",
+    "frontend/src/V2RFeatureFlight.test.ts": "cba835bbc028ed97ebdd25a44186007d6ad92b1fe9ec0e5e3e15fba61144d19d",
+    "frontend/src/V2RFeatureFlight.ts": "73326ebbdf9ec8a82b7cfc2e7dcf6060dbdb9fed5c1abb31deb9ab4e4dabbbb0",
+    "frontend/src/V2RFlightEntry.test.ts": "b2785c3a88dcb23348ce3dab9b3a584f970352ce3617b8712d605cf70d26fdd5",
+    "frontend/src/V2RFlightEntry.ts": "b3317d927861494d1b705a4bd565ea0996addab71edc7920257bf9e652357f58",
+    "frontend/src/V2RFlightModel.test.ts": "307e251aad12abd7c929f129b01543f5e17020f0fe4fb6557a5d3173dc0f2710",
+    "frontend/src/V2RFlightModel.ts": "3901f4c040e6d13b18277c2518d5e7485fc50064ddaade23c691900694b75aef",
+    "frontend/src/V2RFlightScene.test.tsx": "515df69b3fd93b29dab2eecb02ed48ce25bf4d90c6e4b33e973f1512bed5fb45",
+    "frontend/src/V2RFlightScene.tsx": "521a86812e17e18b4e1a8a1ca71f90e6450ccc66bc3e6a77cae2b43210cd811a",
+    "frontend/src/V2RFlightTerrain.test.ts": "c7c1aaed6d4072eb715b631ec1fa5021ee004ace233f08d0fa8459ced6d61089",
+    "frontend/src/V2RFlightTerrain.ts": "3c259705210f132b4c70ebf407a44a51ef071bcd3ba7f944ccba052770f525f3",
+    "frontend/src/V2RGuideAccess.tsx": "d4a3c68d4df7ff17fee5884785814ff930fc96762c7658e6d4708000189baee7",
+    "frontend/src/V2RGuideDraft.ts": "5e806f94cbe2d7137984743796016936420a1d0cd8b5a3bf18912feef36439de",
+    "frontend/src/V2RGuideIntegration.test.tsx": "05f757e0a767b5c1e18cc6cdf78049ff7a492433ae45746cec053f9484668b20",
+    "frontend/src/V2RGuideSuggestions.tsx": "d693254d6e30ab4334ce03241d5acc716dab90e15dc7dfaaf92742269d90bce0",
+    "frontend/src/V2RKnowledgeLandscape.test.ts": "2322952c260fa8c1d06400d9e114e193cdf4e8c5be2230926517946aa7b7d2d8",
+    "frontend/src/V2RKnowledgeLandscape.ts": "75febc1e6e29ae87c3e076f53a444093a7dee82f7159c1ef6601b1939212ca5d",
+    "frontend/src/V2RLibraryClient.ts": "ad6a024420bc0b0a7ec3a531ba958586e9a6e35d7760499a878b310b9170578f",
+    "frontend/src/V2RLibraryFlow.test.tsx": "8ee98461047fa85d16027cbfb86a3c327a605f91efa5f27d2142c04dc9de7351",
+    "frontend/src/V2RLibraryPanels.tsx": "64bcca1fc49d92867cbcbc3ecc53e6e6ed39ab8868d71c3bedfc418097f33bf3",
+    "frontend/src/V2RMacroMap.test.tsx": "981ece7c82c748a7f17c10fd5e568b04dec839b41cbd13351d5e5c62e8d9a941",
+    "frontend/src/V2RMacroMap.tsx": "dfb58d0bd33cc95da71a17809d2d45989030671c8c12aed93b0524c069d40f32",
+    "frontend/src/V2RNavigationClient.test.ts": "a39c75c17462582848e71378694fe8cf42b67272514bbd33bc06cb8659ebd097",
+    "frontend/src/V2RNavigationClient.ts": "9c12c646b2cb26deab823186772a546a4cba44f02498649d816ca01a85a32e31",
+    "frontend/src/V2RNavigationDesk.test.tsx": "260e1e4f3f498261e2f280891a2d369c910b858883fdd3f1b9ff5854c52c0bb7",
+    "frontend/src/V2RNavigationDesk.tsx": "48771f8e4cf5ec3f56f182bf226b8e83eb77d3fdbd6ced5215f36d5c0516835c",
+    "frontend/src/V2RNavigationLayers.test.ts": "b19b46a55ca104b60050ed9d1aa20bc52a2d815b5e1155bd1aae3bef04d9897b",
+    "frontend/src/V2RNavigationLayers.ts": "28df5854e4ec67bc2027cac174d4bf1bf1dd280d1af69f39da2ba09fcb2ee0ef",
+    "frontend/src/V2RNoteReader.test.tsx": "b3257388fbac50ae4ec2b6832eecb2d934ac34a31efa922adae3b36250c9541b",
+    "frontend/src/V2RNoteReader.tsx": "b96e8d7e95ead694a7576f46d51ed8fcb3961ab7d422eb7217bc789bc69f5c1a",
+    "frontend/src/V2ROrbitRouteModel.test.ts": "5ef500299aebabff10460133f9b346345d1b472dcd2a53c7bf6e392f814f4efb",
+    "frontend/src/V2ROrbitRouteModel.ts": "b62cf80e99ef71659c777fc809a876bdcf49d15cf56a4a77f7f5f087b7f5d305",
+    "frontend/src/V2RSceneModel.test.ts": "484f263462e11895d4a5bfeb03c196b34357924d3611afe5a6568af4a8811ac6",
+    "frontend/src/V2RSceneModel.ts": "a772ddcb0d8f1e8edf9d2e2856a7612bfcaaaeef6fc5ea13a0dca7fa0c4bf5cb",
+    "frontend/src/V2RSkillEditor.test.tsx": "ad5accfdb4941579f4a022596fae4db300572da5c7a1d6c58c570a1232bf6c32",
+    "frontend/src/V2RSkillEditor.tsx": "1d95a7b0401d76c1854b8cb81f27f9c9cc2a17c25b0447c0eeb0f3587b47612c",
+    "frontend/src/V2RSpaceTransfer.tsx": "fd493080f3adef13dc887801322179d4308b9999aae6cced2db13c4c7f8bbb9f",
+    "frontend/src/V2RSurfaceClient.ts": "e3a59ef0ef1606124d54259f54e9daabb1bb6ace89d74c6b1eb8c3283a98ae2c",
+    "frontend/src/V2RSurfacePanels.test.tsx": "0121178d67de0f3157c53f0b3901937e25bc9925c0ff391c7a99465c075c99ff",
+    "frontend/src/V2RSurfacePanels.tsx": "18fa989315995990885f0688e7764e75a5e112edc926058b9a970f36cdc9d1cc",
+    "frontend/src/V2RUniverseScene.tsx": "f556c519858837ef3e7e0dab1f6d8bb690b339a49c8e9d3bcb6b65688cd9123e",
+    "frontend/src/V2RWorkbench.test.tsx": "eafbf52e7f610ac76f03b64066b3a57cbe62a8c4723c7c7b0bfea2fbbe32d229",
+    "frontend/src/V2RWorkbench.tsx": "539b76b29c60ee50baca28e8cca76d19a8ae2109e6b2900ce1c9b0fe37a5f9c0",
+    "frontend/src/V2RWorkbenchOverview.tsx": "045f532ae9cfc40b7c0ab60ff8506ac5d8bc0756f4906cdcdafd9140b88a9ad4",
+    "frontend/src/V2RWorkspaceFlight.tsx": "14201a4c573146791080415548070c16c4314f15309ba579a1f2cba065773ac7",
+    "frontend/src/Verification.tsx": "f29d0c7dfa6bf01655a8fe3f86524ef0940b6d45278cac04ce18af277eaabcfa",
+    "frontend/src/Weekly.tsx": "7c40774de422bd40c22c2af21a4e4a07441b8f9bf885bfd77568dab6719ce7a7",
+    "frontend/src/WorkspacePicker.tsx": "132b8c47c19247ba2d99127d3635b2112cf950dd4cde33b5855fb1716ff3fa81",
+    "frontend/src/chat.css": "2a00ec6f08f3cd1a148d79a43d02a80232dcd089e0d73b35389c9302d7b24eda",
+    "frontend/src/cognisphere-tokens.css": "34882763846fb675e995dada2b21d67c41cdf1d2d6e65ae7dc741ccbafdf42b7",
+    "frontend/src/controls.css": "803d7e7965e13391477983c382e52ad305b33fccf7ae4cfa0bd82c613f76300f",
+    "frontend/src/display.css": "ff19de26cb3978bb8c28bbf3b458dddcc54ba744ddb3ce968c251be177a07ee9",
+    "frontend/src/exam.css": "8f479114a1c8bc638ef7cd1b3a8ad9eaba2b75ec14a1038caba6fe9ca2631d7a",
+    "frontend/src/guideIntent.ts": "8393cffd551986bfc48ff8ba6e5fbf547147ea02887c7a6bcdf16155726b576e",
+    "frontend/src/main.tsx": "519ebbdcbf3eaa247a84d0aea97e810944cab47f5318e55745d7d156d6990961",
+    "frontend/src/planet-graph.css": "e7bf2fa2199154e5c39a050d1e9ef5a8087f0f22ed8fa18a83107570ba083483",
+    "frontend/src/planets.css": "9905f8c6f6d7db281b6dc7644fa12156d7e1e6d486e540e0733fde6b85e91015",
+    "frontend/src/saveFile.ts": "b1089267fc6e7f1c4c52fac59921b38418117c148629b279c67df13844473ff5",
+    "frontend/src/sky-shell.css": "f4f2498eade0adfc23512ccafb22a368ae3a5805c7fc739817e6ff7555320289",
+    "frontend/src/space.css": "d469097fea083da85338e9a33d6ab3e4186b9fe0d354f801ee10a76e4cf4a5ca",
+    "frontend/src/universe.css": "52d7723885d2724b1aefd031c9f7f90edf524a3d811251261f9f76a953bfb3ff",
+    "frontend/src/v2r-app.css": "ac2b4605baa1e8d3ffa2e55f05cf4a256bc69a1e2f09b959c61fd8ab779c797d",
+    "frontend/src/v2r-flight-scene.css": "f383ae7554a63fa22291ec997fdcabe92a0fbfc7d9a0c9461bd6f1a2aeb131e6",
+    "frontend/src/v2r-guide-access.css": "37e81c10bb17ec557f2385be923af47859a1ae5fb8bf6367754ddbf874d4f711",
+    "frontend/src/v2r-library.css": "035768791c5d20679de853869752f993990516162915c31ab0f83e6325fd85c4",
+    "frontend/src/v2r-macro-map.css": "979e5d181fdd4f441e5697ffe7ac4f2e3a5325da3692e9c6a67d79b0a69d993b",
+    "frontend/src/v2r-navigation-desk.css": "89098b47b1ddd765e98bdf1f8da6912b29aab6d7c83831e8f9735c494e035871",
+    "frontend/src/v2r-note-reader.css": "c69e53430f38009e4b097fb2fbb3d3ee4b9bfc3b658a8dda9c9a61a3ddd29ec5",
+    "frontend/src/v2r-notes.css": "14854de914399c199066be352f999355f5b68a841dbdcd9377b74857cb9cb6ca",
+    "frontend/src/v2r-sharing.css": "be371649bcaeedf3a83529db1679e78863217da701f0ecc42edb9785d2cac20a",
+    "frontend/src/v2r-skill-editor.css": "7d9871467b3962920ac7628282d023c028c2f56e26d9cb757703ff10c7536809",
+    "frontend/src/v2r-surface-panels.css": "1c2644822b1952576088bc22c04b0e81150cdf331ca03c6095af54c3f20ebc3f",
+    "frontend/src/v2r-universe-scene.css": "d909e7aba1554ac1f7f20bf8d0b37d6805f89743bcd0c3407ad4867b03bc734a",
+    "frontend/src/v2r-workbench.css": "72c1360950cf8f126e892a3ad1172d3063da47b61db2bd64fb29115d9d8de7f8",
+    "notes.py": "c89a9269f432271ab0f07881a47e77be729c584709378f7700d659ecf87d980b",
+    "server.py": "6f0632d2abcf4d5f8484c5c3f96537f74334bf0d6f080a065736489932e482df",
+    "workspace_picker.py": "de3ac9a7d2f483b70861a4ae36906435cce783133ab4c40a474e58e57b84fc01",
+    "ai.py": "b929bf92207349b382359eb2bd2fcfaf973282631c0b59c5a95d49c2d4383ce9",
+    "ai_e2e.py": "34cb7ac873738e0cec15fcaf93e59814ffc09f9bd116f4885873047d4a4efaa9",
+    "analogy_e2e.py": "c5451f4978b1c1f0b0997811a7e1477335b9834baad162d050f94e3fe925bf7a",
+    "approval_test.py": "d50f0c9d6f78ec8f95d2d13153a0bfc8578004ab8f716c6067cb294f2ee5a54b",
+    "backup_browser.py": "48503ac6cbbd8dc9b4cf63b150bc7e2f398bcf7cfd046582c3994218cd69250b",
+    "backup_e2e.py": "e8bb923f8e1fa8a8c4b9713b3ca722e9620fe0bd4e96b3029c34030f6413fba2",
+    "budget.py": "694f58329d4829e4766df1543c90991fa8ee9b9e1a9f55475d65489774d54828",
+    "chronicle.py": "8344b1ffc6e62400922e784d72b661cd8cf675cdd4d88ca82971081666ef762c",
+    "chronicle_e2e.py": "be0aa94951890c9e7311ec00ae1bc881b0fa643b206dbc6124c111bf6adc23cf",
+    "contributions.py": "54edcc67e4fd549692c69410bb80da13693f1373fc18386d1b036d97eb3be491",
+    "contributions_e2e.py": "f48fd561292ddb8d6772e614c64354a037e420e70004ca06b1dcb6b4cb0d1194",
+    "coordination_e2e.py": "e4b6715588a23442d6b66e0671e5b366619fc348a8bdea66ca1b343de5b3197f",
+    "credit_e2e.py": "30d5150d1117f5a65a3143d5b82238e80c5b86f0aaf57fc7c1f4b42a34b5d680",
+    "echoes.py": "8999d90866aadb31bec1b98fb206c9dbb8a9f79fab184eed01fe2770af27964b",
+    "exam_e2e.py": "69aac4e8c2bb92b48d11b05f8d8b6ad503d4fe13d054a0406eb0eafca4121715",
+    "external_e2e.py": "19fbc17551dd6907b3e537cc5216778b2a10f9848088d21eed6b6330375a865a",
+    "galaxy_e2e.py": "1ad591590e5d4fbb55a430ff4305e25b508194672499235c2c63a336f1d50b81",
+    "goals_e2e.py": "42dbe767e7a7ed6c5e19e06dbf0cac016b9121a3d950d0b9977087d977814d59",
+    "guide_api.py": "a3e0a68b10e00c4e534e8fd50a9978fc6a19c074c4358327af7914d19846a89c",
+    "guide_scopes.py": "07b64fc1880c82ad6f09c74b838b1a1a99d37c075e1c641f5b0d42ab349ce08e",
+    "guide_skills.py": "357b2c91469626c6243127db6228865a54b2786a628332379b5c22d60b2676a7",
+    "history_e2e.py": "3d3233fb1d10c463b02682b9b3868fa3935e8196b7a89ca3a19d7a2e39db2437",
+    "library_api.py": "965c5e5d58b8e1cf72876b87bdbacf655adf6375e5e8166b6ed3c7bdd17f40a0",
+    "links_e2e.py": "31052993b63f59b61399ba0e24e1adfd698f3d922daba4907aafc8b408fc5f6a",
+    "maintenance.py": "1a4f1db2ece4bd10dd3cdc1f4533b9af99268913a66ab1648710d454cc3aa772",
+    "maintenance_e2e.py": "c62122d982bdd30c3dbc9ca911f06e6ca40188360752fa139d5b36209a737ee5",
+    "migration_e2e.py": "d9383c11627d11959e5f4f93417bb2210d3b2111a3077f46d7d5f77fefaece58",
+    "navigation_e2e.py": "36fdf4faaaa860ab483ac120dcfb53224f40fa0028cbc89fbb198729bb08b830",
+    "neighborhood_test.py": "6f89d623af3f1e925c78c3ae956af8c58e3e38048d8d16c897d7fe3465af399c",
+    "notes_e2e.py": "b27fc9bd18ff73a63165def23484de12eb295fecfa454441fdf22d99e47e144a",
+    "papers.py": "0a67d464b4559437b0dff301c940177e87e5c28add719fcecd02d9ecb3826157",
+    "personalization_e2e.py": "f1d16cbca4742959f87a33050463ffec5227f24c4d8dd8b51c8211afdf02d416",
+    "picker_browser.py": "7574e537a86f45426d81ce6bf85ea5c869adca1144359f4618f37b5483d63093",
+    "planner_e2e.py": "93dfd8105076ffe015489b8ca9affd8716392fcf343e54dd9c84f349fd5128d7",
+    "portable.py": "2e79c98100170ada963a8572d694e73d71c3c55267b75a81188ccf2f65809cb4",
+    "privacy_e2e.py": "07449aaec0e4b815a56d78aa8de0e2a7dd25b4138ee3434d98df82a308f02c25",
+    "profile_e2e.py": "ba142168dcfb3d18d0f5cbfe27855b8025492844b9429999ee524219d12710fb",
+    "provider_settings.py": "e5511dfe535a7f51ed062a5bb71b7c3d97d9aaaa3fa1bad8a8c19289be4e6d7a",
+    "public_sharing.py": "daf8c0fd9fb8df433fdf98e3e67d4f8e0f8e838931152a93b4fbbe875b2ed4b5",
+    "qa/c2_browser.py": "b36092bd75db21ba7d664ef121fe3f56f5e5fdfab81689f156cddbaedea1fb9c",
+    "recovery_e2e.py": "312da202d219dd9fad937e9c7cf66d9bcf62b55c920dec80b354b5c022e1ce37",
+    "release_e2e.py": "def29103b2c89df3a42998e9c2a3e6c093397dc7d0c2b9c14f978ac30c98ef0e",
+    "resources_e2e.py": "917ca40a71ab43556d06e468902a0834bf7f590891303e77e83836afbf4dc25e",
+    "retrieval.py": "e220ea27f7f38c42dc1c6a8c40c75f456256280c3c3dd06cfa1645ff0af947a2",
+    "retrieval_test.py": "4f395ff4ab17960fc6d682a3e3ad724390f54b30964f8dc33318360bacecbb42",
+    "search_e2e.py": "eae477218029a29c7bad5623bab4cfb511c70704947d29d2ce93e4012c6df0cd",
+    "sharing_e2e.py": "48731825d896e9cc3ea8a6e5321dd7de34cbff47f0124ab5c05b942fdee91a0f",
+    "sharing_test.py": "ad50b089e927d71fadacba37bb3582edb239ff29281673406b33f9fc3f618dc9",
+    "structure_e2e.py": "d3f38d53af7baffe1fe22d1f4242228e1254471b4fdbaf990b53c1249d6a97ea",
+    "surface_layout.py": "03a76fc49b9aee0558a8a2e12e6e5a57bd167d9d3ff0e3ffdf00bcff3b86e3a5",
+    "tasks_e2e.py": "599ccd4a35393f037f8f3892d992f15da370d65db6dfa61135a8ad2e35295e63",
+    "test_chronicle.py": "b0e1295bb6d67112cd5de907b9b5f66c9f9a24842211ea20fb5506eef3c45e53",
+    "v2_test.py": "6d94a425a7cf1e8b70072d123a1288a50d87d26bb0c5e7c7294f40e950ade761",
+    "verification.py": "9088a8b0aa7a09f7819c081562872b087414c2f20381a7b50ed84ce605788260",
+    "verify_e2e.py": "50221bda4d1f9b0b9239b7288c5d6fdf0a155158eb82e014252ac431867eeec1",
+    "weekly.py": "bc3c7b294b105caa07c4ceddb902594b8be9b4deef492efebe90e2449acf4a45",
+    "workspace_e2e.py": "0382edaa111b620a13e869d1665b4fd8a621ad13c26850727f359e8e25018577"
+  },
+  "source_head": "cefa1d083ca2bbc9407c33f511cc9c548958087d",
+  "production_source_uncommitted": true,
+  "dist_sha256": {
+    "assets/Backup-CG5ErKGr.js": "a5719cbb6ebabd4d1d120fb6f42944f745b24bf3372a2072a1a3a5788e5a2f23",
+    "assets/Chat-CwcJj6Uh.js": "cee2ab2e8eae5e1ca7ccf38f0b4226da016f297f2c9a13e176d864dfd6a1388b",
+    "assets/Chat-D1GK5ap9.css": "8f0a60deae6e226e604a42fb33d3ff2fd9e8aaa6c100324dff0f519c6e9cba1b",
+    "assets/Controls-CnIDFVFg.js": "40ab75d348b5a8c6783ae8f5a352240fc2d15510be4926249150d890e720dbc4",
+    "assets/Controls-DNF7UTLe.css": "0a86c3e301baf28be6053b37a3c31e1cff7d7f855de91029a17543f5f52cdc0d",
+    "assets/Echoes-GKpoCDuj.js": "9ad8e3e1c9f4af7a81c6f59cb10f93dcf0ecdfa31db84e28ebc8cf88fa4bb42d",
+    "assets/GuideClient-UO_xtuS6.js": "c5e1b91eef0b98c53e66c210a6bdc7e83d63e511b4f9dee7840209509e7a7206",
+    "assets/index-CNUmkKej.js": "233a2965782956af95cee0aa8807627567cceba353a24821ad525fca72dda25d",
+    "assets/index-DRsGEWF3.css": "5276d13d8b435771c9158addd1b1255c5751e8e4e5e72e365720cb2220f18602",
+    "assets/LegacyApp-BbwGTxsy.js": "66c55e4ae850a37acef27225603a744456b0985954bfc2b1a3cd11aa308c99b8",
+    "assets/LegacyApp-BqRBfFpJ.css": "54fdc00ebab6e3c79d28660a3f09440627e6fddedb0634550e561b406e563734",
+    "assets/management-star-CFAUgXcr.glb": "7deb424c5664a6aeb0e885c075c890ba8e9a3ab03ffbc1c2982bd6ee943fef41",
+    "assets/ml-planet-BJ7gwVyW.glb": "1a4498db77a2ae7d95f516ad95f565ed12181d0eb5bfb9061e05a5d25012f701",
+    "assets/Notes-bIWp_7rI.js": "36a038a0791613718c5b6c697c46bd20204a9c999e6927beb323835565cbdc1d",
+    "assets/Notes-DCqXTVep.css": "d9e54c50e4f4a6a4b680b13f741bc844cf8002fee75623368d5d646b28820a76",
+    "assets/PlanetGraph-C6EWSEbu.css": "2788f64bc330707987c26e5cd9129a6a80e059c40742439ab1ae4885edce0314",
+    "assets/PlanetGraph-C_FPU3VM.js": "dde4c260d33761e721dd7b08e990a10477e4cf817d2372e376bc2a5158ee9f30",
+    "assets/PlanetScene-C1ivvVKM.js": "d0a442f76add57c6e5d1b250cad3613ce04931ad97fa8e9950bf0635bee7dbc1",
+    "assets/Planner-DvUWPjKs.js": "7f68c3b748cecb5e386e3c55ee8e3d77bf7f92b8aeb1d58d6ff399e861b44297",
+    "assets/saveFile-BBqUFpwg.js": "13f2e8c6454cadd52045531bef3e86680e54df036b27283551c67339618ef18e",
+    "assets/Sharing-B6L9RY4W.js": "a1b4326275209271272bfc8136d6b4d1965abcb689219dad7c1b14b1339b6f34",
+    "assets/Sharing-PSRYDb7Z.css": "5a1905fe1183a380dfdf03a65363312fd341415448ef0aeb5037b4717b7effa5",
+    "assets/three.module-DQDew57M.js": "e0b62e56d7a3119d42204d63dd628edc978da77829da00abf6b9698ba7e24927",
+    "assets/tidal-walk-far-DeD4njG_.glb": "18d341180161f949afe666146475571d573cd3329e1aef2492ff58bab7959665",
+    "assets/V2RFlightScene-DcGoljOu.js": "e721c3d164c96ea59a46ac130e7349d83f922dd9d928d77e37b8895109e85ede",
+    "assets/V2RFlightScene-KAv6ol0r.css": "27fcaa0473f46fbdf735d98ff691995e2247f2f589dd8504d9b877f45642caf7",
+    "assets/V2RGuideSuggestions-BtuUoEsh.js": "0df6d8fa2786d0e7c21502587113cb9529b76f04ed5cb777bbe3e6dc3a4fff11",
+    "assets/V2RUniverseScene-CgnhSBqQ.js": "a074db3536b2246853e81334e3cfc2b20f6fca85afa8f651967f7c23dbd7edf7",
+    "assets/V2RUniverseScene-DGMo7kO7.css": "1e23398937f8312dc7b69f39ad1192a5f66b07c03f3c119122dadb5e2f2f07ae",
+    "index.html": "0f2e7593ed6673987f7e48fe9ea5d4aed183854139b73aa7b18955ea9b1293cb"
+  },
+  "system": "Windows-10-10.0.26300-SP0",
+  "python": "3.10.5",
+  "fixture": "Temporary managed volume; locally synthetic contents (not Docker or real user data).",
+  "boundary": "C2 actual production browser, temporary synthetic workspace and two loopback model protocol fixtures; explicit synthetic imported historical proofs for two native buildings, no real grading/provider/service/user data. Actual public v2 attachment metadata only, no raw originals. Tags absent as explicit schema limit. No G2 creator/real-model signoff.",
+  "network_policy": "Browser route allowlist plus backend Python audit hook; only production loopback.",
+  "nvidia_samples": [
+    {
+      "elapsed_ms": 374.84,
+      "devices": [
+        [
+          52,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "elapsed_ms": 1442.42,
+      "devices": [
+        [
+          51,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "elapsed_ms": 2651.01,
+      "devices": [
+        [
+          51,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "elapsed_ms": 3734.45,
+      "devices": [
+        [
+          51,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "elapsed_ms": 4789.05,
+      "devices": [
+        [
+          51,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "elapsed_ms": 5868.98,
+      "devices": [
+        [
+          51,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "elapsed_ms": 6954.2,
+      "devices": [
+        [
+          51,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "elapsed_ms": 8028.47,
+      "devices": [
+        [
+          51,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "elapsed_ms": 9493.01,
+      "devices": [
+        [
+          51,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "elapsed_ms": 10559.62,
+      "devices": [
+        [
+          51,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "elapsed_ms": 11624.48,
+      "devices": [
+        [
+          51,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "elapsed_ms": 13120.26,
+      "devices": [
+        [
+          51,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "elapsed_ms": 14276.15,
+      "devices": [
+        [
+          51,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "elapsed_ms": 15813.99,
+      "devices": [
+        [
+          51,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "elapsed_ms": 16894.26,
+      "devices": [
+        [
+          51,
+          0,
+          0
+        ]
+      ]
+    }
+  ],
+  "runtime": {
+    "browser": "159.0.8154.113",
+    "viewports": [
+      {
+        "width": 1366,
+        "height": 768
+      },
+      {
+        "width": 390,
+        "height": 844
+      }
+    ],
+    "gl_renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A78B) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.101.6651)"
+  },
+  "nvidia_peak_c": 52,
+  "failure": {
+    "step": "actual_reader_attachment_download_exact_original",
+    "kind": "AssertionError",
+    "details": "('long code must scroll locally', {'clientWidth': 292, 'scrollWidth': 292, 'rect': {'x': 49, 'y': -5809.703125, 'width': 292, 'height': 394.78125, 'top': -5809.703125, 'right': 341, 'bottom': -5414.921875, 'left': 49}})"
+  },
+  "loopback_provider_protocol_calls": [
+    {
+      "endpointAlias": "alpha",
+      "path": "/v1/chat/completions",
+      "model": "c2-synthetic-alpha",
+      "mode": "fail",
+      "messageRoles": [
+        "user"
+      ],
+      "messageCount": 1,
+      "toolNames": [],
+      "payloadSha256": "00f2c8da6b4328b6fc0ec99d165b32915463e5dd22d320531a23595df93b7133",
+      "presentMarkers": [],
+      "credentialInPayload": false,
+      "credentialInHeader": false,
+      "toolReceiptIds": [],
+      "neutralConnection": true
+    },
+    {
+      "endpointAlias": "alpha",
+      "path": "/v1/chat/completions",
+      "model": "c2-synthetic-alpha",
+      "mode": "normal",
+      "messageRoles": [
+        "user"
+      ],
+      "messageCount": 1,
+      "toolNames": [],
+      "payloadSha256": "00f2c8da6b4328b6fc0ec99d165b32915463e5dd22d320531a23595df93b7133",
+      "presentMarkers": [],
+      "credentialInPayload": false,
+      "credentialInHeader": false,
+      "toolReceiptIds": [],
+      "neutralConnection": true
+    },
+    {
+      "endpointAlias": "alpha",
+      "path": "/v1/chat/completions",
+      "model": "c2-synthetic-alpha",
+      "mode": "normal",
+      "messageRoles": [
+        "user"
+      ],
+      "messageCount": 1,
+      "toolNames": [
+        "cognisphere_connection_probe"
+      ],
+      "payloadSha256": "544ed80297b041216e3bd329c284b2bf5cc39d391e103dbe5aad19be4e48a206",
+      "presentMarkers": [],
+      "credentialInPayload": false,
+      "credentialInHeader": false,
+      "toolReceiptIds": [],
+      "neutralConnection": false
+    },
+    {
+      "endpointAlias": "alpha",
+      "path": "/v1/chat/completions",
+      "model": "c2-synthetic-alpha",
+      "mode": "normal",
+      "messageRoles": [
+        "user"
+      ],
+      "messageCount": 1,
+      "toolNames": [],
+      "payloadSha256": "67b735c3c87515e12085bbf17f2276047029f5458a6b9e734b36284fb5ade365",
+      "presentMarkers": [],
+      "credentialInPayload": false,
+      "credentialInHeader": false,
+      "toolReceiptIds": [],
+      "neutralConnection": false
+    },
+    {
+      "endpointAlias": "alpha",
+      "path": "/v1/chat/completions",
+      "model": "c2-synthetic-alpha",
+      "mode": "normal",
+      "messageRoles": [
+        "user"
+      ],
+      "messageCount": 1,
+      "toolNames": [],
+      "payloadSha256": "458c6c1f7c14413c1b83dc80a616c79bd1eb1dfd98ebd1f4a59cb9464a1cdd9b",
+      "presentMarkers": [],
+      "credentialInPayload": false,
+      "credentialInHeader": false,
+      "toolReceiptIds": [],
+      "neutralConnection": false
+    }
+  ],
+  "timeline": [
+    {
+      "step": "C1_default_lightweight_home_regression",
+      "elapsed_ms": 5224.07,
+      "zero3d": {
+        "contexts": [],
+        "adapters": [],
+        "draws": 0,
+        "installed": [
+          "HTMLCanvasElement.getContext",
+          "OffscreenCanvas.getContext",
+          "GPU.requestAdapter",
+          "WebGLRenderingContext.drawArrays",
+          "WebGLRenderingContext.drawElements",
+          "WebGL2RenderingContext.drawArrays",
+          "WebGL2RenderingContext.drawElements",
+          "WebGL2RenderingContext.drawArraysInstanced",
+          "WebGL2RenderingContext.drawElementsInstanced",
+          "WebGL2RenderingContext.drawRangeElements"
+        ],
+        "canvases": 0,
+        "resource_count": 10,
+        "3d_resource_count": 0
+      },
+      "desktopGeometry": {
+        "viewport": [
+          1366,
+          768
+        ],
+        "documentWidth": 1366,
+        "documentHeight": 1247,
+        "bodyWidth": 1366,
+        "scope": {
+          "scrollWidth": 1366,
+          "clientWidth": 1366,
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 1366,
+            "height": 1247.484375,
+            "top": 0,
+            "right": 1366,
+            "bottom": 1247.484375,
+            "left": 0
+          }
+        }
+      }
+    },
+    {
+      "step": "start_real_C2_fixtures",
+      "elapsed_ms": 5224.13
+    },
+    {
+      "step": "explicit_formal_placement",
+      "elapsed_ms": 8238.83,
+      "plot": {
+        "id": "plot:93504f5c-7ea6-5dea-8f60-6f7762db3b08",
+        "knowledgeId": "93504f5c-7ea6-5dea-8f60-6f7762db3b08",
+        "sourceNoteId": "ce266db0-df37-444f-8fd7-d593da38c83f",
+        "noteRefs": [
+          "ce266db0-df37-444f-8fd7-d593da38c83f"
+        ],
+        "planetId": "f7c57754-f4cc-4155-ab49-0983f0bb7674",
+        "x": -60,
+        "z": -64,
+        "scale": 1,
+        "name": "C2 同名概念：缓存",
+        "recipe": {
+          "version": 1,
+          "artRevision": 2,
+          "seed": 146783154,
+          "archetype": "terrace",
+          "style": "jade",
+          "components": {
+            "window": 2,
+            "roof": 0,
+            "equipment": 2
+          }
+        },
+        "regionId": "region:f7c57754-f4cc-4155-ab49-0983f0bb7674:0:0",
+        "cityId": "city:f7c57754-f4cc-4155-ab49-0983f0bb7674:0:0",
+        "districtId": "district:f7c57754-f4cc-4155-ab49-0983f0bb7674:0:0",
+        "noteId": "ce266db0-df37-444f-8fd7-d593da38c83f",
+        "noteIds": [
+          "ce266db0-df37-444f-8fd7-d593da38c83f"
+        ],
+        "sourceMissing": false,
+        "evidenceTaskIds": [],
+        "status": "pending",
+        "stage": 0
+      },
+      "oldCount": 0,
+      "newCount": 1
+    },
+    {
+      "step": "authorized_shared_original_reference",
+      "elapsed_ms": 8453.23,
+      "plot": {
+        "id": "plot:871c5b87-8d35-570c-9da9-405fd4056137",
+        "knowledgeId": "871c5b87-8d35-570c-9da9-405fd4056137",
+        "sourceNoteId": "05d444fe-f8dd-496e-a9bd-caa2b1a53a46",
+        "noteRefs": [
+          "05d444fe-f8dd-496e-a9bd-caa2b1a53a46",
+          "ce266db0-df37-444f-8fd7-d593da38c83f"
+        ],
+        "planetId": "0f1367cc-9a66-4d56-94aa-f8d677b8edeb",
+        "x": -60,
+        "z": -64,
+        "scale": 1,
+        "name": "C2 同名概念：缓存",
+        "recipe": {
+          "version": 1,
+          "artRevision": 2,
+          "seed": 1508072757,
+          "archetype": "arcade",
+          "style": "copper",
+          "components": {
+            "window": 1,
+            "roof": 1,
+            "equipment": 2
+          }
+        },
+        "regionId": "region:0f1367cc-9a66-4d56-94aa-f8d677b8edeb:0:0",
+        "cityId": "city:0f1367cc-9a66-4d56-94aa-f8d677b8edeb:0:0",
+        "districtId": "district:0f1367cc-9a66-4d56-94aa-f8d677b8edeb:0:0",
+        "noteId": "05d444fe-f8dd-496e-a9bd-caa2b1a53a46",
+        "noteIds": [
+          "05d444fe-f8dd-496e-a9bd-caa2b1a53a46",
+          "ce266db0-df37-444f-8fd7-d593da38c83f"
+        ],
+        "sourceMissing": false,
+        "evidenceTaskIds": [],
+        "status": "pending",
+        "stage": 0
+      },
+      "originalNoteId": "ce266db0-df37-444f-8fd7-d593da38c83f"
+    },
+    {
+      "step": "explicit_formal_placement",
+      "elapsed_ms": 8812.15,
+      "plot": {
+        "id": "plot:d38e4a67-78a3-53ee-bc64-02933ab9df2c",
+        "knowledgeId": "d38e4a67-78a3-53ee-bc64-02933ab9df2c",
+        "sourceNoteId": "9c239dc9-93e8-44c5-ac65-6ad53e8c6e25",
+        "noteRefs": [
+          "9c239dc9-93e8-44c5-ac65-6ad53e8c6e25"
+        ],
+        "planetId": "f7c57754-f4cc-4155-ab49-0983f0bb7674",
+        "x": -36,
+        "z": -64,
+        "scale": 1,
+        "name": "C2 严格本地合成记录",
+        "recipe": {
+          "version": 1,
+          "artRevision": 2,
+          "seed": 1469469509,
+          "archetype": "arcade",
+          "style": "jade",
+          "components": {
+            "window": 1,
+            "roof": 1,
+            "equipment": 2
+          }
+        },
+        "regionId": "region:f7c57754-f4cc-4155-ab49-0983f0bb7674:0:0",
+        "cityId": "city:f7c57754-f4cc-4155-ab49-0983f0bb7674:0:0",
+        "districtId": "district:f7c57754-f4cc-4155-ab49-0983f0bb7674:0:0",
+        "noteId": "9c239dc9-93e8-44c5-ac65-6ad53e8c6e25",
+        "noteIds": [
+          "9c239dc9-93e8-44c5-ac65-6ad53e8c6e25"
+        ],
+        "sourceMissing": false,
+        "evidenceTaskIds": [],
+        "status": "pending",
+        "stage": 0
+      },
+      "oldCount": 1,
+      "newCount": 2
+    },
+    {
+      "step": "explicit_synthetic_imported_historical_verification",
+      "elapsed_ms": 9055.75,
+      "task": {
+        "id": "61b20d1b-c7b1-4c75-8cf2-a91b75f2b665",
+        "core": false,
+        "body_id": "93504f5c-7ea6-5dea-8f60-6f7762db3b08",
+        "source": "学习日志",
+        "evidence": "B3 QA synthetic historical proof fixture; not a real graded result",
+        "scope": "C2 同名概念：缓存",
+        "difficulty": "普通知识学习",
+        "output": "B3 QA 合成核验历史",
+        "criteria": [
+          {
+            "dimension": "理解",
+            "standard": "能独立说明测试材料的机制"
+          }
+        ]
+      },
+      "verification": {
+        "revision": 1,
+        "count": 0,
+        "current": null,
+        "history": [
+          {
+            "index": 0,
+            "question": "说明此合成材料标注的机制。",
+            "answer": "B3 QA synthetic historic answer",
+            "mode": "独立",
+            "score": 4,
+            "reason": "B3 QA synthetic fixture only, no model called",
+            "confidence": "high",
+            "critical_error": false,
+            "sufficient": true,
+            "passed": true,
+            "at": "2026-12-01T00:00:00+00:00"
+          }
+        ]
+      },
+      "modelCalled": false,
+      "liveGradingClaim": false
+    },
+    {
+      "step": "explicit_synthetic_imported_historical_verification",
+      "elapsed_ms": 9093.73,
+      "task": {
+        "id": "713056d0-9309-4a5a-b0a6-b00704313a2d",
+        "core": false,
+        "body_id": "871c5b87-8d35-570c-9da9-405fd4056137",
+        "source": "学习日志",
+        "evidence": "B3 QA synthetic historical proof fixture; not a real graded result",
+        "scope": "C2 同名概念：缓存",
+        "difficulty": "普通知识学习",
+        "output": "B3 QA 合成核验历史",
+        "criteria": [
+          {
+            "dimension": "理解",
+            "standard": "能独立说明测试材料的机制"
+          }
+        ]
+      },
+      "verification": {
+        "revision": 1,
+        "count": 0,
+        "current": null,
+        "history": [
+          {
+            "index": 0,
+            "question": "说明此合成材料标注的机制。",
+            "answer": "B3 QA synthetic historic answer",
+            "mode": "独立",
+            "score": 4,
+            "reason": "B3 QA synthetic fixture only, no model called",
+            "confidence": "high",
+            "critical_error": false,
+            "sufficient": true,
+            "passed": true,
+            "at": "2026-12-01T00:00:00+00:00"
+          }
+        ]
+      },
+      "modelCalled": false,
+      "liveGradingClaim": false
+    },
+    {
+      "step": "explicit_fixture_filesystem_strict_local_move",
+      "elapsed_ms": 10496.46,
+      "noteId": "9c239dc9-93e8-44c5-ac65-6ad53e8c6e25",
+      "originalBytesDigest": "bf92bbaf32b7cff02fb964197bddad9de89d1c186027af440a701be70edd4008",
+      "historicalNoteIdUnchanged": true
+    },
+    {
+      "step": "actual_resource_import_association",
+      "elapsed_ms": 10910.36,
+      "noteId": "ce266db0-df37-444f-8fd7-d593da38c83f",
+      "name": "C2_EXPORT_PRIVATE_ATTACHMENT_71.md",
+      "bodyDigest": "691c5a7d2c5cdd71cccb0147bdd68b065c053c1c200e37c3576aa331d4eeb823",
+      "receiptFields": [
+        "items",
+        "preview"
+      ]
+    },
+    {
+      "step": "actual_resource_import_association",
+      "elapsed_ms": 11222.43,
+      "noteId": "ce266db0-df37-444f-8fd7-d593da38c83f",
+      "name": "C2_EXPLICIT_PUBLIC_KEEP_ATTACHMENT_15.md",
+      "bodyDigest": "82c6744b93903dfb5d2e036e0ab43c8151f2188d1089eba5ae31b071164a7517",
+      "receiptFields": [
+        "items",
+        "preview"
+      ]
+    },
+    {
+      "step": "actual_resource_import_association",
+      "elapsed_ms": 11516.22,
+      "noteId": "9c239dc9-93e8-44c5-ac65-6ad53e8c6e25",
+      "name": "C2_STRICT_ORIGINAL_ATTACHMENT_NEVER_EXPORT.md",
+      "bodyDigest": "787e0fc27c4c213835dba96066870d48dd962ade0532814cf5d5730f7a600d83",
+      "receiptFields": [
+        "items",
+        "preview"
+      ]
+    },
+    {
+      "step": "actual_two_galaxies_same_title_shared_original",
+      "elapsed_ms": 11609.79,
+      "galaxyIds": [
+        "ccc4b197-33ea-4eb9-bb2d-a1991a7b6284",
+        "718acdc1-51bd-4681-9e30-1d4dbda35c29"
+      ],
+      "planetIds": [
+        "f7c57754-f4cc-4155-ab49-0983f0bb7674",
+        "0f1367cc-9a66-4d56-94aa-f8d677b8edeb"
+      ],
+      "noteIds": [
+        "ce266db0-df37-444f-8fd7-d593da38c83f",
+        "05d444fe-f8dd-496e-a9bd-caa2b1a53a46",
+        "9c239dc9-93e8-44c5-ac65-6ad53e8c6e25"
+      ],
+      "plotIds": [
+        "plot:93504f5c-7ea6-5dea-8f60-6f7762db3b08",
+        "plot:871c5b87-8d35-570c-9da9-405fd4056137",
+        "plot:d38e4a67-78a3-53ee-bc64-02933ab9df2c"
+      ],
+      "sameOriginal": {
+        "noteId": "ce266db0-df37-444f-8fd7-d593da38c83f",
+        "name": "C2 同名概念：缓存",
+        "missing": false,
+        "ownerKnowledgeId": "93504f5c-7ea6-5dea-8f60-6f7762db3b08",
+        "plotIds": [
+          "plot:93504f5c-7ea6-5dea-8f60-6f7762db3b08",
+          "plot:871c5b87-8d35-570c-9da9-405fd4056137"
+        ]
+      },
+      "edge": "de5868bf-d113-4b9f-a859-0cde6c7b8742"
+    },
+    {
+      "step": "start_C1_settings_regression",
+      "elapsed_ms": 11609.85
+    },
+    {
+      "step": "C1_settings_three_modes_draft_neutral_probe_native_protocol_regression",
+      "elapsed_ms": 12775.86,
+      "draftRetained": true,
+      "onlineNotDispatched": true,
+      "localFailureRetry": true,
+      "actualNativeTools": true,
+      "neutralCalls": 3
+    },
+    {
+      "step": "start_explicit_AI_generation",
+      "elapsed_ms": 12830.92
+    },
+    {
+      "step": "ordinary_guide_no_original_or_write",
+      "elapsed_ms": 13092.93,
+      "supplierCall": {
+        "endpointAlias": "alpha",
+        "path": "/v1/chat/completions",
+        "model": "c2-synthetic-alpha",
+        "mode": "normal",
+        "messageRoles": [
+          "user"
+        ],
+        "messageCount": 1,
+        "toolNames": [],
+        "payloadSha256": "67b735c3c87515e12085bbf17f2276047029f5458a6b9e734b36284fb5ade365",
+        "presentMarkers": [],
+        "credentialInPayload": false,
+        "credentialInHeader": false,
+        "toolReceiptIds": [],
+        "neutralConnection": false
+      },
+      "exactNotes": true,
+      "exactGraph": true
+    },
+    {
+      "step": "explicit_AI_note_separate_pending",
+      "elapsed_ms": 13919.91,
+      "noteId": "d687b041-eee1-5387-8f4b-e4b038378e8e",
+      "replyId": "31ccbf93-e273-4c4d-88b9-39bce3f66d8f",
+      "noteVersion": "1d11fe4d740cad00c8e590cf6628e0ad22000630ebd3469e5191aa7b67145c10",
+      "originalsAndFormalGraphUnchanged": true
+    },
+    {
+      "step": "start_note_reader_same_source_search_resources",
+      "elapsed_ms": 13919.96
+    },
+    {
+      "step": "actual_shared_original_read_return",
+      "elapsed_ms": 14847.41,
+      "plotId": "plot:93504f5c-7ea6-5dea-8f60-6f7762db3b08",
+      "noteId": "ce266db0-df37-444f-8fd7-d593da38c83f",
+      "bodySha256": "a41e9ad243a026d6dff77b4973aeb03af1b89fc929091c3518db97f7cf12d2e6",
+      "version": "53b6f6f63425198606c0663b470d67f87504982d65a4a70238ba7598c521f8e7",
+      "restored": {
+        "plot": "plot:93504f5c-7ea6-5dea-8f60-6f7762db3b08",
+        "knowledge": "93504f5c-7ea6-5dea-8f60-6f7762db3b08",
+        "note": "ce266db0-df37-444f-8fd7-d593da38c83f",
+        "mode": "tree",
+        "query": "",
+        "activeRoute": ""
+      }
+    },
+    {
+      "step": "actual_shared_original_read_return",
+      "elapsed_ms": 15096.89,
+      "plotId": "plot:871c5b87-8d35-570c-9da9-405fd4056137",
+      "noteId": "ce266db0-df37-444f-8fd7-d593da38c83f",
+      "bodySha256": "a41e9ad243a026d6dff77b4973aeb03af1b89fc929091c3518db97f7cf12d2e6",
+      "version": "53b6f6f63425198606c0663b470d67f87504982d65a4a70238ba7598c521f8e7",
+      "restored": {
+        "plot": "plot:871c5b87-8d35-570c-9da9-405fd4056137",
+        "knowledge": "871c5b87-8d35-570c-9da9-405fd4056137",
+        "note": "05d444fe-f8dd-496e-a9bd-caa2b1a53a46",
+        "mode": "tree",
+        "query": "",
+        "activeRoute": ""
+      }
+    },
+    {
+      "step": "untrusted_markdown_html_and_remote_image_safe_text_only",
+      "elapsed_ms": 16320.55,
+      "noScriptExecution": true,
+      "noRemoteImageElement": true,
+      "externalAttempts": 0
+    },
+    {
+      "step": "actual_reader_attachment_download_exact_original",
+      "elapsed_ms": 16491.43,
+      "attachmentId": "36f6c87effc405baa242daef14a0b9fd95e68ff2597b1be1d4abdf66ed79bcae",
+      "bytes": 71,
+      "sha256": "691c5a7d2c5cdd71cccb0147bdd68b065c053c1c200e37c3576aa331d4eeb823"
+    }
+  ],
+  "external_attempts": [],
+  "page_errors": [],
+  "loopback_responses": 246
+}

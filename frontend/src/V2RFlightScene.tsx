@@ -1,4 +1,4 @@
-import {useEffect, useMemo, useRef, useState, type KeyboardEvent, type PointerEvent} from 'react'
+import {useEffect, useMemo, useRef, useState, useId, type KeyboardEvent, type PointerEvent} from 'react'
 import * as T from 'three'
 import {stableValue,type SceneBody} from './V2RSceneModel'
 import {createFlightState, stepFlight, flightPose, type FlightState, type FlightInput, type HeightSampler} from './V2RFlightModel'
@@ -7,6 +7,11 @@ import {makeKnowledgeLandscape, type LandscapePlot, type LandscapeTarget} from '
 import {copyFlight, locateFeature, lookAtFeature} from './V2RFeatureFlight'
 import {makeNavigationLayers,isFormal,type NavigationEndpoint} from './V2RNavigationLayers'
 import type {NavigationSnapshot,NavStep} from './V2RNavigationClient'
+import {V2RNoteReader,type ReaderReference} from './V2RNoteReader'
+import {LibraryPrivacyCard,LibraryOwnership,LibraryHistory} from './V2RLibraryPanels'
+import {readLibraryNote,readerAttachments,downloadLocalAttachment,type LibraryDetail} from './V2RLibraryClient'
+import {noteReferences,stableNoteHref} from './StableNoteLink'
+import {referenceLabels} from './V2RReferenceLabel'
 import './v2r-flight-scene.css'
 
 type Direction = [number,number,number]
@@ -30,10 +35,11 @@ export type FlightNavigationFrame={
   planetId:string;pose:FlightState;selectedPlotId:string;selectionSource:'ray'|'locate'|'';
   localHistory:FlightVisit[];regionFilter:string;cityFilter:string;districtFilter:string;query:string;page:number;
   paused:boolean;layers:LayerState;focusRouteIds?:string[];activeView?:FlightView;
-  requestedNoteId?:string;learningRouteId?:string;freeDestination?:string;jumpTargetId?:string;freeQuery?:string;scrollY?:number;plotListScroll?:number;sidebarScroll?:number;
+  requestedNoteId?:string;readerTrail?:readonly ReaderVisit[];readerScroll?:number;learningRouteId?:string;freeDestination?:string;jumpTargetId?:string;freeQuery?:string;scrollY?:number;plotListScroll?:number;sidebarScroll?:number;
   originRoute?:{kind:string;id?:string;plotId?:string;number?:string}
 }
-type LocalNote = {id:string;source:string;body:string}
+type ReaderVisit={id:string;scroll:number}
+const noteHeading=(body:string)=>(body.trim().split(/\r?\n/)[0]??'').replace(/^#{1,6}\s+/,'').trim()||'原始笔记'
 type GroupKind='regionId'|'cityId'|'districtId'
 const EMPTY_PLOTS:readonly Plot[]=[]
 const EMPTY_LINKS:readonly FlightLink[]=[]
@@ -165,7 +171,7 @@ export function refreshLandscapeAtPose(rows:readonly LandscapePlot[],pose:Flight
   }catch(error){landscape.dispose();throw error}
 }
 
-export function V2RFlightScene({planet,onReturn,startDirection,workspacePath,plots=EMPTY_PLOTS,links=EMPTY_LINKS,
+export function V2RFlightScene({planet,onReturn,startDirection,workspacePath,token,plots=EMPTY_PLOTS,links=EMPTY_LINKS,
   plotRevision,initialPlotId,onAdjustPlot,navigation,restoreNavigation,initialNavigationKind,initialRelationsVisible,onNavigate,onBackNavigation,hasNavigationBack}:Props){
   const restored=restoreNavigation?.planetId===planet.id&&restoreNavigation.pose.planetId===planet.id?restoreNavigation:undefined
   const [status,setStatus]=useState<'starting'|'webgl2'|'unavailable'|'lost'>('starting')
@@ -186,6 +192,8 @@ export function V2RFlightScene({planet,onReturn,startDirection,workspacePath,plo
   const reading=activeView!=='surface',readingRef=useRef(reading)
   const viewRef=useRef<FlightView>(activeView);viewRef.current=activeView
   const [requestedNoteId,setRequestedNoteId]=useState<string|undefined>(restored?.requestedNoteId)
+  const [readerTrail,setReaderTrail]=useState<ReaderVisit[]>(()=>restored?.readerTrail?.map(v=>({...v}))??[])
+  const readerArea=useRef<HTMLElement>(null),readerRestore=useRef<{scroll:number;focusedId?:string}|undefined>(restored?.readerScroll!==undefined?{scroll:restored.readerScroll}:undefined)
   const [layers,setLayers]=useState<LayerState>(restored?.layers??{relations:initialRelationsVisible??true,jump:false,learning:false})
   const [learningRouteId,setLearningRouteId]=useState(restored?.learningRouteId??'')
   const [freeDestination,setFreeDestination]=useState(restored?.freeDestination??'')
@@ -194,7 +202,7 @@ export function V2RFlightScene({planet,onReturn,startDirection,workspacePath,plo
   const navigationRef=useRef(navigation),layerRef=useRef(layers),learningRef=useRef(learningRouteId),jumpRef=useRef(jumpTargetId)
   navigationRef.current=navigation;layerRef.current=layers;learningRef.current=learningRouteId;jumpRef.current=jumpTargetId
   const arrivedRef=useRef(!!restored),scrollRestoredRef=useRef(false),restoreScrollRequest=useRef<number>(0)
-  const [note,setNote]=useState<LocalNote>(),[noteFailed,setNoteFailed]=useState(false)
+  const [library,setLibrary]=useState<LibraryDetail>(),[noteFailed,setNoteFailed]=useState(false),[noteRetry,reloadNote]=useState(0)
   const [regionFilter,setRegionFilter]=useState(restored?.regionFilter??''),[cityFilter,setCityFilter]=useState(restored?.cityFilter??'')
   const [query,setQuery]=useState(restored?.query??''),[page,setPage]=useState(restored?.page??0)
   const readerHeading=useRef<HTMLHeadingElement>(null),readButton=useRef<HTMLButtonElement>(null)
@@ -209,10 +217,24 @@ export function V2RFlightScene({planet,onReturn,startDirection,workspacePath,plo
   const outgoing=(navigation?.links??[]).filter(edge=>isFormal(edge)&&edge.node===selected?.knowledgeId&&navByKnowledge.has(edge.target))
   const incoming=(navigation?.links??[]).filter(edge=>isFormal(edge)&&edge.target===selected?.knowledgeId&&navByKnowledge.has(edge.node))
   const references=(navigation?.references??[]).filter(reference=>!!selected&&reference.plotIds.includes(selected.id))
+  const referenceMeta=referenceLabels(references,navigation),allReferenceMeta=referenceLabels(navigation?.references??[],navigation)
+  const referenceDescriptionId=useId()
   const primaryNoteId=selected?.noteId
   const activeReference=requestedNoteId?references.find(r=>r.noteId===requestedNoteId):undefined
-  const activeNoteId=requestedNoteId&&activeReference?activeReference.noteId:primaryNoteId
-  const noteIsMissing=activeReference?.missing??selected?.sourceMissing??false
+  const inlineNoteId=readerTrail.at(-1)?.id
+  const activeNoteId=inlineNoteId??requestedNoteId??primaryNoteId
+  const inlineRelation=inlineNoteId?references.find(r=>r.noteId===inlineNoteId):undefined
+  const noteIsMissing=inlineNoteId?(inlineRelation?.missing??false):requestedNoteId?!activeReference||activeReference.missing:(selected?.sourceMissing??false)
+  // A Markdown link explicitly followed by the user may refer to another local
+  // note, but only actual building-owned/reference entries carry this plot context.
+  const notePlotContext=inlineNoteId&&!inlineRelation&&inlineNoteId!==primaryNoteId?undefined:selected?.id
+  const note=library&&library.resolvedId===activeNoteId?library.note:undefined
+  const readerReferences=useMemo(()=>{
+    if(!note)return []
+    const map=new Map<string,ReaderReference>(noteReferences(note.body,navigation?.workspaceId).map(item=>[item.noteId,{...item,title:item.title+' · '+(allReferenceMeta.get(item.noteId)?.detail??'来源与主归属待打开原文确认')}]))
+    for(const ref of references)if(ref.noteId!==note.id&&!map.has(ref.noteId))map.set(ref.noteId,{noteId:ref.noteId,title:ref.name+' · '+(referenceMeta.get(ref.noteId)?.detail??'来源未注明'),missing:ref.missing})
+    map.delete(note.id);return [...map.values()]
+  },[note,navigation?.workspaceId,references,allReferenceMeta,referenceMeta])
   const route=navigation?.routes.find(r=>r.id===learningRouteId)
   const freePlot=navByPlot.get(freeDestination)
   const freePlanet=navigation?.planets.find(p=>'planet:'+p.id===freeDestination)
@@ -233,21 +255,18 @@ export function V2RFlightScene({planet,onReturn,startDirection,workspacePath,plo
   useEffect(()=>{runtime.current?.highlight(selectedRef.current)},[links])
   useEffect(()=>{
     const controller=new AbortController()
-    setNote(undefined);setNoteFailed(false)
-    if(!workspacePath||!activeNoteId||noteIsMissing){if(selected)setNoteFailed(true);return}
-    const args=new URLSearchParams({path:workspacePath,entityId:activeNoteId})
-    fetch('/api/v2/neighborhood?'+args,{signal:controller.signal,cache:'no-store'})
-      .then(async response=>{if(!response.ok)throw Error();return response.json()})
-      .then(data=>{
-        if(controller.signal.aborted)return
-        const original=data.entityId===activeNoteId&&Array.isArray(data.notes)
-          ?data.notes.find((n:LocalNote)=>n.id===activeNoteId):undefined
-        if(!original||typeof original.body!=='string')throw Error()
-        setNote(original)
-      }).catch(()=>{if(!controller.signal.aborted)setNoteFailed(true)})
+    setLibrary(undefined);setNoteFailed(false)
+    if(!workspacePath||!activeNoteId||!selected||noteIsMissing){if(selected)setNoteFailed(true);return}
+    readLibraryNote(workspacePath,activeNoteId,controller.signal,notePlotContext)
+      .then(data=>{if(controller.signal.aborted)return;if(data.resolvedId!==activeNoteId||typeof data.note.body!=='string')throw Error();setLibrary(data)})
+      .catch(()=>{if(!controller.signal.aborted)setNoteFailed(true)})
     return ()=>controller.abort()
-  },[workspacePath,activeNoteId,noteIsMissing,plotRevision])
+  },[workspacePath,activeNoteId,notePlotContext,noteIsMissing,plotRevision,noteRetry])
   useEffect(()=>{if(reading)readerHeading.current?.focus({preventScroll:true})},[reading])
+  useEffect(()=>{if(activeView!=='reader'||!note&&!noteFailed)return;const frame=readerRestore.current;readerRestore.current=undefined;if(!frame)return;requestAnimationFrame(()=>{
+    if(readerArea.current)readerArea.current.scrollTop=frame.scroll
+    if(frame.focusedId)Array.from(readerArea.current?.querySelectorAll<HTMLElement>('[data-reader-reference],[data-reader-reference-card]')??[]).find(el=>(el.dataset.readerReference??el.dataset.readerReferenceCard)===frame.focusedId)?.focus({preventScroll:true})
+  })},[activeView,note,noteFailed])
 
   useEffect(()=>{runtime.current?.highlight(selectedRef.current)},[navigation])
   useEffect(()=>{runtime.current?.syncNavigation()},[learningRouteId,jumpTargetId])
@@ -295,7 +314,7 @@ export function V2RFlightScene({planet,onReturn,startDirection,workspacePath,plo
       localHistory:history.map(v=>({...v,pose:copyFlight(v.pose)})),
       regionFilter,cityFilter,districtFilter,query,page,paused:pausedRef.current,layers:{...layers},
       focusRouteIds:route?.steps.flatMap(s=>learningStepAvailable(s)&&s.knowledgeId?[s.knowledgeId]:[]),
-      activeView:viewRef.current,requestedNoteId,learningRouteId,freeDestination,jumpTargetId,freeQuery,
+      activeView:viewRef.current,requestedNoteId,readerTrail:readerTrail.map(v=>({...v})),readerScroll:readerArea.current?.scrollTop,learningRouteId,freeDestination,jumpTargetId,freeQuery,
       scrollY:window.scrollY,sidebarScroll:rootElement.current?.querySelector<HTMLElement>('.v2rf-sidebar')?.scrollTop,plotListScroll:rootElement.current?.querySelector<HTMLElement>('.v2rf-live .v2rf-plot-list')?.scrollTop,originRoute}
   }
   function navigate(request:FlightNavigationRequest){
@@ -312,7 +331,7 @@ export function V2RFlightScene({planet,onReturn,startDirection,workspacePath,plo
   }
   function openReference(id:string){
     if(!references.some(r=>r.noteId===id&&!r.missing))return
-    setRequestedNoteId(id);openView('reader')
+    setReaderTrail([]);readerRestore.current=undefined;setRequestedNoteId(id);openView('reader')
   }
   function selectPlot(id:string,source:'ray'|'locate'){
     const rt=runtime.current
@@ -320,7 +339,7 @@ export function V2RFlightScene({planet,onReturn,startDirection,workspacePath,plo
     const prior=rt.snapshot()
     if(!rt.focusPlot(id,source==='locate'))return
     setHistory(h=>[...h,{pose:prior,selectedId:selectedRef.current,source:sourceRef.current}])
-    selectedRef.current=id;sourceRef.current=source;setSelectedId(id);setSelectionSource(source);setRequestedNoteId(undefined)
+    selectedRef.current=id;sourceRef.current=source;setSelectedId(id);setSelectionSource(source);setRequestedNoteId(undefined);setReaderTrail([])
     rt.highlight(id)
   }
   function locateGroup(kind:GroupKind,id:string){
@@ -329,7 +348,7 @@ export function V2RFlightScene({planet,onReturn,startDirection,workspacePath,plo
     const prior=rt.snapshot()
     if(!rt.focusGroup(kind,id))return
     setHistory(h=>[...h,{pose:prior,selectedId:selectedRef.current,source:sourceRef.current}])
-    selectedRef.current='';sourceRef.current='';setSelectedId('');setSelectionSource('');setRequestedNoteId(undefined)
+    selectedRef.current='';sourceRef.current='';setSelectedId('');setSelectionSource('');setRequestedNoteId(undefined);setReaderTrail([])
     rt.highlight('')
   }
   function backPosition(){
@@ -337,18 +356,20 @@ export function V2RFlightScene({planet,onReturn,startDirection,workspacePath,plo
     if(!last||!runtime.current)return
     const id=actualPlots.some(p=>p.id===last.selectedId)?last.selectedId:''
     runtime.current.restore(last.pose)
-    selectedRef.current=id;sourceRef.current=id?last.source:'';setSelectedId(id);setSelectionSource(sourceRef.current);setRequestedNoteId(undefined)
+    selectedRef.current=id;sourceRef.current=id?last.source:'';setSelectedId(id);setSelectionSource(sourceRef.current);setRequestedNoteId(undefined);setReaderTrail([])
     runtime.current.highlight(id);setHistory(history.slice(0,-1))
   }
   function closeDetail(){
-    selectedRef.current='';sourceRef.current='';setSelectedId('');setSelectionSource('');setRequestedNoteId(undefined);runtime.current?.highlight('')
+    selectedRef.current='';sourceRef.current='';setSelectedId('');setSelectionSource('');setRequestedNoteId(undefined);setReaderTrail([]);runtime.current?.highlight('')
   }
   function startReading(){
     if(!note||note.id!==primaryNoteId)return
-    setRequestedNoteId(undefined);openView('reader')
+    setReaderTrail([]);readerRestore.current=undefined;setRequestedNoteId(undefined);openView('reader')
   }
+  function followReader(id:string){if(!note||id===note.id||!readerReferences.some(ref=>ref.noteId===id&&!ref.missing))return;setReaderTrail(previous=>[...previous,{id,scroll:readerArea.current?.scrollTop??0}]);readerRestore.current={scroll:0}}
+  function backReader(){const last=readerTrail.at(-1);if(!last)return;readerRestore.current={scroll:last.scroll,focusedId:last.id};setReaderTrail(previous=>previous.slice(0,-1))}
   function closeReading(){
-    viewRef.current='surface';setActiveView('surface');setRequestedNoteId(undefined)
+    viewRef.current='surface';setActiveView('surface');setRequestedNoteId(undefined);setReaderTrail([]);readerRestore.current=undefined
     requestAnimationFrame(()=>{readingRef.current=false;runtime.current?.suspend(false);readButton.current?.focus({preventScroll:true})})
   }
 
@@ -370,7 +391,7 @@ export function V2RFlightScene({planet,onReturn,startDirection,workspacePath,plo
   }
   function keyDown(e:KeyboardEvent<HTMLElement>){
     if(e.key==='Escape'){
-      e.preventDefault();e.stopPropagation();if(readingRef.current)closeReading();else if(selectedRef.current)closeDetail();else if(history.length)backPosition();else if(hasNavigationBack)onBackNavigation?.();else onReturn();return
+      e.preventDefault();e.stopPropagation();if(readingRef.current){if(viewRef.current==='reader'&&readerTrail.length)backReader();else closeReading()}else if(selectedRef.current)closeDetail();else if(history.length)backPosition();else if(hasNavigationBack)onBackNavigation?.();else onReturn();return
     }
     if(e.target instanceof HTMLElement&&e.target.closest('.v2rf-sidebar')&&!e.target.closest('[data-flight-control]'))return
     if(readingRef.current||e.altKey||e.metaKey||e.ctrlKey||e.target instanceof HTMLInputElement||e.target instanceof HTMLTextAreaElement||e.target instanceof HTMLSelectElement)return
@@ -850,7 +871,8 @@ export function V2RFlightScene({planet,onReturn,startDirection,workspacePath,plo
         </div>}
         {noteFailed?<p role="alert">原笔记已失效或无法读取，请检查工作区。</p>
           : note&&note.id===selected.noteId?<div className="v2rf-note-preview">
-            <strong>原始笔记</strong><p>来源 · {note.source||'本地未注明'}</p>
+            <strong>原始笔记</strong><p>来源 · {note.source||'未注明来源'}</p>
+            <p className="v2rf-note-origin">主归属 · {library?.references.find(ref=>ref.primary)?.name??'暂无主归属'}</p>
             <pre>{note.body.slice(0,1500)}{note.body.length>1500?'…':''}</pre>
             <button ref={readButton} type="button" onClick={startReading}>专注阅读</button>
           </div>:<p role="status">正在读取原笔记…</p>}
@@ -929,17 +951,24 @@ export function V2RFlightScene({planet,onReturn,startDirection,workspacePath,plo
       </section>
       {!!references.length&&<section className="v2rf-route-card" aria-label="共享笔记引用">
         <h4>同一原文的引用入口</h4>
-        {references.map(ref=><button type="button" key={ref.noteId} data-reference-note-id={ref.noteId}
-          disabled={ref.missing} onClick={()=>openReference(ref.noteId)}>阅读引用 · {ref.name}{ref.missing?'（失效）':''}</button>)}
+        {references.map((ref,index)=>{const label=referenceMeta.get(ref.noteId)!,description=referenceDescriptionId+'-'+index
+          return <button type="button" key={ref.noteId} className="v2rf-reference-entry" data-reference-note-id={ref.noteId}
+            aria-label={label.accessibleName} aria-describedby={description} title={label.title} disabled={ref.missing} onClick={()=>openReference(ref.noteId)}>
+            <span>阅读引用 · {ref.name}{ref.missing?'（失效）':''}</span><small id={description} data-reference-source={label.source} data-reference-owner={label.owner}>{label.detail}</small>
+          </button>
+        })}
       </section>}
     </section>}
     </aside>
-    {activeView==='reader'&&<article className="v2rf-reader" data-v2r-flight-reader data-note-id={note?.id}
+    {activeView==='reader'&&<article ref={readerArea} className="v2rf-reader" data-v2r-flight-reader data-note-id={note?.id} data-reader-plot-context={notePlotContext}
       aria-labelledby="v2rf-reader-title">
-      <button type="button" onClick={closeReading}>返回建筑详情</button>
-      <h2 ref={readerHeading} id="v2rf-reader-title" tabIndex={-1}>{activeReference?.name||selected?.name||'原始笔记'}</h2>
-      {note&&note.id===activeNoteId?<><p>来源 · {note.source||'本地未注明'}</p><pre>{note.body}</pre></>
-        :noteFailed||noteIsMissing?<p role="alert">原笔记已失效或无法读取。</p>:<p role="status">正在读取原笔记…</p>}
+      <div className="v2rf-reader-actions"><button type="button" onClick={closeReading}>返回建筑详情</button>{readerTrail.length>0&&<button type="button" onClick={backReader}>返回上一笔记</button>}</div>
+      <h2 ref={readerHeading} id="v2rf-reader-title" tabIndex={-1}>{note?noteHeading(note.body):activeReference?.name||selected?.name||'原始笔记'}</h2>
+      {note&&library&&note.id===activeNoteId&&workspacePath?<>
+        <V2RNoteReader key={note.id} note={note} workspaceId={navigation?.workspaceId} hideTitle references={readerReferences} onReference={followReader} attachments={readerAttachments(workspacePath,library)} onAttachment={downloadLocalAttachment}/>
+        {stableNoteHref(navigation?.workspaceId,note.id)&&<p><a data-stable-note-link href={stableNoteHref(navigation?.workspaceId,note.id)} target="_blank" rel="noopener">稳定笔记链接</a></p>}
+        <LibraryPrivacyCard detail={library}/><LibraryOwnership detail={library}/>{token&&<LibraryHistory key={note.id} path={workspacePath} token={token} detail={library} onRestored={()=>reloadNote(n=>n+1)}/>}
+      </>:noteFailed||noteIsMissing?<p role="alert">原笔记已失效或无法读取。</p>:<p role="status">正在读取原笔记…</p>}
       <p>专注阅读期间不推进飞行，退出恢复原来的视角与选择。</p>
     </article>}
     {activeView!=='surface'&&activeView!=='reader'&&<section className="v2rf-reader" data-v2r-nav-view={activeView}

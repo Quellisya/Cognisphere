@@ -1,0 +1,58 @@
+/* C2: one library task at a time; filters and administrative tools disclose
+   without burying the primary search / selected note. */
+.v2r-notes-library{display:grid;gap:.75rem;min-width:0;color:var(--cg-ink,#eaf2fc);text-align:start}
+.v2r-notes-library *,.v2r-note-dialog *{box-sizing:border-box;min-width:0}
+.v2r-notes-head{display:flex;align-items:center;justify-content:space-between;gap:.6rem;padding-bottom:.65rem;border-bottom:1px solid var(--cg-line,#40536c)}
+.v2r-notes-head h3{margin:0;line-height:1.35;font-size:1.2rem}.v2r-notes-head p{font-size:.84rem;margin:.2rem 0;color:var(--cg-muted,#bdcde0)}.v2r-notes-head .v2r-notes-kicker{font-size:.64rem;letter-spacing:.14em;font-weight:700}
+.v2r-notes-head button{flex-shrink:0;white-space:nowrap}
+.v2r-notes-visually-hidden{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+.v2r-notes-search{display:flex;align-items:center;gap:.4rem;flex-wrap:wrap}.v2r-notes-search input{flex:1 1 10rem;width:100%;min-height:44px;border-radius:12px;padding:.55rem .72rem;background:#0e1c2d;border:1px solid var(--cg-line,#40536c);color:inherit;font:inherit}
+.v2r-note-categories,.v2r-note-views{display:flex;gap:.4rem;flex-wrap:wrap}.v2r-note-categories button,.v2r-note-views button{min-height:44px;flex:1;background:#122034;border:1px solid var(--cg-line,#40536c);border-radius:10px;color:var(--cg-ink,#eaf2fc)}
+.v2r-note-categories span{font-size:.76rem;margin-left:.25rem}.v2r-note-categories button[aria-pressed=true],.v2r-note-views button[aria-pressed=true]{background:#edc58020;color:var(--cg-accent,#edc580);border-color:#edc58088}
+.v2r-notes-library .v2r-notes-filters{margin:0;padding:.35rem .65rem}.v2r-notes-filters label{display:flex!important;gap:.5rem;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:.4rem 0;font-size:.88rem;color:var(--cg-muted,#bdcde0)}.v2r-notes-filters select{max-width:100%;min-height:44px;flex:1 1 9rem}.v2r-notes-filters input[type=checkbox]{width:auto!important;flex:none}
+.v2r-notes-library [role=group][aria-label="笔记列表"],.v2r-notes-library [role=group][aria-label="Note list"]{display:grid;gap:.2rem;max-height:50dvh;overflow:auto;padding:.2rem}
+.v2r-notes-library .v2r-note-result{display:grid;gap:.2rem;padding:.62rem .75rem;background:transparent;border:1px solid transparent;color:inherit;border-radius:9px;min-height:44px;text-align:start;overflow-wrap:anywhere;width:100%;margin:0}
+.v2r-notes-library .v2r-note-result small{font-size:.78rem;color:var(--cg-muted,#bdcde0);line-height:1.4}.v2r-notes-library .v2r-note-result:hover{background:#3d567333}.v2r-notes-library .v2r-note-result[aria-pressed=true]{border-color:#edc58088;background:#edc58014}
+.v2r-note-selection{display:flex;align-items:center;justify-content:space-between;gap:.5rem;padding:.4rem .6rem;background:#1b2d42;border-radius:9px;color:var(--cg-muted,#bdcde0);font-size:.82rem;overflow-wrap:anywhere}
+.v2r-note-selection button{flex-shrink:0}.v2r-notes-library .note-network{height:clamp(16rem,46dvh,33rem);min-width:0;border:1px solid var(--cg-line,#40536c);border-radius:11px;overflow:hidden;background:#101b2c}
+.v2r-notes-library .note-network .react-flow__node{background:#192d45;color:var(--cg-ink,#eaf2fc);border:1px solid #788fac60;min-width:120px;border-radius:10px}
+.v2r-notes-library .note-network .v2r-note-result{font-size:.83rem;min-height:44px}.v2r-notes-library .note-network .v2r-note-result strong{overflow-wrap:anywhere}
+.v2r-notes-library .v2r-library-disclosure{margin:0}.v2r-note-secondary{background:transparent;color:var(--cg-muted,#bdcde0);text-align:start}
+.v2r-note-dialog{position:fixed;inset:0;width:min(96vw,880px);max-width:calc(100vw - 16px);max-height:calc(100dvh - 16px);height:auto;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;margin:auto;padding:clamp(.75rem,2.5vw,1.65rem);border:1px solid var(--cg-line,#40536c);border-radius:18px;background:#101c2d;color:var(--cg-ink,#eaf2fc);box-shadow:var(--cg-shadow,0 20px 65px #0008);text-align:start}
+.v2r-note-dialog:not([open]){display:none!important}.v2r-note-dialog[open]{display:block}.v2r-note-dialog [hidden]{display:none!important}.v2r-note-dialog::backdrop{background:#040a15c8;backdrop-filter:none}
+.v2r-note-dialog button,.v2r-note-dialog input,.v2r-note-dialog select{min-height:44px;max-width:100%;font:inherit;color:inherit;border:1px solid var(--cg-line,#40536c);border-radius:10px;background:#1a3049;padding:.45rem .65rem;white-space:normal}
+.v2r-note-dialog button{cursor:pointer}.v2r-note-dialog button.cg-primary{color:#122033;background:var(--cg-accent,#edc580);border-color:var(--cg-accent,#edc580);font-weight:650}.v2r-note-dialog button:disabled{opacity:.5;cursor:default}
+.v2r-note-dialog button:focus-visible,.v2r-note-dialog summary:focus-visible,.v2r-notes-library button:focus-visible{outline:2px solid var(--cg-focus,#ffe1a3);outline-offset:2px}
+.v2r-note-dialog p{line-height:1.55;margin:.45rem 0;color:var(--cg-muted,#bdcde0)}.v2r-note-dialog h2{font-size:clamp(1.25rem,2.8vw,1.8rem);line-height:1.4;overflow-wrap:anywhere;margin:.55rem 0 .9rem}
+.v2r-note-dialog .v2r-note-dialog-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem;padding-bottom:.6rem;border-bottom:1px solid var(--cg-line,#40536c);margin-bottom:.75rem}.v2r-note-dialog-bar h2{margin:0;font-size:1.25rem}
+.v2r-note-editor form{display:grid;gap:.6rem;margin:.75rem 0}.v2r-note-editor form label{display:grid;gap:.35rem;font-size:.89rem;color:var(--cg-muted,#bdcde0)}.v2r-note-editor textarea{display:block;width:100%;min-height:clamp(12rem,35dvh,22rem);resize:vertical;background:#0b1525;color:var(--cg-ink,#eaf2fc);padding:.8rem;border:1px solid var(--cg-line,#40536c);font:inherit;line-height:1.55;border-radius:10px}.v2r-note-editor textarea:focus{outline:2px solid var(--cg-focus,#ffe1a3)}
+.v2r-note-editor .v2r-draft-recovery,.v2r-note-live-preview{padding:.65rem .8rem;border:1px solid #b79d6a66;border-radius:12px;background:#25291e44}.v2r-draft-recovery button{margin:.25rem .4rem .1rem 0}
+.v2r-note-dialog pre{white-space:pre-wrap;overflow-wrap:anywhere;overflow:auto;max-width:100%}.v2r-note-dialog select{width:min(100%,32rem)}.v2r-note-dialog button{margin:.12rem .3rem .12rem 0}
+@media(max-width:520px){.v2r-note-dialog{width:calc(100vw - 8px);max-width:calc(100vw - 8px);max-height:calc(100dvh - 8px);border-radius:12px;padding:.75rem}.v2r-note-dialog .v2r-note-dialog-bar{align-items:start}.v2r-note-dialog .v2r-note-dialog-bar>div{flex:1 1 13rem}.v2r-note-editor textarea{min-height:12rem}.v2r-note-categories button,.v2r-note-views button{padding:.4rem .35rem;font-size:.84rem}}
+/* C2 always-visible archive: strong reflective edges on an opaque reading
+   plane. Underlying workspace type must never become part of the archive. */
+.v2r-panel:has(.v2r-notes-library){
+  background:linear-gradient(150deg,#23364a 0%,#18283b 34%,#122034 100%);
+  border-left:1px solid #637d998c;
+  box-shadow:-18px 0 56px #040b168c,inset 1px 0 #dceaff29,inset 0 1px #dceaff18;
+  backdrop-filter:none;-webkit-backdrop-filter:none;
+}
+.v2r-panel:has(.v2r-notes-library)>header{
+  background:#18283b;
+  box-shadow:0 1px 0 #dceaff12;
+}
+[data-cg-low-transparency=true] .v2r-panel:has(.v2r-notes-library){
+  background:#192a40;border-color:#5a708c;
+}
+/* The shared panel presses gold/dark foregrounds onto ordinary action
+   buttons. An archive result instead remains a readable selected surface,
+   with title contrast and a structural inset bar (including graph nodes). */
+.v2r-panel .v2r-notes-library .v2r-note-result[aria-pressed=true]{
+  background:#293e53;color:#e8f0fa;border-color:#edc580;
+  box-shadow:inset 4px 0 #edc580;font-weight:700;
+}
+.v2r-panel .v2r-notes-library .v2r-note-result[aria-pressed=true] strong{color:#e8f0fa}
+.v2r-panel .v2r-notes-library .v2r-note-result[aria-pressed=true] small{color:#cbd9ea}
+.v2r-notes-library .note-network .react-flow__node:has(.v2r-note-result[aria-pressed=true]){
+  border-color:#edc580;box-shadow:0 0 0 1px #edc580;
+}

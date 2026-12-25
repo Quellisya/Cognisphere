@@ -1,17 +1,28 @@
 import {saveError,saveFile} from './saveFile'
 import {flushSync} from 'react-dom'
-import {useRef,useState} from 'react'
+import {useMemo,useRef,useState} from 'react'
 import type {Body} from './BodyEditor'
+import './v2r-sharing.css'
 
 type Item={id:string,name:string,parent:string}
-type Template={format:string,nodes:Item[],resources:unknown[],routes:unknown[]}
+type PublicAttachment={node:string;name:string;mediaType:string;kind:'metadata-only'}
+type AttachmentSelection={id:string;nodeId:string;name:string}
+type AttachmentDetail={id:string;name:string;reason:string;nodeIds?:string[];shareEligible?:boolean}
+type Template={format:string,nodes:Item[],resources:{node:string;reference:string}[],routes:{source:string;target:string}[];attachments?:PublicAttachment[]}
 type Pair=[string,string]
 type Plan={added:number,duplicates:string[],resources:number,routes:number}
+type ExportInput={path:string;selected:string[];appearance:boolean;resources:Pair[];routes:Pair[];rename:Record<string,string>;remove:string[];attachments:AttachmentSelection[];attachmentAliases:Record<string,string>}
+type ExportReceipt={previewToken:string;package:Template;items:{id:string;publicId:string;name:string}[];excluded:{personalNotes:number;aiNotes:number;attachments:number;tags?:number|null;tagsAvailable?:boolean;tagNotice?:string;credentials:boolean;attachmentDetails?:AttachmentDetail[]};attachmentDetails?:AttachmentDetail[];includedAttachments?:PublicAttachment[];routeSemantics?:string}
 
 function Pick({items,selected,change}:{items:Item[],selected:string[],change:(ids:string[])=>void}){
-  return <fieldset><legend>选择分支（包含子节点）</legend>{items.map(n=><label key={n.id} style={{display:'block'}}>
+  return <fieldset className="cg-public-pick"><legend>选择分支（包含子节点）</legend>{items.map(n=><label key={n.id} style={{display:'block'}}>
     <input type="checkbox" checked={selected.includes(n.id)} onChange={e=>change(e.target.checked?[...selected,n.id]:selected.filter(id=>id!==n.id))}/>
     {n.parent ? (items.find(b=>b.id===n.parent)?.name??'')+' / ' : ''}{n.name}</label>)}</fieldset>
+}
+function canonical(value:unknown):string{
+ if(value===null||typeof value!=='object')return JSON.stringify(value)
+ if(Array.isArray(value))return '['+value.map(canonical).join(',')+']'
+ return '{'+Object.entries(value).sort(([a],[b])=>a.localeCompare(b)).map(([k,v])=>JSON.stringify(k)+':'+canonical(v)).join(',')+'}'
 }
 
 export function Sharing({path,token,bodies}:{path:string,token:string,bodies:Body[]}){
@@ -19,58 +30,100 @@ export function Sharing({path,token,bodies}:{path:string,token:string,bodies:Bod
   const [mode,setMode]=useState<'export'|'import'>('export'),[chosen,choose]=useState<string[]>([])
   const [appearance,style]=useState(false),[pkg,show]=useState<Template>(),[plan,review]=useState<Plan>()
   const [refs,setRefs]=useState<Pair[]>([]),[routes,setRoutes]=useState<Pair[]>([])
+  const [attachmentSelections,setAttachmentSelections]=useState<AttachmentSelection[]>([]),[attachmentAliases,setAttachmentAliases]=useState<Record<string,string>>({}),[attachmentTargets,setAttachmentTargets]=useState<Record<string,string>>({})
+  const [rename,setRename]=useState<Record<string,string>>({}),[remove,setRemove]=useState<string[]>([])
+  const [receipt,setReceipt]=useState<ExportReceipt>(),[approvedInput,setApprovedInput]=useState<ExportInput>(),[dirty,setDirty]=useState(false)
   const [node,at]=useState(''),[target,to]=useState(''),[ref,write]=useState('')
-  const [busy,wait]=useState(false),[err,warn]=useState('')
-  const reset=()=>{review(undefined); if(mode==='export')show(undefined);warn('')}
-  const clear=()=>{show(undefined);review(undefined);choose([]);warn('')}
-  async function api(action:string,data:unknown){
-    const r=await fetch('/api/v1/public-template/'+action,{method:'POST',headers:{'Content-Type':'application/json','X-Workspace':encodeURIComponent(path),'X-Session':token},body:JSON.stringify(data)})
-    if(!r.ok)throw Error();return r.json()
+  const [busy,wait]=useState(false),[err,warn]=useState(''),[notice,setNotice]=useState('')
+  const reset=()=>{review(undefined); if(mode==='export'){setDirty(true);setApprovedInput(undefined)}warn('');setNotice('')}
+  const clear=()=>{show(undefined);review(undefined);choose([]);setReceipt(undefined);setApprovedInput(undefined);setRename({});setRemove([]);setAttachmentSelections([]);setAttachmentAliases({});setAttachmentTargets({});setDirty(false);warn('');setNotice('')}
+  async function api(action:string,data:unknown,v2=false){
+    const r=await fetch('/api/'+(v2?'v2':'v1')+'/public-template/'+action,{method:'POST',headers:{'Content-Type':'application/json','X-Workspace':encodeURIComponent(path),'X-Session':token},body:JSON.stringify(data)})
+    if(!r.ok){const response=await r.json().catch(()=>null),detail=response?.detail;throw Error(typeof detail==='string'?detail:typeof detail?.message==='string'?detail.message:'操作失败：请检查模板格式、公开标识及工作区后重试。')}return r.json()
   }
-  async function run(fn:()=>Promise<void>){wait(true);warn('');try{await fn()}catch{warn('操作失败：请检查模板格式、公开标识及工作区后重试。')}finally{wait(false)}}
+  async function run(fn:()=>Promise<void>){wait(true);warn('');setNotice('');try{await fn()}catch(e){warn(e instanceof Error?e.message:'操作失败：请检查模板格式、公开标识及工作区后重试。')}finally{wait(false)}}
   const [expanded,setExpanded]=useState(false)
   const large=bodies.length>1000
   const renderContents=!large||expanded
   const options=renderContents&&<><option value="">请选择</option>{bodies.map(b=><option value={b.id} key={b.id}>{b.name}</option>)}</>
+  const input=():ExportInput=>({path,selected:chosen,appearance,resources:refs,routes,rename,remove,attachments:attachmentSelections,attachmentAliases:Object.fromEntries(Object.entries(attachmentAliases).filter(([,name])=>name.trim()))})
+  async function previewExport(){await run(async()=>{setApprovedInput(undefined);const request=input();const next:ExportReceipt=await api('preview-export',request,true)
+    if(!next.previewToken||!['cognisphere.public.v1','cognisphere.public.v2'].includes(next.package?.format)||!Array.isArray(next.items)||!next.excluded)throw Error('公开预览无法核对，请重试。')
+    setReceipt(next);setApprovedInput(request);setDirty(false);setNotice('已生成最新的公开预览；尚未导出。')})}
   async function download(){
-    wait(true)
-    warn('')
+    if(!receipt||!approvedInput||dirty)return
+    wait(true);warn('');setNotice('')
     try {
-      await saveFile('cognisphere-public.json',()=>new Blob([JSON.stringify(pkg,null,2)],{type:'application/json'}))
-    } catch {warn(saveError)}
+      const saved=await saveFile('cognisphere-public.json',async()=>{
+        const actual=await api('confirm-export',{...approvedInput,previewToken:receipt.previewToken},true)
+        const final:Template=actual.package??actual
+        if(canonical(final)!==canonical(receipt.package))throw Error('最终导出与确认预览不一致，已中止。请重新预览。')
+        return new Blob([JSON.stringify(final,null,2)],{type:'application/json'})
+      })
+      if(saved){setNotice('已导出确认的公开副本，原工作区未修改。');setDirty(true);setApprovedInput(undefined)}else setNotice('已取消导出，未输出资料。')
+    } catch(e){warn(e instanceof Error?e.message:saveError);setApprovedInput(undefined);setDirty(true)}
     finally {wait(false)}
   }
+  function cancelExport(){setReceipt(undefined);setApprovedInput(undefined);setRename({});setRemove([]);setAttachmentSelections([]);setAttachmentAliases({});setAttachmentTargets({});setDirty(false);setNotice('已取消公开导出，未生成文件，原工作区不变。')}
   const [available,setAvailable]=useState<{resources:Pair[],routes:Pair[]}>({resources:[],routes:[]})
   const title=(id:string)=>bodies.find(b=>b.id===id)?.name??'已移除节点'
-  return <><button onClick={()=>{clear();setRefs([]);setRoutes([]);if(large)flushSync(()=>setExpanded(true));dialog.current?.showModal();void run(async()=>setAvailable(await api('catalog',{})))}}>公开模板</button>
-  <dialog ref={dialog} onClose={()=>{if(large)setExpanded(false)}} aria-label="公开模板" style={{maxHeight:'85vh',maxWidth:'min(640px,90vw)',overflow:'auto'}}>
-    {renderContents&&<><h2>公开模板</h2><p>仅分享选中的星图名称、结构、公开书目编号与路线端点。私人笔记、附件、密钥和学习历史不会导出。下载前请核对公开名称。</p>
-    <fieldset disabled={busy}><button onClick={()=>{clear();setMode('export')}}>制作模板</button> <button onClick={()=>{clear();setMode('import')}}>导入模板</button>
+  const renameTitle=(id:string,value:string)=>{reset();setRename(old=>({...old,[id]:value}))}
+  function descendants(roots:string[]){const ids=new Set(roots);let changed=true;while(changed){changed=false;for(const body of bodies)if(ids.has(body.parent)&&!ids.has(body.id)){ids.add(body.id);changed=true}}return ids}
+  function pruneAttachments(keep:Set<string>){const keepSelected=attachmentSelections.filter(a=>keep.has(a.nodeId));const keepDetails=(receipt?.attachmentDetails??receipt?.excluded.attachmentDetails??[]).filter(a=>a.nodeIds?.some(id=>keep.has(id)));const ids=new Set([...keepSelected.map(a=>a.id),...keepDetails.map(a=>a.id)]);setAttachmentSelections(keepSelected);setAttachmentAliases(old=>Object.fromEntries(Object.entries(old).filter(([id])=>ids.has(id))));setAttachmentTargets(old=>Object.fromEntries(Object.entries(old).filter(([id,target])=>ids.has(id)&&keep.has(target))))}
+  function chooseBranches(ids:string[]){reset();choose(ids);const keep=descendants(ids);setRename(old=>Object.fromEntries(Object.entries(old).filter(([id])=>keep.has(id))));setRemove(old=>old.filter(id=>keep.has(id)));setRefs(old=>old.filter(([id])=>keep.has(id)));setRoutes(old=>old.filter(([a,b])=>keep.has(a)&&keep.has(b)));pruneAttachments(keep)}
+  const setRemoved=(id:string,value:boolean)=>{reset();setRemove(old=>value?[...new Set([...old,id])]:old.filter(x=>x!==id));if(value){const children=descendants([id]);pruneAttachments(new Set([...descendants(chosen)].filter(x=>!children.has(x))))}}
+  const setAttachmentAlias=(id:string,name:string)=>{reset();setAttachmentAliases(old=>({...old,[id]:name}));setAttachmentSelections(old=>old.map(a=>a.id===id?{...a,name}:a))}
+  const selectAttachment=(row:AttachmentDetail,name:string,nodeId:string)=>{if(!row.shareEligible||!nodeId||!name.trim())return;reset();setAttachmentSelections(old=>[...old.filter(a=>a.id!==row.id),{id:row.id,nodeId,name:name.trim()}]);setAttachmentAliases(old=>({...old,[row.id]:name.trim()}))}
+  const removeAttachment=(id:string)=>{reset();setAttachmentSelections(old=>old.filter(a=>a.id!==id))}
+  const chosenIds=useMemo(()=>descendants(chosen),[chosen,bodies])
+  const attachments=receipt?.attachmentDetails??receipt?.excluded.attachmentDetails??[]
+  const nameForPublic=(id:string)=>receipt?.package.nodes.find(n=>n.id===id)?.name??id
+  const sourceForPublic=(id:string)=>receipt?.items.find(n=>n.publicId===id)?.id
+  function removePublicResource(r:{node:string;reference:string}){reset();setRefs(old=>old.filter(([id,ref])=>id!==sourceForPublic(r.node)||ref!==r.reference))}
+  function removePublicRoute(r:{source:string;target:string}){reset();setRoutes(old=>old.filter(([a,b])=>a!==sourceForPublic(r.source)||b!==sourceForPublic(r.target)))}
+  return <><button onClick={()=>{clear();setRefs([]);setRoutes([]);style(false);if(large)flushSync(()=>setExpanded(true));dialog.current?.showModal();void run(async()=>setAvailable(await api('catalog',{})))}}>公开模板</button>
+  <dialog ref={dialog} onClose={()=>{clear();if(large)setExpanded(false)}} aria-label="公开模板" className="cg-public-dialog">
+    {renderContents&&<><header><h2>公开模板</h2><p>先查看实际公开字段，再逐项替换名称或移除不宜公开的对象。私人笔记、AI 原文、附件原件、密钥和学习历史不导出；仅在明确选择时可分享安全的附件名称与类型元数据。</p></header>
+    <fieldset disabled={busy} className="cg-public-main"><div className="cg-public-actions"><button aria-pressed={mode==='export'} onClick={()=>{clear();setMode('export')}}>制作模板</button> <button aria-pressed={mode==='import'} onClick={()=>{clear();setMode('import')}}>导入模板</button></div>
     {mode==='export'?<>
-    <Pick items={bodies} selected={chosen} change={x=>{reset();choose(x)}}/>
-    <label><input type="checkbox" checked={appearance} onChange={e=>{reset();style(e.target.checked)}}/>包含星图外观</label>
+    <Pick items={bodies} selected={chosen} change={chooseBranches}/>
+    <label className="cg-inline-check"><input type="checkbox" checked={appearance} onChange={e=>{reset();style(e.target.checked)}}/>包含星图外观</label>
     <details><summary>选择公开资源和路线</summary>
     <label>归属或起点<select value={node} onChange={e=>at(e.target.value)}>{options}</select></label>
     <label>公开资源编号<input placeholder="ISBN:9780262033848 或 arXiv:1706.03762" value={ref} onChange={e=>write(e.target.value)}/></label>
-    <button disabled={!node||!ref} onClick={()=>{reset();setRefs([...refs,[node,ref.trim()]]);write('')}}>加入公开书目</button>
+    <button disabled={!node||!ref||!chosenIds.has(node)} onClick={()=>{reset();setRefs([...refs,[node,ref.trim()]]);write('')}}>加入公开书目</button>
     <label>路线终点<select value={target} onChange={e=>to(e.target.value)}>{options}</select></label>
-    <button disabled={!node||!target||node===target} onClick={()=>{reset();setRoutes([...routes,[node,target]])}}>加入路线</button>
-    {available.resources.map(([n,r],i)=><button key={'ar'+i} onClick={()=>{reset();setRefs([...refs,[n,r]])}}>选择 {title(n)}：{r}</button>)}
-    {available.routes.map(([a,b],i)=><button key={'at'+i} onClick={()=>{reset();setRoutes([...routes,[a,b]])}}>选择 {title(a)} → {title(b)}</button>)}
+    <button disabled={!node||!target||node===target||!chosenIds.has(node)||!chosenIds.has(target)} onClick={()=>{reset();setRoutes([...routes,[node,target]])}}>加入路线</button>
+    {available.resources.map(([n,r],i)=><button key={'ar'+i} disabled={!chosenIds.has(n)} onClick={()=>{reset();setRefs([...refs,[n,r]])}}>选择 {title(n)}：{r}</button>)}
+    {available.routes.map(([a,b],i)=><button key={'at'+i} disabled={!chosenIds.has(a)||!chosenIds.has(b)} onClick={()=>{reset();setRoutes([...routes,[a,b]])}}>选择 {title(a)} → {title(b)}</button>)}
     {refs.map(([n,r],i)=><p key={'r'+i}>{title(n)}：{r} <button onClick={()=>{reset();setRefs(refs.filter((_,j)=>i!==j))}}>移除资源</button></p>)}
     {routes.map(([a,b],i)=><p key={'t'+i}>{title(a)} → {title(b)} <button onClick={()=>{reset();setRoutes(routes.filter((_,j)=>i!==j))}}>移除路线</button></p>)}
-    </details><button disabled={!chosen.length} onClick={()=>run(async()=>show(await api('export',{selected:chosen,appearance,resources:refs,routes})))}>
-    预览公开内容</button>{pkg&&<><pre style={{whiteSpace:'pre-wrap'}}>{JSON.stringify(pkg,null,2)}</pre><button onClick={download}>下载公开模板</button></>}
+    </details><button disabled={!chosen.length||Object.values(rename).some(n=>!n.trim())||attachmentSelections.some(a=>!a.name.trim())} onClick={()=>void previewExport()}>预览公开内容</button>
+    {receipt&&<section className="cg-public-preview" data-testid="v2r-public-preview" data-preview-state={dirty?'changed':'ready'}><h3>逐项核对公开副本</h3>
+      {dirty?<p role="status">内容已调整。重新预览后才能确认导出。</p>:<p>以下为本次真实公开内容。修改仅作用于副本；修改后需要重新预览。</p>}
+      <div className="cg-public-items">{receipt.items.map((item,index)=><article key={item.id} data-public-source-id={item.id} data-public-id={item.publicId}>
+        <p>原名称（本地核对，不导出）：{title(item.id)}</p><label>公开名称 · {title(item.id)}<input value={rename[item.id]??item.name} maxLength={80} disabled={remove.includes(item.id)} onChange={e=>renameTitle(item.id,e.target.value)}/></label>
+        <div className="cg-public-actions"><button disabled={remove.includes(item.id)} onClick={()=>renameTitle(item.id,'公开节点 '+(index+1))}>替换为中性名称</button><button onClick={()=>setRemoved(item.id,!remove.includes(item.id))}>{remove.includes(item.id)?'恢复此对象':'移除此对象'}</button></div>
+      </article>)}</div>
+      {remove.filter(id=>!receipt.items.some(i=>i.id===id)).map(id=><p key={id}>{title(id)} · 已从副本移除 <button onClick={()=>setRemoved(id,false)}>恢复此对象</button></p>)}
+      <section className="cg-public-excluded" aria-label="公开书目与关联"><h4>实际公开书目与关联</h4><small>{receipt.routeSemantics||'公开路线仅是模板导航参考，不代表正式知识关系。'}</small>{receipt.package.resources.length?receipt.package.resources.map((r,i)=><p key={i}>{nameForPublic(r.node)} · {r.reference} <button onClick={()=>removePublicResource(r)}>从副本移除此书目</button></p>):<p>没有公开书目。</p>}{receipt.package.routes.length?receipt.package.routes.map((r,i)=><p key={i}>{nameForPublic(r.source)} → {nameForPublic(r.target)} <button onClick={()=>removePublicRoute(r)}>从副本移除此路线</button></p>):<p>没有公开路线。</p>}</section>
+      <section className="cg-public-excluded" aria-label="明确排除的私有内容"><h4>不会公开的内容</h4><p>个人笔记 {receipt.excluded.personalNotes} · AI 笔记 {receipt.excluded.aiNotes} · 排除的附件元数据 {receipt.excluded.attachments}（原件全部不公开）</p>{receipt.excluded.tagsAvailable===false?<p>{receipt.excluded.tagNotice||'当前无独立标签存储，不导出标签。'}</p>:<p>标签 {receipt.excluded.tags??'未提供'}</p>}<p>凭据、隐藏配置、原始笔记、学习记录与附件原件均不进入公开文件。附件仅可按许可单独选中、匿名命名，分享名称与类型元数据，不含文件内容、路径或哈希。</p>
+      {attachments.length>0&&<details><summary>核对排除的附件</summary><ul className="cg-public-attachment-list">{attachments.map((a,index)=>{const targets=(a.nodeIds??[]).filter(id=>receipt.items.some(item=>item.id===id)&&!remove.includes(id));const name=attachmentAliases[a.id]??'公开附件 '+(index+1),target=attachmentTargets[a.id]??(targets.length===1?targets[0]:'');return <li key={a.id} data-excluded-attachment={a.id}><p>{a.name} · {a.reason||'私有原件不导出'}</p>{a.shareEligible&&targets.length>0?<><label>公开附件名称 · {a.name}<input maxLength={80} value={name} onChange={e=>setAttachmentAlias(a.id,e.target.value)}/></label><label>附件公开归属 · {a.name}<select value={target} onChange={e=>setAttachmentTargets(old=>({...old,[a.id]:e.target.value}))}><option value="">选择已包含节点</option>{targets.map(id=><option key={id} value={id}>{rename[id]??title(id)}</option>)}</select></label><button disabled={!name.trim()||!target||attachmentSelections.some(x=>x.id===a.id)} onClick={()=>selectAttachment(a,name,target)}>加入附件元数据（不含原件）</button></>:<small>本附件无可公开的元数据范围，继续排除。</small>}</li>})}</ul></details>}</section>
+      {(attachmentSelections.length>0||receipt.package.attachments?.length!==undefined)&&<section className="cg-public-excluded" aria-label="已选附件元数据"><h4>已选附件元数据（不含文件内容）</h4>{attachmentSelections.map(a=><article key={a.id} data-selected-attachment={a.id}><label>已选公开附件名 · {a.id}<input value={a.name} maxLength={80} onChange={e=>setAttachmentAlias(a.id,e.target.value)}/></label><p>归属：{rename[a.nodeId]??title(a.nodeId)}</p><button onClick={()=>removeAttachment(a.id)}>移除此附件元数据</button></article>)}{receipt.package.attachments?.map((a,i)=><p key={i}>{a.name} · {a.mediaType} · {nameForPublic(a.node)} · 仅元数据</p>)}</section>}
+      {receipt.package.format==='cognisphere.public.v2'&&<p>附件元数据将生成公开模板 v2；当前导入仅支持 v1。需要当前可直接导入的版本时请移除附件元数据后重新预览。</p>}
+      <details><summary>核对实际导出 JSON（名称、字段、路线和资源）</summary><pre data-testid="v2r-public-json">{JSON.stringify(receipt.package,null,2)}</pre></details>
+      <div className="cg-public-actions"><button className="cg-primary" disabled={dirty||!approvedInput||!receipt.package.nodes.length} onClick={()=>void download()}>确认并下载公开模板</button><button onClick={cancelExport}>取消导出</button></div>
+    </section>}
     </>:<>
     <label>模板文件<input type="file" accept=".json" onChange={e=>{const f=e.target.files?.[0];clear();e.target.value='';if(f)void run(async()=>{
-      if(f.size>1000000)throw Error();const p:Template=JSON.parse(await f.text());if(p?.format!=='cognisphere.public.v1'||!Array.isArray(p.nodes)||!p.nodes.length||p.nodes.length>2000)throw Error()
+      if(f.size>1000000)throw Error('模板过大。');const p:Template=JSON.parse(await f.text());if(p?.format==='cognisphere.public.v2')throw Error('当前导入支持 v1；本文件的公开附件元数据将在后续导入阶段支持。');if(p?.format!=='cognisphere.public.v1'||!Array.isArray(p.nodes)||!p.nodes.length||p.nodes.length>2000)throw Error('模板格式无效。')
       await api('preview',{template:p,selected:[p.nodes[0].id]});show(p)
     })}}/></label>
     {pkg&&<><Pick items={pkg.nodes} selected={chosen} change={x=>{review(undefined);choose(x)}}/>
     <button disabled={!chosen.length} onClick={()=>run(async()=>review(await api('preview',{template:pkg,selected:chosen})))}>检查重复项</button></>}
     {plan&&<><p>新增 {plan.added} · 重复 {plan.duplicates.length}：{plan.duplicates.join('、')||'无'} · 资源 {plan.resources} · 路线 {plan.routes}</p>
     <button onClick={()=>run(async()=>{await api('import',{template:pkg,selected:chosen});location.reload()})}>确认导入分支</button></>}
-    </>}</fieldset>{err&&<p role="alert">{err}</p>}<button disabled={busy} onClick={()=>dialog.current?.close()}>关闭模板</button>
+    </>}</fieldset>{notice&&<p role="status">{notice}</p>}{err&&<p role="alert">{err}</p>}<button disabled={busy} onClick={()=>dialog.current?.close()}>关闭模板</button>
     </>}
   </dialog></>
 }

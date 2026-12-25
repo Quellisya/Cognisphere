@@ -1,0 +1,49 @@
+{
+  "format": "cognisphere.public.v2",
+  "nodes": [
+    {
+      "id": "1",
+      "parent": "",
+      "name": "公开节点 1",
+      "kind": "星系"
+    },
+    {
+      "id": "2",
+      "parent": "1",
+      "name": "C2 系统缓存行星",
+      "kind": "天体"
+    },
+    {
+      "id": "3",
+      "parent": "",
+      "name": "C2 算法领域",
+      "kind": "星系"
+    },
+    {
+      "id": "4",
+      "parent": "3",
+      "name": "C2 算法缓存行星",
+      "kind": "天体"
+    }
+  ],
+  "resources": [
+    {
+      "node": "2",
+      "reference": "ISBN:9780262033848"
+    }
+  ],
+  "routes": [
+    {
+      "source": "2",
+      "target": "4"
+    }
+  ],
+  "attachments": [
+    {
+      "node": "2",
+      "name": "公开阅读材料一",
+      "mediaType": "text/markdown",
+      "kind": "metadata-only"
+    }
+  ]
+}

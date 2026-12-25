@@ -1,0 +1,2 @@
+# Preserve exact bytes of signed C2 evidence and original failed runs.
+docs/v2r/evidence/C2/** -text -whitespace

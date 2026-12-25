@@ -10,3 +10,4 @@
 @media(max-width:700px){.v2r-navigation-columns{grid-template-columns:1fr}}
 
 .v2r-light-network {display:block;width:100%;max-height:380px;border:1px solid #49617c;border-radius:10px;background:#0a1727}.v2r-light-network g[role=button]{cursor:pointer}.v2r-light-network g[role=button]:focus circle{stroke:#fff;stroke-width:4}
+.v2r-navigation-desk button{min-inline-size:0;max-inline-size:100%;white-space:normal;overflow-wrap:anywhere}.v2r-navigation-desk select{width:100%;min-inline-size:0;box-sizing:border-box}.v2r-navigation-desk .v2r-nav-reference-source{flex:1 0 100%;min-inline-size:0;color:#b9cce1;overflow-wrap:anywhere}

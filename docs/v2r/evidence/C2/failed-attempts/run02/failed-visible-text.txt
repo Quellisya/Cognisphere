@@ -1,0 +1,217 @@
+知穹
+COGNISPHERE
+知识工作台
+
+C2 合成个人资料与隐私验收
+
+工作台
+知识库
+学习
+认知核心
+AI 向导
+设置
+更多
+PERSONAL KNOWLEDGE UNIVERSE
+我的知识宇宙
+
+无需三维即可探索知识、阅读和复习。
+
+搜索知识、星系或天体
+⌕
+今日复习
+捕获想法
+个人宇宙 · 轻量星图
+−
+100%
+＋
+认知核心
+C2 计算机系统 C2_EX
+C2 算法领域
+显示当前范围内真实天体 · 正式航道来自已确认关系
+查看三维宇宙 ↗
+体验演示宇宙
+刷新概览
+CIVILIZATION
+文明成长
+
+全宇宙 · 仅统计实际知识地块
+
+已收录知识（去重）
+3
+3 地块 · 2 实际街区
+1
+待建地块
+2
+核验解锁 · 建设中
+尚未记录
+建成、升级
+
+近期增长、成长事件与装饰统计尚未记录。建设中不代表已经建成。
+
+查看知识地块 ↗
+星系数量
+2
+行星数量
+3
+本地笔记数量
+4
+知识索引
+导航与路径 ↗
+认知核心
+新建星系
+C2 计算机系统 C2_EXPORT_PRIVATE_TITLE_9F
+星系
+›
+C2 算法领域
+星系
+›
+工作区笔记
+打开笔记档案
+个人笔记
+3
+C2 同名概念：缓存
+C2-SYNTH-REF-B · 算法章节
+›
+C2 同名概念：缓存
+C2-SYNTH-REF-A · 操作系统章节
+›
+C2 严格本地合成记录
+C2-SYNTH-REF-C · 仅本机
+›
+AI 笔记
+1
+C2 独立 AI 笔记候选：这里是本机协议夹具回答，不是个人原文也不代表掌握。
+AI 笔记 · 向导回复
+AI 笔记
+未挂载 · 候选主题：C2 合成候选，非学习掌握
+›
+列表与笔记
+返回工作台
+
+KNOWLEDGE LIBRARY
+
+笔记档案
+
+4 条笔记
+
+捕获想法
+搜索知识
+清除筛选
+个人笔记 2
+AI 笔记 0
+筛选与检索
+列表
+知识树
+关系网络
+
+已选 · C2 同名概念：缓存
+阅读所选
+
+本页整理
+C2 同名概念：缓存
+C2-SYNTH-REF-B · 算法章节
+标题命中
+# C2 同名概念：缓存
+
+C2_SYNTHETIC_DENY_CROSS_GALAXY_B
+
+[共享原文](note:ce266db0-df37-444f-8fd7-d593da38c83f)
+
+不同领域不等于同一知识。
+C2 同名概念：缓存
+C2-SYNTH-REF-A · 操作系统章节
+标题命中
+# C2 同名概念：缓存
+
+C2_SYNTHETIC_AUTHORIZED_EXACT_EXCERPT_A
+
+$$T = \sum_{i=0}^{n-1} a_i^2$$
+
+```python
+very_long_symbol_0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcd
+学习核验与试卷
+查看三维星图
+变更历史
+返回笔记列表
+编辑笔记
+C2 同名概念：缓存
+个人笔记
+C2-SYNTH-REF-A · 操作系统章节
+查看原文
+
+C2_SYNTHETIC_AUTHORIZED_EXACT_EXCERPT_A
+
+𝑇
+=
+∑
+𝑖
+=
+0
+𝑛
+−
+1
+𝑎
+𝑖
+2
+T=
+i=0
+∑
+n−1
+	​
+
+a
+i
+2
+	​
+
+python
+very_long_symbol_0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef
+样本	值
+A	42
+原文图表数据
+A
+42
+B
+17
+
+标签：#C2_EXPORT_PRIVATE_TAG_X9
+
+▧ 禁止远端图像 · 图像引用
+
+<script>window.__C2_SCRIPT_EXECUTED=true</script>
+
+<img src="https://c2-example.invalid/c2-html.png" onerror="window.__C2_SCRIPT_EXECUTED=true">
+
+C2 synthetic long note paragraph 000: ordinary local reference content ordinary local reference content ordinary local reference content ordinary local reference content ordinary local reference content ordinary local reference content
+C2 synthetic long note paragraph 001: ordinary local reference content ordinary local reference content ordinary local reference content ordinary local reference content ordinary local reference content ordinary local reference content
+C2 synthetic long note paragraph 002: ordinary local reference content ordinary local reference content ordinary local reference content ordinary local reference content ordinary local reference content ordinary local reference content
+C2 synthetic long note paragraph 003: ordinary local reference content ordinary local reference content ordinary local reference content ordinary local reference content ordinary local reference content ordinary local reference content
+C2 synthetic long note paragraph 004: ordinary local reference content ordinary local reference content ordinary local reference content ordinary local reference content ordinary local reference content ordinary local reference content
+C2 synthetic long note paragraph 005: ordinary local reference content ordinary local reference content ordinary local reference content ordinary local reference content ordinary local reference content ordinary local reference content
+C2 synthetic long note paragraph 006: ordinary local reference content ordinary local reference content ordinary local reference content ordinary local reference content ordinary local reference content ordinary local reference content
+C2 synthetic long note paragraph 007: ordinary local reference content ordinary local reference content ordinary local reference content ordinary local reference content ordinary local reference content ordinary local reference content
+C2 synthetic long note paragraph 008: ordinary local reference content ordinary local reference content ordinary local reference content ordinary local reference content ordinary local reference content ordinary local reference content
+C2 synthetic long note paragraph 009: ordinary local reference content ordinary local reference content ordinary local reference content ordinary local reference content ordinary local reference content ordinary local reference content
+C2 synthetic long note paragraph 010: ordinary local reference content ordinary local reference content ordinary local reference content ordinary local reference content ordinary local reference content ordinary local reference content
+C2 synthetic long note paragraph 011: ordinary local reference content ordinary local reference content ordinary local reference content ordinary local reference content ordinary local reference content ordinary local reference content
+C2 synthetic long note paragraph 012: ordinary local reference content ordinary local reference content ordinary local reference content ordinary local reference content ordinary local reference content ordinary local reference content
+C2 synthetic long note paragraph 013: ordinary local reference content ordinary local reference content ordinary local reference content ordinary local reference content ordinary local reference content ordinary local reference content
+C2 synthetic long note paragraph 014: ordinary local reference content ordinary local reference content ordinary local reference content ordinary local reference content ordinary local reference content ordinary local reference content
+C2 synthetic long note paragraph 015: ordinary local reference content ordinary local reference content ordinary local reference content ordinary local reference content ordinary local reference content ordinary local reference content
+C2 synthetic long note paragraph 016: ordinary local reference content ordinary local reference content ordinary local reference content ordinary local reference content ordinary local reference content ordinary local reference content
+C2 synthetic long note paragraph 017: ordinary local reference content ordinary local reference content ordinary local reference content ordinary local reference content ordinary local reference content ordinary local reference content
+C2 synthetic long note paragraph 018: ordinary local reference content ordinary local reference content ordinary local reference content ordinary local reference content ordinary local reference content ordinary local reference content
+C2 synthetic long note paragraph 019: ordinary local reference content ordinary local reference content ordinary local reference content ordinary local reference content ordinary local reference content ordinary local reference content
+C2 synthetic long note paragraph 020: ordinary local reference content ordinary local reference content ordinary local reference content ordinary local reference content ordinary local reference content ordinary local reference content
+C2 synthetic long note paragraph 021: ordinary local reference content ordinary local reference content ordinary local reference content ordinary local reference content ordinary local reference content ordinary local reference content
+C2 synthetic long note paragraph 022: ordinary local reference content ordinary local reference content ordinary local reference content ordinary local reference content ordinary local reference content ordinary local reference content
+C2 synthetic long note paragraph 023: ordinary local reference content ordinary local reference content ordinary local reference content ordinary local reference content ordinary local reference content ordinary local reference content
+C2 synthetic long note paragraph 024: ordinary local reference content ordinary local reference content ordinary local reference content ordinary local reference content ordinary local reference content ordinary local reference content
+C2 synthetic long note paragraph 025: ordinary local reference content ordinary local reference content ordinary local reference content ordinary local reference content ordinary local reference content ordinary local reference content
+C2 synthetic long note paragraph 026: ordinary local reference content ordinary local reference content ordinary local reference content ordinary local reference content ordinary local reference content ordinary local reference content
+C2 synthetic long note paragraph 027: ordinary local reference content ordinary local reference content ordinary local reference content ordinary local reference content ordinary local reference content ordinary local reference content
+C2 synthetic long note paragraph 028: ordinary local reference content ordinary local reference content ordinary local reference content ordinary local reference content ordinary local reference content ordinary local reference content
+C2 synthetic long note paragraph 029: ordinary local reference content ordinary local reference content ordinary local reference content ordinary local reference content ordinary local reference content ordinary local reference content
+C2 synthetic long note paragraph 030: ordinary local reference content ordinary local reference content ordinary local reference content ordinary local reference content ordinary local reference content ordinary local reference content
+C2 synthetic long note paragraph 031: ordinary local reference content ordinary local reference content ordinary local reference content ordinary local reference content ordinary local reference content ordinary local reference content
+C2 synthetic lon

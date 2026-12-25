@@ -351,7 +351,8 @@ def navigation(db,context):
             note=context["notes"].get(uid)
             owner=owner_by_note.get(uid)
             ref=reference_map.setdefault(uid,dict(noteId=uid,name=label(note) if note else "笔记已失效",
-                missing=note is None,ownerKnowledgeId=owner["knowledgeId"] if owner else None,plotIds=[]))
+                source=note.get("source","") if note else "",missing=note is None,
+                ownerKnowledgeId=owner["knowledgeId"] if owner else None,plotIds=[]))
             ref["plotIds"].append(row["id"])
     scheduled=set()
     if has(db,"planner"):

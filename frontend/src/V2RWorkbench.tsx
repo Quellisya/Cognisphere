@@ -7,6 +7,9 @@ import {NavigationDesk} from './V2RNavigationDesk'
 import {V2RMacroMap} from './V2RMacroMap'
 import {GrowthSummary,TodaySummary,useWorkbenchStatus} from './V2RWorkbenchOverview'
 import type {NavigationSnapshot} from './V2RNavigationClient'
+import {V2RNoteReader,type ReaderReference} from './V2RNoteReader'
+import {LibraryPrivacyCard,LibraryOwnership,LibraryHistory,LibraryDisclosure,LibraryMatchSnippet} from './V2RLibraryPanels'
+import {readLibraryNote,readerAttachments,downloadLocalAttachment,searchLibrary,matchForReader,type LibraryDetail,type LibrarySearch,type LibraryHit} from './V2RLibraryClient'
 import './v2r-workbench.css'
 
 const Echoes = lazy(() => import('./Echoes').then(module => ({default: module.Echoes})))
@@ -133,7 +136,7 @@ const english: Record<string, string> = {
   'Markdown 原文': 'Original Markdown', '来源': 'Source', '未注明来源': 'No source provided',
   '此笔记已更改或不在当前工作区。': 'This note changed or is not in this workspace.',
   '返回知识工作台': 'Back to knowledge workbench',
-  '工作台':'Workbench','知识库':'Knowledge library','学习':'Learning','设置':'Settings','更多':'More','天体操作':'Celestial actions','笔记工具':'Note tools',
+  '工作台':'Workbench','知识库':'Knowledge library','学习':'Learning','设置':'Settings','更多':'More','天体操作':'Celestial actions','笔记工具':'Note tools','打开笔记档案':'Open note library',
   '我的知识宇宙':'My knowledge universe','无需三维即可探索知识、阅读和复习。':'Explore your knowledge, read and review without 3D.',
   '二维星图':'2D universe map','文明成长':'Civilization growth','仅统计实际知识地块':'Actual knowledge plots only','已收录知识（去重）':'Unique collected knowledge',
   '地块':'plots','实际街区':'districts','待建地块':'Pending construction','核验解锁 · 建设中':'Verified unlock · Under construction','来源或状态待复核':'Source or status requires review',
@@ -231,13 +234,13 @@ function Workbench(props: V2RWorkbenchProps) {
   const [history, setHistory] = useState<Destination[]>([])
   const [starOpenRequest,requestStar]=useState(0)
   const overview=useWorkbenchStatus(workspace.path,workspaceId,notesRevision,dashboardRevision)
-  const [panel, setPanel] = useState<{kind: 'note', id: string,plotId?:string} | {kind: 'review'|'navigation'} | undefined>(()=>
+  const [panel, setPanel] = useState<{kind: 'note', id: string,plotId?:string,hit?:LibraryHit} | {kind: 'review'|'navigation'} | undefined>(()=>
     coldNote!==undefined?{kind:'note',id:coldNote??''}:undefined)
   const [navMounted,mountNav]=useState(false)
   const [navReturn,setNavReturn]=useState(false)
   const navNoteOrigin=useRef<{scroll:number,element:HTMLElement|null}|undefined>(undefined)
   const [cold,setCold]=useState(coldNote!==undefined)
-  const [referenceHistory,setReferenceHistory]=useState<{id:string,scroll:number,link:string,plotId?:string}[]>([])
+  const [referenceHistory,setReferenceHistory]=useState<{id:string,scroll:number,link:string,plotId?:string,hit?:LibraryHit}[]>([])
   const [snapshot, setSnapshot] = useState<Snapshot>()
   const [failedPath, setFailedPath] = useState('')
   const [retry, setRetry] = useState(0)
@@ -330,18 +333,41 @@ function Workbench(props: V2RWorkbenchProps) {
   const delayedQuery = useDeferredValue(destination.query)
   const query = normalize(delayedQuery.trim())
   const deferred = delayedQuery !== destination.query
+  const [serverSearch,setServerSearch]=useState<{query:string;data:LibrarySearch}>()
+  useEffect(()=>{
+    setServerSearch(undefined)
+    if(!query)return
+    const controller=new AbortController(),timer=window.setTimeout(()=>void searchLibrary(workspace.path,delayedQuery.trim(),undefined,controller.signal,token).then(data=>{if(!controller.signal.aborted)setServerSearch({query,data})}).catch(()=>{}),120)
+    return()=>{window.clearTimeout(timer);controller.abort()}
+  },[workspace.path,query,token,notesRevision])
+  const searchHits=useMemo(()=>new Map((serverSearch?.query===query?serverSearch.data.results:[]).map(hit=>[hit.noteId,hit])),[serverSearch,query])
+  const searchRank=useMemo(()=>new Map([...searchHits.keys()].map((id,index)=>[id,index])),[searchHits])
   const notes = snapshot?.path === workspace.path ? snapshot.notes : undefined
   const failed = failedPath === workspace.path
-  const note = panel?.kind === 'note' ? notes?.find(record => record.id ===
+  const listedNote = panel?.kind === 'note' ? notes?.find(record => record.id ===
     (snapshot&&Object.hasOwn(snapshot.structure.aliases,panel.id)?snapshot.structure.aliases[panel.id]:panel.id)) : undefined
+  const [library,setLibrary]=useState<LibraryDetail>(),[libraryError,setLibraryError]=useState(''),[libraryRetry,refreshLibrary]=useState(0)
+  const contextPlot=panel?.kind==='note'?panel.plotId:undefined
+  useEffect(()=>{
+    setLibrary(undefined);setLibraryError('')
+    if(!listedNote)return
+    const controller=new AbortController()
+    readLibraryNote(workspace.path,listedNote.id,controller.signal,contextPlot).then(result=>{
+      if(result.resolvedId!==listedNote.id)throw Error('笔记身份已变化，请刷新。')
+      if(!controller.signal.aborted)setLibrary(result)
+    }).catch(e=>{if(!controller.signal.aborted)setLibraryError(e instanceof Error?e.message:'资料读取失败。')})
+    return ()=>controller.abort()
+  },[workspace.path,listedNote?.id,contextPlot,notesRevision,libraryRetry])
+  const note=listedNote&&library?.resolvedId===listedNote.id?{...listedNote,...library.note,metadata:library.note.metadata as AINoteMetadata|undefined,title:titleOf(library.note.body)}:undefined
+  const currentLibrary=library?.resolvedId===note?.id?library:undefined
   const noteLinks=useMemo(()=>{
     if(!note)return []
-    const refs=new Map(noteReferences(note.body,workspaceId).map(item=>[item.noteId,item]))
+    const refs=new Map<string,ReaderReference>(noteReferences(note.body,workspaceId).map(item=>[item.noteId,{...item,missing:!notes?.some(n=>n.id===item.noteId||n.id===snapshot?.structure.aliases[item.noteId])}]))
     for(const link of snapshot?.structure.links??[]){
       if(link.kind==='投影')continue
       const other=link.node===note.id?link.target:link.target===note.id?link.node:undefined
       if(other&&other!==note.id&&!refs.has(other)){
-        refs.set(other,{noteId:other,title:notes?.find(item=>item.id===other)?.title||'失效的关联笔记'})
+        refs.set(other,{noteId:other,title:notes?.find(item=>item.id===other)?.title||'失效的关联笔记',missing:!notes?.some(n=>n.id===other)})
       }
     }
     refs.delete(note.id)
@@ -352,10 +378,10 @@ function Workbench(props: V2RWorkbenchProps) {
     : children.get(scope?.id ?? '') ?? [], [byId, children, query, scope?.id])
   const visibleNotes = useMemo(() => {
     if (!notes) return []
-    if (query) return notes.filter(note => note.searchable.includes(query))
+    if(query)return notes.filter(note=>searchHits.has(note.id)||note.searchable.includes(query)).sort((a,b)=>(searchRank.get(a.id)??Number.MAX_SAFE_INTEGER)-(searchRank.get(b.id)??Number.MAX_SAFE_INTEGER))
     if (!scope) return notes
     return notes.filter(note => [...note.projections].some(id => descendants.has(id)))
-  }, [notes, query, scope, descendants])
+  }, [notes, query, scope, descendants,searchHits,searchRank])
 
   useEffect(() => {
     if (panel) {
@@ -410,7 +436,7 @@ function Workbench(props: V2RWorkbenchProps) {
   }
   function followReference(noteId:string){
     if(panel?.kind!=='note'||panel.id===noteId)return
-    setReferenceHistory(frames=>[...frames,{id:panel.id,scroll:window.scrollY,link:noteId,plotId:panel.plotId}])
+    setReferenceHistory(frames=>[...frames,{id:panel.id,scroll:window.scrollY,link:noteId,plotId:panel.plotId,hit:panel.hit}])
     // Resolve again in the active scope rather than trusting stale text after a move/deletion.
     setSnapshot(undefined);setRetry(value=>value+1)
     setPanel({kind:'note',id:noteId})
@@ -419,9 +445,9 @@ function Workbench(props: V2RWorkbenchProps) {
     const frame=referenceHistory.at(-1)
     if(frame&&panel?.kind==='note'){
       setReferenceHistory(frames=>frames.slice(0,-1))
-      setPanel({kind:'note',id:frame.id,plotId:frame.plotId})
+      setPanel({kind:'note',id:frame.id,plotId:frame.plotId,hit:frame.hit})
       requestAnimationFrame(()=>{
-        const link=Array.from(document.querySelectorAll<HTMLElement>('[data-note-ref-id]')).find(el=>el.dataset.noteRefId===frame.link)
+        const link=Array.from(document.querySelectorAll<HTMLElement>('[data-note-ref-id],[data-reader-reference],[data-reader-reference-card]')).find(el=>(el.dataset.noteRefId??el.dataset.readerReference??el.dataset.readerReferenceCard)===frame.link)
         ;(link??panelHeading.current)?.focus({preventScroll:true})
         if(window.scrollY!==frame.scroll)window.scrollTo(0,frame.scroll)
       })
@@ -484,8 +510,9 @@ function Workbench(props: V2RWorkbenchProps) {
       {items.length?<ul className="v2rw-list">{items.slice(page.start,page.end).map(entry=>{
         const title=entry.title||t('无标题笔记'),ai=isAINote(entry),association=ai?readAssociation(entry):undefined
         return <li key={entry.id}><button type="button" className="v2rw-result" aria-label={title} data-note-id={entry.id} data-note-kind={ai?'ai':'personal'} data-note-mount={association?.mount}
-          onClick={event=>showPanel({kind:'note',id:entry.id},event.currentTarget)}>
+          onClick={event=>showPanel({kind:'note',id:entry.id,hit:query?searchHits.get(entry.id):undefined},event.currentTarget)}>
           <span className="v2rw-directory-icon"><Icon type="note"/></span><span><span className="v2rw-item-title">{title}</span><small>{entry.source||t('未注明来源')}</small>
+            {query&&searchHits.has(entry.id)&&<LibraryMatchSnippet hit={searchHits.get(entry.id)!}/>}
             {ai&&association&&<span className="v2rw-note-ai-status"><span className="v2rw-note-badge">{t('AI 笔记')}</span> <small>{mountLabel(association.mount,t)}{entry.metadata?.candidateTopic?' · '+t('候选主题')+'：'+entry.metadata.candidateTopic:''}</small></span>}
           </span><span aria-hidden="true">›</span>
         </button></li>
@@ -599,9 +626,7 @@ function Workbench(props: V2RWorkbenchProps) {
               <div className="v2rw-section-heading">
                 <div><h2 id="v2rw-notes-title">{t(query ? '笔记搜索结果' : scope ? '该范围内的笔记' : '工作区笔记')}</h2>
                   {scope && !query && <p>{t('包含下级天体的关联笔记')}</p>}</div>
-                <details className="v2rw-menu"><summary>{t('笔记工具')}</summary><div className="v2rw-menu-items">
-                  <button type="button" onClick={()=>onOpenNotes({bodyId:scope?.id,query:destination.query})}>{t('高级笔记工具')}</button>
-                </div></details>
+                <button type="button" className="v2rw-text-button" onClick={()=>onOpenNotes({bodyId:scope?.id,query:destination.query})}>{t('打开笔记档案')}</button>
               </div>
               {failed ? <div className="v2rw-empty">
                 <p role="alert">{t('暂时无法读取当前工作区的笔记。')}</p><button type="button" onClick={()=>setRetry(n=>n+1)}>{t('重试读取笔记')}</button>
@@ -630,7 +655,7 @@ function Workbench(props: V2RWorkbenchProps) {
       {navMounted&&onOpenPlot&&<div hidden={panel?.kind!=='navigation'} onKeyDown={onEscape}>
         <button type="button" onClick={closePanel}>返回知识工作台</button>
         <NavigationDesk path={workspace.path} token={token} workspaceId={workspaceId} revision={notesRevision}
-          active={panel?.kind==='navigation'} notes={(notes??[]).map(n=>({id:n.id,title:n.title}))}
+          active={panel?.kind==='navigation'} notes={(notes??[]).map(n=>({id:n.id,title:n.title,source:n.source}))}
           onRead={(noteId,plotId)=>{navNoteOrigin.current={scroll:window.scrollY,element:document.activeElement instanceof HTMLElement?document.activeElement:null};setNavReturn(true);setReferenceHistory([]);setCold(false);setPanel({kind:'note',id:noteId,plotId})}}
           onLocate={onOpenPlot} onChanged={onSurfaceChanged}/>
       </div>}
@@ -642,20 +667,20 @@ function Workbench(props: V2RWorkbenchProps) {
           {note && <button type="button" onClick={() => onOpenNotes({noteId:note.id,bodyId:scope?.id})}>{t('编辑笔记')}</button>}
         </div>
         <p>{t('阅读笔记')}</p>
-        <h2 tabIndex={-1} ref={panelHeading} id="v2rw-reader-title">{note?.title || t('无标题笔记')}</h2>
+        <h2 tabIndex={-1} ref={panelHeading} id="v2rw-reader-title">{note?.title || listedNote?.title || t('无标题笔记')}</h2>
         {note ? <>
           <p className="v2rw-source">{t('来源')} · {note.source || t('未注明来源')}</p>
           {isAINote(note)?<AINoteProvenance note={note} association={readAssociation(note)} plots={navData?.plots??[]} t={t}/>:<span className="v2rw-note-badge">{t('个人笔记')}</span>}
-          <h3>{t('Markdown 原文')}</h3><pre>{note.body}</pre>
+          <V2RNoteReader key={note.id} note={note} language={language} workspaceId={workspaceId} hideTitle hideMetadata match={matchForReader(panel.hit,currentLibrary?.note)} references={noteLinks} onReference={followReference} attachments={readerAttachments(workspace.path,currentLibrary)} onAttachment={downloadLocalAttachment}/>
           {stableNoteHref(workspaceId,note.id)&&<p><a data-stable-note-link href={stableNoteHref(workspaceId,note.id)} target="_blank" rel="noopener">稳定笔记链接</a>（可复制链接，在拥有权限的工作区打开）</p>}
-          {!!noteLinks.length&&<section aria-label="关联笔记"><h3>关联笔记</h3><ul>{noteLinks.map(ref=><li key={ref.noteId}>
-            <button type="button" data-note-ref-id={ref.noteId} onClick={()=>followReference(ref.noteId)}>{ref.title}</button>
-          </li>)}</ul></section>}
-          {onOpenPlot&&<SurfaceNoteActions key={note.id} workspacePath={workspace.path} token={token} bodies={bodies}
+          <LibraryPrivacyCard detail={currentLibrary} error={libraryError} onRetry={()=>refreshLibrary(n=>n+1)}/>
+          <LibraryHistory key={note.id} path={workspace.path} token={token} detail={currentLibrary} onRestored={()=>{refreshLibrary(value=>value+1);setRetry(value=>value+1);onSurfaceChanged?.()}}/>
+          {currentLibrary&&<LibraryOwnership detail={currentLibrary} locate={onOpenPlot}/>}
+          {onOpenPlot&&<LibraryDisclosure label="知识地块操作" defaultOpen><SurfaceNoteActions key={note.id} workspacePath={workspace.path} token={token} bodies={bodies}
             note={{id:note.id,title:note.title}} initialPlanetId={scope?.id??Array.from(note.projections)[0]}
-            relatedNotes={(notes??[]).map(item=>({id:item.id,title:item.title}))} onLocate={onOpenPlot} onChanged={onSurfaceChanged}/>}
-        </> : <p role={failed||!panel.id||!!notes?'alert':'status'}>{!panel.id?'笔记链接不属于当前工作区，或无法验证访问权限。':
-          failed?'无法读取当前工作区的笔记。':!notes?'正在读取笔记…':'笔记链接已失效，或目标已删除/不可访问。'}</p>}
+            relatedNotes={(notes??[]).map(item=>({id:item.id,title:item.title}))} onLocate={onOpenPlot} onChanged={onSurfaceChanged}/></LibraryDisclosure>}
+        </> : <p role={failed||!panel.id||libraryError||!!notes&&!listedNote?'alert':'status'}>{!panel.id?'笔记链接不属于当前工作区，或无法验证访问权限。':
+          failed?'无法读取当前工作区的笔记。':!notes||listedNote&&!libraryError?'正在读取笔记…':libraryError?'无法确认原文或来源权限：'+libraryError:'笔记链接已失效，或目标已删除/不可访问。'}{listedNote&&libraryError&&<button type="button" onClick={()=>refreshLibrary(n=>n+1)}>重试读取原文</button>}</p>}
       </article>}
       {panel?.kind === 'review' && <section className="v2rw-card v2rw-review" aria-labelledby="v2rw-review-title"
         data-v2r-reviews onKeyDown={onEscape}>

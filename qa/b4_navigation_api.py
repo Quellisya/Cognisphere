@@ -70,7 +70,10 @@ def main():
             p=[body(name,parent["id"],"天体",celestial="行星") for name,parent in zip(("CNN","线性代数","实验"),g)]
             moon=body("卫星",p[0]["id"],"天体",celestial="卫星")
             ok(save(c,workspace,[*g,*p,moon]))
-            b=ok(capture(c,workspace,"# 矩阵乘法\n引用源笔记；另一个知识。"))
+            # Deliberate same-title originals in separate domains with
+            # independent sources: navigation must not guess from the title.
+            b=ok(c.post("/api/v1/capture",params=params,headers={"Idempotency-Key":str(uuid4())},
+                        json={"body":"# CNN 原始笔记\n引用源笔记；另一个知识。","source":"B4 另一实际合成来源"}))
             d=ok(capture(c,workspace,"# 独立实验\n无正式航道。"))
             pa=place(c,p[0],a)
             pb=place(c,p[1],b,[a["id"]])
@@ -110,6 +113,9 @@ def main():
             assert surface(c,p[0])["links"]==surface(c,p[1])["links"]==[edge]
             ref=shared(v,a)
             assert ref["ownerKnowledgeId"]==pa["knowledgeId"] and set(ref["plotIds"])==set(idx)
+            ref_b=shared(v,b)
+            assert ref["name"]==ref_b["name"] and ref["source"]==a["source"] and ref_b["source"]==b["source"]
+            assert ref["source"]!=ref_b["source"] and ref_b["ownerKnowledgeId"]==pb["knowledgeId"]
             assert idx[pa["id"]]["evidenceTaskIds"]==[evidence_id]
             assert idx[pb["id"]]["evidenceTaskIds"]==idx[pc["id"]]["evidenceTaskIds"]==[]
             for row in idx.values():
@@ -155,6 +161,7 @@ def main():
             (workspace/"knowledge"/(a["id"]+".md")).rename(target)
             current=navigation(c)
             assert shared(current,a)["name"]=="新标题" and shared(current,a)["plotIds"]==ref["plotIds"]
+            assert shared(current,a)["source"]==a["source"] and shared(current,b)["source"]==b["source"]
             assert current["links"]==[edge] and current["routes"]==nav["routes"]
             assert detail(c,a["id"])["notes"][0]["id"] in {a["id"],b["id"]}
             assert any(note==updated for note in detail(c,a["id"])["notes"])

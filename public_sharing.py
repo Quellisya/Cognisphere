@@ -17,6 +17,9 @@ def require(value):
 def clean_name(name):
     require(isinstance(name, str) and 0 < len(name.strip()) <= 80 and
             all(not unicodedata.category(c).startswith("C") for c in name))
+    # Reject obvious credential/path/link-like strings as public labels;
+    # ordinary mathematical and programming concepts remain valid names.
+    require(not re.search(r"(?i)(?:\bsk-[a-z0-9_-]{8,}|\bbearer\s+\S+|[a-z]:[\\/]|file://|https?://|\\\\|[\w.+-]+@[\w.-]+\.[a-z]{2,})",name))
     return name.strip()
 
 
@@ -127,19 +130,16 @@ def router(current,database,authorize,persist_sky):
         try:
             with database(root).begin() as db:
                 db.exec_driver_sql("BEGIN IMMEDIATE")
-                db.exec_driver_sql("CREATE TABLE IF NOT EXISTS public_refs (node TEXT, ref TEXT, PRIMARY KEY(node,ref))")
-                db.exec_driver_sql("CREATE TABLE IF NOT EXISTS public_routes (source TEXT,target TEXT,PRIMARY KEY(source,target))")
+                if action=="import":
+                    db.exec_driver_sql("CREATE TABLE IF NOT EXISTS public_refs (node TEXT, ref TEXT, PRIMARY KEY(node,ref))")
+                    db.exec_driver_sql("CREATE TABLE IF NOT EXISTS public_routes (source TEXT,target TEXT,PRIMARY KEY(source,target))")
                 sky=json.loads(db.scalar(text("SELECT data FROM sky WHERE id=1")) or "[]") if db.dialect.has_table(db,"sky") else []
-                refs=[tuple(r) for r in db.exec_driver_sql("SELECT node,ref FROM public_refs")]
-                paths=[tuple(r) for r in db.exec_driver_sql("SELECT source,target FROM public_routes")]
+                refs=[tuple(r) for r in db.exec_driver_sql("SELECT node,ref FROM public_refs")] if db.dialect.has_table(db,"public_refs") else []
+                paths=[tuple(r) for r in db.exec_driver_sql("SELECT source,target FROM public_routes")] if db.dialect.has_table(db,"public_routes") else []
                 if action=="catalog":
                     return dict(resources=refs,routes=paths)
                 if action=="export":
-                    resources=data.get("resources",[])
-                    routes=data.get("routes",[])
-                    require(len(resources)<=2000 and len(routes)<=2000)
-                    for n,r in resources: require(reference(r))
-                    return export_template(sky,data["selected"],data["appearance"] is True,resources,routes)
+                    raise HTTPException(403,"公开导出须使用新版逐项预览及最终确认，旧直出入口已停止")
                 require(action in ("preview","import"))
                 out,refs,paths,duplicates=import_plan(sky,data["template"],data["selected"])
                 if action=="import":
@@ -149,4 +149,89 @@ def router(current,database,authorize,persist_sky):
                 return dict(added=len(out)-len(sky),duplicates=duplicates,resources=len(refs),routes=len(paths))
         except (TypeError,KeyError,ValueError) as e:
             raise HTTPException(422,"无效的公开模板或分支") from e
+    return api
+
+
+def c2_router(home,active_workspace,database,authorize):
+    """Read-only exact recipient preview and explicit one-shot confirmation.
+    Only the public interchange whitelist enters the downloadable package.
+    """
+    import hmac,secrets
+    from hashlib import sha256
+    from fastapi import APIRouter,Depends,HTTPException
+    from pydantic import BaseModel,ConfigDict,Field
+    import notes,library_api
+    secret=secrets.token_bytes(32)
+    api=APIRouter(prefix="/api/v2/public-template",dependencies=[Depends(authorize)])
+    class PublicAttachment(BaseModel):
+        model_config=ConfigDict(extra="forbid")
+        id:str;nodeId:str;name:str=Field(min_length=1,max_length=80)
+    class Preview(BaseModel):
+        model_config=ConfigDict(extra="forbid")
+        path:str;selected:list[str]=Field(min_length=1,max_length=2000);appearance:bool=False
+        resources:list[tuple[str,str]]=Field(default_factory=list,max_length=2000)
+        routes:list[tuple[str,str]]=Field(default_factory=list,max_length=2000)
+        rename:dict[str,str]=Field(default_factory=dict,max_length=2000)
+        remove:list[str]=Field(default_factory=list,max_length=2000)
+        attachments:list[PublicAttachment]=Field(default_factory=list,max_length=100)
+        attachmentAliases:dict[str,str]=Field(default_factory=dict,max_length=2000)
+    class Confirm(Preview):
+        previewToken:str=Field(min_length=64,max_length=64)
+    def make(data):
+        with notes.lock:
+            root=active_workspace(data.path)
+            with database(root).begin() as db:
+                ctx=library_api.context(home,root,db);sky=list(ctx["sky"].values())
+                selected=walk(sky,data.selected);ids={b["id"] for b in selected}
+                require(set(data.remove)<=ids and set(data.rename)<=ids)
+                removed={b["id"] for b in walk(selected,data.remove)} if data.remove else set()
+                kept=[dict(b,name=data.rename.get(b["id"],b["name"])) for b in selected if b["id"] not in removed]
+                for n,r in data.resources:require(n in ids and reference(r))
+                for a,b in data.routes:require(a in ids and b in ids and a!=b)
+                # Passing every kept ID does not re-introduce excluded children.
+                package=export_template(kept,[b["id"] for b in kept],data.appearance,data.resources,data.routes)
+                items=[dict(id=b["id"],publicId=package["nodes"][i]["id"],name=package["nodes"][i]["name"]) for i,b in enumerate(kept)]
+                keep_ids={b["id"] for b in kept};visible_notes=[uid for uid,scope in ctx["domain"].items() if scope & keep_ids and uid in ctx["records"]]
+                detail=[];personal=ai=0;attachment_map={};included=[]
+                for uid in visible_notes:
+                    record=ctx["records"][uid][1]
+                    if record.get("metadata",{}).get("kind")=="ai":ai+=1
+                    else:personal+=1
+                    info=library_api.info(ctx,uid)
+                    for attachment in library_api.attachments(db,uid):
+                        eligible=info["shareEligible"] and attachment["mediaType"] in ("image/png","image/jpeg","image/webp","image/gif","text/plain","text/markdown","application/pdf")
+                        row=dict(id=attachment["id"],name=attachment["name"],reason="私有原件不导出",nodeIds=sorted(ctx["domain"].get(uid,set())&keep_ids),shareEligible=eligible,mediaType=attachment["mediaType"])
+                        attachment_map[row["id"]]=row
+                require(set(data.attachmentAliases)<=attachment_map.keys() and len({item.id for item in data.attachments})==len(data.attachments))
+                for aid,name in data.attachmentAliases.items():attachment_map[aid]["name"]=clean_name(name)
+                public_ids={item["id"]:item["publicId"] for item in items}
+                for chosen in data.attachments:
+                    row=attachment_map.get(chosen.id)
+                    if row is None or not row["shareEligible"] or chosen.nodeId not in row["nodeIds"] or chosen.nodeId not in public_ids:
+                        raise HTTPException(403,"附件不可公开或不属于所选范围；严格本地和未经允许的来源不得导出")
+                    # Only an explicitly supplied safe display name and MIME
+                    # category can cross the public boundary. Never raw bytes,
+                    # original file name/path, internal ID, size, hash or EXIF.
+                    included.append(dict(node=public_ids[chosen.nodeId],name=clean_name(chosen.name),mediaType=row["mediaType"],kind="metadata-only"))
+                selected_attachments={item.id for item in data.attachments}
+                detail=[row for aid,row in attachment_map.items() if aid not in selected_attachments]
+                if included:
+                    package={**package,"format":"cognisphere.public.v2","attachments":included}
+                excluded=dict(personalNotes=personal,aiNotes=ai,attachments=len(detail),attachmentDetails=detail,
+                              tags=None,tagsAvailable=False,tagNotice="当前产品无独立标签存储，未承诺标签导出。",credentials=True)
+                body=dict(package=package,items=items,excluded=excluded,includedAttachments=included,
+                          routeSemantics="公开模板导航参考（非正式知识关系，不含核验证据或掌握度）")
+                fingerprint=dict(instance=library_api.instance_key(root),request=data.model_dump(exclude={"previewToken"}),body=body)
+                token=hmac.new(secret,json.dumps(fingerprint,ensure_ascii=False,sort_keys=True,separators=(",",":")).encode(),sha256).hexdigest()
+                return dict(previewToken=token,**body)
+    @api.post("/preview-export")
+    def preview(data:Preview):
+        try:return make(data)
+        except (ValueError,TypeError,KeyError):raise HTTPException(422,"公开字段无效，请移除敏感名称或非法引用") from None
+    @api.post("/confirm-export")
+    def confirm(data:Confirm):
+        try:result=make(data)
+        except (ValueError,TypeError,KeyError):raise HTTPException(422,"公开字段无效，请重新预览") from None
+        if not hmac.compare_digest(data.previewToken,result["previewToken"]):raise HTTPException(409,"公开预览已变化，请重新确认")
+        return result["package"]
     return api

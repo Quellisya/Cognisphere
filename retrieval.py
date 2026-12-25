@@ -10,9 +10,9 @@ import notes
 import verification
 
 
-def search(query, sky, db, root, state):
+def search(query, sky, db, root, state, *, allowed_notes=None, allowed_bodies=None):
     bodies = {b["id"]: b for b in sky}
-    names = {uid: b["name"] for uid, b in bodies.items()}
+    names = {uid: b["name"] for uid, b in bodies.items() if allowed_bodies is None or uid in allowed_bodies}
     folder = root / "knowledge"
     if folder.resolve() != folder:
         raise HTTPException(409)
@@ -21,7 +21,7 @@ def search(query, sky, db, root, state):
     excluded = {aliases.get(k, k) for k, (path, _) in nodes.items()
                 if "严格本地" in path.relative_to(folder).parts}
     names.update({k: n["body"] for k, (_, n) in nodes.items()
-                  if aliases.get(k, k) not in excluded})
+                  if aliases.get(k,k) not in excluded and (allowed_notes is None or aliases.get(k,k) in allowed_notes)})
     q = re.sub(r"^(请)?(帮我)?(查找|查询|搜索|检索|找一下|找|查一下|查)", "", query.strip()).strip(" ？?。").casefold()
     hits = {}
 
@@ -75,6 +75,7 @@ def search(query, sky, db, root, state):
             for _ in range(8):
                 if not parent:
                     break
+                if parent not in names:break
                 lines.append("上级 " + label(parent))
                 parent = bodies.get(parent, {}).get("parent")
             if parent:
@@ -82,7 +83,7 @@ def search(query, sky, db, root, state):
         if len(details[uid]) > 8:
             lines.append(f"裁剪 {len(details[uid])-8} 条关联")
         for tid, scope in tasks[uid][:3]:
-            history = verification.load(db, tid)["history"]
+            history = verification.load(db,tid,readonly=True)["history"]
             status = "最近核验通过" if history and history[-1].get("passed") else "掌握未知"
             lines.append(f"学习任务 [{tid}] {scope[:80]} · {status}")
         if len(tasks[uid]) > 3:

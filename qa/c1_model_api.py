@@ -215,12 +215,17 @@ def main():
                 assert placed["noteId"]==ai_note["id"] and placed["stage"]==0 and placed["status"]=="pending" and placed["evidenceTaskIds"]==[]
                 assert next(n for n in ok(c.get("/api/v1/notes",params=params)) if n["id"]==ai_note["id"])==ai_note
                 assert next(n for n in ok(c.get("/api/v2/neighborhood",params={**params,"entityId":ai_note["id"]}))["notes"] if n["id"]==ai_note["id"])==ai_note
-                # Route grants are bound to current scoped service and profile revision.
-                materials=ok(c.get(base+"/materials",params=params));item=next(item for item in materials if item["id"]==note["id"])
-                grant=dict(id=item["id"],version=item["version"],region=item["region"],service=endpoint,model="fixture-local",purpose="授权片段测试")
-                assert ok(chat(c,prompt=grant["purpose"],grant=grant))["reply"]=="OK" and SOURCE in json.dumps(calls()[-1],ensure_ascii=False)
+                # C2 upgrades direct grants to explicit task/preview/confirm.
+                def material_token(p,purpose):
+                    scope=ok(c.post(base+"/scopes",json={**p,"label":"隔离资料授权","galaxyIds":[],"noteIds":[note["id"]],"maxCalls":3}))
+                    item=next(item for item in ok(c.get(base+"/materials",params={**p,"scopeId":scope["id"]})) if item["id"]==note["id"])
+                    request={**p,"scopeId":scope["id"],"materialId":note["id"],"version":item["version"],"purpose":purpose}
+                    pr=ok(c.post(base+"/grant-preview",json=request));return scope,ok(c.post(base+"/grant-confirm",json={**request,"previewToken":pr["previewToken"]}))["grantToken"]
+                scope,token=material_token(params,"授权片段测试")
+                assert ok(chat(c,prompt="授权片段测试",scopeId=scope["id"],materialGrant=token))["reply"]=="OK" and SOURCE in json.dumps(calls()[-1],ensure_ascii=False)
+                scope2,token2=material_token(params,"旧配置授权")
                 ok(put(c,mode="skip"));status(chat(c,prompt="offline again"),409)
-                ok(put(c,mode="local",model="fixture-local",endpoint=endpoint));status(chat(c,prompt=grant["purpose"],grant=grant),403)
+                ok(put(c,mode="local",model="fixture-local",endpoint=endpoint));status(chat(c,prompt="旧配置授权",scopeId=scope2["id"],materialGrant=token2),409)
                 # Online key still scoped and reselectable with unchanged address;
                 # no fallback, no real external connection.
                 online=ok(put(c,mode="online",model="fixture-online",address="https://example.invalid/v1"));assert online["configured"]
@@ -284,10 +289,9 @@ def main():
                 # graph/surface preview receipts. Replaying them after data-only
                 # restore must fail, even when all stable IDs and path match.
                 ok(c.put(base+"/settings",json={**rp,"mode":"local","model":"fixture-reused","endpoint":endpoint}))
-                stale_item=next(row for row in ok(c.get(base+"/materials",params=rp)) if row["id"]==note["id"])
-                stale_grant=dict(id=note["id"],version=stale_item["version"],region=stale_item["region"],service=endpoint,model="fixture-reused",purpose="旧实例授权")
+                stale_scope,stale_token=material_token(rp,"旧实例授权")
                 stale_legacy=next(row for row in ok(c.get("/api/materials",params=rp)) if row["id"]==note["id"])
-                stale_legacy_grant={**stale_grant,"version":stale_legacy["version"],"region":stale_legacy["region"]}
+                stale_legacy_grant=dict(id=note["id"],version=stale_legacy["version"],region=stale_legacy["region"],service=endpoint,model="fixture-reused",purpose="旧实例授权")
                 placement={**rp,"planetId":planet["id"],"noteId":note["id"]}
                 old_surface=ok(c.post("/api/v2/surface/place-preview",json=placement))
                 graph_revision=ok(c.post("/api/v2/changes/read",params=rp))["revision"]
@@ -307,7 +311,7 @@ def main():
                 assert session(c)["profileInstanceId"]==second_manifest["profileInstanceId"]
                 ok(c.put(base+"/settings",json={**rp,"mode":"local","model":"fixture-reused","endpoint":endpoint}))
                 restored_before=snapshot(restored);n=len(calls())
-                status(c.post(base+"/chat",json={**rp,"prompt":stale_grant["purpose"],"grant":stale_grant}),403)
+                status(c.post(base+"/chat",json={**rp,"prompt":"旧实例授权","scopeId":stale_scope["id"],"materialGrant":stale_token}),403)
                 status(c.post("/api/chat",params=rp,json=dict(mode="local",endpoint=endpoint,model="fixture-reused",prompt=stale_legacy_grant["purpose"],grant=stale_legacy_grant)),403)
                 status(c.post("/api/v2/surface/place",json={**placement,"previewToken":old_surface["previewToken"]}),409)
                 status(c.post("/api/v2/changes",json=old_proposal),409)

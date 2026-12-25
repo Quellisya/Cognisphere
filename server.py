@@ -135,21 +135,9 @@ def chat(data: Message, path: str | None = None):
             raise HTTPException(409,"恢复副本须明确指定当前工作区")
         identity,profile=restoration
         provider=guide_api.restored_guard(home,root,data.mode,data.endpoint,data.model,data.allowPaid)
-    if grant := data.grant:
-        if grant.model != data.model or grant.purpose != data.prompt:
-            raise HTTPException(403)
-        # Pin the same destination through validation and transport. Restored
-        # copies never consult global provider credentials or old grants.
-        provider=provider or credentials()
-        service = data.endpoint if data.mode == "local" else "online"
-        scope=guide_api.material_scope(profile,identity) if restoration else provider[0]
-        for item in materials(scope,root=root):
-            if (not item["strict"] and service == grant.service and grant.id == item["id"]
-                    and grant.version == item["version"] and grant.region == item["region"]):
-                evidence=item["excerpt"]
-                break
-        if not evidence:
-            raise HTTPException(403)
+    if data.grant:
+        # The legacy raw grant must not bypass C2 one-shot scope approval.
+        raise HTTPException(403,"资料外发请使用当前向导任务的显式预览及确认")
     usage(home,data)
     return complete(data,evidence,provider=provider)
 
@@ -339,17 +327,23 @@ def record(db, before, label, aliases):
 class Lookup(BaseModel):
     path: str
     query: str = Field(min_length=1, max_length=32000)
+    scopeId:str|None=None
 
 
 @app.post("/api/v2/retrieve", dependencies=[Depends(authorize)])
 def retrieve(data: Lookup):
     from retrieval import search
-    if not current.exists() or json.loads(current.read_text("utf8"))["path"] != data.path:
-        raise HTTPException(409)
-    root = Path(data.path)
-    with notes.lock, database(root).begin() as db:
-        sky = db.scalar(text("SELECT data FROM sky WHERE id=1")) if db.dialect.has_table(db, "sky") else None
-        return search(data.query, json.loads(sky or "[]"), db, root, structure(db))
+    root=active_workspace(data.path)
+    with notes.lock,database(root).begin() as db:
+        ctx=library_api.context(home,root,db)
+        allowed_notes={uid for uid in ctx["records"] if uid not in ctx["aliases"] and library_api.info(ctx,uid)["agentReadable"]}
+        allowed_bodies={uid for uid in ctx["sky"] if library_api.policy_for(ctx["policy"],[g for g in library_api.ancestors(uid,ctx["sky"]) if ctx["sky"][g]["kind"]=="星系"])["read"]}
+        if data.scopeId:
+            identity=guide_api.profile_id(root);profile=guide_api.load_profile(home,identity)
+            note_ids,galaxies=guide_scopes.allowed(data.scopeId,identity,profile,ctx)
+            allowed_notes &= note_ids
+            allowed_bodies={uid for uid in allowed_bodies if galaxies.intersection(library_api.ancestors(uid,ctx["sky"]))}
+        return search(data.query,list(ctx["sky"].values()),db,root,structure(db,readonly=True),allowed_notes=allowed_notes,allowed_bodies=allowed_bodies)
 
 
 @app.get("/api/v2/neighborhood")
@@ -630,11 +624,14 @@ def resources(node: str, x_source: str = Header(""), save: bool = False,
               path: str | None = None):
     root = active_workspace(path)
     with notes.lock, database(root).begin() as db:
+        if save:db.exec_driver_sql("BEGIN IMMEDIATE")
         if node not in notes.scan(root / "knowledge"):
             raise HTTPException(404)
-        db.execute(text("""CREATE TABLE IF NOT EXISTS resources (
-            node TEXT, digest TEXT, source TEXT, body TEXT, original BLOB,
-            PRIMARY KEY(node,digest,source))"""))
+        exists=db.dialect.has_table(db,"resources")
+        if save and x_source and not exists:
+            db.execute(text("""CREATE TABLE IF NOT EXISTS resources (
+                node TEXT,digest TEXT,source TEXT,body TEXT,original BLOB,
+                PRIMARY KEY(node,digest,source))"""));exists=True
         from urllib.parse import unquote
         source = unquote(x_source)
         preview = None
@@ -646,16 +643,14 @@ def resources(node: str, x_source: str = Header(""), save: bool = False,
             except Exception:
                 raise HTTPException(422, "无法提取文本")
             digest = sha256(body.encode()).hexdigest()
-            duplicate = db.scalar(text("SELECT source FROM resources WHERE digest=:digest LIMIT 1"),
-                                  dict(digest=digest))
+            duplicate = db.scalar(text("SELECT source FROM resources WHERE digest=:digest LIMIT 1"),dict(digest=digest)) if exists else None
             if save:
                 db.execute(text("INSERT OR IGNORE INTO resources VALUES (:node,:digest,:source,:body,:raw)"),
                            dict(node=node, digest=digest, source=source, body=body, raw=raw))
             else:
                 preview = dict(source=source, body=body, duplicate=duplicate)
-        rows = db.execute(text("SELECT source,body FROM resources WHERE node=:node ORDER BY rowid DESC"),
-                          dict(node=node))
-        return dict(items=[dict(row) for row in rows.mappings()], preview=preview)
+        rows=db.execute(text("SELECT source,body FROM resources WHERE node=:node ORDER BY rowid DESC"),dict(node=node)).mappings() if exists else []
+        return dict(items=[dict(row) for row in rows],preview=preview)
 
 
 def extract(source, raw):
@@ -669,6 +664,12 @@ def extract(source, raw):
         return "\n".join(page.extract_text() for page in PdfReader(BytesIO(raw)).pages)
     if source.lower().endswith((".md", ".markdown", ".txt")):
         return raw.decode("utf-8-sig")
+    lower=source.lower()
+    if (lower.endswith(".png") and raw.startswith(b"\x89PNG\r\n\x1a\n") or
+        lower.endswith((".jpg",".jpeg")) and raw.startswith(b"\xff\xd8\xff") or
+        lower.endswith(".gif") and raw[:6] in (b"GIF87a",b"GIF89a") or
+        lower.endswith(".webp") and raw.startswith(b"RIFF") and raw[8:12]==b"WEBP"):
+        return "图像附件（未提取文字；可查看原件） SHA256:"+sha256(raw).hexdigest()
     raise ValueError
 
 @app.get("/api/v1/tasks/{uid}/verification")
@@ -707,6 +708,10 @@ def confirm_connection(data: contributions.Connection, db=Depends(task_database)
     # Use exactly the same workspace for the relation and its Markdown endpoints.
     root = db.info["workspace_root"]
     link_table(db)
+    edge=db.execute(text("SELECT node,target FROM knowledge_links WHERE id=:id AND kind!='投影'"),dict(id=data.link)).first()
+    if edge:
+        ctx=library_api.context(home,root,db)
+        if not all(library_api.info(ctx,uid)["shareEligible"] for uid in edge):raise HTTPException(403,"来源权限不允许模型核验")
     return contributions.connect(db, data, notes.scan(root / "knowledge"))
 
 
@@ -785,6 +790,13 @@ def paper_options(db=Depends(goal_database)):
 
 @app.post("/api/v1/papers", dependencies=[Depends(authorize)])
 def create_paper(plan: papers.Plan, db=Depends(goal_database)):
+    if plan.materials:
+        # Legacy explicit paper-material selection is a local model pathway;
+        # the same source policy still vetoes strict/denied attachments.
+        ctx=library_api.context(home,db.info["workspace_root"],db)
+        for digest in plan.materials:
+            owners=list(db.scalars(text("SELECT DISTINCT node FROM resources WHERE digest=:id"),dict(id=digest))) if db.dialect.has_table(db,"resources") else []
+            if not owners or not all(library_api.info(ctx,uid)["shareEligible"] for uid in owners):raise HTTPException(403,"附件来源权限不允许模型使用")
     return papers.generate(db, plan)
 
 
@@ -858,6 +870,11 @@ import surface_layout
 app.include_router(surface_layout.router(active_workspace,database,authorize,structure,record))
 
 app.include_router(guide_api.router(home,active_workspace,database,authorize,usage,materials))
+
+import library_api
+import guide_scopes
+app.include_router(library_api.router(home,active_workspace,database,authorize))
+app.include_router(public_sharing.c2_router(home,active_workspace,database,authorize))
 
 app.mount("/", StaticFiles(directory=Path(__file__).parent / "frontend/dist", html=True))
 

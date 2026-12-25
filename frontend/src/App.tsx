@@ -261,7 +261,7 @@ export function App({session}:{session?:Session}) {
                   settingsRequest={settingsRequest} locate={locateBody} commit={importGalaxy}
                   onLocateKnowledge={plot=>openNotes({noteId:plot.noteId,bodyId:plot.planetId})}/>
               </div>}
-              {panel?.kind==='notes' && <Notes key={panel.id} workspacePath={workspace.path} workspaceId={workspaceId} token={token} bodies={bodies}
+              {panel?.kind==='notes' && <Notes key={instanceScope+":"+panel.id} workspacePath={workspace.path} workspaceId={workspaceId} workspaceInstanceScope={instanceScope} token={token} bodies={bodies}
                 locate={locateBody} requested={panel.target} onSaved={()=>reloadNotes(value=>value+1)}
                 onOpenMap={()=>openViewer({kind:'personal',focusId:panel.target?.bodyId})}/>}
               {panel?.kind==='suggestions'&&<GuideSuggestions key={workspace.path} path={workspace.path} token={token}/>}

@@ -43,6 +43,7 @@ export function Backup({token,active,workspacePath}:{token:string,active:boolean
     finally { setBusy(false) }
   }
   return <details><summary>{t('备份与迁移')}</summary>
+    {active&&<p>个人备份用于本地迁移，可能包含私人笔记和附件。不适合公开分享；请使用公开模板进行匿名化预览。</p>}
     {active && <button disabled={busy} onClick={()=>run(false)}>{t('导出工作区备份')}</button>}
     <p>{t('只恢复到尚不存在的新目录。不会替换已有工作区，不含服务密钥。')}</p>
     <label>{t('备份文件')}<input type="file" accept=".zip" onChange={e=>setFile(e.target.files?.[0])}/></label>

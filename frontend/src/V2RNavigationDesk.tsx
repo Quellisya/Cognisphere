@@ -1,12 +1,13 @@
 import {useEffect,useId,useMemo,useRef,useState} from 'react'
 import {readNavigation,previewReference,confirmReference,type NavigationSnapshot,type ReferenceRequest,type NavReference} from './V2RNavigationClient'
 import type {KnowledgePlot,SurfacePreview,SurfaceLink} from './V2RSurfaceClient'
+import {referenceLabels} from './V2RReferenceLabel'
 import './v2r-navigation-desk.css'
 type Mode='tree'|'network'|'list'
 type Frame={mode:Mode,selected:string,query:string,route:string,scroll:number,listScroll?:number[]}
 const modes:Record<Mode,string>={tree:'知识树',network:'关系网络',list:'列表'}
 type Props={path:string,token:string,workspaceId?:string,revision?:number,initialPlotId?:string,active:boolean,
-  notes:readonly {id:string,title:string}[],onRead:(noteId:string,plotId?:string)=>void,onLocate:(planetId:string,plotId:string)=>void,onChanged?:()=>void}
+  notes:readonly {id:string,title:string,source?:string}[],onRead:(noteId:string,plotId?:string)=>void,onLocate:(planetId:string,plotId:string)=>void,onChanged?:()=>void}
 const label=(p?:KnowledgePlot)=>p?.name??'目标已失效'
 function RelationNetwork({plots,allPlots,links,selected,onSelect}:{plots:KnowledgePlot[],allPlots:KnowledgePlot[],links:SurfaceLink[],selected?:KnowledgePlot,onSelect:(plot:KnowledgePlot)=>void}){
   const arrow=useId().replace(/[^a-zA-Z0-9_-]/g,'')
@@ -55,6 +56,10 @@ export function NavigationDesk({path,token,workspaceId,revision,initialPlotId,ac
   const refs=selected?data?.references.filter(r=>r.plotIds.includes(selected.id))??[]:[]
   // One canonical note is read from the same original regardless of plot projection.
   const attached=new Set(refs.map(r=>r.noteId))
+  const refLabels=referenceLabels(refs,data)
+  const candidates=notes.filter(n=>!attached.has(n.id)&&n.id!==selected?.noteId)
+  const knownRefs=new Map(data?.references.map(r=>[r.noteId,r]))
+  const candidateLabels=referenceLabels(candidates.map(n=>knownRefs.get(n.id)??{noteId:n.id,name:n.title,source:n.source,ownerKnowledgeId:null,plotIds:[],missing:false}),data)
   function go(next:Partial<Frame>){
     if(busy)return
     const updated={...frame,...next}
@@ -74,10 +79,11 @@ export function NavigationDesk({path,token,workspaceId,revision,initialPlotId,ac
   }
   function choose(p:KnowledgePlot){go({selected:p.id})}
   function row(p:KnowledgePlot){return <li key={p.id}><button type="button" data-nav-plot-id={p.id} aria-pressed={p.id===frame.selected} onClick={()=>choose(p)}>{p.name}</button></li>}
-  function refRow(ref:NavReference){const owner=ref.ownerKnowledgeId===selected?.knowledgeId;return <li key={ref.noteId} data-reference-id={ref.noteId}>
-    <button type="button" disabled={ref.missing} onClick={()=>onRead(ref.noteId,selected?.id)}>打开原始笔记 · {ref.name}</button>
+  function refRow(ref:NavReference){const owner=ref.ownerKnowledgeId===selected?.knowledgeId,source=refLabels.get(ref.noteId)!;return <li key={ref.noteId} data-reference-id={ref.noteId}>
+    <button type="button" title={source.title} aria-label={source.accessibleName.replace(/^阅读引用/,'打开原始笔记')} disabled={ref.missing} onClick={()=>onRead(ref.noteId,selected?.id)}>打开原始笔记 · {ref.name}</button>
     <span>{owner?'主归属':'引用'} · {ref.plotIds.length} 处建筑{ref.missing?' · 原文已失效':''}</span>
-    {!owner&&<button disabled={busy} onClick={()=>void check(ref.noteId,'detach')}>预览解除引用 · {ref.name}</button>}
+    <small className="v2r-nav-reference-source" data-reference-source={source.source} data-reference-owner={source.owner}>{source.detail}</small>
+    {!owner&&<button title={source.title} aria-label={source.accessibleName.replace(/^阅读引用/,'预览解除引用')} disabled={busy} onClick={()=>void check(ref.noteId,'detach')}>预览解除引用 · {ref.name}</button>}
   </li>}
   return <section ref={body} data-testid="v2r-navigation-desk" data-selected-plot={selected?.id??''} data-selected-knowledge={selected?.knowledgeId??''} data-selected-note={selected?.noteId??''} data-nav-mode={frame.mode} className="v2r-navigation-desk">
     <h2>导航与路径</h2><p>三种视图使用同一份知识身份。正式关系、自由定位与学习顺序相互独立。</p>
@@ -100,7 +106,7 @@ export function NavigationDesk({path,token,workspaceId,revision,initialPlotId,ac
           <h4>共享原文</h4><p>主归属和引用共享同一原始笔记，不复制认知或学习记录。</p>
           <ul>{refs.map(refRow)}</ul>
           {selected.noteId&&!refs.some(r=>r.noteId===selected.noteId)&&<button onClick={()=>onRead(selected.noteId,selected.id)}>打开原始笔记 · {selected.name}</button>}
-          <label>添加已有笔记引用<select value={attach} disabled={busy} onChange={e=>{setAttach(e.target.value);setPreview(undefined)}}><option value="">选择原文</option>{notes.filter(n=>!attached.has(n.id)&&n.id!==selected.noteId).map(n=><option value={n.id} key={n.id}>{n.title}</option>)}</select></label>
+          <label>添加已有笔记引用<select value={attach} disabled={busy} onChange={e=>{setAttach(e.target.value);setPreview(undefined)}}><option value="">选择原文</option>{candidates.map(n=><option value={n.id} key={n.id}>{n.title} · {candidateLabels.get(n.id)?.detail}</option>)}</select></label>
           <button disabled={busy||!attach} onClick={()=>void check(attach,'attach')}>预览添加引用</button>
           {preview&&<section data-testid="v2r-reference-preview"><p>{preview.body.action==='attach'?'添加引用':'解除引用'}，原文与其他建筑不变。</p><p>引用前 {preview.receipt.before?.noteIds.length??0} → 引用后 {preview.receipt.after.noteIds.length} 个笔记关联，不修改掌握度或资源。</p>
             <button disabled={busy} onClick={()=>void save()}>{preview.body.action==='attach'?'确认添加引用':'确认解除引用'}</button><button disabled={busy} onClick={()=>setPreview(undefined)}>取消预览</button></section>}

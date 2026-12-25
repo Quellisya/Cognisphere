@@ -28,6 +28,8 @@ import ai
 import notes
 import provider_settings
 import guide_skills
+import library_api
+import guide_scopes
 
 LOCK=RLock()
 # Non-Windows secrets are process-local only. The disk profile has no key.
@@ -222,6 +224,8 @@ class GuideChat(BaseModel):
     allowPaid:bool=False
     skillId:str|None=Field(default=None,max_length=160)
     skillVersion:int|None=Field(default=None,ge=1,strict=True)
+    scopeId:str|None=Field(default=None,max_length=160)
+    materialGrant:str|None=Field(default=None,max_length=128)
 
 
 
@@ -452,12 +456,68 @@ def router(home,active_workspace,database,authorize,usage,materials):
             save_profile(home,identity,current)
         return outcome
 
-    @api.get("/materials")
-    def scoped_materials(path:str):
+    def task_context(path):
         with LOCK:
             root,identity=scoped(path)
             profile=load_profile(home,identity)
-        return materials(material_scope(profile,identity),root)
+        with notes.lock,database(root).begin() as db:
+            ctx=library_api.context(home,root,db)
+        return root,identity,profile,ctx
+
+    @api.get("/materials")
+    def scoped_materials(path:str,scopeId:str|None=None):
+        _,identity,profile,ctx=task_context(path)
+        return guide_scopes.catalog(identity,profile,ctx,scopeId)
+
+    @api.post("/scopes",dependencies=[Depends(authorize)])
+    def create_scope(data:guide_scopes.ScopeRequest):
+        _,identity,profile,ctx=task_context(data.path)
+        return guide_scopes.create(data,identity,profile,ctx)
+
+    @api.get("/scopes/{uid}")
+    def scope(uid:str,path:str):
+        _,identity,profile,ctx=task_context(path)
+        return guide_scopes.get(uid,identity,profile,ctx)
+
+    @api.post("/scopes/{uid}/fork",dependencies=[Depends(authorize)])
+    def fork(uid:str,data:guide_scopes.ScopeRequest):
+        _,identity,profile,ctx=task_context(data.path)
+        return guide_scopes.create(data,identity,profile,ctx,uid)
+
+    @api.post("/scopes/{uid}/cancel",dependencies=[Depends(authorize)])
+    def cancel_scope(uid:str,data:guide_scopes.ScopePath):
+        _,identity,profile,ctx=task_context(data.path)
+        return guide_scopes.cancel(uid,identity,profile,ctx)
+
+    @api.get("/scopes/{uid}/tools")
+    def discover(uid:str,path:str):
+        _,identity,profile,ctx=task_context(path)
+        return guide_scopes.tools(uid,identity,profile,ctx)
+
+    @api.post("/scopes/{uid}/search",dependencies=[Depends(authorize)])
+    def scope_search(uid:str,data:guide_scopes.ScopeSearch):
+        _,identity,profile,ctx=task_context(data.path)
+        return guide_scopes.search(uid,data.query,identity,profile,ctx)
+
+    @api.get("/scopes/{uid}/notes/{note_id}")
+    def scope_read(uid:str,note_id:str,path:str):
+        _,identity,profile,ctx=task_context(path)
+        return guide_scopes.material(ctx,note_id,identity,profile,uid)
+
+    @api.post("/grant-preview",dependencies=[Depends(authorize)])
+    def preview_grant(data:guide_scopes.Preview):
+        _,identity,profile,ctx=task_context(data.path)
+        return guide_scopes.preview(data,identity,profile,ctx)
+
+    @api.post("/grant-confirm",dependencies=[Depends(authorize)])
+    def confirm_grant(data:guide_scopes.Confirm):
+        _,identity,profile,ctx=task_context(data.path)
+        return guide_scopes.confirm(data,identity,profile,ctx)
+
+    @api.post("/grant-revoke",dependencies=[Depends(authorize)])
+    def revoke_grant(data:guide_scopes.Revoke):
+        _,identity=scoped(data.path)
+        return guide_scopes.revoke(data.grantToken,identity)
 
     @api.post("/chat",dependencies=[Depends(authorize)])
     async def chat(data:GuideChat,request:Request):
@@ -466,18 +526,11 @@ def router(home,active_workspace,database,authorize,usage,materials):
             profile=load_profile(home,identity)
             check_call(profile,data.allowPaid)
             provider=(profile["address"],profile["key"])
-        msg=message(profile,prompt=data.prompt,language=data.language,style=data.style,memories=data.memories,grant=data.grant)
-        evidence=""
-        if grant:=data.grant:
-            if grant.model!=msg.model or grant.purpose!=data.prompt:
-                raise HTTPException(403,"资料授权与当前请求不符")
-            service=profile["endpoint"] if profile["mode"]=="local" else "online"
-            for item in materials(material_scope(profile,identity),root):
-                if not item["strict"] and grant.service==service and grant.id==item["id"] and grant.version==item["version"] and grant.region==item["region"]:
-                    evidence=item["excerpt"]
-                    break
-            if not evidence:
-                raise HTTPException(403,"资料授权已失效或不允许外发")
+        if data.grant:
+            raise HTTPException(403,"资料外发须经当前任务的预览及显式确认，旧授权不可重用")
+        if data.scopeId and data.memories:
+            raise HTTPException(403,"任务只允许已批准的原始资料片段，不继承其他记忆")
+        msg=message(profile,prompt=data.prompt,language=data.language,style=data.style,memories=data.memories)
         def current_config():
             actual,now=scoped(data.path)
             with LOCK:
@@ -494,31 +547,42 @@ def router(home,active_workspace,database,authorize,usage,materials):
         if data.skillId is not None:
             if profile["nativeTools"]!="supported":
                 raise HTTPException(409,"请先通过原生工具调用测试；未通过不可执行 Skill")
-            if data.grant or data.memories:
-                raise HTTPException(403,"C1 Skill 范围探测不携带授权资料或记忆")
+            if data.materialGrant or data.memories:
+                raise HTTPException(403,"Skill 范围探测不携带授权资料或记忆")
             with notes.lock:
                 current_config()
                 with database(root).begin() as db:
                     skill=guide_skills.selected(db,data.skillId,data.skillVersion)
-        current_config()
-        usage(home,msg)
+        def latest_gate(callback):
+            # Linearize scope admission with policy settings, profile changes,
+            # and actual note/layout mutations. Once admitted an upstream
+            # request may bill; cancellation/changes discard late results.
+            with notes.lock,library_api.LOCK,LOCK,database(root).begin() as db:
+                current_config()
+                ctx=library_api.context(home,root,db)
+                if skill is not None:
+                    guide_skills.selected(db,data.skillId,data.skillVersion)
+                return callback(ctx)
+        def admit(token,payload_cost):
+            return latest_gate(lambda ctx:guide_scopes.admit(data.scopeId,token,data.prompt,payload_cost,identity,profile,ctx,lambda:usage(home,msg)))
+        def late(admission):
+            return latest_gate(lambda ctx:guide_scopes.verify_late(data.scopeId,admission,identity,profile,ctx))
         if skill is None:
-            result=await await_call(request,lambda:ai.complete(msg,evidence,provider=provider))
-            current_config()
+            admission=admit(data.materialGrant,lambda evidence:ai.wire_chars(ai.complete_payload(msg,evidence)))
+            result=await await_call(request,lambda:ai.complete(msg,admission["evidence"],provider=provider))
+            late(admission)
             return {**result,"replyOrigin":origin_receipt(identity,profile,data.prompt,result["reply"])}
-        kwargs=dict(provider=provider,skill=skill,tool=guide_skills.tool_definition())
+        tool=guide_skills.tool_definition()
+        kwargs=dict(provider=provider,skill=skill,tool=tool)
+        first_admission=admit(None,lambda _:ai.wire_chars(ai.skill_first_payload(msg,skill,tool)))
         first=await await_call(request,lambda:ai.skill_first(msg,**kwargs))
-        current_config()
-        with notes.lock,database(root).begin() as db:
-            guide_skills.selected(db,data.skillId,data.skillVersion)
+        late(first_admission)
         receipt=guide_skills.receipt(skill,first["scope"],first["callId"])
-        # Check budget again before the actual second upstream request. No
-        # extra paid call occurs after a cancelled or stale first response.
-        usage(home,msg)
+        # Second request rechecks current scope and actual full serialized
+        # payload (including repeated instructions, native call and receipt).
+        second_admission=admit(None,lambda _:ai.wire_chars(ai.skill_followup_payload(msg,first,receipt,skill)))
         result=await await_call(request,lambda:ai.skill_followup(msg,first,receipt,**kwargs))
-        current_config()
-        with notes.lock,database(root).begin() as db:
-            guide_skills.selected(db,data.skillId,data.skillVersion)
+        late(second_admission)
         return dict(reply=result["reply"],skill=dict(id=skill["id"],version=skill["version"]),toolReceipt=receipt,followup=True,
                     replyOrigin=origin_receipt(identity,profile,data.prompt,result["reply"],skill))
 

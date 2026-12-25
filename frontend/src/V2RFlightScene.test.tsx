@@ -1,5 +1,5 @@
 import {afterEach, expect, test, vi} from 'vitest'
-import {cleanup, fireEvent, render, screen} from '@testing-library/react'
+import {cleanup, fireEvent, render, screen, within,waitFor} from '@testing-library/react'
 import {createFlightState, flightPose, stepFlight} from './V2RFlightModel'
 import * as T from 'three'
 import type {NavigationSnapshot} from './V2RNavigationClient'
@@ -130,7 +130,7 @@ test('cross-world frame keeps selected id through transient empty fetch, restore
       {number:1,nodeId:'ka',knowledgeId:'ka',plotId:row.id,planetId:planet.id,name:'源知识',done:false,skipped:'',missing:false},
       {number:2,nodeId:'kb',knowledgeId:'kb',plotId:target.id,planetId:target.planetId,name:'目标知识',done:false,skipped:'',missing:false},
     ]}]}
-  vi.stubGlobal('fetch',vi.fn(async()=>Response.json({entityId:'note-a',notes:[{id:'note-a',source:'原始资料',body:'# 同一原文'}]})))
+  vi.stubGlobal('fetch',vi.fn(async()=>Response.json({resolvedId:'note-a',note:{id:'note-a',source:'原始资料',body:'# 同一原文',expected_version:'v1'},references:[],attachments:[],versions:[],strict:true,agentReadable:false,shareEligible:false,galaxyIds:[],planetIds:[]})))
   const navigate=vi.fn(),back=vi.fn()
   const p={planet,onReturn:vi.fn(),workspacePath:'C:\\personal',restoreNavigation:frame,onNavigate:navigate,onBackNavigation:back,hasNavigationBack:true}
   const widget=render(<V2RFlightScene {...p}/>)
@@ -165,4 +165,39 @@ test('filtered learning stages retain persisted 3 and 5 ordinals; skipped predec
   expect(learningGeometryRows([third,{...fifth,missing:true}])).toEqual([
     {id:'real-k3',number:3},{id:'__missing_step_5',number:5}
   ])
+})
+
+
+test('C2 actual focused flight reader uses scoped library original and explicit stable reference, retaining selection and authority without a native GPU',async()=>{
+ const planet={id:'planet-c2',kind:'天体' as const,celestial:'行星' as const,name:'原星球',parent:'g',x:20,y:20,color:'#88ccff'}
+ const pose=createFlightState(planet.id,{normal:[0,1,0],altitude:68}),row={id:'plot:main',knowledgeId:'main',noteId:'note-a',sourceNoteId:'note-a',noteIds:['note-a','note-c'],planetId:planet.id,regionId:'r',cityId:'c',districtId:'d',x:0,z:-80,name:'实际地块',recipe:{version:1 as const,artRevision:2 as const,seed:1,archetype:'arcade' as const,style:'jade' as const},status:'pending' as const,stage:0 as const,sourceMissing:false}
+ const frame:FlightNavigationFrame={planetId:planet.id,pose,selectedPlotId:row.id,selectionSource:'ray',localHistory:[],regionFilter:'',cityFilter:'',districtFilter:'',query:'',page:0,paused:false,layers:{relations:true,jump:false,learning:false},activeView:'reader'}
+ const navigation:NavigationSnapshot={workspaceId:'workspace-stable',revision:'v1',planets:[planet],plots:[row],links:[],references:[{noteId:'note-a',name:'原始资料',source:'可信来源-A',missing:false,ownerKnowledgeId:'main',plotIds:[row.id]},{noteId:'note-c',name:'原始资料',source:'可信来源-C',missing:false,ownerKnowledgeId:null,plotIds:[row.id]}],routes:[]}
+ const originals={'note-a':'# 真实原文\n原始公式 $x^2$，[关联原文](note:note-b)','note-b':'# 关联原文\n只读引用','note-c':'# 原始资料\n来自另一个可信来源 C'}
+ const seen:{id:string;plotId:string|null}[]=[]
+ vi.stubGlobal('fetch',vi.fn(async(address:string)=>{const url=new URL(address,'http://localhost'),id=url.pathname.split('/').at(-1)! as keyof typeof originals
+   expect(url.searchParams.get('path')).toBe('fixture-scope');seen.push({id,plotId:url.searchParams.get('plotId')})
+   if(!originals[id])return new Response(null,{status:404})
+   return Response.json({resolvedId:id,note:{id,body:originals[id],source:id==='note-a'?'可信来源-A':id==='note-c'?'可信来源-C':'本地原始资料',expected_version:'v1'},references:id==='note-a'||id==='note-c'?[{plotId:row.id,knowledgeId:row.knowledgeId,planetId:planet.id,name:row.name,primary:id==='note-a'}]:[],attachments:id==='note-a'?[{id:'file-original',source:'figure.png',size:32,digest:'file-digest',mediaType:'image/png'}]:[],versions:[],strict:true,agentReadable:false,shareEligible:false,galaxyIds:[],planetIds:[planet.id]})
+ }))
+ const widget=render(<V2RFlightScene planet={planet} workspacePath="fixture-scope" token="test" plots={[row]} plotRevision="v1" navigation={navigation} restoreNavigation={frame} onReturn={()=>{}}/>)
+ const aButton=widget.container.querySelector<HTMLButtonElement>('[data-reference-note-id="note-a"]')!,cButton=widget.container.querySelector<HTMLButtonElement>('[data-reference-note-id="note-c"]')!
+ expect(aButton.querySelector('[data-reference-source]')?.textContent).toContain('可信来源-A');expect(cButton.querySelector('[data-reference-source]')?.textContent).toContain('可信来源-C')
+ expect(aButton.getAttribute('aria-label')).not.toBe(cButton.getAttribute('aria-label'))
+ expect(aButton.querySelector('[data-reference-owner]')?.getAttribute('data-reference-owner')).toContain(row.name)
+ expect(cButton.querySelector('[data-reference-owner]')?.getAttribute('data-reference-owner')).toBe('暂无主归属')
+ const reader=widget.container.querySelector<HTMLElement>('[data-v2r-flight-reader]')!
+ await within(reader).findByRole('button',{name:'查看原文'})
+ expect(reader.getAttribute('data-note-id')).toBe('note-a');expect(reader.getAttribute('data-reader-plot-context')).toBe(row.id)
+ expect(reader.querySelector('[data-library-state=ready] [data-strict=true]')).toBeTruthy()
+ fireEvent.click(within(reader).getByRole('button',{name:'查看原文'}));expect(reader.querySelector('[data-note-markdown-original]')?.textContent).toBe(originals['note-a'])
+ fireEvent.click(within(reader).getByRole('button',{name:'返回阅读'}));const link=reader.querySelector<HTMLElement>('[data-reader-reference="note-b"]')!;fireEvent.click(link)
+ await waitFor(()=>expect(reader.getAttribute('data-note-id')).toBe('note-b'));expect(reader.getAttribute('data-reader-plot-context')).toBeNull()
+ fireEvent.click(within(reader).getByRole('button',{name:'返回上一笔记'}));await waitFor(()=>expect(reader.getAttribute('data-note-id')).toBe('note-a'))
+ expect(seen).toContainEqual({id:'note-a',plotId:row.id});expect(seen).toContainEqual({id:'note-b',plotId:null})
+ expect(widget.container.querySelector('[data-v2r-flight-scene]')?.getAttribute('data-selected-plot-id')).toBe(row.id)
+ fireEvent.click(cButton);await waitFor(()=>expect(reader.getAttribute('data-note-id')).toBe('note-c'));expect(seen).toContainEqual({id:'note-c',plotId:row.id});expect(reader.textContent).toContain('来自另一个可信来源 C')
+ fireEvent.click(within(reader).getByRole('button',{name:'返回建筑详情'}));expect(widget.container.querySelector('[data-v2r-flight-reader]')).toBeNull()
+ expect(widget.container.querySelector('[data-v2r-flight-scene]')?.getAttribute('data-selected-plot-id')).toBe(row.id)
+ vi.unstubAllGlobals()
 })

@@ -1,7 +1,7 @@
 import type {KnowledgePlot,SurfaceLink,SurfacePreview,SurfaceView} from './V2RSurfaceClient'
 import type {SceneBody} from './V2RSceneModel'
 export type NavPlanet=Pick<SceneBody,'id'|'name'|'parent'|'kind'|'celestial'>
-export type NavReference={noteId:string;name:string;missing:boolean;ownerKnowledgeId:string|null;plotIds:string[]}
+export type NavReference={noteId:string;name:string;source?:string;missing:boolean;ownerKnowledgeId:string|null;plotIds:string[]}
 export type NavStep={number:number;nodeId:string;knowledgeId:string|null;plotId:string|null;planetId:string|null;name:string;done:boolean;skipped:string;missing:boolean}
 export type NavRoute={id:string;scope:string;deadline:string;scheduled:boolean;steps:NavStep[]}
 export type NavigationSnapshot={workspaceId:string;revision:string|number;planets:NavPlanet[];plots:KnowledgePlot[];links:SurfaceLink[];references:NavReference[];routes:NavRoute[]}

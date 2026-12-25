@@ -63,7 +63,7 @@ export function Resources({node,token,context,workspacePath}:{node:string,token:
   useEffect(()=>{ void load() },[node])
   return <fieldset disabled={busy}>
     <legend>私人资料 · 仅保存在本地</legend>
-    <label>资料文件<input type="file" accept=".md,.markdown,.txt,.pdf,.html,.htm" onChange={e=>{
+    <label>资料文件<input type="file" accept=".md,.markdown,.txt,.pdf,.html,.htm,.png,.jpg,.jpeg,.gif,.webp" onChange={e=>{
       const next = e.target.files?.[0]
       e.target.value=''
       if(next) void (/\.html?$/i.test(next.name) ? webpage(next) : load(next))

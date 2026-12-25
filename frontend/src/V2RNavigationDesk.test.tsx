@@ -45,3 +45,13 @@ test('reference-only removal uses preview/confirm; owning original cannot be det
  await vi.waitFor(()=>expect(calls.some(c=>c.url.endsWith('/reference'))).toBe(true))
  expect(calls.find(c=>c.url.endsWith('/reference'))?.body).toEqual({path:'C:/p',planetId:b.planetId,plotId:b.id,noteId:'shared',action:'detach',previewToken:'receipt'})
 })
+
+test('same-name canonical originals and attach choices disclose actual distinct sources without changing stable IDs',async()=>{
+ const refs=[{noteId:'shared',name:'Original',source:'资料甲',ownerKnowledgeId:'a',plotIds:[a.id,b.id],missing:false},{noteId:'other',name:'Original',source:'资料乙',ownerKnowledgeId:'c',plotIds:[a.id,c.id],missing:false}]
+ vi.stubGlobal('fetch',vi.fn(async()=>Response.json({...snapshot,references:refs})))
+ const read=vi.fn();render(<NavigationDesk path="C:/p" token="t" workspaceId="w" active notes={[{id:'new1',title:'同名待整理',source:'上传甲'},{id:'new2',title:'同名待整理',source:'上传乙'}]} onRead={read} onLocate={()=>{}}/>)
+ fireEvent.click(await screen.findByRole('button',{name:'a'}));const first=screen.getByRole('button',{name:/打开原始笔记 · Original · 来源：资料甲/}),second=screen.getByRole('button',{name:/打开原始笔记 · Original · 来源：资料乙/})
+ expect(first.closest('li')?.querySelector('[data-reference-source]')?.textContent).toContain('主归属：planet a / a');expect(second.closest('li')?.querySelector('[data-reference-source]')?.textContent).toContain('主归属：planet c / c')
+ fireEvent.click(first);fireEvent.click(second);expect(read.mock.calls).toEqual([['shared',a.id],['other',a.id]])
+ expect(screen.getByRole('option',{name:/同名待整理 · 来源：上传甲/}).getAttribute('value')).toBe('new1');expect(screen.getByRole('option',{name:/同名待整理 · 来源：上传乙/}).getAttribute('value')).toBe('new2')
+})

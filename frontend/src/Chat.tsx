@@ -13,6 +13,7 @@ import { OnlineSettings, ScopedGuideSettings } from './OnlineSettings'
 import {guideSettings,addSuggestion,type GuideSettings} from './GuideClient'
 import {useGuideDraft} from './V2RGuideDraft'
 import {V2RSkillEditor} from './V2RSkillEditor'
+import {GuideAccess,type GuideScope,type GuideMaterialGrant} from './V2RGuideAccess'
 type ReplyOrigin={replyId:string;receipt:string}
 type GuideMessage={question:string;answer:string;rawReply?:string;origin?:ReplyOrigin}
 
@@ -45,6 +46,7 @@ function Conversation({settingsRequest=0,token,path,commit,bodies=[],locate,onLo
   const [profile,setProfile]=useState<GuideSettings>()
   const [profileError,setProfileError]=useState(''),[profileRetry,retryProfile]=useState(0)
   const [paid,setPaid]=useState(false)
+  const [accessScope,setAccessScope]=useState<GuideScope>(),[materialGrant,setMaterialGrant]=useState<GuideMaterialGrant>(),[accessRevision,refreshAccess]=useState(0)
   const [activeSkill,setActiveSkill]=useState<{id:string,version:number,selector:string}>()
   const [notePreview,previewNote]=useState<number>()
   const [candidateTopic,setCandidateTopic]=useState('')
@@ -74,12 +76,14 @@ function Conversation({settingsRequest=0,token,path,commit,bodies=[],locate,onLo
   function applyProfile(value:GuideSettings){setProfile(value);choose(value.mode);address(value.endpoint);select(value.model);setReady(value.configured);setPaid(false);allow(false)}
   useEffect(()=>{if(!scoped||!path)return;const controller=new AbortController();setProfileError('');guideSettings(path,controller.signal).then(value=>{if(!controller.signal.aborted)applyProfile(value)}).catch(e=>{if(!controller.signal.aborted)setProfileError(e instanceof Error?e.message:'读取配置失败')});return()=>controller.abort()},[path,scoped,profileRetry])
   const service = mode === "local" ? endpoint : "online"
+  useEffect(()=>{if(scoped){if(accessScope)show('服务配置已变更，旧资料任务与授权已失效；草稿保留。');setAccessScope(undefined);setMaterialGrant(undefined)}},[scoped,profile?.revision,mode,model,endpoint,profile?.address])
+  useEffect(()=>{if(scoped)setMaterialGrant(undefined)},[scoped,prompt,accessScope?.id])
   const personal = usePersonalization(scoped?workspaceIdentity??path:path,service,model,prompt,scoped)
   useEffect(() => {
     allow(false)
     pick("")
     const controller=new AbortController();list([])
-    if(mode==='local'||mode==='online')fetch(scoped?'/api/v2/guide/materials'+scope:'/api/materials'+scope,{signal:controller.signal}).then(r=>r.ok?r.json():[]).then(value=>{if(!controller.signal.aborted)list(value)}).catch(()=>{if(!controller.signal.aborted)list([])})
+    if(!scoped&&(mode==='local'||mode==='online'))fetch('/api/materials'+scope,{signal:controller.signal}).then(r=>r.ok?r.json():[]).then(value=>{if(!controller.signal.aborted)list(value)}).catch(()=>{if(!controller.signal.aborted)list([])})
     return()=>controller.abort()
   }, [mode,ready,path,profile?.revision])
   useEffect(()=>{allow(false);setPaid(false)},[model,prompt,service])
@@ -135,7 +139,9 @@ function Conversation({settingsRequest=0,token,path,commit,bodies=[],locate,onLo
       clarify({kind:'galaxy',message:prompt})
       return answer('你希望从哪个具体概念或项目开始？')
     }
-    if(explicitSkill&&(personal.context.memories.length||allowed&&item))return show('C1 Skill 仅只读探测范围，不携带已选记忆或授权资料；请取消勾选后重试。')
+    if(scoped&&accessScope&&personal.context.memories.length)return show('资料任务只使用明确批准的原始片段，不能继承其他记忆。请取消本次记忆勾选。')
+    if(explicitSkill&&(personal.context.memories.length||allowed&&item||materialGrant))return show('Skill 不自动获准使用记忆或资料；请取消勾选后重试。')
+    if(scoped&&materialGrant&&(materialGrant.scopeId!==accessScope?.id||materialGrant.purpose!==prompt||!ordinary||intent!=='chat'))return show('资料授权仅限已预览的本次原消息与任务。请撤销或重新预览后重试。')
     if(scoped&&intent!=='lookup'&&mode==='skip')return show('当前仅离线；草稿仍保留。可配置服务或使用本地检索。')
     if(scoped&&intent!=='lookup'&&mode==='online'&&!paid)return show('请授权本次可能付费的在线调用。')
     if (intent!=='lookup' && mode==='online' && !ready) return show(t('请先保存 API 配置'))
@@ -157,7 +163,7 @@ function Conversation({settingsRequest=0,token,path,commit,bodies=[],locate,onLo
         const result = await fetch('/api/v2/retrieve',{
           method:'POST', signal:controller.signal,
           headers:{'Content-Type':'application/json','X-Workspace':encodeURIComponent(path),'X-Session':token},
-          body:JSON.stringify({path,query:prompt})
+          body:JSON.stringify({path,query:prompt,...(scoped&&accessScope?{scopeId:accessScope.id}:{})})
         })
         if (!result.ok) return show('本地检索不可用，请重试')
         const data = await result.json()
@@ -171,18 +177,19 @@ function Conversation({settingsRequest=0,token,path,commit,bodies=[],locate,onLo
             '从用户消息提取长期目标，仅返回 JSON。types 为考试、实践、知识、能力、探索的多选数组，scope 范围，deadline 期限 YYYY-MM-DD，budget 时间预算，outcome 可验证成果。未知字段省略，禁止推测。消息：' + prompt : structure ?
             '为知识补齐从最上层到输入概念的归属路径及直属下游，名称唯一，合计最多16项。仅输出 JSON，示例 {"path":["人工智能","机器学习","深度学习","注意力机制"],"children":["Query","Key","Value"]}。输入：'+input : galaxy ?
             '与用户规划一个星系。discussion 讨论定义、相关性、范围、发展路径和连接。分支按重要性排序，1至8个，每个名称不超过80字。只输出 JSON {"name":"名称","discussion":"讨论","branches":["重点分支"]}。用户需求：' + input :
-            explicitSkill?prompt:mode==='local' && topic && /它|这个|那个|刚才|上面|继续说/.test(prompt)
+            explicitSkill||materialGrant?prompt:mode==='local' && topic && /它|这个|那个|刚才|上面|继续说/.test(prompt)
               ? JSON.stringify({previousQuestion:topic,message:prompt}) : prompt
-      const grant=!test&&allowed&&item?{purpose:outgoing,grant:{id,version:item.version,region:item.region,service,model:resolved,purpose:outgoing}}:{}
+      const grant=!scoped&&!test&&allowed&&item?{purpose:outgoing,grant:{id,version:item.version,region:item.region,service,model:resolved,purpose:outgoing}}:{}
       const selectedSkill=explicitSkill
+      if(scoped&&materialGrant&&materialGrant.purpose!==outgoing)return show('实际发送内容与本次授权预览不同，请撤销资料授权后重试。')
       const response = await fetch(scoped?'/api/v2/guide/chat':'/api/chat'+scope, {
         method:'POST',signal:controller.signal,headers:{'Content-Type':'application/json','X-Session':token},
-        body:JSON.stringify(scoped?{path,prompt:outgoing,...personal.context,...(grant.grant?{grant:grant.grant}:{}),...(mode==='online'&&paid?{allowPaid:true}:{}),
+        body:JSON.stringify(scoped?{path,prompt:outgoing,...personal.context,...(accessScope?{scopeId:accessScope.id}:{}),...(materialGrant?{materialGrant:materialGrant.grantToken}:{}),...(mode==='online'&&paid?{allowPaid:true}:{}),
           ...(selectedSkill?{skillId:selectedSkill.id,skillVersion:selectedSkill.version}:{})}:
           {mode,endpoint,model:resolved,prompt:outgoing,...(!test&&personal.context),...grant})
       })
       if (controller.signal.aborted) return
-      if (response.status === 429) return show("预算不足或费用未知，已停止调用")
+      if (response.status === 429) {const data=scoped?await response.json().catch(()=>null):null;return show(typeof data?.detail==='string'?data.detail:"预算不足或费用未知，已停止调用")}
       if ([408,504].includes(response.status)) return show(t('连接超时，请重试'))
       if(!response.ok){if(scoped){const data=await response.json().catch(()=>null);return show(typeof data?.detail==='string'?data.detail:typeof data?.detail?.message==='string'?data.detail.message:'请求失败，请检查配置后重试。')}throw Error()}
       const {reply,toolReceipt,followup,skill:returnedSkill,replyOrigin}=await response.json()
@@ -243,6 +250,7 @@ function Conversation({settingsRequest=0,token,path,commit,bodies=[],locate,onLo
       window.clearTimeout(timer)
       if (controller.signal.aborted) show(controller.signal.reason==='cancel'?'已取消发送':t('连接超时，请重试'))
       request.current = null
+      if(scoped){setMaterialGrant(undefined);refreshAccess(r=>r+1)}
       personal.reset()
       allow(false)
       setPaid(false)
@@ -374,7 +382,7 @@ function Conversation({settingsRequest=0,token,path,commit,bodies=[],locate,onLo
         <summary>{t('上下文')} · {item ? item.source || item.id : t('当前消息与偏好')}</summary>
         <small>{t('本地指代追问会附上前一问题，修订会附上当前方案与要求。勾选的记忆与授权资料随本次消息发送。')}</small>
         {personal.panel}
-      {!!items.length && <label>{t('附加资料')}<select value={id} onChange={e => {pick(e.target.value); allow(false)}}>
+      {!scoped&&!!items.length && <label>{t('附加资料')}<select value={id} onChange={e => {pick(e.target.value); allow(false)}}>
         <option value="">{t('不附加')}</option>
         {items.map(i => <option key={i.id} value={i.id}>{i.region} · {i.source || i.id}</option>)}
       </select></label>}
@@ -388,8 +396,9 @@ function Conversation({settingsRequest=0,token,path,commit,bodies=[],locate,onLo
         <summary>{t('更多工具')}</summary>
       {path && !plan && !tree && !candidate && <button disabled={(scoped&&mode==='online'&&!paid)||(scoped&&!!activeSkill)||!model.trim() || !prompt.trim() || prompt.trim().length > 80 || (!!item && !allowed)}
         onClick={() => send(false,false,false,false,true)}>{t('发现类比')}</button>}
-      {path && (!scoped||mode==='local')&&<Maintenance {...{path,token,mode,endpoint,model:scoped?model:personal.resolve("维护")}}/>}
+      {path && (!scoped||mode==='local'&&!accessScope)&&<Maintenance {...{path,token,mode,endpoint,model:scoped?model:personal.resolve("维护")}}/>}
       {scoped&&mode==='online'&&<p>后台维护暂不使用旧版全局在线配置；本次请使用明确授权的对话/只读候选。</p>}
+      {scoped&&mode==='local'&&accessScope&&<p>当前资料任务须遵守独立预算，旧后台维护不继承其权限；取消任务后可使用独立维护入口。</p>}
       {path && !plan && !tree && !goal && <button disabled={(scoped&&mode==='online'&&!paid)||(scoped&&!!activeSkill)||!model.trim() || !prompt.trim() || (!!item && !allowed)}
         onClick={() => send(false,false,false,true)}>{t('讨论长期目标')}</button>}
       {path && !plan && !tree && !goal && <button disabled={(scoped&&mode==='online'&&!paid)||(scoped&&!!activeSkill)||!model.trim() || !prompt.trim() || (!!item && !allowed)}
@@ -408,7 +417,7 @@ function Conversation({settingsRequest=0,token,path,commit,bodies=[],locate,onLo
           <textarea value={drafts[route.id+key]??""}
             onChange={e=>edit({...drafts,[route.id+key]:e.target.value})}/>
         </label>)}
-        <button disabled={!drafts[route.id+"mechanism"]?.trim() || !drafts[route.id+"boundary"]?.trim()} onClick={async ()=>{
+        <button disabled={!!accessScope||!drafts[route.id+"mechanism"]?.trim() || !drafts[route.id+"boundary"]?.trim()} onClick={async ()=>{
           wait(true)
           failed("")
           try {
@@ -421,6 +430,7 @@ function Conversation({settingsRequest=0,token,path,commit,bodies=[],locate,onLo
           } catch {failed(route.id)}
           finally {wait(false)}
         }}>核验航线</button>
+        {accessScope&&<p>当前资料任务期间不调用未纳入预算的旧航线核验服务。</p>}
         {failure===route.id && <p role="alert">请检查本地模型配置后重试</p>}
       </fieldset>}
     </section>)}
@@ -430,9 +440,10 @@ function Conversation({settingsRequest=0,token,path,commit,bodies=[],locate,onLo
       </details>
     {path && <Goals bodies={bodies} locate={locate} token={token} path={path} onLocateKnowledge={onLocateKnowledge} draft={goal} interview={interview}/>}
     </>}
+    {scoped&&path&&<GuideAccess path={path} token={token} bodies={bodies} profile={profile} purpose={prompt} usage={usage} scope={accessScope} grant={materialGrant} onScope={setAccessScope} onGrant={setMaterialGrant} refreshRevision={accessRevision} enabled={configured}/>}
     {scoped&&path&&<details className="cg-skill-panel"><summary>Skill 工作流</summary><V2RSkillEditor path={path} token={token} onInvoke={invokeSkill}/></details>}
     {scoped&&activeSkill&&<p data-testid="v2r-loaded-skill">已选择 Skill · {activeSkill.selector} · 版本 {activeSkill.version} {profile?.nativeTools!=='supported'?'（需要通过原生工具调用测试）':''}<button onClick={()=>setActiveSkill(undefined)}>取消 Skill</button></p>}
-    {scoped&&activeSkill&&<small>当前 Skill 只读预览；不携带记忆或授权资料，不创建或修改任何知识。</small>}
+    {scoped&&activeSkill&&<small>当前 Skill 只读预览；Skill 本身不授予资料权限，不创建或修改任何知识。</small>}
     {scoped&&<div className="cg-draft-status"><small role="status">{durable.status}</small>{/失败|冲突|另一处/.test(durable.status)&&<button onClick={durable.retry}>重试保存草稿</button>}</div>}
     {scoped&&mode==='online'&&<label className="cg-inline-check"><input type="checkbox" checked={paid} onChange={e=>setPaid(e.target.checked)}/>授权本次在线调用（可能产生费用）</label>}
     <div className="guide-compose">

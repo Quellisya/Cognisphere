@@ -59,6 +59,10 @@ def verify(root,attachments):
         check(attachments==checked_inventory(db))
         if "note_operations" in tables:
             check(all(uid in nodes for uid, in db.execute("SELECT DISTINCT node_id FROM note_operations")))
+        if "note_versions" in tables:
+            for node,expected,raw in db.execute("SELECT node_id,version,raw FROM note_versions"):
+                parsed=notes.parse_note(raw)
+                check(node in nodes and digest(raw)==expected and parsed and parsed["id"]==node)
         if "resources" in tables:
             for node, expected, body in db.execute("SELECT node,digest,body FROM resources"):
                 check(node in nodes and expected==digest(body.encode()))

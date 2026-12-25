@@ -23,6 +23,7 @@ function workspaceApi(
     const url = new URL(input, 'http://127.0.0.1:8787')
     if (url.searchParams.get('path') !== workspace.path || init?.method) throw Error('unscoped or mutable request')
     if (url.pathname === '/api/v1/notes') return Response.json(notes)
+    if(url.pathname.startsWith('/api/v2/library/note/')){const id=decodeURIComponent(url.pathname.split('/').at(-1)??'');const found=notes.find(note=>note.id===id);return found?Response.json({note:{...found,expected_version:'v1'},resolvedId:id,references:[],attachments:[],versions:[],strict:false,agentReadable:true,shareEligible:false,galaxyIds:[],planetIds:[]}):new Response(null,{status:404})}
     if (url.pathname === '/api/v1/structure') return Response.json(structure)
     if (url.pathname === '/api/v2/surface/navigation') return Response.json({workspaceId:'private-test',revision:1,planets:[],plots:[],references:[],links:[],routes:[]})
     if (url.pathname === '/api/v1/planner') return Response.json({tasks:[]})
@@ -121,7 +122,8 @@ test('alias and duplicate projections open the same original, in-place reading n
   fireEvent.click(match)
   const article = screen.getByRole('article',{name:'Cache'})
   expect(article.getAttribute('data-entity-id')).toBe('n')
-  expect(article.querySelector('pre')?.textContent).toBe(records[0].body)
+  fireEvent.click(await within(article).findByRole('button',{name:'查看原文'}))
+  expect(article.querySelector('[data-note-markdown-original]')?.textContent).toBe(records[0].body)
   expect(article.querySelector('script')).toBeNull()
   expect(container.querySelector('canvas')).toBeNull()
   expect(p.onOpenUniverse).not.toHaveBeenCalled()
@@ -246,6 +248,7 @@ test('structured AI notes stay separate and retain provenance through an actual 
     const url=new URL(input,'http://localhost')
     expect(url.searchParams.get('path')).toBe(workspace.path)
     if(url.pathname==='/api/v1/notes')return Response.json(records)
+    if(url.pathname.startsWith('/api/v2/library/note/')){const id=decodeURIComponent(url.pathname.split('/').at(-1)??'');const found=records.find(note=>note.id===id);return found?Response.json({note:{...found,expected_version:'v1'},resolvedId:id,references:[],attachments:[],versions:[],strict:true,agentReadable:false,shareEligible:false,galaxyIds:[],planetIds:[]}):new Response(null,{status:404})}
     if(url.pathname==='/api/v2/surface/navigation')return Response.json({workspaceId:'private-test',revision:owned?2:1,planets:[],plots:owned?[plot('owned-plot','knowledge','p','pending',{noteId:'ai-id',sourceNoteId:'ai-id',noteIds:['ai-id'],name:'Cache Lab'})]:[],references:[],links:[],routes:[]})
     return base(input,init)
   }))
@@ -258,10 +261,11 @@ test('structured AI notes stay separate and retain provenance through an actual 
   expect(container.querySelector('[data-note-group=personal] [data-note-id="ai-id"]')).toBeNull()
   click('Explanation')
   const reader=container.querySelector('[data-v2r-reader]')!
-  expect(reader.getAttribute('data-note-kind')).toBe('ai')
+  await waitFor(()=>expect(reader.getAttribute('data-note-kind')).toBe('ai'))
   expect(reader.querySelector('[data-ai-note-provenance]')?.getAttribute('data-ai-reply-id')).toBe('r-stable')
   expect(reader.querySelector('[data-ai-note-provenance]')?.textContent).toContain('Cache Lab')
-  expect(reader.querySelector('pre')?.textContent).toBe('# Explanation')
+  fireEvent.click(within(reader as HTMLElement).getByRole('button',{name:'查看原文'}))
+  expect(reader.querySelector('[data-note-markdown-original]')?.textContent).toBe('# Explanation')
   owned=true
   rerender(<V2RWorkbench {...p} notesRevision={1}/> )
   await waitFor(()=>expect(reader.getAttribute('data-note-mount')).toBe('owned'))
@@ -272,4 +276,30 @@ test('structured AI notes stay separate and retain provenance through an actual 
   fireEvent.click(screen.getByRole('tab',{name:'认知核心'}))
   expect(container.querySelector('[data-note-group=ai] [data-note-id="ai-id"]')).toBeNull()
   expect(screen.getByText('暂无未挂载 AI 笔记')).toBeTruthy()
+})
+
+
+test('C2 exact deep Unicode body hit opens the same versioned original at the authoritative offset',async()=>{
+ const needle='DEEP_MARK_实际命中',prefix='# 深层笔记\n'+('😀前置内容'.repeat(2500))+'\n',body=prefix+needle+'\n后续原文',offset=Array.from(prefix).length,length=Array.from(needle).length,start=offset-80
+ const record={id:'deep-note',body,source:'真实来源',expected_version:'deep-v1'}
+ const hit={noteId:record.id,title:'深层笔记',source:record.source,kind:'personal',version:record.expected_version,excerpt:Array.from(body).slice(start,start+400).join(''),matchOffset:offset,excerptOffset:start,matchLength:length,matchField:'body',strict:true,agentReadable:false,shareEligible:false,galaxyIds:[],planetIds:[],plotIds:[]}
+ const base=workspaceApi([record])
+ vi.stubGlobal('fetch',vi.fn(async(input:string|URL,init?:RequestInit)=>{
+  const url=new URL(input,'http://localhost')
+  if(url.pathname==='/api/v2/library/search'){expect(JSON.parse(String(init?.body))).toMatchObject({path:workspace.path,query:needle});return Response.json({results:[hit],omitted:0})}
+  if(url.pathname==='/api/v2/library/note/'+record.id)return Response.json({note:record,resolvedId:record.id,references:[],attachments:[],versions:[],strict:true,agentReadable:false,shareEligible:false,galaxyIds:[],planetIds:[]})
+  return base(input,init)
+ }))
+ const {container}=render(<V2RWorkbench {...props()}/>)
+ await screen.findByRole('button',{name:'深层笔记'})
+ fireEvent.change(screen.getByRole('searchbox'),{target:{value:needle}})
+ await waitFor(()=>expect(container.querySelector('[data-library-match-offset]')?.getAttribute('data-library-match-offset')).toBe(String(offset)))
+ expect(offset).toBeGreaterThan(10000)
+ expect(container.querySelector('[data-library-match-fragment]')?.textContent).toBe(needle)
+ click('深层笔记')
+ const reader=await screen.findByRole('article',{name:'深层笔记'})
+ await waitFor(()=>expect(reader.querySelector('[data-note-match-offset]')?.textContent).toBe(needle))
+ expect(reader.getAttribute('data-entity-id')).toBe(record.id)
+ expect(reader.querySelector('[data-note-match-offset]')?.getAttribute('data-note-match-offset')).toBe(String(offset))
+ expect(reader.querySelector('[data-note-markdown-original]')?.textContent).toBe(body)
 })

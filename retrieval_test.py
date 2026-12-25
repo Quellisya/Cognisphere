@@ -60,24 +60,27 @@ def check(c, path):
     with HTTPServer(("127.0.0.1", 0), Model) as service:
         Thread(target=service.serve_forever, daemon=True).start()
         endpoint = f"http://127.0.0.1:{service.server_port}"
-        items = {m["id"]: m for m in c.get("/api/materials").json()}
-
-        def send(uid, **changes):
-            grant = dict(items[uid], model="fixture", purpose="explain", service=endpoint)
-            data = dict(mode="local", model="fixture", prompt="explain", endpoint=endpoint, grant=grant)
-            return c.post("/api/chat", json={**data, **changes})
-
-        assert send(secret).status_code == 403
-        assert send(b, model="other").status_code == 403
-        assert send(b, prompt="other").status_code == 403
-        assert send(b, endpoint=endpoint+"/new").status_code == 403
-        os.environ["COGNISPHERE_AI_URL"] = "https://changed.invalid/v1"
-        assert send(b).status_code == 403
-        os.environ["COGNISPHERE_AI_URL"] = "https://initial.invalid/v1"
-        assert send(b).is_success
-        with (folder / f"{b}.md").open("a") as note:
-            note.write("edited")
-        assert send(b).status_code == 403
+        # C2 replaces legacy unsigned material grants with explicit task and
+        # one-shot server authorization; legacy grant route must now reject.
+        base="/api/v2/guide";params={"path":path}
+        def post(route,data):return c.post(base+route,json={**params,**data})
+        assert c.put(base+"/settings",json={**params,"mode":"local","model":"fixture","endpoint":endpoint}).is_success
+        def scope(uid):
+            r=post("/scopes",dict(label="isolated",galaxyIds=[],noteIds=[uid],maxCalls=3));assert r.is_success,r.text;return r.json()
+        def auth(s,uid,purpose="explain"):
+            item=next(m for m in c.get(base+"/materials",params={**params,"scopeId":s["id"]}).json() if m["id"]==uid)
+            request=dict(scopeId=s["id"],materialId=uid,version=item["version"],purpose=purpose)
+            pre=post("/grant-preview",request)
+            if not pre.is_success:return pre
+            return post("/grant-confirm",{**request,"previewToken":pre.json()["previewToken"]})
+        denied=scope(secret);assert auth(denied,secret).status_code==403
+        s=scope(b);approved=auth(s,b);assert approved.is_success,approved.text;token=approved.json()["grantToken"]
+        assert post("/chat",dict(prompt="other",scopeId=s["id"],materialGrant=token)).status_code==403
+        assert c.post("/api/chat",json=dict(mode="local",model="fixture",prompt="explain",endpoint=endpoint,grant=dict(id=b,version="old",region=".",service=endpoint,model="fixture",purpose="explain"))).status_code==403
+        assert post("/chat",dict(prompt="explain",scopeId=s["id"],materialGrant=token)).is_success
+        token2=auth(s,b).json()["grantToken"]
+        with (folder / f"{b}.md").open("a") as note:note.write("edited")
+        assert post("/chat",dict(prompt="explain",scopeId=s["id"],materialGrant=token2)).status_code==403
         assert len(requests) == 1
         payload = json.dumps(requests, ensure_ascii=False)
         assert "向量" in payload and "PRIVATE_ONLY" not in payload and "矩阵积" not in payload

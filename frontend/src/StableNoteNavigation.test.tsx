@@ -14,6 +14,7 @@ function mockNotes(){
     const path=url.searchParams.get('path')
     if(url.pathname==='/api/v1/notes')return path===session.workspace?.path?Response.json([source,target]):new Response(null,{status:409})
     if(url.pathname==='/api/v1/structure')return Response.json({aliases:{},links:[],revision:1,history:[]})
+    if(url.pathname.startsWith('/api/v2/library/note/')){const id=decodeURIComponent(url.pathname.split('/').at(-1)??'');const note=[source,target].find(item=>item.id===id);return note&&path===session.workspace?.path?Response.json({note,resolvedId:id,references:[],attachments:[],versions:[],strict:false,agentReadable:true,shareEligible:false,galaxyIds:[],planetIds:[]}):new Response(null,{status:404})}
     if(url.pathname==='/api/v2/neighborhood'){
       const id=url.searchParams.get('entityId')
       const note=[source,target].find(item=>item.id===id)
@@ -25,13 +26,14 @@ function mockNotes(){
   }))
   return writes
 }
-afterEach(()=>{cleanup();vi.unstubAllGlobals();window.history.replaceState(null,'','/')})
+afterEach(()=>{cleanup();sessionStorage.clear();vi.unstubAllGlobals();window.history.replaceState(null,'','/')})
 
 test('cold stable link opens exact renamed note and no fabricated back path or GPU',async()=>{
   const writes=mockNotes()
   window.history.replaceState(null,'','/?workspace=workspace-uuid&note=target-note')
   const {container}=render(<App session={session}/>)
   const article=await screen.findByRole('article',{name:'Renamed target'})
+  await within(article).findByText('Exact target paragraph.')
   expect(article.textContent).toContain('Exact target paragraph.')
   expect(within(article).getByRole('link',{name:'稳定笔记链接'}).getAttribute('href')).toBe('/?workspace=workspace-uuid&note=target-note')
   expect(screen.queryByRole('button',{name:'返回笔记列表'})).toBeNull()
@@ -64,8 +66,9 @@ test('following an existing note from an unsaved draft preserves text and return
   field.setSelectionRange(3,8)
   fireEvent.click(within(dialog).getByRole('button',{name:'阅读链接 · Target'}))
   const reader=await screen.findByTestId('v2r-draft-reference')
-  const original=await within(reader).findByText(/Exact target paragraph\./)
-  expect(original.textContent).toBe(target.body)
+  await within(reader).findByText(/Exact target paragraph\./)
+  fireEvent.click(within(reader).getByRole('button',{name:'查看原文'}))
+  expect(reader.querySelector('[data-note-markdown-original]')?.textContent).toBe(target.body)
   fireEvent.click(within(reader).getByRole('button',{name:'返回草稿'}))
   const restored=within(dialog).getByLabelText('Markdown 原文') as HTMLTextAreaElement
   expect(restored.value).toBe(draft)
