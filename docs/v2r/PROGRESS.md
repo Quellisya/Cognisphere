@@ -18,7 +18,7 @@ G0 由创造者于 2026-12-24 22:44:50（UTC+8）明确批准通过，见 [签�
 |A2|通过|G0.09 集成六景、向导与隔离验收工具|统一离线三维入口；四尺寸 V01–12、67原图及连续53.648秒录像、补验三态及JR103；原生2560×1600雨夜18秒最低整秒142/133FPS，无>33.4ms，冷进/返仍74/125ms，独审通过。[入口](evidence/A2/README.md) · [报告](evidence/A2/report.md) · [复核](evidence/A2/review.md)。仅技术候选。|
 |G0|通过|G0.10 创造者亲验三维样板世界|22:44 创造者明确批准当前美术与 G0 通过；[签收](evidence/G0/owner.md) · [报告](evidence/G0/report.md) · [独立复核汇总](evidence/G0/review.md) · [机位](evidence/G0/shots.md)。#123 隔离实测、S07混合建筑保留，剩余卡顿与道路/材质后续迭代；S08轻量默认、直观成长统计与阶段演出纳入 B1/G1/E7/G4。|
 |B1|通过|创建个人宇宙并进入自定义星系|实际隔离个人工作区、稳定身份、手动星系/双行星/卫星与重开；S08 默认、阅读、复习零3D，显式 WebGL2 复用 A7，演示零写入；47 前端测试、真实 Chrome 与回环 API、独立复核通过。[实测](evidence/B1/report.md) · [独审](evidence/B1/review.md) · [浏览器证据](evidence/B1/browser-run/README.md)；Docker 与 B2–B4/G1 待验。|
-|B2|未开始|从轨道连续穿越大气自由飞行|等待 B1|
+|B2|通过|从轨道连续穿越大气自由飞行|真实个人行星两条独立手控航线，46km 连续穿越实体云到4m网格净空，异地地貌与手动升空、原镜头恢复；67 前端测试、真实 Chrome Intel WebGL2、独审通过。[实测](evidence/B2/report.md) · [独审](evidence/B2/review.md) · [航线](evidence/B2/browser-run/approach-a-continuous.webp)。B3/B4/G1 未验。|
 |B3|未开始|在自然扩张的聚落里定位知识建筑|等待 B2|
 |B4|未开始|沿光路跨域并逐层返回|等待 B3|
 |G1|未开始|创造者亲飞并验收返回路径|等待 B4|

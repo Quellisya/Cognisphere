@@ -178,6 +178,8 @@ export function App({session}:{session?:Session}) {
     if(!viewer && !panel) return
     const action=(e:KeyboardEvent)=>{
       if(e.key!=='Escape' || e.defaultPrevented || document.querySelector('dialog[open]') || viewer?.kind==='classic' || viewer?.kind==='compat')return
+      // An active flight owns its keyboard/pointer navigation and must return to its real orbit, not jump to the workbench.
+      if(viewer && document.querySelector('[data-flight-active="true"]'))return
       e.preventDefault()
       if(viewer) closeViewer()
       else closePanel()

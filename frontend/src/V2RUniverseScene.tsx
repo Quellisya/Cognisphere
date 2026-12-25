@@ -1,15 +1,25 @@
-import {useEffect,useMemo,useRef,useState} from 'react'
+import {Component,lazy,Suspense,useEffect,useMemo,useRef,useState,type ReactNode} from 'react'
 import * as T from 'three'
 import {GLTFLoader} from 'three/examples/jsm/loaders/GLTFLoader.js'
 import {OrbitControls} from 'three/examples/jsm/controls/OrbitControls.js'
 import {projectBodies,stableValue,type SceneBody,type VisibleBody} from './V2RSceneModel'
+import {isFlightPlanet,prepareFlightLaunch,returnOrbitPose,type OrbitPose,type FlightLaunch} from './V2RFlightEntry'
 import './v2r-universe-scene.css'
 
 // These are the approved A7 local assets, not the A10 scene containing sample entities.
 // Vite resolves the two literal URLs at build time; neither is fetched on the light desk.
 const starURL=new URL('../../docs/v2r/evidence/A7/celestial/management-star.glb',import.meta.url).href
 const planetURL=new URL('../../docs/v2r/evidence/A7/celestial/ml-planet.glb',import.meta.url).href
-type Pose={position:[number,number,number];target:[number,number,number]}
+const FlightScene=lazy(()=>import('./V2RFlightScene'))
+type Pose=OrbitPose
+class FlightBoundary extends Component<{children:ReactNode,back:()=>void},{failed:boolean}>{
+  state={failed:false}
+  static getDerivedStateFromError(){return {failed:true}}
+  render(){return this.state.failed?<div role="alert">
+    <p>无法载入星球飞行，轨道和学习数据仍保留。</p>
+    <button onClick={this.props.back}>返回轨道视角</button>
+  </div>:this.props.children}
+}
 type Visit={scope:string;page:number;selected:string;pose?:Pose}
 type Props={bodies:readonly SceneBody[];focusId?:string;onSelect?:(id:string)=>void;onClose:()=>void}
 const textFor={core:'认知核心',galaxy:'星系','management-star':'管理恒星',planet:'行星',moon:'卫星'}
@@ -78,6 +88,11 @@ export default function V2RUniverseScene({bodies,focusId,onSelect,onClose}:Props
   const page=Math.min(pages-1,requestedPage)
   const visible=useMemo(()=>[allVisible[0],...allVisible.slice(1+16*page,17+16*page)],[allVisible,page])
   const byId=useMemo(()=>new Map(bodies.map(b=>[b.id,b])),[bodies])
+  const [flight,launch]=useState<FlightLaunch>()
+  const launchButton=useRef<HTMLButtonElement>(null),returnButton=useRef<HTMLButtonElement>(null)
+  const restoreFlightFocus=useRef(false)
+  const paintedFrame=useRef<{scope:string,page:number}|undefined>(undefined)
+  const flightAllowed=isFlightPlanet(bodies,scopeId)
   const [rendererStatus,status]=useState('starting')
   const [assetState,assets]=useState('loading')
   const [selected,select]=useState('')
@@ -93,8 +108,30 @@ export default function V2RUniverseScene({bodies,focusId,onSelect,onClose}:Props
     setHistory(h=>[...h,{scope:scopeId,page,selected,pose:lastPose.current}]);restorePose.current=undefined;pageTo(0);setScope(n.ownerId);onSelect?.(n.ownerId)
   }
   activateRef.current=activate
+  function startFlight(){
+    const next=prepareFlightLaunch(bodies,scopeId,allVisible[0].xyz,lastPose.current,
+      rendererStatus==='webgl2'&&paintedFrame.current?.scope===scopeId&&paintedFrame.current?.page===page)
+    if(next)launch(next)
+  }
+  function returnFromFlight(){
+    if(!flight)return
+    restorePose.current=returnOrbitPose(flight)
+    lastPose.current=undefined;paintedFrame.current=undefined
+    status('starting');assets('loading')
+    restoreFlightFocus.current=true
+    launch(undefined)
+  }
+  useEffect(()=>{
+    if(flight||!restoreFlightFocus.current)return
+    if(rendererStatus==='webgl2'||rendererStatus==='unavailable'||rendererStatus==='lost'){
+      restoreFlightFocus.current=false
+      const previous=rendererStatus==='webgl2'?launchButton.current:returnButton.current
+      previous?.focus({preventScroll:true})
+    }
+  },[flight,rendererStatus])
   function goBack(){const last=history[history.length-1];if(!last)return;restorePose.current=last.pose;pageTo(last.page);setScope(last.scope);setHistory(h=>h.slice(0,-1));select(last.selected)}
   useEffect(()=>{
+    if(flight)return
     const el=canvas.current!,wrapper=host.current!
     let r:T.WebGLRenderer
     try{r=new T.WebGLRenderer({canvas:el,antialias:true,alpha:false,powerPreference:'low-power'})}
@@ -119,7 +156,10 @@ export default function V2RUniverseScene({bodies,focusId,onSelect,onClose}:Props
         frame=0;if(done)return
         lastPose.current={position:cam.position.toArray(),target:controls.target.toArray()}
         drawnIds.clear();drawnAssetIds.clear();r.render(scene,cam)
+        paintedFrame.current={scope:scopeId,page}
         el.dataset.renderedIds=JSON.stringify([...drawnIds]);el.dataset.drawnAssetIds=JSON.stringify([...drawnAssetIds])
+        el.dataset.cameraPosition=JSON.stringify(lastPose.current.position)
+        el.dataset.cameraTarget=JSON.stringify(lastPose.current.target)
         if(!initial){initial=true;status('webgl2')}
       })
     }
@@ -181,18 +221,30 @@ export default function V2RUniverseScene({bodies,focusId,onSelect,onClose}:Props
       // The browser can recycle this same canvas during scope navigation. Do not
       // forceContextLoss here, which would also erase the next live scene.
       delete el.dataset.renderedIds;delete el.dataset.drawnAssetIds
+      delete el.dataset.cameraPosition;delete el.dataset.cameraTarget
+      paintedFrame.current=undefined
       queueMicrotask(()=>{if(!el.isConnected)r.forceContextLoss()})
     }
-  },[visible,scopeId])
+  },[visible,scopeId,flight])
+  if(flight)return <section className="v2r-flight-entry" data-flight-active="true" data-flight-planet-id={flight.planet.id}>
+    <FlightBoundary back={returnFromFlight}>
+      <Suspense fallback={<div><p role="status">正在打开 {flight.planet.name} 的实时轨道…</p>
+        <button onClick={returnFromFlight}>返回轨道视角</button></div>}>
+        <FlightScene planet={flight.planet} startDirection={flight.direction} onReturn={returnFromFlight}/>
+      </Suspense>
+    </FlightBoundary>
+  </section>
   return <section data-testid="v2r-universe-scene" data-renderer={rendererStatus} data-asset-state={assetState} data-scope-id={scopeId} aria-label="三维探索">
     <header><h2>{current?current.name:'宇宙总览'}</h2>
-      <button onClick={onClose}>返回工作台</button>
+      <button ref={returnButton} onClick={onClose}>返回工作台</button>
+      {flightAllowed&&<button type="button" ref={launchButton} disabled={rendererStatus!=='webgl2'||!lastPose.current||paintedFrame.current?.scope!==scopeId||paintedFrame.current?.page!==page}
+        onClick={startFlight}>自由飞行</button>}
       {history.length>0?<button onClick={goBack}>返回上一视角</button>:scopeId&&<button onClick={()=>{setHistory(h=>[...h,{scope:scopeId,page,selected,pose:lastPose.current}]);restorePose.current=undefined;pageTo(0);setScope('');select('')}}>查看宇宙总览</button>}
     </header>
     <div ref={host} style={{height:'clamp(210px,48vh,580px)',width:'100%',background:'#080f20',borderRadius:12,overflow:'hidden'}}>
       <canvas ref={canvas} data-testid="v2r-space-canvas" aria-label="实时个人宇宙视图" style={{width:'100%',height:'100%',display:'block',touchAction:'none'}}/>
     </div>
-    {rendererStatus==='unavailable'||rendererStatus==='lost'?<p role="alert">当前设备无法显示实时三维场景。可以返回工作台继续学习。</p>:<p>{scopeId?'拖动环绕，滚轮或双指缩放。':'拖动平移，滚轮或双指缩放。'}可点击天体或下方名称。</p>}
+    {rendererStatus==='unavailable'||rendererStatus==='lost'?<p role="alert">当前设备无法显示实时三维场景。可以返回工作台继续学习。</p>:<p>{scopeId?'拖动环绕，滚轮或双指缩放。':'拖动平移，滚轮或双指缩放。'}可点击天体或下方名称。{flightAllowed?'选中星球后可从当前观看方向进入真实比例轨道，自主调整航向和高度。':''}</p>}
     {assetState==='error'&&<p role="alert">部分本地模型未能加载；相应位置暂以基础轮廓标出。</p>}
     <nav aria-label="当前可见天体">{visible.map(n=><button key={n.role+':'+n.id} data-body-id={n.ownerId===n.id?n.id:undefined} data-body-x={n.ownerId===n.id?byId.get(n.id)?.x:undefined} data-body-y={n.ownerId===n.id?byId.get(n.id)?.y:undefined} data-scene-x={n.xyz[0]} data-scene-y={n.xyz[1]} data-scene-z={n.xyz[2]} data-role={n.role} data-projection-id={n.id} onClick={()=>activate(n)}>{n.name}{n.role==='galaxy'||n.role==='planet'||n.role==='moon'?' · '+textFor[n.role]:''}</button>)}</nav>
     {pages>1&&<nav aria-label="同层天体分页"><button disabled={!page} onClick={()=>pageTo(page-1)}>上一页</button> {page+1} / {pages} <button disabled={page+1>=pages} onClick={()=>pageTo(page+1)}>下一页</button></nav>}
