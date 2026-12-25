@@ -1,0 +1,11 @@
+.v2r-surface-actions {margin-top:1rem;padding:1rem;border:1px solid #49617c;border-radius:12px;max-width:100%;box-sizing:border-box}
+.v2r-surface-actions label,.v2r-plot-dialog label {display:block;margin:.6rem 0}
+.v2r-surface-actions label :is(select,input),.v2r-plot-dialog label :is(select,input) {display:block;width:100%;box-sizing:border-box;max-width:100%;padding:.5rem;background:#132239;color:#ecf5ff;border:1px solid #536d8c;border-radius:6px;font:inherit}
+.v2r-plot-preview {margin:.6rem 0;padding:.65rem;background:#294259;border-radius:8px}
+.v2r-plot-dialog {max-width:min(calc(100vw - 28px),480px);max-height:85dvh;overflow:auto;background:#14243a;color:#e7eefb;border:1px solid #405b7b;border-radius:12px;padding:1.2rem;font:16px/1.5 Inter,"Microsoft YaHei",sans-serif}
+.v2r-plot-dialog::backdrop {background:#080e17ac}
+.v2r-plot-dialog button {border:1px solid #6686a8;border-radius:8px;padding:10px 14px;margin:4px;background:#284765;color:inherit;font:inherit}
+.v2r-plot-dialog button:disabled {opacity:.55}
+
+.v2r-plot-appearance {margin:.75rem 0;padding:.65rem 0;border-top:1px solid #405b7b}
+.v2r-plot-appearance summary {cursor:pointer;min-height:32px}

@@ -1,0 +1,15 @@
+--- before
+
++++ after
+
+@@ -29,6 +29,7 @@
+
+ INSERT INTO "knowledge_links" VALUES('1f76a46d-e3ee-41a6-a839-7c32a73bd751','e6de6297-425d-4a73-9f0d-a650ade655b9','08e8bf6f-0c9a-40c7-8430-f61c52e4a8c8','依赖');
+ INSERT INTO "knowledge_links" VALUES('f0f09917-0db3-4731-8dda-bb5ed690a9d6','4b36512b-9a4b-48a5-b3ad-468fa8ac3e38','2e6015db-8e22-4399-a1f8-efe4d32c8a60','投影');
+ CREATE TABLE long_goals (id TEXT PRIMARY KEY, snapshot TEXT NOT NULL);
++CREATE TABLE maintenance(id TEXT PRIMARY KEY,data TEXT NOT NULL);
+ CREATE TABLE note_operations (
+            request_id TEXT PRIMARY KEY, node_id TEXT, old_hash TEXT,
+            new_hash TEXT, done INTEGER DEFAULT 0);
+ INSERT INTO "note_operations" VALUES('8895e40c-196c-42a8-ac59-da992d0e9862','e6de6297-425d-4a73-9f0d-a650ade655b9',NULL,'7629a99972b71566ed2c626fdb7f6444d33b89a8ec73e5cee84783a07be4edae',1);
+ INSERT INTO "note_operations" VALUES('e089d582-01e3-41d8-abb0-cf0be5efcc92','08e8bf6f-0c9a-40c7-8430-f61c52e4a8c8',NULL,'7169c8ffbd00350c4b04fbe6372f39031fa1fa339cf90653b64a26d8e9298543',1);

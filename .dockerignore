@@ -30,3 +30,16 @@ docs/v2r/evidence/A7/*
 docs/v2r/evidence/A7/celestial/*
 !docs/v2r/evidence/A7/celestial/management-star.glb
 !docs/v2r/evidence/A7/celestial/ml-planet.glb
+
+!docs/v2r/evidence/A7/celestial/tidal-walk-far.glb
+!docs/v2r/evidence/G0-scale
+docs/v2r/evidence/G0-scale/*
+!docs/v2r/evidence/G0-scale/generator
+docs/v2r/evidence/G0-scale/generator/*
+!docs/v2r/evidence/G0-scale/generator/building.mjs
+!docs/v2r/evidence/G0-scale/generator/art-revision-2.mjs
+!docs/v2r/evidence/A9
+docs/v2r/evidence/A9/*
+!docs/v2r/evidence/A9/neighborhood
+docs/v2r/evidence/A9/neighborhood/*
+!docs/v2r/evidence/A9/neighborhood/district-kit.mjs

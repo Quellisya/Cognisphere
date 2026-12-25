@@ -1,16 +1,16 @@
-import {Component,lazy,Suspense,useEffect,useMemo,useRef,useState,type ReactNode} from 'react'
+import {Component,useEffect,useMemo,useRef,useState,type ReactNode} from 'react'
 import * as T from 'three'
 import {GLTFLoader} from 'three/examples/jsm/loaders/GLTFLoader.js'
 import {OrbitControls} from 'three/examples/jsm/controls/OrbitControls.js'
 import {projectBodies,stableValue,type SceneBody,type VisibleBody} from './V2RSceneModel'
 import {isFlightPlanet,prepareFlightLaunch,returnOrbitPose,type OrbitPose,type FlightLaunch} from './V2RFlightEntry'
+import {WorkspaceFlight} from './V2RWorkspaceFlight'
 import './v2r-universe-scene.css'
 
 // These are the approved A7 local assets, not the A10 scene containing sample entities.
 // Vite resolves the two literal URLs at build time; neither is fetched on the light desk.
 const starURL=new URL('../../docs/v2r/evidence/A7/celestial/management-star.glb',import.meta.url).href
 const planetURL=new URL('../../docs/v2r/evidence/A7/celestial/ml-planet.glb',import.meta.url).href
-const FlightScene=lazy(()=>import('./V2RFlightScene'))
 type Pose=OrbitPose
 class FlightBoundary extends Component<{children:ReactNode,back:()=>void},{failed:boolean}>{
   state={failed:false}
@@ -21,7 +21,7 @@ class FlightBoundary extends Component<{children:ReactNode,back:()=>void},{faile
   </div>:this.props.children}
 }
 type Visit={scope:string;page:number;selected:string;pose?:Pose}
-type Props={bodies:readonly SceneBody[];focusId?:string;onSelect?:(id:string)=>void;onClose:()=>void}
+type Props={bodies:readonly SceneBody[];focusId?:string;onSelect?:(id:string)=>void;onClose:()=>void;workspacePath?:string;token?:string;initialPlotId?:string}
 const textFor={core:'认知核心',galaxy:'星系','management-star':'管理恒星',planet:'行星',moon:'卫星'}
 const localShade=(s:string)=>/^#[0-9a-f]{6}$/i.test(s)?s:'#8dbbdc'
 function disposeObjects(objects:T.Object3D[]){
@@ -75,7 +75,7 @@ function stars(){
   const g=new T.BufferGeometry().setAttribute('position',new T.Float32BufferAttribute(coords,3))
   return new T.Points(g,new T.PointsMaterial({color:0xa6c7e3,size:.11,opacity:.61,transparent:true,depthWrite:false}))
 }
-export default function V2RUniverseScene({bodies,focusId,onSelect,onClose}:Props){
+export default function V2RUniverseScene({bodies,focusId,onSelect,onClose,workspacePath,token,initialPlotId}:Props){
   const [scope,setScope]=useState(()=>bodies.find(b=>b.id===focusId)?.id??'')
   const [history,setHistory]=useState<Visit[]>([])
   const lastPose=useRef<Pose|undefined>(undefined),restorePose=useRef<Pose|undefined>(undefined)
@@ -228,15 +228,15 @@ export default function V2RUniverseScene({bodies,focusId,onSelect,onClose}:Props
   },[visible,scopeId,flight])
   if(flight)return <section className="v2r-flight-entry" data-flight-active="true" data-flight-planet-id={flight.planet.id}>
     <FlightBoundary back={returnFromFlight}>
-      <Suspense fallback={<div><p role="status">正在打开 {flight.planet.name} 的实时轨道…</p>
-        <button onClick={returnFromFlight}>返回轨道视角</button></div>}>
-        <FlightScene planet={flight.planet} startDirection={flight.direction} onReturn={returnFromFlight}/>
-      </Suspense>
+      <WorkspaceFlight planet={flight.planet} startDirection={flight.direction} onReturn={returnFromFlight}
+        workspacePath={workspacePath} token={token}
+        initialPlotId={flight.planet.id===focusId?initialPlotId:undefined}/>
     </FlightBoundary>
   </section>
   return <section data-testid="v2r-universe-scene" data-renderer={rendererStatus} data-asset-state={assetState} data-scope-id={scopeId} aria-label="三维探索">
     <header><h2>{current?current.name:'宇宙总览'}</h2>
       <button ref={returnButton} onClick={onClose}>返回工作台</button>
+      {initialPlotId&&scopeId===focusId&&flightAllowed&&<span role="status">已选知识地块；进入自由飞行后可定位。</span>}
       {flightAllowed&&<button type="button" ref={launchButton} disabled={rendererStatus!=='webgl2'||!lastPose.current||paintedFrame.current?.scope!==scopeId||paintedFrame.current?.page!==page}
         onClick={startFlight}>自由飞行</button>}
       {history.length>0?<button onClick={goBack}>返回上一视角</button>:scopeId&&<button onClick={()=>{setHistory(h=>[...h,{scope:scopeId,page,selected,pose:lastPose.current}]);restorePose.current=undefined;pageTo(0);setScope('');select('')}}>查看宇宙总览</button>}

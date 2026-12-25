@@ -4,6 +4,7 @@ import { CreateWorkspace, type Workspace } from './CreateWorkspace'
 import { DisplayContext, useDisplay } from './Display'
 import { OpenWorkspace } from './WorkspacePicker'
 import { V2RWorkbench } from './V2RWorkbench'
+import {readStableNoteLink,clearNoteLocation} from './StableNoteLink'
 import './v2r-app.css'
 
 const UniverseScene = lazy(() => import('./V2RUniverseScene'))
@@ -16,11 +17,11 @@ const Planner = lazy(() => import('./Planner').then(module => ({default:module.P
 const PlanetGraph = lazy(() => import('./PlanetGraph').then(module => ({default:module.PlanetGraph})))
 const Sharing = lazy(() => import('./Sharing').then(module => ({default:module.Sharing})))
 
-export type Session = { bodies?: Body[], token: string, workspace: Workspace | null }
+export type Session = { bodies?: Body[], token: string, workspace: Workspace | null, workspaceId?:string }
 type NoteTarget = { noteId?: string, bodyId?: string, query?: string, create?: boolean }
 type Panel = {kind:'notes',target?:NoteTarget,id:number} | {kind:'graph',id:string} | {kind:'manage'|'guide'|'today'}
 type Viewer =
-  | {kind:'personal',focusId?:string}
+  | {kind:'personal',focusId?:string,plotId?:string}
   | {kind:'demo'|'compare',bodies:Body[],focusId?:string}
   | {kind:'classic'}
   | {kind:'compat'}
@@ -48,6 +49,9 @@ function returnFocus(element: HTMLElement|null) {
 export function App({session}:{session?:Session}) {
   const {t,panel:display,lang}=useDisplay()
   const [workspace,setWorkspace]=useState(session?.workspace ?? null)
+  const [workspaceId,setWorkspaceId]=useState(session?.workspaceId)
+  const [coldLink,setColdLink]=useState(()=>readStableNoteLink(window.location.search))
+  const coldNote=coldLink.present?(coldLink.link?.workspaceId===workspaceId&&coldLink.link?coldLink.link.noteId:null):undefined
   const [bodies,setBodies]=useState(session?.bodies ?? [])
   const [choosing,choose]=useState(false)
   const [creating,create]=useState(false)
@@ -79,6 +83,10 @@ export function App({session}:{session?:Session}) {
     view(next)
   }
   function closeViewer() {view(undefined);returnFocus(origin.current)}
+  function closeColdNote(){
+    setColdLink({present:false})
+    window.history.replaceState(null,'',clearNoteLocation(window.location.href))
+  }
   function openPanel(next:Panel) {
     if(!panel) remember(drawerOrigin)
     if(next.kind==='guide') loadGuide(true)
@@ -111,7 +119,12 @@ export function App({session}:{session?:Session}) {
       x:25+(siblings*31)%51,y:30+(siblings*27)%41,color:'#88ccff'})
   }
   function enter(next:Workspace) {
-    setWorkspace(next);setBodies([]);create(false);choose(false)
+    setWorkspace(next);setWorkspaceId(undefined);setBodies([]);create(false);choose(false)
+    fetch('/api/session',{cache:'no-store'}).then(async response=>{
+      if(!response.ok)return
+      const scoped:Session=await response.json()
+      if(scoped.workspace?.path===next.path)setWorkspaceId(scoped.workspaceId)
+    }).catch(()=>{})
     show(undefined);edit(undefined);view(undefined);loadGuide(false);settings(0);setImported([])
     reloadNotes(0);locate(undefined);setFeedback('')
   }
@@ -149,6 +162,7 @@ export function App({session}:{session?:Session}) {
       if(!response.ok) throw Error()
       const next:Session=await response.json()
       setWorkspace(next.workspace)
+      setWorkspaceId(next.workspaceId)
       setBodies(next.bodies ?? [])
       reloadNotes(value=>value+1)
       if(workspace?.path!==next.workspace?.path){show(undefined);loadGuide(false);setImported([])}
@@ -157,7 +171,7 @@ export function App({session}:{session?:Session}) {
   }
 
   useEffect(()=>{
-    if(!workspace || !token) return
+    if(!workspace || !token || coldLink.present) return
     // Respect the user's existing opt-in without creating a dependency on a 3D view.
     const controller=new AbortController()
     fetch('/api/v1/planner?path='+encodeURIComponent(workspace.path),{signal:controller.signal})
@@ -198,7 +212,10 @@ export function App({session}:{session?:Session}) {
           onOpenToday={()=>openPanel({kind:'today'})} onOpenGraph={item=>openPanel({kind:'graph',id:item.id})}
           onOpenGuide={()=>openPanel({kind:'guide'})} onOpenManagement={()=>openPanel({kind:'manage'})}
           headerActions={display} language={lang as 'zh-CN'|'en'} notesRevision={notesRevision}
-          initialBodyId={locateId} locateRevision={locateRevision}/>
+          initialBodyId={locateId} locateRevision={locateRevision}
+          workspaceId={workspaceId} coldNote={coldNote} onCloseColdNote={closeColdNote}
+          onOpenPlot={(planetId,plotId)=>openViewer({kind:'personal',focusId:planetId,plotId})}
+          onSurfaceChanged={()=>reloadNotes(value=>value+1)}/>
         {body && !choosing && <div className="v2r-dialog">
           <BodyEditor key={body.id || body.celestial || body.kind} body={body} bodies={bodies}
             close={closeEditor} save={async next=>{await saveBodies(next)}}/>
@@ -233,7 +250,7 @@ export function App({session}:{session?:Session}) {
                 <Chat key={workspace.path} token={token} path={workspace.path} bodies={bodies}
                   settingsRequest={settingsRequest} locate={locateBody} commit={importGalaxy}/>
               </div>}
-              {panel?.kind==='notes' && <Notes key={panel.id} workspacePath={workspace.path} token={token} bodies={bodies}
+              {panel?.kind==='notes' && <Notes key={panel.id} workspacePath={workspace.path} workspaceId={workspaceId} token={token} bodies={bodies}
                 locate={locateBody} requested={panel.target} onSaved={()=>reloadNotes(value=>value+1)}
                 onOpenMap={()=>openViewer({kind:'personal',focusId:panel.target?.bodyId})}/>}
               {panel?.kind==='today' && <Planner token={token} path={workspace.path} shell={panelHost}
@@ -249,6 +266,7 @@ export function App({session}:{session?:Session}) {
         <article>
           <p className="v2r-entry-mark" aria-hidden="true">◇</p>
           <h1>{t(staticOpened?'我的知识宇宙':'开启你的知识宇宙')}</h1>
+          {coldLink.present&&!isPersonal&&<p role="alert">笔记链接需要打开拥有权限的原工作区；当前未读取笔记。</p>}
           <p>{t(staticOpened?'本机服务未连接，当前不会保存数据。':'本机使用，无需登录')}</p>
           {workspace && choosing && <button onClick={()=>{choose(false);create(false)}}>{t('返回工作台')}</button>}
           {token ? <>
@@ -275,7 +293,9 @@ export function App({session}:{session?:Session}) {
       </div>}>
         <Suspense fallback={<div><p role="status">{t('正在加载三维场景…')}</p>
           <button onClick={closeViewer}>{t('返回工作台')}</button></div>}>
-          <UniverseScene bodies={viewer.kind==='personal'?bodies:viewer.bodies} focusId={viewer.focusId} onClose={closeViewer}/>
+          <UniverseScene bodies={viewer.kind==='personal'?bodies:viewer.bodies} focusId={viewer.focusId} onClose={closeViewer}
+            workspacePath={viewer.kind==='personal'?workspace?.path:undefined} token={viewer.kind==='personal'?token:undefined}
+            initialPlotId={viewer.kind==='personal'?viewer.plotId:undefined}/>
         </Suspense>
       </LoadBoundary>
     </main>}

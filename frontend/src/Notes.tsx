@@ -1,4 +1,5 @@
 import {useText} from './Display'
+import {noteReferences,stableNoteHref} from './StableNoteLink'
 import { Resources } from './Resources'
 import { createPortal } from 'react-dom'
 import { ReactFlow, MarkerType, Controls } from '@xyflow/react'
@@ -17,7 +18,7 @@ type NotesProps = {
   workspacePath:string, locate:(body:Body)=>void, token:string, bodies:Body[],
   renderGrowth?:(view:GrowthView)=>void, choose?:(body:Body)=>void,
   related?:React.RefObject<(id:string)=>string[]>, sky?:HTMLDivElement|null,
-  requested?:Target, onSaved?:()=>void, onOpenMap?:()=>void
+  requested?:Target, onSaved?:()=>void, onOpenMap?:()=>void,workspaceId?:string
 }
 const blank = { source: '', body: '' }
 
@@ -47,7 +48,7 @@ function NoteEvidence({query}:{query:string}) {
 }
 
 export function Notes({workspacePath, locate, token, bodies, sky, renderGrowth, choose:chooseBody, related:lookup,
-  requested,onSaved,onOpenMap}:NotesProps) {
+  requested,onSaved,onOpenMap,workspaceId}:NotesProps) {
   const scoped=(action:string)=>'/api/v1/'+action+(action.includes('?')?'&':'?')+'path='+encodeURIComponent(workspacePath)
   const tr=useText()
   const [structure, update] = useState<Structure>({links:[], aliases:{}, revision:0, history:[]})
@@ -65,6 +66,59 @@ export function Notes({workspacePath, locate, token, bodies, sky, renderGrowth, 
   const dialog = useRef<HTMLDialogElement>(null)
 
   const [draft, edit] = useState<Note>(blank)
+  const textarea=useRef<HTMLTextAreaElement>(null)
+  const [referenceChoice,setReferenceChoice]=useState('')
+  const [referenceTrail,setReferenceTrail]=useState<{id:string,scroll:number}[]>([])
+  const activeReference=referenceTrail.at(-1)?.id
+  const [reference,setReference]=useState<Note>()
+  const [referenceError,setReferenceError]=useState('')
+  const referenceTitle=useRef<HTMLHeadingElement>(null)
+  const restoreDraft=useRef<{start:number,end:number,scroll:number,boxScroll:number}|undefined>(undefined)
+  const restoreReferenceScroll=useRef<number|undefined>(undefined)
+  function followReference(id:string){
+    if(!id||activeReference===id||busy)return
+    if(!activeReference){
+      const node=textarea.current
+      restoreDraft.current=node?{start:node.selectionStart,end:node.selectionEnd,scroll:node.scrollTop,boxScroll:dialog.current?.scrollTop??0}:undefined
+    }
+    setReference(undefined);setReferenceError('')
+    setReferenceTrail(previous=>[...previous,{id,scroll:dialog.current?.scrollTop??0}])
+  }
+  function backReference(){
+    const frame=referenceTrail.at(-1)
+    if(!frame)return
+    if(referenceTrail.length>1){restoreReferenceScroll.current=frame.scroll;setReference(undefined);setReferenceError('')}
+    setReferenceTrail(previous=>previous.slice(0,-1))
+  }
+  useEffect(()=>{
+    if(activeReference){
+      const controller=new AbortController()
+      const exact=Object.hasOwn(aliases,activeReference)?aliases[activeReference]:activeReference
+      setReference(undefined);setReferenceError('')
+      fetch('/api/v2/neighborhood?'+new URLSearchParams({path:workspacePath,entityId:exact}),
+        {signal:controller.signal,cache:'no-store'}).then(async response=>{
+          if(!response.ok)throw Error()
+          const data=await response.json()
+          const record:Note|undefined=Array.isArray(data.notes)?data.notes.find((item:Note)=>item.id===exact):undefined
+          if(!record)throw Error()
+          if(!controller.signal.aborted)setReference(record)
+        }).catch(()=>{if(!controller.signal.aborted)setReferenceError('笔记链接已失效，或目标已删除/不可访问。')})
+      return()=>controller.abort()
+    }
+    const cursor=restoreDraft.current
+    if(cursor){restoreDraft.current=undefined;requestAnimationFrame(()=>{
+      textarea.current?.focus({preventScroll:true})
+      textarea.current?.setSelectionRange(cursor.start,cursor.end)
+      if(textarea.current)textarea.current.scrollTop=cursor.scroll
+      if(dialog.current)dialog.current.scrollTop=cursor.boxScroll
+    })}
+  },[activeReference,workspacePath,aliases])
+  useEffect(()=>{
+    if(!activeReference)return
+    referenceTitle.current?.focus({preventScroll:true})
+    if(dialog.current)dialog.current.scrollTop=restoreReferenceScroll.current??0
+    if(reference||referenceError)restoreReferenceScroll.current=undefined
+  },[activeReference,reference,referenceError])
   const projection = links.find(link => link.node === draft.id && link.kind === '投影' && link.target === filter)
   const evidenceQuery = new URLSearchParams({path:workspacePath, entityId:draft.id ?? ''})
   if (projection) evidenceQuery.set('projectionId',projection.id)
@@ -197,9 +251,10 @@ export function Notes({workspacePath, locate, token, bodies, sky, renderGrowth, 
     show('')
     compare(undefined)
     select(note.id)
+    setReferenceTrail([]);setReferenceChoice('');restoreDraft.current=undefined
     edit(note)
     report('')
-    dialog.current?.showModal()
+    if(dialog.current&&!dialog.current.open){if(typeof dialog.current.showModal==='function')dialog.current.showModal();else dialog.current.setAttribute('open','')}
   }
 
   async function save() {
@@ -337,9 +392,21 @@ export function Notes({workspacePath, locate, token, bodies, sky, renderGrowth, 
       <ol reversed>{structure.history.map((item,i) => <li key={structure.revision-i}>{item.label}</li>)}</ol>
     </details>}
     {status.startsWith('无法') && <p role="alert">{status}</p>}
-    <dialog ref={dialog} className="notes" onClose={() => edit(blank)}>
+    <dialog ref={dialog} className="notes" aria-label="笔记编辑"
+      onCancel={e=>{if(activeReference){e.preventDefault();backReference()}}}
+      onClose={()=>{edit(blank);setReferenceTrail([]);restoreDraft.current=undefined}}>
+      {activeReference&&<section data-testid="v2r-draft-reference" aria-label="参考笔记">
+        <button type="button" onClick={backReference}>{referenceTrail.length>1?'返回上一笔记':'返回草稿'}</button>
+        <h3 tabIndex={-1} ref={referenceTitle}>{reference?reference.body.trim().split('\n')[0]||'参考笔记':'参考笔记'}</h3>
+        {reference?<><p>{reference.source||'未注明来源'}</p><pre>{reference.body}</pre>
+          {stableNoteHref(workspaceId,reference.id)&&<a data-stable-note-link href={stableNoteHref(workspaceId,reference.id)} target="_blank" rel="noopener">稳定笔记链接</a>}
+          {noteReferences(reference.body,workspaceId).filter(item=>item.noteId!==activeReference).map(item=><button
+            type="button" key={item.noteId} onClick={()=>followReference(item.noteId)}>{item.title}</button>)}
+        </>:<p role={referenceError?'alert':'status'}>{referenceError||'正在读取…'}</p>}
+      </section>}
+      <div hidden={!!activeReference}>
       <form onSubmit={e => { e.preventDefault(); save() }} onChange={() => {show(''); report('')}}>
-        <label>{tr("Markdown 原文")}<textarea rows={8} required disabled={busy} value={draft.body}
+        <label>{tr("Markdown 原文")}<textarea ref={textarea} rows={8} required disabled={busy} value={draft.body}
           onChange={e => edit({...draft, body:e.target.value})}/></label>
         <label>{tr("来源")}<input disabled={busy} value={draft.source}
           onChange={e => edit({...draft, source:e.target.value})}/></label>
@@ -358,6 +425,15 @@ export function Notes({workspacePath, locate, token, bodies, sky, renderGrowth, 
         <button disabled={busy || !draft.body.trim()}>{tr("保存笔记")}</button>
         <button disabled={busy} type="button" onClick={() => dialog.current?.close()}>{tr("关闭")}</button>
       </form>
+      {stableNoteHref(workspaceId,draft.id)&&<p><a data-stable-note-link href={stableNoteHref(workspaceId,draft.id)} target="_blank" rel="noopener">稳定笔记链接</a></p>}
+      {notes.some(item=>item.id!==draft.id)&&<div>
+        <label>查阅已有笔记<select value={referenceChoice} disabled={busy} onChange={e=>setReferenceChoice(e.target.value)}>
+          <option value="">选择笔记</option>{notes.filter(item=>item.id!==draft.id).map(item=><option key={item.id} value={item.id}>{title(item.id!)}</option>)}
+        </select></label>
+        <button type="button" disabled={busy||!referenceChoice} onClick={()=>followReference(referenceChoice)}>打开参考笔记</button>
+      </div>}
+      {noteReferences(draft.body,workspaceId).filter(item=>item.noteId!==draft.id).map(item=><button type="button" key={item.noteId} disabled={busy}
+        onClick={()=>followReference(item.noteId)}>阅读链接 · {item.title}</button>)}
       {draft.id && <NoteEvidence key={evidenceQuery.toString()} query={evidenceQuery.toString()}/>}
       {draft.id && <Resources key={draft.id} node={draft.id} token={token} context={draft.body} workspacePath={workspacePath}/>}
       {records.filter(n => draft.id && aliases[n.id!] === draft.id).map(n =>
@@ -397,9 +473,11 @@ export function Notes({workspacePath, locate, token, bodies, sky, renderGrowth, 
         {links.filter(link => link.node === draft.id && link.kind !== '投影').map(link =>
           <div key={link.id}>
             <span>{tr(link.kind)} · {notes.find(n => n.id === link.target)?.body.trim().split('\n')[0] ?? '笔记缺失'}</span>
+            <button type="button" disabled={busy} onClick={()=>followReference(link.target)}>阅读关联笔记</button>
             <button type="button" disabled={busy} onClick={() => change(link.target, link.kind, true)}>{tr("移除联系")}</button>
           </div>)}
       </form>}
+      </div>
     </dialog>
   </>
 }

@@ -1,6 +1,8 @@
 import { lazy, Suspense, useDeferredValue, useEffect, useId, useMemo, useRef, useState, type ReactNode } from 'react'
 import type { Body } from './BodyEditor'
 import { useText } from './Display'
+import {noteReferences,stableNoteHref} from './StableNoteLink'
+import {SurfaceNoteActions} from './V2RSurfacePanels'
 import './v2r-workbench.css'
 
 const Echoes = lazy(() => import('./Echoes').then(module => ({default: module.Echoes})))
@@ -25,12 +27,17 @@ export type V2RWorkbenchProps = {
   language?: 'zh-CN' | 'en'
   initialBodyId?: string
   locateRevision?: number
+  workspaceId?:string
+  coldNote?:string|null
+  onCloseColdNote?:()=>void
+  onOpenPlot?:(planetId:string,plotId:string)=>void
+  onSurfaceChanged?:()=>void
 }
 
 type LocalNote = {id: string, body: string, source: string}
 type Structure = {aliases: Record<string, string>, links: {node: string, target: string, kind: string}[]}
 type IndexedNote = LocalNote & {title: string, projections: Set<string>, searchable: string}
-type Snapshot = {path: string, notes: IndexedNote[]}
+type Snapshot = {path: string, notes: IndexedNote[], structure:Structure}
 type Destination = {scopeId: string, query: string, bodyPage: number, notePage: number}
 const home: Destination = {scopeId: '', query: '', bodyPage: 0, notePage: 0}
 
@@ -148,12 +155,15 @@ export function V2RWorkbench(props: V2RWorkbenchProps) {
 function Workbench(props: V2RWorkbenchProps) {
   const {workspace, bodies, token, onCreate, onEditBody, onOpenUniverse, onExploreDemo,
     onCloseWorkspace, onOpenNotes, onOpenToday, onOpenGraph, onOpenGuide, onOpenManagement,
-    notesRevision, initialBodyId, locateRevision, language, headerActions} = props
+    notesRevision, initialBodyId, locateRevision, language, headerActions,workspaceId,coldNote,onCloseColdNote,onOpenPlot,onSurfaceChanged} = props
   const fallback = useText()
   const t = (text: string) => language === 'en' ? english[text] ?? fallback(text) : fallback(text)
   const [destination, setDestination] = useState<Destination>(() => initialBodyId ? {...home, scopeId: initialBodyId} : home)
   const [history, setHistory] = useState<Destination[]>([])
-  const [panel, setPanel] = useState<{kind: 'note', id: string} | {kind: 'review'}>()
+  const [panel, setPanel] = useState<{kind: 'note', id: string} | {kind: 'review'} | undefined>(()=>
+    coldNote!==undefined?{kind:'note',id:coldNote??''}:undefined)
+  const [cold,setCold]=useState(coldNote!==undefined)
+  const [referenceHistory,setReferenceHistory]=useState<{id:string,scroll:number,link:string}[]>([])
   const [snapshot, setSnapshot] = useState<Snapshot>()
   const [failedPath, setFailedPath] = useState('')
   const [retry, setRetry] = useState(0)
@@ -179,7 +189,7 @@ function Workbench(props: V2RWorkbenchProps) {
       if (controller.signal.aborted) return
       if (!Array.isArray(notes) || !structure || !Array.isArray(structure.links) ||
           !structure.aliases || typeof structure.aliases !== 'object') throw Error()
-      setSnapshot({path, notes: indexNotes(notes, structure)})
+      setSnapshot({path, notes: indexNotes(notes, structure),structure})
     }).catch(() => {
       if (!controller.signal.aborted) {
         setFailedPath(path)
@@ -209,6 +219,8 @@ function Workbench(props: V2RWorkbenchProps) {
     lastLocate.current = locateRevision
     focusScope.current = true
     setPanel(undefined)
+    setReferenceHistory([])
+    if(cold){setCold(false);onCloseColdNote?.()}
     if (destination.scopeId !== initialBodyId || destination.query) {
       setHistory(previous => [...previous, destination])
     }
@@ -246,7 +258,21 @@ function Workbench(props: V2RWorkbenchProps) {
   const deferred = delayedQuery !== destination.query
   const notes = snapshot?.path === workspace.path ? snapshot.notes : undefined
   const failed = failedPath === workspace.path
-  const note = panel?.kind === 'note' ? notes?.find(record => record.id === panel.id) : undefined
+  const note = panel?.kind === 'note' ? notes?.find(record => record.id ===
+    (snapshot&&Object.hasOwn(snapshot.structure.aliases,panel.id)?snapshot.structure.aliases[panel.id]:panel.id)) : undefined
+  const noteLinks=useMemo(()=>{
+    if(!note)return []
+    const refs=new Map(noteReferences(note.body,workspaceId).map(item=>[item.noteId,item]))
+    for(const link of snapshot?.structure.links??[]){
+      if(link.kind==='投影')continue
+      const other=link.node===note.id?link.target:link.target===note.id?link.node:undefined
+      if(other&&other!==note.id&&!refs.has(other)){
+        refs.set(other,{noteId:other,title:notes?.find(item=>item.id===other)?.title||'失效的关联笔记'})
+      }
+    }
+    refs.delete(note.id)
+    return [...refs.values()]
+  },[note,workspaceId,snapshot,notes])
   const visibleBodies = useMemo(() => query
     ? [...byId.values()].filter(body => normalize(body.name).includes(query) || normalize(body.id).includes(query))
     : children.get(scope?.id ?? '') ?? [], [byId, children, query, scope?.id])
@@ -291,9 +317,30 @@ function Workbench(props: V2RWorkbenchProps) {
   }
   function showPanel(next: NonNullable<typeof panel>, origin: HTMLElement) {
     opener.current = origin
+    setReferenceHistory([])
+    setCold(false)
     setPanel(next)
   }
+  function followReference(noteId:string){
+    if(panel?.kind!=='note'||panel.id===noteId)return
+    setReferenceHistory(frames=>[...frames,{id:panel.id,scroll:window.scrollY,link:noteId}])
+    // Resolve again in the active scope rather than trusting stale text after a move/deletion.
+    setSnapshot(undefined);setRetry(value=>value+1)
+    setPanel({kind:'note',id:noteId})
+  }
   function closePanel() {
+    const frame=referenceHistory.at(-1)
+    if(frame&&panel?.kind==='note'){
+      setReferenceHistory(frames=>frames.slice(0,-1))
+      setPanel({kind:'note',id:frame.id})
+      requestAnimationFrame(()=>{
+        const link=Array.from(document.querySelectorAll<HTMLElement>('[data-note-ref-id]')).find(el=>el.dataset.noteRefId===frame.link)
+        ;(link??panelHeading.current)?.focus({preventScroll:true})
+        if(window.scrollY!==frame.scroll)window.scrollTo(0,frame.scroll)
+      })
+      return
+    }
+    if(cold){onCloseColdNote?.();setCold(false)}
     restoreFocus.current = true
     setPanel(undefined)
   }
@@ -445,7 +492,8 @@ function Workbench(props: V2RWorkbenchProps) {
       {panel?.kind === 'note' && <article className="v2rw-card v2rw-reader" aria-labelledby="v2rw-reader-title"
         data-v2r-reader data-entity-id={panel.id} onKeyDown={onEscape}>
         <div className="v2rw-row">
-          <button type="button" onClick={closePanel}>{t('返回笔记列表')}</button>
+          <button type="button" onClick={closePanel}>{referenceHistory.length?t('返回上一笔记'):cold?t('返回知识工作台'):t('返回笔记列表')}</button>
+          {cold&&onOpenToday&&<button type="button" onClick={onOpenToday}>{t('今日安排')}</button>}
           {note && <button type="button" onClick={() => onOpenNotes({noteId:note.id,bodyId:scope?.id})}>{t('编辑笔记')}</button>}
         </div>
         <p>{t('阅读笔记')}</p>
@@ -453,7 +501,15 @@ function Workbench(props: V2RWorkbenchProps) {
         {note ? <>
           <p className="v2rw-source">{t('来源')} · {note.source || t('未注明来源')}</p>
           <h3>{t('Markdown 原文')}</h3><pre>{note.body}</pre>
-        </> : <p role="status">{t('此笔记已更改或不在当前工作区。')}</p>}
+          {stableNoteHref(workspaceId,note.id)&&<p><a data-stable-note-link href={stableNoteHref(workspaceId,note.id)} target="_blank" rel="noopener">稳定笔记链接</a>（可复制链接，在拥有权限的工作区打开）</p>}
+          {!!noteLinks.length&&<section aria-label="关联笔记"><h3>关联笔记</h3><ul>{noteLinks.map(ref=><li key={ref.noteId}>
+            <button type="button" data-note-ref-id={ref.noteId} onClick={()=>followReference(ref.noteId)}>{ref.title}</button>
+          </li>)}</ul></section>}
+          {onOpenPlot&&<SurfaceNoteActions key={note.id} workspacePath={workspace.path} token={token} bodies={bodies}
+            note={{id:note.id,title:note.title}} initialPlanetId={scope?.id??Array.from(note.projections)[0]}
+            relatedNotes={(notes??[]).map(item=>({id:item.id,title:item.title}))} onLocate={onOpenPlot} onChanged={onSurfaceChanged}/>}
+        </> : <p role={failed||!panel.id||!!notes?'alert':'status'}>{!panel.id?'笔记链接不属于当前工作区，或无法验证访问权限。':
+          failed?'无法读取当前工作区的笔记。':!notes?'正在读取笔记…':'笔记链接已失效，或目标已删除/不可访问。'}</p>}
       </article>}
       {panel?.kind === 'review' && <section className="v2rw-card v2rw-review" aria-labelledby="v2rw-review-title"
         data-v2r-reviews onKeyDown={onEscape}>

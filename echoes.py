@@ -23,8 +23,11 @@ def identity(scope, dimension, standard):
     return str(uuid5(NAMESPACE_URL, json.dumps(parts)))
 
 
-def units(db):
-    verification.load(db, "")
+def units(db, *, readonly=False):
+    if readonly and not db.dialect.has_table(db,"verification"):
+        return {}
+    if not readonly:
+        verification.load(db, "")
     result = {}
     for snapshot, state in db.execute(text("""SELECT snapshot, state FROM cognitive_tasks
             JOIN verification ON id = task ORDER BY id""")):
@@ -40,19 +43,22 @@ def units(db):
                 result[uid] = dict(id=uid, body_id=body, scope=task["scope"], **criterion,
                                    question=item["question"], core=task.get("core", False), passed=passed, stage=0,
                                    due=passed + timedelta(days=INTERVALS[0]), minutes=2)
-    db.execute(text("""CREATE TABLE IF NOT EXISTS echo_history (
-        seq INTEGER PRIMARY KEY, unit TEXT, cycle TEXT UNIQUE, evidence TEXT)"""))
+    if not readonly:
+        db.execute(text("""CREATE TABLE IF NOT EXISTS echo_history (
+            seq INTEGER PRIMARY KEY, unit TEXT, cycle TEXT UNIQUE, evidence TEXT)"""))
     for unit in result.values():
         unit["cycle"] = identity(unit["id"], "cycle", unit["due"].isoformat())
-    db.execute(text("""CREATE TABLE IF NOT EXISTS predictions (
-        cycle TEXT PRIMARY KEY, prediction TEXT NOT NULL)"""))
+    if not readonly:
+        db.execute(text("""CREATE TABLE IF NOT EXISTS predictions (
+            cycle TEXT PRIMARY KEY, prediction TEXT NOT NULL)"""))
     failures = {}
     for unit in result.values():
         relation = unit["dimension"] == "关联"
         unit["target"] = f'航线 · {unit["scope"]} · {unit["standard"]}' if relation else unit["scope"]
         target = unit["target"] if relation else unit["body_id"] or unit["target"]
         unit["memory"] = failures.setdefault((target, unit["dimension"]), dict(days=set(), declined=False))
-    for uid, raw in db.execute(text("SELECT unit, evidence FROM echo_history ORDER BY seq")):
+    history=db.execute(text("SELECT unit, evidence FROM echo_history ORDER BY seq")) if db.dialect.has_table(db,"echo_history") else ()
+    for uid, raw in history:
         if uid not in result:
             continue
         event = json.loads(raw)
@@ -71,8 +77,9 @@ def units(db):
             memory["days"].add(day)
         elif event["result"] == "部分正确" and not event["hinted"] and len(memory["days"]) == 1:
             memory["days"].clear()
+    have_predictions=db.dialect.has_table(db,"predictions")
     for unit in result.values():
-        raw = db.scalar(text("SELECT prediction FROM predictions WHERE cycle=:cycle"), dict(cycle=unit["cycle"]))
+        raw = db.scalar(text("SELECT prediction FROM predictions WHERE cycle=:cycle"), dict(cycle=unit["cycle"])) if have_predictions else None
         unit["prediction"] = json.loads(raw) if raw else None
         topic = unit["standard"] + unit["question"]
         if re.search(r"代码|函数|进程|算法|编程|程序", topic):

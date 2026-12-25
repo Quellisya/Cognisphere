@@ -1,7 +1,8 @@
 import {afterEach, expect, test, vi} from 'vitest'
 import {cleanup, fireEvent, render, screen} from '@testing-library/react'
-import {createFlightState, stepFlight} from './V2RFlightModel'
-import {V2RFlightScene, flightInput, flightKey, cloudVisualDensity} from './V2RFlightScene'
+import {createFlightState, flightPose, stepFlight} from './V2RFlightModel'
+import * as T from 'three'
+import {V2RFlightScene, flightInput, flightKey, cloudVisualDensity, oneHopPlots, refreshLandscapeAtPose} from './V2RFlightScene'
 
 // CPU-only failure-path test. No successful renderer or native frame is faked.
 vi.mock('three', async importOriginal => {
@@ -66,4 +67,46 @@ test('fog remains clear outside actual cloud geometry, independent of altitude',
   expect(cloudVisualDensity({inside:true,density:.5})).toBe(.5)
   expect(cloudVisualDensity({inside:true,density:2})).toBe(1)
   expect(cloudVisualDensity({inside:true,density:NaN})).toBe(0)
+})
+test('one-hop overlay contains only actual local formal links; no projections, pending or cross-world duplication',()=>{
+  const base={planetId:'local',regionId:'r',cityId:'c',districtId:'d',x:0,z:0,status:'pending' as const,stage:0,
+    recipe:{version:1,artRevision:2,seed:5,archetype:'arcade',style:'jade'}}
+  const rows=[
+    {...base,id:'a',knowledgeId:'ka',name:'A'},
+    {...base,id:'b',knowledgeId:'kb',name:'B'},
+    {...base,id:'c',knowledgeId:'kc',name:'C'},
+    {...base,id:'d',knowledgeId:'kd',name:'D',planetId:'elsewhere'},
+  ]
+  expect(oneHopPlots('a',rows,[
+    {id:'real',node:'ka',target:'kb',kind:'应用'},
+    {id:'duplicate',node:'kb',target:'ka',kind:'依赖'},
+    {id:'pending',node:'ka',target:'kc',kind:'应用',status:'待复核'},
+    {id:'projection',node:'ka',target:'kc',kind:'投影'},
+    {id:'cross',node:'ka',target:'kd',kind:'应用'}
+  ]).map(p=>p.id)).toEqual(['b'])
+})
+
+test('authoritative appearance refresh rebuilds the real selectable mesh at the same physical flight pose',()=>{
+  const pose=createFlightState('local',{normal:[0,1,0],altitude:85,heading:[1,0,0]})
+  const prior=JSON.stringify(flightPose(pose))
+  const row={id:'plot:k',knowledgeId:'k',planetId:'local',regionId:'r',cityId:'c',districtId:'d',
+    name:'缓存',x:0,z:-80,status:'unlocked' as const,stage:1,scale:1,
+    recipe:{version:1,artRevision:2,seed:21,archetype:'arcade',style:'jade'}}
+  function capture(record:typeof row){
+    const world=refreshLandscapeAtPose([record],pose,()=>12)
+    try{
+      const target=world.coordinates(record.id)!
+      const center=new T.Vector3(...target.position),normal=new T.Vector3(...target.normal)
+      const hit=world.pick(new T.Raycaster(center.clone().addScaledVector(normal,50),normal.clone().negate()))!
+      return {target,hit}
+    }finally{world.dispose()}
+  }
+  const before=capture(row),after=capture({...row,scale:1.2,recipe:{...row.recipe,style:'copper'}})
+  expect(JSON.stringify(flightPose(pose))).toBe(prior)
+  expect(after.target).toEqual(before.target)
+  expect(before.hit.plotId).toBe(after.hit.plotId)
+  expect(before.hit.knowledgeId).toBe(after.hit.knowledgeId)
+  expect(before.hit.geometryWorldScale?.[0]).toBeCloseTo(1)
+  expect(after.hit.geometryWorldScale?.[0]).toBeCloseTo(1.2)
+  expect(after.hit.geometryPalette).not.toEqual(before.hit.geometryPalette)
 })

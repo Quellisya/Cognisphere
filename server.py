@@ -62,10 +62,12 @@ def database(root):
 @app.get("/api/session")
 def session(zone: str | None = None):
     workspace = None
+    workspace_id = None
     bodies = []
     if current.exists():
         root = Path(json.loads(current.read_text("utf8"))["path"])
         manifest = json.loads((root / "universe.json").read_text("utf8"))
+        workspace_id = manifest["id"]
         with database(root).begin() as db:
             weekly.settle(db, zone)
             if db.dialect.has_table(db, 'sky'):
@@ -74,7 +76,7 @@ def session(zone: str | None = None):
             if name is None:
                 raise HTTPException(409)
             workspace = Workspace(name=name, path=str(root))
-    return {"token": token, "workspace": workspace, "bodies": bodies}
+    return {"token": token, "workspace": workspace, "workspaceId": workspace_id, "bodies": bodies}
 
 
 def authorize(origin: str = Header(), x_session: str = Header()):
@@ -235,6 +237,7 @@ def persist_sky(db, bodies):
     raw = db.scalar(text("SELECT data FROM sky WHERE id=1")) if db.dialect.has_table(db, "sky") else None
     old = json.loads(raw or "[]")
     bodies = bind_celestial_types(bodies, old)
+    surface_layout.validate_planets(db,bodies)
     rows = [body.model_dump(exclude_none=True) for body in bodies]
     db.execute(text("CREATE TABLE IF NOT EXISTS sky (id INTEGER PRIMARY KEY, data TEXT NOT NULL)"))
     chronicle.capture(db,"sky",old,rows)
@@ -361,14 +364,18 @@ def neighborhood(path: str, entityId: str, projectionId: str | None = None):
                 pending.append(parent)
         aliases = {k: v for k, v in state["aliases"].items() if v in nearby}
         identities = {uid} | {k for k, v in aliases.items() if v == uid}
+        if uid in nodes:
+            formal=surface_layout.primary_index(surface_layout.rows(db),state["aliases"]).get(uid)
+            if formal:
+                identities.add(formal["knowledgeId"])
         evidence, reviews = [], []
         if db.dialect.has_table(db, "cognitive_tasks"):
             for task_id, raw in db.execute(text("SELECT id,snapshot FROM cognitive_tasks ORDER BY id")):
                 task = json.loads(raw)
                 if task.get("body_id") in identities:
-                    evidence.append(dict(id=task_id, **task, verification=verification.load(db, task_id)))
+                    evidence.append(dict(id=task_id, **task, verification=verification.load(db,task_id,readonly=True)))
             if evidence:
-                reviews = [unit for unit in echoes.units(db).values() if unit["body_id"] in identities]
+                reviews = [unit for unit in echoes.units(db,readonly=True).values() if unit["body_id"] in identities]
         return dict(entityId=uid, projectionId=projectionId, revision=state["revision"],
                     bodies=[b for key, b in bodies.items() if key in nearby],
                     notes=[note for key, (_, note) in nodes.items() if key in nearby],
@@ -391,6 +398,7 @@ def undo(x_revision: int = Header(), path: str | None = None):
         if not before["history"]:
             raise HTTPException(409)
         previous = json.loads(db.scalar(text("SELECT previous FROM structure_history ORDER BY revision DESC LIMIT 1")))
+        surface_layout.validate_aliases(db,previous["aliases"])
         sky = db.scalar(text("SELECT data FROM sky WHERE id=1")) if db.dialect.has_table(db, "sky") else None
         validate_projections(previous["links"], {b["id"] for b in json.loads(sky or "[]")})
         db.execute(text("DELETE FROM knowledge_links"))
@@ -413,6 +421,7 @@ def merge(data: Merge, x_revision: int = Header(), path: str | None = None):
         active = nodes.keys() - before["aliases"].keys()
         if data.node == data.target or not {data.node, data.target} <= active:
             raise HTTPException(409)
+        surface_layout.validate_note_merge(db,data.node,data.target)
         for link in before["links"]:
             if link["node"] != data.node and (link["kind"] == "投影" or link["target"] != data.node):
                 continue
@@ -820,6 +829,9 @@ app.include_router(workspace_picker.routes(current, authorize))
 
 import approval
 app.include_router(approval.router(current, database, authorize, Body, persist_sky))
+
+import surface_layout
+app.include_router(surface_layout.router(active_workspace,database,authorize,structure,record))
 
 app.mount("/", StaticFiles(directory=Path(__file__).parent / "frontend/dist", html=True))
 

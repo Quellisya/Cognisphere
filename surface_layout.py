@@ -1,0 +1,434 @@
+"""B3 formal knowledge placement — not a note store, grader or reward ledger.
+
+A placement is an explicit, versioned confirmation binding a new formal
+knowledge identity to existing note IDs and a real planet. Reads only project
+persistent placement + existing independent verification evidence; no writes.
+"""
+from hashlib import sha256
+import hmac
+import json
+import math
+from datetime import datetime, timezone
+from typing import Annotated, Literal
+import secrets
+from uuid import NAMESPACE_URL, uuid5, uuid4
+
+from fastapi import APIRouter, Depends, HTTPException
+from pydantic import BaseModel, ConfigDict, Field
+from sqlalchemy import text
+
+import notes
+
+
+TABLE = "surface_knowledge_layout"
+HISTORY = "surface_knowledge_history"
+SPACING = 24
+X_LIMIT, Z_LIMIT = 3200, 3200
+_SECRET = secrets.token_bytes(32)
+
+
+class Place(BaseModel):
+    model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
+    path: str
+    planetId: str = Field(min_length=1, max_length=160)
+    noteId: str = Field(min_length=1, max_length=160)
+    name: str | None = Field(default=None, min_length=1, max_length=160)
+    relatedNoteIds: list[Annotated[str, Field(min_length=1,max_length=160)]] = Field(default_factory=list, max_length=32)
+
+
+class PlaceConfirm(Place):
+    previewToken: str = Field(min_length=64, max_length=64)
+
+
+class Move(BaseModel):
+    model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
+    path: str
+    planetId: str = Field(min_length=1, max_length=160)
+    plotId: str = Field(min_length=1, max_length=180)
+    x: int = Field(ge=-X_LIMIT, le=X_LIMIT, strict=True)
+    z: int = Field(ge=-Z_LIMIT, le=-40, strict=True)
+
+
+class MoveConfirm(Move):
+    previewToken: str = Field(min_length=64, max_length=64)
+
+
+class Appearance(BaseModel):
+    model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
+    path: str
+    planetId: str = Field(min_length=1,max_length=160)
+    plotId: str = Field(min_length=1,max_length=180)
+    style: Literal["jade","copper","slate"]
+    scale: float = Field(strict=True,ge=.8,le=1.2,allow_inf_nan=False)
+
+
+class AppearanceConfirm(Appearance):
+    previewToken: str = Field(min_length=64,max_length=64)
+
+
+def digest(value):
+    return sha256(json.dumps(value, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode()).hexdigest()
+
+
+def signed(value):
+    return hmac.new(_SECRET, digest(value).encode(), sha256).hexdigest()
+
+
+def has(db, table):
+    return db.dialect.has_table(db, table)
+
+
+def rows(db):
+    if not has(db,TABLE):
+        return []
+    return [json.loads(raw) for raw in db.scalars(text(
+        f"SELECT record FROM {TABLE} ORDER BY rowid"))]
+
+
+def make_table(db):
+    db.execute(text(f"""CREATE TABLE IF NOT EXISTS {TABLE} (
+        knowledge_id TEXT PRIMARY KEY, source_note_id TEXT NOT NULL UNIQUE,
+        planet_id TEXT NOT NULL, record TEXT NOT NULL)"""))
+
+
+def persist(db, entry, previous=None, operation=None):
+    make_table(db)
+    values = dict(id=entry["knowledgeId"], note=entry["sourceNoteId"],
+                  planet=entry["planetId"], record=json.dumps(entry, ensure_ascii=False))
+    if previous is not None:
+        changed = db.execute(text(f"UPDATE {TABLE} SET record=:record WHERE knowledge_id=:id AND planet_id=:planet"), values)
+        if changed.rowcount != 1:
+            raise HTTPException(409, "原地块已改变")
+    else:
+        db.execute(text(f"INSERT INTO {TABLE} VALUES (:id,:note,:planet,:record)"), values)
+    # A monotonic layout version prevents a stale preview from being revived
+    # if positions subsequently return to a previously used arrangement.
+    db.execute(text(f"""CREATE TABLE IF NOT EXISTS {HISTORY} (
+        seq INTEGER PRIMARY KEY, at TEXT NOT NULL, knowledge_id TEXT NOT NULL,
+        operation TEXT NOT NULL, before TEXT, after TEXT NOT NULL)"""))
+    db.execute(text(f"INSERT INTO {HISTORY}(at,knowledge_id,operation,before,after) VALUES (:at,:id,:op,:before,:after)"),
+               dict(at=datetime.now(timezone.utc).isoformat(),id=entry["knowledgeId"],
+                    op=operation or ("move" if previous is not None else "place"),
+                    before=json.dumps(previous,ensure_ascii=False),after=values["record"]))
+
+
+def aliases(db):
+    if not has(db,"structure_history"):
+        return {}
+    return json.loads(db.scalar(text("SELECT aliases FROM structure_history ORDER BY revision DESC LIMIT 1")) or "{}")
+
+
+def resolve(uid, redirects):
+    seen=set()
+    while uid in redirects:
+        if uid in seen:
+            raise HTTPException(409,"笔记存在无效的合并路径")
+        seen.add(uid)
+        uid=redirects[uid]
+    return uid
+
+
+def primary_index(layout, redirects):
+    result = {}
+    for entry in layout:
+        main = resolve(entry["sourceNoteId"], redirects)
+        if main in result and result[main]["knowledgeId"] != entry["knowledgeId"]:
+            raise HTTPException(409,"多个正式知识共享主归属，需明确处理")
+        result[main] = entry
+    return result
+
+
+def validate_aliases(db, redirects):
+    primary_index(rows(db), redirects)
+
+
+def validate_note_merge(db, node, target):
+    """Merging note sources is not permission to merge two formal knowledge IDs."""
+    existing = primary_index(rows(db), aliases(db))
+    if node in existing and target in existing and existing[node]["knowledgeId"] != existing[target]["knowledgeId"]:
+        raise HTTPException(409,"两篇笔记已分别归属于正式知识，请先确认知识迁移或合并")
+
+
+def validate_planets(db, bodies):
+    """Actual placement must not be orphaned by a generic celestial deletion."""
+    by_id = {body.id: body.model_dump() for body in bodies}
+    for entry in rows(db):
+        if not is_planet(by_id.get(entry["planetId"]),by_id):
+            raise HTTPException(409,"行星已有正式知识地块，请先进行明确迁移")
+
+
+def is_planet(body, by_id):
+    if not body or body.get("kind")!="天体" or body.get("celestial")=="卫星":
+        return False
+    return body.get("celestial")=="行星" or not body.get("parent") or by_id.get(body["parent"],{}).get("kind")=="星系"
+
+
+def load_context(db, root, planet):
+    raw = db.scalar(text("SELECT data FROM sky WHERE id=1")) if has(db,"sky") else None
+    bodies = {body["id"]:body for body in json.loads(raw or "[]")}
+    if not is_planet(bodies.get(planet), bodies):
+        raise HTTPException(404,"行星不存在或不是可布置的行星")
+    redirects=aliases(db)
+    layout=rows(db)
+    records=notes.scan(root/"knowledge")
+    links=[dict(row) for row in db.execute(text("SELECT * FROM knowledge_links ORDER BY id")).mappings()] if has(db,"knowledge_links") else []
+    workspace_id=db.scalar(text("SELECT id FROM workspaces"))
+    actual={
+        "workspaceId":workspace_id,"planetId":planet,
+        "layout":layout,"bodyIds":set(bodies),"notes":{uid:note for uid,(_,note) in records.items()},
+        "links":links,"aliases":redirects,
+        "primary":primary_index(layout,redirects),
+    }
+    version=db.scalar(text(f"SELECT COALESCE(MAX(seq),0) FROM {HISTORY}")) if has(db,HISTORY) else 0
+    actual["revision"]=digest({"version":version,"layout":layout})
+    return actual
+
+
+def grouping(planet,x,z):
+    # Districts are spatial, not inferred knowledge taxonomy. 6x4 lots,
+    # 24m between centres, 18m street gap at district boundaries.
+    u=math.floor((x+72)/162)
+    v=math.floor((-z-52)/114)
+    district=f"district:{planet}:{u}:{v}"
+    city=f"city:{planet}:{u//2}:{v//2}"
+    region=f"region:{planet}:{u//8}:{v//8}"
+    return dict(regionId=region,cityId=city,districtId=district)
+
+
+def collision(layout, planet, x, z, ignore=None):
+    return any(entry["planetId"]==planet and entry["id"]!=ignore and
+               abs(entry["x"]-x)<SPACING and abs(entry["z"]-z)<SPACING for entry in layout)
+
+
+def choose_position(layout,planet):
+    # Consider only the established bank side of the spherical local chart.
+    # A nearest-district expansion adds neighbours rather than moving incumbents.
+    by_cell={}
+    for entry in layout:
+        if entry["planetId"]==planet:
+            by_cell.setdefault((entry["x"]//SPACING,entry["z"]//SPACING),[]).append(entry)
+    def free(x,z):
+        i,j=x//SPACING,z//SPACING
+        return not any(abs(e["x"]-x)<SPACING and abs(e["z"]-z)<SPACING
+                       for di in (-1,0,1) for dj in (-1,0,1)
+                       for e in by_cell.get((i+di,j+dj),[]))
+    for radius in range(60):
+        for v in range(radius+1):
+            d=radius-v
+            for u in ([d,-d] if d else [0]):
+                for row in range(4):
+                    for col in range(6):
+                        x=u*162-60+col*SPACING
+                        z=-64-v*114-row*SPACING
+                        if -X_LIMIT<=x<=X_LIMIT and -Z_LIMIT<=z<=-40 and free(x,z):
+                            return x,z
+    raise HTTPException(409,"当前地表布置区已满")
+
+
+def recipe(uid):
+    # The recipe is an explicit persisted version compatible with G0's
+    # ordinary archetypes, not a classifier keyed to the knowledge subject.
+    raw=sha256(uid.encode()).digest()
+    return dict(version=1,artRevision=2,seed=int.from_bytes(raw[:4],"big"),
+                archetype=("arcade","terrace","rotunda")[raw[4]%3],
+                style=("jade","copper","slate")[raw[5]%3],
+                components=dict(window=raw[6]%3,roof=raw[7]%3,equipment=raw[8]%3))
+
+
+def label(note):
+    return next((line.strip().lstrip("#").strip()[:160] for line in note["body"].splitlines()
+                 if line.strip().lstrip("#").strip()),"未命名知识")
+
+
+def independent_tasks(db, context):
+    # Read the canonical existing frozen task and its current assessment.
+    # No model call, score recomputation, contribution or reward writes.
+    result={}
+    if not has(db,"verification") or not has(db,"cognitive_tasks"):
+        return result
+    for uid, snapshot, verification in db.execute(text("""SELECT t.id,t.snapshot,v.state
+        FROM cognitive_tasks t JOIN verification v ON t.id=v.task ORDER BY t.id""")):
+        task=json.loads(snapshot); state=json.loads(verification)
+        body_id=task.get("body_id")
+        if not body_id:
+            continue
+        criteria=task.get("criteria",[])
+        if not criteria:
+            continue
+        qualified=set()
+        for item in state.get("history",[]):
+            index=item.get("index")
+            if (isinstance(index,int) and not isinstance(index,bool) and 0<=index<len(criteria)
+                    and item.get("passed") is True and item.get("mode")=="独立"
+                    and item.get("confidence")=="high" and item.get("sufficient") is True
+                    and item.get("critical_error") is False and item.get("score") in (3,4)):
+                qualified.add(index)
+        if len(qualified)==len(criteria):
+            result.setdefault(resolve(body_id,context["aliases"]),[]).append(uid)
+    return result
+
+
+def decorate(entry,context,evidence):
+    note_id=resolve(entry["sourceNoteId"],context["aliases"])
+    note_ids=list(dict.fromkeys(resolve(n,context["aliases"]) for n in entry["noteRefs"]))
+    missing=note_id not in context["notes"]
+    task_ids=sorted(set(evidence.get(entry["knowledgeId"],[]))|set(evidence.get(note_id,[])))
+    return dict(entry,scale=entry.get("scale",1),noteId=note_id,noteIds=note_ids,sourceMissing=missing,
+                evidenceTaskIds=task_ids,status="unlocked" if task_ids else "pending",stage=1 if task_ids else 0)
+
+
+def view(db,context):
+    planet=context["planetId"]
+    evidence=independent_tasks(db,context)
+    visible=[decorate(e,context,evidence) for e in context["layout"] if e["planetId"]==planet]
+    known={e["knowledgeId"] for e in visible}
+    mapped=[]
+    for edge in context["links"]:
+        if edge["kind"]=="投影":
+            continue
+        a=context["primary"].get(resolve(edge["node"],context["aliases"]))
+        b=context["primary"].get(resolve(edge["target"],context["aliases"]))
+        if a and b and a["knowledgeId"]!=b["knowledgeId"] and known & {a["knowledgeId"],b["knowledgeId"]}:
+            mapped.append(dict(id=edge["id"],node=a["knowledgeId"],target=b["knowledgeId"],
+                               kind=edge["kind"],sourceNoteId=edge["node"],targetNoteId=edge["target"]))
+    unplaced={}
+    for edge in context["links"]:
+        node=resolve(edge["node"],context["aliases"])
+        if edge["kind"]=="投影" and edge["target"]==planet and node in context["notes"] and node not in context["primary"]:
+            unplaced[node]=dict(noteId=node,name=label(context["notes"][node]))
+    return dict(planetId=planet,revision=context["revision"],plots=visible,links=mapped,unplaced=list(unplaced.values()))
+
+
+def plan_place(db,context,data):
+    source=resolve(data.noteId,context["aliases"])
+    refs=list(dict.fromkeys([source,*[resolve(n,context["aliases"]) for n in data.relatedNoteIds]]))
+    if any(n not in context["notes"] for n in refs):
+        raise HTTPException(404,"笔记不存在或已失效")
+    if source in context["primary"]:
+        existing=context["primary"][source]
+        raise HTTPException(409,dict(message="原笔记已有正式知识地块，添加引用不重复建造",
+                                    knowledgeId=existing["knowledgeId"],planetId=existing["planetId"]))
+    uid=str(uuid5(NAMESPACE_URL,f"cognisphere:{context['workspaceId']}:formal-knowledge:{source}"))
+    if uid in context["notes"] or uid in context["bodyIds"] or any(row["knowledgeId"]==uid for row in context["layout"]):
+        raise HTTPException(409,"正式知识身份冲突")
+    planet=context["planetId"]
+    x,z=choose_position(context["layout"],planet)
+    entry=dict(id="plot:"+uid,knowledgeId=uid,sourceNoteId=source,noteRefs=refs,
+               planetId=planet,x=x,z=z,scale=1,name=data.name or label(context["notes"][source]),
+               recipe=recipe(uid),**grouping(planet,x,z))
+    will_link=not any(edge["kind"]=="投影" and edge["node"]==source and edge["target"]==planet for edge in context["links"])
+    after=decorate(entry,context,independent_tasks(db,context))
+    receipt=dict(operation="place",workspace=context["workspaceId"],revision=context["revision"],after=after,
+                 willLink=will_link,versions={uid:context["notes"][uid]["expected_version"] for uid in refs})
+    return entry,dict(previewToken=signed(receipt),revision=context["revision"],before=None,after=after,willLink=will_link)
+
+
+def plan_move(db,context,data):
+    entry=next((row for row in context["layout"] if row["id"]==data.plotId and row["planetId"]==data.planetId),None)
+    if not entry:
+        raise HTTPException(404,"地块不存在")
+    if (entry["x"],entry["z"])==(data.x,data.z):
+        raise HTTPException(422,"位置没有变化")
+    if collision(context["layout"],data.planetId,data.x,data.z,entry["id"]):
+        raise HTTPException(409,"新位置与其他地块重叠")
+    next_entry={**entry,"x":data.x,"z":data.z,**grouping(data.planetId,data.x,data.z)}
+    evidence=independent_tasks(db,context)
+    before,after=decorate(entry,context,evidence),decorate(next_entry,context,evidence)
+    receipt=dict(operation="move",workspace=context["workspaceId"],revision=context["revision"],before=before,after=after)
+    return next_entry,dict(previewToken=signed(receipt),revision=context["revision"],before=before,after=after)
+
+
+def plan_appearance(db,context,data):
+    entry=next((row for row in context["layout"] if row["id"]==data.plotId and row["planetId"]==data.planetId),None)
+    if not entry:
+        raise HTTPException(404,"地块不存在")
+    if entry["recipe"]["style"]==data.style and entry.get("scale",1)==data.scale:
+        raise HTTPException(422,"外观没有变化")
+    # Every lot reserves the same 24m clearance envelope, including the largest
+    # supported recipe scale. Imported conflicting placement must not be edited.
+    if collision(context["layout"],data.planetId,entry["x"],entry["z"],entry["id"]):
+        raise HTTPException(409,"地块存在重叠，需先调整位置")
+    next_entry={**entry,"recipe":{**entry["recipe"],"style":data.style},"scale":data.scale}
+    evidence=independent_tasks(db,context)
+    before,after=decorate(entry,context,evidence),decorate(next_entry,context,evidence)
+    receipt=dict(operation="appearance",workspace=context["workspaceId"],revision=context["revision"],before=before,after=after)
+    return next_entry,dict(previewToken=signed(receipt),revision=context["revision"],before=before,after=after)
+
+
+def router(active_workspace,database,authorize,structure,record_link):
+    api=APIRouter(prefix="/api/v2/surface")
+    @api.get("")
+    def read(path:str,planetId:str):
+        with notes.lock:
+            root=active_workspace(path)
+            with database(root).begin() as db:
+                return view(db,load_context(db,root,planetId))
+
+    @api.post("/place-preview",dependencies=[Depends(authorize)])
+    def place_preview(data:Place):
+        with notes.lock:
+            root=active_workspace(data.path)
+            with database(root).begin() as db:
+                return plan_place(db,load_context(db,root,data.planetId),data)[1]
+
+    @api.post("/place",dependencies=[Depends(authorize)])
+    def place(data:PlaceConfirm):
+        with notes.lock:
+            root=active_workspace(data.path)
+            with database(root).begin() as db:
+                db.exec_driver_sql("BEGIN IMMEDIATE")
+                context=load_context(db,root,data.planetId)
+                entry,preview=plan_place(db,context,data)
+                if not hmac.compare_digest(data.previewToken,preview["previewToken"]):
+                    raise HTTPException(409,"预览已失效，请重新确认")
+                if preview["willLink"]:
+                    before=structure(db)
+                    db.execute(text("INSERT INTO knowledge_links VALUES (:id,:node,:target,'投影')"),
+                               dict(id=str(uuid4()),node=entry["sourceNoteId"],target=data.planetId))
+                    record_link(db,before,"正式知识归属 · "+entry["name"],before["aliases"])
+                persist(db,entry)
+                return view(db,load_context(db,root,data.planetId))
+
+    @api.post("/move-preview",dependencies=[Depends(authorize)])
+    def move_preview(data:Move):
+        with notes.lock:
+            root=active_workspace(data.path)
+            with database(root).begin() as db:
+                return plan_move(db,load_context(db,root,data.planetId),data)[1]
+
+    @api.post("/move",dependencies=[Depends(authorize)])
+    def move(data:MoveConfirm):
+        with notes.lock:
+            root=active_workspace(data.path)
+            with database(root).begin() as db:
+                db.exec_driver_sql("BEGIN IMMEDIATE")
+                context=load_context(db,root,data.planetId)
+                entry,preview=plan_move(db,context,data)
+                if not hmac.compare_digest(data.previewToken,preview["previewToken"]):
+                    raise HTTPException(409,"预览已失效，请重新确认")
+                previous=next(row for row in context["layout"] if row["id"]==entry["id"])
+                persist(db,entry,previous=previous)
+                return view(db,load_context(db,root,data.planetId))
+
+    @api.post("/appearance-preview",dependencies=[Depends(authorize)])
+    def appearance_preview(data:Appearance):
+        with notes.lock:
+            root=active_workspace(data.path)
+            with database(root).begin() as db:
+                return plan_appearance(db,load_context(db,root,data.planetId),data)[1]
+
+    @api.post("/appearance",dependencies=[Depends(authorize)])
+    def appearance(data:AppearanceConfirm):
+        with notes.lock:
+            root=active_workspace(data.path)
+            with database(root).begin() as db:
+                db.exec_driver_sql("BEGIN IMMEDIATE")
+                context=load_context(db,root,data.planetId)
+                entry,preview=plan_appearance(db,context,data)
+                if not hmac.compare_digest(data.previewToken,preview["previewToken"]):
+                    raise HTTPException(409,"预览已失效，请重新确认")
+                previous=next(row for row in context["layout"] if row["id"]==entry["id"])
+                persist(db,entry,previous=previous,operation="appearance")
+                return view(db,load_context(db,root,data.planetId))
+    return api
+

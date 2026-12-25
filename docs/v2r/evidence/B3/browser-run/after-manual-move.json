@@ -1,0 +1,129 @@
+{
+  "planetId": "3934500e-cec8-4982-afe7-a8ca61497904",
+  "revision": "5f4e0b776f8f758305176ef13a0167d87062647c8722eb1572fe516fb765603a",
+  "plots": [
+    {
+      "id": "plot:160c10e7-b7bc-59b2-84dd-1003fbec9705",
+      "knowledgeId": "160c10e7-b7bc-59b2-84dd-1003fbec9705",
+      "sourceNoteId": "09478356-85b6-4f42-886c-a1d1c9b29804",
+      "noteRefs": [
+        "09478356-85b6-4f42-886c-a1d1c9b29804"
+      ],
+      "planetId": "3934500e-cec8-4982-afe7-a8ca61497904",
+      "x": 1300,
+      "z": -190,
+      "scale": 1,
+      "name": "矩阵乘法验收笔记",
+      "recipe": {
+        "version": 1,
+        "artRevision": 2,
+        "seed": 4026293513,
+        "archetype": "terrace",
+        "style": "jade",
+        "components": {
+          "window": 2,
+          "roof": 1,
+          "equipment": 1
+        }
+      },
+      "regionId": "region:3934500e-cec8-4982-afe7-a8ca61497904:1:0",
+      "cityId": "city:3934500e-cec8-4982-afe7-a8ca61497904:4:0",
+      "districtId": "district:3934500e-cec8-4982-afe7-a8ca61497904:8:1",
+      "noteId": "09478356-85b6-4f42-886c-a1d1c9b29804",
+      "noteIds": [
+        "09478356-85b6-4f42-886c-a1d1c9b29804"
+      ],
+      "sourceMissing": false,
+      "evidenceTaskIds": [
+        "b1442f31-452a-4837-bbfa-3b3e5d5c9f2a"
+      ],
+      "status": "unlocked",
+      "stage": 1
+    },
+    {
+      "id": "plot:2d019031-535b-5354-b4db-01e4b6ededeb",
+      "knowledgeId": "2d019031-535b-5354-b4db-01e4b6ededeb",
+      "sourceNoteId": "2a5ce525-2eef-448c-913b-30ff53615561",
+      "noteRefs": [
+        "2a5ce525-2eef-448c-913b-30ff53615561"
+      ],
+      "planetId": "3934500e-cec8-4982-afe7-a8ca61497904",
+      "x": -36,
+      "z": -64,
+      "scale": 1,
+      "name": "线性映射验收笔记",
+      "recipe": {
+        "version": 1,
+        "artRevision": 2,
+        "seed": 1310307778,
+        "archetype": "terrace",
+        "style": "slate",
+        "components": {
+          "window": 0,
+          "roof": 0,
+          "equipment": 0
+        }
+      },
+      "regionId": "region:3934500e-cec8-4982-afe7-a8ca61497904:0:0",
+      "cityId": "city:3934500e-cec8-4982-afe7-a8ca61497904:0:0",
+      "districtId": "district:3934500e-cec8-4982-afe7-a8ca61497904:0:0",
+      "noteId": "2a5ce525-2eef-448c-913b-30ff53615561",
+      "noteIds": [
+        "2a5ce525-2eef-448c-913b-30ff53615561"
+      ],
+      "sourceMissing": false,
+      "evidenceTaskIds": [
+        "75103115-4ed8-4f8f-a327-51b0b2e33f9b"
+      ],
+      "status": "unlocked",
+      "stage": 1
+    },
+    {
+      "id": "plot:e218e8af-dfff-5252-b7d6-1d143de02d95",
+      "knowledgeId": "e218e8af-dfff-5252-b7d6-1d143de02d95",
+      "sourceNoteId": "170431a5-066e-41ce-89bb-37b0884c1016",
+      "noteRefs": [
+        "170431a5-066e-41ce-89bb-37b0884c1016"
+      ],
+      "planetId": "3934500e-cec8-4982-afe7-a8ca61497904",
+      "x": -12,
+      "z": -64,
+      "scale": 1,
+      "name": "未核验待建笔记",
+      "recipe": {
+        "version": 1,
+        "artRevision": 2,
+        "seed": 1172607424,
+        "archetype": "terrace",
+        "style": "jade",
+        "components": {
+          "window": 0,
+          "roof": 0,
+          "equipment": 1
+        }
+      },
+      "regionId": "region:3934500e-cec8-4982-afe7-a8ca61497904:0:0",
+      "cityId": "city:3934500e-cec8-4982-afe7-a8ca61497904:0:0",
+      "districtId": "district:3934500e-cec8-4982-afe7-a8ca61497904:0:0",
+      "noteId": "170431a5-066e-41ce-89bb-37b0884c1016",
+      "noteIds": [
+        "170431a5-066e-41ce-89bb-37b0884c1016"
+      ],
+      "sourceMissing": false,
+      "evidenceTaskIds": [],
+      "status": "pending",
+      "stage": 0
+    }
+  ],
+  "links": [
+    {
+      "id": "29e6aa3c-5762-489e-8c36-83093873b8cf",
+      "node": "160c10e7-b7bc-59b2-84dd-1003fbec9705",
+      "target": "2d019031-535b-5354-b4db-01e4b6ededeb",
+      "kind": "依赖",
+      "sourceNoteId": "09478356-85b6-4f42-886c-a1d1c9b29804",
+      "targetNoteId": "2a5ce525-2eef-448c-913b-30ff53615561"
+    }
+  ],
+  "unplaced": []
+}

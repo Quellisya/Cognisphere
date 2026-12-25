@@ -39,9 +39,12 @@ class Question(BaseModel):
     question: str = Field(min_length=1, max_length=1000)
 
 
-def load(db, uid):
-    db.execute(text("""CREATE TABLE IF NOT EXISTS verification (
-        task TEXT PRIMARY KEY, revision INTEGER, state TEXT)"""))
+def load(db, uid, *, readonly=False):
+    if not readonly:
+        db.execute(text("""CREATE TABLE IF NOT EXISTS verification (
+            task TEXT PRIMARY KEY, revision INTEGER, state TEXT)"""))
+    elif not db.dialect.has_table(db,"verification"):
+        return dict(revision=0, history=[], current=None, count=0)
     state = db.scalar(text("SELECT state FROM verification WHERE task=:id"), dict(id=uid))
     return json.loads(state) if state else dict(revision=0, history=[], current=None, count=0)
 

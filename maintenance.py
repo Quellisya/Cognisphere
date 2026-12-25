@@ -98,6 +98,10 @@ def routes(current, database, authorize):
             return
         store = database(root)
         with lock, store.begin() as db:
+            # A workspace that has never used maintenance has no pending work.
+            # Do not create an empty table as a side effect of an ordinary reopen.
+            if not db.dialect.has_table(db,"maintenance"):
+                return
             jobs = query(db)
             for job in jobs:
                 if job["state"] == "处理中" and job["mode"] == "online":

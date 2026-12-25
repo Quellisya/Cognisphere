@@ -1,0 +1,282 @@
+{
+  "status": "failed",
+  "source_inputs_sha256": {
+    "approval.py": "1d2be11178cd49c3a9412c1f29c534c13b513783cf6dc011c1ddbde59a40fb87",
+    "frontend/index.html": "6720e98548ce879585b920a8cce198f61b17672eb0f87f076bd3b7cea240041e",
+    "frontend/package-lock.json": "cb54893832acb85d15575edccb4f4ad9ccf21b7af5c26935de3dd10340ace2fa",
+    "frontend/src/Analogy.tsx": "242ef90ceab2b6e6bd99111d1c7ec59d30aad4e447b1fc00dce8d4e25f734cb5",
+    "frontend/src/App.test.tsx": "2c8d5a670c19bd61ed7d66aeb5d0d8b244214d401332136ce89f592ec9cb390e",
+    "frontend/src/App.tsx": "a0cf4ba2499d2c5177537bdf971f5499af0cc8d35e153eee05c1b2c154d94fbc",
+    "frontend/src/Approval.test.tsx": "360da9763a172ac0030d18a49d568f1547ac6c8f222956a20fc1f045bf657ce5",
+    "frontend/src/Approval.tsx": "4047808e2dd4c122f5bc9524cbb5948959cf10bd635ae000eeae30883b1146a9",
+    "frontend/src/Assistant.test.tsx": "385eed0003cb180de928b6089dc49ea0e97fc5bc9e04763e9ab95297ef6e2877",
+    "frontend/src/Backup.tsx": "b466e0601b18a258b38d509ed4e2d610f7e65672ec892981aad4290fef17c0f7",
+    "frontend/src/BodyEditor.tsx": "29de4dfe9cd5d5227578105a0df19876dfc2073388350b934f1df2275b2f0ffe",
+    "frontend/src/Camera.test.tsx": "1cb2c1529170f952480c3f92e724a572247001c08e2f44b65e49be8ffd13b5f9",
+    "frontend/src/Camera.tsx": "518a8fd90f5ba78209428302ac47d0a66709b1d4fc82f3c05e410e98816f7b33",
+    "frontend/src/Celestials.tsx": "2dbe9fbcfb25ccb4cc2b63592d9ad6a11e8a89f06150d3f47addfcb21dbb43cc",
+    "frontend/src/Chat.tsx": "c45ad7af1d0e206c8aa30ee060b069cc844e4aa8be609119f060b2658fa5f892",
+    "frontend/src/Chronicle.tsx": "c7fc757292253e4d05422b1da29488276013eb47c0cab607b43dee0cca89fddc",
+    "frontend/src/Contributions.tsx": "fa76b1f5c4a43b8303d7d12b4b14d9119fb6a57a0d036a40b5ce2087c3145cd9",
+    "frontend/src/Controls.test.tsx": "39dbbeff95b1e7a7a8683c2f55ab942958e24cba8f8d20209e6a0ef2b00be509",
+    "frontend/src/Controls.tsx": "b5bb549e3b19455b91be1e84b8d4fa4dbfeb475aa7463a6a14ffdca27ace53d5",
+    "frontend/src/CreateWorkspace.tsx": "e398f78e5595f5f69fc1842a9f7ffa5cf2e89f305b0037acc5cf47f3ff58f7d2",
+    "frontend/src/DemoPlanets.tsx": "1a511729896af1ad07d478d31df587e074f65eed64ea5c40b7a5c03e386517aa",
+    "frontend/src/Details.test.tsx": "dca841144ebd597edfebd5403afe036323635ab85675ebac80757e2de311ba76",
+    "frontend/src/Display.test.tsx": "8dbf357d5085ef36d7478d9afa9b862a97f0e3c569d1ecbfab77a750211a7583",
+    "frontend/src/Display.tsx": "420149f4a3178050d194af6e40a0b5ccdeb70bfb5090460f6de1b1b6895f4db6",
+    "frontend/src/Echoes.tsx": "ee4224bc08437442a4dd871f93dbf6b2d9083f744ea8027f258e2d23f5df66bb",
+    "frontend/src/Exam.tsx": "29bf2df7541665c57131f6bec4305779146be76806956b324cb92ea79e0d0f1f",
+    "frontend/src/ExternalResources.tsx": "56c4aa313fb5e3f9e15c337f53a7d49f21f8a8b54f74941f9355f6e1f484aea4",
+    "frontend/src/Goals.tsx": "9c75a888b26faa9fb1cf291fc7572fd0afb518de9997fac8eda15a78280297b4",
+    "frontend/src/Graph.test.tsx": "5f48807d32a3aefc06a54f69f1a3b6aaf712930e04e60f34a17da5e708032d04",
+    "frontend/src/Graph.tsx": "22128de1e695990f203a9f5693db28bb03cc143966a861c8824b031282a49500",
+    "frontend/src/Growth.tsx": "5ad32f99e7af87643fa7a3ef8fec4d6d3168ba5a471e169983f5c6bf288ebb29",
+    "frontend/src/Guide.test.tsx": "8a6b7c35884422c1292038ee788bb49b879f65e1f1c16729afef81fa1c3d0e06",
+    "frontend/src/GuideConversation.test.tsx": "6b461538644c295d185fcb129fb4b31c0bb2402b7d09370c26e7a83fd02c21a1",
+    "frontend/src/LegacyApp.tsx": "1a08b615dc430b1cd4e975f57a6c541cc3fccd1909931c0136a45a4507f8f02f",
+    "frontend/src/Maintenance.tsx": "20710807e26b1799344c38f13ee05f773381fabba793918a2daf98af1353eba2",
+    "frontend/src/Notes.tsx": "19c74c17a4abab84fc3421369807e8cef0a1d313b5c365f6d3047709648da927",
+    "frontend/src/OnlineSettings.tsx": "e1e38371dae046a3252a7b2c069c1d18308261d9c54bec109b3f03ace9a366d0",
+    "frontend/src/Papers.tsx": "15421764a4438a3478913a68d8cf8af68db62ab72fd8cdba4bd673682de172e0",
+    "frontend/src/Personalization.tsx": "52587e1f273dc31252159195bc1b6ab685270335c612a690e48e3007ead709f3",
+    "frontend/src/PlanetGraph.test.tsx": "0c61c9c4e47b9b14c14664cc0508f6f008ff355691a7864ce72095cf4be61859",
+    "frontend/src/PlanetGraph.tsx": "76be2fbb162c2e1f072fa69af76fc203d57fa99862fda028c3e86b908676ef98",
+    "frontend/src/PlanetScene.tsx": "b098114b64a3ab38ec426e679601e049517ef1ce0c0c5426e75b1e2e6c7a8bf7",
+    "frontend/src/Planner.tsx": "bf4fe36c534f97e0698bd6935574d71a6b17b8c728f053db1d18c40f36835a81",
+    "frontend/src/Profile.tsx": "299963ee835a56ce1f6d42ac5d71a982ed9ccdaefe327d6f9cd2e8f6d9063cb5",
+    "frontend/src/Projection.test.tsx": "e950a2bbe0716534aa4843dd074350fa810c09f1a87d00377b0778184780e81d",
+    "frontend/src/Proposal.tsx": "8fac54d92629fdd9c27de31b7cd9682401d5da2ffebd8f15fb9d9481726fe21a",
+    "frontend/src/Resources.tsx": "97766b26a6302fc870fd32240f3156e469e53a83afb2b4220e59aa7b0eb5b202",
+    "frontend/src/Scene.test.tsx": "b8188a402e865da76c1ca96352d8ab057e97cc18c8f1192be24a68bbb3376973",
+    "frontend/src/Sharing.tsx": "8ed2f885113c16182c1d66421db0844bc673a4d0d845c52df81f9f7017a0ad4a",
+    "frontend/src/SharingScale.test.tsx": "8de330ccf47022a0f8340141982f93101ef7525e66e6adc7622aad8edb10ee4e",
+    "frontend/src/Space.test.tsx": "33283068eaf098d5136b94e86e2e032ae6c7d5c3b6efc667220232060d68af31",
+    "frontend/src/Space.tsx": "4e5cb0a47ce2b5fdd05cb60f98f909512ef640fa37ab89ef60780412c2967289",
+    "frontend/src/StableNoteLink.test.ts": "a271815e8815003a1de7d9b770cd288142262d76feaf4efdbd012d4f1870ae0d",
+    "frontend/src/StableNoteLink.ts": "bd6b884b35cf721f9ba8314ce7c5933dd455a11b4257e4c0ad40432ecb98ed7e",
+    "frontend/src/StableNoteNavigation.test.tsx": "2cd7c45fef5caacdf276d9ea2219fbbf5af127a0be7e845b78da98d15b0b478c",
+    "frontend/src/StagePath.tsx": "b591d54522b20f86a22dfd243813fc5f1a69328883ac303538257c9573208f93",
+    "frontend/src/Structure.tsx": "71bad70917e34740b6193f5ad2ae14ece3a0e6685aa643bb6293944170cd127d",
+    "frontend/src/Tasks.tsx": "ad9f1d0e513a2e703117012cd44b30739bd2d29979c98611e8c534855bda3850",
+    "frontend/src/V2RApp.test.tsx": "f2e436409da7925601cbe440ba23799fd04933148fb6cfb68f22c5374ed7b154",
+    "frontend/src/V2RFeatureFlight.test.ts": "cba835bbc028ed97ebdd25a44186007d6ad92b1fe9ec0e5e3e15fba61144d19d",
+    "frontend/src/V2RFeatureFlight.ts": "73326ebbdf9ec8a82b7cfc2e7dcf6060dbdb9fed5c1abb31deb9ab4e4dabbbb0",
+    "frontend/src/V2RFlightEntry.test.ts": "b2785c3a88dcb23348ce3dab9b3a584f970352ce3617b8712d605cf70d26fdd5",
+    "frontend/src/V2RFlightEntry.ts": "b3317d927861494d1b705a4bd565ea0996addab71edc7920257bf9e652357f58",
+    "frontend/src/V2RFlightModel.test.ts": "307e251aad12abd7c929f129b01543f5e17020f0fe4fb6557a5d3173dc0f2710",
+    "frontend/src/V2RFlightModel.ts": "3901f4c040e6d13b18277c2518d5e7485fc50064ddaade23c691900694b75aef",
+    "frontend/src/V2RFlightScene.test.tsx": "88a6caa2eab672029599d39cf32b7feeee10a1b13f5c35e8fd8d4c2cf5d28725",
+    "frontend/src/V2RFlightScene.tsx": "9cc4ff5862a213048547dbdeddf9fc123a46376fb6ecc9d8e84fb422af93d694",
+    "frontend/src/V2RFlightTerrain.test.ts": "c7c1aaed6d4072eb715b631ec1fa5021ee004ace233f08d0fa8459ced6d61089",
+    "frontend/src/V2RFlightTerrain.ts": "3c259705210f132b4c70ebf407a44a51ef071bcd3ba7f944ccba052770f525f3",
+    "frontend/src/V2RKnowledgeLandscape.test.ts": "5a63b225b8fbe5abc6de4e4c677cb6229a45cb24a05a6c53715801bb1d5b66a2",
+    "frontend/src/V2RKnowledgeLandscape.ts": "30e76677ad101ac9dd1a507033669c7ad4324705fc5def2e2523cfce46f2f888",
+    "frontend/src/V2RSceneModel.test.ts": "484f263462e11895d4a5bfeb03c196b34357924d3611afe5a6568af4a8811ac6",
+    "frontend/src/V2RSceneModel.ts": "a772ddcb0d8f1e8edf9d2e2856a7612bfcaaaeef6fc5ea13a0dca7fa0c4bf5cb",
+    "frontend/src/V2RSurfaceClient.ts": "8e92739007fc03fb4399dfacbb5164a183557f949bbcf966ebcae14049d5048d",
+    "frontend/src/V2RSurfacePanels.test.tsx": "553619d0abe4ff38823c148c8b5e9307823e1db4d61d85d045f5f4ab5bb53787",
+    "frontend/src/V2RSurfacePanels.tsx": "76ee10095dcb48bf9ded0ceb0669abf4b35227abae0917b11f24027b44a6033e",
+    "frontend/src/V2RUniverseScene.tsx": "083e8f01b04b78268c9693732ae12b1b5f37c020563124a8ecb480fd361e7205",
+    "frontend/src/V2RWorkbench.test.tsx": "d6b24d3d71ac14c1076acbb6edc34d1e1c0c376b69369be7bec0aa0f6d09e139",
+    "frontend/src/V2RWorkbench.tsx": "9f62441166ffc76d4f615789ff20266db275e8bc6eee638aaa970b1a376c4c0c",
+    "frontend/src/V2RWorkspaceFlight.tsx": "e06b22098ef8a0073e7efc5efb4ad3d15371e6bdfad970d61529577403083bde",
+    "frontend/src/Verification.tsx": "f29d0c7dfa6bf01655a8fe3f86524ef0940b6d45278cac04ce18af277eaabcfa",
+    "frontend/src/Weekly.tsx": "7c40774de422bd40c22c2af21a4e4a07441b8f9bf885bfd77568dab6719ce7a7",
+    "frontend/src/WorkspacePicker.tsx": "132b8c47c19247ba2d99127d3635b2112cf950dd4cde33b5855fb1716ff3fa81",
+    "frontend/src/chat.css": "2a00ec6f08f3cd1a148d79a43d02a80232dcd089e0d73b35389c9302d7b24eda",
+    "frontend/src/controls.css": "803d7e7965e13391477983c382e52ad305b33fccf7ae4cfa0bd82c613f76300f",
+    "frontend/src/display.css": "ff19de26cb3978bb8c28bbf3b458dddcc54ba744ddb3ce968c251be177a07ee9",
+    "frontend/src/exam.css": "8f479114a1c8bc638ef7cd1b3a8ad9eaba2b75ec14a1038caba6fe9ca2631d7a",
+    "frontend/src/guideIntent.ts": "8393cffd551986bfc48ff8ba6e5fbf547147ea02887c7a6bcdf16155726b576e",
+    "frontend/src/main.tsx": "519ebbdcbf3eaa247a84d0aea97e810944cab47f5318e55745d7d156d6990961",
+    "frontend/src/planet-graph.css": "e7bf2fa2199154e5c39a050d1e9ef5a8087f0f22ed8fa18a83107570ba083483",
+    "frontend/src/planets.css": "9905f8c6f6d7db281b6dc7644fa12156d7e1e6d486e540e0733fde6b85e91015",
+    "frontend/src/saveFile.ts": "b1089267fc6e7f1c4c52fac59921b38418117c148629b279c67df13844473ff5",
+    "frontend/src/sky-shell.css": "f4f2498eade0adfc23512ccafb22a368ae3a5805c7fc739817e6ff7555320289",
+    "frontend/src/space.css": "d469097fea083da85338e9a33d6ab3e4186b9fe0d354f801ee10a76e4cf4a5ca",
+    "frontend/src/universe.css": "52d7723885d2724b1aefd031c9f7f90edf524a3d811251261f9f76a953bfb3ff",
+    "frontend/src/v2r-app.css": "1d8bfe24a59e8896d1ee27dc566e65ef6ef1592cbdcae500f13991e08234676c",
+    "frontend/src/v2r-flight-scene.css": "1f50a60dca2ecd6e1a9550a84c28a80a134b8189ac8b0a7a00228e872961b0df",
+    "frontend/src/v2r-surface-panels.css": "ac461d995d3a0b144809c73fa80c061a6f4a4013d50d4c0bc7c1e98294328995",
+    "frontend/src/v2r-universe-scene.css": "c48b68c7a8bce36399018ccbe40d2fbb77205c1a042efa93dd33b6a7b7e319ae",
+    "frontend/src/v2r-workbench.css": "0bb835e30eb76a39287c45a042794ba5922e8c30a566f05a3f6fe4794266210a",
+    "notes.py": "7902aa853c496491b6fc013519e9649d923a867bd65990698d5a4175256c7996",
+    "server.py": "da8b2347b8b9372fda82db4943c48242bc8aec05564dcb316d7783472829642c",
+    "workspace_picker.py": "de3ac9a7d2f483b70861a4ae36906435cce783133ab4c40a474e58e57b84fc01",
+    "docs/v2r/evidence/A7/celestial/tidal-walk-far.glb": "18d341180161f949afe666146475571d573cd3329e1aef2492ff58bab7959665",
+    "docs/v2r/evidence/G0-scale/generator/README.md": "4c0dcb978320b5cb9f7a3d29f42a503b618d03c4438d1084dc2f46290e194969",
+    "docs/v2r/evidence/G0-scale/generator/art-revision-2.mjs": "e3c8e85570d77f0cbb3343ae939df7a3427ffc1479897a86ccfc57cc04f4f2c1",
+    "docs/v2r/evidence/G0-scale/generator/building.mjs": "4052dd5fabfbfb4879b2a13b3c17e6ca9613661e91a6aa27912fccfad92fc3e2",
+    "docs/v2r/evidence/G0-scale/generator/verify.mjs": "2c33fdabf801d4122b2340c5df206d51a3e582a19ababed9f145a06d52940eea",
+    "qa/b3_browser.py": "e09a15b2cb018ad7a851ade08aa0cbbbb6975dd9606df98272a98f22bb8127eb",
+    "surface_layout.py": "d3cbf493bb6d48a1d1b2b55bac327fb3cf36de7af87d755c0021ec15971c4549",
+    "verification.py": "9088a8b0aa7a09f7819c081562872b087414c2f20381a7b50ed84ce605788260"
+  },
+  "source_head": "69539fde6c9a997afbda52ab939f55cf2c5210a4",
+  "production_source_uncommitted": true,
+  "dist_sha256": {
+    "assets/Backup-BwcbFS8A.js": "4ce1dbf655157b9f97bf719838e7ae229dba5265666d1f0eb9416a11f0dee16d",
+    "assets/Chat-BuhFGzKq.css": "1fa2f5ad6415255277ed41cef14d6ef3747ebc5d21e8d558a88537e50e710e09",
+    "assets/Chat-CngXCQzO.js": "dc460baf0e9559c5d00b3d8f46a4eb07625d593e9cfb18e62d6470206db4475c",
+    "assets/Controls-B64ujTN0.js": "d7cbdbc6efe1cc55228a14fd9f4adc5a5b6eaf4d93273a1cd3922bf6576b0e56",
+    "assets/Controls-DNF7UTLe.css": "0a86c3e301baf28be6053b37a3c31e1cff7d7f855de91029a17543f5f52cdc0d",
+    "assets/Echoes-Dh2U7jRh.js": "00c141d8bda97f8c6e853f77c21d464c92b5db83d222b007c7d2febe3f0b8137",
+    "assets/index-DPK5E-TC.css": "6a192c1f9f75daf024f88546429066541aa116df111b9345860dbcdd3d3d8bfc",
+    "assets/index-DSzTm8uv.js": "77670e21b85f3a41fec94c5d22ad588e485ecdf1729ec7857b783e0d102bfbba",
+    "assets/LegacyApp-BpaVWu7g.js": "21d082211110169f6cbc237a2f4d83181a1dad376569dd9de816ab38e74b7bf8",
+    "assets/LegacyApp-BqRBfFpJ.css": "54fdc00ebab6e3c79d28660a3f09440627e6fddedb0634550e561b406e563734",
+    "assets/management-star-CFAUgXcr.glb": "7deb424c5664a6aeb0e885c075c890ba8e9a3ab03ffbc1c2982bd6ee943fef41",
+    "assets/ml-planet-BJ7gwVyW.glb": "1a4498db77a2ae7d95f516ad95f565ed12181d0eb5bfb9061e05a5d25012f701",
+    "assets/Notes-CU_CZjv2.css": "9ec99c3ed49615a1df570914b381aac2c8e4b875328bf452a53b2cddfec2b3ad",
+    "assets/Notes-TO-LlOJi.js": "96d59afab1df0186e02606070a0b28deab83c5301654559833111b5e7d603e8a",
+    "assets/PlanetGraph-C6EWSEbu.css": "2788f64bc330707987c26e5cd9129a6a80e059c40742439ab1ae4885edce0314",
+    "assets/PlanetGraph-DsUWpVOS.js": "906fe3d493cccae01f692851d596ed31bd1a7e4fa4354d8968166f0708738098",
+    "assets/PlanetScene-DlGqVCff.js": "4efdbbc41855471e5d577a527f5996c479397f30aa566bb8f3aed5983da182a1",
+    "assets/Planner-BqbDJUkr.js": "58d62413fb7d5c1f3b184eb877ccea35363c40d811aaf028b866298d312439e3",
+    "assets/saveFile-BBqUFpwg.js": "13f2e8c6454cadd52045531bef3e86680e54df036b27283551c67339618ef18e",
+    "assets/Sharing-LbVBjRjm.js": "1add3f771b0b6efed035e2d81e353052cd94dbcc16bea20a207156a88bafb7f3",
+    "assets/three.module-Du-5ZEQr.js": "d655205c7ae1f2f6bbdac446339f7128ab7c19e495b1e36add7b5548da94f76c",
+    "assets/tidal-walk-far-DeD4njG_.glb": "18d341180161f949afe666146475571d573cd3329e1aef2492ff58bab7959665",
+    "assets/V2RFlightScene-C7DJp4xO.js": "5670e88b1cca226da530843b1ca30fc5c86bfd523aec0275e764ac4f41b90e0b",
+    "assets/V2RFlightScene-CtJkhuhZ.css": "2dbc9c575b2e4c4973c98bff2cfc01f814dea020f9ef828696d7cdfcff1b07fe",
+    "assets/V2RUniverseScene-BtZXso-w.js": "ca382cc50f2a1e07d8997447023eee98a42d6f6f8358cc98ce66a0acc6f4c472",
+    "assets/V2RUniverseScene-C4LLqOhE.css": "db3533e2fdf0ab01e6261e4d8dea2ac7674421dfbd8821c9a87f9e3d9928b0f2",
+    "index.html": "4459638a557b7c2cadac29cdeb32a71399c123ce359717574d8a39e726596a89"
+  },
+  "system": "Windows-10-10.0.26100-SP0",
+  "python": "3.10.5",
+  "fixture": "Temporary managed volume; locally synthetic contents (not Docker or real user data).",
+  "boundary": "B3 actual local personal-workspace settlement/note/plot flows. Historical verification records are explicitly synthetic; no real grading, reward, all-scale performance, B4/G1 or creator approval claimed.",
+  "network_policy": "Browser route allowlist plus backend Python audit hook; only production loopback.",
+  "nvidia_samples": [
+    {
+      "elapsed_ms": 56.62,
+      "devices": [
+        [
+          55,
+          30,
+          608
+        ]
+      ]
+    },
+    {
+      "elapsed_ms": 1111.59,
+      "devices": [
+        [
+          55,
+          31,
+          608
+        ]
+      ]
+    },
+    {
+      "elapsed_ms": 2198.2,
+      "devices": [
+        [
+          55,
+          31,
+          608
+        ]
+      ]
+    }
+  ],
+  "runtime": {
+    "browser": "159.0.8154.113",
+    "viewport": {
+      "width": 1366,
+      "height": 768
+    },
+    "gpu_devices": [
+      {
+        "device": "Intel(R) UHD Graphics",
+        "driver": "32.0.101.6651"
+      },
+      {
+        "device": "NVIDIA GeForce RTX 5070 Laptop GPU",
+        "driver": "32.0.15.9621"
+      },
+      {
+        "device": "Intel(R) UHD Graphics",
+        "driver": "32.0.101.6651"
+      },
+      {
+        "device": "Intel(R) UHD Graphics",
+        "driver": "32.0.101.6651"
+      },
+      {
+        "device": "Microsoft Basic Render Driver",
+        "driver": "10.0.26100.10248"
+      }
+    ],
+    "gl_renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A78B) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.101.6651)"
+  },
+  "nvidia_peak_c": 55,
+  "failure": {
+    "step": "light_default_empty",
+    "kind": "AssertionError",
+    "details": "409 for /api/v2/surface"
+  },
+  "timeline": [
+    {
+      "step": "workspace_nonempty_rejection",
+      "elapsed_ms": 2576.82
+    },
+    {
+      "step": "empty_personal_first_visit",
+      "elapsed_ms": 2797.16
+    },
+    {
+      "step": "default_after_create",
+      "elapsed_ms": 3045.54,
+      "click_to_workbench_ms": 213.35,
+      "graphics": {
+        "contexts": [],
+        "adapters": [],
+        "draws": 0,
+        "installed": [
+          "HTMLCanvasElement.getContext",
+          "OffscreenCanvas.getContext",
+          "GPU.requestAdapter",
+          "WebGLRenderingContext.drawArrays",
+          "WebGLRenderingContext.drawElements",
+          "WebGL2RenderingContext.drawArrays",
+          "WebGL2RenderingContext.drawElements",
+          "WebGL2RenderingContext.drawArraysInstanced",
+          "WebGL2RenderingContext.drawElementsInstanced",
+          "WebGL2RenderingContext.drawRangeElements"
+        ],
+        "canvases": 0,
+        "resource_count": 11,
+        "3d_resource_count": 0
+      }
+    },
+    {
+      "step": "light_default_empty",
+      "elapsed_ms": 3138.67,
+      "graphics": {
+        "contexts": [],
+        "adapters": [],
+        "draws": 0,
+        "installed": [
+          "HTMLCanvasElement.getContext",
+          "OffscreenCanvas.getContext",
+          "GPU.requestAdapter",
+          "WebGLRenderingContext.drawArrays",
+          "WebGLRenderingContext.drawElements",
+          "WebGL2RenderingContext.drawArrays",
+          "WebGL2RenderingContext.drawElements",
+          "WebGL2RenderingContext.drawArraysInstanced",
+          "WebGL2RenderingContext.drawElementsInstanced",
+          "WebGL2RenderingContext.drawRangeElements"
+        ],
+        "canvases": 0,
+        "resource_count": 15,
+        "3d_resource_count": 0
+      }
+    }
+  ],
+  "external_attempts": [],
+  "page_errors": [],
+  "loopback_responses": 18
+}

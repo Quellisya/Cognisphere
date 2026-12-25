@@ -4,7 +4,10 @@ COPY frontend/package*.json ./
 RUN npm ci
 COPY frontend/ ./
 # B1 loads these two original project models only after an explicit 3D request.
-COPY docs/v2r/evidence/A7/celestial/management-star.glb docs/v2r/evidence/A7/celestial/ml-planet.glb /docs/v2r/evidence/A7/celestial/
+COPY docs/v2r/evidence/A7/celestial/management-star.glb docs/v2r/evidence/A7/celestial/ml-planet.glb docs/v2r/evidence/A7/celestial/tidal-walk-far.glb /docs/v2r/evidence/A7/celestial/
+# B3 uses the accepted versioned building grammar and its original shared palette.
+COPY docs/v2r/evidence/G0-scale/generator/building.mjs docs/v2r/evidence/G0-scale/generator/art-revision-2.mjs /docs/v2r/evidence/G0-scale/generator/
+COPY docs/v2r/evidence/A9/neighborhood/district-kit.mjs /docs/v2r/evidence/A9/neighborhood/
 COPY release_notices.mjs ./release_notices.mjs
 RUN npm run build && node release_notices.mjs .
 

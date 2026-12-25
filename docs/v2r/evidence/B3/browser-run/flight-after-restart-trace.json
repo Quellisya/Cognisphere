@@ -1,0 +1,489 @@
+{
+  "frames": [
+    {
+      "at": 893.3999999999069,
+      "planetId": "3934500e-cec8-4982-afe7-a8ca61497904",
+      "frame": 1,
+      "position": [
+        10290.275204265801,
+        46306.2384191961,
+        66886.7888277277
+      ],
+      "quaternion": [
+        0.06140262443564408,
+        0.588428708372791,
+        0.8047055315719792,
+        -0.04929888774204386
+      ],
+      "forward": [
+        -0.04080430139626696,
+        -0.9530778353049193,
+        -0.29996274575028814
+      ],
+      "up": [
+        0.1516043093074687,
+        -0.30264254966025284,
+        0.9409695109484405
+      ],
+      "target": [
+        9539.47605857449,
+        28769.606249585595,
+        61367.47430592239
+      ],
+      "normal": [
+        0.12549116102763172,
+        0.5647102246243427,
+        0.8156925466796061
+      ],
+      "heading": [
+        0.09434418963014644,
+        -0.8252588898152466,
+        0.5568185868520713
+      ],
+      "pitch": -0.9075712110370514,
+      "elapsed": 0,
+      "travelMeters": 0,
+      "altitude": 46000,
+      "terrainHeight": 512.4112087584442,
+      "analyticTerrainHeight": 512.4112087584442,
+      "clearance": 45487.58879124156,
+      "radius": 36000,
+      "cloudAltitudeBand": [
+        430,
+        1000
+      ],
+      "insideCloudBand": false,
+      "insideCloud": false,
+      "cloudDensity": 0,
+      "cloudInsideCount": 0,
+      "cloudInstanceIds": [],
+      "meshGroundHeight": 495.22539385988784,
+      "meshClearance": 45504.77460614011,
+      "worldGenerationId": "sphere-a8-v2r:3934500e-cec8-4982-afe7-a8ca61497904",
+      "speed": 0,
+      "drawCalls": 4,
+      "triangles": 163696,
+      "terrainDraws": 1,
+      "cloudDraws": 1,
+      "renderedAssetIds": [
+        "A8-nested-sphere-terrain-v2r-adapted",
+        "A8-cloud-banks-v2r-adapted"
+      ],
+      "selectedPlotId": "",
+      "relatedPlotIds": [],
+      "renderedPlotIds": [],
+      "landscapeDraws": 0,
+      "drawnRelationIds": [],
+      "relationshipDraws": 0,
+      "landscapeRevision": "b4b9b6edfca687e59bd67967a6d72c3b1b9dceaa152908357761f6e6c7e830c7",
+      "drawingBuffer": [
+        1366,
+        468
+      ],
+      "paused": false,
+      "input": {
+        "forward": 0,
+        "strafe": 0,
+        "lift": 0,
+        "yaw": 0,
+        "pitch": 0
+      },
+      "nativeDraws": 15,
+      "domWorld": "3934500e-cec8-4982-afe7-a8ca61497904"
+    },
+    {
+      "at": 909.2999999998137,
+      "planetId": "3934500e-cec8-4982-afe7-a8ca61497904",
+      "frame": 2,
+      "position": [
+        10290.275204265801,
+        46306.2384191961,
+        66886.7888277277
+      ],
+      "quaternion": [
+        0.06140262443564408,
+        0.588428708372791,
+        0.8047055315719792,
+        -0.04929888774204386
+      ],
+      "forward": [
+        -0.04080430139626696,
+        -0.9530778353049193,
+        -0.29996274575028814
+      ],
+      "up": [
+        0.1516043093074687,
+        -0.30264254966025284,
+        0.9409695109484405
+      ],
+      "target": [
+        9539.47605857449,
+        28769.606249585595,
+        61367.47430592239
+      ],
+      "normal": [
+        0.12549116102763172,
+        0.5647102246243427,
+        0.8156925466796061
+      ],
+      "heading": [
+        0.09434418963014644,
+        -0.8252588898152466,
+        0.5568185868520713
+      ],
+      "pitch": -0.9075712110370514,
+      "elapsed": 0,
+      "travelMeters": 0,
+      "altitude": 46000,
+      "terrainHeight": 512.4112087584442,
+      "analyticTerrainHeight": 512.4112087584442,
+      "clearance": 45487.58879124156,
+      "radius": 36000,
+      "cloudAltitudeBand": [
+        430,
+        1000
+      ],
+      "insideCloudBand": false,
+      "insideCloud": false,
+      "cloudDensity": 0,
+      "cloudInsideCount": 0,
+      "cloudInstanceIds": [],
+      "meshGroundHeight": 495.22539385988784,
+      "meshClearance": 45504.77460614011,
+      "worldGenerationId": "sphere-a8-v2r:3934500e-cec8-4982-afe7-a8ca61497904",
+      "speed": 0,
+      "drawCalls": 4,
+      "triangles": 163696,
+      "terrainDraws": 1,
+      "cloudDraws": 1,
+      "renderedAssetIds": [
+        "A8-nested-sphere-terrain-v2r-adapted",
+        "A8-cloud-banks-v2r-adapted"
+      ],
+      "selectedPlotId": "",
+      "relatedPlotIds": [],
+      "renderedPlotIds": [],
+      "landscapeDraws": 0,
+      "drawnRelationIds": [],
+      "relationshipDraws": 0,
+      "landscapeRevision": "b4b9b6edfca687e59bd67967a6d72c3b1b9dceaa152908357761f6e6c7e830c7",
+      "drawingBuffer": [
+        1366,
+        468
+      ],
+      "paused": false,
+      "input": {
+        "forward": 0,
+        "strafe": 0,
+        "lift": 0,
+        "yaw": 0,
+        "pitch": 0
+      },
+      "nativeDraws": 19,
+      "domWorld": "3934500e-cec8-4982-afe7-a8ca61497904"
+    },
+    {
+      "at": 926.2999999998137,
+      "planetId": "3934500e-cec8-4982-afe7-a8ca61497904",
+      "frame": 3,
+      "position": [
+        10290.275204265801,
+        46306.2384191961,
+        66886.7888277277
+      ],
+      "quaternion": [
+        0.06140262443564408,
+        0.588428708372791,
+        0.8047055315719792,
+        -0.04929888774204386
+      ],
+      "forward": [
+        -0.04080430139626696,
+        -0.9530778353049193,
+        -0.29996274575028814
+      ],
+      "up": [
+        0.1516043093074687,
+        -0.30264254966025284,
+        0.9409695109484405
+      ],
+      "target": [
+        9539.47605857449,
+        28769.606249585595,
+        61367.47430592239
+      ],
+      "normal": [
+        0.12549116102763172,
+        0.5647102246243427,
+        0.8156925466796061
+      ],
+      "heading": [
+        0.09434418963014644,
+        -0.8252588898152466,
+        0.5568185868520713
+      ],
+      "pitch": -0.9075712110370514,
+      "elapsed": 0,
+      "travelMeters": 0,
+      "altitude": 46000,
+      "terrainHeight": 512.4112087584442,
+      "analyticTerrainHeight": 512.4112087584442,
+      "clearance": 45487.58879124156,
+      "radius": 36000,
+      "cloudAltitudeBand": [
+        430,
+        1000
+      ],
+      "insideCloudBand": false,
+      "insideCloud": false,
+      "cloudDensity": 0,
+      "cloudInsideCount": 0,
+      "cloudInstanceIds": [],
+      "meshGroundHeight": 495.22539385988784,
+      "meshClearance": 45504.77460614011,
+      "worldGenerationId": "sphere-a8-v2r:3934500e-cec8-4982-afe7-a8ca61497904",
+      "speed": 0,
+      "drawCalls": 4,
+      "triangles": 163696,
+      "terrainDraws": 1,
+      "cloudDraws": 1,
+      "renderedAssetIds": [
+        "A8-nested-sphere-terrain-v2r-adapted",
+        "A8-cloud-banks-v2r-adapted"
+      ],
+      "selectedPlotId": "",
+      "relatedPlotIds": [],
+      "renderedPlotIds": [],
+      "landscapeDraws": 0,
+      "drawnRelationIds": [],
+      "relationshipDraws": 0,
+      "landscapeRevision": "b4b9b6edfca687e59bd67967a6d72c3b1b9dceaa152908357761f6e6c7e830c7",
+      "drawingBuffer": [
+        1366,
+        468
+      ],
+      "paused": false,
+      "input": {
+        "forward": 0,
+        "strafe": 0,
+        "lift": 0,
+        "yaw": 0,
+        "pitch": 0
+      },
+      "nativeDraws": 23,
+      "domWorld": "3934500e-cec8-4982-afe7-a8ca61497904"
+    },
+    {
+      "at": 972.8999999999069,
+      "planetId": "3934500e-cec8-4982-afe7-a8ca61497904",
+      "frame": 4,
+      "position": [
+        1311.365557439907,
+        36149.88116685709,
+        -149.01629513633418
+      ],
+      "quaternion": [
+        -0.3572905128375783,
+        0.06607680690599498,
+        0.005761981265681445,
+        0.9316351993120818
+      ],
+      "forward": [
+        -0.11900155586079347,
+        -0.6664903029264831,
+        -0.7359546900507363
+      ],
+      "up": [
+        -0.05795336158199639,
+        0.7446205780163084,
+        -0.6649673696325297
+      ],
+      "target": [
+        1303.08468225168,
+        36103.50258825133,
+        -200.22864180203223
+      ],
+      "normal": [
+        0.036251639331412115,
+        0.9993342028081774,
+        -0.0041194348556262105
+      ],
+      "heading": [
+        -0.12730192874315913,
+        0.0005293374358334909,
+        -0.9918638710731179
+      ],
+      "pitch": -0.7306164078508107,
+      "elapsed": 0,
+      "travelMeters": 0,
+      "altitude": 173.96569163166714,
+      "terrainHeight": 137.96569163166654,
+      "analyticTerrainHeight": 137.96569163166654,
+      "clearance": 36.0000000000006,
+      "radius": 36000,
+      "cloudAltitudeBand": [
+        430,
+        1000
+      ],
+      "insideCloudBand": false,
+      "insideCloud": false,
+      "cloudDensity": 0,
+      "cloudInsideCount": 0,
+      "cloudInstanceIds": [],
+      "meshGroundHeight": 135.29767297693616,
+      "meshClearance": 38.668018654730986,
+      "worldGenerationId": "sphere-a8-v2r:3934500e-cec8-4982-afe7-a8ca61497904",
+      "speed": 0,
+      "drawCalls": 13,
+      "triangles": 164316,
+      "terrainDraws": 1,
+      "cloudDraws": 1,
+      "renderedAssetIds": [
+        "A8-nested-sphere-terrain-v2r-adapted",
+        "G0-art-revision-1-2",
+        "A8-cloud-banks-v2r-adapted"
+      ],
+      "selectedPlotId": "plot:160c10e7-b7bc-59b2-84dd-1003fbec9705",
+      "relatedPlotIds": [
+        "plot:2d019031-535b-5354-b4db-01e4b6ededeb"
+      ],
+      "renderedPlotIds": [
+        "plot:160c10e7-b7bc-59b2-84dd-1003fbec9705"
+      ],
+      "landscapeDraws": 7,
+      "drawnRelationIds": [
+        "29e6aa3c-5762-489e-8c36-83093873b8cf"
+      ],
+      "relationshipDraws": 1,
+      "landscapeRevision": "b4b9b6edfca687e59bd67967a6d72c3b1b9dceaa152908357761f6e6c7e830c7",
+      "drawingBuffer": [
+        1366,
+        468
+      ],
+      "paused": false,
+      "input": {
+        "forward": 0,
+        "strafe": 0,
+        "lift": 0,
+        "yaw": 0,
+        "pitch": 0
+      },
+      "nativeDraws": 36,
+      "domWorld": "3934500e-cec8-4982-afe7-a8ca61497904"
+    },
+    {
+      "at": 1012.1000000000931,
+      "planetId": "3934500e-cec8-4982-afe7-a8ca61497904",
+      "frame": 5,
+      "position": [
+        1311.365557439907,
+        36149.88116685709,
+        -149.01629513633418
+      ],
+      "quaternion": [
+        -0.3572905128375783,
+        0.06607680690599498,
+        0.005761981265681445,
+        0.9316351993120818
+      ],
+      "forward": [
+        -0.11900155586079347,
+        -0.6664903029264831,
+        -0.7359546900507363
+      ],
+      "up": [
+        -0.05795336158199639,
+        0.7446205780163084,
+        -0.6649673696325297
+      ],
+      "target": [
+        1303.08468225168,
+        36103.50258825133,
+        -200.22864180203223
+      ],
+      "normal": [
+        0.036251639331412115,
+        0.9993342028081774,
+        -0.0041194348556262105
+      ],
+      "heading": [
+        -0.12730192874315913,
+        0.0005293374358334909,
+        -0.9918638710731179
+      ],
+      "pitch": -0.7306164078508107,
+      "elapsed": 0,
+      "travelMeters": 0,
+      "altitude": 173.96569163166714,
+      "terrainHeight": 137.96569163166654,
+      "analyticTerrainHeight": 137.96569163166654,
+      "clearance": 36.0000000000006,
+      "radius": 36000,
+      "cloudAltitudeBand": [
+        430,
+        1000
+      ],
+      "insideCloudBand": false,
+      "insideCloud": false,
+      "cloudDensity": 0,
+      "cloudInsideCount": 0,
+      "cloudInstanceIds": [],
+      "meshGroundHeight": 135.29767297693616,
+      "meshClearance": 38.668018654730986,
+      "worldGenerationId": "sphere-a8-v2r:3934500e-cec8-4982-afe7-a8ca61497904",
+      "speed": 0,
+      "drawCalls": 13,
+      "triangles": 164316,
+      "terrainDraws": 1,
+      "cloudDraws": 1,
+      "renderedAssetIds": [
+        "A8-nested-sphere-terrain-v2r-adapted",
+        "G0-art-revision-1-2",
+        "A8-cloud-banks-v2r-adapted"
+      ],
+      "selectedPlotId": "plot:160c10e7-b7bc-59b2-84dd-1003fbec9705",
+      "relatedPlotIds": [
+        "plot:2d019031-535b-5354-b4db-01e4b6ededeb"
+      ],
+      "renderedPlotIds": [
+        "plot:160c10e7-b7bc-59b2-84dd-1003fbec9705"
+      ],
+      "landscapeDraws": 7,
+      "drawnRelationIds": [
+        "29e6aa3c-5762-489e-8c36-83093873b8cf"
+      ],
+      "relationshipDraws": 1,
+      "landscapeRevision": "b4b9b6edfca687e59bd67967a6d72c3b1b9dceaa152908357761f6e6c7e830c7",
+      "drawingBuffer": [
+        1366,
+        468
+      ],
+      "paused": false,
+      "input": {
+        "forward": 0,
+        "strafe": 0,
+        "lift": 0,
+        "yaw": 0,
+        "pitch": 0
+      },
+      "nativeDraws": 49,
+      "domWorld": "3934500e-cec8-4982-afe7-a8ca61497904"
+    }
+  ],
+  "input": [
+    {
+      "at": 999.2999999998137,
+      "type": "pointerdown",
+      "x": 683,
+      "y": 234.72573852539062,
+      "trusted": true
+    },
+    {
+      "at": 999.7000000001863,
+      "type": "pointerup",
+      "x": 683,
+      "y": 234.72573852539062,
+      "trusted": true
+    }
+  ]
+}
