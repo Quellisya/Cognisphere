@@ -63,11 +63,13 @@ def database(root):
 def session(zone: str | None = None):
     workspace = None
     workspace_id = None
+    profile_instance = None
     bodies = []
     if current.exists():
         root = Path(json.loads(current.read_text("utf8"))["path"])
         manifest = json.loads((root / "universe.json").read_text("utf8"))
         workspace_id = manifest["id"]
+        profile_instance = manifest.get("profileInstanceId")
         with database(root).begin() as db:
             weekly.settle(db, zone)
             if db.dialect.has_table(db, 'sky'):
@@ -76,7 +78,7 @@ def session(zone: str | None = None):
             if name is None:
                 raise HTTPException(409)
             workspace = Workspace(name=name, path=str(root))
-    return {"token": token, "workspace": workspace, "workspaceId": workspace_id, "bodies": bodies}
+    return {"token": token, "workspace": workspace, "workspaceId": workspace_id, "profileInstanceId":profile_instance,"bodies": bodies}
 
 
 def authorize(origin: str = Header(), x_session: str = Header()):
@@ -97,8 +99,11 @@ def materials(address=None, root=None):
         raise HTTPException(409)
     if address is None:
         address = credentials()[0]
+    instance=json.loads((root/"universe.json").read_text("utf8")).get("profileInstanceId")
     def version(note):
         scope = [str(folder), address, note["expected_version"]]
+        if instance:
+            scope.append(instance)
         return sha256(json.dumps(scope).encode()).hexdigest()
     with notes.lock:
         return sorted([dict(id=uid, version=version(note),
@@ -111,29 +116,42 @@ def materials(address=None, root=None):
 
 @app.get("/api/materials")
 def choices(path: str | None = None):
-    return materials(root=active_workspace(path) if path is not None else None)
+    root=active_workspace(path) if path is not None else active_workspace() if current.exists() else None
+    restored=guide_api.restored_profile(home,root) if root is not None else None
+    if restored:
+        identity,profile=restored
+        return materials(guide_api.material_scope(profile,identity),root)
+    return materials(root=root)
 
 
 @app.post("/api/chat", dependencies=[Depends(authorize)])
 def chat(data: Message, path: str | None = None):
-    root = active_workspace(path) if path is not None else None
-    evidence = ""
-    provider = None
+    root=active_workspace(path) if path is not None else active_workspace() if current.exists() else None
+    evidence=""
+    provider=None
+    restoration=guide_api.restored_profile(home,root) if root is not None else None
+    if restoration:
+        if path is None:
+            raise HTTPException(409,"恢复副本须明确指定当前工作区")
+        identity,profile=restoration
+        provider=guide_api.restored_guard(home,root,data.mode,data.endpoint,data.model,data.allowPaid)
     if grant := data.grant:
         if grant.model != data.model or grant.purpose != data.prompt:
             raise HTTPException(403)
-        # Pin the same destination through validation and transport.
-        provider = credentials()
+        # Pin the same destination through validation and transport. Restored
+        # copies never consult global provider credentials or old grants.
+        provider=provider or credentials()
         service = data.endpoint if data.mode == "local" else "online"
-        for item in materials(provider[0], root=root):
+        scope=guide_api.material_scope(profile,identity) if restoration else provider[0]
+        for item in materials(scope,root=root):
             if (not item["strict"] and service == grant.service and grant.id == item["id"]
                     and grant.version == item["version"] and grant.region == item["region"]):
-                evidence = item["excerpt"]
+                evidence=item["excerpt"]
                 break
         if not evidence:
             raise HTTPException(403)
-    usage(home, data)
-    return complete(data, evidence, provider=provider)
+    usage(home,data)
+    return complete(data,evidence,provider=provider)
 
 
 @app.get("/api/usage")
@@ -419,11 +437,14 @@ class Merge(BaseModel):
 def merge(data: Merge, x_revision: int = Header(), path: str | None = None):
     root = active_workspace(path)
     with notes.lock, database(root).begin() as db:
+        db.exec_driver_sql("BEGIN IMMEDIATE")
         before = checked_structure(db, x_revision)
         nodes = notes.scan(root / "knowledge")
         active = nodes.keys() - before["aliases"].keys()
         if data.node == data.target or not {data.node, data.target} <= active:
             raise HTTPException(409)
+        if any(nodes[uid][1].get("metadata",{}).get("kind")=="ai" for uid in (data.node,data.target)):
+            raise HTTPException(409,"AI 笔记须保留独立来源与身份，请使用引用，不合并为普通笔记")
         surface_layout.validate_note_merge(db,data.node,data.target)
         for link in before["links"]:
             if link["node"] != data.node and (link["kind"] == "投影" or link["target"] != data.node):
@@ -821,8 +842,9 @@ def submit_review(uid: str, turn: echoes.Review, db=Depends(task_database)):
 import public_sharing
 app.include_router(public_sharing.router(current, database, authorize, lambda db, rows: persist_sky(db, [Body.model_validate(row) for row in rows])))
 
+import guide_api
 import maintenance
-app.include_router(maintenance.routes(current, database, authorize))
+app.include_router(maintenance.routes(current, database, authorize,lambda root,mode,endpoint,model,paid: guide_api.restored_guard(home,root,mode,endpoint,model,paid)))
 
 import portable
 app.include_router(portable.routes(current, authorize, active_workspace))
@@ -834,6 +856,8 @@ app.include_router(approval.router(current, database, authorize, Body, persist_s
 
 import surface_layout
 app.include_router(surface_layout.router(active_workspace,database,authorize,structure,record))
+
+app.include_router(guide_api.router(home,active_workspace,database,authorize,usage,materials))
 
 app.mount("/", StaticFiles(directory=Path(__file__).parent / "frontend/dist", html=True))
 

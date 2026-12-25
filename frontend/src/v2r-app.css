@@ -32,3 +32,9 @@
 .v2r-viewer header p { margin:0 }
 .v2r-viewer [data-testid="v2r-universe-scene"] { box-sizing:border-box }
 .v2r-entry :focus-visible,.v2r-panel :focus-visible,.v2r-viewer :focus-visible,.v2r-dialog :focus-visible { outline:2px solid #b9e2ff;outline-offset:3px }
+
+/* Fixed exploration viewport: only side navigation scrolls. */
+.v2r-viewer{height:100dvh;min-height:0;max-height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr);overflow:hidden;background:var(--cg-bg,#09111e)}
+.v2r-viewer>header{padding:8px clamp(10px,2vw,24px);min-height:50px}
+.v2r-viewer>.v2r-flight-entry{min-height:0;min-width:0;overflow:hidden;display:flex;flex-direction:column;padding:0 clamp(8px,1.5vw,20px) 8px}
+.v2r-viewer>.v2r-flight-entry>[data-testid=v2r-space-transfer]{min-height:0;overflow:auto}

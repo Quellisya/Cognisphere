@@ -9,16 +9,22 @@ import { Proposal, parsePlan, type Plan } from './Proposal'
 import type { Body } from './BodyEditor'
 import { useEffect, useRef, useState } from 'react'
 import './chat.css'
-import { OnlineSettings } from './OnlineSettings'
+import { OnlineSettings, ScopedGuideSettings } from './OnlineSettings'
+import {guideSettings,addSuggestion,type GuideSettings} from './GuideClient'
+import {useGuideDraft} from './V2RGuideDraft'
+import {V2RSkillEditor} from './V2RSkillEditor'
+type ReplyOrigin={replyId:string;receipt:string}
+type GuideMessage={question:string;answer:string;rawReply?:string;origin?:ReplyOrigin}
 
 export function Chat(props:Parameters<typeof Conversation>[0]) {
   return <Conversation key={props.path} {...props}/>
 }
 
-function Conversation({settingsRequest=0,token,path,commit,bodies=[],locate,onLocateKnowledge}: {settingsRequest?:number,locate:(body:Body)=>void,bodies?:Body[],token:string,path?:string,commit?:(added:Body[])=>Promise<void>,onLocateKnowledge?:(plot:import('./V2RSurfaceClient').KnowledgePlot)=>void}) {
+function Conversation({settingsRequest=0,token,path,commit,bodies=[],locate,onLocateKnowledge,scopedGuide=false,workspaceIdentity,onOpenSuggestions,onNotesChanged}: {settingsRequest?:number,locate:(body:Body)=>void,bodies?:Body[],token:string,path?:string,commit?:(added:Body[])=>Promise<void>,onLocateKnowledge?:(plot:import('./V2RSurfaceClient').KnowledgePlot)=>void,scopedGuide?:boolean,workspaceIdentity?:string,onOpenSuggestions?:()=>void,onNotesChanged?:()=>void}) {
   const t=useText()
+  const scoped=!!(scopedGuide&&path)
   const scope=path?'?path='+encodeURIComponent(path):''
-  const recordKey = 'galaxy-discussions:' + path
+  const recordKey = 'galaxy-discussions:' + (scoped?workspaceIdentity??path:path)
   const [records, save] = useState<Pick<Plan,'name'|'discussion'>[]>(() =>
     JSON.parse(localStorage.getItem(recordKey) || '[]'))
   const [goal, interview] = useState<Goal>()
@@ -26,18 +32,31 @@ function Conversation({settingsRequest=0,token,path,commit,bodies=[],locate,onLo
   const [generation, advance] = useState(0)
   const [plan, preview] = useState<Plan>()
   const [mode, choose] = useState(() => {
+    if(scoped)return 'skip'
     const saved = localStorage.getItem('ai-mode')
     return saved && ['local','online','skip'].includes(saved) ? saved : ''
   })
-  const [endpoint, address] = useState(() => localStorage.getItem('ai-address') || 'http://127.0.0.1:11434/v1')
-  const [model, select] = useState(() => localStorage.getItem('ai-model') || '')
-  const [prompt, draft] = useState('')
-  const [history, setHistory] = useState<{question:string,answer:string}[]>([])
+  const [endpoint, address] = useState(() => !scoped&&localStorage.getItem('ai-address') || 'http://127.0.0.1:11434/v1')
+  const [model, select] = useState(() => !scoped&&localStorage.getItem('ai-model') || '')
+  const [legacyPrompt,legacyDraft]=useState('')
+  const durable=useGuideDraft(path,token,scoped)
+  const prompt=scoped?durable.prompt:legacyPrompt
+  const draft=scoped?durable.draft:legacyDraft
+  const [profile,setProfile]=useState<GuideSettings>()
+  const [profileError,setProfileError]=useState(''),[profileRetry,retryProfile]=useState(0)
+  const [paid,setPaid]=useState(false)
+  const [activeSkill,setActiveSkill]=useState<{id:string,version:number,selector:string}>()
+  const [notePreview,previewNote]=useState<number>()
+  const [candidateTopic,setCandidateTopic]=useState('')
+  const [savedNotes,setSavedNotes]=useState<number[]>([]),[savedSuggestions,setSavedSuggestions]=useState<number[]>([])
+  const noteKeys=useRef(new Map<number,string>())
+  const composer=useRef<HTMLTextAreaElement>(null)
+  const [history, setHistory] = useState<GuideMessage[]>([])
   const [settings, configure] = useState(false)
   useEffect(()=>{
     if (settingsRequest) {
       configure(true)
-      choose(current=>current==='skip'?'':current)
+      if(!scoped)choose(current=>current==='skip'?'':current)
     }
   },[settingsRequest])
   const log = useRef<HTMLDivElement>(null)
@@ -52,14 +71,18 @@ function Conversation({settingsRequest=0,token,path,commit,bodies=[],locate,onLo
   const [allowed, allow] = useState(false)
   const item = items.find(i => i.id === id)
   const [ready, setReady] = useState(false)
+  function applyProfile(value:GuideSettings){setProfile(value);choose(value.mode);address(value.endpoint);select(value.model);setReady(value.configured);setPaid(false);allow(false)}
+  useEffect(()=>{if(!scoped||!path)return;const controller=new AbortController();setProfileError('');guideSettings(path,controller.signal).then(value=>{if(!controller.signal.aborted)applyProfile(value)}).catch(e=>{if(!controller.signal.aborted)setProfileError(e instanceof Error?e.message:'读取配置失败')});return()=>controller.abort()},[path,scoped,profileRetry])
   const service = mode === "local" ? endpoint : "online"
-  const personal = usePersonalization(path,service,model,prompt)
+  const personal = usePersonalization(scoped?workspaceIdentity??path:path,service,model,prompt,scoped)
   useEffect(() => {
     allow(false)
     pick("")
-    if (mode === "local" || mode === "online") fetch("/api/materials"+scope).then(r => r.ok ? r.json() : []).then(list).catch(() => list([]))
-  }, [mode,ready,path])
-  useEffect(()=>allow(false),[model,prompt,service])
+    const controller=new AbortController();list([])
+    if(mode==='local'||mode==='online')fetch(scoped?'/api/v2/guide/materials'+scope:'/api/materials'+scope,{signal:controller.signal}).then(r=>r.ok?r.json():[]).then(value=>{if(!controller.signal.aborted)list(value)}).catch(()=>{if(!controller.signal.aborted)list([])})
+    return()=>controller.abort()
+  }, [mode,ready,path,profile?.revision])
+  useEffect(()=>{allow(false);setPaid(false)},[model,prompt,service])
   const [busy, wait] = useState(false)
 
   const [usage, report] = useState("")
@@ -86,22 +109,21 @@ function Conversation({settingsRequest=0,token,path,commit,bodies=[],locate,onLo
   useEffect(()=>{
     setTopic('')
     clarify(undefined)
-    preview(undefined)
-    setTree(undefined)
-    remember([])
+    if(!scoped){preview(undefined);setTree(undefined);remember([])}
   },[service,model])
   async function send(test: boolean, galaxy=false, structure=false, longTerm=false, analogy=false) {
 
     const ordinary = !test && !galaxy && !structure && !longTerm && !analogy
-    const intent = ordinary && path ? guideIntent(prompt) : 'chat'
-    function answer(text:string) {
-      setHistory(previous=>[...previous,{question:prompt,answer:text}])
+    const explicitSkill=scoped&&activeSkill&&prompt.includes(activeSkill.selector)?activeSkill:undefined
+    const intent = ordinary && path && !explicitSkill ? guideIntent(prompt) : 'chat'
+    function answer(text:string,provenance?:{rawReply:string;origin:ReplyOrigin}) {
+      setHistory(previous=>[...previous,{question:prompt,answer:text,...provenance}])
       show('')
       draft('')
       allow(false)
     }
     if (ordinary && intent!=='chat') clarify(undefined)
-    if (intent==='inspect') return answer('自动巡检尚未接入，请在更多工具中查看维护功能。')
+    if (intent==='inspect') return answer(scoped?'可在认知核心的统一建议区查看、暂缓和忽略已有建议。离线不会自动调用模型。':'自动巡检尚未接入，请在更多工具中查看维护功能。')
     if (intent==='review') return answer('对话复习尚未接入，请打开复习面板。')
     if (intent==='clarify') return answer('你想对哪个知识点做什么？')
     if (intent==='revise' && !plan && !tree) return answer('要修改哪份方案？请先生成预览。')
@@ -113,6 +135,9 @@ function Conversation({settingsRequest=0,token,path,commit,bodies=[],locate,onLo
       clarify({kind:'galaxy',message:prompt})
       return answer('你希望从哪个具体概念或项目开始？')
     }
+    if(explicitSkill&&(personal.context.memories.length||allowed&&item))return show('C1 Skill 仅只读探测范围，不携带已选记忆或授权资料；请取消勾选后重试。')
+    if(scoped&&intent!=='lookup'&&mode==='skip')return show('当前仅离线；草稿仍保留。可配置服务或使用本地检索。')
+    if(scoped&&intent!=='lookup'&&mode==='online'&&!paid)return show('请授权本次可能付费的在线调用。')
     if (intent!=='lookup' && mode==='online' && !ready) return show(t('请先保存 API 配置'))
     const continuation = ordinary && intent==='chat' ? pending : undefined
     const ordinal = intent==='revise' && prompt.match(/第([一二三四五六七八九十\d]+)项/)
@@ -140,32 +165,35 @@ function Conversation({settingsRequest=0,token,path,commit,bodies=[],locate,onLo
         if (!controller.signal.aborted) answer(data.answer)
         return
       }
-      const resolved = test ? model : personal.resolve(analogy?'类比发现':longTerm?'目标提取':structure?'知识结构':galaxy?'星系规划':'对话')
+      const resolved = test||scoped ? model : personal.resolve(analogy?'类比发现':longTerm?'目标提取':structure?'知识结构':galaxy?'星系规划':'对话')
       const outgoing = test ? 'Reply OK' : analogy ?
             '发现输入概念的一条跨领域类比，不可视为等价。只输出 JSON {"target":"另一领域的概念，最多80字","shared":"共同机制","difference":"具体差异","limit":"类比失效条件"}。输入：'+prompt : longTerm ?
             '从用户消息提取长期目标，仅返回 JSON。types 为考试、实践、知识、能力、探索的多选数组，scope 范围，deadline 期限 YYYY-MM-DD，budget 时间预算，outcome 可验证成果。未知字段省略，禁止推测。消息：' + prompt : structure ?
             '为知识补齐从最上层到输入概念的归属路径及直属下游，名称唯一，合计最多16项。仅输出 JSON，示例 {"path":["人工智能","机器学习","深度学习","注意力机制"],"children":["Query","Key","Value"]}。输入：'+input : galaxy ?
             '与用户规划一个星系。discussion 讨论定义、相关性、范围、发展路径和连接。分支按重要性排序，1至8个，每个名称不超过80字。只输出 JSON {"name":"名称","discussion":"讨论","branches":["重点分支"]}。用户需求：' + input :
-            mode==='local' && topic && /它|这个|那个|刚才|上面|继续说/.test(prompt)
+            explicitSkill?prompt:mode==='local' && topic && /它|这个|那个|刚才|上面|继续说/.test(prompt)
               ? JSON.stringify({previousQuestion:topic,message:prompt}) : prompt
-      const response = await fetch('/api/chat'+scope, {
-        method: 'POST', signal:controller.signal,
-        headers: {'Content-Type':'application/json', 'X-Session': token},
-        body: JSON.stringify({mode, endpoint,
-          model:resolved, prompt:outgoing,
-          ...(!test && personal.context),
-          ...(!test && allowed && item ? {purpose:outgoing, grant:{id,version:item.version,region:item.region,service,model:resolved,purpose:outgoing}} : {})})
+      const grant=!test&&allowed&&item?{purpose:outgoing,grant:{id,version:item.version,region:item.region,service,model:resolved,purpose:outgoing}}:{}
+      const selectedSkill=explicitSkill
+      const response = await fetch(scoped?'/api/v2/guide/chat':'/api/chat'+scope, {
+        method:'POST',signal:controller.signal,headers:{'Content-Type':'application/json','X-Session':token},
+        body:JSON.stringify(scoped?{path,prompt:outgoing,...personal.context,...(grant.grant?{grant:grant.grant}:{}),...(mode==='online'&&paid?{allowPaid:true}:{}),
+          ...(selectedSkill?{skillId:selectedSkill.id,skillVersion:selectedSkill.version}:{})}:
+          {mode,endpoint,model:resolved,prompt:outgoing,...(!test&&personal.context),...grant})
       })
       if (controller.signal.aborted) return
       if (response.status === 429) return show("预算不足或费用未知，已停止调用")
       if ([408,504].includes(response.status)) return show(t('连接超时，请重试'))
-      if (!response.ok) throw Error()
-      const {reply} = await response.json()
+      if(!response.ok){if(scoped){const data=await response.json().catch(()=>null);return show(typeof data?.detail==='string'?data.detail:typeof data?.detail?.message==='string'?data.detail.message:'请求失败，请检查配置后重试。')}throw Error()}
+      const {reply,toolReceipt,followup,skill:returnedSkill,replyOrigin}=await response.json()
       if (controller.signal.aborted) return
       if (typeof reply!=='string' || !reply.trim()) return show('回复格式无效，请重试')
-      localStorage.setItem('ai-mode', mode)
-      localStorage.setItem('ai-model', model)
-      if (mode === 'local') localStorage.setItem('ai-address', endpoint)
+      const provenance=scoped&&typeof replyOrigin?.replyId==='string'&&typeof replyOrigin?.receipt==='string'?{rawReply:reply,origin:{replyId:replyOrigin.replyId,receipt:replyOrigin.receipt}}:undefined
+      if(!scoped){localStorage.setItem('ai-mode',mode);localStorage.setItem('ai-model',model);if(mode==='local')localStorage.setItem('ai-address',endpoint)}
+      if(scoped&&selectedSkill){
+        if(!toolReceipt||toolReceipt.status!=='preview-only'||toolReceipt.tool!=='inspect_scope'||typeof toolReceipt.callId!=='string'||toolReceipt.confirmationRequired!==true||!followup||returnedSkill?.id!==selectedSkill.id||returnedSkill?.version!==selectedSkill.version)return show('未取得完整原生工具调用回执，草稿保留。')
+        answer(reply+'\n\n只读工具回执：'+toolReceipt.tool+' · '+toolReceipt.callId+'；已收到后续模型回复。仅候选预览，未创建知识或关系。',provenance);setActiveSkill(undefined);return
+      }
       if (analogy) {
         try { suggest(parseAnalogy(prompt.trim(),reply)) }
         catch { return show('类比格式无效，请重试') }
@@ -205,7 +233,7 @@ function Conversation({settingsRequest=0,token,path,commit,bodies=[],locate,onLo
       configure(false)
       if (test) return show(t('连接成功'))
       if (mode==='local' && outgoing===prompt) setTopic(prompt)
-      setHistory(previous=>[...previous,{question:prompt,answer:reply}])
+      setHistory(previous=>[...previous,{question:prompt,answer:reply,...provenance}])
       show('')
       draft('')
     } catch (error) {
@@ -217,16 +245,47 @@ function Conversation({settingsRequest=0,token,path,commit,bodies=[],locate,onLo
       request.current = null
       personal.reset()
       allow(false)
+      setPaid(false)
       wait(false)
     }
   }
 
   const enabled = mode==='local' || mode==='online'
-  const configured = enabled && !!model.trim() && (mode==='local' || ready)
-  const localAction = path && ['lookup','inspect','review','clarify'].includes(guideIntent(prompt))
+  const configured = enabled && !!model.trim() && (scoped?!!profile?.configured:(mode==='local'||ready))
+  const localAction = path && !(scoped&&activeSkill&&prompt.includes(activeSkill.selector))&&['lookup','inspect','review','clarify'].includes(guideIntent(prompt))
+  useEffect(()=>{if(activeSkill&&!prompt.includes(activeSkill.selector))setActiveSkill(undefined)},[prompt,activeSkill])
+  const invokeSkill=(text:string,skill?:{id:string,version:number})=>{
+    const field=composer.current,start=field?.selectionStart??prompt.length,end=field?.selectionEnd??start
+    const prefix=prompt.slice(0,start),suffix=prompt.slice(end),insertion=(prefix&&!/\s$/.test(prefix)?' ':'')+text+' '
+    draft(prefix+insertion+suffix);if(skill){setActiveSkill({...skill,selector:text.trim()});personal.reset();allow(false);pick('')}
+    requestAnimationFrame(()=>{field?.focus();field?.setSelectionRange(prefix.length+insertion.length,prefix.length+insertion.length)})
+  }
+  async function saveAINote(index:number){
+    const message=history[index]
+    if(!path||busy||savedNotes.includes(index)||!message?.origin||typeof message.rawReply!=='string')return;wait(true);show('')
+    try{let key=noteKeys.current.get(index);if(!key){key=crypto.randomUUID();noteKeys.current.set(index,key)}
+      const res=await fetch('/api/v2/guide/ai-note',{method:'POST',headers:{'Content-Type':'application/json','X-Session':token,'Idempotency-Key':key},body:JSON.stringify({path,body:message.rawReply,replyId:message.origin.replyId,receipt:message.origin.receipt,...(candidateTopic.trim()?{candidateTopic:candidateTopic.trim()}: {})})})
+      if(!res.ok){const result=await res.json().catch(()=>null);throw Error(typeof result?.detail==='string'?result.detail:'保存 AI 笔记失败，回复保留。')}
+      const note=await res.json();if(note?.metadata?.kind!=='ai'||note.metadata.replyId!==message.origin.replyId||!note.id)throw Error('原文来源确认失败，回复保留。')
+      setSavedNotes(old=>[...old,index]);previewNote(undefined);setCandidateTopic('');onNotesChanged?.();show('已另存 AI 笔记，未自动归类或建立知识关系。')
+    }catch(e){show(e instanceof Error?e.message:'保存 AI 笔记失败，回复保留。')}finally{wait(false)}
+  }
+  async function saveSuggestion(index:number){
+    if(!path||busy||savedSuggestions.includes(index)||!history[index])return;wait(true);show('')
+    try{await addSuggestion(token,path,history[index].answer,'向导回复');setSavedSuggestions(old=>[...old,index]);show('已记录到认知核心统一建议区。')}
+    catch{show('保存建议失败，回复保留。')}finally{wait(false)}
+  }
   return <fieldset className="chat" disabled={busy}>
     {busy && request.current && <legend><button onClick={()=>request.current?.abort('cancel')}>取消发送</button></legend>}
-    {!enabled ? mode==='skip'
+    {scoped?<>
+      <div className="cg-guide-identity"><span className="cg-guide-mark" aria-hidden="true">✧</span><div><strong>认知向导</strong><small>{mode==='skip'?'仅离线 · 不调用模型':mode==='local'?'本地兼容服务':'在线 API'}{model?' · '+model:''}</small></div><button aria-expanded={settings} onClick={()=>configure(!settings)}>配置 AI</button></div>
+      {profileError&&<p role="alert">{profileError}<button onClick={()=>retryProfile(n=>n+1)}>重试读取配置</button></p>}
+      {!profile&&!profileError&&<p role="status">正在读取本工作区服务配置…</p>}
+      {settings&&path&&<ScopedGuideSettings path={path} token={token} saved={profile} onSaved={value=>{applyProfile(value);personal.reset();show('')}}/>}
+      {mode==='skip'&&<div className="cg-offline-guide"><p>离线向导可以协助本地检索和手动整理，不会将笔记或草稿发送给模型。</p></div>}
+      {onOpenSuggestions&&<button onClick={onOpenSuggestions}>查看建议</button>}
+      {mode==='online'&&<small>每次在线生成需单独授权；费用和网络连接可能有变化。</small>}
+    </>:!enabled ? mode==='skip'
       ? <button onClick={() => choose('')}>{t('配置 AI')}</button>
       : <div className="guide-options">
         <p>{t('先写下问题，选择服务后即可发送。')}</p>
@@ -253,15 +312,18 @@ function Conversation({settingsRequest=0,token,path,commit,bodies=[],locate,onLo
       </div>
       {!settings && !configured && <p>{t(mode==='online'?'请先配置服务。Docker 重启后请重新配置在线密钥。':'请填写模型名称')}</p>}
     </>}
+    {scoped&&<small>输入草稿在当前工作区恢复；完整聊天历史仍仅限当前向导会话。</small>}
     <div role="log" aria-label={t('消息历史')} ref={log}>
       {!history.length && <p>{t('想从哪个概念开始？可以告诉我你的学习目标，或直接提问。')}</p>}
-      {history.map(({question,answer},index)=><article key={index}>
+      {history.map(({question,answer,origin},index)=><article key={index}>
         <p className="guide-question">{question}</p>
         <small>{t('AI 向导')}</small>
         <p>{answer}</p>
+        {scoped&&<div className="cg-reply-actions">{origin&&<><small>实际模型回复 · 来源可追溯</small><button disabled={savedNotes.includes(index)} onClick={()=>{setCandidateTopic('');previewNote(index)}}>{savedNotes.includes(index)?'AI 笔记已保存':'保存为 AI 笔记（待整理）'}</button></>}<button disabled={savedSuggestions.includes(index)} onClick={()=>void saveSuggestion(index)}>{savedSuggestions.includes(index)?'建议已记录':'保存为建议'}</button></div>}
+        {scoped&&origin&&notePreview===index&&<div className="cg-confirm"><p>将实际回复原文另存为独立 AI 笔记，保留来源，不建立正式知识或修改个人原文。</p><label>候选主题（可选）<input value={candidateTopic} maxLength={80} onChange={e=>setCandidateTopic(e.target.value)}/></label><small>填写仅作为待整理候选，不会自动归类或创建天体。</small><button onClick={()=>void saveAINote(index)}>确认保存 AI 笔记</button><button onClick={()=>previewNote(undefined)}>取消</button></div>}
       </article>)}
     </div>
-    <output>{result}</output>
+    <output role="status">{result}</output>
     {enabled && <>
       {plan && <Proposal key={generation} plan={plan} revise={() => {
         draft('修改方案：')
@@ -324,14 +386,15 @@ function Conversation({settingsRequest=0,token,path,commit,bodies=[],locate,onLo
       </details>
       <details>
         <summary>{t('更多工具')}</summary>
-      {path && !plan && !tree && !candidate && <button disabled={!model.trim() || !prompt.trim() || prompt.trim().length > 80 || (!!item && !allowed)}
+      {path && !plan && !tree && !candidate && <button disabled={(scoped&&mode==='online'&&!paid)||(scoped&&!!activeSkill)||!model.trim() || !prompt.trim() || prompt.trim().length > 80 || (!!item && !allowed)}
         onClick={() => send(false,false,false,false,true)}>{t('发现类比')}</button>}
-      {path && <Maintenance {...{path,token,mode,endpoint,model:personal.resolve("维护")}}/>}
-      {path && !plan && !tree && !goal && <button disabled={!model.trim() || !prompt.trim() || (!!item && !allowed)}
+      {path && (!scoped||mode==='local')&&<Maintenance {...{path,token,mode,endpoint,model:scoped?model:personal.resolve("维护")}}/>}
+      {scoped&&mode==='online'&&<p>后台维护暂不使用旧版全局在线配置；本次请使用明确授权的对话/只读候选。</p>}
+      {path && !plan && !tree && !goal && <button disabled={(scoped&&mode==='online'&&!paid)||(scoped&&!!activeSkill)||!model.trim() || !prompt.trim() || (!!item && !allowed)}
         onClick={() => send(false,false,false,true)}>{t('讨论长期目标')}</button>}
-      {path && !plan && !tree && !goal && <button disabled={!model.trim() || !prompt.trim() || (!!item && !allowed)}
+      {path && !plan && !tree && !goal && <button disabled={(scoped&&mode==='online'&&!paid)||(scoped&&!!activeSkill)||!model.trim() || !prompt.trim() || (!!item && !allowed)}
         onClick={() => send(false,false,true)}>{t('补齐结构')}</button>}
-      {path && !plan && !tree && !goal && <button disabled={!model.trim() || !prompt.trim() || (!!item && !allowed)}
+      {path && !plan && !tree && !goal && <button disabled={(scoped&&mode==='online'&&!paid)||(scoped&&!!activeSkill)||!model.trim() || !prompt.trim() || (!!item && !allowed)}
         onClick={() => send(false,true)}>{t('讨论星系')}</button>}
     {routes?.length === 0 && <p>{t('暂无类比航线')}</p>}
     {routes?.map(route => <section key={route.id}>
@@ -367,10 +430,15 @@ function Conversation({settingsRequest=0,token,path,commit,bodies=[],locate,onLo
       </details>
     {path && <Goals bodies={bodies} locate={locate} token={token} path={path} onLocateKnowledge={onLocateKnowledge} draft={goal} interview={interview}/>}
     </>}
+    {scoped&&path&&<details className="cg-skill-panel"><summary>Skill 工作流</summary><V2RSkillEditor path={path} token={token} onInvoke={invokeSkill}/></details>}
+    {scoped&&activeSkill&&<p data-testid="v2r-loaded-skill">已选择 Skill · {activeSkill.selector} · 版本 {activeSkill.version} {profile?.nativeTools!=='supported'?'（需要通过原生工具调用测试）':''}<button onClick={()=>setActiveSkill(undefined)}>取消 Skill</button></p>}
+    {scoped&&activeSkill&&<small>当前 Skill 只读预览；不携带记忆或授权资料，不创建或修改任何知识。</small>}
+    {scoped&&<div className="cg-draft-status"><small role="status">{durable.status}</small>{/失败|冲突|另一处/.test(durable.status)&&<button onClick={durable.retry}>重试保存草稿</button>}</div>}
+    {scoped&&mode==='online'&&<label className="cg-inline-check"><input type="checkbox" checked={paid} onChange={e=>setPaid(e.target.checked)}/>授权本次在线调用（可能产生费用）</label>}
     <div className="guide-compose">
-      <textarea aria-label={t('消息')} placeholder={t('我想学人工智能，从注意力机制开始')} rows={3}
-        value={prompt} onChange={e => draft(e.target.value)} />
-      <button disabled={!prompt.trim() || (!localAction && (!configured || (!!item && !allowed)))} onClick={() => send(false)}>{t('发送')}</button>
+      <textarea ref={composer} maxLength={32000} aria-label={t('消息')} placeholder={t('我想学人工智能，从注意力机制开始')} rows={3}
+        value={prompt} onChange={e => draft(e.target.value)} onBlur={()=>{if(scoped)void durable.flush()}} />
+      <button disabled={!prompt.trim()||scoped&&!durable.loaded||(!localAction&&(!configured||!!item&&!allowed||scoped&&mode==='online'&&!paid||scoped&&!!activeSkill&&profile?.nativeTools!=='supported'))} onClick={() => send(false)}>{t('发送')}</button>
     </div>
   </fieldset>
 }

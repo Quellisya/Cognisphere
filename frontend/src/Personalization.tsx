@@ -33,7 +33,7 @@ function restore(key:string):Preferences {
   }
 }
 
-export function usePersonalization(path:string|undefined, service:string, model:string, prompt:string) {
+export function usePersonalization(path:string|undefined, service:string, model:string, prompt:string, pinnedModel=false) {
   const t=useText()
   const key = 'assistant-preferences:' + JSON.stringify(path ?? null)
   const [prefs,set] = useState(()=>restore(key))
@@ -61,8 +61,8 @@ export function usePersonalization(path:string|undefined, service:string, model:
     <label>{t('回复风格')}<select value={style} onChange={e=>save({style:e.target.value})}>
       <option value="">{t('默认')}</option><option value="简洁">{t('简洁')}</option><option value="详细">{t('详细')}</option><option value="启发式">{t('启发式')}</option>
     </select></label>
-    <p>{t('任务模型留空时沿用默认模型。连通性检查始终使用默认模型。')}</p>
-    {tasks.map(task=><label key={task}>{task}模型<input maxLength={256} value={models[task] ?? ''}
+    {pinnedModel?<p>当前工作区调用使用已保存的默认模型；测试不发送偏好或记忆。</p>:<p>{t('任务模型留空时沿用默认模型。连通性检查始终使用默认模型。')}</p>}
+    {!pinnedModel&&tasks.map(task=><label key={task}>{task}模型<input maxLength={256} value={models[task] ?? ''}
       onChange={e=>save({models:{...models,[task]:e.target.value}})}/></label>)}
     <p>长期记忆仅在当前浏览器手动保存。勾选的内容将随下一条消息发送至 {service}。</p>
     <label><input type="checkbox" checked={excluded} onChange={e=>{reset(); exclude(e.target.checked)}}/>

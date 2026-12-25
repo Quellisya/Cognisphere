@@ -30,8 +30,14 @@ def scan(folder):
         uid = str(UUID(identity))
         if uid in found:
             raise HTTPException(409, "重复的节点 ID")
-        found[uid] = (path, dict(id=uid, body=body, source=json.loads(source),
-                                 expected_version=sha256(raw).hexdigest()))
+        source,separator,meta=source.partition("\nmetadata: ")
+        record=dict(id=uid,body=body,source=json.loads(source),expected_version=sha256(raw).hexdigest())
+        if separator:
+            metadata=json.loads(meta)
+            if not isinstance(metadata,dict) or metadata.get("kind")!="ai" or metadata.get("origin")!="guide-reply":
+                raise HTTPException(409,"无法读取笔记的结构化来源")
+            record["metadata"]=metadata
+        found[uid]=(path,record)
     return found
 
 
@@ -52,6 +58,52 @@ def recover(folder, engine):
                 staged.replace(path)
             db.execute(text("UPDATE note_operations SET done=1 WHERE request_id=:request_id"), dict(row))
 
+
+
+def write_capture(folder,engine,data,idempotency_key,checked_structure=None,*,x_revision=None,metadata=None,new_id=None):
+    """Existing note journal, shared by explicit AI-note capture.
+
+    Caller holds notes.lock and has performed workspace recovery. AI origin
+    is internal-only metadata signed by the guide, never a client field on
+    ordinary capture. Editing preserves existing provenance exactly.
+    """
+    records=scan(folder)
+    request=str(idempotency_key)
+    uid=str(new_id or data.id or uuid4())
+    with engine.begin() as db:
+        db.exec_driver_sql("BEGIN IMMEDIATE")
+        previous=db.scalar(text("SELECT node_id FROM note_operations WHERE request_id=:key"),{"key":request})
+        if previous:
+            existing=records[previous][1]
+            if metadata is not None and (previous!=uid or existing.get("metadata",{}).get("replyId")!=metadata["replyId"]):
+                raise HTTPException(409,"重复请求键不属于本次 AI 回复")
+            return existing
+        if new_id is not None and uid in records:
+            existing=records[uid][1]
+            if existing.get("metadata",{}).get("replyId")!=metadata["replyId"]:
+                raise HTTPException(409,"AI 笔记身份冲突")
+            return existing
+        if data.id:
+            state=checked_structure(db,x_revision or 0)
+            if uid in state["aliases"]:
+                raise HTTPException(409,{"changes":["此笔记已合并"]})
+            if uid not in records:
+                raise HTTPException(409,"找不到原笔记")
+        existing=records[uid][1] if data.id else {}
+        if data.expected_version!=existing.get("expected_version"):
+            raise HTTPException(409,{"current":existing})
+        if data.id and (original:=existing.get("metadata")):
+            if data.source!=existing["source"]:
+                raise HTTPException(409,"AI 笔记来源不可改为普通笔记，原来源保留")
+            metadata=original
+        meta_line="\nmetadata: "+json.dumps(metadata,ensure_ascii=False) if metadata is not None else ""
+        raw=f"---\nnode_id: {uid}\nsource: {json.dumps(data.source,ensure_ascii=False)}{meta_line}\n---\n{data.body}".encode()
+        with (folder/(request+".tmp")).open("xb") as file:
+            file.write(raw)
+        db.execute(text("INSERT INTO note_operations VALUES (:key,:uid,:old,:new,0)"),
+                   dict(key=request,uid=uid,old=data.expected_version,new=sha256(raw).hexdigest()))
+    recover(folder,engine)
+    return scan(folder)[uid][1]
 
 def routes(current, database, authorize, checked_structure):
     router = APIRouter(prefix="/api/v1")
@@ -77,29 +129,6 @@ def routes(current, database, authorize, checked_structure):
                 path: str | None = None):
         with lock:
             folder, engine = workspace(path)
-            records = scan(folder)
-            request = str(idempotency_key)
-            uid = str(data.id or uuid4())
-            with engine.begin() as db:
-                previous = db.scalar(text("SELECT node_id FROM note_operations WHERE request_id=:key"),
-                                     {"key": request})
-                if previous:
-                    return records[previous][1]
-                if data.id:
-                    state = checked_structure(db, x_revision or 0)
-                    if uid in state["aliases"]:
-                        raise HTTPException(409, {"changes": ["此笔记已合并"]})
-                if data.id and uid not in records:
-                    raise HTTPException(409, "找不到原笔记")
-                existing = records[uid][1] if data.id else {}
-                if data.expected_version != existing.get("expected_version"):
-                    raise HTTPException(409, {"current": existing})
-                raw = f"---\nnode_id: {uid}\nsource: {json.dumps(data.source, ensure_ascii=False)}\n---\n{data.body}".encode()
-                with (folder / (request + ".tmp")).open("xb") as file:
-                    file.write(raw)
-                db.execute(text("INSERT INTO note_operations VALUES (:key,:uid,:old,:new,0)"),
-                           dict(key=request, uid=uid, old=data.expected_version, new=sha256(raw).hexdigest()))
-            recover(folder, engine)
-            return scan(folder)[uid][1]
+            return write_capture(folder,engine,data,idempotency_key,checked_structure,x_revision=x_revision)
 
     return router

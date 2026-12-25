@@ -29,7 +29,7 @@ class Suggestion(BaseModel):
     title: str = Field(min_length=1, max_length=80)
 
 
-def routes(current, database, authorize):
+def routes(current, database, authorize, restored_guard=None):
     router = APIRouter(prefix="/api/v1/maintenance", dependencies=[Depends(authorize)])
     lock = Lock()
     active = set()
@@ -39,6 +39,12 @@ def routes(current, database, authorize):
         if str(root) != unquote(x_workspace):
             raise HTTPException(409)
         return database(root)
+
+    def provider_for(store,mode,endpoint,model,paid):
+        if restored_guard is not None:
+            root=Path(store.url.database).parent.parent
+            return restored_guard(root,mode,endpoint,model,paid)
+        return None
 
     def save(db, job, event):
         job["log"].append(event)
@@ -55,10 +61,11 @@ def routes(current, database, authorize):
         uid = job["id"]
         try:
             try:
+                provider=provider_for(store,job["mode"],job["endpoint"],job["model"],job.get("paid",False))
                 message = Message(mode=job["mode"], endpoint=job["endpoint"], model=job["model"],
                                   prompt='为记录建议关键词和标题。只返回 JSON {"keyword":"关键词","title":"标题"}。原文：'+job["raw"])
                 usage(current.parent, message)
-                result = Suggestion.model_validate_json(complete(message)["reply"])
+                result = Suggestion.model_validate_json(complete(message,provider=provider)["reply"])
             except (HTTPException, ValueError, OSError):
                 result = None
             with lock, store.begin() as db:
@@ -116,6 +123,7 @@ def routes(current, database, authorize):
             if request and not any(j["id"] == str(request.id) for j in jobs):
                 if request.mode == "online" and not request.paid:
                     raise HTTPException(403)
+                provider_for(store,request.mode,request.endpoint,request.model,request.paid)
                 job = dict(**request.model_dump(mode="json"), state="处理中", attempt=1, log=[])
                 save(db, job, "保存原文" if request.style != "协作" else "讨论草稿")
                 jobs.insert(0, job)
@@ -134,7 +142,8 @@ def routes(current, database, authorize):
             elif action == "重试" and state in ("失败", "暂停"):
                 if job["mode"] == "online" and not paid:
                     raise HTTPException(403)
-                job.update(state="处理中", attempt=job["attempt"]+1)
+                provider_for(store,job["mode"],job["endpoint"],job["model"],paid)
+                job.update(state="处理中", attempt=job["attempt"]+1,paid=paid)
             elif action == "确认标题" and state == "待确认":
                 job.update(state="已确认", title=job["suggestion"]["title"])
             elif action == "添加关键词" and state in ("待确认", "已确认") and not job.get("keyword"):

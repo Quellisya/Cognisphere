@@ -23,8 +23,10 @@ def snapshot(db, root):
     sky = rows("sky", "SELECT data FROM sky WHERE id=1")
     bodies = json.loads(sky[0]["data"]) if sky else []
     versions = {uid: note["expected_version"] for uid, (_, note) in notes.scan(root / "knowledge").items()}
+    manifest=json.loads((root/"universe.json").read_text("utf8"))
     revision = {
         "工作区": db.scalar(text("SELECT id FROM workspaces")),
+        "工作区实例": digest([str(root.resolve()),manifest.get("profileInstanceId")]),
         "星图": digest(bodies),
         "关系": digest(rows("knowledge_links", "SELECT * FROM knowledge_links ORDER BY id")),
         "结构": digest(rows("structure_history", "SELECT max(revision) FROM structure_history")),

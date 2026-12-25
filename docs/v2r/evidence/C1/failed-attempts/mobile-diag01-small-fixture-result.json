@@ -1,0 +1,354 @@
+{
+  "status": "diagnostic",
+  "timeline": [
+    {
+      "step": "explicit_formal_placement",
+      "elapsed_ms": 4706.07,
+      "plot": {
+        "id": "plot:77f83bed-2a14-5c26-bf11-a575e56c1965",
+        "knowledgeId": "77f83bed-2a14-5c26-bf11-a575e56c1965",
+        "sourceNoteId": "3d21f7c3-aefb-415d-847c-07f21a380edc",
+        "noteRefs": [
+          "3d21f7c3-aefb-415d-847c-07f21a380edc"
+        ],
+        "planetId": "7a41c1b0-5580-4359-a94f-35238c898813",
+        "x": -60,
+        "z": -64,
+        "scale": 1,
+        "name": "C1 合成资料甲：局部性测试",
+        "recipe": {
+          "version": 1,
+          "artRevision": 2,
+          "seed": 2997463394,
+          "archetype": "rotunda",
+          "style": "copper",
+          "components": {
+            "window": 0,
+            "roof": 0,
+            "equipment": 0
+          }
+        },
+        "regionId": "region:7a41c1b0-5580-4359-a94f-35238c898813:0:0",
+        "cityId": "city:7a41c1b0-5580-4359-a94f-35238c898813:0:0",
+        "districtId": "district:7a41c1b0-5580-4359-a94f-35238c898813:0:0",
+        "noteId": "3d21f7c3-aefb-415d-847c-07f21a380edc",
+        "noteIds": [
+          "3d21f7c3-aefb-415d-847c-07f21a380edc"
+        ],
+        "sourceMissing": false,
+        "evidenceTaskIds": [],
+        "status": "pending",
+        "stage": 0
+      },
+      "oldCount": 0,
+      "newCount": 1
+    },
+    {
+      "step": "explicit_formal_placement",
+      "elapsed_ms": 5019.69,
+      "plot": {
+        "id": "plot:ec48ccca-d54a-5ba8-840d-0d158aff7ac3",
+        "knowledgeId": "ec48ccca-d54a-5ba8-840d-0d158aff7ac3",
+        "sourceNoteId": "8200eb88-fddd-4dd5-8e02-f0afc07e23c0",
+        "noteRefs": [
+          "8200eb88-fddd-4dd5-8e02-f0afc07e23c0"
+        ],
+        "planetId": "b5c1cd1d-6b7d-47ff-86b3-d80871bf12f9",
+        "x": -60,
+        "z": -64,
+        "scale": 1,
+        "name": "C1 合成资料乙：待核验",
+        "recipe": {
+          "version": 1,
+          "artRevision": 2,
+          "seed": 3823037228,
+          "archetype": "arcade",
+          "style": "jade",
+          "components": {
+            "window": 1,
+            "roof": 2,
+            "equipment": 0
+          }
+        },
+        "regionId": "region:b5c1cd1d-6b7d-47ff-86b3-d80871bf12f9:0:0",
+        "cityId": "city:b5c1cd1d-6b7d-47ff-86b3-d80871bf12f9:0:0",
+        "districtId": "district:b5c1cd1d-6b7d-47ff-86b3-d80871bf12f9:0:0",
+        "noteId": "8200eb88-fddd-4dd5-8e02-f0afc07e23c0",
+        "noteIds": [
+          "8200eb88-fddd-4dd5-8e02-f0afc07e23c0"
+        ],
+        "sourceMissing": false,
+        "evidenceTaskIds": [],
+        "status": "pending",
+        "stage": 0
+      },
+      "oldCount": 0,
+      "newCount": 1
+    },
+    {
+      "step": "explicit_synthetic_imported_historical_verification",
+      "elapsed_ms": 5109.59,
+      "task": {
+        "id": "1de908d9-2d25-43d7-8d76-5561c870836d",
+        "core": false,
+        "body_id": "77f83bed-2a14-5c26-bf11-a575e56c1965",
+        "source": "学习日志",
+        "evidence": "B3 QA synthetic historical proof fixture; not a real graded result",
+        "scope": "C1 合成资料甲：局部性测试",
+        "difficulty": "普通知识学习",
+        "output": "B3 QA 合成核验历史",
+        "criteria": [
+          {
+            "dimension": "理解",
+            "standard": "能独立说明测试材料的机制"
+          }
+        ]
+      },
+      "verification": {
+        "revision": 1,
+        "count": 0,
+        "current": null,
+        "history": [
+          {
+            "index": 0,
+            "question": "说明此合成材料标注的机制。",
+            "answer": "B3 QA synthetic historic answer",
+            "mode": "独立",
+            "score": 4,
+            "reason": "B3 QA synthetic fixture only, no model called",
+            "confidence": "high",
+            "critical_error": false,
+            "sufficient": true,
+            "passed": true,
+            "at": "2026-12-01T00:00:00+00:00"
+          }
+        ]
+      },
+      "modelCalled": false,
+      "liveGradingClaim": false
+    },
+    {
+      "step": "actual_personal_manual_capture_and_formal_placement",
+      "elapsed_ms": 6115.15,
+      "galaxy": {
+        "id": "072188b7-8bf2-4942-a97f-cade6dd9833a",
+        "name": "C1 合成领域 星系",
+        "kind": "星系",
+        "parent": "",
+        "x": 26,
+        "y": 40,
+        "form": "自动",
+        "color": "#88ccff"
+      },
+      "planets": [
+        {
+          "id": "7a41c1b0-5580-4359-a94f-35238c898813",
+          "name": "C1 机械知识行星",
+          "kind": "天体",
+          "parent": "072188b7-8bf2-4942-a97f-cade6dd9833a",
+          "x": 43,
+          "y": 62,
+          "form": "自动",
+          "color": "#88ccff",
+          "celestial": "行星"
+        },
+        {
+          "id": "b5c1cd1d-6b7d-47ff-86b3-d80871bf12f9",
+          "name": "C1 独立材料行星",
+          "kind": "天体",
+          "parent": "072188b7-8bf2-4942-a97f-cade6dd9833a",
+          "x": 66,
+          "y": 33,
+          "form": "自动",
+          "color": "#88ccff",
+          "celestial": "行星"
+        }
+      ],
+      "formalEdge": {
+        "id": "30c3010c-8e84-46c6-b9ea-463a2845bc43",
+        "node": "3d21f7c3-aefb-415d-847c-07f21a380edc",
+        "target": "8200eb88-fddd-4dd5-8e02-f0afc07e23c0",
+        "kind": "依赖"
+      },
+      "actualGoalId": "be2facae-54d6-4566-8575-0f40d8336bb5",
+      "actualPlan": {
+        "title": "C1 合成今日任务",
+        "goal": "be2facae-54d6-4566-8575-0f40d8336bb5",
+        "shared": [],
+        "day": "2026-12-25",
+        "minutes": 15,
+        "done": false
+      },
+      "plots": [
+        {
+          "id": "plot:77f83bed-2a14-5c26-bf11-a575e56c1965",
+          "knowledgeId": "77f83bed-2a14-5c26-bf11-a575e56c1965",
+          "sourceNoteId": "3d21f7c3-aefb-415d-847c-07f21a380edc",
+          "noteRefs": [
+            "3d21f7c3-aefb-415d-847c-07f21a380edc"
+          ],
+          "planetId": "7a41c1b0-5580-4359-a94f-35238c898813",
+          "x": -60,
+          "z": -64,
+          "scale": 1,
+          "name": "C1 合成资料甲：局部性测试",
+          "recipe": {
+            "version": 1,
+            "artRevision": 2,
+            "seed": 2997463394,
+            "archetype": "rotunda",
+            "style": "copper",
+            "components": {
+              "window": 0,
+              "roof": 0,
+              "equipment": 0
+            }
+          },
+          "regionId": "region:7a41c1b0-5580-4359-a94f-35238c898813:0:0",
+          "cityId": "city:7a41c1b0-5580-4359-a94f-35238c898813:0:0",
+          "districtId": "district:7a41c1b0-5580-4359-a94f-35238c898813:0:0",
+          "noteId": "3d21f7c3-aefb-415d-847c-07f21a380edc",
+          "noteIds": [
+            "3d21f7c3-aefb-415d-847c-07f21a380edc"
+          ],
+          "sourceMissing": false,
+          "evidenceTaskIds": [
+            "1de908d9-2d25-43d7-8d76-5561c870836d"
+          ],
+          "status": "unlocked",
+          "stage": 1
+        },
+        {
+          "id": "plot:ec48ccca-d54a-5ba8-840d-0d158aff7ac3",
+          "knowledgeId": "ec48ccca-d54a-5ba8-840d-0d158aff7ac3",
+          "sourceNoteId": "8200eb88-fddd-4dd5-8e02-f0afc07e23c0",
+          "noteRefs": [
+            "8200eb88-fddd-4dd5-8e02-f0afc07e23c0"
+          ],
+          "planetId": "b5c1cd1d-6b7d-47ff-86b3-d80871bf12f9",
+          "x": -60,
+          "z": -64,
+          "scale": 1,
+          "name": "C1 合成资料乙：待核验",
+          "recipe": {
+            "version": 1,
+            "artRevision": 2,
+            "seed": 3823037228,
+            "archetype": "arcade",
+            "style": "jade",
+            "components": {
+              "window": 1,
+              "roof": 2,
+              "equipment": 0
+            }
+          },
+          "regionId": "region:b5c1cd1d-6b7d-47ff-86b3-d80871bf12f9:0:0",
+          "cityId": "city:b5c1cd1d-6b7d-47ff-86b3-d80871bf12f9:0:0",
+          "districtId": "district:b5c1cd1d-6b7d-47ff-86b3-d80871bf12f9:0:0",
+          "noteId": "8200eb88-fddd-4dd5-8e02-f0afc07e23c0",
+          "noteIds": [
+            "8200eb88-fddd-4dd5-8e02-f0afc07e23c0"
+          ],
+          "sourceMissing": false,
+          "evidenceTaskIds": [],
+          "status": "pending",
+          "stage": 0
+        }
+      ],
+      "historicalSyntheticTask": "1de908d9-2d25-43d7-8d76-5561c870836d",
+      "liveGrading": false
+    },
+    {
+      "step": "mobile_current_view_control_geometry",
+      "elapsed_ms": 7251.08,
+      "visibleControls": [
+        {
+          "name": "今日安排 ↗",
+          "width": 86.484375,
+          "height": 44
+        },
+        {
+          "name": "查看知识地块 ↗",
+          "width": 116.5625,
+          "height": 44
+        }
+      ]
+    },
+    {
+      "step": "mobile_guide_actual_overflow_diagnostics",
+      "elapsed_ms": 7743.89,
+      "offenders": []
+    },
+    {
+      "step": "mobile_real_controls_no_horizontal_overflow_no_3d",
+      "elapsed_ms": 7806.31,
+      "home": {
+        "viewport": [
+          390,
+          844
+        ],
+        "documentWidth": 390,
+        "documentHeight": 2392,
+        "bodyWidth": 390,
+        "scope": {
+          "scrollWidth": 390,
+          "clientWidth": 390,
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 390,
+            "height": 2392.15625,
+            "top": 0,
+            "right": 390,
+            "bottom": 2392.15625,
+            "left": 0
+          }
+        }
+      },
+      "guide": {
+        "viewport": [
+          390,
+          844
+        ],
+        "documentWidth": 390,
+        "documentHeight": 2392,
+        "bodyWidth": 390,
+        "scope": {
+          "scrollWidth": 389,
+          "clientWidth": 389,
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 390,
+            "height": 844,
+            "top": 0,
+            "right": 390,
+            "bottom": 844,
+            "left": 0
+          }
+        }
+      },
+      "graphics": {
+        "contexts": [],
+        "adapters": [],
+        "draws": 0,
+        "installed": [
+          "HTMLCanvasElement.getContext",
+          "OffscreenCanvas.getContext",
+          "GPU.requestAdapter",
+          "WebGLRenderingContext.drawArrays",
+          "WebGLRenderingContext.drawElements",
+          "WebGL2RenderingContext.drawArrays",
+          "WebGL2RenderingContext.drawElements",
+          "WebGL2RenderingContext.drawArraysInstanced",
+          "WebGL2RenderingContext.drawElementsInstanced",
+          "WebGL2RenderingContext.drawRangeElements"
+        ],
+        "canvases": 0
+      }
+    }
+  ],
+  "external_attempts": [],
+  "page_errors": [],
+  "loopback_responses": 169
+}

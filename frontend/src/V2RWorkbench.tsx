@@ -4,6 +4,9 @@ import { useText } from './Display'
 import {noteReferences,stableNoteHref} from './StableNoteLink'
 import {SurfaceNoteActions} from './V2RSurfacePanels'
 import {NavigationDesk} from './V2RNavigationDesk'
+import {V2RMacroMap} from './V2RMacroMap'
+import {GrowthSummary,TodaySummary,useWorkbenchStatus} from './V2RWorkbenchOverview'
+import type {NavigationSnapshot} from './V2RNavigationClient'
 import './v2r-workbench.css'
 
 const Echoes = lazy(() => import('./Echoes').then(module => ({default: module.Echoes})))
@@ -24,6 +27,8 @@ export type V2RWorkbenchProps = {
   onOpenGuide?: () => void
   onOpenManagement?: () => void
   notesRevision?: number
+  dashboardRevision?: number
+  onOpenSuggestions?:()=>void
   headerActions?: ReactNode
   language?: 'zh-CN' | 'en'
   initialBodyId?: string
@@ -35,12 +40,33 @@ export type V2RWorkbenchProps = {
   onSurfaceChanged?:()=>void
 }
 
-type LocalNote = {id: string, body: string, source: string}
+type AINoteMetadata={kind:'ai';origin:'guide-reply';replyId:string;replyDigest:string;promptDigest:string;model:string;mode:'local'|'online';createdAt:string;candidateTopic?:string}
+type LocalNote = {id: string, body: string, source: string,metadata?:AINoteMetadata}
+function isAINote(note:LocalNote){return note.metadata?.kind==='ai'}
+type NoteMount='unmounted'|'owned'|'reference'|'unavailable'
+type Association={mount:NoteMount;owners:string[];references:string[]}
+function noteAssociations(snapshot:NavigationSnapshot|undefined){
+  const result=new Map<string,{owners:Set<string>;references:Set<string>}>()
+  if(!snapshot)return result
+  function entry(id:string){let row=result.get(id);if(!row){row={owners:new Set(),references:new Set()};result.set(id,row)}return row}
+  for(const plot of snapshot.plots){
+    for(const id of new Set([plot.noteId,plot.sourceNoteId]))if(id)entry(id).owners.add(plot.id)
+    for(const id of new Set(plot.noteIds))if(id)entry(id).references.add(plot.id)
+  }
+  return result
+}
+function mountOf(noteId:string,snapshot:NavigationSnapshot|undefined,associations:ReturnType<typeof noteAssociations>):Association{
+  if(!snapshot)return {mount:'unavailable',owners:[],references:[]}
+  const row=associations.get(noteId),owners=[...(row?.owners??[])],references=[...(row?.references??[])].filter(id=>!row?.owners.has(id))
+  return {mount:owners.length?'owned':references.length?'reference':'unmounted',owners,references}
+}
 type Structure = {aliases: Record<string, string>, links: {node: string, target: string, kind: string}[]}
 type IndexedNote = LocalNote & {title: string, projections: Set<string>, searchable: string}
 type Snapshot = {path: string, notes: IndexedNote[], structure:Structure}
-type Destination = {scopeId: string, query: string, bodyPage: number, notePage: number}
-const home: Destination = {scopeId: '', query: '', bodyPage: 0, notePage: 0}
+type WorkbenchSection='workbench'|'knowledge'|'learning'|'core'
+const mainSections:readonly {id:WorkbenchSection;label:string}[]=[{id:'workbench',label:'工作台'},{id:'knowledge',label:'知识库'},{id:'learning',label:'学习'},{id:'core',label:'认知核心'}]
+type Destination = {scopeId: string, query: string, bodyPage: number, notePage: number, aiNotePage:number, section:WorkbenchSection}
+const home: Destination = {scopeId: '', query: '', bodyPage: 0, notePage: 0, aiNotePage:0, section:'workbench'}
 
 const normalize = (value: string) => value.normalize('NFKC').toLowerCase()
 const titleOf = (body: string) => (body.match(/\S[^\r\n]*/)?.[0] ?? '').replace(/^#{1,6}\s+/, '').trim()
@@ -52,7 +78,7 @@ function indexNotes(raw: LocalNote[], {aliases, links}: Structure): IndexedNote[
   for (const note of raw) {
     if (Object.hasOwn(aliases, note.id)) continue
     targets.set(note.id, {...note, title: titleOf(note.body), projections: new Set(),
-      searchable: normalize(note.id + '\n' + note.source + '\n' + note.body)})
+      searchable: normalize(note.id + '\n' + note.source + '\n' + note.body + (isAINote(note)?'\n'+(note.metadata?.candidateTopic??'')+'\nAI 笔记向导回复':''))})
   }
   for (const note of raw) {
     if (!Object.hasOwn(aliases, note.id)) continue
@@ -107,6 +133,22 @@ const english: Record<string, string> = {
   'Markdown 原文': 'Original Markdown', '来源': 'Source', '未注明来源': 'No source provided',
   '此笔记已更改或不在当前工作区。': 'This note changed or is not in this workspace.',
   '返回知识工作台': 'Back to knowledge workbench',
+  '工作台':'Workbench','知识库':'Knowledge library','学习':'Learning','设置':'Settings','更多':'More','天体操作':'Celestial actions','笔记工具':'Note tools',
+  '我的知识宇宙':'My knowledge universe','无需三维即可探索知识、阅读和复习。':'Explore your knowledge, read and review without 3D.',
+  '二维星图':'2D universe map','文明成长':'Civilization growth','仅统计实际知识地块':'Actual knowledge plots only','已收录知识（去重）':'Unique collected knowledge',
+  '地块':'plots','实际街区':'districts','待建地块':'Pending construction','核验解锁 · 建设中':'Verified unlock · Under construction','来源或状态待复核':'Source or status requires review',
+  '尚未记录':'Not recorded','建成、升级':'Completed, upgraded','近期增长、成长事件与装饰统计尚未记录。建设中不代表已经建成。':'Recent growth, growth events and decorations are not recorded yet. Under construction does not mean complete.',
+  '查看知识地块':'Browse knowledge plots','今日继续':'Continue today','待复习':'Due reviews','正在读取复习队列…':'Loading review queue…','复习队列读取失败':'Review queue unavailable',
+  '下一步任务':'Next tasks','安排读取失败':'Plan unavailable','今日已完成':'Completed today','分钟待办（含逾期）':'pending minutes (including overdue)','分钟':'min','逾期':'Overdue','没有到期的计划任务':'No due tasks',
+  '刷新概览':'Refresh overview','知识索引':'Knowledge index','打开计划与回响':'Open planner and recall','计划与回响':'Plan and recall','查看建议':'View suggestions','核心管理':'Core management',
+  '提问与整理':'Ask and organize','从向导讨论知识，或记录一个待整理的想法。':'Discuss knowledge with the guide or capture an idea to organize later.',
+  '快速浏览':'Quick browse','所有统计依据实际数据，不代表掌握比例。':'Counts reflect actual data, not mastery percentages.',
+
+  '个人笔记':'Personal notes','AI 笔记':'AI notes','待整理 · AI 笔记':'AI notes inbox','暂无个人笔记':'No personal notes','暂无 AI 笔记':'No AI notes','暂无未挂载 AI 笔记':'No unmounted AI notes',
+  '未挂载':'Unmounted','已挂载 · 正式知识地块':'Attached to formal knowledge plot','已引用 · 尚无独立主归属':'Referenced, without its own primary plot','挂载状态待确认':'Placement status unavailable',
+  '向导回复':'Guide reply','候选主题':'Candidate topic','未指定主题':'Unspecified topic','向导回复 ID':'Guide reply ID','AI 来源与记载':'AI origin and record','生成模型':'Model','服务模式':'Service mode','本地服务':'Local service','在线服务':'Online service','生成时间':'Created at','来源核验标识':'Source verification IDs','回复摘要指纹':'Reply digest','提示摘要指纹':'Prompt digest',
+  'AI 笔记分页':'AI note pages','候选主题只用于整理，不创建知识、不计掌握度。':'Candidate topics are organizational labels, not created knowledge or mastery.',
+
 }
 
 function Icon({type}: {type: 'galaxy' | 'planet' | 'note'}) {
@@ -120,11 +162,14 @@ function Icon({type}: {type: 'galaxy' | 'planet' | 'note'}) {
   </svg>
 }
 
-function ManagementStar({galaxy, children, byId, t}: {
-  galaxy: Body, children: Map<string, Body[]>, byId: Map<string, Body>, t: (s: string)=>string
+function ManagementStar({galaxy, children, byId, t, openRequest}: {
+  galaxy: Body, children: Map<string, Body[]>, byId: Map<string, Body>, t: (s: string)=>string,openRequest:number
 }) {
   const [expanded, setExpanded] = useState(false)
   const detailId = useId()
+  const button=useRef<HTMLButtonElement>(null)
+  const seen=useRef(openRequest)
+  useEffect(()=>{if(openRequest!==seen.current){seen.current=openRequest;setExpanded(true);button.current?.focus()}},[openRequest])
   const directPlanets = expanded
     ? (children.get(galaxy.id) ?? []).filter(body => classify(body, byId) === '行星')
     : []
@@ -133,7 +178,7 @@ function ManagementStar({galaxy, children, byId, t}: {
         (children.get(planet.id) ?? []).filter(body => classify(body, byId) === '卫星').length, 0)
     : 0
   return <div className="v2rw-management-star" data-management-star-id={'management-star:' + galaxy.id}>
-    <button type="button" className="v2rw-star-trigger" aria-label={t('管理恒星')}
+    <button ref={button} type="button" className="v2rw-star-trigger" aria-label={t('管理恒星')}
       aria-expanded={expanded} aria-controls={detailId} onClick={() => setExpanded(open => !open)}>
       <span className="v2rw-icon v2rw-icon-galaxy"><Icon type="galaxy"/></span>
       <span><strong>{t('管理恒星')}</strong><small>{t('每个星系由一颗恒星管理。')}</small></span>
@@ -149,6 +194,29 @@ function ManagementStar({galaxy, children, byId, t}: {
   </div>
 }
 
+function mountLabel(mount:NoteMount,t:(s:string)=>string){return t(mount==='owned'?'已挂载 · 正式知识地块':mount==='reference'?'已引用 · 尚无独立主归属':mount==='unavailable'?'挂载状态待确认':'未挂载')}
+function AINoteProvenance({note,association,plots,t}:{note:LocalNote;association:Association;plots:NavigationSnapshot['plots'];t:(s:string)=>string}){
+  const meta=note.metadata
+  if(meta?.kind!=='ai')return null
+  return <section className="v2rw-ai-provenance" data-ai-note-provenance data-ai-note-origin={meta.origin} data-ai-reply-id={meta.replyId} aria-label={t('AI 来源与记载')}>
+    <div className="v2rw-ai-meta-heading"><span className="v2rw-note-badge">{t('AI 笔记')}</span><strong>{mountLabel(association.mount,t)}</strong></div>
+    <dl>
+      <div><dt>{t('候选主题')}</dt><dd>{meta.candidateTopic||t('未指定主题')}</dd></div>
+      <div><dt>{t('来源')}</dt><dd>{t('向导回复')}</dd></div>
+      <div><dt>{t('向导回复 ID')}</dt><dd>{meta.replyId}</dd></div>
+      <div><dt>{t('生成模型')}</dt><dd>{meta.model}</dd></div>
+      <div><dt>{t('服务模式')}</dt><dd>{t(meta.mode==='local'?'本地服务':'在线服务')}</dd></div>
+      <div><dt>{t('生成时间')}</dt><dd><time dateTime={meta.createdAt}>{meta.createdAt}</time></dd></div>
+    </dl>
+    <details><summary>{t('来源核验标识')}</summary><dl>
+      <div><dt>{t('回复摘要指纹')}</dt><dd>{meta.replyDigest}</dd></div>
+      <div><dt>{t('提示摘要指纹')}</dt><dd>{meta.promptDigest}</dd></div>
+    </dl></details>
+    {association.owners.length>0&&<div className="v2rw-ai-plot-ids" aria-label={t('已挂载 · 正式知识地块')}>{association.owners.map(id=><span key={id} data-ai-owner-plot-id={id}>{plots.find(plot=>plot.id===id)?.name??id}</span>)}</div>}
+    <p className="v2rw-caption">{t('候选主题只用于整理，不创建知识、不计掌握度。')}</p>
+  </section>
+}
+
 export function V2RWorkbench(props: V2RWorkbenchProps) {
   return <Workbench key={props.workspace.path} {...props}/>
 }
@@ -156,11 +224,13 @@ export function V2RWorkbench(props: V2RWorkbenchProps) {
 function Workbench(props: V2RWorkbenchProps) {
   const {workspace, bodies, token, onCreate, onEditBody, onOpenUniverse, onExploreDemo,
     onCloseWorkspace, onOpenNotes, onOpenToday, onOpenGraph, onOpenGuide, onOpenManagement,
-    notesRevision, initialBodyId, locateRevision, language, headerActions,workspaceId,coldNote,onCloseColdNote,onOpenPlot,onSurfaceChanged} = props
+    notesRevision,dashboardRevision, initialBodyId, locateRevision, language, headerActions,workspaceId,coldNote,onCloseColdNote,onOpenPlot,onSurfaceChanged,onOpenSuggestions} = props
   const fallback = useText()
   const t = (text: string) => language === 'en' ? english[text] ?? fallback(text) : fallback(text)
-  const [destination, setDestination] = useState<Destination>(() => initialBodyId ? {...home, scopeId: initialBodyId} : home)
+  const [destination, setDestination] = useState<Destination>(() => initialBodyId ? {...home, scopeId: initialBodyId,section:'knowledge'} : home)
   const [history, setHistory] = useState<Destination[]>([])
+  const [starOpenRequest,requestStar]=useState(0)
+  const overview=useWorkbenchStatus(workspace.path,workspaceId,notesRevision,dashboardRevision)
   const [panel, setPanel] = useState<{kind: 'note', id: string,plotId?:string} | {kind: 'review'|'navigation'} | undefined>(()=>
     coldNote!==undefined?{kind:'note',id:coldNote??''}:undefined)
   const [navMounted,mountNav]=useState(false)
@@ -228,7 +298,7 @@ function Workbench(props: V2RWorkbenchProps) {
     if (destination.scopeId !== initialBodyId || destination.query) {
       setHistory(previous => [...previous, destination])
     }
-    setDestination({...home, scopeId:initialBodyId})
+    setDestination({...home, scopeId:initialBodyId,section:'knowledge'})
   }, [byId, initialBodyId, locateRevision, destination])
 
   const scope = byId.get(destination.scopeId)
@@ -300,14 +370,25 @@ function Workbench(props: V2RWorkbenchProps) {
     }
     if (focusScope.current) {
       focusScope.current = false
-      scopeHeading.current?.focus()
+      scopeHeading.current?.focus({preventScroll:true})
     }
   }, [panel, destination])
 
   function navigate(next: Destination) {
     focusScope.current = true
     setHistory(previous => [...previous, destination])
-    setDestination(next)
+    setDestination(next.scopeId&&next.section==='workbench'?{...next,section:'knowledge'}:next)
+  }
+  function selectSection(section:WorkbenchSection){
+    if(section===destination.section)return
+    setDestination(previous=>({...previous,section,query:section==='knowledge'?previous.query:''}))
+  }
+  function selectMapBody(id:string){
+    if(!id||!byId.has(id)||id===destination.scopeId)return
+    navigate({...home,scopeId:id,section:'knowledge'})
+  }
+  function mapCore(){
+    if(destination.scopeId||destination.section!=='core')navigate({...home,section:'core'})
   }
   function back() {
     const frame = history.at(-1)
@@ -317,7 +398,7 @@ function Workbench(props: V2RWorkbenchProps) {
     setDestination(frame)
   }
   function search(value: string) {
-    setDestination(previous => ({...previous, query: value, bodyPage: 0, notePage: 0}))
+    setDestination(previous => ({...previous, query: value, bodyPage: 0, notePage: 0, aiNotePage:0, section:value.trim()?'knowledge':previous.section}))
   }
   function showPanel(next: NonNullable<typeof panel>, origin: HTMLElement) {
     if(next.kind==='navigation')mountNav(true)
@@ -358,14 +439,14 @@ function Workbench(props: V2RWorkbenchProps) {
     }
   }
 
-  function listPage(total: number, kind: 'bodyPage' | 'notePage') {
+  function listPage(total: number, kind: 'bodyPage' | 'notePage'|'aiNotePage') {
     const count = Math.ceil(total / pageSize)
     const page = Math.min(Math.max(0, count - 1), destination[kind])
     const update = (next: number) => setDestination(previous => ({...previous, [kind]: next}))
     const start = page * pageSize
     const end = Math.min(total, start + pageSize)
     return {start, end, paginator: count > 1 && <nav className="v2rw-pagination"
-      aria-label={t(kind === 'notePage' ? '笔记分页' : '天体分页')}>
+      aria-label={t(kind==='aiNotePage'?'AI 笔记分页':kind === 'notePage' ? '笔记分页' : '天体分页')}>
       <button type="button" disabled={!page} onClick={() => update(page - 1)}>{t('上一页')}</button>
       <span>{start + 1}–{end} / {total}</span>
       <button type="button" disabled={page >= count - 1} onClick={() => update(page + 1)}>{t('下一页')}</button>
@@ -373,128 +454,177 @@ function Workbench(props: V2RWorkbenchProps) {
   }
 
   const bodyPage = listPage(visibleBodies.length, 'bodyPage')
-  const notePage = listPage(visibleNotes.length, 'notePage')
+  const personalNotes=visibleNotes.filter(note=>!isAINote(note))
+  const aiNotes=visibleNotes.filter(isAINote)
+  const notePage = listPage(personalNotes.length, 'notePage')
+  const aiNotePage=listPage(aiNotes.length,'aiNotePage')
   const metrics = [
     {label: '星系数量', value: galaxies, type: 'galaxy'},
     {label: '行星数量', value: planets, type: 'planet'},
     {label: '本地笔记数量', value: notes?.length ?? t(failed ? '读取失败' : '正在读取…'), type: 'note'},
   ] as const
   const heading = query ? t('搜索结果') : scope?.name ?? t('认知核心')
+  const navData=overview.navigation.state==='ready'?overview.navigation.data:undefined
+  const associations=useMemo(()=>noteAssociations(navData),[navData])
+  const readAssociation=(entry:LocalNote)=>mountOf(entry.id,navData,associations)
+  const inboxAI=useMemo(()=>(notes??[]).filter(entry=>isAINote(entry)&&mountOf(entry.id,navData,associations).mount!=='owned'),[notes,navData,associations])
+  const inboxPage=listPage(inboxAI.length,'aiNotePage')
+  const section=destination.section
+  const browsing=section==='workbench'||section==='knowledge'
+  const showReview=(origin:HTMLElement)=>showPanel({kind:'review'},origin)
+  const showNavigation=(origin:HTMLElement)=>showPanel({kind:'navigation'},origin)
+  const createKind=!scope?'星系':scopeKind==='星系'?'行星':scopeKind==='行星'?'卫星':undefined
+  const createLabel=createKind==='星系'?'新建星系':createKind==='行星'?'新建行星':'添加卫星'
+  // Empty personal universes need one real, immediately visible creation entry.
+  const firstCreate=browsing&&!query&&!scope&&bodies.length===0
 
-  return <main className="v2rw" data-v2r-workbench data-workspace-view="learning" data-scope-id={scope?.id ?? ""}>
+  function noteList(group:'personal'|'ai',items:IndexedNote[],page:ReturnType<typeof listPage>,inbox=false){
+    return <section className="v2rw-note-group" data-note-group={group} aria-label={t(inbox?'待整理 · AI 笔记':group==='ai'?'AI 笔记':'个人笔记')}>
+      <h3>{t(inbox?'待整理 · AI 笔记':group==='ai'?'AI 笔记':'个人笔记')} <span>{items.length}</span></h3>
+      {items.length?<ul className="v2rw-list">{items.slice(page.start,page.end).map(entry=>{
+        const title=entry.title||t('无标题笔记'),ai=isAINote(entry),association=ai?readAssociation(entry):undefined
+        return <li key={entry.id}><button type="button" className="v2rw-result" aria-label={title} data-note-id={entry.id} data-note-kind={ai?'ai':'personal'} data-note-mount={association?.mount}
+          onClick={event=>showPanel({kind:'note',id:entry.id},event.currentTarget)}>
+          <span className="v2rw-directory-icon"><Icon type="note"/></span><span><span className="v2rw-item-title">{title}</span><small>{entry.source||t('未注明来源')}</small>
+            {ai&&association&&<span className="v2rw-note-ai-status"><span className="v2rw-note-badge">{t('AI 笔记')}</span> <small>{mountLabel(association.mount,t)}{entry.metadata?.candidateTopic?' · '+t('候选主题')+'：'+entry.metadata.candidateTopic:''}</small></span>}
+          </span><span aria-hidden="true">›</span>
+        </button></li>
+      })}</ul>:<p className="v2rw-caption">{t(inbox?'暂无未挂载 AI 笔记':group==='ai'?'暂无 AI 笔记':'暂无个人笔记')}</p>}
+      {page.paginator}
+    </section>
+  }
+
+  return <main className="v2rw" data-v2r-workbench data-workspace-view="learning" data-scope-id={scope?.id ?? ""} data-workbench-section={section} onKeyDown={e=>{if(e.key!=='Escape'||e.defaultPrevented||!(e.target instanceof HTMLElement))return;const details=e.target.closest<HTMLDetailsElement>('details[open]');if(details&&details.classList.contains('v2rw-menu')){e.preventDefault();e.stopPropagation();details.open=false;details.querySelector('summary')?.focus()}}}>
     <div className="v2rw-shell">
       <header className="v2rw-top">
-        <div>
+        <div className="v2rw-brand">
           <span className="v2rw-wordmark"><Icon type="galaxy"/> 知穹 <small>COGNISPHERE</small></span>
           <h1>{t('知识工作台')}</h1>
-          <p>{t('个人宇宙')} <span aria-hidden="true">·</span> {workspace.name}</p>
+          <p>{workspace.name}</p>
         </div>
+        <nav hidden={!!panel} role="tablist" aria-label={t('工作台')} className="v2rw-main-nav" onKeyDown={e=>{
+          const index=mainSections.findIndex(item=>item.id===section)
+          const next=e.key==='ArrowRight'?mainSections[(index+1)%mainSections.length]:e.key==='ArrowLeft'?mainSections[(index+mainSections.length-1)%mainSections.length]:e.key==='Home'?mainSections[0]:e.key==='End'?mainSections.at(-1):undefined
+          if(next){e.preventDefault();selectSection(next.id);document.getElementById('v2rw-tab-'+next.id)?.focus()}
+        }}>
+          {mainSections.map(item=><button key={item.id} type="button" role="tab" id={'v2rw-tab-'+item.id} aria-selected={section===item.id} aria-controls="v2rw-main-panel" tabIndex={section===item.id?0:-1} onClick={()=>selectSection(item.id)}>{t(item.label)}</button>)}
+        </nav>
         <div className="v2rw-row v2rw-global">
-          {headerActions}
-          {onOpenGuide && <button type="button" onClick={onOpenGuide}>{t('AI 向导')}</button>}
-          {onOpenManagement && <button type="button" onClick={onOpenManagement}>{t('管理')}</button>}
+          {onOpenGuide && <button type="button" className="v2rw-guide-button" onClick={onOpenGuide}>{t('AI 向导')}</button>}
+          {onOpenManagement && <button type="button" aria-label={t('管理')} onClick={onOpenManagement}>{t('设置')}</button>}
+          <details className="v2rw-menu v2rw-global-menu"><summary>{t('更多')}</summary><div className="v2rw-menu-items">
+            {headerActions}
+            <button type="button" onClick={onCloseWorkspace}>{t('关闭工作区')}</button>
+          </div></details>
         </div>
       </header>
-      <div hidden={!!panel}>
-        <div className="v2rw-quick">
-          <form role="search" onSubmit={event => {event.preventDefault(); search(destination.query.trim())}}>
-            <label htmlFor="v2rw-search">{t('搜索知识、星系或天体')}</label>
-            <div className="v2rw-row v2rw-search">
-              <input autoComplete="off" ref={input} id="v2rw-search" type="search"
-                value={destination.query} maxLength={240} placeholder={t('名称、笔记原文或来源')}
-                onChange={event => search(event.currentTarget.value)}/>
-              {destination.query && <button type="button" onClick={() => {search(''); input.current?.focus()}}>
-                {t('清除搜索')}
-              </button>}
-            </div>
-          </form>
-          <div className="v2rw-row v2rw-actions">
-            <button type="button" className="v2rw-primary" onClick={e => showPanel({kind: 'review'}, e.currentTarget)}>{t('今日复习')}</button>
-            <button type="button" onClick={() => onOpenNotes({create:true, bodyId:scope?.id})}>{t('捕获想法')}</button>
-            {onOpenToday && <button type="button" onClick={onOpenToday}>{t('今日安排')}</button>}
-            {onOpenPlot&&<button type="button" onClick={e=>showPanel({kind:'navigation'},e.currentTarget)}>导航与路径</button>}
+      <div hidden={!!panel} id="v2rw-main-panel" role="tabpanel" aria-labelledby={'v2rw-tab-'+section}>
+        <div className="v2rw-page-heading">
+          <div><div className="v2rw-kicker">{section==='core'?'COGNITION CORE':section==='learning'?'LEARNING DESK':'PERSONAL KNOWLEDGE UNIVERSE'}</div>
+          <h2>{t(section==='core'?'认知核心':section==='learning'?'计划与回响':'我的知识宇宙')}</h2>
+          <p>{t(section==='core'?'所有统计依据实际数据，不代表掌握比例。':section==='learning'?'打开计划与回响':'无需三维即可探索知识、阅读和复习。')}</p></div>
+          <div className="v2rw-page-actions">
+            <form role="search" onSubmit={event => {event.preventDefault(); search(destination.query.trim())}}>
+              <label htmlFor="v2rw-search" className="v2rw-sr">{t('搜索知识、星系或天体')}</label>
+              <div className="v2rw-row v2rw-search">
+                <span className="v2rw-search-mark" aria-hidden="true">⌕</span>
+                <input autoComplete="off" ref={input} id="v2rw-search" type="search"
+                  value={destination.query} maxLength={240} placeholder={t('名称、笔记原文或来源')}
+                  onChange={event => search(event.currentTarget.value)}/>
+                {destination.query && <button type="button" onClick={() => {search(''); input.current?.focus()}}>{t('清除搜索')}</button>}
+              </div>
+            </form>
+            {section==='knowledge'&&<button type="button" className="v2rw-text-button" onClick={e=>showReview(e.currentTarget)}>{t('今日复习')}</button>}
+            {firstCreate&&<button type="button" className="v2rw-primary v2rw-first-create" data-v2r-first-create onClick={()=>onCreate('星系','')}>{t('新建星系')} <span aria-hidden="true">＋</span></button>}
+            <button type="button" className="v2rw-capture" onClick={() => onOpenNotes({create:true, bodyId:section==='core'?undefined:scope?.id})}>{t('捕获想法')}</button>
           </div>
         </div>
-        <dl className="v2rw-metrics" aria-label={t('工作区概览')}>
-          {metrics.map(({label,value,type}) => <div key={label}>
-            <span className={'v2rw-icon v2rw-icon-' + type}><Icon type={type}/></span>
-            <dt>{t(label)}</dt><dd>{value}</dd>
-          </div>)}
-        </dl>
-        <div className="v2rw-grid" aria-busy={deferred || undefined}>
-          <section className="v2rw-card" aria-labelledby="v2rw-scope-title">
-            <nav className="v2rw-row v2rw-trail" aria-label={t('天体导航')}>
-              {!!history.length && <button type="button" onClick={back}>{t('返回上一级')}</button>}
-              {(scope || query) && <button type="button" onClick={() => navigate(home)}>{t('全宇宙')}</button>}
-              {!!ancestorNames.length && !query && <span>{ancestorNames.join(' / ')}</span>}
-            </nav>
-            <div className="v2rw-section-heading">
-              <div>
-                <h2 tabIndex={-1} ref={scopeHeading} id="v2rw-scope-title">{heading}</h2>
-                {query ? <p>{t('搜索范围：当前工作区')}</p> : scopeKind && <p>{t(scopeKind)}</p>}
+        {browsing&&<>
+          {!query&&<div className={'v2rw-hero '+(section==='knowledge'?'v2rw-hero-knowledge':'')}>
+            {section==='workbench'&&<TodaySummary planner={overview.planner} review={overview.review} t={t} onReview={showReview} onPlan={onOpenToday}/>}
+            <section className="v2rw-map-panel" aria-label={t('二维星图')}>
+              <V2RMacroMap key={scope?.id??'core'} bodies={bodies} scopeId={scope?.id} selectedId={scope?.id} language={language}
+                links={navData?.links} plots={navData?.plots} onSelect={selectMapBody} onCore={mapCore}
+                onManagementStar={()=>requestStar(n=>n+1)}/>
+              <div className="v2rw-map-actions">
+                <button type="button" className="v2rw-map-explore" onClick={()=>scope?onOpenUniverse(scope.id):onOpenUniverse()}>{t(scope?'查看三维场景':'查看三维宇宙')} <span aria-hidden="true">↗</span></button>
+                <button type="button" className="v2rw-text-button" onClick={onExploreDemo}>{t('体验演示宇宙')}</button>
+                <button type="button" className="v2rw-text-button" onClick={overview.refresh}>{t('刷新概览')}</button>
               </div>
-              {!query && !scope && <button type="button" onClick={() => onCreate('星系', '')}>{t('新建星系')}</button>}
-              {!query && scope && scopeKind === '星系' &&
-                <button type="button" onClick={() => onCreate('行星', scope.id)}>{t('新建行星')}</button>}
-              {!query && scope && scopeKind === '行星' &&
-                <button type="button" onClick={() => onCreate('卫星', scope.id)}>{t('添加卫星')}</button>}
-            </div>
-            {!query && scope && scopeKind === '星系' &&
-              <ManagementStar key={scope.id} galaxy={scope} children={children} byId={byId} t={t}/>}
-            {deferred ? <p role="status">{t('正在查找…')}</p> : visibleBodies.length
-              ? <ul className="v2rw-list" aria-label={t('下级天体')}>
-                {visibleBodies.slice(bodyPage.start, bodyPage.end).map(body => <li key={body.id}>
-                  <button type="button" className="v2rw-result" aria-label={body.name} data-celestial-id={body.id}
-                    onClick={() => navigate({...home, scopeId: body.id})}>
-                    <span className="v2rw-item-title">{body.name}</span>
-                    <small>{t(classify(body, byId))}{query && byId.has(body.parent) ? ' · ' + byId.get(body.parent)?.name : ''}</small>
-                  </button>
-                </li>)}
-              </ul> : <div className="v2rw-empty">
-                <strong>{t(query ? '未找到匹配的天体' : scope ? '没有下级天体' : '尚未创建天体')}</strong>
-                {!query && !scope && <p>{t('你可以手动创建，也可以先与向导讨论。这里不会自动导入示例学科。')}</p>}
-              </div>}
-            {!deferred && bodyPage.paginator}
-            {!query && scope && <div className="v2rw-row v2rw-secondary">
-              {onOpenGraph && <button type="button" onClick={() => onOpenGraph(scope)}>{t('知识关系图')}</button>}
-              <button type="button" onClick={() => onEditBody(scope)}>{t('编辑天体')}</button>
-              <button type="button" onClick={() => onOpenUniverse(scope.id)}>{t('查看三维场景')}</button>
-            </div>}
-          </section>
-          <section className="v2rw-card" aria-labelledby="v2rw-notes-title">
-            <div className="v2rw-section-heading">
-              <div>
-                <h2 id="v2rw-notes-title">{t(query ? '笔记搜索结果' : scope ? '该范围内的笔记' : '工作区笔记')}</h2>
-                {scope && !query && <p>{t('包含下级天体的关联笔记')}</p>}
+            </section>
+            <GrowthSummary navigation={overview.navigation} scopeIds={scope?descendants:undefined} scopeName={scope?.name} t={t}
+              onDetails={onOpenPlot?showNavigation:undefined}/>
+          </div>}
+          {!query&&<dl className="v2rw-metrics" aria-label={t('工作区概览')}>
+            {metrics.map(({label,value,type}) => <div key={label}>
+              <span className={'v2rw-icon v2rw-icon-' + type}><Icon type={type}/></span><dt>{t(label)}</dt><dd>{value}</dd>
+            </div>)}
+          </dl>}
+          <div className="v2rw-index-title"><h2>{t('知识索引')}</h2>{onOpenPlot&&<button type="button" className="v2rw-text-button" onClick={e=>showNavigation(e.currentTarget)}>导航与路径 <span aria-hidden="true">↗</span></button>}</div>
+          <div className="v2rw-grid" aria-busy={deferred || undefined}>
+            <section className="v2rw-card v2rw-directory" aria-labelledby="v2rw-scope-title">
+              <nav className="v2rw-row v2rw-trail" aria-label={t('天体导航')}>
+                {!!history.length && <button type="button" onClick={back}>{t('返回上一级')}</button>}
+                {(scope || query) && <button type="button" onClick={() => navigate({...home,section:'knowledge'})}>{t('全宇宙')}</button>}
+                {!!ancestorNames.length && !query && <span>{ancestorNames.join(' / ')}</span>}
+              </nav>
+              <div className="v2rw-section-heading">
+                <div><h2 tabIndex={-1} ref={scopeHeading} id="v2rw-scope-title">{heading}</h2>
+                  {query ? <p>{t('搜索范围：当前工作区')}</p> : scopeKind && <p>{t(scopeKind)}</p>}
+                </div>
+                <div className="v2rw-row">
+                  {!firstCreate&&!query&&createKind&&<button type="button" className="v2rw-add-body" onClick={()=>onCreate(createKind,scope?.id??'')}>{t(createLabel)}</button>}
+                  {!query&&scope&&<details className="v2rw-menu"><summary>{t('天体操作')}</summary><div className="v2rw-menu-items">
+                    {onOpenGraph&&<button type="button" onClick={()=>onOpenGraph(scope)}>{t('知识关系图')}</button>}
+                    <button type="button" onClick={()=>onEditBody(scope)}>{t('编辑天体')}</button>
+                  </div></details>}
+                </div>
               </div>
-              <button type="button" onClick={() => onOpenNotes({bodyId:scope?.id, query:destination.query})}>
-                {t('高级笔记工具')}
-              </button>
-            </div>
-            {failed ? <div className="v2rw-empty">
-              <p role="alert">{t('暂时无法读取当前工作区的笔记。')}</p>
-              <button type="button" onClick={() => setRetry(n => n + 1)}>{t('重试读取笔记')}</button>
-            </div> : deferred || !notes ? <p role="status">{t(deferred ? '正在查找…' : '正在读取…')}</p> : visibleNotes.length
-              ? <ul className="v2rw-list">
-                {visibleNotes.slice(notePage.start, notePage.end).map(note => {
-                  const title = note.title || t('无标题笔记')
-                  return <li key={note.id}>
-                    <button type="button" className="v2rw-result" aria-label={title} data-note-id={note.id}
-                      onClick={e => showPanel({kind:'note',id:note.id},e.currentTarget)}>
-                      <span className="v2rw-item-title">{title}</span>
-                      <small>{note.source || t('未注明来源')}</small>
+              {!query && scope && scopeKind === '星系' && <ManagementStar key={scope.id} galaxy={scope} children={children} byId={byId} t={t} openRequest={starOpenRequest}/>}
+              {deferred ? <p role="status">{t('正在查找…')}</p> : visibleBodies.length
+                ? <ul className="v2rw-list" aria-label={t('下级天体')}>
+                  {visibleBodies.slice(bodyPage.start, bodyPage.end).map(body => <li key={body.id}>
+                    <button type="button" className="v2rw-result" aria-label={body.name} data-celestial-id={body.id} onClick={() => selectMapBody(body.id)}>
+                      <span className="v2rw-directory-icon"><Icon type={body.kind==='星系'?'galaxy':'planet'}/></span>
+                      <span><span className="v2rw-item-title">{body.name}</span><small>{t(classify(body, byId))}{query && byId.has(body.parent) ? ' · ' + byId.get(body.parent)?.name : ''}</small></span><span aria-hidden="true">›</span>
                     </button>
-                  </li>
-                })}
-              </ul> : <p className="v2rw-empty">{t(query ? '未找到匹配的笔记' : scope ? '该范围暂未关联笔记' : '尚无笔记')}</p>}
-            {!deferred && notePage.paginator}
+                  </li>)}
+                </ul> : <div className="v2rw-empty">
+                  <strong>{t(query ? '未找到匹配的天体' : scope ? '没有下级天体' : '尚未创建天体')}</strong>
+                  {!query && !scope && <p>{t('你可以手动创建，也可以先与向导讨论。这里不会自动导入示例学科。')}</p>}
+                </div>}
+              {!deferred && bodyPage.paginator}
+            </section>
+            <section className="v2rw-card v2rw-directory" aria-labelledby="v2rw-notes-title">
+              <div className="v2rw-section-heading">
+                <div><h2 id="v2rw-notes-title">{t(query ? '笔记搜索结果' : scope ? '该范围内的笔记' : '工作区笔记')}</h2>
+                  {scope && !query && <p>{t('包含下级天体的关联笔记')}</p>}</div>
+                <details className="v2rw-menu"><summary>{t('笔记工具')}</summary><div className="v2rw-menu-items">
+                  <button type="button" onClick={()=>onOpenNotes({bodyId:scope?.id,query:destination.query})}>{t('高级笔记工具')}</button>
+                </div></details>
+              </div>
+              {failed ? <div className="v2rw-empty">
+                <p role="alert">{t('暂时无法读取当前工作区的笔记。')}</p><button type="button" onClick={()=>setRetry(n=>n+1)}>{t('重试读取笔记')}</button>
+              </div> : deferred || !notes ? <p role="status">{t(deferred?'正在查找…':'正在读取…')}</p> : <>
+                {!visibleNotes.length&&<p className="v2rw-empty">{t(query?'未找到匹配的笔记':scope?'该范围暂未关联笔记':'尚无笔记')}</p>}
+                {noteList('personal',personalNotes,notePage)}
+                {noteList('ai',aiNotes,aiNotePage)}
+              </>}
+            </section>
+          </div>
+        </>}
+        {section==='learning'&&<div className="v2rw-learning-view"><TodaySummary planner={overview.planner} review={overview.review} t={t} onReview={showReview} onPlan={onOpenToday}/>
+          {onOpenPlot&&<section className="v2rw-card v2rw-learning-path"><div className="v2rw-kicker">LEARNING ROUTES</div><h2>学习路线</h2><p>{navData?navData.routes.filter(route=>route.scheduled).length+' 个已排程路线':t(overview.navigation.state==='unavailable'?'读取失败':'正在读取…')}</p><button type="button" onClick={e=>showNavigation(e.currentTarget)}>导航与路径</button></section>}
+        </div>}
+        {section==='core'&&<div className="v2rw-core-view">
+          <V2RMacroMap bodies={bodies} onSelect={selectMapBody} language={language} links={navData?.links} plots={navData?.plots}/>
+          <GrowthSummary navigation={overview.navigation} t={t} onDetails={onOpenPlot?showNavigation:undefined}/>
+          <section className="v2rw-card"><h2>{t('核心管理')}</h2><p>{t('从向导讨论知识，或记录一个待整理的想法。')}</p>
+            {onOpenSuggestions&&<button type="button" onClick={onOpenSuggestions}>{t('查看建议')}</button>}
+            {onOpenGuide&&<button type="button" onClick={onOpenGuide}>{t('提问与整理')}</button>}
           </section>
-        </div>
-        <footer className="v2rw-row v2rw-footer">
-          <button type="button" onClick={() => onOpenUniverse()}>{t('查看三维宇宙')}</button>
-          <button type="button" onClick={onExploreDemo}>{t('体验演示宇宙')}</button>
-          <button type="button" onClick={onCloseWorkspace}>{t('关闭工作区')}</button>
-        </footer>
+          <section className="v2rw-card v2rw-directory v2rw-core-inbox">{notes?noteList('ai',inboxAI,inboxPage,!!navData):<p>{t(failed?'读取失败':'正在读取…')}</p>}
+          {!navData&&<p className="v2rw-caption">{t('挂载状态待确认')}</p>}</section></div>}
       </div>
 
       {navMounted&&onOpenPlot&&<div hidden={panel?.kind!=='navigation'} onKeyDown={onEscape}>
@@ -505,7 +635,7 @@ function Workbench(props: V2RWorkbenchProps) {
           onLocate={onOpenPlot} onChanged={onSurfaceChanged}/>
       </div>}
       {panel?.kind === 'note' && <article className="v2rw-card v2rw-reader" aria-labelledby="v2rw-reader-title"
-        data-v2r-reader data-entity-id={panel.id} data-knowledge-plot-context={panel.plotId} onKeyDown={onEscape}>
+        data-v2r-reader data-entity-id={panel.id} data-knowledge-plot-context={panel.plotId} data-note-kind={note?(isAINote(note)?'ai':'personal'):undefined} data-note-mount={note&&isAINote(note)?readAssociation(note).mount:undefined} onKeyDown={onEscape}>
         <div className="v2rw-row">
           <button type="button" onClick={closePanel}>{referenceHistory.length?t('返回上一笔记'):navReturn?'返回导航与路径':cold?t('返回知识工作台'):t('返回笔记列表')}</button>
           {cold&&onOpenToday&&<button type="button" onClick={onOpenToday}>{t('今日安排')}</button>}
@@ -515,6 +645,7 @@ function Workbench(props: V2RWorkbenchProps) {
         <h2 tabIndex={-1} ref={panelHeading} id="v2rw-reader-title">{note?.title || t('无标题笔记')}</h2>
         {note ? <>
           <p className="v2rw-source">{t('来源')} · {note.source || t('未注明来源')}</p>
+          {isAINote(note)?<AINoteProvenance note={note} association={readAssociation(note)} plots={navData?.plots??[]} t={t}/>:<span className="v2rw-note-badge">{t('个人笔记')}</span>}
           <h3>{t('Markdown 原文')}</h3><pre>{note.body}</pre>
           {stableNoteHref(workspaceId,note.id)&&<p><a data-stable-note-link href={stableNoteHref(workspaceId,note.id)} target="_blank" rel="noopener">稳定笔记链接</a>（可复制链接，在拥有权限的工作区打开）</p>}
           {!!noteLinks.length&&<section aria-label="关联笔记"><h3>关联笔记</h3><ul>{noteLinks.map(ref=><li key={ref.noteId}>

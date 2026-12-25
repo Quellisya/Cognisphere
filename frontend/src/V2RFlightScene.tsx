@@ -30,7 +30,7 @@ export type FlightNavigationFrame={
   planetId:string;pose:FlightState;selectedPlotId:string;selectionSource:'ray'|'locate'|'';
   localHistory:FlightVisit[];regionFilter:string;cityFilter:string;districtFilter:string;query:string;page:number;
   paused:boolean;layers:LayerState;focusRouteIds?:string[];activeView?:FlightView;
-  requestedNoteId?:string;learningRouteId?:string;freeDestination?:string;jumpTargetId?:string;freeQuery?:string;scrollY?:number;plotListScroll?:number;
+  requestedNoteId?:string;learningRouteId?:string;freeDestination?:string;jumpTargetId?:string;freeQuery?:string;scrollY?:number;plotListScroll?:number;sidebarScroll?:number;
   originRoute?:{kind:string;id?:string;plotId?:string;number?:string}
 }
 type LocalNote = {id:string;source:string;body:string}
@@ -278,6 +278,7 @@ export function V2RFlightScene({planet,onReturn,startDirection,workspacePath,plo
           const list=root.querySelector<HTMLElement>('.v2rf-live .v2rf-plot-list')
           if(list)list.scrollTop=restored.plotListScroll!
         }
+        if(root&&Number.isFinite(restored.sidebarScroll)){const side=root.querySelector<HTMLElement>('.v2rf-sidebar');if(side)side.scrollTop=restored.sidebarScroll!}
         if(Number.isFinite(restored.scrollY))window.scrollTo({top:restored.scrollY!,behavior:'instant'})
       })
       restoreScrollRequest.current=second
@@ -295,7 +296,7 @@ export function V2RFlightScene({planet,onReturn,startDirection,workspacePath,plo
       regionFilter,cityFilter,districtFilter,query,page,paused:pausedRef.current,layers:{...layers},
       focusRouteIds:route?.steps.flatMap(s=>learningStepAvailable(s)&&s.knowledgeId?[s.knowledgeId]:[]),
       activeView:viewRef.current,requestedNoteId,learningRouteId,freeDestination,jumpTargetId,freeQuery,
-      scrollY:window.scrollY,plotListScroll:rootElement.current?.querySelector<HTMLElement>('.v2rf-live .v2rf-plot-list')?.scrollTop,originRoute}
+      scrollY:window.scrollY,sidebarScroll:rootElement.current?.querySelector<HTMLElement>('.v2rf-sidebar')?.scrollTop,plotListScroll:rootElement.current?.querySelector<HTMLElement>('.v2rf-live .v2rf-plot-list')?.scrollTop,originRoute}
   }
   function navigate(request:FlightNavigationRequest){
     if(request.targetPlanetId===planet.id){
@@ -371,6 +372,7 @@ export function V2RFlightScene({planet,onReturn,startDirection,workspacePath,plo
     if(e.key==='Escape'){
       e.preventDefault();e.stopPropagation();if(readingRef.current)closeReading();else if(selectedRef.current)closeDetail();else if(history.length)backPosition();else if(hasNavigationBack)onBackNavigation?.();else onReturn();return
     }
+    if(e.target instanceof HTMLElement&&e.target.closest('.v2rf-sidebar')&&!e.target.closest('[data-flight-control]'))return
     if(readingRef.current||e.altKey||e.metaKey||e.ctrlKey||e.target instanceof HTMLInputElement||e.target instanceof HTMLTextAreaElement||e.target instanceof HTMLSelectElement)return
     const motion=flightKey(e.key)
     if(motion){e.preventDefault();e.stopPropagation();press('key:'+e.key.toLowerCase(),motion)}
@@ -751,21 +753,22 @@ export function V2RFlightScene({planet,onReturn,startDirection,workspacePath,plo
     }
   }
   const usable=status==='webgl2'
-  const motionDisabled=!usable||paused
+  const motionDisabled=!usable||paused||reading
   return <section ref={rootElement} className="v2rf" data-v2r-flight-scene data-world-id={planet.id} data-renderer={status} data-flight-active="true" data-reading={reading} data-selected-plot-id={selectedId} data-flight-view={activeView}
     aria-label="星球自由飞行" onKeyDown={keyDown} onKeyUp={keyUp} onBlur={e=>{
       if(!(e.relatedTarget instanceof Node)||!e.currentTarget.contains(e.relatedTarget))runtime.current?.release()
     }}>
-    <div hidden={reading} className="v2rf-live">
+    <div className="v2rf-live">
     <header className="v2rf-bar">
       <div><h2>{planet.name} · 自由飞行</h2><p>同一球面，从轨道飞往地表</p></div>
       <div className="v2rf-row">
         {history.length>0&&<button type="button" onClick={backPosition}>返回上一位置</button>}
         {usable&&<button type="button" onClick={toggle}>{paused?'继续飞行':'暂停飞行'}</button>}
+        {hasNavigationBack&&<button type="button" onClick={onBackNavigation}>返回上一星球</button>}
         <button type="button" onClick={onReturn}>返回轨道视角</button>
       </div>
     </header>
-    <div ref={host} className="v2rf-viewport">
+    <div ref={host} className="v2rf-viewport" hidden={reading}>
       <canvas ref={canvas} data-flight-canvas tabIndex={0} aria-label="实时球面飞行画面"
         onPointerDown={pointerDown} onPointerMove={pointerMove} onPointerUp={pointerEnd}
         onPointerCancel={pointerEnd} onLostPointerCapture={pointerEnd}/>
@@ -777,9 +780,11 @@ export function V2RFlightScene({planet,onReturn,startDirection,workspacePath,plo
       </div>}
       {paused&&usable&&<div className="v2rf-pause" role="status">飞行已暂停</div>}
     </div>
+    <aside className="v2rf-sidebar" data-testid="v2r-flight-side" aria-label="飞行详情与导航" tabIndex={0}>
+    <div className="v2rf-flight-tools" hidden={reading}>
     {status==='starting'&&<p role="status">正在加载当前星球的球面与大气…</p>}
     {(status==='unavailable'||status==='lost')&&<p role="alert">当前设备无法显示实时飞行。可返回轨道或工作台继续学习。</p>}
-    <p className="v2rf-help">键盘：W/S 前后 · A/D 左右平移 · Q/E 下降/上升 · 方向键转向/改变俯仰。拖动画面转向；触屏可长按相应按钮。Esc 返回轨道。</p>
+    <p className="v2rf-help">点击飞行画面后使用键盘：W/S 前后 · A/D 左右平移 · Q/E 下降/上升 · 方向键转向/改变俯仰。拖动画面转向；触屏可长按相应按钮。Esc 返回轨道。</p>
     <div className="v2rf-controls">
       <fieldset><legend>移动</legend>
         <div className="v2rf-row">{(['forward','back','left','right','down','up'] as Motion[]).map(m=>
@@ -853,7 +858,6 @@ export function V2RFlightScene({planet,onReturn,startDirection,workspacePath,plo
       </aside>}
     </section>}
     </div>
-    {hasNavigationBack&&<button type="button" onClick={onBackNavigation}>返回上一星球</button>}
     {navigation&&<section className="v2rf-navigation" data-v2r-flight-navigation aria-label="知识航行">
       <header className="v2rf-bar"><h3>知识航行</h3>
         <div className="v2rf-row">
@@ -929,6 +933,7 @@ export function V2RFlightScene({planet,onReturn,startDirection,workspacePath,plo
           disabled={ref.missing} onClick={()=>openReference(ref.noteId)}>阅读引用 · {ref.name}{ref.missing?'（失效）':''}</button>)}
       </section>}
     </section>}
+    </aside>
     {activeView==='reader'&&<article className="v2rf-reader" data-v2r-flight-reader data-note-id={note?.id}
       aria-labelledby="v2rf-reader-title">
       <button type="button" onClick={closeReading}>返回建筑详情</button>
@@ -978,6 +983,7 @@ export function V2RFlightScene({planet,onReturn,startDirection,workspacePath,plo
       </ul>}
       <p>切换视图不会移动三维相机；返回恢复实际之前的位置与选择。</p>
     </section>}
+    </div>
   </section>
 }
 

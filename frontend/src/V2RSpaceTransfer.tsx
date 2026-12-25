@@ -9,7 +9,7 @@ export const planetMapPosition=globalBodyPosition
 const labels={relation:'正式知识航道',free:'自由跃迁（临时）',learning:'学习顺序（临时）'}
 export function SpaceTransfer({bodies,snapshot,transition,onArrive,onCancel}:{bodies:readonly SceneBody[],snapshot:NavigationSnapshot,transition:NavigationTransition,onArrive:()=>void,onCancel:()=>void}){
   const canvas=useRef<HTMLCanvasElement>(null),container=useRef<HTMLDivElement>(null)
-  const skip=useRef(false)
+  const skip=useRef(document.documentElement.dataset.cgReducedMotion==='true')
   const [state,report]=useState<'starting'|'travel'|'ready'|'unavailable'>('starting')
   const from=bodies.find(b=>b.id===transition.sourcePlanetId),to=bodies.find(b=>b.id===transition.targetPlanetId)
   const fromPlot=snapshot.plots.find(p=>p.id===transition.sourcePlotId),toPlot=snapshot.plots.find(p=>p.id===transition.targetPlotId)

@@ -25,9 +25,9 @@ class FlightBoundary extends Component<{children:ReactNode,back:()=>void},{faile
     <button onClick={this.props.back}>返回轨道视角</button>
   </div>:this.props.children}
 }
-type Visit={scope:string;page:number;selected:string;pose?:Pose;formalVisible?:boolean}
+type Visit={scope:string;page:number;selected:string;pose?:Pose;formalVisible?:boolean;sideScroll?:number}
 type FlightContext={initialPlotId?:string;initialNavigationKind?:NavigationRequest['kind'];restoreNavigation?:FlightNavigationFrame}
-type TravelVisit={scope:string;page:number;selected:string;history:Visit[];launch:FlightLaunch;frame:FlightNavigationFrame;context?:FlightContext;formalVisible:boolean}
+type TravelVisit={scope:string;page:number;selected:string;history:Visit[];launch:FlightLaunch;frame:FlightNavigationFrame;context?:FlightContext;formalVisible:boolean;orbitScroll?:number}
 type Transfer={source:TravelVisit;snapshot?:NavigationSnapshot;transition?:NavigationTransition;error?:string}
 type Arrival={planetId:string;plotId?:string;kind:NavigationRequest['kind']}
 type Props={bodies:readonly SceneBody[];focusId?:string;onSelect?:(id:string)=>void;onClose:()=>void;workspacePath?:string;token?:string;initialPlotId?:string}
@@ -129,23 +129,25 @@ export default function V2RUniverseScene({bodies,focusId,onSelect,onClose,worksp
   const planets=management?bodies.filter(b=>b.parent===current!.id&&b.kind==='天体'&&b.celestial!=='卫星'):[]
   const planetIds=new Set(planets.map(b=>b.id))
   const moons=management?bodies.filter(b=>planetIds.has(b.parent)&&b.kind==='天体'&&b.celestial!=='行星'):[]
-  const canvas=useRef<HTMLCanvasElement>(null),host=useRef<HTMLDivElement>(null)
+  const canvas=useRef<HTMLCanvasElement>(null),host=useRef<HTMLDivElement>(null),orbitSide=useRef<HTMLElement>(null)
+  const lastOrbitScroll=useRef(0),pendingOrbitScroll=useRef<number|undefined>(undefined)
+  useEffect(()=>{if(!flight&&pendingOrbitScroll.current!==undefined){const value=pendingOrbitScroll.current;pendingOrbitScroll.current=undefined;requestAnimationFrame(()=>{if(orbitSide.current)orbitSide.current.scrollTop=value})}},[scopeId,page,flight])
   const activateRef=useRef<(n:VisibleBody)=>void>(()=>{})
   function activate(n:VisibleBody){
     select(n.role==='management-star'?n.id:n.name)
     if(!n.ownerId||n.role==='management-star'||n.ownerId===scopeId)return
-    setArrival(undefined);setHistory(h=>[...h,{scope:scopeId,page,selected,pose:lastPose.current,formalVisible}]);restorePose.current=undefined;pageTo(0);setScope(n.ownerId);onSelect?.(n.ownerId)
+    setArrival(undefined);setHistory(h=>[...h,{scope:scopeId,page,selected,pose:lastPose.current,formalVisible,sideScroll:orbitSide.current?.scrollTop}]);pendingOrbitScroll.current=0;restorePose.current=undefined;pageTo(0);setScope(n.ownerId);onSelect?.(n.ownerId)
   }
   activateRef.current=activate
   function startFlight(){
     const next=prepareFlightLaunch(bodies,scopeId,allVisible[0].xyz,lastPose.current,
       rendererStatus==='webgl2'&&paintedFrame.current?.scope===scopeId&&paintedFrame.current?.page===page)
-    if(next){setFlightContext(arrival?.planetId===scopeId?{initialPlotId:arrival.plotId,initialNavigationKind:arrival.kind}:
+    if(next){lastOrbitScroll.current=orbitSide.current?.scrollTop??0;setFlightContext(arrival?.planetId===scopeId?{initialPlotId:arrival.plotId,initialNavigationKind:arrival.kind}:
       {initialPlotId:scopeId===focusId?initialPlotId:undefined});setArrival(undefined);launch(next)}
   }
   function returnFromFlight(){
     if(!flight)return
-    restorePose.current=returnOrbitPose(flight)
+    restorePose.current=returnOrbitPose(flight);pendingOrbitScroll.current=lastOrbitScroll.current
     lastPose.current=undefined;paintedFrame.current=undefined
     status('starting');assets('loading')
     restoreFlightFocus.current=true
@@ -153,7 +155,7 @@ export default function V2RUniverseScene({bodies,focusId,onSelect,onClose,worksp
   }
   async function navigateBetween(request:NavigationRequest,frame:FlightNavigationFrame){
     if(!flight||!workspacePath||!token||frame.planetId!==flight.planet.id||transfer)return
-    const source:TravelVisit={scope:scopeId,page,selected,history:[...history],launch:flight,frame,context:flightContext,formalVisible}
+    const source:TravelVisit={scope:scopeId,page,selected,history:[...history],launch:flight,frame,context:flightContext,formalVisible,orbitScroll:lastOrbitScroll.current}
     const controller=new AbortController();pendingTransfer.current?.abort();pendingTransfer.current=controller
     setTransfer({source})
     try{
@@ -165,14 +167,14 @@ export default function V2RUniverseScene({bodies,focusId,onSelect,onClose,worksp
   }
   function restoreVisit(visit:TravelVisit){
     pendingTransfer.current?.abort();setTransfer(undefined);setArrival(undefined)
-    setScope(visit.scope);pageTo(visit.page);select(visit.selected);setHistory(visit.history);setFormalVisible(visit.formalVisible)
+    setScope(visit.scope);pageTo(visit.page);select(visit.selected);setHistory(visit.history);setFormalVisible(visit.formalVisible);lastOrbitScroll.current=visit.orbitScroll??0
     setFlightContext({...visit.context,restoreNavigation:visit.frame});launch(visit.launch)
   }
   function backCross(){const visit=crossHistory.at(-1);if(!visit)return;setCrossHistory(frames=>frames.slice(0,-1));restoreVisit(visit)}
   function arrive(){
     if(!transfer?.transition)return
     const next=transfer.transition;setCrossHistory(frames=>[...frames,transfer.source]);setTransfer(undefined)
-    setFlightContext(undefined);launch(undefined);setScope(next.targetPlanetId);pageTo(0);select(bodies.find(b=>b.id===next.targetPlanetId)?.name??'');setHistory([])
+    setFlightContext(undefined);launch(undefined);setScope(next.targetPlanetId);pageTo(0);select(bodies.find(b=>b.id===next.targetPlanetId)?.name??'');setHistory([]);pendingOrbitScroll.current=0
     lastPose.current=undefined;restorePose.current=undefined;paintedFrame.current=undefined;status('starting');assets('loading')
     setArrival({planetId:next.targetPlanetId,plotId:next.targetPlotId,kind:next.kind});onSelect?.(next.targetPlanetId)
   }
@@ -184,7 +186,7 @@ export default function V2RUniverseScene({bodies,focusId,onSelect,onClose,worksp
       previous?.focus({preventScroll:true})
     }
   },[flight,rendererStatus])
-  function goBack(){setArrival(undefined);const last=history[history.length-1];if(!last)return;restorePose.current=last.pose;pageTo(last.page);setScope(last.scope);setHistory(h=>h.slice(0,-1));select(last.selected);if(last.formalVisible!==undefined)setFormalVisible(last.formalVisible)}
+  function goBack(){setArrival(undefined);const last=history[history.length-1];if(!last)return;restorePose.current=last.pose;pendingOrbitScroll.current=last.sideScroll??0;pageTo(last.page);setScope(last.scope);setHistory(h=>h.slice(0,-1));select(last.selected);if(last.formalVisible!==undefined)setFormalVisible(last.formalVisible)}
   useEffect(()=>{
     if(flight)return
     const el=canvas.current!,wrapper=host.current!
@@ -307,11 +309,12 @@ export default function V2RUniverseScene({bodies,focusId,onSelect,onClose,worksp
         onClick={startFlight}>自由飞行</button>}
       {crossHistory.length>0&&<button onClick={backCross}>返回上一处</button>}
       {arrival?.planetId===scopeId&&<p role="status">已抵达目标星球；自由飞行后进入所选知识地块。</p>}
-      {history.length>0?<button onClick={goBack}>返回上一视角</button>:scopeId&&<button onClick={()=>{setArrival(undefined);setHistory(h=>[...h,{scope:scopeId,page,selected,pose:lastPose.current,formalVisible}]);restorePose.current=undefined;pageTo(0);setScope('');select('')}}>查看宇宙总览</button>}
+      {history.length>0?<button onClick={goBack}>返回上一视角</button>:scopeId&&<button onClick={()=>{setArrival(undefined);setHistory(h=>[...h,{scope:scopeId,page,selected,pose:lastPose.current,formalVisible,sideScroll:orbitSide.current?.scrollTop}]);pendingOrbitScroll.current=0;restorePose.current=undefined;pageTo(0);setScope('');select('')}}>查看宇宙总览</button>}
     </header>
-    <div ref={host} style={{height:'clamp(210px,48vh,580px)',width:'100%',background:'#080f20',borderRadius:12,overflow:'hidden'}}>
+    <div ref={host} className="v2r-orbit-viewport" data-testid="v2r-orbit-viewport">
       <canvas ref={canvas} data-testid="v2r-space-canvas" aria-label="实时个人宇宙视图" style={{width:'100%',height:'100%',display:'block',touchAction:'none'}}/>
     </div>
+    <aside className="v2r-orbit-side" ref={orbitSide} data-testid="v2r-orbit-side" aria-label="星图详情与导航" tabIndex={0}>
     {rendererStatus==='unavailable'||rendererStatus==='lost'?<p role="alert">当前设备无法显示实时三维场景。可以返回工作台继续学习。</p>:<p>{scopeId?'拖动环绕，滚轮或双指缩放。':'拖动平移，滚轮或双指缩放。'}可点击天体或下方名称。{flightAllowed?'选中星球后可从当前观看方向进入真实比例轨道，自主调整航向和高度。':''}</p>}
     {assetState==='error'&&<p role="alert">部分本地模型未能加载；相应位置暂以基础轮廓标出。</p>}
     {orbitNavigation&&<section data-testid="v2r-orbit-route-controls" aria-label="正式星图航道">
@@ -331,6 +334,7 @@ export default function V2RUniverseScene({bodies,focusId,onSelect,onClose,worksp
       {planets.length>0&&<p>所属行星：{planets.map(b=>b.name).join('、')}</p>}
       <button onClick={()=>select('')}>收起管理详情</button>
     </aside>:<p aria-live="polite">{selected?'已选：'+selected:''}</p>}
+    </aside>
   </section>
 }
 

@@ -376,11 +376,14 @@ const english:Record<string,string> = {
 }
 export const DisplayContext=createContext((s:string)=>s)
 export const useText=()=>useContext(DisplayContext)
-export function useDisplay() {
-  const [lang,setLang]=useState(()=>localStorage.getItem('interface-language')==='en'?'en':'zh-CN')
+export function useDisplay(scope?:string) {
+  const key=(name:string)=>scope===undefined?name:name+':'+scope
+  const [lang,setLang]=useState(()=>localStorage.getItem(key('interface-language'))==='en'?'en':'zh-CN')
   const t=(s:string)=>lang==='en'?english[s]??s:s
   useEffect(()=>{document.documentElement.lang=lang; document.title=lang==='en'?'Cognisphere · Knowledge universe':'知穹 · 个人知识宇宙'},[lang])
-  const [override,setOverride]=useState(()=>localStorage.getItem('interface-motion'))
+  const [override,setOverride]=useState(()=>localStorage.getItem(key('interface-motion')))
+  const [opaque,setOpaque]=useState(()=>localStorage.getItem(key('interface-transparency'))==='reduce')
+  useEffect(()=>{setLang(localStorage.getItem(key('interface-language'))==='en'?'en':'zh-CN');setOverride(localStorage.getItem(key('interface-motion')));setOpaque(localStorage.getItem(key('interface-transparency'))==='reduce')},[scope])
   const [system,setSystem]=useState(()=>window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false)
   useEffect(()=>{
     const media=window.matchMedia?.('(prefers-reduced-motion: reduce)')
@@ -389,18 +392,20 @@ export function useDisplay() {
     return ()=>media?.removeEventListener('change',update)
   },[])
   const reduced=override===null?system:override==='reduce'
+  useEffect(()=>{const root=document.documentElement,priorMotion=root.dataset.cgReducedMotion,priorTransparency=root.dataset.cgLowTransparency;root.dataset.cgReducedMotion=String(reduced);root.dataset.cgLowTransparency=String(opaque);return()=>{if(priorMotion===undefined)delete root.dataset.cgReducedMotion;else root.dataset.cgReducedMotion=priorMotion;if(priorTransparency===undefined)delete root.dataset.cgLowTransparency;else root.dataset.cgLowTransparency=priorTransparency}},[reduced,opaque])
   const dialog=useRef<HTMLDialogElement>(null)
-  const panel=<><button type="button" className="display-trigger" onClick={()=>dialog.current?.showModal()}>显示偏好 / Display</button>
+  const panel=<><button type="button" className="display-trigger" onClick={()=>{const node=dialog.current;if(node){if(typeof node.showModal==='function')node.showModal();else node.setAttribute('open','')}}}>显示偏好 / Display</button>
     <dialog ref={dialog} className="display-dialog" aria-label="显示偏好 / Display">
-      <label>界面语言 / Interface language<select value={lang} onChange={e=>{localStorage.setItem('interface-language',e.target.value);setLang(e.target.value)}}>
+      <label>界面语言 / Interface language<select value={lang} onChange={e=>{localStorage.setItem(key('interface-language'),e.target.value);setLang(e.target.value)}}>
         <option value="zh-CN">简体中文</option><option value="en">English</option></select></label>
       <label><input type="checkbox" checked={reduced} onChange={e=>{
         const value=e.target.checked?'reduce':'normal'
-        localStorage.setItem('interface-motion',value);setOverride(value)
+        localStorage.setItem(key('interface-motion'),value);setOverride(value)
       }}/>减少动态 / Reduce motion</label>
+      <label><input type="checkbox" checked={opaque} onChange={e=>{localStorage.setItem(key('interface-transparency'),e.target.checked?'reduce':'normal');setOpaque(e.target.checked)}}/>降低透明度 / Reduce transparency</label>
       <output role="status">{lang==='en'?(reduced?'Reduced motion':'Standard motion'):(reduced?'已减少动态':'标准动态')}</output>
-      <button onClick={()=>{localStorage.removeItem('interface-motion');setOverride(null)}}>{lang==='en'?'Follow system':'跟随系统'}</button>
-      <button onClick={()=>dialog.current?.close()}>{lang==='en'?'Close settings':'关闭显示偏好'}</button>
+      <button onClick={()=>{localStorage.removeItem(key('interface-motion'));setOverride(null)}}>{lang==='en'?'Follow system':'跟随系统'}</button>
+      <button onClick={()=>{const node=dialog.current;if(node){if(typeof node.close==='function')node.close();else node.removeAttribute('open')}}}>{lang==='en'?'Close settings':'关闭显示偏好'}</button>
     </dialog></>
   return {t,panel,lang,reduced,parallaxOverride:override===null?undefined:reduced}
 }

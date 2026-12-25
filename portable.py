@@ -127,14 +127,26 @@ def restore(raw,destination,current):
             target.parent.mkdir(parents=True,exist_ok=True)
             target.write_bytes(data)
         verify(root,meta["attachments"])
+        # A restored data-only instance gets a fresh configuration namespace,
+        # even if the same former path and stable workspace ID are reused.
+        # Knowledge, note, workspace and projection identities remain intact.
+        restored_manifest=json.loads((root/META).read_bytes())
+        restored_manifest["profileInstanceId"]=str(uuid4())
+        (root/META).write_text(json.dumps(restored_manifest,ensure_ascii=False),"utf8")
         # Restoring data does not renew permission to run background jobs.
         with closing(sqlite3.connect(root/DB)) as db:
             if db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='maintenance'").fetchone():
                 for uid,raw_job in db.execute("SELECT id,data FROM maintenance").fetchall():
                     job=json.loads(raw_job)
-                    if job["state"]=="处理中":
-                        job.update(state="暂停",paid=False,auto=False)
-                        job["log"].append("恢复后暂停，请重新确认")
+                    changed=job["state"]=="处理中" or bool(job.get("paid")) or bool(job.get("auto"))
+                    if changed:
+                        if job["state"]=="处理中":
+                            job["state"]="暂停"
+                        # Old paid/automatic permission is historical only. A
+                        # previously paused or failed job may not inherit it.
+                        prior_paid,prior_auto=bool(job.get("paid")),bool(job.get("auto"))
+                        job.update(paid=False,auto=False)
+                        job["log"].append("恢复后重新确认（历史付费授权：%s，历史自动授权：%s）"%(prior_paid,prior_auto))
                         db.execute("UPDATE maintenance SET data=? WHERE id=?", (json.dumps(job),uid))
                 db.commit()
         current.parent.mkdir(parents=True,exist_ok=True)

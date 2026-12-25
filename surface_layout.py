@@ -193,7 +193,11 @@ def load_context(db, root, planet=None):
         "primary":primary_index(layout,redirects),
     }
     version=db.scalar(text(f"SELECT COALESCE(MAX(seq),0) FROM {HISTORY}")) if has(db,HISTORY) else 0
-    actual["revision"]=digest({"version":version,"layout":layout})
+    manifest=json.loads((root/"universe.json").read_text("utf8"))
+    # A data-only restore keeps stable IDs and geometry, but cannot replay a
+    # signed uncommitted receipt from another path or former restored instance.
+    scope=digest([str(root.resolve()),manifest.get("profileInstanceId")])
+    actual["revision"]=digest({"version":version,"layout":layout,"scope":scope})
     return actual
 
 

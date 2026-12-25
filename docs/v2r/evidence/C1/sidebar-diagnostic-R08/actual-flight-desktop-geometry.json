@@ -1,0 +1,334 @@
+{
+  "root": {
+    "tag": "ASIDE",
+    "cls": "v2rf-sidebar",
+    "label": "飞行详情与导航",
+    "left": 936,
+    "right": 1346,
+    "top": 136.6875,
+    "bottom": 760,
+    "width": 410,
+    "height": 623.3125,
+    "clientWidth": 408,
+    "scrollWidth": 604,
+    "minWidth": "0px",
+    "maxWidth": "none",
+    "display": "flex",
+    "gridTemplateColumns": "none",
+    "overflowX": "auto"
+  },
+  "selects": [
+    {
+      "tag": "SELECT",
+      "cls": "",
+      "label": "地区",
+      "left": 965.984375,
+      "right": 1068.765625,
+      "top": -70.484375,
+      "bottom": -28.09375,
+      "width": 102.78125,
+      "height": 42.390625,
+      "clientWidth": 101,
+      "scrollWidth": 101,
+      "minWidth": "auto",
+      "maxWidth": "100%",
+      "display": "block",
+      "gridTemplateColumns": "none",
+      "overflowX": "clip",
+      "parent": {
+        "tag": "LABEL",
+        "cls": "",
+        "label": "",
+        "left": 965.984375,
+        "right": 1068.765625,
+        "top": -96.984375,
+        "bottom": -28.09375,
+        "width": 102.78125,
+        "height": 68.890625,
+        "clientWidth": 103,
+        "scrollWidth": 103,
+        "minWidth": "0px",
+        "maxWidth": "none",
+        "display": "grid",
+        "gridTemplateColumns": "102.781px",
+        "overflowX": "visible"
+      },
+      "options": [
+        {
+          "text": "全部地区",
+          "value": ""
+        },
+        {
+          "text": "地区 1",
+          "value": "region:a0e7fa72-9c08-48a5-b715-597daa0a620f:0:0"
+        }
+      ]
+    },
+    {
+      "tag": "SELECT",
+      "cls": "",
+      "label": "城市",
+      "left": 1172.359375,
+      "right": 1275.140625,
+      "top": -70.484375,
+      "bottom": -28.09375,
+      "width": 102.78125,
+      "height": 42.390625,
+      "clientWidth": 101,
+      "scrollWidth": 101,
+      "minWidth": "auto",
+      "maxWidth": "100%",
+      "display": "block",
+      "gridTemplateColumns": "none",
+      "overflowX": "clip",
+      "parent": {
+        "tag": "LABEL",
+        "cls": "",
+        "label": "",
+        "left": 1172.359375,
+        "right": 1275.140625,
+        "top": -96.984375,
+        "bottom": -28.09375,
+        "width": 102.78125,
+        "height": 68.890625,
+        "clientWidth": 103,
+        "scrollWidth": 103,
+        "minWidth": "0px",
+        "maxWidth": "none",
+        "display": "grid",
+        "gridTemplateColumns": "102.781px",
+        "overflowX": "visible"
+      },
+      "options": [
+        {
+          "text": "全部城市",
+          "value": ""
+        },
+        {
+          "text": "城市 1",
+          "value": "city:a0e7fa72-9c08-48a5-b715-597daa0a620f:0:0"
+        }
+      ]
+    },
+    {
+      "tag": "SELECT",
+      "cls": "",
+      "label": "街区",
+      "left": 1061.578125,
+      "right": 1164.359375,
+      "top": 6.40625,
+      "bottom": 48.796875,
+      "width": 102.78125,
+      "height": 42.390625,
+      "clientWidth": 101,
+      "scrollWidth": 101,
+      "minWidth": "auto",
+      "maxWidth": "100%",
+      "display": "block",
+      "gridTemplateColumns": "none",
+      "overflowX": "clip",
+      "parent": {
+        "tag": "LABEL",
+        "cls": "",
+        "label": "",
+        "left": 1061.578125,
+        "right": 1164.359375,
+        "top": -20.09375,
+        "bottom": 48.796875,
+        "width": 102.78125,
+        "height": 68.890625,
+        "clientWidth": 103,
+        "scrollWidth": 103,
+        "minWidth": "0px",
+        "maxWidth": "none",
+        "display": "grid",
+        "gridTemplateColumns": "102.781px",
+        "overflowX": "visible"
+      },
+      "options": [
+        {
+          "text": "全部街区",
+          "value": ""
+        },
+        {
+          "text": "街区 1",
+          "value": "district:a0e7fa72-9c08-48a5-b715-597daa0a620f:0:0"
+        }
+      ]
+    },
+    {
+      "tag": "SELECT",
+      "cls": "",
+      "label": "自由目的地",
+      "left": 965.1875,
+      "right": 1540.96875,
+      "top": 1270.171875,
+      "bottom": 1312.5625,
+      "width": 575.78125,
+      "height": 42.390625,
+      "clientWidth": 574,
+      "scrollWidth": 574,
+      "minWidth": "auto",
+      "maxWidth": "100%",
+      "display": "block",
+      "gridTemplateColumns": "none",
+      "overflowX": "clip",
+      "parent": {
+        "tag": "LABEL",
+        "cls": "",
+        "label": "",
+        "left": 965.1875,
+        "right": 1316.8125,
+        "top": 1244.484375,
+        "bottom": 1312.5625,
+        "width": 351.625,
+        "height": 68.078125,
+        "clientWidth": 352,
+        "scrollWidth": 576,
+        "minWidth": "0px",
+        "maxWidth": "none",
+        "display": "grid",
+        "gridTemplateColumns": "575.781px",
+        "overflowX": "visible"
+      },
+      "options": [
+        {
+          "text": "选择实际目的地",
+          "value": ""
+        },
+        {
+          "text": "C1 独立材料行星（星球）",
+          "value": "planet:9fdd5fd9-98fe-4cc3-8257-9aa6e4068e6e"
+        },
+        {
+          "text": "C1 合成资料乙：待核验 · C1 独立材料行星",
+          "value": "plot:2d2697d4-bd21-5eee-8d24-a2022ee2e721"
+        },
+        {
+          "text": "C1 回环合成解释：这是独立 AI 笔记候选，不代表学习掌握。 · C1 机械知识行星",
+          "value": "plot:ed3dedd6-b3d6-5529-a970-6c90e9894dd6"
+        }
+      ]
+    },
+    {
+      "tag": "SELECT",
+      "cls": "",
+      "label": "学习计划",
+      "left": 965.1875,
+      "right": 1316.8125,
+      "top": 1493.09375,
+      "bottom": 1535.484375,
+      "width": 351.625,
+      "height": 42.390625,
+      "clientWidth": 350,
+      "scrollWidth": 350,
+      "minWidth": "auto",
+      "maxWidth": "100%",
+      "display": "block",
+      "gridTemplateColumns": "none",
+      "overflowX": "clip",
+      "parent": {
+        "tag": "LABEL",
+        "cls": "",
+        "label": "",
+        "left": 965.1875,
+        "right": 1316.8125,
+        "top": 1467.40625,
+        "bottom": 1535.484375,
+        "width": 351.625,
+        "height": 68.078125,
+        "clientWidth": 352,
+        "scrollWidth": 352,
+        "minWidth": "0px",
+        "maxWidth": "none",
+        "display": "grid",
+        "gridTemplateColumns": "351.625px",
+        "overflowX": "visible"
+      },
+      "options": [
+        {
+          "text": "不聚焦学习路线",
+          "value": ""
+        },
+        {
+          "text": "C1 合成学习目标 · 已有安排",
+          "value": "8fe14752-9c6b-47fc-8e6c-6ad13985d3a4"
+        }
+      ]
+    }
+  ],
+  "offenders": [
+    {
+      "tag": "SECTION",
+      "cls": "v2rf-navigation",
+      "label": "知识航行",
+      "left": 949.796875,
+      "right": 1332.203125,
+      "top": 785.75,
+      "bottom": 1696.125,
+      "width": 382.40625,
+      "height": 910.375,
+      "clientWidth": 380,
+      "scrollWidth": 590,
+      "minWidth": "0px",
+      "maxWidth": "none",
+      "display": "grid",
+      "gridTemplateColumns": "351.625px",
+      "overflowX": "visible"
+    },
+    {
+      "tag": "SECTION",
+      "cls": "v2rf-route-card",
+      "label": "自由跃迁",
+      "left": 965.1875,
+      "right": 1316.8125,
+      "top": 1132.921875,
+      "bottom": 1417.53125,
+      "width": 351.625,
+      "height": 284.609375,
+      "clientWidth": 352,
+      "scrollWidth": 576,
+      "minWidth": "0px",
+      "maxWidth": "none",
+      "display": "block",
+      "gridTemplateColumns": "none",
+      "overflowX": "visible"
+    },
+    {
+      "tag": "LABEL",
+      "cls": "",
+      "label": "",
+      "left": 965.1875,
+      "right": 1316.8125,
+      "top": 1244.484375,
+      "bottom": 1312.5625,
+      "width": 351.625,
+      "height": 68.078125,
+      "clientWidth": 352,
+      "scrollWidth": 576,
+      "minWidth": "0px",
+      "maxWidth": "none",
+      "display": "grid",
+      "gridTemplateColumns": "575.781px",
+      "overflowX": "visible"
+    },
+    {
+      "tag": "SELECT",
+      "cls": "",
+      "label": "自由目的地",
+      "left": 965.1875,
+      "right": 1540.96875,
+      "top": 1270.171875,
+      "bottom": 1312.5625,
+      "width": 575.78125,
+      "height": 42.390625,
+      "clientWidth": 574,
+      "scrollWidth": 574,
+      "minWidth": "auto",
+      "maxWidth": "100%",
+      "display": "block",
+      "gridTemplateColumns": "none",
+      "overflowX": "clip"
+    }
+  ]
+}

@@ -1,0 +1,837 @@
+{
+  "status": "diagnostic",
+  "timeline": [
+    {
+      "step": "explicit_formal_placement",
+      "elapsed_ms": 3997.09,
+      "plot": {
+        "id": "plot:d0996ccf-3da0-5290-98aa-84264ea59893",
+        "knowledgeId": "d0996ccf-3da0-5290-98aa-84264ea59893",
+        "sourceNoteId": "5d02a414-c66a-43c9-9fd0-85b9c1959ca5",
+        "noteRefs": [
+          "5d02a414-c66a-43c9-9fd0-85b9c1959ca5"
+        ],
+        "planetId": "80c01d4a-a7b5-4568-8ece-5133542f548b",
+        "x": -60,
+        "z": -64,
+        "scale": 1,
+        "name": "C1 合成资料甲：局部性测试",
+        "recipe": {
+          "version": 1,
+          "artRevision": 2,
+          "seed": 1144015424,
+          "archetype": "terrace",
+          "style": "copper",
+          "components": {
+            "window": 0,
+            "roof": 1,
+            "equipment": 1
+          }
+        },
+        "regionId": "region:80c01d4a-a7b5-4568-8ece-5133542f548b:0:0",
+        "cityId": "city:80c01d4a-a7b5-4568-8ece-5133542f548b:0:0",
+        "districtId": "district:80c01d4a-a7b5-4568-8ece-5133542f548b:0:0",
+        "noteId": "5d02a414-c66a-43c9-9fd0-85b9c1959ca5",
+        "noteIds": [
+          "5d02a414-c66a-43c9-9fd0-85b9c1959ca5"
+        ],
+        "sourceMissing": false,
+        "evidenceTaskIds": [],
+        "status": "pending",
+        "stage": 0
+      },
+      "oldCount": 0,
+      "newCount": 1
+    },
+    {
+      "step": "explicit_formal_placement",
+      "elapsed_ms": 4305.84,
+      "plot": {
+        "id": "plot:b2cfca3a-ddb1-5e41-b21d-6e2541109057",
+        "knowledgeId": "b2cfca3a-ddb1-5e41-b21d-6e2541109057",
+        "sourceNoteId": "ce25466c-de8a-48a1-af39-da24cc62b9fe",
+        "noteRefs": [
+          "ce25466c-de8a-48a1-af39-da24cc62b9fe"
+        ],
+        "planetId": "4b802e62-7e74-403f-bca8-a11ca7c5bc64",
+        "x": -60,
+        "z": -64,
+        "scale": 1,
+        "name": "C1 合成资料乙：待核验",
+        "recipe": {
+          "version": 1,
+          "artRevision": 2,
+          "seed": 2793471139,
+          "archetype": "rotunda",
+          "style": "jade",
+          "components": {
+            "window": 0,
+            "roof": 1,
+            "equipment": 2
+          }
+        },
+        "regionId": "region:4b802e62-7e74-403f-bca8-a11ca7c5bc64:0:0",
+        "cityId": "city:4b802e62-7e74-403f-bca8-a11ca7c5bc64:0:0",
+        "districtId": "district:4b802e62-7e74-403f-bca8-a11ca7c5bc64:0:0",
+        "noteId": "ce25466c-de8a-48a1-af39-da24cc62b9fe",
+        "noteIds": [
+          "ce25466c-de8a-48a1-af39-da24cc62b9fe"
+        ],
+        "sourceMissing": false,
+        "evidenceTaskIds": [],
+        "status": "pending",
+        "stage": 0
+      },
+      "oldCount": 0,
+      "newCount": 1
+    },
+    {
+      "step": "explicit_synthetic_imported_historical_verification",
+      "elapsed_ms": 4383.48,
+      "task": {
+        "id": "6c580645-1235-464d-a37a-e6740282c9c4",
+        "core": false,
+        "body_id": "d0996ccf-3da0-5290-98aa-84264ea59893",
+        "source": "学习日志",
+        "evidence": "B3 QA synthetic historical proof fixture; not a real graded result",
+        "scope": "C1 合成资料甲：局部性测试",
+        "difficulty": "普通知识学习",
+        "output": "B3 QA 合成核验历史",
+        "criteria": [
+          {
+            "dimension": "理解",
+            "standard": "能独立说明测试材料的机制"
+          }
+        ]
+      },
+      "verification": {
+        "revision": 1,
+        "count": 0,
+        "current": null,
+        "history": [
+          {
+            "index": 0,
+            "question": "说明此合成材料标注的机制。",
+            "answer": "B3 QA synthetic historic answer",
+            "mode": "独立",
+            "score": 4,
+            "reason": "B3 QA synthetic fixture only, no model called",
+            "confidence": "high",
+            "critical_error": false,
+            "sufficient": true,
+            "passed": true,
+            "at": "2026-12-01T00:00:00+00:00"
+          }
+        ]
+      },
+      "modelCalled": false,
+      "liveGradingClaim": false
+    },
+    {
+      "step": "actual_personal_manual_capture_and_formal_placement",
+      "elapsed_ms": 5788.29,
+      "galaxy": {
+        "id": "3d2cd32d-092e-4bf4-84db-fcdb3bc7594b",
+        "name": "C1 合成领域 星系",
+        "kind": "星系",
+        "parent": "",
+        "x": 26,
+        "y": 40,
+        "form": "自动",
+        "color": "#88ccff"
+      },
+      "planets": [
+        {
+          "id": "80c01d4a-a7b5-4568-8ece-5133542f548b",
+          "name": "C1 机械知识行星",
+          "kind": "天体",
+          "parent": "3d2cd32d-092e-4bf4-84db-fcdb3bc7594b",
+          "x": 43,
+          "y": 62,
+          "form": "自动",
+          "color": "#88ccff",
+          "celestial": "行星"
+        },
+        {
+          "id": "4b802e62-7e74-403f-bca8-a11ca7c5bc64",
+          "name": "C1 独立材料行星",
+          "kind": "天体",
+          "parent": "3d2cd32d-092e-4bf4-84db-fcdb3bc7594b",
+          "x": 66,
+          "y": 33,
+          "form": "自动",
+          "color": "#88ccff",
+          "celestial": "行星"
+        }
+      ],
+      "formalEdge": {
+        "id": "059f9ea3-100f-4f5d-9364-4e7c90d4e082",
+        "node": "5d02a414-c66a-43c9-9fd0-85b9c1959ca5",
+        "target": "ce25466c-de8a-48a1-af39-da24cc62b9fe",
+        "kind": "依赖"
+      },
+      "actualGoalId": "eae16ec7-2f45-4064-befd-1c7daa4dd25d",
+      "actualPlan": {
+        "title": "C1 合成今日任务",
+        "goal": "eae16ec7-2f45-4064-befd-1c7daa4dd25d",
+        "shared": [],
+        "day": "2026-12-25",
+        "minutes": 15,
+        "done": false
+      },
+      "plots": [
+        {
+          "id": "plot:d0996ccf-3da0-5290-98aa-84264ea59893",
+          "knowledgeId": "d0996ccf-3da0-5290-98aa-84264ea59893",
+          "sourceNoteId": "5d02a414-c66a-43c9-9fd0-85b9c1959ca5",
+          "noteRefs": [
+            "5d02a414-c66a-43c9-9fd0-85b9c1959ca5"
+          ],
+          "planetId": "80c01d4a-a7b5-4568-8ece-5133542f548b",
+          "x": -60,
+          "z": -64,
+          "scale": 1,
+          "name": "C1 合成资料甲：局部性测试",
+          "recipe": {
+            "version": 1,
+            "artRevision": 2,
+            "seed": 1144015424,
+            "archetype": "terrace",
+            "style": "copper",
+            "components": {
+              "window": 0,
+              "roof": 1,
+              "equipment": 1
+            }
+          },
+          "regionId": "region:80c01d4a-a7b5-4568-8ece-5133542f548b:0:0",
+          "cityId": "city:80c01d4a-a7b5-4568-8ece-5133542f548b:0:0",
+          "districtId": "district:80c01d4a-a7b5-4568-8ece-5133542f548b:0:0",
+          "noteId": "5d02a414-c66a-43c9-9fd0-85b9c1959ca5",
+          "noteIds": [
+            "5d02a414-c66a-43c9-9fd0-85b9c1959ca5"
+          ],
+          "sourceMissing": false,
+          "evidenceTaskIds": [
+            "6c580645-1235-464d-a37a-e6740282c9c4"
+          ],
+          "status": "unlocked",
+          "stage": 1
+        },
+        {
+          "id": "plot:b2cfca3a-ddb1-5e41-b21d-6e2541109057",
+          "knowledgeId": "b2cfca3a-ddb1-5e41-b21d-6e2541109057",
+          "sourceNoteId": "ce25466c-de8a-48a1-af39-da24cc62b9fe",
+          "noteRefs": [
+            "ce25466c-de8a-48a1-af39-da24cc62b9fe"
+          ],
+          "planetId": "4b802e62-7e74-403f-bca8-a11ca7c5bc64",
+          "x": -60,
+          "z": -64,
+          "scale": 1,
+          "name": "C1 合成资料乙：待核验",
+          "recipe": {
+            "version": 1,
+            "artRevision": 2,
+            "seed": 2793471139,
+            "archetype": "rotunda",
+            "style": "jade",
+            "components": {
+              "window": 0,
+              "roof": 1,
+              "equipment": 2
+            }
+          },
+          "regionId": "region:4b802e62-7e74-403f-bca8-a11ca7c5bc64:0:0",
+          "cityId": "city:4b802e62-7e74-403f-bca8-a11ca7c5bc64:0:0",
+          "districtId": "district:4b802e62-7e74-403f-bca8-a11ca7c5bc64:0:0",
+          "noteId": "ce25466c-de8a-48a1-af39-da24cc62b9fe",
+          "noteIds": [
+            "ce25466c-de8a-48a1-af39-da24cc62b9fe"
+          ],
+          "sourceMissing": false,
+          "evidenceTaskIds": [],
+          "status": "pending",
+          "stage": 0
+        }
+      ],
+      "historicalSyntheticTask": "6c580645-1235-464d-a37a-e6740282c9c4",
+      "liveGrading": false
+    },
+    {
+      "step": "explicit_formal_placement",
+      "elapsed_ms": 6898.09,
+      "plot": {
+        "id": "plot:ed165e29-4377-5d25-9734-274cc5dafe5b",
+        "knowledgeId": "ed165e29-4377-5d25-9734-274cc5dafe5b",
+        "sourceNoteId": "56bd3626-4a7a-501f-9079-c4e3ad84cd69",
+        "noteRefs": [
+          "56bd3626-4a7a-501f-9079-c4e3ad84cd69"
+        ],
+        "planetId": "80c01d4a-a7b5-4568-8ece-5133542f548b",
+        "x": -36,
+        "z": -64,
+        "scale": 1,
+        "name": "C1 回环合成解释：这是独立 AI 笔记候选，不代表学习掌握。",
+        "recipe": {
+          "version": 1,
+          "artRevision": 2,
+          "seed": 1468406813,
+          "archetype": "terrace",
+          "style": "copper",
+          "components": {
+            "window": 0,
+            "roof": 1,
+            "equipment": 1
+          }
+        },
+        "regionId": "region:80c01d4a-a7b5-4568-8ece-5133542f548b:0:0",
+        "cityId": "city:80c01d4a-a7b5-4568-8ece-5133542f548b:0:0",
+        "districtId": "district:80c01d4a-a7b5-4568-8ece-5133542f548b:0:0",
+        "noteId": "56bd3626-4a7a-501f-9079-c4e3ad84cd69",
+        "noteIds": [
+          "56bd3626-4a7a-501f-9079-c4e3ad84cd69"
+        ],
+        "sourceMissing": false,
+        "evidenceTaskIds": [],
+        "status": "pending",
+        "stage": 0
+      },
+      "oldCount": 1,
+      "newCount": 2
+    },
+    {
+      "step": "actual_mobile_guide_overflow",
+      "elapsed_ms": 7988.13,
+      "offenders": [
+        {
+          "tag": "LABEL",
+          "cls": "",
+          "left": 11,
+          "right": 565,
+          "width": 554,
+          "scrollWidth": 0,
+          "clientWidth": 0,
+          "minWidth": "0px",
+          "display": "inline",
+          "overflowX": "visible",
+          "gridTemplateColumns": "none"
+        },
+        {
+          "tag": "SMALL",
+          "cls": "",
+          "left": 11,
+          "right": 560,
+          "width": 549,
+          "scrollWidth": 0,
+          "clientWidth": 0,
+          "minWidth": "0px",
+          "display": "inline",
+          "overflowX": "visible",
+          "gridTemplateColumns": "none"
+        },
+        {
+          "tag": "SMALL",
+          "cls": "",
+          "left": 11,
+          "right": 558,
+          "width": 547,
+          "scrollWidth": 0,
+          "clientWidth": 0,
+          "minWidth": "0px",
+          "display": "inline",
+          "overflowX": "visible",
+          "gridTemplateColumns": "none"
+        },
+        {
+          "tag": "LABEL",
+          "cls": "",
+          "left": 23,
+          "right": 553,
+          "width": 530,
+          "scrollWidth": 0,
+          "clientWidth": 0,
+          "minWidth": "0px",
+          "display": "inline",
+          "overflowX": "visible",
+          "gridTemplateColumns": "none"
+        },
+        {
+          "tag": "LABEL",
+          "cls": "",
+          "left": 23,
+          "right": 553,
+          "width": 530,
+          "scrollWidth": 0,
+          "clientWidth": 0,
+          "minWidth": "0px",
+          "display": "inline",
+          "overflowX": "visible",
+          "gridTemplateColumns": "none"
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "",
+          "left": 498,
+          "right": 556,
+          "width": 58,
+          "scrollWidth": 56,
+          "clientWidth": 56,
+          "minWidth": "auto",
+          "display": "block",
+          "overflowX": "visible",
+          "gridTemplateColumns": "none"
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "",
+          "left": 485,
+          "right": 561,
+          "width": 76,
+          "scrollWidth": 74,
+          "clientWidth": 74,
+          "minWidth": "auto",
+          "display": "block",
+          "overflowX": "visible",
+          "gridTemplateColumns": "none"
+        },
+        {
+          "tag": "SMALL",
+          "cls": "",
+          "left": 27,
+          "right": 480,
+          "width": 453,
+          "scrollWidth": 0,
+          "clientWidth": 0,
+          "minWidth": "0px",
+          "display": "inline",
+          "overflowX": "visible",
+          "gridTemplateColumns": "none"
+        },
+        {
+          "tag": "SMALL",
+          "cls": "",
+          "left": 477,
+          "right": 535,
+          "width": 58,
+          "scrollWidth": 58,
+          "clientWidth": 58,
+          "minWidth": "auto",
+          "display": "block",
+          "overflowX": "visible",
+          "gridTemplateColumns": "none"
+        },
+        {
+          "tag": "SMALL",
+          "cls": "",
+          "left": 477,
+          "right": 535,
+          "width": 58,
+          "scrollWidth": 58,
+          "clientWidth": 58,
+          "minWidth": "auto",
+          "display": "block",
+          "overflowX": "visible",
+          "gridTemplateColumns": "none"
+        },
+        {
+          "tag": "SPAN",
+          "cls": "cg-service-chip",
+          "left": 434,
+          "right": 553,
+          "width": 119,
+          "scrollWidth": 117,
+          "clientWidth": 117,
+          "minWidth": "auto",
+          "display": "block",
+          "overflowX": "visible",
+          "gridTemplateColumns": "none"
+        },
+        {
+          "tag": "SPAN",
+          "cls": "",
+          "left": 430,
+          "right": 551,
+          "width": 121,
+          "scrollWidth": 121,
+          "clientWidth": 121,
+          "minWidth": "auto",
+          "display": "block",
+          "overflowX": "visible",
+          "gridTemplateColumns": "none"
+        },
+        {
+          "tag": "LABEL",
+          "cls": "",
+          "left": 11,
+          "right": 420,
+          "width": 409,
+          "scrollWidth": 0,
+          "clientWidth": 0,
+          "minWidth": "0px",
+          "display": "inline",
+          "overflowX": "visible",
+          "gridTemplateColumns": "none"
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "",
+          "left": 351,
+          "right": 441,
+          "width": 90,
+          "scrollWidth": 88,
+          "clientWidth": 88,
+          "minWidth": "0px",
+          "display": "inline-block",
+          "overflowX": "visible",
+          "gridTemplateColumns": "none"
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "",
+          "left": 295,
+          "right": 549,
+          "width": 254,
+          "scrollWidth": 252,
+          "clientWidth": 252,
+          "minWidth": "auto",
+          "display": "block",
+          "overflowX": "visible",
+          "gridTemplateColumns": "none"
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "",
+          "left": 275,
+          "right": 397,
+          "width": 122,
+          "scrollWidth": 120,
+          "clientWidth": 120,
+          "minWidth": "0px",
+          "display": "inline-block",
+          "overflowX": "visible",
+          "gridTemplateColumns": "none"
+        },
+        {
+          "tag": "SELECT",
+          "cls": "",
+          "left": 209,
+          "right": 295,
+          "width": 86,
+          "scrollWidth": 84,
+          "clientWidth": 84,
+          "minWidth": "0px",
+          "display": "inline-block",
+          "overflowX": "clip",
+          "gridTemplateColumns": "none"
+        },
+        {
+          "tag": "DIV",
+          "cls": "",
+          "left": 11,
+          "right": 380,
+          "width": 369,
+          "scrollWidth": 554,
+          "clientWidth": 369,
+          "minWidth": "0px",
+          "display": "block",
+          "overflowX": "visible",
+          "gridTemplateColumns": "none"
+        },
+        {
+          "tag": "FIELDSET",
+          "cls": "chat",
+          "left": 11,
+          "right": 380,
+          "width": 369,
+          "scrollWidth": 554,
+          "clientWidth": 369,
+          "minWidth": "0px",
+          "display": "grid",
+          "overflowX": "visible",
+          "gridTemplateColumns": "none"
+        },
+        {
+          "tag": "ASIDE",
+          "cls": "v2r-panel",
+          "left": 0,
+          "right": 390,
+          "width": 390,
+          "scrollWidth": 564,
+          "clientWidth": 389,
+          "minWidth": "0px",
+          "display": "block",
+          "overflowX": "auto",
+          "gridTemplateColumns": "none"
+        },
+        {
+          "tag": "SELECT",
+          "cls": "",
+          "left": 75,
+          "right": 145,
+          "width": 70,
+          "scrollWidth": 68,
+          "clientWidth": 68,
+          "minWidth": "0px",
+          "display": "inline-block",
+          "overflowX": "clip",
+          "gridTemplateColumns": "none"
+        },
+        {
+          "tag": "SELECT",
+          "cls": "",
+          "left": 75,
+          "right": 420,
+          "width": 345,
+          "scrollWidth": 343,
+          "clientWidth": 343,
+          "minWidth": "0px",
+          "display": "inline-block",
+          "overflowX": "clip",
+          "gridTemplateColumns": "none"
+        },
+        {
+          "tag": "SELECT",
+          "cls": "",
+          "left": 75,
+          "right": 177,
+          "width": 102,
+          "scrollWidth": 100,
+          "clientWidth": 100,
+          "minWidth": "0px",
+          "display": "inline-block",
+          "overflowX": "clip",
+          "gridTemplateColumns": "none"
+        },
+        {
+          "tag": "DIV",
+          "cls": "",
+          "left": 67,
+          "right": 469,
+          "width": 402,
+          "scrollWidth": 402,
+          "clientWidth": 402,
+          "minWidth": "0px",
+          "display": "block",
+          "overflowX": "visible",
+          "gridTemplateColumns": "none"
+        },
+        {
+          "tag": "SMALL",
+          "cls": "",
+          "left": 67,
+          "right": 469,
+          "width": 402,
+          "scrollWidth": 402,
+          "clientWidth": 402,
+          "minWidth": "0px",
+          "display": "block",
+          "overflowX": "visible",
+          "gridTemplateColumns": "none"
+        },
+        {
+          "tag": "INPUT",
+          "cls": "",
+          "left": 23,
+          "right": 553,
+          "width": 530,
+          "scrollWidth": 508,
+          "clientWidth": 508,
+          "minWidth": "0px",
+          "display": "block",
+          "overflowX": "clip",
+          "gridTemplateColumns": "none"
+        },
+        {
+          "tag": "INPUT",
+          "cls": "",
+          "left": 23,
+          "right": 553,
+          "width": 530,
+          "scrollWidth": 508,
+          "clientWidth": 508,
+          "minWidth": "0px",
+          "display": "block",
+          "overflowX": "clip",
+          "gridTemplateColumns": "none"
+        },
+        {
+          "tag": "INPUT",
+          "cls": "",
+          "left": 25,
+          "right": 551,
+          "width": 526,
+          "scrollWidth": 510,
+          "clientWidth": 510,
+          "minWidth": "auto",
+          "display": "block",
+          "overflowX": "clip",
+          "gridTemplateColumns": "none"
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "",
+          "left": 29,
+          "right": 547,
+          "width": 518,
+          "scrollWidth": 516,
+          "clientWidth": 516,
+          "minWidth": "0px",
+          "display": "flex",
+          "overflowX": "visible",
+          "gridTemplateColumns": "none"
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "",
+          "left": 29,
+          "right": 547,
+          "width": 518,
+          "scrollWidth": 516,
+          "clientWidth": 516,
+          "minWidth": "0px",
+          "display": "flex",
+          "overflowX": "visible",
+          "gridTemplateColumns": "none"
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "",
+          "left": 27,
+          "right": 549,
+          "width": 522,
+          "scrollWidth": 520,
+          "clientWidth": 520,
+          "minWidth": "auto",
+          "display": "block",
+          "overflowX": "visible",
+          "gridTemplateColumns": "none"
+        },
+        {
+          "tag": "SELECT",
+          "cls": "",
+          "left": 27,
+          "right": 549,
+          "width": 522,
+          "scrollWidth": 520,
+          "clientWidth": 520,
+          "minWidth": "0px",
+          "display": "inline-block",
+          "overflowX": "clip",
+          "gridTemplateColumns": "none"
+        },
+        {
+          "tag": "ARTICLE",
+          "cls": "",
+          "left": 27,
+          "right": 549,
+          "width": 522,
+          "scrollWidth": 522,
+          "clientWidth": 522,
+          "minWidth": "0px",
+          "display": "block",
+          "overflowX": "visible",
+          "gridTemplateColumns": "none"
+        },
+        {
+          "tag": "HEADER",
+          "cls": "",
+          "left": 25,
+          "right": 551,
+          "width": 526,
+          "scrollWidth": 526,
+          "clientWidth": 526,
+          "minWidth": "0px",
+          "display": "flex",
+          "overflowX": "visible",
+          "gridTemplateColumns": "none"
+        },
+        {
+          "tag": "P",
+          "cls": "",
+          "left": 25,
+          "right": 551,
+          "width": 526,
+          "scrollWidth": 526,
+          "clientWidth": 526,
+          "minWidth": "0px",
+          "display": "block",
+          "overflowX": "visible",
+          "gridTemplateColumns": "none"
+        },
+        {
+          "tag": "LABEL",
+          "cls": "v2r-skill-search",
+          "left": 25,
+          "right": 551,
+          "width": 526,
+          "scrollWidth": 526,
+          "clientWidth": 526,
+          "minWidth": "0px",
+          "display": "grid",
+          "overflowX": "visible",
+          "gridTemplateColumns": "526.406px"
+        },
+        {
+          "tag": "DIV",
+          "cls": "v2r-skill-list",
+          "left": 25,
+          "right": 551,
+          "width": 526,
+          "scrollWidth": 526,
+          "clientWidth": 526,
+          "minWidth": "0px",
+          "display": "grid",
+          "overflowX": "auto",
+          "gridTemplateColumns": "526.406px"
+        },
+        {
+          "tag": "HEADER",
+          "cls": "",
+          "left": 23,
+          "right": 553,
+          "width": 530,
+          "scrollWidth": 530,
+          "clientWidth": 530,
+          "minWidth": "0px",
+          "display": "flex",
+          "overflowX": "visible",
+          "gridTemplateColumns": "none"
+        },
+        {
+          "tag": "DIV",
+          "cls": "cg-service-modes",
+          "left": 23,
+          "right": 553,
+          "width": 530,
+          "scrollWidth": 530,
+          "clientWidth": 530,
+          "minWidth": "0px",
+          "display": "flex",
+          "overflowX": "visible",
+          "gridTemplateColumns": "none"
+        },
+        {
+          "tag": "SMALL",
+          "cls": "",
+          "left": 23,
+          "right": 553,
+          "width": 530,
+          "scrollWidth": 530,
+          "clientWidth": 530,
+          "minWidth": "0px",
+          "display": "block",
+          "overflowX": "visible",
+          "gridTemplateColumns": "none"
+        }
+      ],
+      "geometry": {
+        "scrollWidth": 564,
+        "clientWidth": 389
+      }
+    }
+  ],
+  "external_attempts": [],
+  "page_errors": [],
+  "loopback_responses": 179
+}

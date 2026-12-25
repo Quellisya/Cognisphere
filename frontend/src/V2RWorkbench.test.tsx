@@ -2,6 +2,8 @@ import { afterEach, expect, test, vi } from 'vitest'
 import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import type { Body } from './BodyEditor'
 import { V2RWorkbench, type V2RWorkbenchProps } from './V2RWorkbench'
+import {localDay,summarizeGrowth,summarizeToday} from './V2RWorkbenchOverview'
+import type {KnowledgePlot} from './V2RSurfaceClient'
 
 const workspace = {name:'我的工作台',path:'C:\\隔离测试\\个人宇宙'}
 const body = (id: string, name: string, parent = '', kind: Body['kind'] = '天体'):Body =>
@@ -22,6 +24,8 @@ function workspaceApi(
     if (url.searchParams.get('path') !== workspace.path || init?.method) throw Error('unscoped or mutable request')
     if (url.pathname === '/api/v1/notes') return Response.json(notes)
     if (url.pathname === '/api/v1/structure') return Response.json(structure)
+    if (url.pathname === '/api/v2/surface/navigation') return Response.json({workspaceId:'private-test',revision:1,planets:[],plots:[],references:[],links:[],routes:[]})
+    if (url.pathname === '/api/v1/planner') return Response.json({tasks:[]})
     if (url.pathname === '/api/v1/goals') return Response.json([])
     if (url.pathname === '/api/v1/echoes') return Response.json({
       due:[],future:0,upcoming:null,intervals:[],states:{},trust:[],
@@ -35,7 +39,7 @@ const entry = (name: string) => screen.getByRole('button', {name})
 
 afterEach(() => {cleanup(); vi.unstubAllGlobals()})
 
-test('empty workspace loads only scoped notes and structure; creation and 3D are explicit', async () => {
+test('empty workspace loads scoped notes, overview and tasks only; creation and 3D are explicit', async () => {
   const api = workspaceApi()
   const p = props()
   vi.stubGlobal('fetch',api)
@@ -44,8 +48,10 @@ test('empty workspace loads only scoped notes and structure; creation and 3D are
   expect(screen.getByRole('heading',{name:'知识工作台'})).toBeTruthy()
   expect(screen.getByRole('heading',{name:'认知核心'})).toBeTruthy()
   expect(container.querySelector('canvas, [data-management-star-id], [data-note-id]')).toBeNull()
-  expect(api.mock.calls).toHaveLength(2)
+  expect(api.mock.calls).toHaveLength(5)
   expect(p.onOpenUniverse).not.toHaveBeenCalled()
+  expect(container.querySelector('[data-v2r-first-create]')).toBe(entry('新建星系'))
+  expect(screen.getAllByRole('button',{name:'新建星系'})).toHaveLength(1)
   click('新建星系')
   click('捕获想法')
   click('查看三维宇宙')
@@ -60,6 +66,8 @@ test('existing hierarchy enters the stable single-star galaxy then planet and sa
   const moon = body('m','Cache Lab','a'), other = body('b','操作系统','g')
   const p = props({bodies:[galaxy,planet,moon,other]})
   const {container,rerender} = render(<V2RWorkbench {...p}/>)
+  expect(container.querySelector('[data-v2r-first-create]')).toBeNull()
+  expect(screen.getAllByRole('button',{name:'新建星系'})).toHaveLength(1)
   click('计算机系统')
   expect(container.querySelectorAll('[data-management-star-id]')).toHaveLength(1)
   expect(container.querySelector('[data-management-star-id]')?.getAttribute('data-management-star-id')).toBe('management-star:g')
@@ -124,18 +132,19 @@ test('alias and duplicate projections open the same original, in-place reading n
   expect((box as HTMLInputElement).value).toBe('旧术语')
 })
 
-test('review uses the existing scoped local queue only after it is opened', async () => {
+test('summary reads actual due queue; executing review opens the existing scoped review and goals', async () => {
   const api = workspaceApi()
   vi.stubGlobal('fetch',api)
   const {container} = render(<V2RWorkbench {...props()}/>)
   await screen.findByText('尚无笔记')
-  expect(api.mock.calls).toHaveLength(2)
+  expect(api.mock.calls).toHaveLength(5)
   click('今日复习')
   expect(screen.getByRole('heading',{name:'今日复习'})).toBeTruthy()
   await screen.findByText(/^到期共\s+0/)
-  expect(api.mock.calls.map(([url])=>new URL(url,'http://localhost').pathname)).toEqual([
-    '/api/v1/notes','/api/v1/structure','/api/v1/echoes','/api/v1/goals',
-  ])
+  expect(api.mock.calls.map(([url])=>new URL(url,'http://localhost').pathname)).toEqual(expect.arrayContaining([
+    '/api/v1/notes','/api/v1/structure','/api/v1/echoes','/api/v1/goals','/api/v1/planner','/api/v2/surface/navigation',
+  ]))
+  expect(api.mock.calls.filter(([url])=>new URL(url,'http://localhost').pathname==='/api/v1/echoes')).toHaveLength(2)
   expect(container.querySelector('canvas')).toBeNull()
   click('返回知识工作台')
   expect(document.activeElement).toBe(entry('今日复习'))
@@ -175,4 +184,92 @@ test('only one page of celestial and note rows is rendered at a time', async () 
   fireEvent.click(notePage.getByRole('button',{name:'下一页'}))
   expect(screen.getByRole('button',{name:'笔记 24'})).toBeTruthy()
   expect(screen.queryByRole('button',{name:'笔记 0'})).toBeNull()
+})
+
+
+const plot=(id:string,knowledgeId:string,planetId:string,status:'pending'|'unlocked',extras:Partial<KnowledgePlot>={}):KnowledgePlot=>({
+  id,knowledgeId,planetId,noteId:'note:'+knowledgeId,sourceNoteId:'note:'+knowledgeId,noteIds:['note:'+knowledgeId,'shared-reference'],
+  regionId:'r',cityId:'c',districtId:'d',name:knowledgeId,x:1,z:-2,status,stage:status==='pending'?0:1,sourceMissing:false,
+  recipe:{version:1,artRevision:2,seed:1,archetype:'arcade',style:'jade'},...extras,
+})
+
+test('actual scoped macro map, canonical growth states, and next tasks do not invent completed events',async()=>{
+  const g=body('g','计算机','','星系'),p=body('p','CSAPP','g'),g2=body('g2','数学','','星系'),p2=body('p2','代数','g2')
+  const plots=[plot('k1','cache','p','pending'),plot('k2','memory','p','unlocked'),plot('k3','algebra','p2','unlocked'),plot('k4','missing','p2','unlocked',{sourceMissing:true})]
+  const base=workspaceApi([{id:'n',body:'# Cache',source:'个人笔记'}])
+  const api=vi.fn(async(input:string|URL,init?:RequestInit)=>{
+    const url=new URL(input,'http://localhost')
+    expect(url.searchParams.get('path')).toBe(workspace.path);expect(init?.method).toBeUndefined()
+    if(url.pathname==='/api/v2/surface/navigation')return Response.json({workspaceId:'private-test',revision:1,planets:[p,p2],plots,references:[],links:[],routes:[]})
+    if(url.pathname==='/api/v1/planner')return Response.json({tasks:[{title:'温习缓存',day:localDay(),goal:'goal',minutes:20,done:false},{title:'已完成安排',day:localDay(),goal:'goal',minutes:5,done:true},{title:'未来任务',day:'9999-01-01',goal:'goal',minutes:15,done:false}]})
+    if(url.pathname==='/api/v1/echoes')return Response.json({due:[{id:'r1'}],upcoming:null})
+    return base(input,init)
+  })
+  vi.stubGlobal('fetch',api)
+  const openSuggestions=vi.fn(),setup=props({bodies:[g,p,g2,p2],workspaceId:'private-test',onOpenSuggestions:openSuggestions})
+  const {container}=render(<V2RWorkbench {...setup}/>)
+  await waitFor(()=>expect(container.querySelector('[data-v2r-growth]')?.getAttribute('data-status')).toBe('ready'))
+  expect(screen.getByText('温习缓存')).toBeTruthy()
+  expect(screen.queryByText('未来任务')).toBeNull()
+  expect(container.querySelector('[data-due-reviews]')?.textContent).toBe('1')
+  expect(container.querySelector('[data-growth-stage=pending] strong')?.textContent).toBe('1')
+  expect(container.querySelector('[data-growth-stage=construction] strong')?.textContent).toBe('2')
+  expect(container.querySelector('[data-growth-stage=uncertain] strong')?.textContent).toBe('1')
+  expect(container.querySelector('[data-growth-stage=complete] strong')?.textContent).toBe('尚未记录')
+  const galaxy=container.querySelector('[data-macro-body-id=g]')!
+  fireEvent.keyDown(galaxy,{key:'Enter'})
+  expect(container.querySelector('[data-v2r-workbench]')?.getAttribute('data-scope-id')).toBe('g')
+  expect(container.querySelector('[data-growth-stage=construction] strong')?.textContent).toBe('1')
+  expect(container.querySelector('[data-growth-stage=uncertain]')).toBeNull()
+  expect(container.querySelectorAll('canvas')).toHaveLength(0)
+  expect(setup.onOpenUniverse).not.toHaveBeenCalled()
+  const tabs=screen.getByRole('tablist')
+  expect(within(tabs).getAllByRole('tab')).toHaveLength(4)
+  fireEvent.click(within(tabs).getByRole('tab',{name:'认知核心'}))
+  click('查看建议');expect(openSuggestions).toHaveBeenCalledTimes(1)
+  expect(api.mock.calls.every(([,init])=>!init?.method)).toBe(true)
+})
+
+test('duplicate knowledge references do not count twice; inconsistent state is not silently upgraded',()=>{
+  const plots=[plot('a','k','p','pending'),plot('duplicate','k','p','pending'),plot('b','bad','p','unlocked',{stage:0}),plot('c','other','p2','unlocked')]
+  expect(summarizeGrowth(plots,new Set(['p']))).toEqual({knowledge:2,plots:3,districts:1,pending:1,construction:0,uncertain:1})
+  expect(summarizeToday([{title:'overdue',day:'2026-01-01',goal:'g',minutes:10,done:false},{title:'finished',day:'2026-01-02',goal:'g',minutes:20,done:true}], '2026-01-02')).toMatchObject({today:1,done:1,minutes:10})
+})
+
+
+test('structured AI notes stay separate and retain provenance through an actual owner snapshot; source alone never classifies a personal note',async()=>{
+  const meta={kind:'ai',origin:'guide-reply',replyId:'r-stable',replyDigest:'reply-digest',promptDigest:'prompt-digest',model:'actual-local',mode:'local',createdAt:'2026-12-25T08:00:00Z',candidateTopic:'Cache Lab'}
+  const records=[{id:'personal',body:'# My note',source:'AI 笔记（用户原文）'}, {id:'ai-id',body:'# Explanation',source:'AI 向导',metadata:meta}]
+  let owned=false
+  const base=workspaceApi()
+  vi.stubGlobal('fetch',vi.fn(async(input:string|URL,init?:RequestInit)=>{
+    const url=new URL(input,'http://localhost')
+    expect(url.searchParams.get('path')).toBe(workspace.path)
+    if(url.pathname==='/api/v1/notes')return Response.json(records)
+    if(url.pathname==='/api/v2/surface/navigation')return Response.json({workspaceId:'private-test',revision:owned?2:1,planets:[],plots:owned?[plot('owned-plot','knowledge','p','pending',{noteId:'ai-id',sourceNoteId:'ai-id',noteIds:['ai-id'],name:'Cache Lab'})]:[],references:[],links:[],routes:[]})
+    return base(input,init)
+  }))
+  const p=props({workspaceId:'private-test'})
+  const {container,rerender}=render(<V2RWorkbench {...p}/>)
+  await screen.findByRole('button',{name:'Explanation'})
+  await waitFor(()=>expect(container.querySelector('[data-note-id="ai-id"]')?.getAttribute('data-note-mount')).toBe('unmounted'))
+  expect(container.querySelector('[data-note-group=personal] [data-note-id="personal"]')?.getAttribute('data-note-kind')).toBe('personal')
+  expect(container.querySelector('[data-note-group=ai] [data-note-id="ai-id"]')).toBeTruthy()
+  expect(container.querySelector('[data-note-group=personal] [data-note-id="ai-id"]')).toBeNull()
+  click('Explanation')
+  const reader=container.querySelector('[data-v2r-reader]')!
+  expect(reader.getAttribute('data-note-kind')).toBe('ai')
+  expect(reader.querySelector('[data-ai-note-provenance]')?.getAttribute('data-ai-reply-id')).toBe('r-stable')
+  expect(reader.querySelector('[data-ai-note-provenance]')?.textContent).toContain('Cache Lab')
+  expect(reader.querySelector('pre')?.textContent).toBe('# Explanation')
+  owned=true
+  rerender(<V2RWorkbench {...p} notesRevision={1}/> )
+  await waitFor(()=>expect(reader.getAttribute('data-note-mount')).toBe('owned'))
+  expect(reader.getAttribute('data-entity-id')).toBe('ai-id')
+  expect(reader.querySelector('[data-ai-owner-plot-id="owned-plot"]')?.textContent).toBe('Cache Lab')
+  expect(reader.querySelector('[data-ai-note-provenance]')?.getAttribute('data-ai-reply-id')).toBe('r-stable')
+  click('返回笔记列表')
+  fireEvent.click(screen.getByRole('tab',{name:'认知核心'}))
+  expect(container.querySelector('[data-note-group=ai] [data-note-id="ai-id"]')).toBeNull()
+  expect(screen.getByText('暂无未挂载 AI 笔记')).toBeTruthy()
 })

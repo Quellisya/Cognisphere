@@ -1,0 +1,22 @@
+{
+  "root": {
+    "tag": "ASIDE",
+    "cls": "v2r-orbit-side",
+    "label": "星图详情与导航",
+    "left": 994,
+    "right": 1354,
+    "top": 143,
+    "bottom": 756,
+    "width": 360,
+    "height": 613,
+    "clientWidth": 358,
+    "scrollWidth": 358,
+    "minWidth": "0px",
+    "maxWidth": "none",
+    "display": "block",
+    "gridTemplateColumns": "none",
+    "overflowX": "auto"
+  },
+  "selects": [],
+  "offenders": []
+}

@@ -1,0 +1,43 @@
+/* C1 common material and interaction tokens; solid surfaces for reading, one glass layer for floating controls. */
+:root{--cg-bg:#09111e;--cg-surface:#152336;--cg-surface-raised:#1c2d43;--cg-glass:rgba(28,43,62,.88);--cg-line:rgba(171,197,226,.27);--cg-ink:#eaf2fc;--cg-muted:#bdcde0;--cg-accent:#edc580;--cg-focus:#ffe1a3;--cg-radius:16px;--cg-shadow:0 16px 48px #03071070;--cg-blur:42px;--cg-glass-filter:blur(var(--cg-blur)) saturate(150%);color-scheme:dark}
+[data-cg-low-transparency=true]{--cg-glass:#192a40;--cg-blur:0px;--cg-glass-filter:none;--cg-line:#5a708c}
+[data-cg-reduced-motion=true] :is(.v2rw,.v2r-entry,.v2r-panel,.v2r-viewer,.display-dialog),[data-cg-reduced-motion=true] :is(.v2rw,.v2r-entry,.v2r-panel,.v2r-viewer,.display-dialog) *{scroll-behavior:auto!important;animation-duration:.001ms!important;transition-duration:.001ms!important}
+.v2r-panel,.v2r-entry,.v2r-viewer,.display-dialog{color:var(--cg-ink);background:var(--cg-bg)}
+.v2r-panel{background:var(--cg-glass);border-left:1px solid var(--cg-line);box-shadow:var(--cg-shadow),inset 0 1px #ffffff18;backdrop-filter:var(--cg-glass-filter);-webkit-backdrop-filter:var(--cg-glass-filter)}
+.v2r-panel>header{background:var(--cg-surface);border-color:var(--cg-line)}
+.v2r-panel button,.v2r-viewer button,.v2r-entry button,.display-dialog button{min-height:44px;border-radius:10px;border-color:var(--cg-line)}
+.v2r-panel button:focus-visible,.v2r-viewer button:focus-visible,.v2r-entry button:focus-visible,.display-dialog :focus-visible{outline-color:var(--cg-focus)}
+.v2r-panel button[aria-pressed=true],.v2r-panel .cg-primary{background:var(--cg-accent);color:#17202b;border-color:var(--cg-accent);font-weight:650}
+.v2r-panel input,.v2r-panel textarea,.v2r-panel select{background:#101c2d;border-color:var(--cg-line);color:var(--cg-ink)}
+.v2r-panel :is(input,select,textarea):focus-visible{outline:2px solid var(--cg-focus);outline-offset:2px}
+.cg-inline-check{display:flex!important;align-items:center;gap:.45rem;color:var(--cg-muted);font-size:.9rem}
+.cg-inline-check input{width:auto!important;flex:none}
+.cg-service-settings,.cg-offline-guide,.cg-confirm,.cg-suggestions{background:var(--cg-surface);border:1px solid var(--cg-line);border-radius:var(--cg-radius);padding:1rem;min-width:0}
+.cg-service-settings header,.cg-guide-identity{display:flex;align-items:center;gap:.75rem;justify-content:space-between;margin-bottom:.75rem}
+.cg-service-settings h3,.cg-guide-identity strong{margin:0;font-size:1.05rem}
+.cg-service-settings p,.cg-offline-guide p,.cg-suggestions p{margin:.5rem 0;overflow-wrap:anywhere}
+.cg-service-settings header p,.cg-service-settings small,.cg-guide-identity small,.cg-suggestions small,.cg-draft-status{color:var(--cg-muted);display:block;white-space:normal}
+.cg-service-chip{border:1px solid var(--cg-line);border-radius:999px;padding:.25rem .65rem;color:var(--cg-accent);white-space:nowrap}
+.cg-service-modes,.cg-service-actions,.cg-reply-actions,.cg-suggestions nav{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center}
+.cg-service-modes button{flex:1;white-space:normal}
+.cg-service-diagnostics{border-top:1px solid var(--cg-line);padding-top:.6rem;margin-top:.75rem}
+.cg-guide-mark{background:#263952;color:var(--cg-accent);border:1px solid var(--cg-line);border-radius:12px;width:42px;height:42px;display:grid;place-items:center;font-size:1.55rem;flex:none}
+.cg-guide-identity>div{flex:1;min-width:0}.cg-guide-identity small{overflow-wrap:anywhere}
+/* Fieldset has an anonymous content box. Constrain its grid track as well as
+   the outer width: native select options (e.g. long real knowledge titles)
+   would otherwise enlarge the whole drawer's intrinsic content width. */
+.v2r-panel .chat{border:0!important;background:none!important;box-sizing:border-box;width:100%;min-inline-size:0;max-inline-size:100%;margin:0;padding:0;display:grid;grid-template-columns:minmax(0,1fr);gap:.75rem;overflow-wrap:anywhere}
+.v2r-panel .chat :is(article,section,details,fieldset,div,label,select,input,textarea,button){min-inline-size:0;max-inline-size:100%;box-sizing:border-box}
+.v2r-panel .chat fieldset{margin-inline:0}
+.v2r-panel .chat select{width:100%;font:inherit}
+.v2r-panel .chat button{flex-shrink:1;white-space:normal;overflow-wrap:anywhere;max-inline-size:calc(100% - 8px)}
+.v2r-panel .chat .guide-compose textarea{flex:1 1 0;min-inline-size:0;width:0}
+.cg-service-settings label:not(.cg-inline-check){display:block;margin-block:.55rem}
+.cg-service-settings header>div{flex:1;min-inline-size:0}
+.cg-service-settings .cg-service-chip{flex:none}
+.v2r-panel .chat [role=log]{max-height:38dvh;min-height:80px;padding:.65rem;overflow:auto;overscroll-behavior:contain;background:#101c2c;border-radius:12px;border:1px solid var(--cg-line)}
+.v2r-panel .chat .guide-compose{background:var(--cg-glass);border-top:1px solid var(--cg-line);padding:.7rem .3rem;backdrop-filter:var(--cg-glass-filter);-webkit-backdrop-filter:var(--cg-glass-filter)}
+.v2r-panel .chat .guide-compose button{background:var(--cg-accent);color:#152131;font-weight:650}
+.cg-reply-actions button{font-size:.85rem}
+.cg-suggestions ul{list-style:none;padding:0}.cg-suggestions li{padding:.7rem;border:1px solid var(--cg-line);border-radius:10px;margin:.6rem 0}
+@media(max-width:600px){.v2r-panel{padding-inline:10px;--cg-glass-filter:none;background:var(--cg-surface)}.cg-service-modes button{flex:1 1 45%;min-inline-size:0}.cg-service-settings,.cg-offline-guide{padding:.7rem}}
