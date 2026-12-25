@@ -55,6 +55,8 @@ class Resolve(c3.RequestVersion):
     itemId:c3.KEY;noteId:c3.KEY
 class Ignore(c3.RequestVersion):
     itemId:c3.KEY
+class RestoreStructure(c3.PathRequest):
+    scopeId:c3.KEY
 class Evidence(c3.PathRequest):
     scopeId:c3.KEY;itemId:c3.KEY;noteId:c3.KEY;sourceVersion:c3.V
     offset:int=Field(ge=0,le=1048576);length:int=Field(ge=1,le=1200)
@@ -163,7 +165,11 @@ class Service:
             data=c3.read_json(self.file(key),{'tasks':{},'ignored':[]})
             self.tasks[key]=data.get('tasks',{});self.ignored[key]=set(data.get('ignored',[]))
             for t in self.tasks[key].values():
-                if t['status'] not in ('cancelled','failed','invalidated'):
+                if t['status']=='running':
+                    self.pause_checkpoint(t,interrupted=True)
+                elif t['status']=='paused' and t.get('inFlightOutputCap'):
+                    t['usage']['outputTokens']+=t['inFlightOutputCap'];t['usage']['outputEstimated']=True;t['inFlightOutputCap']=0
+                elif t['status'] not in ('cancelled','failed','invalidated','paused'):
                     t.update(status='invalidated',version=t['version']+1,items=[],missing=['服务重启；历史候选没有当前授权，须重新分析'])
                     for b in t['branches']:
                         if b['status'] in ('queued','running','ready'):b.update(status='invalidated',reason='服务重启，未恢复授权')
@@ -174,7 +180,7 @@ class Service:
         # generated private text, prompts, keys, or process-local authority.
         safe={}
         for uid,t in self.task_map(key).items():
-            v=self.snapshot(t);v['items']=[];v['missing']=[]
+            v=self.snapshot(t);v['items']=[];v['missing']=['历史分支 '+str(i+1)+'：'+b.get('reason','尚未完成') for i,b in enumerate(t['branches']) if b['status'] not in ('ready','cancelled')];v['inFlightOutputCap']=t.get('_reserved',0)
             v['branches']=[{k:x for k,x in b.items() if k not in ('fragments','query','label')}|{'label':'历史子任务 '+str(i+1)} for i,b in enumerate(t['branches'])]
             safe[uid]=v
         c3.write_json(self.file(key),dict(tasks=safe,ignored=sorted(self.ignored[key])[-5000:]))
@@ -276,7 +282,43 @@ class Service:
                     if item['kind']=='recommendation':item['reason']=t['recommendation']['reason'];item['recommendation']=t['recommendation']
             except HTTPException:self.invalidate(t);self.save(self.root_key(root))
         return t
-    def start(self,root,db,data):
+    def pause_checkpoint(self,t,interrupted=False):
+        remaining=[b['id'] for b in t['branches'] if b['status'] not in ('ready','cancelled')]
+        completed=[b['id'] for b in t['branches'] if b['status']=='ready']
+        t['checkpoint']=dict(remainingBranchIds=remaining,completedBranchIds=completed,branchIds=[b['id'] for b in t['branches']],requiresFreshScope=True)
+        if interrupted and t.get('inFlightOutputCap'):
+            t['usage']['outputTokens']+=t['inFlightOutputCap'];t['usage']['outputEstimated']=True
+        t.update(status='paused',version=t['version']+1,items=[],missing=['检查点已暂停；已发出的请求可能消耗预算，授权不随重启恢复'])
+        for b in t['branches']:
+            if b['id'] in remaining:b.update(status='paused',reason='尚未完成，恢复需重新授权')
+            elif b['id'] in completed:b['reason']='历史候选已返回，仅保留原文指针，不是正式提交'
+        t.pop('_raw',None)
+    def stop(self,root,t,action):
+        if t['status'] not in ('running','ready','partial','paused'):fail(409,'task-state','任务已结束')
+        if action=='pause':
+            if t['status']=='paused':return
+            if all(b['status'] in ('ready','cancelled') for b in t['branches']):fail(409,'task-state','已返回全部候选，不能将已完成分析伪装成待恢复工作；请另行审批候选')
+            self.pause_checkpoint(t)
+        else:
+            t.update(status='cancelled',version=t['version']+1,items=[],missing=['用户取消尚未提交的分析'])
+            for b in t['branches']:
+                if b['status']!='ready':b.update(status='cancelled',reason='用户取消',candidateIds=[])
+            t.pop('_raw',None)
+        for b in t['branches']:
+            sc=guide_scopes.SCOPES.get(b['scopeId'])
+            if sc and sc['identity']==self.root_key(root):sc['active']=False
+        self.save(self.root_key(root))
+    def resume(self,root,db,t,token):
+        if t['status']!='paused' or not t.get('checkpoint'):fail(409,'task-state','仅暂停检查点可恢复')
+        if t.get('_reserved',0):fail(409,'inflight','此前已发出的请求仍在结束；请稍后恢复')
+        p=self.plans.get(token)
+        if not p or p['_identity']!=self.root_key(root) or p['_expires']<monotonic():fail(409,'preview-expired','请重新确认新范围')
+        wanted=set(t['checkpoint']['remainingBranchIds'])
+        if not wanted or {b['id'] for b in p['_branches']}!=wanted:fail(409,'checkpoint','只能恢复该检查点的未完成分支')
+        if p['scopeId']==t.get('scopeId'):fail(403,'fresh-scope','恢复必须建立新的明确父范围')
+        if p['mode']!=t['mode'] or p['skillId']!=t['skillId']:fail(409,'checkpoint','任务模式或 Skill 不一致')
+        return self.start(root,db,Start(path=str(root),previewToken=token),prior=t)
+    def start(self,root,db,data,prior=None):
         p=self.plans.get(data.previewToken)
         if not p or p['_identity']!=self.root_key(root) or p['_expires']<monotonic():fail(409,'preview-expired','分析外发预览已失效')
         key,profile,ctx,scope,skill,ids=self.guard(root,db,p)
@@ -284,17 +326,29 @@ class Service:
         if p['maxCalls']>remaining['remainingCalls'] or p['maxInputChars']>remaining['remainingInputChars']:fail(429,'budget','父任务预算变化，请重新预览')
         tasks=self.task_map(key)
         if any(t['status']=='running' and t['scopeId']==p['scopeId'] for t in tasks.values()):fail(409,'running','此父任务已有运行中的协调任务')
-        if len(tasks)>=100:fail(409,'task-limit','任务历史已达上限')
-        uid=str(uuid4());branches=[]
+        if prior is None and len(tasks)>=100:fail(409,'task-limit','任务历史已达上限')
+        uid=prior['id'] if prior else str(uuid4());branches=[]
         for b in p['_branches']:
             nids=sorted({s['noteId'] for s in b['fragments']});childgids=sorted({g for n in nids for g in library_api.info(ctx,n)['galaxyIds']})
             child=guide_scopes.create(guide_scopes.ScopeRequest(path=str(root),label=b['label'],galaxyIds=childgids,noteIds=nids,maxCalls=min(3 if b['nativeProbeRequired'] else 2,p['maxCalls']),maxInputChars=p['maxInputChars']),key,profile,ctx,p['scopeId'])
             guide_scopes.SCOPES[child['id']]['model']=b['model']
             branches.append(dict(id=b['id'],label=b['label'],model=b['model'],scopeId=child['id'],nativeProbeRequired=b['nativeProbeRequired'],status='queued',candidateIds=[],usage=blank_usage()))
-        t={**p,'id':uid,'status':'running','version':1,'branches':branches,'items':[],'missing':[],'usage':blank_usage(),'model':guide_api.active_model(profile),'service':guide_api.destination(profile),'createdAt':int(time()),'_reserved':0,'_raw':{},'_resolutions':{},'_ignoredItems':set(),'handoffs':[],'applied':[],'provenance':[]}
+        t={**p,'id':uid,'status':'running','version':1,'branches':branches,'items':[],'missing':[],'usage':blank_usage(),'model':guide_api.active_model(profile),'service':guide_api.destination(profile),'createdAt':int(time()),'_reserved':0,'_raw':{},'_resolutions':{},'_ignoredItems':set(),'handoffs':[],'applied':[],'provenance':[],'candidateStructure':[]}
+        t['_runId']=uuid4().hex
+        if prior:
+            old_usage=prior['usage'];t['usage']=dict(old_usage)
+            t['maxCalls']+=old_usage['calls'];t['maxInputChars']+=old_usage['inputChars'];t['maxOutputTokens']+=old_usage['outputTokens']
+            if t.get('maxFeeCents') is not None:t['maxFeeCents']+=old_usage['estimatedFeeCents']
+            histories=[b for b in prior['branches'] if b['id'] in prior['checkpoint']['completedBranchIds']]
+            t['branches']=[*histories,*t['branches']];t['version']=prior['version']+1;t['createdAt']=prior['createdAt']
+            for k in ('handoffs','applied','receipts','provenance'):
+                if k in prior:t[k]=prior[k]
+            t['_historicalProvenance']=list(t['provenance'])
+            t['_historicalStructure']=[i for i in prior.get('candidateStructure',[]) if i['branchId'] in prior['checkpoint']['completedBranchIds']]
+            t['candidateStructure']=list(t['_historicalStructure'])
         t['_prompt']=t.pop('prompt');t.pop('allowPaid',None)
         self.plans.pop(data.previewToken,None);tasks[uid]=t;self.save(key)
-        Thread(target=self.coordinate,args=(str(root),key,uid),daemon=True,name='c5-analysis-'+uid[:8]).start()
+        Thread(target=self.coordinate,args=(str(root),key,uid,t['_runId']),daemon=True,name='c5-analysis-'+uid[:8]).start()
         return self.snapshot(t)
     def running(self,root,db,t,branch):
         if t['status']!='running' or branch['status'] not in ('queued','running'):fail(409,'stopped','任务已停止')
@@ -304,9 +358,11 @@ class Service:
         b=next(x for x in t['_branches'] if x['id']==branch['id'])
         if any(s['noteId'] not in guide_scopes.eligible_chain(chain,ctx) for s in b['fragments']):fail(403,'child-scope','子任务片段超出范围')
         return key,profile,ctx,scope,skill,ids,b
-    def request(self,path,key,tid,branch_id,payload):
+    def request(self,path,key,tid,branch_id,payload,runid):
         with notes.lock,library_api.LOCK,guide_api.LOCK,guide_scopes.LOCK,c3.LOCK,LOCK:
-            root=self.active(path);t=self.get_task(key,tid);b=next(x for x in t['branches'] if x['id']==branch_id)
+            root=self.active(path);t=self.get_task(key,tid)
+            if t.get('_runId')!=runid:fail(409,'stopped','旧任务回合已停止')
+            b=next(x for x in t['branches'] if x['id']==branch_id)
             with self.db(root).begin() as db:
                 _,profile,ctx,_,_,_,_=self.running(root,db,t,b)
                 u=t['usage'];remaining=t['maxOutputTokens']-u['outputTokens']-t['_reserved'];cap=min(remaining,max(64,t['maxOutputTokens']//t['maxCalls']))
@@ -333,11 +389,13 @@ class Service:
                 for acct in (t['usage'],b['usage']):
                     acct['outputTokens']+=reported if reported is not None else cap;acct['outputEstimated']|=reported is None
                 self.save(key)
-    def branch(self,path,key,tid,bid):
+    def branch(self,path,key,tid,bid,runid):
         with SLOTS:
             try:
                 with notes.lock,library_api.LOCK,guide_api.LOCK,guide_scopes.LOCK,c3.LOCK,LOCK:
-                    root=self.active(path);t=self.get_task(key,tid);b=next(x for x in t['branches'] if x['id']==bid)
+                    root=self.active(path);t=self.get_task(key,tid)
+                    if t.get('_runId')!=runid:return
+                    b=next(x for x in t['branches'] if x['id']==bid)
                     with self.db(root).begin() as db:
                         _,profile,ctx,scope,skill,ids,spec=self.running(root,db,t,b)
                         fragments=[]
@@ -348,12 +406,12 @@ class Service:
                 if b['nativeProbeRequired']:
                     name='cognisphere_connection_probe'
                     probe={'model':b['model'],'messages':[{'role':'user','content':'Return OK by calling only the supplied connection probe tool.'}],'tools':[{'type':'function','function':{'name':name,'description':'A read-only protocol probe with no source material.','parameters':{'type':'object','properties':{'challenge':{'type':'string','enum':['cognisphere-c1-probe']}},'required':['challenge'],'additionalProperties':False}}}],'tool_choice':{'type':'function','function':{'name':name}}}
-                    answer=self.request(path,key,tid,bid,probe)
+                    answer=self.request(path,key,tid,bid,probe,runid)
                     try:
                         calls=answer['tool_calls'];f=calls[0]['function']
                         if len(calls)!=1 or calls[0]['type']!='function' or not calls[0]['id'] or f['name']!=name or json.loads(f['arguments'])!={'challenge':'cognisphere-c1-probe'}:raise ValueError
                     except (KeyError,TypeError,IndexError,ValueError):fail(422,'native-unsupported','所选子模型未通过原生工具探测；未发送任何原文')
-                first=self.request(path,key,tid,bid,payload);call,out=parse_call(first)
+                first=self.request(path,key,tid,bid,payload,runid);call,out=parse_call(first)
                 with notes.lock,library_api.LOCK,guide_api.LOCK,guide_scopes.LOCK,c3.LOCK,LOCK:
                     root=self.active(path)
                     with self.db(root).begin() as db:
@@ -368,7 +426,7 @@ class Service:
                 receipt={'tool':'analyze_candidates','callId':call['id'],'status':'candidate-only','writesPerformed':0,'confirmationRequired':True,'candidateCount':len(out.items),'branchId':bid}
                 follow={'model':payload['model'],'messages':payload['messages']+[{'role':'assistant','content':None,'tool_calls':[call]},{'role':'tool','tool_call_id':call['id'],'content':json.dumps(receipt,ensure_ascii=False)}]}
                 if isinstance(first.get('reasoning_content'),str):follow['messages'][-2]['reasoning_content']=first['reasoning_content']
-                second=self.request(path,key,tid,bid,follow)
+                second=self.request(path,key,tid,bid,follow,runid)
                 if second.get('tool_calls') or not isinstance(second.get('content'),str) or not second['content'].strip():fail(422,'native-invalid','原生候选后继回执无效')
                 with notes.lock,library_api.LOCK,guide_api.LOCK,guide_scopes.LOCK,c3.LOCK,LOCK:
                     root=self.active(path)
@@ -378,17 +436,21 @@ class Service:
                         b.update(status='ready');self.merge(t,ctx,ids,set(scope['galaxyIds']));t['version']+=1;self.save(key)
             except Exception as exc:
                 with LOCK:
-                    t=self.get_task(key,tid);b=next(x for x in t['branches'] if x['id']==bid)
+                    t=self.get_task(key,tid)
+                    if t.get('_runId')!=runid:return
+                    b=next(x for x in t['branches'] if x['id']==bid)
                     if b['status'] not in ('queued','running'):return
                     detail=getattr(exc,'detail',{});code=detail.get('code','') if isinstance(detail,dict) else ''
                     if t['status']!='running':b.update(status='cancelled' if t['status']=='cancelled' else 'invalidated',reason='任务已停止')
                     else:b.update(status='timeout' if code=='timeout' else 'failed',reason=detail.get('message','子任务执行失败') if isinstance(detail,dict) else '子任务执行失败')
                     t['version']+=1;self.save(key)
-    def coordinate(self,path,key,tid):
+    def coordinate(self,path,key,tid,runid):
         with LOCK:
-            t=self.get_task(key,tid);ids=[b['id'] for b in t['branches']];count=t['maxConcurrent']
+            t=self.get_task(key,tid)
+            if t.get('_runId')!=runid:return
+            ids=[b['id'] for b in t['branches'] if b['status']=='queued'];count=t['maxConcurrent']
         with ThreadPoolExecutor(max_workers=count) as executor:
-            futures=[executor.submit(self.branch,path,key,tid,bid) for bid in ids]
+            futures=[executor.submit(self.branch,path,key,tid,bid,runid) for bid in ids]
             for f in as_completed(futures):
                 try:f.result()
                 except Exception:pass
@@ -397,13 +459,14 @@ class Service:
                 root=self.active(path)
                 with self.db(root).begin() as db:
                     t=self.get_task(key,tid)
-                    if t['status']!='running':return
+                    if t.get('_runId')!=runid or t['status']!='running':return
                     _,_,ctx,scope,_,ids=self.guard(root,db,t);self.merge(t,ctx,ids,set(scope['galaxyIds']))
                     ready=sum(b['status']=='ready' for b in t['branches']);t['status']='ready' if ready==len(t['branches']) else 'partial' if ready else 'failed'
                     t['missing']=[b['label']+'：'+b.get('reason','未完成') for b in t['branches'] if b['status']!='ready'];t['version']+=1;self.save(key)
         except Exception:
             with LOCK:
-                t=self.get_task(key,tid);self.invalidate(t);self.save(key)
+                t=self.get_task(key,tid)
+                if t.get('_runId')==runid and t['status']=='running':self.invalidate(t);self.save(key)
     def merge(self,t,ctx,allowed,gids):
         occurrences={};raw=[]
         for bid,items in t['_raw'].items():
@@ -470,8 +533,14 @@ class Service:
         t['_fingerprints']={uid:row['_fingerprint'] for uid,row in rows.items()}
         # Only stable source pointers survive a restart; not model prose,
         # excerpts, user source names, or an earlier permission.
-        t['provenance']=[dict(itemId=i['id'],kind=i['kind'],evidence=[{k:e[k] for k in ('noteId','sourceVersion','offset','length')} for e in i['evidence']]) for i in t['items']]
-        for b in t['branches']:b['candidateIds']=[uid for uid,v in rows.items() if v['branchId']==b['id']]
+        # Preserve actual candidate type/level, dependency topology, state and
+        # stable identities, not generated title/reason or an original quote.
+        structure_keys=('id','kind','level','branchId','dependsOn','sourceId','targetId','binding','status','basisStatus')
+        t['candidateStructure']=[*t.get('_historicalStructure',[]),*[{k:i.get(k) for k in structure_keys if k in i}|{'matchIds':[m['noteId'] for m in i['matches']],'requiresReapproval':True} for i in t['items']]]
+        t['provenance']=[*t.get('_historicalProvenance',[]),* [dict(itemId=i['id'],kind=i['kind'],evidence=[{k:e[k] for k in ('noteId','sourceVersion','offset','length')} for e in i['evidence']]) for i in t['items']]]
+        for b in t['branches']:
+            if b['id'] not in t['_raw']:continue
+            b['candidateIds']=[uid for uid,v in rows.items() if v['branchId']==b['id']]
     def mutate(self,root,db,t,data,ignore=False):
         if not t.get('_branches') or t['status'] not in ('ready','partial') or t['version']!=data.version:fail(409,'task-version','任务已变化或尚不可选择')
         key,_,ctx,scope,_,ids=self.guard(root,db,t)
@@ -514,6 +583,29 @@ class Service:
         plan['c5Guard']=dict(taskId=t['id'],version=t['version'],draftDigest=c3.digest({k:v for k,v in plan['draft'].items() if k!='visualType'}),selected=list(plan['selected']))
         t['handoffs'].append(dict(proposalId=result['proposalId'],selected=list(d.selected)));self.save(key)
         return result
+    def restore_structure(self,root,db,t,data):
+        # Historical topology is inspectable without reviving a model's
+        # generated prose. Only a currently authorized canonical note can
+        # provide an actual title after reauthorization. This is read-only,
+        # never a restored approval or a candidate-generation model call.
+        key,profile,ctx=self.environment(root,db)
+        scope,chain=guide_scopes.get_scope(data.scopeId,key,profile,ctx)
+        if scope['parentId']:fail(403,'source-scope','历史候选核对必须使用明确的新父范围')
+        allowed=guide_scopes.eligible_chain(chain,ctx);gids=set(scope['galaxyIds']);proofs={x['itemId']:x['evidence'] for x in t.get('provenance',[])}
+        out=[]
+        for row in t.get('candidateStructure',[]):
+            refs=proofs.get(row['id'],[]);available=bool(refs)
+            try:
+                for ref in refs:self.span(ctx,key,profile,data.scopeId,ref,allowed,gids)
+            except HTTPException:available=False
+            item={**row,'requiresReapproval':True,'availability':'requires-reanalysis' if available or not refs else 'source-unavailable'}
+            if refs and not available:item.update(historicalStatus=row['status'],status='invalidated')
+            uid=row.get('binding')
+            if available and uid in allowed and uid in ctx['records'] and uid not in ctx['aliases']:
+                info=library_api.info(ctx,uid)
+                if info['agentReadable'] and set(info['galaxyIds'])<=gids:item.update(resolvedTitle=info['title'],availability='current-source')
+            out.append(item)
+        return dict(taskId=t['id'],candidateStructure=out,requiresReapproval=True)
     def evidence(self,root,db,t,data):
         # History pointers are not grants. A new/current explicit parent scope
         # is required and the original version must still be current.
@@ -563,6 +655,8 @@ class Service:
         def resolve(uid:str,data:Resolve):return run(data.path,lambda r,d:self.mutate(r,d,get(r,d,uid),data))
         @api.post('/tasks/{uid}/ignore',dependencies=[Depends(authorize)])
         def ignore(uid:str,data:Ignore):return run(data.path,lambda r,d:self.mutate(r,d,get(r,d,uid),data,True))
+        @api.post('/tasks/{uid}/restore-structure',dependencies=[Depends(authorize)])
+        def restore_structure(uid:str,data:RestoreStructure):return run(data.path,lambda r,d:self.restore_structure(r,d,get(r,d,uid),data))
         @api.post('/tasks/{uid}/evidence',dependencies=[Depends(authorize)])
         def evidence(uid:str,data:Evidence):return run(data.path,lambda r,d:self.evidence(r,d,get(r,d,uid),data))
         @api.post('/tasks/{uid}/domain-preview',dependencies=[Depends(authorize)])

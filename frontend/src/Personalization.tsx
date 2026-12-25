@@ -36,7 +36,7 @@ function restore(key:string):Preferences {
 export function usePersonalization(path:string|undefined, service:string, model:string, prompt:string, pinnedModel=false) {
   const t=useText()
   const key = 'assistant-preferences:' + JSON.stringify(path ?? null)
-  const [prefs,set] = useState(()=>restore(key))
+  const [prefs,set] = useState<Preferences>(()=>pinnedModel?{language:'',style:'',models:{},memories:[]}:restore(key))
   const [saveError,setSaveError] = useState(false)
   const [excluded,exclude] = useState(false)
   const [selected,choose] = useState<number[]>([])

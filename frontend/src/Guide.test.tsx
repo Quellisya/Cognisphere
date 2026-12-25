@@ -16,6 +16,7 @@ test('收起、跳过和测试服务均保留草稿，历史只记录成功的�
       return Response.json(profile)
     }
     if(pathname==='/api/v2/guide/settings')return Response.json(profile)
+    if(pathname==='/api/v2/journal/drafts/activate')return Response.json({active:true,legacyAvailable:false})
     if(pathname==='/api/v2/guide/state')return Response.json(state)
     if(pathname==='/api/v2/guide/draft'){state={...state,prompt:body.prompt,revision:Number(state.revision)+1};return Response.json(state)}
     if(pathname==='/api/v2/guide/test'){tests.push(body);profile={...profile,connection:'ok'};return Response.json({kind:'connection',status:'ok',message:'连接成功'})}
@@ -33,7 +34,7 @@ test('收起、跳过和测试服务均保留草稿，历史只记录成功的�
   const input=()=>screen.getByRole('textbox',{name:'消息'}) as HTMLTextAreaElement
   click('AI 向导')
   await screen.findByRole('textbox',{name:'消息'})
-  await screen.findByText('草稿已恢复')
+  await screen.findByText('临时内存草稿 · 不写入磁盘')
   fireEvent.change(input(),{target:{value:'学习注意力'}})
   click('配置 AI');click('跳过 / 仅离线');click('保存配置')
   await screen.findByText('已保存离线模式，不调用模型。')

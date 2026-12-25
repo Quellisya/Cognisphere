@@ -38,3 +38,9 @@
 .v2r-viewer>header{padding:8px clamp(10px,2vw,24px);min-height:50px}
 .v2r-viewer>.v2r-flight-entry{min-height:0;min-width:0;overflow:hidden;display:flex;flex-direction:column;padding:0 clamp(8px,1.5vw,20px) 8px}
 .v2r-viewer>.v2r-flight-entry>[data-testid=v2r-space-transfer]{min-height:0;overflow:auto}
+
+.v2rw-guide-button,.v2rw [data-testid=v2r-c6-guide-reading],.v2rf-reader-actions [data-testid=v2r-c6-guide-flight-reader]{display:inline-flex;align-items:center;justify-content:center;gap:.35rem}.v2rw-guide-button .c6-guide-glyph,[data-testid^=v2r-c6-guide-]>.c6-guide-glyph{width:2.15rem;max-width:2.15rem;height:auto;flex:none}
+
+.v2r-viewer:has([data-v2r-flight-reader]) .v2r-c6-scene-guide,.v2r-viewer:has([data-testid=v2r-space-transfer]) .v2r-c6-scene-guide{display:none}
+
+.v2r-c6-scene-guide{margin-left:auto!important;display:inline-flex;align-items:center;gap:6px}

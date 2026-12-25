@@ -40,7 +40,7 @@ type FlightContext={initialPlotId?:string;initialNavigationKind?:NavigationReque
 type TravelVisit={scope:string;page:number;selected:string;history:Visit[];launch:FlightLaunch;frame:FlightNavigationFrame;context?:FlightContext;formalVisible:boolean;orbitScroll?:number;overlay:OrbitOverlay}
 type Transfer={source:TravelVisit;snapshot?:NavigationSnapshot;transition?:NavigationTransition;error?:string}
 type Arrival={planetId:string;plotId?:string;kind:NavigationRequest['kind']}
-type Props={bodies:readonly SceneBody[];focusId?:string;onSelect?:(id:string)=>void;onClose:()=>void;workspacePath?:string;token?:string;initialPlotId?:string}
+type Props={bodies:readonly SceneBody[];focusId?:string;onSelect?:(id:string)=>void;onClose:()=>void;workspacePath?:string;token?:string;initialPlotId?:string;onOpenReaderGuide?:()=>void;guideName?:string;guideOverlayActive?:boolean}
 const textFor={core:'认知核心',galaxy:'星系','management-star':'管理恒星',planet:'行星',moon:'卫星'}
 const localShade=(s:string)=>/^#[0-9a-f]{6}$/i.test(s)?s:'#8dbbdc'
 function disposeObjects(objects:T.Object3D[]){
@@ -68,7 +68,7 @@ function wireShape(item:VisibleBody,body?:SceneBody){
   }
   return createOrbitPlanetPreview(body,item.role==='moon'?.44:.91,localShade(item.color))
 }
-export default function V2RUniverseScene({bodies,focusId,onSelect,onClose,workspacePath,token,initialPlotId}:Props){
+export default function V2RUniverseScene({bodies,focusId,onSelect,onClose,workspacePath,token,initialPlotId,onOpenReaderGuide,guideName,guideOverlayActive=false}:Props){
   const [scope,setScope]=useState(()=>bodies.find(b=>b.id===focusId)?.id??'')
   const [history,setHistory]=useState<Visit[]>([])
   const lastPose=useRef<Pose|undefined>(undefined),restorePose=useRef<Pose|undefined>(undefined)
@@ -101,6 +101,8 @@ export default function V2RUniverseScene({bodies,focusId,onSelect,onClose,worksp
   const routeModelRef=useRef(orbitRoutes),formalVisibleRef=useRef(formalVisible),candidateModelRef=useRef(orbitCandidates),overlayRef=useRef(orbitOverlay),learningRef=useRef(orbitLearning)
   routeModelRef.current=orbitRoutes;formalVisibleRef.current=formalVisible;candidateModelRef.current=orbitCandidates;overlayRef.current=orbitOverlay;learningRef.current=orbitLearning
   const syncOrbitRef=useRef<(()=>void)|undefined>(undefined)
+  const guideOverlayRef=useRef(guideOverlayActive);guideOverlayRef.current=guideOverlayActive
+  useEffect(()=>{if(!guideOverlayActive)syncOrbitRef.current?.()},[guideOverlayActive])
   useEffect(()=>{setOrbitNavigation(undefined);setOrbitNavError('');if(!workspacePath||!token)return
     const controller=new AbortController();readNavigation(workspacePath,controller.signal)
       .then(value=>{if(!controller.signal.aborted)setOrbitNavigation(value)})
@@ -253,9 +255,9 @@ export default function V2RUniverseScene({bodies,focusId,onSelect,onClose,worksp
       el.dataset.orbitLabelsDrawn=JSON.stringify(placed.map(p=>p.key))
     }
     function draw(){
-      if(done||lostContext||frame)return
+      if(done||lostContext||guideOverlayRef.current||frame)return
       frame=requestAnimationFrame(now=>{
-        frame=0;if(done||lostContext)return
+        frame=0;if(done||lostContext||guideOverlayRef.current)return
         lastDrawAt=now;const reduced=document.documentElement.dataset.cgReducedMotion==='true';for(const art of animations)art.update(now/1000,reduced)
         lastPose.current={position:cam.position.toArray(),target:controls.target.toArray()}
         routeLayers.updateVisualScale();drawnIds.clear();drawnAssetIds.clear();backdropDrawn.clear();drawnArt.clear();drawnRails.clear();routeLayers.clearDrawn();r.render(scene,cam);fitLabels()
@@ -388,7 +390,7 @@ export default function V2RUniverseScene({bodies,focusId,onSelect,onClose,worksp
         workspacePath={workspacePath} token={token} candidateTasks={candidateTasks} initialCandidateVisible={orbitOverlay.candidateVisible} onRefreshCandidates={()=>refreshCandidates(n=>n+1)}
         initialPlotId={flightContext?.initialPlotId} initialNavigationKind={flightContext?.initialNavigationKind}
         restoreNavigation={flightContext?.restoreNavigation} initialRelationsVisible={formalVisible} hasNavigationBack={crossHistory.length>0} onBackNavigation={backCross}
-        onNavigate={workspacePath&&token?navigateBetween:undefined}/>
+        onNavigate={workspacePath&&token?navigateBetween:undefined} onOpenReaderGuide={onOpenReaderGuide} guideName={guideName} guideOverlayActive={guideOverlayActive}/>
     </FlightBoundary>
   </section>
   return <section data-testid="v2r-universe-scene" data-renderer={rendererStatus} data-asset-state={assetState} data-scope-id={scopeId} aria-label="三维探索">

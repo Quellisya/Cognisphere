@@ -356,6 +356,7 @@ class Service:
         return current
 
     def plan(self,root,uid):
+        if getattr(self,"journal_cleaned",None) and self.journal_cleaned(root,uid):fail(409,"source-cleared","原始会话已清理，不恢复未提交候选")
         plan=self.local_plans(root).get(uid)
         if plan is None:fail(404,"not-found","找不到当前工作区的提案")
         return plan
@@ -437,6 +438,7 @@ class Service:
         result,_,_=self.build(root,db,p)
         p["preview"]=result;plans[p["proposalId"]]=p
         if old and old["status"]=="paused":self.save_checkpoints(root)
+        if getattr(self,"journal_hook",None):self.journal_hook(root,p)
         return result
 
     def native(self,root,db,ctx,draft,scope_id,skill,prior):
@@ -462,6 +464,7 @@ class Service:
         plans=self.local_plans(root)
         if len(plans)>=MAX_PLANS:fail(409,"draft-limit","提案数已达上限，请取消旧提案")
         p["preview"]=result;plans[p["proposalId"]]=p
+        if getattr(self,"journal_hook",None):self.journal_hook(root,p)
         return result
 
     def build(self,root,db,p):
@@ -875,6 +878,7 @@ class Service:
                     if status=="paused" or prior["status"]=="paused":self.save_checkpoints(root)
                 except Exception:
                     self.local_plans(root)[uid]=prior;raise
+                if getattr(self,"journal_hook",None):self.journal_hook(root,p)
                 return dict(proposalId=uid,version=p["version"],status=status)
 
         @api.post("/{uid}/pause",dependencies=[Depends(authorize)])
@@ -893,7 +897,7 @@ class Service:
                     live_revision=self.state(root,db)[-1]
                 result=[]
                 for p in reversed(list(plans.values())):
-                    if p["proposalId"] in done or p["status"]=="committed":continue
+                    if p["proposalId"] in done or p["status"]=="committed" or (getattr(self,"journal_cleaned",None) and self.journal_cleaned(root,p["proposalId"])):continue
                     summary={k:p[k] for k in ("proposalId","version","title","scopeId","origin","status","expiresAt","selected")}
                     if p["status"]=="preview" and time()>=p["expiresAt"]:summary["status"]="expired"
                     visible=p.get("preview") or {}

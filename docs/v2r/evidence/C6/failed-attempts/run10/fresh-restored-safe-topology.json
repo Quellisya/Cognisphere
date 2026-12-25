@@ -1,0 +1,35 @@
+{
+  "taskId": "a2ba465f-9a4d-47d5-95ea-66cc4f5b53d1",
+  "candidateStructure": [
+    {
+      "basisStatus": "source-located",
+      "binding": null,
+      "branchId": "branch-1",
+      "dependsOn": [],
+      "id": "c0385731-d788-5e78-896d-b815ddf46a50",
+      "kind": "knowledge",
+      "level": "concept",
+      "matchIds": [],
+      "requiresReapproval": true,
+      "status": "candidate",
+      "availability": "requires-reanalysis"
+    },
+    {
+      "basisStatus": "source-located",
+      "binding": "1476444d-8eb4-4d00-a17f-125a9aa61b97",
+      "branchId": "branch-1",
+      "dependsOn": [],
+      "id": "0ced2019-f211-5e5f-884d-0e2e0d0868fa",
+      "kind": "knowledge",
+      "level": "concept",
+      "matchIds": [
+        "1476444d-8eb4-4d00-a17f-125a9aa61b97"
+      ],
+      "requiresReapproval": true,
+      "status": "candidate",
+      "availability": "current-source",
+      "resolvedTitle": "Transformer 实践"
+    }
+  ],
+  "requiresReapproval": true
+}

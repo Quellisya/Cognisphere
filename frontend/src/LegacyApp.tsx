@@ -21,7 +21,7 @@ import './sky-shell.css'
 
 import type { Session } from './App'
 
-export default function LegacyApp({ session, initialMode, onExit }: { session?: Session, initialMode?: 'demo', onExit?: () => void }) {
+export default function LegacyApp({ session, initialMode, onExit, onExitGuide }: { session?: Session, initialMode?: 'demo', onExit?: () => void, onExitGuide?:(settings?:boolean)=>void }) {
   const {t,panel,reduced,parallaxOverride}=useDisplay()
   const [workspace, setWorkspace] = useState(session?.workspace)
   const [editing, setEditing] = useState(false)
@@ -172,7 +172,7 @@ export default function LegacyApp({ session, initialMode, onExit }: { session?: 
         {panel}
         {onExit && <button onClick={onExit}>{t('返回工作台')}</button>}
         <button aria-expanded={drawer==='manage'} onClick={e=>openDrawer('manage',e.currentTarget)}>{t('管理')}</button>
-        <button aria-expanded={drawer==='guide'} onClick={e=>openDrawer('guide',e.currentTarget)}>{t('AI 向导')}</button>
+        <button aria-expanded={drawer==='guide'} onClick={e=>onExitGuide?onExitGuide():openDrawer('guide',e.currentTarget)}>{t('AI 向导')}</button>
       </header> : <header>知穹 <span>COGNISPHERE</span>{!pure && panel}</header>}
       {demo && <div className="display-options">
         <button onClick={() => setPure(!pure)}>{pure ? t('退出纯净模式') : t('纯净模式')}</button>
@@ -213,7 +213,7 @@ export default function LegacyApp({ session, initialMode, onExit }: { session?: 
           </div>}
         <div hidden={personal && drawer!=='manage'}>
         {personal ? <>
-          <button onClick={()=>{openSettings(n=>n+1); setDrawer('guide')}}>{t('API 配置')}</button>
+          <button onClick={()=>{if(onExitGuide)onExitGuide(true);else{openSettings(n=>n+1); setDrawer('guide')}}}>{t('API 配置')}</button>
           <button aria-pressed={low} onClick={() => setLow(!low)}>{t('低性能模式')}</button>
           <div ref={setNavigation}/>
           <h2>{t('任务与计划')}</h2>
@@ -261,7 +261,7 @@ export default function LegacyApp({ session, initialMode, onExit }: { session?: 
         </button>
         </div>
         <div hidden={personal && drawer!=='guide'}>
-        {!demo && session && <Chat settingsRequest={settingsRequest} locate={locate} bodies={bodies} key={workspace?.path} token={session.token} path={workspace?.path} commit={changeGalaxy} />}
+        {!onExitGuide&&!demo && session && <Chat settingsRequest={settingsRequest} locate={locate} bodies={bodies} key={workspace?.path} token={session.token} path={workspace?.path} commit={changeGalaxy} />}
         </div>
       </section>
       {personal && session && <>
@@ -280,7 +280,7 @@ export default function LegacyApp({ session, initialMode, onExit }: { session?: 
             }}/>}
         {!bodies.length && <div hidden={!!drawer} className="first-galaxy">
           <p>{t('说说你想学什么，让向导帮你规划第一片星空。')}</p>
-          <button onClick={e=>openDrawer('guide',e.currentTarget)}>{t('和向导创建第一个星系')}</button>
+          <button onClick={e=>onExitGuide?onExitGuide():openDrawer('guide',e.currentTarget)}>{t('和向导创建第一个星系')}</button>
           <button onClick={()=>setSelected({kind:'星系',name:'',id:'',parent:'',x:25,y:50,color:'#88ccff'})}>{t('手动创建')}</button>
         </div>}
       </>}

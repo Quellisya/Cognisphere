@@ -13,6 +13,7 @@ import {LibraryPrivacyCard,LibraryOwnership,LibraryHistory} from './V2RLibraryPa
 import {readLibraryNote,readerAttachments,downloadLocalAttachment,type LibraryDetail} from './V2RLibraryClient'
 import {noteReferences,stableNoteHref} from './StableNoteLink'
 import {referenceLabels} from './V2RReferenceLabel'
+import {C6GuideBadge} from './C6GuideVisual'
 import './v2r-flight-scene.css'
 
 type Direction = [number,number,number]
@@ -23,7 +24,7 @@ type Props = {planet:SceneBody; onReturn:()=>void; startDirection?:Direction;
   plotRevision?:string|number; initialPlotId?:string; onAdjustPlot?:(plotId:string)=>void;
   navigation?:NavigationSnapshot;candidateEdges?:readonly BoundCandidateEdge[];initialCandidateVisible?:boolean;onRefreshCandidates?:()=>void;restoreNavigation?:FlightNavigationFrame;initialNavigationKind?:FlightNavigationRequest['kind'];initialRelationsVisible?:boolean;
   onNavigate?:(request:FlightNavigationRequest,frame:FlightNavigationFrame)=>void;
-  onBackNavigation?:()=>void;hasNavigationBack?:boolean}
+  onBackNavigation?:()=>void;hasNavigationBack?:boolean;onOpenReaderGuide?:()=>void;guideName?:string;guideOverlayActive?:boolean}
 type PlotPick = LandscapeTarget & {
   distance:number;point:Direction;mesh:string;instanceId?:number;
   geometryWorldScale?:Direction;geometryPalette:string[];visualStyle?:string
@@ -174,7 +175,7 @@ export function refreshLandscapeAtPose(rows:readonly LandscapePlot[],pose:Flight
 }
 
 export function V2RFlightScene({planet,onReturn,startDirection,workspacePath,token,plots=EMPTY_PLOTS,links=EMPTY_LINKS,
-  plotRevision,initialPlotId,onAdjustPlot,navigation,candidateEdges=EMPTY_CANDIDATES,initialCandidateVisible,onRefreshCandidates,restoreNavigation,initialNavigationKind,initialRelationsVisible,onNavigate,onBackNavigation,hasNavigationBack}:Props){
+  plotRevision,initialPlotId,onAdjustPlot,navigation,candidateEdges=EMPTY_CANDIDATES,initialCandidateVisible,onRefreshCandidates,restoreNavigation,initialNavigationKind,initialRelationsVisible,onNavigate,onBackNavigation,hasNavigationBack,onOpenReaderGuide,guideName,guideOverlayActive=false}:Props){
   const restored=restoreNavigation?.planetId===planet.id&&restoreNavigation.pose.planetId===planet.id?restoreNavigation:undefined
   const [status,setStatus]=useState<'starting'|'webgl2'|'unavailable'|'lost'>('starting')
   const [paused,setPaused]=useState(restored?.paused??false)
@@ -192,6 +193,8 @@ export function V2RFlightScene({planet,onReturn,startDirection,workspacePath,tok
   const [landError,setLandError]=useState(false)
   const [activeView,setActiveView]=useState<FlightView>(restored?.activeView??'surface')
   const reading=activeView!=='surface',readingRef=useRef(reading)
+  const guideOverlayRef=useRef(guideOverlayActive);guideOverlayRef.current=guideOverlayActive
+  useEffect(()=>{runtime.current?.suspend(guideOverlayActive||readingRef.current)},[guideOverlayActive])
   const viewRef=useRef<FlightView>(activeView);viewRef.current=activeView
   const [requestedNoteId,setRequestedNoteId]=useState<string|undefined>(restored?.requestedNoteId)
   const [readerTrail,setReaderTrail]=useState<ReaderVisit[]>(()=>restored?.readerTrail?.map(v=>({...v}))??[])
@@ -632,7 +635,7 @@ export function V2RFlightScene({planet,onReturn,startDirection,workspacePath,tok
     const buffer=new T.Vector2()
     function hasInput(){return active.current.size>0||!!drag.x||!!drag.y}
     function wake(){
-      if(disposed||contextLost||document.hidden||readingRef.current||frame)return
+      if(disposed||contextLost||document.hidden||readingRef.current||guideOverlayRef.current||frame)return
       frame=requestAnimationFrame(tick)
     }
     function releaseAll(){
@@ -654,7 +657,7 @@ export function V2RFlightScene({planet,onReturn,startDirection,workspacePath,tok
     setLandscape(plotsRef.current)
     function tick(time:number){
       frame=0
-      if(disposed||contextLost||document.hidden||readingRef.current)return
+      if(disposed||contextLost||document.hidden||readingRef.current||guideOverlayRef.current)return
       const dt=lastTime?clamp((time-lastTime)/1000,0,.05):0
       lastTime=time
       const motion=hasInput()&&!pausedRef.current
@@ -967,7 +970,7 @@ export function V2RFlightScene({planet,onReturn,startDirection,workspacePath,tok
     </aside>
     {activeView==='reader'&&<article ref={readerArea} className="v2rf-reader" data-v2r-flight-reader data-note-id={note?.id} data-reader-plot-context={notePlotContext}
       aria-labelledby="v2rf-reader-title">
-      <div className="v2rf-reader-actions"><button type="button" onClick={closeReading}>返回建筑详情</button>{readerTrail.length>0&&<button type="button" onClick={backReader}>返回上一笔记</button>}</div>
+      <div className="v2rf-reader-actions"><button type="button" onClick={closeReading}>返回建筑详情</button>{readerTrail.length>0&&<button type="button" onClick={backReader}>返回上一笔记</button>}{onOpenReaderGuide&&<button type="button" data-testid="v2r-c6-guide-flight-reader" onClick={onOpenReaderGuide}><C6GuideBadge name={guideName} decorative/>AI 向导</button>}</div>
       <h2 ref={readerHeading} id="v2rf-reader-title" tabIndex={-1}>{note?noteHeading(note.body):activeReference?.name||selected?.name||'原始笔记'}</h2>
       {note&&library&&note.id===activeNoteId&&workspacePath?<>
         <V2RNoteReader key={note.id} note={note} workspaceId={navigation?.workspaceId} hideTitle references={readerReferences} onReference={followReader} attachments={readerAttachments(workspacePath,library)} onAttachment={downloadLocalAttachment}/>

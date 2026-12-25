@@ -10,6 +10,7 @@ import type {NavigationSnapshot} from './V2RNavigationClient'
 import {V2RNoteReader,type ReaderReference} from './V2RNoteReader'
 import {LibraryPrivacyCard,LibraryOwnership,LibraryHistory,LibraryDisclosure,LibraryMatchSnippet} from './V2RLibraryPanels'
 import {readLibraryNote,readerAttachments,downloadLocalAttachment,searchLibrary,matchForReader,type LibraryDetail,type LibrarySearch,type LibraryHit} from './V2RLibraryClient'
+import {C6GuideBadge} from './C6GuideVisual'
 import './v2r-workbench.css'
 
 const Echoes = lazy(() => import('./Echoes').then(module => ({default: module.Echoes})))
@@ -28,6 +29,9 @@ export type V2RWorkbenchProps = {
   onOpenToday?: () => void
   onOpenGraph?: (body: Body) => void
   onOpenGuide?: () => void
+  onOpenReaderGuide?:()=>void
+  guideName?:string
+  onOpenTasks?:()=>void
   onOpenManagement?: () => void
   notesRevision?: number
   dashboardRevision?: number
@@ -230,7 +234,7 @@ export function V2RWorkbench(props: V2RWorkbenchProps) {
 function Workbench(props: V2RWorkbenchProps) {
   const {workspace, bodies, token, onCreate, onEditBody, onOpenUniverse, onExploreDemo,
     onCloseWorkspace, onOpenNotes, onOpenToday, onOpenGraph, onOpenGuide, onOpenManagement,
-    notesRevision,dashboardRevision, initialBodyId, locateRevision, language, headerActions,workspaceId,coldNote,onCloseColdNote,onOpenPlot,onSurfaceChanged,onOpenSuggestions,onOpenApproval,onOpenDomain,onOpenAnalysis} = props
+    notesRevision,dashboardRevision, initialBodyId, locateRevision, language, headerActions,workspaceId,coldNote,onCloseColdNote,onOpenPlot,onSurfaceChanged,onOpenSuggestions,onOpenApproval,onOpenDomain,onOpenAnalysis,onOpenReaderGuide,guideName,onOpenTasks} = props
   const fallback = useText()
   const t = (text: string) => language === 'en' ? english[text] ?? fallback(text) : fallback(text)
   const [destination, setDestination] = useState<Destination>(() => initialBodyId ? {...home, scopeId: initialBodyId,section:'knowledge'} : home)
@@ -540,7 +544,7 @@ function Workbench(props: V2RWorkbenchProps) {
           {mainSections.map(item=><button key={item.id} type="button" role="tab" id={'v2rw-tab-'+item.id} aria-selected={section===item.id} aria-controls="v2rw-main-panel" tabIndex={section===item.id?0:-1} onClick={()=>selectSection(item.id)}>{t(item.label)}</button>)}
         </nav>
         <div className="v2rw-row v2rw-global">
-          {onOpenGuide && <button type="button" className="v2rw-guide-button" onClick={onOpenGuide}>{t('AI 向导')}</button>}
+          {onOpenGuide&&panel?.kind!=='note' && <button type="button" className="v2rw-guide-button" onClick={onOpenGuide}><C6GuideBadge name={guideName} decorative/>{t('AI 向导')}</button>}
           {onOpenManagement && <button type="button" aria-label={t('管理')} onClick={onOpenManagement}>{t('设置')}</button>}
           <details className="v2rw-menu v2rw-global-menu"><summary>{t('更多')}</summary><div className="v2rw-menu-items">
             {headerActions}
@@ -656,6 +660,7 @@ function Workbench(props: V2RWorkbenchProps) {
           <section className="v2rw-card"><h2>{t('核心管理')}</h2><p>{t('从向导讨论知识，或记录一个待整理的想法。')}</p>
             {onOpenSuggestions&&<button type="button" onClick={onOpenSuggestions}>{t('查看建议')}</button>}
             {onOpenGuide&&<button type="button" onClick={onOpenGuide}>{t('提问与整理')}</button>}
+            {onOpenTasks&&<button type="button" data-testid="v2r-c6-open-tasks-core" onClick={onOpenTasks}>统一任务记录</button>}
           </section>
           <section className="v2rw-card v2rw-directory v2rw-core-inbox">{notes?noteList('ai',inboxAI,inboxPage,!!navData):<p>{t(failed?'读取失败':'正在读取…')}</p>}
           {!navData&&<p className="v2rw-caption">{t('挂载状态待确认')}</p>}</section></div>}
@@ -674,6 +679,7 @@ function Workbench(props: V2RWorkbenchProps) {
           <button type="button" onClick={closePanel}>{referenceHistory.length?t('返回上一笔记'):navReturn?'返回导航与路径':cold?t('返回知识工作台'):t('返回笔记列表')}</button>
           {cold&&onOpenToday&&<button type="button" onClick={onOpenToday}>{t('今日安排')}</button>}
           {note && <button type="button" onClick={() => onOpenNotes({noteId:note.id,bodyId:scope?.id})}>{t('编辑笔记')}</button>}
+          {onOpenReaderGuide&&<button type="button" data-testid="v2r-c6-guide-reading" onClick={onOpenReaderGuide}><C6GuideBadge name={guideName} decorative/>AI 向导</button>}
         </div>
         <p>{t('阅读笔记')}</p>
         <h2 tabIndex={-1} ref={panelHeading} id="v2rw-reader-title">{note?.title || listedNote?.title || t('无标题笔记')}</h2>

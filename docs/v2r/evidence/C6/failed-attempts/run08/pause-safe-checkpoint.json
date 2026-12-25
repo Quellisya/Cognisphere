@@ -1,0 +1,47 @@
+{
+  "readyIds": [
+    "32cf3c35-ce27-5ebf-bca7-6feaed0a09d8"
+  ],
+  "checkpoint": {
+    "branchIds": [
+      "branch-1",
+      "branch-2"
+    ],
+    "completedBranchIds": [
+      "branch-1"
+    ],
+    "remainingBranchIds": [
+      "branch-2"
+    ],
+    "requiresFreshScope": true
+  },
+  "candidateStructure": [
+    {
+      "basisStatus": "source-located",
+      "binding": null,
+      "branchId": "branch-1",
+      "dependsOn": [],
+      "id": "32cf3c35-ce27-5ebf-bca7-6feaed0a09d8",
+      "kind": "knowledge",
+      "level": "concept",
+      "matchIds": [],
+      "requiresReapproval": true,
+      "status": "candidate"
+    }
+  ],
+  "provenance": [
+    {
+      "evidence": [
+        {
+          "length": 47,
+          "noteId": "efdabbe5-8c8d-46e7-9306-8652ce3d0b3b",
+          "offset": 18,
+          "sourceVersion": "053a80f9a43723f64d82dc5d481666d73ad389fa38cd95da94c672f921231573"
+        }
+      ],
+      "itemId": "32cf3c35-ce27-5ebf-bca7-6feaed0a09d8",
+      "kind": "knowledge"
+    }
+  ],
+  "lateItems": []
+}

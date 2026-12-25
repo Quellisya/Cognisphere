@@ -228,6 +228,10 @@ class GuideChat(BaseModel):
     materialGrant:str|None=Field(default=None,max_length=128)
     proposalMode:bool=Field(default=False,strict=True)
     domainMode:Literal["planet","domain"]|None=None
+    conversationId:str|None=Field(default=None,max_length=160)
+    conversationVersion:int|None=Field(default=None,ge=1,strict=True)
+    draftEditId:str|None=Field(default=None,min_length=1,max_length=160)
+    memoryGrant:str|None=Field(default=None,max_length=128)
 
 
 
@@ -406,7 +410,7 @@ class RedactedRoute(APIRoute):
         return redacted
 
 
-def router(home,active_workspace,database,authorize,usage,materials,changes=None,domains=None):
+def router(home,active_workspace,database,authorize,usage,materials,changes=None,domains=None,journal=None):
     api=APIRouter(prefix="/api/v2/guide",route_class=RedactedRoute)
 
     def scoped(path):
@@ -528,6 +532,12 @@ def router(home,active_workspace,database,authorize,usage,materials,changes=None
             profile=load_profile(home,identity)
             check_call(profile,data.allowPaid)
             provider=(profile["address"],profile["key"])
+        if data.memoryGrant and (journal is None or data.scopeId or data.skillId or data.materialGrant or data.memories):
+            raise HTTPException(403,"长期记忆授权不得与其他任务或自动记忆混用")
+        if data.memories and journal is not None:
+            raise HTTPException(403,"本工作区记忆必须显式预览及确认，不能注入普通记忆列表")
+        if data.conversationId and (journal is None or data.memories):
+            raise HTTPException(403,"记录会话不自动携带历史记忆；请显式确认所选记忆")
         if data.grant:
             raise HTTPException(403,"资料外发须经当前任务的预览及显式确认，旧授权不可重用")
         if data.scopeId and data.memories:
@@ -536,7 +546,16 @@ def router(home,active_workspace,database,authorize,usage,materials,changes=None
             raise HTTPException(403,"建域须明确选择受权父任务与 Skill")
         if data.proposalMode and (changes is None or not data.scopeId or not data.skillId):
             raise HTTPException(403,"关系提案须由明确选择的 Skill 和授权父任务发起")
-        msg=message(profile,prompt=data.prompt,language=data.language,style=data.style,memories=data.memories)
+        if profile["key"] and profile["key"] in data.prompt:raise HTTPException(422,"消息中不能包含服务密钥")
+        config,record_revision,submitted_edit=journal.chat_context(root,data.conversationId,data.conversationVersion,data.draftEditId,data.prompt) if journal else (dict(name="向导",style=""),None,None)
+        msg=message(profile,prompt=data.prompt,language=data.language,style=data.style,memories=data.memories,personaName=config['name'] if config['name']!='向导' else '',personaStyle=config['style'])
+        def deliver(result):
+            if journal and data.conversationId:
+                current_config()
+                turn,draft_state=journal.record_chat(root,data.conversationId,record_revision,data.prompt,result,submitted_edit)
+                if turn:result["conversationTurnId"]=turn
+                if draft_state:result["draftState"]=draft_state
+            return result
         def current_config():
             actual,now=scoped(data.path)
             with LOCK:
@@ -574,10 +593,16 @@ def router(home,active_workspace,database,authorize,usage,materials,changes=None
         def late(admission):
             return latest_gate(lambda ctx:guide_scopes.verify_late(data.scopeId,admission,identity,profile,ctx))
         if skill is None:
-            admission=admit(data.materialGrant,lambda evidence:ai.wire_chars(ai.complete_payload(msg,evidence)))
-            result=await await_call(request,lambda:ai.complete(msg,admission["evidence"],provider=provider))
-            late(admission)
-            return {**result,"replyOrigin":origin_receipt(identity,profile,data.prompt,result["reply"])}
+            if data.memoryGrant:
+                recalled,binding=latest_gate(lambda _:journal.admit_memory(root,data.memoryGrant,data.prompt,data.conversationId,profile,lambda:usage(home,msg)))
+                explicit=msg.model_copy(update={"memories":recalled})
+                result=await await_call(request,lambda:ai.complete(explicit,provider=provider))
+                latest_gate(lambda _:journal.verify_memory_late(root,binding))
+            else:
+                admission=admit(data.materialGrant,lambda evidence:ai.wire_chars(ai.complete_payload(msg,evidence)))
+                result=await await_call(request,lambda:ai.complete(msg,admission["evidence"],provider=provider))
+                late(admission)
+            return deliver({**result,"replyOrigin":origin_receipt(identity,profile,data.prompt,result["reply"])})
         if data.domainMode:
             import c3_changes,c4_domain
             authorized_revision=None
@@ -609,8 +634,8 @@ def router(home,active_workspace,database,authorize,usage,materials,changes=None
             result=await await_call(request,lambda:ai.skill_followup(msg,first,receipt,**kwargs))
             late(second_admission)
             preview=latest_gate(lambda ctx,db:native_gate(ctx,db,lambda _rev,_live,conn:domains.register_native(root,conn,plan)),True)
-            return dict(reply=result["reply"],skill=dict(id=skill["id"],version=skill["version"]),toolReceipt=receipt,
-                        followup=True,domainProposal=preview,replyOrigin=origin_receipt(identity,profile,data.prompt,result["reply"],skill))
+            return deliver(dict(reply=result["reply"],skill=dict(id=skill["id"],version=skill["version"]),toolReceipt=receipt,
+                        followup=True,domainProposal=preview,replyOrigin=origin_receipt(identity,profile,data.prompt,result["reply"],skill)))
         if data.proposalMode:
             import c3_changes
             selected_revision=None
@@ -642,8 +667,8 @@ def router(home,active_workspace,database,authorize,usage,materials,changes=None
             late(second_admission)
             preview=latest_gate(lambda ctx,db:check_native(ctx,db,lambda _rev,_live,database_conn:
                 changes.register_native(root,database_conn,plan)),True)
-            return dict(reply=result["reply"],skill=dict(id=skill["id"],version=skill["version"]),toolReceipt=receipt,
-                        followup=True,proposal=preview,replyOrigin=origin_receipt(identity,profile,data.prompt,result["reply"],skill))
+            return deliver(dict(reply=result["reply"],skill=dict(id=skill["id"],version=skill["version"]),toolReceipt=receipt,
+                        followup=True,proposal=preview,replyOrigin=origin_receipt(identity,profile,data.prompt,result["reply"],skill)))
         tool=guide_skills.tool_definition()
         kwargs=dict(provider=provider,skill=skill,tool=tool)
         first_admission=admit(None,lambda _:ai.wire_chars(ai.skill_first_payload(msg,skill,tool)))
@@ -655,8 +680,8 @@ def router(home,active_workspace,database,authorize,usage,materials,changes=None
         second_admission=admit(None,lambda _:ai.wire_chars(ai.skill_followup_payload(msg,first,receipt,skill)))
         result=await await_call(request,lambda:ai.skill_followup(msg,first,receipt,**kwargs))
         late(second_admission)
-        return dict(reply=result["reply"],skill=dict(id=skill["id"],version=skill["version"]),toolReceipt=receipt,followup=True,
-                    replyOrigin=origin_receipt(identity,profile,data.prompt,result["reply"],skill))
+        return deliver(dict(reply=result["reply"],skill=dict(id=skill["id"],version=skill["version"]),toolReceipt=receipt,followup=True,
+                    replyOrigin=origin_receipt(identity,profile,data.prompt,result["reply"],skill)))
 
     @api.post("/ai-note",dependencies=[Depends(authorize)])
     def ai_note(data:AINote,idempotency_key:UUID=Header()):
@@ -708,6 +733,7 @@ def router(home,active_workspace,database,authorize,usage,materials,changes=None
     def state(path:str):
         with notes.lock:
             root=active_workspace(path)
+            if journal and journal.draft_mode(root):journal.activate_drafts(root)
             with database(root).begin() as db:
                 return read_state(db)
 
@@ -715,6 +741,9 @@ def router(home,active_workspace,database,authorize,usage,materials,changes=None
     def draft(data:Draft):
         with notes.lock:
             root=active_workspace(data.path)
+            if journal and journal.draft_mode(root):
+                journal.activate_drafts(root)
+                raise HTTPException(403,"C6 已隔离各会话草稿；旧共享草稿不再可写")
             with database(root).begin() as db:
                 return update_state(db,data,"draft")
 

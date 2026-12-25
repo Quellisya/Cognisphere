@@ -27,7 +27,7 @@ G0 由创造者于 2026-12-24 22:44:50（UTC+8）明确批准通过，见 [签�
 |C3|通过|分级批准、冲突恢复与安全撤销|统一真实手动/native提案审批、依赖差异选择、跨域严格及任务撤权、冲突重审/原子幂等/真实进程中断零半写、安全撤销及JR93独立证据与待证；S09-P 同一真实图列表、同坐标标签避让、键盘/移动端。142前端测试、回环API、Chrome R09及独审通过。[报告](evidence/C3/report.md) · [独审](evidence/C3/review.md) · [实际地图](evidence/C3/actual-grouped-coincident-labels-before-and-selected.png)。G2真实在线模型/#124未验。|
 |C4|通过|对话共建并选择性导入星系|普通建星与显式建域、增量复用/歧义隔离/选择依赖、资料与历史分类、AI独立笔记同ID、C2 v2匿名元数据导入；六族持久环境配方和原创多视概念图册，A2/A10深空及A7原资产实际接入。149前端测试、真实Chrome R03、两阶段中断恢复与独审通过。[报告](evidence/C4/report.md) · [独审](evidence/C4/review.md) · [六族概念图册](evidence/C4/planet-atlas/README.md) · [实际类型](evidence/C4/actual-six-planet-family-picker-desktop.png)。D完整3D生态、C5/G2/#124未验。|
 |C5|通过|从碎片补齐多层与类比候选|真实原生分支并行、候选多层/类比、稳定证据指针、同名歧义与依赖、局部超时/预算/取消撤权/真实复习目标建议，C4人工确认才收录；S09-P原创三维认知天文仪、三族星系、四层航道、实际跨域往返与远近LOD。165前端测试、R08真实视觉+R09同冻结互补业务回归、独审通过。[报告](evidence/C5/report.md) · [独审](evidence/C5/review.md) · [真实宇宙](evidence/C5/actual-C5-four-independent-orbit-overlays.png)。真实外部模型、C6/G2/D1及#124未验。|
-|C6|未开始|跨会话回忆和分层清理|等待 C2|
+|C6|通过|跨会话回忆和分层清理|真实跨会话、拒存、手动与周期分层清理、独立长期记忆、一次性明确外发；真实单会话草稿CAS及排除/并发ABA逻辑物理零残留；C3/C4/C5同ID任务、暂停重启且不重放、候选安全结构/新scope、源清理失效；S09-P原A7三态同身份、按需3D/统一阅读抽屉。181前端测试、真实Chrome R12及独审通过。[报告](evidence/C6/report.md) · [独审](evidence/C6/review.md) · [实际向导](evidence/C6/actual-C6-reader-requested-light-guide-same-draft.png)。G2真实授权模型及创造者验收仍未通过。|
 |G2|未开始|独立核验多轮协作与权限|等待 C5 C6|
 |D1|未开始|在地表找到刚刚对话创建的知识|等待 G2|
 |D2|未开始|让向导巡检整张星图并持续维护|等待 D1|

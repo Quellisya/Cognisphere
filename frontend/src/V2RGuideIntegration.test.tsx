@@ -33,6 +33,8 @@ test('workspace guide recovers draft, no model call before explicit paid send, t
  let state:GuideState={revision:0,prompt:'恢复的草稿',suggestions:[]};const calls:{url:string,body?:any}[]=[]
  vi.stubGlobal('fetch',vi.fn(async(input:string,init?:RequestInit)=>{const body=init?.body&&JSON.parse(String(init.body));calls.push({url:input,body});
    if(input.includes('/guide/settings?'))return Response.json(online)
+   if(input.endsWith('/journal/drafts/activate'))return Response.json({active:true,legacyAvailable:true})
+   if(input.includes('/journal/drafts/legacy?'))return Response.json({prompt:state.prompt,revision:state.revision,available:true})
    if(input.includes('/guide/state?'))return Response.json(state)
    if(input.endsWith('/guide/draft')){state={...state,revision:Number(state.revision)+1,prompt:body.prompt};return Response.json(state)}
    if(input.endsWith('/guide/chat'))return Response.json({reply:'实际模型回复',replyOrigin:{replyId:'reply-1',receipt:'signed-origin'}})
@@ -44,7 +46,7 @@ test('workspace guide recovers draft, no model call before explicit paid send, t
    return Response.json({})
  }))
  render(<Chat token="token" path={path} scopedGuide locate={()=>{}} bodies={[]}/>)
- const field=await screen.findByRole('textbox',{name:'消息'});await vi.waitFor(()=>expect((field as HTMLTextAreaElement).value).toBe('恢复的草稿'))
+ const field=await screen.findByRole('textbox',{name:'消息'});fireEvent.click(await screen.findByRole('button',{name:'恢复独立旧版正常草稿'}));await vi.waitFor(()=>expect((field as HTMLTextAreaElement).value).toBe('恢复的草稿'))
  await screen.findByText('在线 API · test-model');expect(calls.some(c=>c.url.endsWith('/guide/chat'))).toBe(false)
  const send=screen.getByRole('button',{name:'发送'}) as HTMLButtonElement;expect(send.disabled).toBe(true)
  fireEvent.click(screen.getByLabelText('授权本次在线调用（可能产生费用）'));fireEvent.click(send)

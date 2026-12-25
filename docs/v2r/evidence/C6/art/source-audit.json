@@ -1,0 +1,35 @@
+{
+  "status": "actual source component, original A7 unchanged, no actual GPU claim",
+  "identity": "guide.workspace",
+  "sourceHash": {
+    "frontend/src/C6GuideVisual.tsx": "20a3882918d00cd89062d9ee2afad31d924c28b3c86c2d7e35d45e819fd80895",
+    "frontend/src/C6GuideModel.tsx": "b1db154acf97de21d6feb9a0557742e19773f262d99f2ddf622696202b425597",
+    "frontend/src/c6-guide-visual.css": "302108e84cf979d61b8ef398344805002405830d0461d88f31a104c96398bcd0",
+    "frontend/src/C6GuideVisual.test.tsx": "21ae21de1ec8789748b727377be79d3641da210236f943ee7f470221c3629658"
+  },
+  "originalA7Assets": {
+    "docs/v2r/evidence/A7/guide/guide-solid.glb": {
+      "sha256": "4fd15c50eb2a289fbc3b644600fe2dfe882ca66de6073c657c22043084c5d043",
+      "bytes": 210988,
+      "preserved": true
+    },
+    "docs/v2r/evidence/A7/guide/guide-hologram.glb": {
+      "sha256": "26b4e291907b73519eb134f38f3b48db80a279b3cea318543379830d4624b2f6",
+      "bytes": 115876,
+      "preserved": true
+    },
+    "docs/v2r/evidence/A7/guide/guide-icon.glb": {
+      "sha256": "eada7a24de7b9acd51dbd95a5f76f2ec01d736d9f384289e493cec421cee2a33",
+      "bytes": 58896,
+      "preserved": true
+    }
+  },
+  "originalA7Editable": {
+    "path": "docs/v2r/evidence/A7/guide/guide-editable.blend",
+    "sha256": "cefcf0997443fe99b4b9bf9abbbf6382b5af58904222b19cd254238fddbfa24a",
+    "preserved": true
+  },
+  "testCmd": "cd frontend; npx vitest run src/C6GuideVisual.test.tsx --environment jsdom",
+  "targetedTestsPassed": 3,
+  "targetedTestsFailed": 0
+}

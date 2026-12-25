@@ -127,6 +127,7 @@ class Service:
     def pause_save(self,root):
         c3.write_json(self.checkpoint(root),{k:{**v,"preview":None,"grantRevision":None} for k,v in self.local(root).items() if v["status"]=="paused"})
     def saved(self,root,db,proposal):
+        if getattr(self,"journal_cleaned",None) and self.journal_cleaned(root,proposal):error("source-cleared","原始会话已清理，不恢复未提交候选",409)
         p=self.local(root).get(proposal)
         if p:return p
         if db.dialect.has_table(db,"c4_blueprints"):
@@ -156,6 +157,7 @@ class Service:
         value,_=self.build(root,db,p)
         if value["baseRevision"]!=p["preview"]["baseRevision"]:error("baseline-conflict","领域状态已变，请重新讨论",409)
         p["preview"]=value;self.local(root)[p["proposalId"]]=p
+        if getattr(self,"journal_hook",None):self.journal_hook(root,p)
         return value
     def revise(self,root,db,req,kind):
         data=req.model_dump(exclude_unset=True,exclude={"path","proposalId","expectedVersion","selected"})
@@ -179,6 +181,7 @@ class Service:
         if not old and len(self.local(root))>=100: error("candidate-limit","请先取消旧候选",409)
         self.local(root)[p["proposalId"]]=p
         if old and old["status"]=="paused":self.pause_save(root)
+        if getattr(self,"journal_hook",None):self.journal_hook(root,p)
         return result
     def build(self,root,db,p):
         if p.get("c5Guard"):
@@ -600,6 +603,7 @@ class Service:
                                 stored={**p,"preview":None,"grantRevision":None}
                                 db.execute(text("UPDATE c4_blueprints SET state=:s WHERE instance=:i AND id=:id"),
                                            dict(i=self.ident(root),id=proposal,s=c3.canonical(stored)))
+                if getattr(self,"journal_hook",None):self.journal_hook(root,p)
                 return dict(proposalId=proposal,version=p["version"],status=phase)
         @api.post("/{proposal}/pause",dependencies=[Depends(authorize)])
         def pause(proposal:str,data:c3.RequestVersion):return status(proposal,data,"paused")
@@ -616,6 +620,7 @@ class Service:
                     live=self.c3.state(root,db)[-1]
                 result=[]
                 for p in reversed(list(plans.values())):
+                    if getattr(self,"journal_cleaned",None) and self.journal_cleaned(root,p["proposalId"]):continue
                     summary={k:p[k] for k in ("proposalId","version","status","origin","scopeId","expiresAt","selected")}
                     summary.update(mode=p["draft"].get("mode",p["kind"]),title=p["draft"].get("title") or p["draft"].get("planetName") or "选择性导入",
                                    draft={k:v for k,v in p["draft"].items() if k!="body"},remainingCandidates=p.get("remainingCandidates",[]))

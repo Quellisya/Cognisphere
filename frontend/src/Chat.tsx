@@ -11,9 +11,12 @@ import { useEffect, useRef, useState } from 'react'
 import './chat.css'
 import { OnlineSettings, ScopedGuideSettings } from './OnlineSettings'
 import {guideSettings,addSuggestion,type GuideSettings} from './GuideClient'
-import {useGuideDraft} from './V2RGuideDraft'
+import {useC6Draft,type C6DraftState} from './C6GuideDraft'
 import {V2RSkillEditor} from './V2RSkillEditor'
 import {GuideAccess,type GuideScope,type GuideMaterialGrant} from './V2RGuideAccess'
+import {C6GuideVisual,type C6GuideForm} from './C6GuideVisual'
+import {useC6ChatJournal} from './C6ChatJournal'
+import type {C6Settings,C6Turn} from './C6MemoryClient'
 type ReplyOrigin={replyId:string;receipt:string}
 type GuideMessage={question:string;answer:string;rawReply?:string;origin?:ReplyOrigin;proposalId?:string;domainProposalId?:string;domainMode?:'planet'|'domain'}
 
@@ -21,13 +24,13 @@ export function Chat(props:Parameters<typeof Conversation>[0]) {
   return <Conversation key={props.path} {...props}/>
 }
 
-function Conversation({settingsRequest=0,token,path,commit,bodies=[],locate,onLocateKnowledge,scopedGuide=false,workspaceIdentity,onOpenSuggestions,onNotesChanged,onOpenProposal,onOpenDomain,onOpenAnalysis}: {settingsRequest?:number,locate:(body:Body)=>void,bodies?:Body[],token:string,path?:string,commit?:(added:Body[])=>Promise<void>,onLocateKnowledge?:(plot:import('./V2RSurfaceClient').KnowledgePlot)=>void,scopedGuide?:boolean,workspaceIdentity?:string,onOpenSuggestions?:()=>void,onNotesChanged?:()=>void,onOpenProposal?:(id:string)=>void,onOpenDomain?:(target:{proposalId?:string;initialMode?:'planet'|'domain';initialTitle?:string})=>void,onOpenAnalysis?:(target:{scopeId:string;skillId:string;skillVersion:number;initialPrompt:string;initialMode?:'chapters'|'analogy'|'planning'})=>void}) {
+function Conversation({settingsRequest=0,token,path,commit,bodies=[],locate,onLocateKnowledge,scopedGuide=false,workspaceIdentity,onOpenSuggestions,onNotesChanged,onOpenProposal,onOpenDomain,onOpenAnalysis,persona,guideForm='icon',onGuideFormChange,guideContext='workbench',guideVisible=true,allowGuide3D=false,conversationRequest,journalRevision,onOpenJournal}: {settingsRequest?:number,locate:(body:Body)=>void,bodies?:Body[],token:string,path?:string,commit?:(added:Body[])=>Promise<void>,onLocateKnowledge?:(plot:import('./V2RSurfaceClient').KnowledgePlot)=>void,scopedGuide?:boolean,workspaceIdentity?:string,onOpenSuggestions?:()=>void,onNotesChanged?:()=>void,onOpenProposal?:(id:string)=>void,onOpenDomain?:(target:{proposalId?:string;initialMode?:'planet'|'domain';initialTitle?:string})=>void,onOpenAnalysis?:(target:{scopeId:string;skillId:string;skillVersion:number;initialPrompt:string;initialMode?:'chapters'|'analogy'|'planning'})=>void,persona?:C6Settings,guideForm?:C6GuideForm,onGuideFormChange?:(form:C6GuideForm)=>void,guideContext?:'workbench'|'star-map'|'reading',guideVisible?:boolean,allowGuide3D?:boolean,conversationRequest?:{id:string;serial:number},journalRevision?:number,onOpenJournal?:(tab:'tasks'|'memory'|'settings',scopeId?:string)=>void}) {
   const t=useText()
   const scoped=!!(scopedGuide&&path)
   const scope=path?'?path='+encodeURIComponent(path):''
   const recordKey = 'galaxy-discussions:' + (scoped?workspaceIdentity??path:path)
   const [records, save] = useState<Pick<Plan,'name'|'discussion'>[]>(() =>
-    JSON.parse(localStorage.getItem(recordKey) || '[]'))
+    scoped?[]:JSON.parse(localStorage.getItem(recordKey) || '[]'))
   const [goal, interview] = useState<Goal>()
   const [tree, setTree] = useState<Structure>()
   const [generation, advance] = useState(0)
@@ -40,9 +43,9 @@ function Conversation({settingsRequest=0,token,path,commit,bodies=[],locate,onLo
   const [endpoint, address] = useState(() => !scoped&&localStorage.getItem('ai-address') || 'http://127.0.0.1:11434/v1')
   const [model, select] = useState(() => !scoped&&localStorage.getItem('ai-model') || '')
   const [legacyPrompt,legacyDraft]=useState('')
-  const durable=useGuideDraft(path,token,scoped)
+  const durable=useC6Draft(path,token,scoped)
   const prompt=scoped?durable.prompt:legacyPrompt
-  const draft=scoped?durable.draft:legacyDraft
+  const draft=scoped?durable.edit:legacyDraft
   const [profile,setProfile]=useState<GuideSettings>()
   const [profileError,setProfileError]=useState(''),[profileRetry,retryProfile]=useState(0)
   const [paid,setPaid]=useState(false)
@@ -54,6 +57,15 @@ function Conversation({settingsRequest=0,token,path,commit,bodies=[],locate,onLo
   const noteKeys=useRef(new Map<number,string>())
   const composer=useRef<HTMLTextAreaElement>(null)
   const [history, setHistory] = useState<GuideMessage[]>([])
+  // The C6 identity is persisted by the workspace journal, not by a browser
+  // preference. Historical display alone does not authorize a model call.
+  const journal=useC6ChatJournal({path,token,enabled:scoped,workspaceIdentity,prompt,blocked:!!(accessScope||activeSkill||materialGrant)||profile?.configured!==true||mode==='skip',serviceStamp:JSON.stringify([profile?.revision,mode,model,endpoint,profile?.address]),revision:journalRevision,request:conversationRequest,
+    onHistory:(turns:C6Turn[])=>{
+      setHistory(turns.map(turn=>{
+        const origin=turn.replyOrigin as ReplyOrigin|undefined,kind=String(turn.proposalKind??turn.kind??''),proposalId=typeof turn.proposalId==='string'?turn.proposalId:undefined
+        return {question:turn.prompt,answer:turn.reply,...(origin&&typeof origin.replyId==='string'&&typeof origin.receipt==='string'?{origin,rawReply:turn.reply}:{}),...(kind==='domain'||kind==='planet'||kind==='propose_domain'?{domainProposalId:proposalId,domainMode:kind==='planet'?'planet' as const:undefined}:kind==='approval'||kind==='relation'||kind==='propose_changes'?{proposalId}:{})}
+      }));setSavedNotes([]);setSavedSuggestions([]);previewNote(undefined);setCandidateTopic('');noteKeys.current.clear()
+    },onConversationChanged:conversation=>{durable.select(conversation);request.current?.abort('conversation-changed');show('');setMaterialGrant(undefined);setActiveSkill(undefined);setAccessScope(undefined);setPaid(false)}})
   const [settings, configure] = useState(false)
   useEffect(()=>{
     if (settingsRequest) {
@@ -115,17 +127,29 @@ function Conversation({settingsRequest=0,token,path,commit,bodies=[],locate,onLo
     clarify(undefined)
     if(!scoped){preview(undefined);setTree(undefined);remember([])}
   },[service,model])
+  const asksRecall=scoped&&/上次.{0,16}(?:定了什么|目标|讨论|决定|说过|做了什么)|还有什么没做|回忆上次|你(?:还)?记得|我(?:以前|之前)的?学习目标/i.test(prompt)
   async function send(test: boolean, galaxy=false, structure=false, longTerm=false, analogy=false, proposalMode=false,domainMode?:'planet'|'domain') {
 
+    if(scoped&&journal.busy)return show('请等待会话或记忆操作结束后再发送。')
+    if(scoped&&journal.conversationId&&!Number.isInteger(journal.conversationVersion))return show('当前会话记录版本尚未核对，请重开会话；草稿保留。')
+    const sentDraft=durable.capture();let responseDraft:C6DraftState|undefined
+    const sameContext=()=>!scoped||durable.capture().context===sentDraft.context
+    const clearSent=()=>{if(scoped)durable.complete(sentDraft,responseDraft);else legacyDraft('')}
     const ordinary = !test && !galaxy && !structure && !longTerm && !analogy
     const explicitSkill=scoped&&activeSkill&&prompt.includes(activeSkill.selector)?activeSkill:undefined
     const intent = ordinary && path && !explicitSkill && !proposalMode && !domainMode ? guideIntent(prompt) : 'chat'
     function answer(text:string,provenance?:{rawReply:string;origin:ReplyOrigin}) {
+      if(!sameContext())return
       setHistory(previous=>[...previous,{question:prompt,answer:text,...provenance}])
       show('')
-      draft('')
+      clearSent()
       allow(false)
     }
+    if(ordinary&&asksRecall&&!proposalMode&&!domainMode&&!activeSkill){
+      if(accessScope||materialGrant)return show('当前资料任务已有独立范围；请先退出任务，再向本地记忆询问跨会话历史。')
+      wait(true);try{answer(await journal.recallPrompt(prompt))}catch(e){show(e instanceof Error?e.message:'本地回忆读取失败。')}finally{journal.resetGrant();wait(false)};return
+    }
+    if(scoped&&journal.grant&&(proposalMode||domainMode||test||!ordinary||intent!=='chat'||accessScope||activeSkill||materialGrant))return show('记忆授权仅限当前普通消息，不能与工具任务、派生提示或其他资料授权合并。')
     if(proposalMode&&(!canPropose||!explicitSkill||personal.context.memories.length||materialGrant))return show('请在已授权的父任务中明确选择关系 Skill；不能把其他记忆或资料合并发送。')
     if(domainMode&&(!canProposeDomain||!explicitSkill||personal.context.memories.length||materialGrant||domainMode==='domain'&&!domainSkill))return show('请明确选择有对应能力且已授权的父任务 Skill；其他记忆和资料不能合并发送。')
     if (ordinary && intent!=='chat') clarify(undefined)
@@ -179,23 +203,26 @@ function Conversation({settingsRequest=0,token,path,commit,bodies=[],locate,onLo
             '从用户消息提取长期目标，仅返回 JSON。types 为考试、实践、知识、能力、探索的多选数组，scope 范围，deadline 期限 YYYY-MM-DD，budget 时间预算，outcome 可验证成果。未知字段省略，禁止推测。消息：' + prompt : structure ?
             '为知识补齐从最上层到输入概念的归属路径及直属下游，名称唯一，合计最多16项。仅输出 JSON，示例 {"path":["人工智能","机器学习","深度学习","注意力机制"],"children":["Query","Key","Value"]}。输入：'+input : galaxy ?
             '与用户规划一个星系。discussion 讨论定义、相关性、范围、发展路径和连接。分支按重要性排序，1至8个，每个名称不超过80字。只输出 JSON {"name":"名称","discussion":"讨论","branches":["重点分支"]}。用户需求：' + input :
-            explicitSkill||materialGrant?prompt:mode==='local' && topic && /它|这个|那个|刚才|上面|继续说/.test(prompt)
+            explicitSkill||materialGrant||journal.grant||scoped?prompt:mode==='local' && topic && /它|这个|那个|刚才|上面|继续说/.test(prompt)
               ? JSON.stringify({previousQuestion:topic,message:prompt}) : prompt
       const grant=!scoped&&!test&&allowed&&item?{purpose:outgoing,grant:{id,version:item.version,region:item.region,service,model:resolved,purpose:outgoing}}:{}
       const selectedSkill=explicitSkill
+      if(scoped&&journal.grant&&outgoing!==prompt)return show('实际发送内容与本次记忆授权不同；请重新授权。')
       if(scoped&&materialGrant&&materialGrant.purpose!==outgoing)return show('实际发送内容与本次授权预览不同，请撤销资料授权后重试。')
+      if(scoped&&!test&&!await durable.prepare(sentDraft))return show('输入或会话已变化，保留当前草稿，请重新发送。')
+      if(controller.signal.aborted)return
       const response = await fetch(scoped?'/api/v2/guide/chat':'/api/chat'+scope, {
         method:'POST',signal:controller.signal,headers:{'Content-Type':'application/json','X-Session':token},
         body:JSON.stringify(scoped?{path,prompt:outgoing,...personal.context,...(accessScope?{scopeId:accessScope.id}:{}),...(materialGrant?{materialGrant:materialGrant.grantToken}:{}),...(mode==='online'&&paid?{allowPaid:true}:{}),
-          ...(selectedSkill?{skillId:selectedSkill.id,skillVersion:selectedSkill.version}:{}),...(proposalMode?{proposalMode:true}:{}),...(domainMode?{domainMode}:{})}:
+          ...(journal.conversationId?{conversationId:journal.conversationId,...(Number.isInteger(journal.conversationVersion)?{conversationVersion:journal.conversationVersion}:{})}:{}),...(journal.recording==='allow'&&sentDraft.editId?{draftEditId:sentDraft.editId}:{}),...(journal.grant?{memoryGrant:journal.grant}:{}),...(selectedSkill?{skillId:selectedSkill.id,skillVersion:selectedSkill.version}:{}),...(proposalMode?{proposalMode:true}:{}),...(domainMode?{domainMode}:{})}:
           {mode,endpoint,model:resolved,prompt:outgoing,...(!test&&personal.context),...grant})
       })
       if (controller.signal.aborted) return
       if (response.status === 429) {const data=scoped?await response.json().catch(()=>null):null;return show(typeof data?.detail==='string'?data.detail:"预算不足或费用未知，已停止调用")}
       if ([408,504].includes(response.status)) return show(t('连接超时，请重试'))
       if(!response.ok){if(scoped){const data=await response.json().catch(()=>null);return show(typeof data?.detail==='string'?data.detail:typeof data?.detail?.message==='string'?data.detail.message:'请求失败，请检查配置后重试。')}throw Error()}
-      const {reply,toolReceipt,followup,skill:returnedSkill,replyOrigin,proposal,domainProposal}=await response.json()
-      if (controller.signal.aborted) return
+      const {reply,toolReceipt,followup,skill:returnedSkill,replyOrigin,proposal,domainProposal,draftState}=await response.json();responseDraft=draftState
+      if (controller.signal.aborted||!sameContext()) return
       if (typeof reply!=='string' || !reply.trim()) return show('回复格式无效，请重试')
       const provenance=scoped&&typeof replyOrigin?.replyId==='string'&&typeof replyOrigin?.receipt==='string'?{rawReply:reply,origin:{replyId:replyOrigin.replyId,receipt:replyOrigin.receipt}}:undefined
       if(!scoped){localStorage.setItem('ai-mode',mode);localStorage.setItem('ai-model',model);if(mode==='local')localStorage.setItem('ai-address',endpoint)}
@@ -208,7 +235,7 @@ function Conversation({settingsRequest=0,token,path,commit,bodies=[],locate,onLo
         }
         setHistory(previous=>[...previous,{question:prompt,answer:reply,...provenance,domainProposalId:domainProposal.proposalId,domainMode}])
         show(domainMode==='planet'?'已生成建星候选；普通建星仅落地目标星球及必要上层。':'已生成建域候选，尚未收录任何知识；可逐项审阅。')
-        setActiveSkill(undefined);draft('');return
+        setActiveSkill(undefined);clearSent();return
       }
       if(scoped&&selectedSkill&&proposalMode){
         if(toolReceipt?.tool!=='propose_changes'||typeof toolReceipt.callId!=='string'||!toolReceipt.callId||toolReceipt.status!=='preview-only'||toolReceipt.confirmationRequired!==true||toolReceipt.writesPerformed!==0||
@@ -219,7 +246,7 @@ function Conversation({settingsRequest=0,token,path,commit,bodies=[],locate,onLo
         }
         setHistory(previous=>[...previous,{question:prompt,answer:reply,...provenance,proposalId:proposal.proposalId}])
         show('已完成候选预览，未写入关系。请审阅分项差异。')
-        setActiveSkill(undefined);draft('');return
+        setActiveSkill(undefined);clearSent();return
       }
       if(scoped&&selectedSkill){
         if(!toolReceipt||toolReceipt.status!=='preview-only'||toolReceipt.tool!=='inspect_scope'||typeof toolReceipt.callId!=='string'||toolReceipt.confirmationRequired!==true||!followup||returnedSkill?.id!==selectedSkill.id||returnedSkill?.version!==selectedSkill.version)return show('未取得完整原生工具调用回执，草稿保留。')
@@ -234,7 +261,7 @@ function Conversation({settingsRequest=0,token,path,commit,bodies=[],locate,onLo
         try { interview(extractGoal(reply)) }
         catch { return show('目标格式无效，请重试') }
         show('')
-        draft('')
+        clearSent()
         return
       }
       if (structure) {
@@ -266,15 +293,15 @@ function Conversation({settingsRequest=0,token,path,commit,bodies=[],locate,onLo
       if (mode==='local' && outgoing===prompt) setTopic(prompt)
       setHistory(previous=>[...previous,{question:prompt,answer:reply,...provenance}])
       show('')
-      draft('')
+      clearSent()
     } catch (error) {
-      show(controller.signal.aborted || (error instanceof DOMException && error.name==='TimeoutError')
+      if(sameContext())show(controller.signal.aborted || (error instanceof DOMException && error.name==='TimeoutError')
         ? t('连接超时，请重试') : t('连接失败，请检查服务和模型后重试'))
     } finally {
       window.clearTimeout(timer)
-      if (controller.signal.aborted) show(controller.signal.reason==='cancel'?'已取消发送':t('连接超时，请重试'))
+      if (controller.signal.aborted&&sameContext()&&controller.signal.reason!=='conversation-changed') show(controller.signal.reason==='cancel'?'已取消发送':t('连接超时，请重试'))
       request.current = null
-      if(scoped){setMaterialGrant(undefined);refreshAccess(r=>r+1)}
+      if(scoped&&sameContext()){setMaterialGrant(undefined);journal.resetGrant();refreshAccess(r=>r+1)}
       personal.reset()
       allow(false)
       setPaid(false)
@@ -291,7 +318,7 @@ function Conversation({settingsRequest=0,token,path,commit,bodies=[],locate,onLo
   const domainSkill=planetSkill&&!!activeSkill?.capabilities.includes('create_knowledge')
   const canProposeDomain=!!(planetSkill&&configured&&profile?.nativeTools==='supported'&&accessScope&&!accessScope.parentId&&accessScope.changeActions?.includes('domain')&&prompt.trim()&&durable.loaded&&(mode!=='online'||paid))
   const canPropose=!!(relationSkill&&configured&&profile?.nativeTools==='supported'&&accessScope&&!accessScope.parentId&&accessScope.changeActions?.includes('relation')&&prompt.trim()&&durable.loaded&&(mode!=='online'||paid))
-  const localAction = path && !(scoped&&activeSkill&&prompt.includes(activeSkill.selector))&&['lookup','inspect','review','clarify'].includes(guideIntent(prompt))
+  const localAction = path && !(scoped&&activeSkill&&prompt.includes(activeSkill.selector))&&(asksRecall||['lookup','inspect','review','clarify'].includes(guideIntent(prompt)))
   useEffect(()=>{if(activeSkill&&!prompt.includes(activeSkill.selector))setActiveSkill(undefined)},[prompt,activeSkill])
   const invokeSkill=(text:string,skill?:{id:string,version:number,capabilities:string[]})=>{
     const field=composer.current,start=field?.selectionStart??prompt.length,end=field?.selectionEnd??start
@@ -317,7 +344,9 @@ function Conversation({settingsRequest=0,token,path,commit,bodies=[],locate,onLo
   return <fieldset className="chat" disabled={busy}>
     {busy && request.current && <legend><button onClick={()=>request.current?.abort('cancel')}>取消发送</button></legend>}
     {scoped?<>
-      <div className="cg-guide-identity"><span className="cg-guide-mark" aria-hidden="true">✧</span><div><strong>认知向导</strong><small>{mode==='skip'?'仅离线 · 不调用模型':mode==='local'?'本地兼容服务':'在线 API'}{model?' · '+model:''}</small></div><button aria-expanded={settings} onClick={()=>configure(!settings)}>配置 AI</button></div>
+      <div className="cg-guide-identity" data-guide-context={guideContext}><div>{guideVisible&&<C6GuideVisual form={guideForm==='solid'&&!allowGuide3D?'icon':guideForm} name={persona?.name} allow3D={allowGuide3D} onFormChange={onGuideFormChange}/>}<small>{mode==='skip'?'仅离线 · 不调用模型':mode==='local'?'本地兼容服务':'在线 API'}{model?' · '+model:''}</small></div><button aria-expanded={settings} onClick={()=>configure(!settings)}>配置 AI</button></div>
+      {onOpenJournal&&<nav className="cg-service-actions" aria-label="向导统一管理"><button data-testid="v2r-c6-open-tasks" type="button" onClick={()=>onOpenJournal('tasks',accessScope?.id)}>统一任务记录</button><button data-testid="v2r-c6-open-memory" type="button" onClick={()=>onOpenJournal('memory',accessScope?.id)}>记忆与历史</button><button data-testid="v2r-c6-open-persona" type="button" onClick={()=>onOpenJournal('settings')}>向导设置</button></nav>}
+      {journal.panel}
       {profileError&&<p role="alert">{profileError}<button onClick={()=>retryProfile(n=>n+1)}>重试读取配置</button></p>}
       {!profile&&!profileError&&<p role="status">正在读取本工作区服务配置…</p>}
       {settings&&path&&<ScopedGuideSettings path={path} token={token} saved={profile} onSaved={value=>{applyProfile(value);personal.reset();show('')}}/>}
@@ -351,15 +380,15 @@ function Conversation({settingsRequest=0,token,path,commit,bodies=[],locate,onLo
       </div>
       {!settings && !configured && <p>{t(mode==='online'?'请先配置服务。Docker 重启后请重新配置在线密钥。':'请填写模型名称')}</p>}
     </>}
-    {scoped&&<small>输入草稿在当前工作区恢复；完整聊天历史仍仅限当前向导会话。</small>}
+    {scoped&&<small>临时与排除会话的草稿只存在本次内存；明确允许记录的会话独立恢复实际草稿及成功历史，历史不会自动发送。</small>}
     <div role="log" aria-label={t('消息历史')} ref={log}>
       {!history.length && <p>{t('想从哪个概念开始？可以告诉我你的学习目标，或直接提问。')}</p>}
       {history.map(({question,answer,origin,proposalId,domainProposalId,domainMode},index)=><article key={index}>
         <p className="guide-question">{question}</p>
-        <small>{t('AI 向导')}</small>
+        <small>{scoped?persona?.name??'认知向导':t('AI 向导')}</small>
         <p>{answer}</p>
-        {scoped&&domainProposalId&&onOpenDomain&&<div className="cg-reply-actions"><small>{domainMode==='planet'?'建星候选':'建域候选'} · 尚未提交</small><button type="button" data-testid="v2r-guide-open-domain" data-proposal-id={domainProposalId} onClick={()=>onOpenDomain({proposalId:domainProposalId,initialMode:domainMode})}>查看建星与建域提案</button></div>}
-        {scoped&&proposalId&&onOpenProposal&&<div className="cg-reply-actions"><small>候选关系 · 尚未提交</small><button type="button" data-testid="v2r-guide-open-proposal" data-proposal-id={proposalId} onClick={()=>onOpenProposal(proposalId)}>查看变更提案</button></div>}
+        {scoped&&domainProposalId&&onOpenDomain&&<div className="cg-reply-actions"><small>{domainMode==='planet'?'建星候选':domainMode==='domain'?'建域候选':'历史建星或建域提案'} · 查看当前实际状态</small><button type="button" data-testid="v2r-guide-open-domain" data-proposal-id={domainProposalId} onClick={()=>onOpenDomain({proposalId:domainProposalId,initialMode:domainMode})}>查看建星与建域提案</button></div>}
+        {scoped&&proposalId&&onOpenProposal&&<div className="cg-reply-actions"><small>关系提案 · 查看当前实际状态</small><button type="button" data-testid="v2r-guide-open-proposal" data-proposal-id={proposalId} onClick={()=>onOpenProposal(proposalId)}>查看变更提案</button></div>}
         {scoped&&<div className="cg-reply-actions">{origin&&<><small>实际模型回复 · 来源可追溯</small><button disabled={savedNotes.includes(index)} onClick={()=>{setCandidateTopic('');previewNote(index)}}>{savedNotes.includes(index)?'AI 笔记已保存':'保存为 AI 笔记（待整理）'}</button></>}<button disabled={savedSuggestions.includes(index)} onClick={()=>void saveSuggestion(index)}>{savedSuggestions.includes(index)?'建议已记录':'保存为建议'}</button></div>}
         {scoped&&origin&&notePreview===index&&<div className="cg-confirm"><p>将实际回复原文另存为独立 AI 笔记，保留来源，不建立正式知识或修改个人原文。</p><label>候选主题（可选）<input value={candidateTopic} maxLength={80} onChange={e=>setCandidateTopic(e.target.value)}/></label><small>填写仅作为待整理候选，不会自动归类或创建天体。</small><button onClick={()=>void saveAINote(index)}>确认保存 AI 笔记</button><button onClick={()=>previewNote(undefined)}>取消</button></div>}
       </article>)}
@@ -379,7 +408,7 @@ function Conversation({settingsRequest=0,token,path,commit,bodies=[],locate,onLo
         finally { wait(false) }
       }}/>}
       {plan && <button onClick={()=>preview(undefined)}>取消预览</button>}
-      {plan && <button onClick={() => {
+      {!scoped&&plan && <button onClick={() => {
         const next = [{name:plan.name, discussion:plan.discussion}, ...records]
         localStorage.setItem(recordKey, JSON.stringify(next))
         save(next)
@@ -415,8 +444,8 @@ function Conversation({settingsRequest=0,token,path,commit,bodies=[],locate,onLo
       </>}
       <details>
         <summary>{t('上下文')} · {item ? item.source || item.id : t('当前消息与偏好')}</summary>
-        <small>{t('本地指代追问会附上前一问题，修订会附上当前方案与要求。勾选的记忆与授权资料随本次消息发送。')}</small>
-        {personal.panel}
+        <small>{scoped?'仅发送当前消息和明确授权的原始片段。历史会话不会自动外发。':t('本地指代追问会附上前一问题，修订会附上当前方案与要求。勾选的记忆与授权资料随本次消息发送。')}</small>
+        {!scoped&&personal.panel}
       {!scoped&&!!items.length && <label>{t('附加资料')}<select value={id} onChange={e => {pick(e.target.value); allow(false)}}>
         <option value="">{t('不附加')}</option>
         {items.map(i => <option key={i.id} value={i.id}>{i.region} · {i.source || i.id}</option>)}
@@ -429,11 +458,11 @@ function Conversation({settingsRequest=0,token,path,commit,bodies=[],locate,onLo
       </details>
       <details>
         <summary>{t('更多工具')}</summary>
-      {path && !plan && !tree && !candidate && <button disabled={(scoped&&mode==='online'&&!paid)||(scoped&&!!activeSkill)||!model.trim() || !prompt.trim() || prompt.trim().length > 80 || (!!item && !allowed)}
+      {!scoped&&path && !plan && !tree && !candidate && <button disabled={(scoped&&mode==='online'&&!paid)||(scoped&&!!activeSkill)||!model.trim() || !prompt.trim() || prompt.trim().length > 80 || (!!item && !allowed)}
         onClick={() => send(false,false,false,false,true)}>{t('发现类比')}</button>}
-      {path && (!scoped||mode==='local'&&!accessScope)&&<Maintenance {...{path,token,mode,endpoint,model:scoped?model:personal.resolve("维护")}}/>}
+      {!scoped&&path && <Maintenance {...{path,token,mode,endpoint,model:scoped?model:personal.resolve("维护")}}/>}
       {scoped&&mode==='online'&&<p>后台维护暂不使用旧版全局在线配置；本次请使用明确授权的对话/只读候选。</p>}
-      {scoped&&mode==='local'&&accessScope&&<p>当前资料任务须遵守独立预算，旧后台维护不继承其权限；取消任务后可使用独立维护入口。</p>}
+      {scoped&&<p>跨章节、类比与后台分析统一从实际候选分析任务中显式发起，读取权限、预算和审批独立。</p>}
       {path && !plan && !tree && !goal && <button disabled={(scoped&&mode==='online'&&!paid)||(scoped&&!!activeSkill)||!model.trim() || !prompt.trim() || (!!item && !allowed)}
         onClick={() => send(false,false,false,true)}>{t('讨论长期目标')}</button>}
       {path && !plan && !tree && !goal && <button disabled={(scoped&&mode==='online'&&!paid)||(scoped&&!!activeSkill)||!model.trim() || !prompt.trim() || (!!item && !allowed)}
@@ -479,12 +508,12 @@ function Conversation({settingsRequest=0,token,path,commit,bodies=[],locate,onLo
     {scoped&&path&&<details className="cg-skill-panel"><summary>Skill 工作流</summary><V2RSkillEditor path={path} token={token} onInvoke={invokeSkill}/></details>}
     {scoped&&activeSkill&&<p data-testid="v2r-loaded-skill">已选择 Skill · {activeSkill.selector} · 版本 {activeSkill.version} {profile?.nativeTools!=='supported'?'（需要通过原生工具调用测试）':''}<button onClick={()=>setActiveSkill(undefined)}>取消 Skill</button></p>}
     {scoped&&activeSkill&&<small>{relationSkill?'普通发送仍仅检查范围。生成关系提案需要先在「资料、权限与预算」中授权当前父任务，再使用独立按钮；不会自动提交。':'当前 Skill 只读预览；Skill 本身不授予资料权限，不创建或修改任何知识。'}</small>}
-    {scoped&&<div className="cg-draft-status"><small role="status">{durable.status}</small>{/失败|冲突|另一处/.test(durable.status)&&<button onClick={durable.retry}>重试保存草稿</button>}</div>}
+    {scoped&&<div className="cg-draft-status"><small role="status">{durable.status}</small>{/失败|冲突|另一处|保护尚未就绪/.test(durable.status)&&<button onClick={durable.retry}>重试保存草稿</button>}{durable.hasLegacy&&<button type="button" disabled={!!prompt||journal.busy} onClick={()=>void durable.restoreLegacy()}>恢复独立旧版正常草稿</button>}</div>}
     {scoped&&mode==='online'&&<label className="cg-inline-check"><input type="checkbox" checked={paid} onChange={e=>setPaid(e.target.checked)}/>授权本次在线调用（可能产生费用）</label>}
     <div className="guide-compose">
       <textarea ref={composer} maxLength={32000} aria-label={t('消息')} placeholder={t('我想学人工智能，从注意力机制开始')} rows={3}
-        value={prompt} onChange={e => draft(e.target.value)} onBlur={()=>{if(scoped)void durable.flush()}} />
-      <button disabled={!prompt.trim()||scoped&&!durable.loaded||(!localAction&&(!configured||!!item&&!allowed||scoped&&mode==='online'&&!paid||scoped&&!!activeSkill&&profile?.nativeTools!=='supported'))} onClick={() => send(false)}>{t('发送')}</button>
+        value={prompt} disabled={scoped&&(journal.busy||!durable.loaded)} onChange={e => draft(e.target.value)} onBlur={()=>{if(scoped)void durable.flush()}} />
+      <button disabled={!prompt.trim()||scoped&&(!durable.loaded||journal.busy)||(!localAction&&(!configured||!!item&&!allowed||scoped&&mode==='online'&&!paid||scoped&&!!activeSkill&&profile?.nativeTools!=='supported'))} onClick={() => send(false)}>{t('发送')}</button>
     </div>
     {analysisSkill&&<div className="cg-service-actions"><button type="button" data-testid="v2r-guide-open-analysis" disabled={!canOpenAnalysis||!!materialGrant||personal.context.memories.length>0}
        onClick={()=>{if(accessScope&&activeSkill&&canOpenAnalysis)onOpenAnalysis?.({scopeId:accessScope.id,skillId:activeSkill.id,skillVersion:activeSkill.version,initialPrompt:prompt,initialMode:'chapters'})}}>打开候选分析与协作</button><small>先审阅具体分支、证据片段、模型和预算，不直接发送或提交。</small></div>}

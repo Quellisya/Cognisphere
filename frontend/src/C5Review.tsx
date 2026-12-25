@@ -4,7 +4,7 @@ import type {C3NoteLocation} from './C3ApprovalFlow'
 import {c5All,c5Selectable,c5Toggle,c5Requires,type C5Item,type C5Task,type C5Usage,type C5Recommendation} from './C5Client'
 const kindLabel={knowledge:'知识候选',relation:'关系候选',analogy:'跨域类比',plan:'学习规划',recommendation:'拓展建议'} as const
 const levelLabel={galaxy:'星系',planet:'星球',chapter:'章节',concept:'知识概念',operation:'知识细节', 'cross-domain':'跨域联系'} as const
-const states:Record<string,string>={running:'正在分析',queued:'排队中',ready:'候选已就绪',partial:'部分完成 / 有缺章',failed:'失败',timeout:'超时',cancelled:'已取消',invalidated:'权威范围失效',candidate:'待确认候选',ambiguous:'同名待辨认',blocked:'依赖或权限冲突',ignored:'已忽略',accepted:'已确认',applied:'已正式收录',review:'待复核'}
+const states:Record<string,string>={running:'正在分析',paused:'已暂停 · 待明确重新授权',queued:'排队中',ready:'候选已就绪',partial:'部分完成 / 有缺章',failed:'失败',timeout:'超时',cancelled:'已取消',invalidated:'权威范围失效',candidate:'待确认候选',ambiguous:'同名待辨认',blocked:'依赖或权限冲突',ignored:'已忽略',accepted:'已确认',applied:'已正式收录',review:'待复核'}
 export const c5State=(state:string)=>states[state]??'状态待核对（'+state+'）'
 export function C5UsageLine({usage}:{usage?:C5Usage}){return usage?<small>调用 {usage.calls??'未知'} · 输入 {usage.inputChars??'未知'} 字符 · 输出 {usage.outputTokens??'未知'} Token · 费用 {usage.feeUnknown?'未知':typeof usage.estimatedFeeCents==='number'?'预估 '+(usage.estimatedFeeCents/100).toFixed(2):typeof usage.fee==='number'?usage.fee.toFixed(4):'未报告'}</small>:<small>尚无实际用量。</small>}
 export function C5RecommendationPanel({value}:{value:C5Recommendation}){return <section className="c5-glass" data-c5-recommendation><header><h3>本地学习状态建议</h3><span className="c5-badge">{value.direction==='expand'?'建议拓展':value.direction==='consolidate'?'建议巩固':'先澄清目标'}</span></header><p>{value.reason}</p><dl className="c5-metrics">{([["待复习项",value.reviewDue],["待复习分钟",value.reviewMinutes],["已核验知识",value.verifiedUnits],["前置缺口",value.prerequisiteGaps],["活跃目标",value.activeGoals],["反复出现来源",value.repeatedSources],["当天预算分钟",value.dailyBudgetMinutes],["已安排分钟",value.scheduledMinutes],["剩余可用分钟",value.remainingMinutes]] as const).filter(([,v])=>v!==undefined).map(([label,v])=><div key={label}><dt>{label}</dt><dd>{v===null?'尚未设置':v}</dd></div>)}</dl>{value.restDay&&<small>今日为休息日。</small>}<small>只影响推荐，不禁止主动创建；未将本地学习指标发给模型，不修改学习记录。</small></section>}
@@ -66,6 +66,7 @@ export function C5Review({task,bodies,initialCandidateId,busy,onResolve,onIgnore
  </section>}
  </section>
 }
+
 
 
 

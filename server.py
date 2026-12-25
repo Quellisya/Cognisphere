@@ -130,6 +130,8 @@ def chat(data: Message, path: str | None = None):
     root=active_workspace(path) if path is not None else active_workspace() if current.exists() else None
     evidence=""
     provider=None
+    if root is not None and data.memories and "journal" in globals() and journal.exists(root):
+        raise HTTPException(403,"本工作区使用明确授权的记忆目录；旧记忆列表不能外发")
     restoration=guide_api.restored_profile(home,root) if root is not None else None
     if restoration:
         if path is None:
@@ -974,7 +976,44 @@ import c5_analysis
 analyses=c5_analysis.Service(domains,usage)
 domains.c5_guard=analyses.check_handoff
 app.include_router(analyses.routes(authorize))
-app.include_router(guide_api.router(home,active_workspace,database,authorize,usage,materials,changes,domains))
+import c6_journal
+journal=c6_journal.Service(home,active_workspace,database,changes,domains,analyses)
+changes.journal_hook=lambda root,p:journal.note_plan(root,"approval",p)
+domains.journal_hook=lambda root,p:journal.note_plan(root,"domain",p)
+changes.journal_cleaned=lambda root,uid:journal.cleaned(root,"approval",uid)
+domains.journal_cleaned=lambda root,uid:journal.cleaned(root,"domain",uid)
+def journal_read_auth(x_session: str | None=Header(None), origin: str | None=Header(None)):
+    if not x_session or not secrets.compare_digest(x_session,token) or origin is not None and origin!=f"http://127.0.0.1:{port}":
+        raise HTTPException(403,"当前会话无权读取私人历史")
+app.include_router(journal.routes(authorize,journal_read_auth))
+
+# A configured local retention rule is honored automatically on active
+# workspace startup, on every journal/guide access, and during open sessions.
+import asyncio
+_journal_periodic=None
+def sweep_journal():
+    if not current.exists():return
+    with notes.lock,library_api.LOCK,guide_api.LOCK,guide_scopes.LOCK,c3_changes.LOCK,c5_analysis.LOCK,c6_journal.LOCK:
+        try:root=active_workspace()
+        except HTTPException:return
+        if journal.exists(root):
+            if journal.draft_mode(root) or journal.has_conversations(root):journal.activate_drafts(root)
+            journal.cleanup_due(root)
+@app.on_event("startup")
+async def start_journal_sweep():
+    global _journal_periodic
+    await asyncio.to_thread(sweep_journal)
+    async def loop():
+        while True:
+            await asyncio.sleep(60)
+            try:await asyncio.to_thread(sweep_journal)
+            except (HTTPException,OSError):pass
+    _journal_periodic=asyncio.create_task(loop())
+@app.on_event("shutdown")
+async def stop_journal_sweep():
+    if _journal_periodic:_journal_periodic.cancel()
+
+app.include_router(guide_api.router(home,active_workspace,database,authorize,usage,materials,changes,domains,journal))
 app.include_router(library_api.router(home,active_workspace,database,authorize))
 app.include_router(public_sharing.c2_router(home,active_workspace,database,authorize))
 

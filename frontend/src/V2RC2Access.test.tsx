@@ -18,6 +18,8 @@ test('explicit material task binds one exact source grant; refusal sends nothing
  const requests:{url:string,body:any}[]=[];let draft={revision:0,prompt:'解释这个概念',suggestions:[]},remaining=2
  vi.stubGlobal('fetch',vi.fn(async(url:string,init?:RequestInit)=>{let body=init?.body&&JSON.parse(String(init.body));requests.push({url,body});const pathname=new URL(url,'http://localhost').pathname
    if(pathname.endsWith('/guide/settings'))return Response.json(profile)
+   if(pathname.endsWith('/journal/drafts/activate'))return Response.json({active:true,legacyAvailable:true})
+   if(pathname.endsWith('/journal/drafts/legacy'))return Response.json({prompt:draft.prompt,revision:draft.revision,available:true})
    if(pathname.endsWith('/guide/state'))return Response.json(draft)
    if(pathname.endsWith('/guide/draft')){draft={...draft,revision:draft.revision+1,prompt:body.prompt};return Response.json(draft)}
    if(pathname.endsWith('/library/policies'))return Response.json(policies)
@@ -35,7 +37,7 @@ test('explicit material task binds one exact source grant; refusal sends nothing
    if(pathname.includes('/goals')||pathname.includes('/analogies'))return Response.json([])
    return Response.json({})
  }))
- render(<Chat path={path} token={token} scopedGuide bodies={bodies} locate={()=>{}}/>);await screen.findByText('本地兼容服务 · stub');await vi.waitFor(()=>expect((screen.getByLabelText('消息') as HTMLTextAreaElement).value).toBe('解释这个概念'))
+ render(<Chat path={path} token={token} scopedGuide bodies={bodies} locate={()=>{}}/>);await screen.findByText('本地兼容服务 · stub');fireEvent.click(await screen.findByRole('button',{name:'恢复独立旧版正常草稿'}));await vi.waitFor(()=>expect((screen.getByLabelText('消息') as HTMLTextAreaElement).value).toBe('解释这个概念'))
  fireEvent.click(screen.getByText('资料、权限与预算',{exact:true}));await screen.findByLabelText('任务名称');fireEvent.click(screen.getByText('星系资料权限',{exact:true}));await screen.findByLabelText('权限范围');change('权限范围','gal-b');change('本地检索权限','deny');change('模型资料权限','deny');click('保存资料权限');await screen.findByText(/权限已更新/);expect(requests.find(r=>r.url.endsWith('/library/policies')&&r.body)?.body).toEqual({path,galaxyId:'gal-b',read:'deny',send:'deny',expectedRevision:1})
  change('任务名称','章节 A');fireEvent.click(screen.getByLabelText('测试星系 A',{exact:true}));change('调用预算（次）','2');change('输入预算（字符）','2000');click('建立资料任务')
  await screen.findByTestId('v2r-guide-current-scope');await screen.findByRole('option',{name:/原始测试资料/});click('发现当前任务工具');await screen.findByTestId('v2r-guide-scope-tools');change('搜索来源','测试资料');click('在当前任务中检索');const scopedSearch=await screen.findByTestId('v2r-guide-scope-search');expect(scopedSearch.querySelector('mark')?.textContent).toBe('深层命中');expect(scopedSearch.querySelector('pre')?.getAttribute('data-match-offset')).toBe('10003');click('读取最小片段');await screen.findByText('只在本地读取的最小原文');expect(requests.some(r=>r.url.endsWith('/guide/chat')||r.url.endsWith('/grant-confirm'))).toBe(false);change('搜索来源','')

@@ -1,0 +1,19 @@
+{
+  "taskId": "02e9d34e-49cd-4470-a2e5-95d59d6056a5",
+  "candidateStructure": [
+    {
+      "basisStatus": "source-located",
+      "binding": null,
+      "branchId": "branch-1",
+      "dependsOn": [],
+      "id": "32cf3c35-ce27-5ebf-bca7-6feaed0a09d8",
+      "kind": "knowledge",
+      "level": "concept",
+      "matchIds": [],
+      "requiresReapproval": true,
+      "status": "candidate",
+      "availability": "requires-reanalysis"
+    }
+  ],
+  "requiresReapproval": true
+}

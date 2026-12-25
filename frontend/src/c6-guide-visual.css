@@ -1,0 +1,29 @@
+.c6-guide-visual{display:grid;grid-template-columns:minmax(0,8.5rem) minmax(0,1fr);align-items:center;gap:.55rem .75rem;box-sizing:border-box;min-width:0;color:var(--cg-ink,#eef6fd);padding:.6rem .75rem;border:1px solid var(--cg-line,#657e97);border-radius:14px;background:linear-gradient(155deg,#29435aee,#1b2d43f5 58%,#142337fa);box-shadow:inset 0 1px #ffffff20}
+.c6-guide-art{display:flex;align-items:center;justify-content:center;min-width:0;max-width:100%;position:relative;padding:.15rem .2rem}
+.c6-guide-glyph{width:100%;height:auto;max-height:7rem;display:block}
+.c6-guide-meta{display:flex;flex-direction:column;align-items:flex-start;gap:.18rem;min-width:0;overflow-wrap:anywhere}
+.c6-guide-meta strong{font-size:1rem;color:var(--cg-ink,#eef6fd)}
+.c6-guide-meta small,.c6-guide-meta span{font-size:.8rem;color:#bed2e1;line-height:1.45}
+.c6-guide-holo .c6-guide-art{background:radial-gradient(ellipse,#2e596966 0%,#10273800 68%);border-radius:12px}
+.c6-guide-form-switch{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:.4rem;align-items:center}
+.c6-guide-visual .c6-guide-form-switch button{flex:1 1 5.5rem;min-height:40px;white-space:normal;overflow-wrap:anywhere;margin:0;padding:.35rem .55rem;border-radius:9px;border:1px solid #7893a7;background:#172a41;color:#e7f4fb;font:inherit;font-size:.83rem}
+.c6-guide-visual .c6-guide-form-switch button[aria-pressed=true]{border:2px solid #ebca8a;background:#263c4a;color:#fff0bc;font-weight:700}
+.c6-guide-visual .c6-guide-form-switch button:disabled{opacity:.55;cursor:not-allowed}
+.c6-guide-visual :is(button,canvas):focus-visible{outline:2px solid #ffdb94;outline-offset:2px}
+.c6-guide-visual[data-c6-guide-3d=requested]{grid-template-columns:minmax(0,1fr)}
+.c6-guide-model{width:100%;min-width:0;display:grid;gap:.4rem}
+.c6-guide-model-viewport{width:100%;aspect-ratio:2/1;max-height:190px;min-height:105px;border-radius:10px;background:radial-gradient(ellipse at 50% 55%,#284354 0%,#14253a 64%);border:1px solid #587186;overflow:hidden;position:relative}
+.c6-guide-model-viewport canvas{width:100%;height:100%;display:block;touch-action:none}
+.c6-guide-model-status,.c6-guide-model-controls{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.35rem;min-width:0;color:#bed2e1;font-size:.78rem;text-align:center}
+.c6-guide-model-controls button{font:inherit;font-size:.8rem;min-height:40px;padding:.25rem .55rem;white-space:normal}
+.c6-guide-model-fallback{display:grid;justify-items:center;gap:.3rem;color:#c0d4e5;text-align:center;font-size:.82rem;min-width:0}
+.c6-guide-model-fallback svg{max-width:8rem}
+.c6-guide-compact{display:flex;gap:.4rem;padding:0;background:none;border:0;box-shadow:none;align-items:center}
+.c6-guide-compact .c6-guide-art{width:2.9rem;min-width:2.4rem;flex:none;padding:0}
+.c6-guide-compact .c6-guide-art .c6-guide-glyph{max-height:2rem}
+.c6-guide-compact .c6-guide-form-switch{flex:1}
+[data-cg-low-transparency=true] .c6-guide-visual{background:#192f45;box-shadow:none}
+[data-cg-low-transparency=true] .c6-guide-compact{background:none}
+@media(max-width:480px){.c6-guide-visual:not(.c6-guide-compact){grid-template-columns:minmax(0,6rem) minmax(0,1fr);padding:.5rem;gap:.4rem .5rem}.c6-guide-visual[data-c6-guide-3d=requested]{grid-template-columns:minmax(0,1fr)}.c6-guide-visual .c6-guide-form-switch button{min-height:44px;font-size:.8rem}.c6-guide-model-viewport{max-height:160px}}
+.c6-guide-compact[data-c6-guide-3d=requested]{display:grid;grid-template-columns:minmax(0,1fr);width:100%}
+.c6-guide-compact[data-c6-guide-3d=requested] .c6-guide-art{width:100%;min-width:0;padding:0}

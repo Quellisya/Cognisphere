@@ -12,11 +12,11 @@ type Props={
   planet:SceneBody,startDirection:[number,number,number],onReturn:()=>void,
   workspacePath?:string,token?:string,initialPlotId?:string,restoreNavigation?:FlightNavigationFrame,
   initialNavigationKind?:NavigationRequest['kind'],initialRelationsVisible?:boolean,candidateTasks?:readonly C5Task[],initialCandidateVisible?:boolean,onRefreshCandidates?:()=>void,hasNavigationBack?:boolean,onBackNavigation?:()=>void,
-  onNavigate?:(request:NavigationRequest,frame:FlightNavigationFrame)=>void
+  onNavigate?:(request:NavigationRequest,frame:FlightNavigationFrame)=>void,onOpenReaderGuide?:()=>void,guideName?:string,guideOverlayActive?:boolean
 }
 /** A flight uses only the current real workspace/planet. Demo and comparison
  * views receive neither credential nor workspace path and cannot access plots. */
-export function WorkspaceFlight({planet,startDirection,onReturn,workspacePath,token,initialPlotId,restoreNavigation,initialNavigationKind,initialRelationsVisible,candidateTasks,initialCandidateVisible,onRefreshCandidates,hasNavigationBack,onBackNavigation,onNavigate}:Props){
+export function WorkspaceFlight({planet,startDirection,onReturn,workspacePath,token,initialPlotId,restoreNavigation,initialNavigationKind,initialRelationsVisible,candidateTasks,initialCandidateVisible,onRefreshCandidates,hasNavigationBack,onBackNavigation,onNavigate,onOpenReaderGuide,guideName,guideOverlayActive}:Props){
   const [surface,setSurface]=useState<SurfaceView>()
   const [error,fail]=useState('')
   const [navigation,setNavigation]=useState<NavigationSnapshot>()
@@ -70,7 +70,7 @@ export function WorkspaceFlight({planet,startDirection,onReturn,workspacePath,to
         onAdjustPlot={enabled&&surface?adjust:undefined} navigation={navigation} candidateEdges={candidateEdges} initialCandidateVisible={initialCandidateVisible} onRefreshCandidates={onRefreshCandidates}
         restoreNavigation={restoreNavigation} initialNavigationKind={initialNavigationKind} initialRelationsVisible={initialRelationsVisible}
         hasNavigationBack={hasNavigationBack} onBackNavigation={onBackNavigation}
-        onNavigate={enabled&&navigation?onNavigate:undefined}/>
+        onNavigate={enabled&&navigation?onNavigate:undefined} onOpenReaderGuide={enabled?onOpenReaderGuide:undefined} guideName={guideName} guideOverlayActive={guideOverlayActive}/>
     </Suspense>
     {enabled&&workspacePath&&token&&moving&&<MovePlotDialog workspacePath={workspacePath} token={token} plot={moving}
       onSaved={view=>{setSurface(view);closeMove()}} onClose={closeMove}/>}

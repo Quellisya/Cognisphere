@@ -1,0 +1,74 @@
+{
+  "readyIds": [
+    "c0fc5414-339a-5c4c-bcc8-ca685281d65b",
+    "8eabfba9-94fd-58ac-a8a5-65b6523de0a2"
+  ],
+  "checkpoint": {
+    "branchIds": [
+      "branch-1",
+      "branch-2"
+    ],
+    "completedBranchIds": [
+      "branch-1"
+    ],
+    "remainingBranchIds": [
+      "branch-2"
+    ],
+    "requiresFreshScope": true
+  },
+  "candidateStructure": [
+    {
+      "basisStatus": "source-located",
+      "binding": null,
+      "branchId": "branch-1",
+      "dependsOn": [],
+      "id": "c0fc5414-339a-5c4c-bcc8-ca685281d65b",
+      "kind": "knowledge",
+      "level": "concept",
+      "matchIds": [],
+      "requiresReapproval": true,
+      "status": "candidate"
+    },
+    {
+      "basisStatus": "source-located",
+      "binding": "e45a75e1-4e88-492e-aa31-723c370f2a63",
+      "branchId": "branch-1",
+      "dependsOn": [],
+      "id": "8eabfba9-94fd-58ac-a8a5-65b6523de0a2",
+      "kind": "knowledge",
+      "level": "concept",
+      "matchIds": [
+        "e45a75e1-4e88-492e-aa31-723c370f2a63"
+      ],
+      "requiresReapproval": true,
+      "status": "candidate"
+    }
+  ],
+  "provenance": [
+    {
+      "evidence": [
+        {
+          "length": 47,
+          "noteId": "e45a75e1-4e88-492e-aa31-723c370f2a63",
+          "offset": 18,
+          "sourceVersion": "4d687251a30c6ec7635a5f7d0139ee04de3829735ae7d8545f7d50487726d20f"
+        }
+      ],
+      "itemId": "c0fc5414-339a-5c4c-bcc8-ca685281d65b",
+      "kind": "knowledge"
+    },
+    {
+      "evidence": [
+        {
+          "length": 47,
+          "noteId": "e45a75e1-4e88-492e-aa31-723c370f2a63",
+          "offset": 18,
+          "sourceVersion": "4d687251a30c6ec7635a5f7d0139ee04de3829735ae7d8545f7d50487726d20f"
+        }
+      ],
+      "itemId": "8eabfba9-94fd-58ac-a8a5-65b6523de0a2",
+      "kind": "knowledge"
+    }
+  ],
+  "lateItems": []
+}

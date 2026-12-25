@@ -41,6 +41,57 @@
 .cg-reply-actions button{font-size:.85rem}
 .cg-suggestions ul{list-style:none;padding:0}.cg-suggestions li{padding:.7rem;border:1px solid var(--cg-line);border-radius:10px;margin:.6rem 0}
 @media(max-width:600px){.v2r-panel{padding-inline:10px;--cg-glass-filter:none;background:var(--cg-surface)}.cg-service-modes button{flex:1 1 45%;min-inline-size:0}.cg-service-settings,.cg-offline-guide{padding:.7rem}}
-.v2r-panel:is([data-panel-kind=approval],[data-panel-kind=domain],[data-panel-kind=analysis],[data-panel-kind=evidence]){background:linear-gradient(155deg,#1c334c,#13243b 48%,#101d30);backdrop-filter:none;-webkit-backdrop-filter:none;overflow-wrap:anywhere}
-.v2r-panel:is([data-panel-kind=approval],[data-panel-kind=domain],[data-panel-kind=analysis],[data-panel-kind=evidence])>header{background:#182a40}
-[data-cg-low-transparency=true] .v2r-panel:is([data-panel-kind=approval],[data-panel-kind=domain],[data-panel-kind=analysis],[data-panel-kind=evidence]){background:#192a40}
+.v2r-panel:is([data-panel-kind=approval],[data-panel-kind=domain],[data-panel-kind=analysis],[data-panel-kind=evidence],[data-panel-kind=guide],[data-panel-kind=memory]){background:linear-gradient(155deg,#1c334c,#13243b 48%,#101d30);backdrop-filter:none;-webkit-backdrop-filter:none;overflow-wrap:anywhere}
+.v2r-panel:is([data-panel-kind=approval],[data-panel-kind=domain],[data-panel-kind=analysis],[data-panel-kind=evidence],[data-panel-kind=guide],[data-panel-kind=memory])>header{background:#182a40}
+[data-cg-low-transparency=true] .v2r-panel:is([data-panel-kind=approval],[data-panel-kind=domain],[data-panel-kind=analysis],[data-panel-kind=evidence],[data-panel-kind=guide],[data-panel-kind=memory]){background:#192a40}
+
+/* Persistent Guide/Journal is a reading surface, not a transparent flyout:
+   retain the blue-grey material highlight, never reveal text from the live scene.
+   The normal desktop composer is an opaque dock with real end-of-scroll room.
+   Mobile and explicit confirmation flows use in-flow composition so a control
+   can never sit underneath the message editor. */
+.v2r-panel[data-panel-kind=guide]{
+  --cg-guide-compose-max:min(148px,24dvh);
+  --cg-guide-compose-room:calc(var(--cg-guide-compose-max) + 42px);
+  scroll-padding-block-start:80px;
+  scroll-padding-block-end:var(--cg-guide-compose-room);
+  padding-block-end:calc(28px + var(--cg-guide-compose-room));
+}
+.v2r-panel[data-panel-kind=guide] .chat .guide-compose{
+  z-index:1;
+  background:#17283c;
+  background-image:linear-gradient(180deg,#21364d,#182a40);
+  backdrop-filter:none;
+  -webkit-backdrop-filter:none;
+  box-shadow:0 -8px 20px #07111f36,inset 0 1px #ffffff18;
+  border-top:1px solid var(--cg-line);
+  padding:.65rem .3rem;
+}
+.v2r-panel[data-panel-kind=guide] .chat .guide-compose textarea{
+  min-block-size:76px;
+  max-block-size:var(--cg-guide-compose-max);
+  overflow:auto;
+}
+/* Authorization/confirmation is more important than a permanently visible
+   send button. In-flow composer cannot cover the consent or refusal controls. */
+.v2r-panel[data-panel-kind=guide]:has(.chat .cg-confirm){
+  --cg-guide-compose-room:20px;
+}
+.v2r-panel[data-panel-kind=guide]:has(.chat .cg-confirm) .chat .guide-compose{
+  position:static;
+  box-shadow:inset 0 1px #ffffff18;
+}
+@media(max-width:600px){
+  .v2r-panel[data-panel-kind=guide]{
+    --cg-guide-compose-max:min(150px,32dvh);
+    --cg-guide-compose-room:20px;
+    scroll-padding-block-start:80px;
+  }
+  .v2r-panel[data-panel-kind=guide] .chat .guide-compose{
+    position:static;
+    box-shadow:inset 0 1px #ffffff18;
+  }
+}
+[data-cg-low-transparency=true] .v2r-panel[data-panel-kind=guide] .chat .guide-compose{
+  background:#192a40;
+}
