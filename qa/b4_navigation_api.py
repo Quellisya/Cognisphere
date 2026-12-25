@@ -13,6 +13,7 @@ from uuid import uuid4
 
 from b1_workspace_api import service,body,capture,ok,save,select,session,status,SWITCHED
 from b3_layout_api import dbpath,fixture_assessment
+from c3_test_helpers import fixture_relation
 
 
 def snapshot(workspace):
@@ -96,8 +97,7 @@ def main():
             # not an AI or actual learning assertion. It must not transfer via refs.
             evidence_id=fixture_assessment(c,workspace,pa["knowledgeId"],"独立")
             state=structure(c)
-            ok(c.put("/api/v1/links",params=params,headers={"X-Revision":str(state["revision"])},
-                     json={"node":a["id"],"target":b["id"],"kind":"依赖"}))
+            fixture_relation(c,workspace,a["id"],b["id"],"依赖",source_id=b["id"])
             # A persisted celestial projection and plain note text are not edges.
             ok(c.put("/api/v1/links",params=params,headers={"X-Revision":str(structure(c)["revision"])},
                      json={"node":a["id"],"target":p[2]["id"],"kind":"投影"}))

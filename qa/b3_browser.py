@@ -111,16 +111,35 @@ def open_editor(page,note):
 
 
 def relation(page, note, target):
-    editor=open_editor(page,note)
-    editor.get_by_label("联系类型").select_option("依赖")
-    editor.get_by_label("目标笔记").select_option(target["id"])
-    with page.expect_response(response_is("PUT","/api/v1/links")) as linked:
-        button(editor,"建立联系").click()
-    result=ok(linked.value)
-    [edge]=[l for l in result["links"] if l["node"]==note["id"] and l["target"]==target["id"] and l["kind"]=="依赖"]
-    close_note_editor(page,editor)
+    """Create the synthetic navigation precedent via actual C3 UI approval."""
     close_workbench_reader(page)
-    return edge
+    entry=page.get_by_test_id("v2r-open-changes")
+    if not entry.is_visible():wb(page).get_by_text("更多",exact=True).click()
+    entry.click()
+    panel=page.locator("[data-c3-approval]")
+    expect(panel).to_be_visible(timeout=15000)
+    button(panel,"起草关系变更").click()
+    compose=panel.locator("[data-c3-compose]")
+    compose.get_by_label("关系起点").select_option(note["id"],timeout=15000)
+    compose.get_by_label("关系终点").select_option(target["id"])
+    compose.get_by_label("关系类型").select_option("依赖")
+    compose.get_by_label("证据原笔记").select_option(target["id"])
+    source=compose.get_by_label("证据原文（选择片段）")
+    expect(source).to_have_value(target["body"])
+    source.focus();source.press("Control+Home");source.press("Shift+End")
+    compose.get_by_label("对应结论").fill("合成样例中的正式导航关系")
+    compose.get_by_label("适用条件").fill("仅限隔离浏览器回归，不是学习核验")
+    compose.get_by_label("变更原因").fill("明示确认两个已有合成知识端点")
+    api="/api/v2/changes"
+    with page.expect_response(response_is("POST",api+"/preview")) as preview:
+        button(compose,"生成变更预览").click()
+    plan=ok(preview.value);assert not plan["blocking"],plan
+    with page.expect_response(response_is("POST",api+"/"+plan["proposalId"]+"/confirm")) as applied:
+        button(panel,"确认所选变更").click()
+    [record]=[r for r in ok(applied.value)["relationStates"] if r["node"]==note["id"] and r["target"]==target["id"]]
+    assert record["status"]=="confirmed"
+    page.keyboard.press("Escape");expect(panel).not_to_be_visible(timeout=10000)
+    return {k:record[k] for k in ("id","node","target","kind")}
 
 
 def close_workbench_reader(page):

@@ -1,10 +1,10 @@
 import {useEffect,useRef,useState} from 'react'
 import './v2r-skill-editor.css'
 export type SkillSummary={id:string;name:string;version:number;builtin:boolean;baseId?:string}
-export type Capability={id:string;name?:string;description?:string;confirmation?:string;parameters?:unknown;availableInC1?:boolean}
+export type Capability={id:string;name?:string;description?:string;confirmation?:string;parameters?:unknown;availableInC1?:boolean;availableInC3?:boolean}
 export type SkillDefinition=SkillSummary&{instructions:string;capabilities:string[]}
 export type SkillRegistry={skills:SkillSummary[];capabilities:Capability[]}
-type Props={path:string;token:string;onInvoke:(text:string,skill?:{id:string;version:number})=>void;language?:'zh-CN'|'en'}
+type Props={path:string;token:string;onInvoke:(text:string,skill?:{id:string;version:number;capabilities:string[]})=>void;language?:'zh-CN'|'en'}
 type Draft={id?:string;fromId?:string;expectedVersion?:number;name:string;instructions:string;capabilities:string[]}
 const url='/api/v2/guide/skills'
 async function read<T>(path:string,suffix:string,signal?:AbortSignal){
@@ -94,7 +94,7 @@ export function V2RSkillEditor({path,token,onInvoke,language='zh-CN'}:Props){
    <ul>{selected.capabilities.map(id=><li key={id}><code>{id}</code>{caps.find(c=>c.id===id)?.confirmation&&<small>{caps.find(c=>c.id===id)?.confirmation}</small>}</li>)}</ul>
    <p className="v2r-skill-boundary">{selected.builtin?text('内置定义只读；可复制为本工作区私有版本。','Built-in definitions are read-only; make a private copy.'):text('私有定义仅保存在当前工作区。','Private definition belongs to this workspace.')}</p>
    <div className="v2r-skill-actions">
-    <button type="button" onClick={()=>{onInvoke('@Skill '+selected.id+' ',{id:selected.id,version:selected.version});setNotice(text('已插入输入框，尚未发送。','Inserted into draft, not sent.'))}} data-testid="v2r-skill-invoke">{text('在对话中 @Skill','@Skill in chat')}</button>
+    <button type="button" onClick={()=>{onInvoke('@Skill '+selected.id+' ',{id:selected.id,version:selected.version,capabilities:[...selected.capabilities]});setNotice(text('已插入输入框，尚未发送。','Inserted into draft, not sent.'))}} data-testid="v2r-skill-invoke">{text('在对话中 @Skill','@Skill in chat')}</button>
     <button type="button" onClick={copy}>{text('复制为私有 Skill','Copy as private Skill')}</button>
     {!selected.builtin&&<button type="button" onClick={edit}>{text('编辑私有 Skill','Edit private Skill')}</button>}
    </div>
@@ -105,7 +105,7 @@ export function V2RSkillEditor({path,token,onInvoke,language='zh-CN'}:Props){
    {!draft.fromId&&<>
    <label>{text('自然语言说明','Natural-language instructions')}<textarea required value={draft.instructions} rows={5} maxLength={12000} onChange={e=>field('instructions',e.target.value)} /></label>
    <fieldset><legend>{text('可声明的本产品能力（不是授权）','Product capabilities (not authorization)')}</legend>
-    {caps.map(c=><label key={c.id} className="v2r-skill-cap"><input type="checkbox" checked={draft.capabilities.includes(c.id)} onChange={e=>field('capabilities',e.target.checked?[...draft.capabilities,c.id]:draft.capabilities.filter(id=>id!==c.id))}/><span><code>{c.id}</code>{c.description&&<small>{c.description}</small>}{c.confirmation&&<small>{text('确认：','Confirmation: ')}{c.confirmation==='required'?text('必须确认','Required'):text('无独立确认','None')}</small>}{c.availableInC1===false&&<small>{text('当前阶段只声明，尚不可执行','Declaration only at this stage')}</small>}{c.parameters!==undefined&&<small>{text('参数：','Parameters: ')}{JSON.stringify(c.parameters)}</small>}</span></label>)}
+    {caps.map(c=><label key={c.id} className="v2r-skill-cap"><input type="checkbox" checked={draft.capabilities.includes(c.id)} onChange={e=>field('capabilities',e.target.checked?[...draft.capabilities,c.id]:draft.capabilities.filter(id=>id!==c.id))}/><span><code>{c.id}</code>{c.description&&<small>{c.description}</small>}{c.confirmation&&<small>{text('确认：','Confirmation: ')}{c.confirmation==='required'?text('必须确认','Required'):text('无独立确认','None')}</small>}{c.availableInC1===false&&c.availableInC3!==true&&<small>{text('当前阶段只声明，尚不可执行','Declaration only at this stage')}</small>}{c.parameters!==undefined&&<small>{text('参数：','Parameters: ')}{JSON.stringify(c.parameters)}</small>}</span></label>)}
    </fieldset></>}
    <p>{text('不接受脚本、网络地址、任意命令或额外权限；运行前仍由系统校验。','Scripts, network addresses, arbitrary commands and extra privileges are not supported. Execution remains checked by the system.')}</p>
    <div className="v2r-skill-actions"><button disabled={saving||!draft.name.trim()||(!draft.fromId&&(!draft.instructions.trim()||!draft.capabilities.length))} type="submit">{draft.fromId?text('确认复制并编辑','Copy and edit'):text('保存私有 Skill','Save private Skill')}</button><button type="button" disabled={saving} onClick={()=>{setDraft(undefined);setError('')}}>{text('取消','Cancel')}</button></div>

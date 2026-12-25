@@ -39,7 +39,7 @@ describe('C1 declarative private Skill editor',()=>{
    {path:'test-root',name:'我的课程',instructions:'只检查现有知识，不创建星球',capabilities:['inspect_scope'],expectedVersion:1}
   ])
   fireEvent.click(screen.getByTestId('v2r-skill-invoke'))
-  expect(invoke).toHaveBeenCalledWith('@Skill private:s1 ',{id:'private:s1',version:2})
+  expect(invoke).toHaveBeenCalledWith('@Skill private:s1 ',{id:'private:s1',version:2,capabilities:['inspect_scope']})
   expect(calls.filter(x=>x.method!=='GET').length).toBe(2)
  })
  it('reports rejected edit/copy and does not execute or hide failed state',async()=>{

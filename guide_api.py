@@ -226,6 +226,7 @@ class GuideChat(BaseModel):
     skillVersion:int|None=Field(default=None,ge=1,strict=True)
     scopeId:str|None=Field(default=None,max_length=160)
     materialGrant:str|None=Field(default=None,max_length=128)
+    proposalMode:bool=Field(default=False,strict=True)
 
 
 
@@ -404,7 +405,7 @@ class RedactedRoute(APIRoute):
         return redacted
 
 
-def router(home,active_workspace,database,authorize,usage,materials):
+def router(home,active_workspace,database,authorize,usage,materials,changes=None):
     api=APIRouter(prefix="/api/v2/guide",route_class=RedactedRoute)
 
     def scoped(path):
@@ -530,6 +531,8 @@ def router(home,active_workspace,database,authorize,usage,materials):
             raise HTTPException(403,"资料外发须经当前任务的预览及显式确认，旧授权不可重用")
         if data.scopeId and data.memories:
             raise HTTPException(403,"任务只允许已批准的原始资料片段，不继承其他记忆")
+        if data.proposalMode and (changes is None or not data.scopeId or not data.skillId):
+            raise HTTPException(403,"关系提案须由明确选择的 Skill 和授权父任务发起")
         msg=message(profile,prompt=data.prompt,language=data.language,style=data.style,memories=data.memories)
         def current_config():
             actual,now=scoped(data.path)
@@ -553,7 +556,7 @@ def router(home,active_workspace,database,authorize,usage,materials):
                 current_config()
                 with database(root).begin() as db:
                     skill=guide_skills.selected(db,data.skillId,data.skillVersion)
-        def latest_gate(callback):
+        def latest_gate(callback,with_db=False):
             # Linearize scope admission with policy settings, profile changes,
             # and actual note/layout mutations. Once admitted an upstream
             # request may bill; cancellation/changes discard late results.
@@ -562,7 +565,7 @@ def router(home,active_workspace,database,authorize,usage,materials):
                 ctx=library_api.context(home,root,db)
                 if skill is not None:
                     guide_skills.selected(db,data.skillId,data.skillVersion)
-                return callback(ctx)
+                return callback(ctx,db) if with_db else callback(ctx)
         def admit(token,payload_cost):
             return latest_gate(lambda ctx:guide_scopes.admit(data.scopeId,token,data.prompt,payload_cost,identity,profile,ctx,lambda:usage(home,msg)))
         def late(admission):
@@ -572,6 +575,39 @@ def router(home,active_workspace,database,authorize,usage,materials):
             result=await await_call(request,lambda:ai.complete(msg,admission["evidence"],provider=provider))
             late(admission)
             return {**result,"replyOrigin":origin_receipt(identity,profile,data.prompt,result["reply"])}
+        if data.proposalMode:
+            import c3_changes
+            selected_revision=None
+            def check_native(ctx,db,callback):
+                with guide_scopes.LOCK,c3_changes.LOCK:
+                    scope,_=changes.native_gate(root,db,ctx,data.scopeId,skill,selected_revision)
+                    return callback(scope.get("changeRevision"),ctx,db)
+            selected_revision=latest_gate(lambda ctx,db:check_native(ctx,db,lambda rev,*_:rev),True)
+            tool={"type":"function","function":{"name":"propose_changes",
+                "description":"仅为明确授权的父任务草拟关系与依据变更，返回待确认提案。不提交、不读取原文。",
+                "parameters":c3_changes.ModelDraft.model_json_schema()}}
+            kwargs=dict(provider=provider,skill=skill,tool=tool)
+            def scoped_admit(cost):
+                return latest_gate(lambda ctx,db:check_native(ctx,db,lambda _rev,live,_db:(
+                    guide_scopes.admit(data.scopeId,None,data.prompt,cost,identity,profile,live,lambda:usage(home,msg)))),True)
+            first_admission=scoped_admit(lambda _:ai.wire_chars(ai.skill_first_payload(msg,skill,tool)))
+            first=await await_call(request,lambda:ai.skill_first(msg,**kwargs))
+            late(first_admission)
+            try:draft=c3_changes.ModelDraft.model_validate(first["arguments"])
+            except ValidationError:
+                raise HTTPException(422,"原生关系提案的参数无效，未执行任何变更") from None
+            plan,preview=latest_gate(lambda ctx,db:check_native(ctx,db,lambda rev,live,database_conn:
+                changes.native(root,database_conn,live,draft,data.scopeId,skill,rev)),True)
+            receipt=dict(callId=first["callId"],tool="propose_changes",status="preview-only",confirmationRequired=True,
+                         skillId=skill["id"],skillVersion=skill["version"],writesPerformed=0,
+                         proposalId=preview["proposalId"],version=preview["version"])
+            second_admission=scoped_admit(lambda _:ai.wire_chars(ai.skill_followup_payload(msg,first,receipt,skill)))
+            result=await await_call(request,lambda:ai.skill_followup(msg,first,receipt,**kwargs))
+            late(second_admission)
+            preview=latest_gate(lambda ctx,db:check_native(ctx,db,lambda _rev,_live,database_conn:
+                changes.register_native(root,database_conn,plan)),True)
+            return dict(reply=result["reply"],skill=dict(id=skill["id"],version=skill["version"]),toolReceipt=receipt,
+                        followup=True,proposal=preview,replyOrigin=origin_receipt(identity,profile,data.prompt,result["reply"],skill))
         tool=guide_skills.tool_definition()
         kwargs=dict(provider=provider,skill=skill,tool=tool)
         first_admission=admit(None,lambda _:ai.wire_chars(ai.skill_first_payload(msg,skill,tool)))

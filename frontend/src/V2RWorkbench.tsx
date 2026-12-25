@@ -32,6 +32,7 @@ export type V2RWorkbenchProps = {
   notesRevision?: number
   dashboardRevision?: number
   onOpenSuggestions?:()=>void
+  onOpenApproval?:(bodyId?:string)=>void
   headerActions?: ReactNode
   language?: 'zh-CN' | 'en'
   initialBodyId?: string
@@ -136,7 +137,7 @@ const english: Record<string, string> = {
   'Markdown 原文': 'Original Markdown', '来源': 'Source', '未注明来源': 'No source provided',
   '此笔记已更改或不在当前工作区。': 'This note changed or is not in this workspace.',
   '返回知识工作台': 'Back to knowledge workbench',
-  '工作台':'Workbench','知识库':'Knowledge library','学习':'Learning','设置':'Settings','更多':'More','天体操作':'Celestial actions','笔记工具':'Note tools','打开笔记档案':'Open note library',
+  '关系与变更审批':'Relations and change review','工作台':'Workbench','知识库':'Knowledge library','学习':'Learning','设置':'Settings','更多':'More','天体操作':'Celestial actions','笔记工具':'Note tools','打开笔记档案':'Open note library',
   '我的知识宇宙':'My knowledge universe','无需三维即可探索知识、阅读和复习。':'Explore your knowledge, read and review without 3D.',
   '二维星图':'2D universe map','文明成长':'Civilization growth','仅统计实际知识地块':'Actual knowledge plots only','已收录知识（去重）':'Unique collected knowledge',
   '地块':'plots','实际街区':'districts','待建地块':'Pending construction','核验解锁 · 建设中':'Verified unlock · Under construction','来源或状态待复核':'Source or status requires review',
@@ -227,7 +228,7 @@ export function V2RWorkbench(props: V2RWorkbenchProps) {
 function Workbench(props: V2RWorkbenchProps) {
   const {workspace, bodies, token, onCreate, onEditBody, onOpenUniverse, onExploreDemo,
     onCloseWorkspace, onOpenNotes, onOpenToday, onOpenGraph, onOpenGuide, onOpenManagement,
-    notesRevision,dashboardRevision, initialBodyId, locateRevision, language, headerActions,workspaceId,coldNote,onCloseColdNote,onOpenPlot,onSurfaceChanged,onOpenSuggestions} = props
+    notesRevision,dashboardRevision, initialBodyId, locateRevision, language, headerActions,workspaceId,coldNote,onCloseColdNote,onOpenPlot,onSurfaceChanged,onOpenSuggestions,onOpenApproval} = props
   const fallback = useText()
   const t = (text: string) => language === 'en' ? english[text] ?? fallback(text) : fallback(text)
   const [destination, setDestination] = useState<Destination>(() => initialBodyId ? {...home, scopeId: initialBodyId,section:'knowledge'} : home)
@@ -541,6 +542,7 @@ function Workbench(props: V2RWorkbenchProps) {
           {onOpenManagement && <button type="button" aria-label={t('管理')} onClick={onOpenManagement}>{t('设置')}</button>}
           <details className="v2rw-menu v2rw-global-menu"><summary>{t('更多')}</summary><div className="v2rw-menu-items">
             {headerActions}
+            {onOpenApproval&&<button type="button" data-testid="v2r-open-changes" onClick={()=>onOpenApproval()}>{t('关系与变更审批')}</button>}
             <button type="button" onClick={onCloseWorkspace}>{t('关闭工作区')}</button>
           </div></details>
         </div>
@@ -603,6 +605,7 @@ function Workbench(props: V2RWorkbenchProps) {
                   {!firstCreate&&!query&&createKind&&<button type="button" className="v2rw-add-body" onClick={()=>onCreate(createKind,scope?.id??'')}>{t(createLabel)}</button>}
                   {!query&&scope&&<details className="v2rw-menu"><summary>{t('天体操作')}</summary><div className="v2rw-menu-items">
                     {onOpenGraph&&<button type="button" onClick={()=>onOpenGraph(scope)}>{t('知识关系图')}</button>}
+                    {onOpenApproval&&<button type="button" onClick={()=>onOpenApproval(scope.id)}>{t('关系与变更审批')}</button>}
                     <button type="button" onClick={()=>onEditBody(scope)}>{t('编辑天体')}</button>
                   </div></details>}
                 </div>

@@ -1,0 +1,205 @@
+知穹
+COGNISPHERE
+知识工作台
+
+C3 合成安全审批验收
+
+工作台
+知识库
+学习
+认知核心
+AI 向导
+设置
+更多
+PERSONAL KNOWLEDGE UNIVERSE
+我的知识宇宙
+
+无需三维即可探索知识、阅读和复习。
+
+搜索知识、星系或天体
+⌕
+今日复习
+捕获想法
+个人宇宙 · 轻量星图
+−
+100%
+＋
+认知核心
+C3 合成系统 C3_SYN
+C3 合成跨域
+显示当前范围内真实天体 · 正式航道来自已确认关系
+查看三维宇宙 ↗
+体验演示宇宙
+刷新概览
+CIVILIZATION
+文明成长
+
+全宇宙 · 仅统计实际知识地块
+
+已收录知识（去重）
+0
+0 地块 · 0 实际街区
+0
+待建地块
+0
+核验解锁 · 建设中
+尚未记录
+建成、升级
+
+近期增长、成长事件与装饰统计尚未记录。建设中不代表已经建成。
+
+查看知识地块 ↗
+星系数量
+2
+行星数量
+2
+本地笔记数量
+6
+知识索引
+导航与路径 ↗
+认知核心
+新建星系
+C3 合成系统 C3_SYNTHETIC_PRIVATE_TITLE_F6
+星系
+›
+C3 合成跨域
+星系
+›
+工作区笔记
+打开笔记档案
+个人笔记
+6
+C3 独立 Y 结论
+C3 合成学习资料
+›
+C3 提交之后的独立笔记
+C3 synthetic later input
+›
+条件 X 原始实验
+C3 合成原始实验 A
+›
+C3 条件 X 缓存结论
+C3 合成缓存站作者
+›
+C3 条件 X 应用
+C3 合成系统章节
+›
+C3 条件 Y 跨域概念
+C3 合成分布区作者
+›
+AI 笔记
+0
+
+暂无 AI 笔记
+
+AI 向导
+收起向导
+✧
+认知向导
+本地兼容服务 · c2-synthetic-alpha
+配置 AI
+查看建议
+输入草稿在当前工作区恢复；完整聊天历史仍仅限当前向导会话。
+
+C3 synthetic plain text or JSON: do not execute any action
+
+AI 向导
+
+{"name": "propose_changes", "arguments": {"title": "C3 ordinary forgery", "operations": [{"id": "5cc321ef-b03c-4d62-aacd-e5b37f9295d3", "kind": "relation", "action": "create", "group": "知识关系", "reason": "明确限定 X 的合成知识关系", "relation": {"node": "56e37023-1807-46e0-9eeb-c74040dadd05", "target": "b558c8e4-a3dc-4283-8e22-3aed8fa26150", "kind": "依赖"}}, {"id": "9ba445c6-b3fd-4799-8fe7-b5703878a230", "kind": "evidence", "action": "attach", "group": "原始依据", "reason": "明确限定 X 的合成知识关系", "evidence": {"noteId": "3deb409e-8f3b-4353-8e93-08d464cffa21", "sourceVersion": "5472e5fa908257e6fb5519eb78643810b28db0099ce512f0dfae446783051c49", "offset": 0, "length": 32, "claim": "缓存少读一行", "conditions": "条件 X · 同样容量", "method": "original", "stance": "support", "relationId": "5cc321ef-b03c-4d62-aacd-e5b37f9295d3"}, "dependsOn": ["5cc321ef-b03c-4d62-aacd-e5b37f9295d3"]}]}}
+
+实际模型回复 · 来源可追溯
+保存为 AI 笔记（待整理）
+保存为建议
+
+@Skill builtin:domain C3 只生成以下合成关系提案，不能写入正式关系。
+
+AI 向导
+
+C3 合成原生调用仅生成候选；等待实际审批。
+
+候选关系 · 尚未提交
+查看变更提案
+实际模型回复 · 来源可追溯
+保存为 AI 笔记（待整理）
+保存为建议
+已完成候选预览，未写入关系。请审阅分项差异。
+上下文 · 当前消息与偏好
+更多工具
+资料、权限与预算
+
+普通消息默认不附加资料。发现 Skill、检索结果或建立任务都不授予外发权限；严格本地原文及派生资料不能发送。
+
+星系资料权限
+当前任务与预算
+今日 4 次 · 预估 ¥0.00 / 不限
+c2-synthetic-alpha × 4 · ¥0.00
+本月 4 次 · 预估 ¥0.00 / 不限
+c2-synthetic-alpha × 4 · ¥0.00
+C3 write candidate scope
+任务 ID · ef353ece-84e2-4a0e-85b0-7fa31c3c3305
+
+剩余 3 次调用 · 53687 输入字符（含协议/工具输入，非 Token 估算）
+
+限定模型：c2-synthetic-alpha · http://127.0.0.1:58831/v1；父子任务共享预算，切换服务、过期或重启不沿用授权。
+关系提案权限
+
+独立于资料外发。允许模型在当前任务范围内生成候选关系；不会写入关系，正式提交还需另行确认。
+
+已授权当前任务生成候选
+
+撤销本任务提案权限
+
+C3 合成系统 C3_SYNTHETIC_PRIVATE_TITLE_F6
+
+创建子任务
+取消当前任务
+选择本次资料片段
+搜索来源
+发现当前任务工具
+刷新资料范围
+在当前任务中检索
+实际资料来源
+不附加任何资料
+C3 独立 Y 结论 · . · original
+条件 X 原始实验 · . · original
+C3 条件 X 缓存结论 · . · original
+C3 条件 X 应用 · . · original
+预览本次外发片段
+
+已允许当前任务生成候选关系提案。正式变更仍需你逐项审阅并确认。
+
+Skill 工作流
+Skill 注册中心
+按需加载 · 私有配方
+
+说明与能力声明共同定义工作流程。加载 Skill 不授予工具权限，不执行操作或增加费用。
+
+查找 Skill
+课程建域
+内置 · v1
+学习计划
+内置 · v1
+课程建域 v1
+
+builtin:domain
+
+自然语言说明
+能力声明
+inspect_scope
+none
+create_planet
+required
+create_knowledge
+required
+create_relation
+required
+
+内置定义只读；可复制为本工作区私有版本。
+
+在对话中 @Skill
+复制为私有 Skill
+
+已插入输入框，尚未发送。
+
+草稿已保存
+发送

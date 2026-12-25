@@ -81,7 +81,8 @@ def eligible_chain(chain,ctx):
 def public_scope(s,chain,ctx):
     return dict(id=s["id"],label=s["label"],galaxyIds=list(s["galaxyIds"]),noteIds=sorted(eligible_chain(chain,ctx)),parentId=s["parentId"],model=s["model"],service=s["service"],
                 maxCalls=s["maxCalls"],maxInputChars=s["maxInputChars"],remainingCalls=min(x["maxCalls"]-x["calls"] for x in chain),
-                remainingInputChars=min(x["maxInputChars"]-x["chars"] for x in chain),active=s["active"])
+                remainingInputChars=min(x["maxInputChars"]-x["chars"] for x in chain),active=s["active"],
+                changeActions=list(s.get("changeActions",[])) if not s["parentId"] and s["active"] else [])
 
 
 def create(data,identity,profile,ctx,parent_id=None):
@@ -157,8 +158,11 @@ def search(scope_id,query,identity,profile,ctx):
 
 def tools(scope_id,identity,profile,ctx):
     ids,_=allowed(scope_id,identity,profile,ctx)
-    return dict(scopeId=scope_id,capabilities=[dict(id="inspect_scope",name="检查任务范围",available=True),
-        dict(id="search_sources",name="限定范围检索",available=bool(ids)),dict(id="read_source",name="原文最小片段",available=bool(ids))])
+    capabilities=[dict(id="inspect_scope",name="检查任务范围",available=True),
+        dict(id="search_sources",name="限定范围检索",available=bool(ids)),dict(id="read_source",name="原文最小片段",available=bool(ids))]
+    if "relation" in get(uid=scope_id,identity=identity,profile=profile,ctx=ctx)["changeActions"]:
+        capabilities.append(dict(id="propose_changes",name="生成关系变更提案",available=True))
+    return dict(scopeId=scope_id,capabilities=capabilities)
 
 
 def preview(data,identity,profile,ctx):

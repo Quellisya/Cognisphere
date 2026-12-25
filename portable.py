@@ -188,7 +188,7 @@ def routes(current,authorize,active_workspace):
                 restore(data,destination,current)
         except (ValueError, TypeError, KeyError, RuntimeError, EOFError, OSError, sqlite3.Error, zipfile.BadZipFile) as exc:
             if (getattr(exc, "errno", None) == errno.ENOSPC or
-                    getattr(exc, "sqlite_errorcode", None) == sqlite3.SQLITE_FULL):
+                    getattr(exc, "sqlite_errorcode", None) == getattr(sqlite3,"SQLITE_FULL",13)):
                 raise HTTPException(507, "Insufficient space; current workspace unchanged") from exc
             raise HTTPException(422,"Invalid backup or destination; current workspace unchanged") from exc
         return {"path":destination}

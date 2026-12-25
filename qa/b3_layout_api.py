@@ -14,6 +14,7 @@ from tempfile import TemporaryDirectory
 from uuid import uuid4
 
 from b1_workspace_api import service, body, capture, ok, save, select, session, status, SWITCHED
+from c3_test_helpers import fixture_relation
 
 
 def dbpath(path):
@@ -194,7 +195,7 @@ def main():
             pb=next(row for row in ok(confirm(pb_input,pb_preview))["plots"] if row["noteId"]==b["id"])
             assert pb["knowledgeId"]!=pa["knowledgeId"] and pb["evidenceTaskIds"]==[unrelated]
             assert index(surface())[pa["knowledgeId"]]==moved
-            ok(link(a["id"],b["id"],"依赖"))
+            protected_edge=fixture_relation(c,first,a["id"],b["id"],"依赖",source_id=b["id"])
             assert {tuple((e["node"],e["target"],e["kind"])) for e in surface()["links"]}=={
                 (pa["knowledgeId"],pb["knowledgeId"],"依赖")}
             bad={**movement,"x":pb["x"],"z":pb["z"]}
@@ -214,7 +215,17 @@ def main():
                 json={"id":a["id"],"expected_version":a["expected_version"],
                       "source":a["source"],"body":"# 缓存新标题\n同一原文身份"}))
             assert renamed["id"]==a["id"]
-            ok(c.post("/api/v1/merge",params={"path":str(first)},headers={"X-Revision":str(rev)},
+            status(c.post("/api/v1/merge",params={"path":str(first)},headers={"X-Revision":str(rev)},
+                          json={"node":a["id"],"target":d["id"]}),409)
+            # Explicitly remove the existing relation under C3 before the
+            # ordinary identity merge; the old editor may not retarget it.
+            app="/api/v2/changes";route={"path":str(first)}
+            choice=ok(c.post(app+"/preview",json={**route,"title":"解除合成正式关系",
+                "operations":[dict(id="retire",kind="relation",action="remove",reason="保留原有合并边界",
+                                   relation=protected_edge)]}))
+            ok(c.post(app+"/"+choice["proposalId"]+"/confirm",json={**route,"version":choice["version"],"requestKey":str(uuid4())}))
+            rev=ok(c.get("/api/v1/structure",params=route))["revision"]
+            ok(c.post("/api/v1/merge",params=route,headers={"X-Revision":str(rev)},
                       json={"node":a["id"],"target":d["id"]}))
             after=index(surface())[pa["knowledgeId"]]
             assert after["sourceNoteId"]==a["id"] and after["noteId"]==d["id"]

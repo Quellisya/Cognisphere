@@ -5,6 +5,9 @@ import { DisplayContext, useDisplay } from './Display'
 import { OpenWorkspace } from './WorkspacePicker'
 import { V2RWorkbench } from './V2RWorkbench'
 import {readStableNoteLink,clearNoteLocation} from './StableNoteLink'
+import type { C3EvidenceSource } from './C3EvidenceReader'
+import type { C3ApprovalProps } from './C3ApprovalFlow'
+import type { C3NoteReview } from './Notes'
 import './v2r-app.css'
 import './cognisphere-tokens.css'
 
@@ -17,11 +20,18 @@ const Notes = lazy(() => import('./Notes').then(module => ({default:module.Notes
 const Planner = lazy(() => import('./Planner').then(module => ({default:module.Planner})))
 const PlanetGraph = lazy(() => import('./PlanetGraph').then(module => ({default:module.PlanetGraph})))
 const GuideSuggestions = lazy(() => import('./V2RGuideSuggestions').then(module=>({default:module.GuideSuggestions})))
+const C3ApprovalFlow = lazy(() => import('./C3ApprovalFlow').then(module=>({default:module.C3ApprovalFlow})))
+const C3EvidenceReader = lazy(() => import('./C3EvidenceReader').then(module=>({default:module.C3EvidenceReader})))
+const C3RelationPolicy = lazy(() => import('./C3RelationPolicy').then(module=>({default:module.C3RelationPolicy})))
 const Sharing = lazy(() => import('./Sharing').then(module => ({default:module.Sharing})))
 
 export type Session = { bodies?: Body[], token: string, workspace: Workspace | null, workspaceId?:string, profileInstanceId?:string }
 type NoteTarget = { noteId?: string, bodyId?: string, query?: string, create?: boolean }
-type Panel = {kind:'notes',target?:NoteTarget,id:number} | {kind:'graph',id:string} | {kind:'manage'|'guide'|'today'|'suggestions'}
+type ApprovalTarget=Pick<C3ApprovalProps,'proposalId'|'relationId'|'initialBodyId'|'initialDraft'|'initialRelationAction'|'initialTab'>
+type GraphPanel={kind:'graph';id:string}
+type NotesPanel={kind:'notes';target?:NoteTarget;id:number}
+type ApprovalPanel={kind:'approval';target:ApprovalTarget;returnTo?:GraphPanel|NotesPanel|{kind:'guide'}}
+type Panel = NotesPanel | {kind:'evidence';noteId:string;source?:C3EvidenceSource;returnTo:ApprovalPanel} | GraphPanel | ApprovalPanel | {kind:'manage'|'guide'|'today'|'suggestions'}
 type Viewer =
   | {kind:'personal',focusId?:string,plotId?:string}
   | {kind:'demo'|'compare',bodies:Body[],focusId?:string}
@@ -63,6 +73,11 @@ export function App({session}:{session?:Session}) {
   const [viewer,view]=useState<Viewer>()
   const [panel,show]=useState<Panel>()
   const [body,edit]=useState<Body>()
+  const [approvalPolicyRevision,bumpApprovalPolicy]=useState(0)
+  const currentInstance=useRef(instanceScope)
+  currentInstance.current=instanceScope
+  const approval=panel?.kind==='approval'?panel:panel?.kind==='evidence'?panel.returnTo:undefined
+  const openGraph=panel?.kind==='graph'?panel:approval?.returnTo?.kind==='graph'?approval.returnTo:undefined
   const [settingsRequest,settings]=useState(0)
   const [guideLoaded,loadGuide]=useState(false)
   const [notesRevision,reloadNotes]=useState(0)
@@ -75,6 +90,8 @@ export function App({session}:{session?:Session}) {
   const origin=useRef<HTMLElement|null>(null)
   const editOrigin=useRef<HTMLElement|null>(null)
   const drawerOrigin=useRef<HTMLElement|null>(null)
+  const approvalOrigin=useRef<HTMLElement|null>(null)
+  const evidenceOrigin=useRef<{element:HTMLElement|null;scroll:number}>({element:null,scroll:0})
   const sceneHeading=useRef<HTMLHeadingElement>(null)
   const drawerHeading=useRef<HTMLHeadingElement>(null)
   const requestId=useRef(0)
@@ -98,9 +115,60 @@ export function App({session}:{session?:Session}) {
     show(next)
   }
   function closePanel(){
+    if(panel?.kind==='evidence'){
+      show(panel.returnTo)
+      const saved=evidenceOrigin.current
+      requestAnimationFrame(()=>{if(panelHost)panelHost.scrollTop=saved.scroll})
+      returnFocus(saved.element)
+      return
+    }
+    if(panel?.kind==='approval'&&panel.returnTo){
+      show(panel.returnTo)
+      returnFocus(approvalOrigin.current)
+      return
+    }
     show(undefined)
     reloadDashboard(n=>n+1)
     returnFocus(drawerOrigin.current)
+  }
+  function approvalGalaxy(id?:string){
+    const seen=new Set<string>()
+    let body=bodies.find(item=>item.id===id)
+    while(body&&!seen.has(body.id)){
+      if(body.kind==='星系')return body.id
+      seen.add(body.id)
+      body=bodies.find(item=>item.id===body?.parent)
+    }
+  }
+  function openApproval(target:ApprovalTarget={}){
+    const returnTo=panel?.kind==='guide'?{kind:'guide' as const}:panel?.kind==='graph'?panel:undefined
+    if(returnTo) remember(approvalOrigin)
+    openPanel({kind:'approval',target,returnTo})
+  }
+  function reviewNoteRelation(event:C3NoteReview){
+    if(panel?.kind!=='notes')return
+    const target:ApprovalTarget=event.kind==='create'?
+      {initialBodyId:event.bodyId,initialDraft:{kind:'create',node:event.node,target:event.target,relationKind:event.relationKind,nodeTitle:event.nodeTitle,targetTitle:event.targetTitle}}:
+      event.kind==='remove'?{relationId:event.relationId,initialBodyId:event.bodyId,initialRelationAction:'remove'}:{initialTab:'history'}
+    const returnTo:NotesPanel=event.noteId?{kind:'notes',target:{noteId:event.noteId,bodyId:event.bodyId},id:++requestId.current}:panel
+    openPanel({kind:'approval',target,returnTo})
+  }
+  function openEvidence(noteId:string,source?:C3EvidenceSource){
+    if(panel?.kind!=='approval'||!noteId)return
+    evidenceOrigin.current={element:document.activeElement instanceof HTMLElement?document.activeElement:null,scroll:panelHost?.scrollTop??0}
+    show({kind:'evidence',noteId,source,returnTo:panel})
+    requestAnimationFrame(()=>{if(panelHost)panelHost.scrollTop=0})
+  }
+  function applyChange(receipt:{changeId:string;bodies:Body[]}){
+    if(currentInstance.current!==instanceScope||!receipt.changeId||!Array.isArray(receipt.bodies))return
+    reloadNotes(value=>value+1);reloadDashboard(value=>value+1)
+    // A replayed receipt may describe an older body snapshot. Read the current session instead of writing that snapshot back.
+    fetch('/api/session',{cache:'no-store'}).then(async response=>{
+      if(!response.ok)return
+      const latest:Session=await response.json()
+      const latestScope=latest.workspace?JSON.stringify([latest.workspace.path,latest.workspaceId??'',latest.profileInstanceId??latest.workspaceId??'']):'entry'
+      if(currentInstance.current===instanceScope&&latestScope===instanceScope&&Array.isArray(latest.bodies))setBodies(latest.bodies)
+    }).catch(()=>{})
   }
   function openNotes(target?:NoteTarget) {
     openPanel({kind:'notes',target,id:++requestId.current})
@@ -171,7 +239,7 @@ export function App({session}:{session?:Session}) {
       setWorkspaceId(next.workspaceId);setProfileInstanceId(next.profileInstanceId)
       setBodies(next.bodies ?? [])
       reloadNotes(value=>value+1)
-      if(workspace?.path!==next.workspace?.path){show(undefined);loadGuide(false);setImported([])}
+      if(workspace?.path!==next.workspace?.path||profileInstanceId!==next.profileInstanceId){show(undefined);loadGuide(false);setImported([])}
       closeViewer()
     } catch {window.location.reload()}
   }
@@ -206,7 +274,9 @@ export function App({session}:{session?:Session}) {
     }
     window.addEventListener('keydown',action)
     return()=>window.removeEventListener('keydown',action)
-  },[!!viewer,viewer?.kind,!!panel])
+  // The actual destination (including returnTo and the current scroll host) must
+  // follow drawer-to-drawer transitions even while a panel remains open.
+  },[viewer,panel,panelHost])
 
   return <DisplayContext.Provider value={t}>
     <div hidden={!!viewer}>
@@ -217,7 +287,7 @@ export function App({session}:{session?:Session}) {
           onCloseWorkspace={()=>{choose(true);show(undefined)}} onOpenNotes={openNotes}
           onOpenToday={()=>openPanel({kind:'today'})} onOpenGraph={item=>openPanel({kind:'graph',id:item.id})}
           onOpenGuide={()=>openPanel({kind:'guide'})} onOpenManagement={()=>openPanel({kind:'manage'})}
-          onOpenSuggestions={()=>openPanel({kind:'suggestions'})} dashboardRevision={dashboardRevision}
+          onOpenSuggestions={()=>openPanel({kind:'suggestions'})} onOpenApproval={initialBodyId=>openApproval({initialBodyId})} dashboardRevision={dashboardRevision}
           language={lang as 'zh-CN'|'en'} notesRevision={notesRevision}
           initialBodyId={locateId} locateRevision={locateRevision}
           workspaceId={workspaceId} coldNote={coldNote} onCloseColdNote={closeColdNote}
@@ -227,11 +297,11 @@ export function App({session}:{session?:Session}) {
           <BodyEditor key={body.id || body.celestial || body.kind} body={body} bodies={bodies}
             close={closeEditor} save={async next=>{await saveBodies(next)}}/>
         </div>}
-        {(panel || guideLoaded) && !choosing && <aside hidden={!panel} className="v2r-panel" aria-label={t('工作台工具')} ref={mountPanel}>
+        {(panel || guideLoaded) && !choosing && <aside hidden={!panel} className="v2r-panel" data-panel-kind={panel?.kind} aria-label={t('工作台工具')} ref={mountPanel}>
           <header>
             <h2 ref={drawerHeading} tabIndex={-1}>{t(panel?.kind==='guide'?'AI 向导':panel?.kind==='notes'?'列表与笔记':
-              panel?.kind==='today'?'学习计划':panel?.kind==='graph'?'知识关系图':panel?.kind==='suggestions'?'统一建议区':'管理')}</h2>
-            <button onClick={closePanel}>{t(panel?.kind==='guide'?'收起向导':'返回工作台')}</button>
+              panel?.kind==='today'?'学习计划':panel?.kind==='graph'?'知识关系图':panel?.kind==='suggestions'?'统一建议区':panel?.kind==='approval'?'关系与变更审批':panel?.kind==='evidence'?'原始依据':'管理')}</h2>
+            <button onClick={closePanel}>{t(panel?.kind==='guide'?'收起向导':panel?.kind==='evidence'?'返回变更审批':panel?.kind==='approval'&&panel.returnTo?.kind==='guide'?'返回向导':panel?.kind==='approval'&&panel.returnTo?.kind==='graph'?'返回关系图':panel?.kind==='approval'&&panel.returnTo?.kind==='notes'?'返回笔记档案':'返回工作台')}</button>
           </header>
           <LoadBoundary key={workspace.path} fallback={<p role="alert">{t('无法加载工作台工具，请刷新后重试。')}</p>}>
             <Suspense fallback={<p role="status">{t('正在加载…')}</p>}>
@@ -257,18 +327,27 @@ export function App({session}:{session?:Session}) {
               </>}
               {guideLoaded && <div hidden={panel?.kind!=='guide'}>
                 <Chat key={instanceScope} token={token} path={workspace.path} bodies={bodies} scopedGuide={true} workspaceIdentity={instanceScope}
-                  onOpenSuggestions={()=>openPanel({kind:'suggestions'})} onNotesChanged={()=>reloadNotes(v=>v+1)}
+                  onOpenSuggestions={()=>openPanel({kind:'suggestions'})} onNotesChanged={()=>reloadNotes(v=>v+1)} onOpenProposal={proposalId=>openApproval({proposalId})}
                   settingsRequest={settingsRequest} locate={locateBody} commit={importGalaxy}
                   onLocateKnowledge={plot=>openNotes({noteId:plot.noteId,bodyId:plot.planetId})}/>
               </div>}
+              {approval&&<section hidden={panel?.kind!=='approval'} aria-label="关系与变更审批" data-testid="v2r-approval-drawer">
+                <C3RelationPolicy key={'policy:'+instanceScope} path={workspace.path} token={token} initialBodyId={approvalGalaxy(approval.target.initialBodyId)} onChanged={()=>bumpApprovalPolicy(n=>n+1)}/>
+                <C3ApprovalFlow key={'flow:'+instanceScope} path={workspace.path} token={token} workspaceIdentity={instanceScope} bodies={bodies} {...approval.target}
+                  policyRevision={approvalPolicyRevision} onApplied={applyChange} onOpenNote={openEvidence} onDismiss={closePanel}/>
+              </section>}
+              {panel?.kind==='evidence'&&<Suspense fallback={<p role="status">正在载入原文阅读器…</p>}><C3EvidenceReader
+                key={instanceScope+':'+panel.noteId+':'+(panel.source?.version??'current')} path={workspace.path} noteId={panel.noteId} source={panel.source} workspaceId={workspaceId}/>
+              </Suspense>}
               {panel?.kind==='notes' && <Notes key={instanceScope+":"+panel.id} workspacePath={workspace.path} workspaceId={workspaceId} workspaceInstanceScope={instanceScope} token={token} bodies={bodies}
-                locate={locateBody} requested={panel.target} onSaved={()=>reloadNotes(value=>value+1)}
+                locate={locateBody} requested={panel.target} onSaved={()=>reloadNotes(value=>value+1)} onReviewRelation={reviewNoteRelation}
                 onOpenMap={()=>openViewer({kind:'personal',focusId:panel.target?.bodyId})}/>}
               {panel?.kind==='suggestions'&&<GuideSuggestions key={workspace.path} path={workspace.path} token={token}/>}
               {panel?.kind==='today' && <Planner token={token} path={workspace.path} shell={panelHost}
                 autoOpen onDismiss={closePanel}/>}
-              {panel?.kind==='graph' && <PlanetGraph key={panel.id} path={workspace.path} root={panel.id}
-                onClose={closePanel} closeLabel={t('关闭知识关系图')} onTarget={id=>show({kind:'graph',id})}/>}
+              {openGraph && <div hidden={panel?.kind!=='graph'}><PlanetGraph key={openGraph.id} path={workspace.path} root={openGraph.id} revision={notesRevision}
+                onClose={closePanel} closeLabel={t('关闭知识关系图')} onTarget={id=>show({kind:'graph',id})}
+                onOpenApproval={relationId=>openApproval({relationId,initialBodyId:openGraph.id})}/></div>}
             </Suspense>
           </LoadBoundary>
         </aside>}

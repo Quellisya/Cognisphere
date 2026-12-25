@@ -185,6 +185,9 @@ def load_context(db, root, planet=None):
     layout=rows(db)
     records=notes.scan(root/"knowledge")
     links=[dict(row) for row in db.execute(text("SELECT * FROM knowledge_links ORDER BY id")).mappings()] if has(db,"knowledge_links") else []
+    if has(db,"c3_relation_evidence"):
+        from c3_changes import effective_links
+        links=effective_links(db,records,links,redirects)
     workspace_id=db.scalar(text("SELECT id FROM workspaces"))
     actual={
         "workspaceId":workspace_id,"planetId":planet,

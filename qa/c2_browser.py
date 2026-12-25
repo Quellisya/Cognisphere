@@ -19,7 +19,7 @@ from playwright.sync_api import expect,sync_playwright
 
 from b1_browser import ROOT,DIST,server,spare_port,provenance,thermal_guard,graphics,create,select,state,ok,button,wb,workspace_digest,draw,scene
 from b2_browser import TRACE,FLIGHT,FLIGHT_CANVAS,ready
-from b3_browser import (capture_note,place,surface,local_notes,active_links,session_headers,wire_path,table_snapshots,write_json,response_is,close_workbench_reader,read_note_marker,close_note_editor,workspace_dump,synthetic_historical_verification,locate_plot,actual_mesh_pick,read_pose)
+from b3_browser import (capture_note,place,surface,local_notes,active_links,session_headers,wire_path,table_snapshots,write_json,response_is,close_workbench_reader,read_note_marker,close_note_editor,workspace_dump,synthetic_historical_verification,locate_plot,actual_mesh_pick,read_pose,relation)
 from b4_browser import place_referencing,nav_api,shared_identity,desk_select,desk_snapshot,open_desk
 from c1_browser import (C1Evidence,SIZE,MOBILE,proof_no_gpu,new_workspace,open_guide,close_guide,settings_panel,save_mode,guide_api,guide_panel,manage,close_manage,no_overflow,create_backup,reopen_workspace,check_3d_sidebar_bounds)
 
@@ -160,14 +160,7 @@ def open_editor(page,note):
 
 
 def relation_ui(page,note,target):
-    editor=open_editor(page,note)
-    editor.get_by_text('联系与合并',exact=True).click()
-    editor.get_by_label('联系类型').select_option('依赖');editor.get_by_label('目标笔记').select_option(target['id'])
-    with page.expect_response(response_is('PUT','/api/v1/links')) as linked:button(editor,'建立联系').click()
-    value=ok(linked.value)
-    [edge]=[l for l in value['links'] if l['node']==note['id'] and l['target']==target['id'] and l['kind']=='依赖']
-    close_note_editor(page,editor);close_workbench_reader(page)
-    return edge
+    return relation(page,note,target)
 
 
 def attach_file(page,evidence,note,name,content,url=None,path=None):

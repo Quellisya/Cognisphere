@@ -176,7 +176,8 @@ def initialize(data):
     home.mkdir(parents=True, exist_ok=True)
     pending = home / f"{uid}.tmp"
     pending.write_text(json.dumps({"path": str(root)}), "utf8")
-    pending.replace(current)
+    with notes.lock:
+        pending.replace(current)
     return Workspace(name=data.name, path=str(root))
 
 
@@ -267,10 +268,19 @@ def save_bodies(path: str, bodies: list[Body], origin: str = Header(), x_session
             chain.add(node)
             node = parents[node]
         checked.update(chain)
-    with notes.lock:
+    with notes.lock,c3_changes.LOCK:
         root = active_workspace(path)
         with database(root).begin() as db:
-            if parents.keys() & notes.scan(root / "knowledge").keys():
+            db.exec_driver_sql("BEGIN IMMEDIATE")
+            ctx=library_api.context(home,root,db)
+            old=ctx["sky"];new={body.id:body.model_dump(exclude_none=True) for body in bodies}
+            p=c3_changes.load_policy(home,root)
+            for uid in old.keys()|new.keys():
+                if old.get(uid)==new.get(uid):continue
+                if (uid in old and not c3_changes.permitted(p,ctx,[uid]) or uid in new and
+                    not c3_changes.permitted(p,{**ctx,"sky":new},[uid if uid in old else new[uid]["parent"]])):
+                    raise HTTPException(403,"当前归属禁止调整天体结构")
+            if parents.keys() & ctx["records"].keys():
                 raise HTTPException(409, "实体 ID 冲突")
             return persist_sky(db, bodies)
 
@@ -304,6 +314,13 @@ def structure(db, readonly=False):
     aliases=db.scalar(text("SELECT aliases FROM structure_history ORDER BY revision DESC LIMIT 1")) if has_history else None
     return dict(links=[dict(row) for row in links(db)] if db.dialect.has_table(db,"knowledge_links") else [],
                 aliases=json.loads(aliases or "{}"),history=history,revision=len(history))
+
+
+def public_structure(db,root,state=None):
+    state=structure(db,readonly=True) if state is None else state
+    if db.dialect.has_table(db,"c3_relation_evidence"):
+        state={**state,"links":c3_changes.effective_links(db,notes.scan(root/"knowledge"),state["links"],state["aliases"])}
+    return state
 
 
 def checked_structure(db, revision):
@@ -343,7 +360,7 @@ def retrieve(data: Lookup):
             note_ids,galaxies=guide_scopes.allowed(data.scopeId,identity,profile,ctx)
             allowed_notes &= note_ids
             allowed_bodies={uid for uid in allowed_bodies if galaxies.intersection(library_api.ancestors(uid,ctx["sky"]))}
-        return search(data.query,list(ctx["sky"].values()),db,root,structure(db,readonly=True),allowed_notes=allowed_notes,allowed_bodies=allowed_bodies)
+        return search(data.query,list(ctx["sky"].values()),db,root,public_structure(db,root),allowed_notes=allowed_notes,allowed_bodies=allowed_bodies)
 
 
 @app.get("/api/v2/neighborhood")
@@ -352,7 +369,7 @@ def neighborhood(path: str, entityId: str, projectionId: str | None = None):
         raise HTTPException(409)
     root = Path(path)
     with notes.lock, database(root).begin() as db:
-        state = structure(db,readonly=True)
+        state = public_structure(db,root)
         nodes = notes.scan(root / "knowledge")
         sky = db.scalar(text("SELECT data FROM sky WHERE id=1")) if db.dialect.has_table(db, "sky") else None
         bodies = {b["id"]: b for b in json.loads(sky or "[]")}
@@ -402,18 +419,31 @@ def read_structure(path: str | None = None):
     with notes.lock:
         root = active_workspace(path)
         with database(root).begin() as db:
-            return structure(db,readonly=True)
+            return public_structure(db,root)
 
 
 @app.post("/api/v1/undo", dependencies=[Depends(authorize)])
 def undo(x_revision: int = Header(), path: str | None = None):
     root = active_workspace(path)
-    with notes.lock, database(root).begin() as db:
+    with notes.lock,c3_changes.LOCK,database(root).begin() as db:
+        db.exec_driver_sql("BEGIN IMMEDIATE")
         before = checked_structure(db, x_revision)
         if not before["history"]:
             raise HTTPException(409)
+        if before["history"][0]["label"].startswith("C3 · "):
+            raise HTTPException(409,"此正式变更请从维护中心预览安全撤销")
         previous = json.loads(db.scalar(text("SELECT previous FROM structure_history ORDER BY revision DESC LIMIT 1")))
         surface_layout.validate_aliases(db,previous["aliases"])
+        old_links={e["id"]:e for e in before["links"]}; prior_links={e["id"]:e for e in previous["links"]}
+        for rid in old_links.keys()|prior_links.keys():
+            if old_links.get(rid)==prior_links.get(rid):continue
+            if c3_changes.managed(db,rid):raise HTTPException(409,"受维护保护的关系只能用安全撤销")
+            edges=[e for e in (old_links.get(rid),prior_links.get(rid)) if e and e["kind"]!="投影"]
+            if edges:
+                ctx=library_api.context(home,root,db)
+                if not c3_changes.permitted(c3_changes.load_policy(home,root),ctx,[e[k] for e in edges for k in ("node","target")]):
+                    raise HTTPException(403,"当前权限禁止撤销关系")
+                raise HTTPException(409,"正式关系只能从维护中心预览撤销")
         sky = db.scalar(text("SELECT data FROM sky WHERE id=1")) if db.dialect.has_table(db, "sky") else None
         validate_projections(previous["links"], {b["id"] for b in json.loads(sky or "[]")})
         db.execute(text("DELETE FROM knowledge_links"))
@@ -430,7 +460,7 @@ class Merge(BaseModel):
 @app.post("/api/v1/merge", dependencies=[Depends(authorize)])
 def merge(data: Merge, x_revision: int = Header(), path: str | None = None):
     root = active_workspace(path)
-    with notes.lock, database(root).begin() as db:
+    with notes.lock,c3_changes.LOCK,database(root).begin() as db:
         db.exec_driver_sql("BEGIN IMMEDIATE")
         before = checked_structure(db, x_revision)
         nodes = notes.scan(root / "knowledge")
@@ -440,6 +470,12 @@ def merge(data: Merge, x_revision: int = Header(), path: str | None = None):
         if any(nodes[uid][1].get("metadata",{}).get("kind")=="ai" for uid in (data.node,data.target)):
             raise HTTPException(409,"AI 笔记须保留独立来源与身份，请使用引用，不合并为普通笔记")
         surface_layout.validate_note_merge(db,data.node,data.target)
+        ctx=library_api.context(home,root,db)
+        affected=[e for e in before["links"] if e["kind"]!="投影" and data.node in (e["node"],e["target"])]
+        if not c3_changes.permitted(c3_changes.load_policy(home,root),ctx,[data.node,data.target,*[e[k] for e in affected for k in ("node","target")]]):
+            raise HTTPException(403,"至少一端权限不允许合并")
+        if affected:
+            raise HTTPException(409,"合并会改写正式关系，请先在维护中心明确处理该关系")
         for link in before["links"]:
             if link["node"] != data.node and (link["kind"] == "投影" or link["target"] != data.node):
                 continue
@@ -459,17 +495,23 @@ def merge(data: Merge, x_revision: int = Header(), path: str | None = None):
 @app.get("/api/v1/links")
 def read_links(path: str | None = None):
     root = active_workspace(path)
-    with database(root).begin() as db:
-        return links(db) if db.dialect.has_table(db,"knowledge_links") else []
+    with notes.lock,database(root).begin() as db:
+        return public_structure(db,root)["links"]
 
 
 @app.put("/api/v1/links", dependencies=[Depends(authorize)])
 def change_link(link: Link, x_revision: int = Header(), remove: bool = False, path: str | None = None):
     root = active_workspace(path)
-    with notes.lock, database(root).begin() as db:
+    with notes.lock,c3_changes.LOCK,database(root).begin() as db:
+        db.exec_driver_sql("BEGIN IMMEDIATE")
         before = checked_structure(db, x_revision)
         if link.node in before["aliases"] or link.target in before["aliases"]:
             raise HTTPException(409)
+        if link.kind!="投影":
+            ctx=library_api.context(home,root,db)
+            if not c3_changes.permitted(c3_changes.load_policy(home,root),ctx,[link.node,link.target]):
+                raise HTTPException(403,"关系两端较严的权限禁止本次写入")
+            raise HTTPException(409,{"code":"preview-required","message":"正式关系须在维护中心预览、明确依据并确认；旧直写已关闭"})
         if remove:
             db.execute(text("""DELETE FROM knowledge_links
                 WHERE node=:node AND target=:target AND kind=:kind"""), link.model_dump())
@@ -709,10 +751,13 @@ def confirm_connection(data: contributions.Connection, db=Depends(task_database)
     root = db.info["workspace_root"]
     link_table(db)
     edge=db.execute(text("SELECT node,target FROM knowledge_links WHERE id=:id AND kind!='投影'"),dict(id=data.link)).first()
+    source=notes.scan(root/"knowledge")
     if edge:
         ctx=library_api.context(home,root,db)
+        if not any(row["id"]==data.link for row in c3_changes.effective_links(db,source,aliases=ctx["aliases"])):
+            raise HTTPException(409,"该关系的原始依据待复核，不能当作正式学习证据")
         if not all(library_api.info(ctx,uid)["shareEligible"] for uid in edge):raise HTTPException(403,"来源权限不允许模型核验")
-    return contributions.connect(db, data, notes.scan(root / "knowledge"))
+    return contributions.connect(db, data, source)
 
 
 @app.get("/api/v1/chronicle")
@@ -869,10 +914,12 @@ app.include_router(approval.router(current, database, authorize, Body, persist_s
 import surface_layout
 app.include_router(surface_layout.router(active_workspace,database,authorize,structure,record))
 
-app.include_router(guide_api.router(home,active_workspace,database,authorize,usage,materials))
-
 import library_api
 import guide_scopes
+import c3_changes
+changes=c3_changes.Service(home,active_workspace,database,Body,persist_sky,structure,record)
+app.include_router(changes.routes(authorize))
+app.include_router(guide_api.router(home,active_workspace,database,authorize,usage,materials,changes))
 app.include_router(library_api.router(home,active_workspace,database,authorize))
 app.include_router(public_sharing.c2_router(home,active_workspace,database,authorize))
 

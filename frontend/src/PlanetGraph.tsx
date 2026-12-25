@@ -10,10 +10,10 @@ type Graph = {
   evidence:{verification:{history:{passed:boolean}[]}}[]
 }
 type Props = {
-  path:string, root:string, onTarget:(bodyId:string, projectionId:string)=>void, onClose:()=>void, closeLabel?:string
+  path:string, root:string, onTarget:(bodyId:string, projectionId:string)=>void, onClose:()=>void, closeLabel?:string,onOpenApproval?:(relationId?:string)=>void,revision?:number
 }
 
-export function PlanetGraph({path,root,onTarget,onClose,closeLabel}:Props) {
+export function PlanetGraph({path,root,onTarget,onClose,closeLabel,onOpenApproval,revision}:Props) {
   const [trail,visit] = useState<Entry[]>([{entityId:root}])
   const [edge,highlight] = useState('')
   const [limit,expand] = useState(8)
@@ -30,6 +30,7 @@ export function PlanetGraph({path,root,onTarget,onClose,closeLabel}:Props) {
     else onClose()
   }
   useEffect(()=>{
+    setData(undefined)
     const controller = new AbortController()
     const query = new URLSearchParams({path,...entry})
     fetch('/api/v2/neighborhood?'+query,{signal:controller.signal}).then(async response=>{
@@ -38,7 +39,7 @@ export function PlanetGraph({path,root,onTarget,onClose,closeLabel}:Props) {
       if (!controller.signal.aborted) setData(result)
     }).catch(()=>{if (!controller.signal.aborted) setData(null)})
     return ()=>controller.abort()
-  },[entry,path])
+  },[entry,path,revision])
   const note = data?.notes.find(n=>n.id===data.entityId)
   const history = data?.evidence.flatMap(item=>item.verification.history) ?? []
   const title = (id:string)=>data?.notes.find(n=>n.id===id)?.body.split('\n')[0]
@@ -47,6 +48,7 @@ export function PlanetGraph({path,root,onTarget,onClose,closeLabel}:Props) {
     if (event.key==='Escape') {event.preventDefault(); back()}
   }}>
     <div className="graph-heading"><strong>知识关系图</strong><button onClick={back}>{trail.length>1?'返回上一节点':closeLabel ?? '返回星图'}</button></div>
+    {onOpenApproval&&<button type="button" onClick={()=>onOpenApproval()}>审阅关系与变更</button>}
     {data===null ? <button onClick={()=>navigate([...trail.slice(0,-1),{...entry}])}>读取失败，重试</button>
       : !data ? <p role="status">正在读取相邻知识…</p> : <>
       <h3 aria-live="polite">{title(data.entityId)}</h3>
@@ -77,6 +79,7 @@ export function PlanetGraph({path,root,onTarget,onClose,closeLabel}:Props) {
             }}>{title(other)}</button>
           </div>
           <small>来源笔记 · {source || '未知'}</small>
+          {onOpenApproval&&link.kind!=='投影'&&<button type="button" aria-label={'查看关系依据与审批 · '+title(link.node)+' '+link.kind+' '+title(link.target)} onClick={()=>onOpenApproval(link.id)}>查看依据与审批</button>}
         </article>
       })}
       {data.links.length>limit && <button onClick={()=>expand(limit+8)}>展开更多（剩余 {data.links.length-limit} 条）</button>}

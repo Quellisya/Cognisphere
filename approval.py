@@ -75,7 +75,8 @@ def router(current, database, authorize, Body, persist):
             if db.dialect.has_table(db, "graph_changes"):
                 history = [json.loads(item) for item in db.scalars(text(
                     "SELECT summary FROM graph_changes ORDER BY rowid DESC"))]
-            return dict(bodies=bodies, revision=revision, history=history)
+            import c3_changes
+            return dict(bodies=bodies, revision=revision, history=c3_changes.history(db)+history)
 
     def commit(data, key):
         root = workspace(data.path)
@@ -148,6 +149,13 @@ def router(current, database, authorize, Body, persist):
                      if original.get(uid) != after.get(uid)}
             if not delta:
                 raise HTTPException(422, "没有变更")
+            import c3_changes,library_api
+            ctx=library_api.context(current.parent,root,db)
+            policy=c3_changes.load_policy(current.parent,root)
+            for uid,(previous,next_body) in delta.items():
+                if (previous and not c3_changes.permitted(policy,ctx,[uid]) or next_body and
+                    not c3_changes.permitted(policy,{**ctx,"sky":after},[uid if previous else next_body["parent"]])):
+                    raise HTTPException(403,"原或目标归属权限禁止变更")
             persist(db, [Body.model_validate(b) for b in after.values()])
             change = str(uuid4())
             summary = dict(changeId=change, undoOf=undo_of, actor="创造者", proposalId=data.proposalId, version=data.version,

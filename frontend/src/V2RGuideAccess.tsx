@@ -7,13 +7,14 @@ type Policy='allow'|'deny'
 type PolicyPair={read:Policy;send:Policy}
 type DomainPolicy=PolicyPair&{id:string;name:string;overridden:boolean}
 type PolicySnapshot={revision:string|number;default:PolicyPair;domains:DomainPolicy[]}
-export type GuideScope={id:string;label:string;galaxyIds:string[];noteIds?:string[];parentId:string|null;remainingCalls:number;remainingInputChars:number;model:string;service:string;status?:string;cancelled?:boolean}
+export type GuideScope={id:string;label:string;galaxyIds:string[];noteIds?:string[];parentId:string|null;remainingCalls:number;remainingInputChars:number;model:string;service:string;status?:string;cancelled?:boolean;changeActions?:string[]}
 type Material={id:string;noteId?:string;source:string;region:string;version:string;strict:boolean;excerpt?:string;agentReadable?:boolean;shareEligible?:boolean;kind?:string;name?:string;title?:string;galaxyIds?:string[]}
 type GrantPreview={previewToken:string;scopeId:string;material:{id:string;version:string;excerpt:string;source:string;region:string};model:string;service:string;purpose:string}
 export type GuideMaterialGrant={grantToken:string;scopeId:string;materialId:string;version:string;purpose:string;model:string;service:string}
 type ScopedTools={scopeId:string;capabilities:{id:string;name:string;available:boolean}[]}
 type SearchResult={noteId:string;title:string;source:string;strict:boolean;agentReadable:boolean;shareEligible:boolean;excerpt?:string;matchOffset?:number|null;excerptOffset?:number;matchLength?:number;matchField?:'id'|'title'|'source'|'body'|'none'}
 type ScopeSearch={results:SearchResult[];omitted:number;total:number}
+type ChangePermit={scopeId:string;active:boolean;actions:string[]}
 type ScopeRequest={path:string;label:string;galaxyIds:string[];noteIds?:string[];maxCalls:number;maxInputChars:number}
 const base='/api/v2'
 async function request<T>(name:string,path:string,token:string,method='GET',body?:unknown,params:Record<string,string>={},signal?:AbortSignal){
@@ -32,7 +33,10 @@ export function GuideAccess({path,token,bodies,profile,purpose,usage,scope,grant
  const [catalog,setCatalog]=useState<Material[]>([]),[query,setQuery]=useState(''),[selected,setSelected]=useState(''),[preview,setPreview]=useState<GrantPreview>(),[scopeParents,setScopeParents]=useState<GuideScope[]>([])
  const [tools,setTools]=useState<ScopedTools>(),[results,setResults]=useState<ScopeSearch>(),[readSource,setReadSource]=useState<Material>()
  const boundary=useRef('');boundary.current=JSON.stringify([path,scope?.id,selected,purpose,profile?.revision,profile?.mode,profile?.model,profile?.address,profile?.endpoint])
+ const permitBoundary=useRef('');permitBoundary.current=JSON.stringify([path,scope?.id,profile?.revision,profile?.mode,profile?.model,profile?.address,profile?.endpoint])
+ const latestScope=useRef(scope);latestScope.current=scope
  const [status,setStatus]=useState(''),[error,setError]=useState(''),[busy,setBusy]=useState(false),[loading,setLoading]=useState(false),[reload,setReload]=useState(0)
+ const proposalAuthorized=!!scope&&!scope.parentId&&scope.changeActions?.includes('relation')===true
  const galaxies=bodies.filter(b=>b.kind==='星系'),selectable=fork&&scope?galaxies.filter(b=>scope.galaxyIds.includes(b.id)):galaxies
  const material=catalog.find(m=>m.id===selected),eligible=!!material&&!material.strict&&material.agentReadable!==false&&material.shareEligible!==false
  const validTask=label.trim().length>0&&(coreMode?noteLimits.length>0:chosen.length>0)&&chosen.length<=100&&noteLimits.length<=1000&&Number.isInteger(+calls)&&+calls>=1&&+calls<=50&&Number.isInteger(+chars)&&+chars>=1&&+chars<=500000&&(!fork||!!scope&&+calls<=scope.remainingCalls&&+chars<=scope.remainingInputChars)
@@ -51,6 +55,18 @@ export function GuideAccess({path,token,bodies,profile,purpose,usage,scope,grant
  async function createScope(){if(!validTask||!profile)return;await run(async()=>{const body:ScopeRequest={path,label:label.trim(),galaxyIds:coreMode?[]:chosen,maxCalls:+calls,maxInputChars:+chars,...((coreMode||fork)&&noteLimits.length?{noteIds:noteLimits}: {})};const parent=fork?scope:undefined;const value=await request<GuideScope>(parent?'/guide/scopes/'+encodeURIComponent(parent.id)+'/fork':'/guide/scopes',path,token,'POST',body);if(parent)setScopeParents(old=>[...old,parent]);else setScopeParents([]);resetMaterial();onScope(value);setFork(false);setLabel('');setChosen([]);setNoteLimits([]);setCoreMode(false);setStatus('当前任务范围已建立，仅包含建立时获准的资料。资料不会自动随消息发送。')})}
  async function closeScope(){if(!scope)return;await run(async()=>{try{await request('/guide/scopes/'+encodeURIComponent(scope.id)+'/cancel',path,token,'POST',{path})}catch(e){if(e instanceof GuideError&&[403,409].includes(e.status)){resetMaterial();onScope(undefined);setScopeParents([]);setFork(false);setStatus('旧任务已经失效，已退出；草稿保留。');return}throw e}resetMaterial();setFork(false);const parent=scopeParents.at(-1);if(parent){try{const value=await request<GuideScope>('/guide/scopes/'+encodeURIComponent(parent.id),path,token,'GET');setScopeParents(old=>old.slice(0,-1));onScope(value);setStatus('子任务已取消；恢复父任务实际剩余预算，草稿保留。');return}catch{}}onScope(undefined);setScopeParents([]);setStatus('任务已取消，未发送的资料授权失效；草稿保留。')})}
  async function returnParent(){const parent=scopeParents.at(-1);if(!parent)return;await run(async()=>{const value=await request<GuideScope>('/guide/scopes/'+encodeURIComponent(parent.id),path,token,'GET');setScopeParents(old=>old.slice(0,-1));resetMaterial();onScope(value);setFork(false);setStatus('已恢复父任务，沿用实际共享剩余预算。')})}
+ async function changeProposalPermit(allowed:boolean){
+  if(!scope||scope.parentId||(allowed&&(!enabled||profile?.nativeTools!=='supported')))return
+  const activeId=scope.id,stamp=permitBoundary.current
+  await run(async()=>{
+   const data=await request<ChangePermit>('/changes/scope-grant',path,token,'POST',{path,scopeId:activeId,actions:['relation'],allowed})
+   const active=latestScope.current
+   if(stamp!==permitBoundary.current||active?.id!==activeId)return
+   if(data.scopeId!==activeId||data.active!==allowed||!Array.isArray(data.actions)||data.actions.includes('relation')!==allowed)throw Error('提案权限回执与当前任务不一致，请刷新范围。')
+   onScope({...active,changeActions:data.actions})
+   setStatus(allowed?'已允许当前任务生成候选关系提案。正式变更仍需你逐项审阅并确认。':'已撤销本任务的关系提案权限。旧候选不能提交；已有正式变更不受影响。')
+  })
+ }
  async function discoverTools(){if(!scope)return;await run(async()=>{const snapshot=boundary.current;const data=await request<ScopedTools>('/guide/scopes/'+encodeURIComponent(scope.id)+'/tools',path,token,'GET');if(snapshot!==boundary.current)return;if(data.scopeId!==scope.id)throw Error('工具目录范围不一致。');setTools(data)})}
  async function searchTask(){if(!scope||!query.trim())return;await run(async()=>{setReadSource(undefined);setResults(undefined);const snapshot=boundary.current;const value=await request<ScopeSearch>('/guide/scopes/'+encodeURIComponent(scope.id)+'/search',path,token,'POST',{path,query:query.trim()});if(snapshot===boundary.current)setResults(value)})}
  async function readTaskSource(noteId:string){if(!scope)return;await run(async()=>{const snapshot=boundary.current;const row=await request<Material>('/guide/scopes/'+encodeURIComponent(scope.id)+'/notes/'+encodeURIComponent(noteId),path,token,'GET');if(snapshot!==boundary.current)return;if(row.noteId!==noteId||row.agentReadable===false)throw Error('资料不在当前任务读取范围。');setCatalog(old=>[...old.filter(m=>m.id!==row.id),row]);setSelected(row.id);onGrant(undefined);setPreview(undefined);setReadSource(row)})}
@@ -67,6 +83,13 @@ export function GuideAccess({path,token,bodies,profile,purpose,usage,scope,grant
    <small>跨星系共享资料分别取双方更严权限。允许仅表示有资格预览，发送仍需明确授权。</small><button type="button" disabled={busy} onClick={()=>void savePolicy()}>保存资料权限</button></>:<p>正在读取权限…</p>}</details>
    <div className="cg-access-budget" aria-label="当前任务预算"><h3>当前任务与预算</h3>{usage&&<pre>{usage}</pre>}
      {scope?<div data-testid="v2r-guide-current-scope" data-scope-id={scope.id}><strong>{scope.label}</strong><small>任务 ID · {scope.id}</small><p>剩余 {scope.remainingCalls} 次调用 · {scope.remainingInputChars} 输入字符（含协议/工具输入，非 Token 估算）</p><small>限定模型：{scope.model||'仅离线'} · {scope.service}；父子任务共享预算，切换服务、过期或重启不沿用授权。</small>
+        <details className="cg-access-proposal"><summary>关系提案权限</summary><p>独立于资料外发。允许模型在当前任务范围内生成候选关系；不会写入关系，正式提交还需另行确认。</p>
+          {scope.parentId?<p>子任务不能取得此权限；返回父任务审阅合并后的候选。</p>:<>
+            <p role="status" data-testid="v2r-guide-change-permit">{proposalAuthorized?'已授权当前任务生成候选':'当前任务未获候选提案权限'}</p>
+            {proposalAuthorized?<button type="button" disabled={busy} onClick={()=>void changeProposalPermit(false)}>撤销本任务提案权限</button>:<button type="button" disabled={busy||!enabled||profile?.nativeTools!=='supported'} onClick={()=>void changeProposalPermit(true)}>授权本任务生成关系提案</button>}
+            {!proposalAuthorized&&profile?.nativeTools!=='supported'&&<small>当前服务须先通过原生工具调用测试。</small>}
+          </>}
+        </details>
         <p>{scope.galaxyIds.map(id=>galaxies.find(g=>g.id===id)?.name??id).join('、')||'无资料范围'}</p><div className="cg-service-actions"><button type="button" disabled={busy||!profile} onClick={()=>{setFork(!fork);setChosen([]);setNoteLimits([]);setCoreMode(scope.galaxyIds.length===0);setLabel('');setCalls(String(Math.min(3,scope.remainingCalls)));setChars(String(Math.min(12000,scope.remainingInputChars)))}}>创建子任务</button>{scopeParents.length>0&&<button type="button" disabled={busy} onClick={()=>void returnParent()}>返回父任务</button>}<button type="button" disabled={busy} onClick={()=>void closeScope()}>取消当前任务</button></div></div>:<p>普通对话可不建立资料任务；选择资料或按章节执行工具前需手动限定范围和预算。</p>}
      {(!scope||fork)&&<div className="cg-scope-form"><label>任务名称<input value={label} maxLength={120} onChange={e=>setLabel(e.target.value)} placeholder="例如 CSAPP · 第六章"/></label><fieldset><legend>允许的星系范围</legend>{selectable.length?selectable.map(g=><label key={g.id} className="cg-inline-check"><input type="checkbox" disabled={coreMode} checked={chosen.includes(g.id)} onChange={e=>setChosen(old=>e.target.checked?[...old,g.id]:old.filter(id=>id!==g.id))}/>{g.name}</label>):<p>尚无真实星系。</p>}{(!fork||scope?.galaxyIds.length===0)&&<label className="cg-inline-check"><input type="checkbox" checked={coreMode} onChange={e=>{setCoreMode(e.target.checked);setCoreCatalog([]);setChosen([]);setNoteLimits([])}}/>待整理区（仅指定独立资料）</label>}</fieldset>{coreMode&&<fieldset><legend>选择待整理区实际资料</legend>{coreCatalog.length?coreCatalog.map(m=>{const id=m.noteId??m.id;return <label key={id} className="cg-inline-check"><input type="checkbox" checked={noteLimits.includes(id)} onChange={e=>setNoteLimits(old=>e.target.checked?[...old,id]:old.filter(x=>x!==id))}/>{m.title||m.source||id}{m.strict?' · 严格本地':''}</label>}):<p>没有获准且未归属的实际资料。</p>}</fieldset>}{!coreMode&&fork&&catalog.length>0&&<fieldset><legend>子任务限定资料（可选，不选则仅继承父任务合规范围）</legend>{catalog.filter((m,i)=>catalog.findIndex(x=>(x.noteId??x.id)===(m.noteId??m.id))===i).filter(m=>m.agentReadable!==false&&!m.strict).map(m=>{const id=m.noteId??m.id;return <label key={id} className="cg-inline-check"><input type="checkbox" checked={noteLimits.includes(id)} onChange={e=>setNoteLimits(old=>e.target.checked?[...old,id]:old.filter(x=>x!==id))}/>{m.title||m.source||id}</label>})}</fieldset>}<div className="cg-scope-limits"><label>调用预算（次）<input type="number" min={1} max={50} value={calls} onChange={e=>setCalls(e.target.value)}/></label><label>输入预算（字符）<input type="number" min={1} max={500000} value={chars} onChange={e=>setChars(e.target.value)}/></label></div><small>当前任务绑定已保存服务与模型；离线任务仅本地读取，不能外发。调用失败或取消可能已消耗预算；不足时不自动改用付费服务。</small><button type="button" disabled={busy||!validTask||!profile} onClick={()=>void createScope()}>{fork?'确认建立子任务':'建立资料任务'}</button>{fork&&<button type="button" onClick={()=>setFork(false)}>放弃子任务</button>}</div>}
    </div>

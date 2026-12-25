@@ -9,6 +9,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import {V2RNoteReader,type ReaderNote,type ReaderReference} from './V2RNoteReader'
 import {LibraryPrivacyCard,LibraryOwnership,LibraryHistory,LibraryDisclosure,LibraryMatchSnippet} from './V2RLibraryPanels'
 import {readLibraryNote,searchLibrary,readerAttachments,downloadLocalAttachment,matchForReader,type LibraryDetail,type LibrarySearch,type LibraryHit} from './V2RLibraryClient'
+import type {C3RelationKind} from './C3ApprovalClient'
 import './v2r-notes.css'
 
 import type { Body } from './BodyEditor'
@@ -22,11 +23,12 @@ const normal=(value:string)=>value.normalize('NFKC').toLowerCase()
 type StoredDraft={id?:string;source:string;body:string;expected_version?:string}
 type Target = { noteId?:string, bodyId?:string, query?:string, create?:boolean }
 type GrowthView = {bodies:Body[],choose:(body:Body)=>void,notes:Note[],projected:(id:string|undefined,target:string)=>boolean}
+export type C3NoteReview = ({kind:'create';node:string;target:string;relationKind:C3RelationKind;nodeTitle:string;targetTitle:string}|{kind:'remove';relationId:string}|{kind:'history'})&{noteId?:string;bodyId?:string}
 type NotesProps = {
   workspacePath:string, locate:(body:Body)=>void, token:string, bodies:Body[],
   renderGrowth?:(view:GrowthView)=>void, choose?:(body:Body)=>void,
   related?:React.RefObject<(id:string)=>string[]>, sky?:HTMLDivElement|null,
-  requested?:Target, onSaved?:()=>void, onOpenMap?:()=>void,workspaceId?:string,workspaceInstanceScope?:string
+  requested?:Target, onSaved?:()=>void, onOpenMap?:()=>void,workspaceId?:string,workspaceInstanceScope?:string,onReviewRelation?:(event:C3NoteReview)=>void
 }
 const blank = { source: '', body: '' }
 
@@ -56,7 +58,7 @@ function NoteEvidence({query}:{query:string}) {
 }
 
 export function Notes({workspacePath, locate, token, bodies, sky, renderGrowth, choose:chooseBody, related:lookup,
-  requested,onSaved,onOpenMap,workspaceId,workspaceInstanceScope}:NotesProps) {
+  requested,onSaved,onOpenMap,workspaceId,workspaceInstanceScope,onReviewRelation}:NotesProps) {
   const scoped=(action:string)=>'/api/v1/'+action+(action.includes('?')?'&':'?')+'path='+encodeURIComponent(workspacePath)
   const tr=useText()
   const modern=!renderGrowth&&!chooseBody&&!sky
@@ -216,6 +218,18 @@ export function Notes({workspacePath, locate, token, bodies, sky, renderGrowth, 
   }
 
   async function change(target: string, kind: string, remove = false) {
+    if(kind!=='投影'){
+      if(!onReviewRelation){report('无法直接修改正式关系。请在知识工作台打开关系与变更审批。');return}
+      if(!draft.id||!target||target===draft.id||!['依赖','应用','对比'].includes(kind)){report('无法建立关系，请选择两篇不同的已有笔记。');return}
+      const from={noteId:draft.id,bodyId:filter||undefined}
+      if(remove){
+        const found=links.find(link=>link.node===draft.id&&link.target===target&&link.kind===kind)
+        if(!found){report('无法定位该正式关系，请刷新。');return}
+        dialog.current?.close();onReviewRelation({kind:'remove',relationId:found.id,...from});return
+      }
+      const event:C3NoteReview={kind:'create',node:draft.id,target,relationKind:kind as C3RelationKind,nodeTitle:title(draft.id),targetTitle:title(target),...from}
+      dialog.current?.close();onReviewRelation(event);return
+    }
     saving(true)
     try {
       const response = await fetch(scoped('links?remove=' + remove), {
@@ -477,7 +491,8 @@ export function Notes({workspacePath, locate, token, bodies, sky, renderGrowth, 
     {modern&&onOpenMap&&<button type="button" className="v2r-note-secondary" onClick={onOpenMap}>查看三维星图</button>}
     {!!structure.history.length && <details>
       <summary>{tr("变更历史")}</summary>
-      <button disabled={busy} onClick={() => commit('undo')}>{tr("撤销上次变更")}</button>
+      {structure.history[0]?.label.startsWith('C3 · ')?<button disabled={busy||!onReviewRelation} onClick={()=>onReviewRelation?.({kind:'history',noteId:selected,bodyId:filter||undefined})}>查看审批变更与撤销</button>
+        :<button disabled={busy} onClick={() => commit('undo')}>{tr("撤销上次变更")}</button>}
       <ol reversed>{structure.history.map((item,i) => <li key={structure.revision-i}>{item.label}</li>)}</ol>
     </details>}
     {status.startsWith('无法') && <p role="alert">{status}</p>}
@@ -564,9 +579,9 @@ export function Notes({workspacePath, locate, token, bodies, sky, renderGrowth, 
         </select></label>
         <label>{tr("目标笔记")}<select name="target" onChange={() => show('')}>
           {notes.filter(n => n.id !== draft.id).map(n =>
-            <option key={n.id} value={n.id}>{n.body.trim().split('\n')[0]}</option>)}
+            <option key={n.id} value={n.id}>{heading(n)}{modern?' · '+(n.source||'未注明来源'):''}</option>)}
         </select></label>
-        <button disabled={busy}>{tr("建立联系")}</button>
+        <button disabled={busy}>{modern?'预览建立联系':tr("建立联系")}</button>
         <button type="button" disabled={busy || records.find(n => n.id === draft.id) !== draft}
           onClick={e => {const target=String(new FormData(e.currentTarget.form!).get('target'));const record=notes.find(item=>item.id===target);if(record&&isAI(record)!==isAI(draft)){report('个人笔记与 AI 笔记不能合并，请使用独立引用。');return}show(target)}}>{tr("预览合并")}</button>
         {preview && <section>
@@ -580,7 +595,7 @@ export function Notes({workspacePath, locate, token, bodies, sky, renderGrowth, 
           <div key={link.id}>
             <span>{tr(link.kind)} · {notes.find(n => n.id === link.target)?.body.trim().split('\n')[0] ?? '笔记缺失'}</span>
             <button type="button" disabled={busy} onClick={()=>followReference(link.target)}>阅读关联笔记</button>
-            <button type="button" disabled={busy} onClick={() => change(link.target, link.kind, true)}>{tr("移除联系")}</button>
+            <button type="button" disabled={busy} onClick={() => change(link.target, link.kind, true)}>{modern?'审查移除联系':tr("移除联系")}</button>
           </div>)}
       </form></LibraryDisclosure>}
       </div>}

@@ -4,6 +4,7 @@ from tempfile import TemporaryDirectory
 from uuid import uuid4
 
 from fastapi.testclient import TestClient
+from qa.c3_test_helpers import fixture_relation
 
 
 def check(c, path):
@@ -27,10 +28,12 @@ def check(c, path):
                       headers={"Idempotency-Key": str(uuid4())}).json()["id"]
 
     a, b, alias = map(capture, ["矩阵乘法", "向量", "矩阵积"])
-    for i, (target, kind) in enumerate([("b9999", "投影"), (b, "应用")]):
-        assert c.put("/api/v1/links", headers={"X-Revision": str(i)},
-                     json=dict(node=a, target=target, kind=kind)).is_success
-    assert c.post("/api/v1/merge", headers={"X-Revision":"2"}, json=dict(node=a,target=alias)).is_success
+    assert c.put("/api/v1/links", headers={"X-Revision": "0"},
+                 json=dict(node=a, target="b9999", kind="投影")).is_success
+    assert c.post("/api/v1/merge", headers={"X-Revision":"1"}, json=dict(node=a,target=alias)).is_success
+    # Preserve the same final resolved graph without asking an old merge to
+    # silently retarget an already confirmed modern relationship.
+    fixture_relation(c,path,alias,b,"应用")
     task = dict(source="学习日志", body_id=a, scope="计算训练", evidence="合成记录",
                 difficulty="普通知识学习", output="摘要", criteria=[dict(dimension="理解", standard="解释")])
     tid = c.post("/api/v1/tasks", json=task).json()["id"]

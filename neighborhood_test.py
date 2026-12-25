@@ -7,6 +7,7 @@ from tempfile import TemporaryDirectory
 from uuid import uuid4
 
 from fastapi.testclient import TestClient
+from qa.c3_test_helpers import fixture_relation
 
 
 class Model(BaseHTTPRequestHandler):
@@ -39,7 +40,7 @@ def check(client, path):
     first = link("ai", 0).json()["links"][0]["id"]
     second = link("math", 1).json()["links"][1]["id"]
     assert link("math", 2).json()["revision"] == 2
-    relation = link(b, 2, kind="对比").json()["links"][2]
+    relation = fixture_relation(client,path,a,b,"对比")
     bodies[0]["name"] = "renamed"
     assert save().is_success
 
@@ -86,7 +87,14 @@ def check(client, path):
     assert query(a, first).status_code == 404
     assert query(a, second).is_success
     synonym = capture("alias")
+    # A modern merge cannot silently repoint the earlier confirmed relation.
     assert client.post("/api/v1/merge", headers={"X-Revision": "4"},
+                       json=dict(node=a, target=synonym)).status_code==409
+    plan=client.post("/api/v2/changes/preview",json=dict(path=path,title="独立撤回合成关系",
+        operations=[dict(id="remove",kind="relation",action="remove",reason="明确解除再测合并",relation=relation)])).raise_for_status().json()
+    client.post("/api/v2/changes/"+plan["proposalId"]+"/confirm",
+        json=dict(path=path,version=plan["version"],requestKey=str(uuid4()))).raise_for_status()
+    assert client.post("/api/v1/merge", headers={"X-Revision": "5"},
                        json=dict(node=a, target=synonym)).is_success
     resolved = query(a, second).json()
     assert resolved["entityId"] == synonym

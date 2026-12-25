@@ -41,3 +41,6 @@
 .cg-reply-actions button{font-size:.85rem}
 .cg-suggestions ul{list-style:none;padding:0}.cg-suggestions li{padding:.7rem;border:1px solid var(--cg-line);border-radius:10px;margin:.6rem 0}
 @media(max-width:600px){.v2r-panel{padding-inline:10px;--cg-glass-filter:none;background:var(--cg-surface)}.cg-service-modes button{flex:1 1 45%;min-inline-size:0}.cg-service-settings,.cg-offline-guide{padding:.7rem}}
+.v2r-panel:is([data-panel-kind=approval],[data-panel-kind=evidence]){background:linear-gradient(155deg,#1c334c,#13243b 48%,#101d30);backdrop-filter:none;-webkit-backdrop-filter:none;overflow-wrap:anywhere}
+.v2r-panel:is([data-panel-kind=approval],[data-panel-kind=evidence])>header{background:#182a40}
+[data-cg-low-transparency=true] .v2r-panel:is([data-panel-kind=approval],[data-panel-kind=evidence]){background:#192a40}

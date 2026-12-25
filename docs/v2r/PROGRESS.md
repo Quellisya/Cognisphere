@@ -24,7 +24,7 @@ G0 由创造者于 2026-12-24 22:44:50（UTC+8）明确批准通过，见 [签�
 |G1|通过|创造者亲飞并验收返回路径|2026-12-25 11:24 创造者亲验后明确批准本版本基础功能通过。界面、美术、自然城镇、宇宙背景/核心/轨道及多类型行星最终整改另列 #124，F3/G5 发布硬门禁，不能冒充最终视觉通过。[签收](evidence/G1/owner.md) · [报告](evidence/G1/report.md) · [独审](evidence/G1/review.md) · [六路及多类型最终设计](evidence/G1/final-visual-plan.md)。|
 |C1|通过|从独立向导配置模型与恢复草稿|真实图形模型配置、隔离草稿/建议、私有 Skill 原生只读调用与后继回执、JR96恢复隔离/JR97独立AI笔记及同ID挂载；S09-P统一玻璃UI、真实轻量宏观星图/现有成长统计、固定3D场景侧栏。113前端测试、回环API、Chrome最终R09及独审通过。[报告](evidence/C1/report.md) · [独审](evidence/C1/review.md) · [实际工作台](evidence/C1/actual-workbench.png)。真实外部模型、C5宇宙精制资产、G2未验。|
 |C2|通过|跨页查找原文并管控外发|实际共享原文、精准检索、AI/个人笔记独立、版本恢复、源权限、原生任务与预算隔离、匿名公开预览；S09-P 桌面/移动统一阅读、同名来源及可读性修复。127前端测试、回环API、Chrome R10及独审通过。[报告](evidence/C2/report.md) · [独审](evidence/C2/review.md) · [实际笔记](evidence/C2/actual-archive-selected-list.png)。公开v2仅明确选中附件匿名元数据，C4导入待做；G2真实付费模型未验。|
-|C3|未开始|分级批准、冲突恢复与安全撤销|等待 C2|
+|C3|通过|分级批准、冲突恢复与安全撤销|统一真实手动/native提案审批、依赖差异选择、跨域严格及任务撤权、冲突重审/原子幂等/真实进程中断零半写、安全撤销及JR93独立证据与待证；S09-P 同一真实图列表、同坐标标签避让、键盘/移动端。142前端测试、回环API、Chrome R09及独审通过。[报告](evidence/C3/report.md) · [独审](evidence/C3/review.md) · [实际地图](evidence/C3/actual-grouped-coincident-labels-before-and-selected.png)。G2真实在线模型/#124未验。|
 |C4|未开始|对话共建并选择性导入星系|等待 C3|
 |C5|未开始|从碎片补齐多层与类比候选|等待 C4|
 |C6|未开始|跨会话回忆和分层清理|等待 C2|

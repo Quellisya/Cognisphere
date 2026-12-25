@@ -10,6 +10,7 @@ from uuid import uuid4
 from fastapi import APIRouter, Depends, HTTPException
 
 from portable import DB, META
+import notes
 
 volume = Path(os.environ["COGNISPHERE_VOLUME"]) if os.getenv("COGNISPHERE_VOLUME") else None
 
@@ -90,7 +91,8 @@ def routes(current, authorize):
             current.parent.mkdir(parents=True, exist_ok=True)
             pending = current.with_name(str(uuid4()) + ".tmp")
             pending.write_text(json.dumps({"path":str(root)}), "utf8")
-            pending.replace(current)
+            with notes.lock:
+                pending.replace(current)
             return workspace
         except (ValueError, KeyError, TypeError, OSError, sqlite3.Error):
             raise HTTPException(422, "invalid_workspace") from None

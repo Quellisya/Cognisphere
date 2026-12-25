@@ -9,6 +9,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest import TestCase, main
 from uuid import uuid4
+from qa.c3_test_helpers import fixture_relation
 
 class Migration(TestCase):
     def test_transfer(self):
@@ -29,8 +30,7 @@ class Migration(TestCase):
             def capture(body):
                 return ok(post("/api/v1/capture",headers={"Idempotency-Key":str(uuid4())},json={"body":body,"source":"fixture"}))["id"]
             a,b=capture("first note"),capture("second note")
-            link={"node":a,"target":b,"kind":"对比"}
-            ok(client.put("/api/v1/links",headers=headers|{"X-Revision":"0"},json=link))
+            fixture_relation(client,source,a,b,"对比",headers=headers)
             resource="/api/v1/resources/"+a
             ok(post(resource+"?save=true",headers={"X-Source":"sample.txt","Content-Type":"application/octet-stream"},content=b"attached sample"))
             client.get("/api/v1/weekly?zone=UTC")
@@ -85,8 +85,12 @@ class Migration(TestCase):
             with patch.object(portable,"FILE_LIMIT",2):
                 self.assertEqual(post("/api/v1/backup").status_code,200)
                 ok(load(package.content,root/"two"))
-            # Exactly the unpacked size fits; one fewer byte may not be exported.
-            with zipfile.ZipFile(io.BytesIO(package.content)) as reference:
+            # Exactly the current unpacked size fits. A data-only restore
+            # creates a fresh profile instance ID, changing the manifest size
+            # versus the original source package; measure this actual active copy.
+            current_package=post("/api/v1/backup")
+            self.assertEqual(current_package.status_code,200)
+            with zipfile.ZipFile(io.BytesIO(current_package.content)) as reference:
                 unpacked=sum(item.file_size for item in reference.infolist())
             with patch.object(portable,"LIMIT",unpacked-1):
                 self.assertEqual(post("/api/v1/backup").status_code,409)
