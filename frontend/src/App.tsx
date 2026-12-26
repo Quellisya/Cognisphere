@@ -7,6 +7,9 @@ import { V2RWorkbench } from './V2RWorkbench'
 import {readStableNoteLink,clearNoteLocation} from './StableNoteLink'
 import type { C3EvidenceSource } from './C3EvidenceReader'
 import type {D2MaintenanceTarget} from './D2MaintenanceClient'
+import type {D3NoteTarget} from './D3NoteRelationsPanel'
+import type {D4ReclassificationTarget} from './D4ReclassificationClient'
+import {readNavigation,resolveHistoricalDestination} from './V2RNavigationClient'
 import type { C3ApprovalProps } from './C3ApprovalFlow'
 import type { C3NoteReview } from './Notes'
 import {C6GuideBadge,type C6GuideForm} from './C6GuideVisual'
@@ -22,6 +25,8 @@ const Controls = lazy(() => import('./Controls').then(module => ({default:module
 const Notes = lazy(() => import('./Notes').then(module => ({default:module.Notes})))
 const Planner = lazy(() => import('./Planner').then(module => ({default:module.Planner})))
 const PlanetGraph = lazy(() => import('./PlanetGraph').then(module => ({default:module.PlanetGraph})))
+const D3NoteRelationsPanel=lazy(()=>import('./D3NoteRelationsPanel').then(m=>({default:m.D3NoteRelationsPanel})))
+const D4ReclassificationPanel=lazy(()=>import('./D4ReclassificationPanel').then(m=>({default:m.D4ReclassificationPanel})))
 const D2MaintenancePanel = lazy(() => import('./D2MaintenancePanel').then(module=>({default:module.D2MaintenancePanel})))
 const C6MemoryFlow=lazy(()=>import('./C6MemoryFlow').then(module=>({default:module.C6MemoryFlow})))
 const C5Flow = lazy(() => import('./C5Flow').then(module=>({default:module.C5Flow})))
@@ -32,20 +37,22 @@ const C3RelationPolicy = lazy(() => import('./C3RelationPolicy').then(module=>({
 const Sharing = lazy(() => import('./Sharing').then(module => ({default:module.Sharing})))
 
 export type Session = { bodies?: Body[], token: string, workspace: Workspace | null, workspaceId?:string, profileInstanceId?:string }
-type NoteTarget = { noteId?: string, bodyId?: string, query?: string, create?: boolean }
+type NoteTarget = { noteId?: string, bodyId?: string, query?: string, create?: boolean,read?:boolean }
 type ApprovalTarget=Pick<C3ApprovalProps,'proposalId'|'relationId'|'initialBodyId'|'initialDraft'|'initialRelationAction'|'initialTab'|'initialChangeId'>
 type GraphPanel={kind:'graph';id:string}
 type NotesPanel={kind:'notes';target?:NoteTarget;id:number}
 type AnalysisTarget={scopeId?:string;skillId?:string;skillVersion?:number;taskId?:string;resumeTaskId?:string;candidateId?:string;initialPrompt?:string;initialMode?:'chapters'|'analogy'|'planning';initialBodyId?:string}
 type MemoryPanel={kind:'memory';initialTab:'tasks'|'memory'|'settings';scopeId?:string;returnTo?:{kind:'guide'|'manage'}}
 type AnalysisPanel={kind:'analysis';target:AnalysisTarget;returnTo?:{kind:'guide'|'manage'}|MemoryPanel}
-type SuggestionsPanel={kind:'suggestions';target?:D2MaintenanceTarget;returnTo?:MemoryPanel|GraphPanel|{kind:'guide'|'manage'}}
-type ApprovalPanel={kind:'approval';target:ApprovalTarget;returnTo?:GraphPanel|NotesPanel|AnalysisPanel|MemoryPanel|SuggestionsPanel|{kind:'guide'}}
+type RelationInspectPanel={kind:'relation-inspect';target:D3NoteTarget;returnTo?:NotesPanel}
+type ReclassificationPanel={kind:'reclassification';target?:D4ReclassificationTarget;returnTo?:NotesPanel|{kind:'manage'}}
+type SuggestionsPanel={kind:'suggestions';target?:D2MaintenanceTarget;returnTo?:MemoryPanel|GraphPanel|RelationInspectPanel|{kind:'guide'|'manage'}}
+type ApprovalPanel={kind:'approval';target:ApprovalTarget;returnTo?:GraphPanel|NotesPanel|AnalysisPanel|MemoryPanel|SuggestionsPanel|RelationInspectPanel|{kind:'guide'}}
 type DomainTarget={proposalId?:string;initialMode?:'planet'|'domain'|'material'|'public';initialBodyId?:string;initialTitle?:string}
 type DomainPanel={kind:'domain';target:DomainTarget;returnTo?:AnalysisPanel|MemoryPanel|{kind:'guide'|'manage'}}
-type Panel = MemoryPanel | AnalysisPanel | DomainPanel | NotesPanel | SuggestionsPanel | {kind:'evidence';noteId:string;source?:C3EvidenceSource;returnTo:ApprovalPanel|DomainPanel|AnalysisPanel|MemoryPanel|SuggestionsPanel} | GraphPanel | ApprovalPanel | {kind:'manage'|'guide'|'today'}
+type Panel = MemoryPanel | AnalysisPanel | DomainPanel | NotesPanel | SuggestionsPanel | RelationInspectPanel | ReclassificationPanel | {kind:'evidence';noteId:string;source?:C3EvidenceSource;returnTo:ApprovalPanel|DomainPanel|AnalysisPanel|MemoryPanel|SuggestionsPanel|RelationInspectPanel} | GraphPanel | ApprovalPanel | {kind:'manage'|'guide'|'today'}
 type Viewer =
-  | {kind:'personal',focusId?:string,plotId?:string}
+  | {kind:'personal',focusId?:string,plotId?:string,historyId?:string,historyDestination?:boolean}
   | {kind:'demo'|'compare',bodies:Body[],focusId?:string}
   | {kind:'classic'}
   | {kind:'compat'}
@@ -100,6 +107,7 @@ export function App({session}:{session?:Session}) {
   const domain=panel?.kind==='domain'?panel:panel?.kind==='evidence'&&panel.returnTo.kind==='domain'?panel.returnTo:undefined
   const nestedParent=approval?.returnTo??domain?.returnTo
   const suggestions=panel?.kind==='suggestions'?panel:panel?.kind==='evidence'&&panel.returnTo.kind==='suggestions'?panel.returnTo:nestedParent?.kind==='suggestions'?nestedParent:undefined
+  const relationInspect=panel?.kind==='relation-inspect'?panel:panel?.kind==='evidence'&&panel.returnTo.kind==='relation-inspect'?panel.returnTo:nestedParent?.kind==='relation-inspect'?nestedParent:suggestions?.returnTo?.kind==='relation-inspect'?suggestions.returnTo:undefined
   const analysis=panel?.kind==='analysis'?panel:panel?.kind==='evidence'&&panel.returnTo.kind==='analysis'?panel.returnTo:nestedParent?.kind==='analysis'?nestedParent:undefined
   const memory=panel?.kind==='memory'?panel:panel?.kind==='evidence'&&panel.returnTo.kind==='memory'?panel.returnTo:nestedParent?.kind==='memory'?nestedParent:analysis?.returnTo?.kind==='memory'?analysis.returnTo:suggestions?.returnTo?.kind==='memory'?suggestions.returnTo:undefined
   const openGraph=panel?.kind==='graph'?panel:approval?.returnTo?.kind==='graph'?approval.returnTo:suggestions?.returnTo?.kind==='graph'?suggestions.returnTo:undefined
@@ -116,6 +124,10 @@ export function App({session}:{session?:Session}) {
   const drawerOrigin=useRef<HTMLElement|null>(null)
   const approvalOrigin=useRef<HTMLElement|null>(null)
   const suggestionOrigin=useRef<HTMLElement|null>(null)
+  const relationInspectOrigin=useRef<HTMLElement|null>(null)
+  const reclassificationOrigin=useRef<HTMLElement|null>(null)
+  const historyRequest=useRef<AbortController|undefined>(undefined)
+  const [historyError,setHistoryError]=useState('')
   const domainOrigin=useRef<HTMLElement|null>(null)
   const analysisOrigin=useRef<HTMLElement|null>(null)
   const memoryOrigin=useRef<HTMLElement|null>(null)
@@ -150,13 +162,46 @@ export function App({session}:{session?:Session}) {
     openPanel({kind:'guide'})
   }
   function openSuggestions(target?:D2MaintenanceTarget){
-    const returnTo:SuggestionsPanel['returnTo']=panel?.kind==='guide'||panel?.kind==='manage'?{kind:panel.kind}:panel?.kind==='memory'||panel?.kind==='graph'?panel:undefined
+    const returnTo:SuggestionsPanel['returnTo']=panel?.kind==='guide'||panel?.kind==='manage'?{kind:panel.kind}:panel?.kind==='memory'||panel?.kind==='graph'||panel?.kind==='relation-inspect'?panel:undefined
     if(returnTo)remember(suggestionOrigin)
     if(returnTo?.kind==='memory')rememberMemoryTask()
     if(viewer?.kind==='personal'&&!viewerGuide){
       beforeViewerGuide.current=panel;remember(viewerGuideOrigin);setViewerGuide(true);setGuideContext('star-map')
     }
     openPanel({kind:'suggestions',target,returnTo})
+  }
+  function openRelationInspect(target:D3NoteTarget){
+    if(!target.noteId)return
+    const returnTo:NotesPanel|undefined=panel?.kind==='notes'?{...panel,id:++requestId.current,target:{...panel.target,noteId:target.noteId,read:true}}:undefined
+    if(returnTo)remember(relationInspectOrigin)
+    if(viewer?.kind==='personal'&&!viewerGuide){
+      beforeViewerGuide.current=panel;remember(viewerGuideOrigin);setViewerGuide(true);setGuideContext('reading')
+    }
+    openPanel({kind:'relation-inspect',target,returnTo})
+  }
+  function openRelationReference(noteId:string){
+    if(panel?.kind!=='relation-inspect'||!noteId)return
+    evidenceOrigin.current={element:document.activeElement instanceof HTMLElement?document.activeElement:null,scroll:panelHost?.scrollTop??0}
+    show({kind:'evidence',noteId,returnTo:panel})
+    requestAnimationFrame(()=>{if(panelHost)panelHost.scrollTop=0})
+  }
+  function openReclassification(target?:D4ReclassificationTarget){
+    historyRequest.current?.abort();setHistoryError('')
+    const returnTo=panel?.kind==='notes'?{...panel,id:++requestId.current,target:{...panel.target,...(target?.noteId?{noteId:target.noteId,read:true}:{})}}:panel?.kind==='manage'?{kind:'manage' as const}:undefined
+    if(returnTo)remember(reclassificationOrigin)
+    openPanel({kind:'reclassification',target,returnTo})
+  }
+  async function locateMigrationHistory(historyId:string,target:'origin'|'current'){
+    if(!workspace||!token||panel?.kind!=='reclassification')return
+    historyRequest.current?.abort();setHistoryError('')
+    const controller=new AbortController();historyRequest.current=controller
+    try{
+      const snapshot=await readNavigation(workspace.path,controller.signal)
+      if(controller.signal.aborted||currentInstance.current!==instanceScope)return
+      const resolved=snapshot.workspaceId===workspaceId?resolveHistoricalDestination(snapshot,historyId,target):undefined
+      if(!resolved){setHistoryError('历史地址或当前归属已发生变化，请重新读取。');return}
+      openViewer({kind:'personal',focusId:resolved.targetPlanetId,plotId:resolved.targetPlotId,historyId:target==='origin'?historyId:undefined,historyDestination:target==='current'})
+    }catch{if(!controller.signal.aborted)setHistoryError('无法读取当前历史地址，请重试。')}
   }
   function openSuggestionEvidence(noteId:string,source:C3EvidenceSource){
     if(panel?.kind!=='suggestions'||!noteId||!source?.version||!Number.isInteger(source.offset)||source.offset<0||!Number.isInteger(source.length)||source.length<1)return
@@ -202,6 +247,11 @@ export function App({session}:{session?:Session}) {
       returnFocus(saved.element)
       return
     }
+    if(panel?.kind==='relation-inspect'&&panel.returnTo){show(panel.returnTo);returnFocus(relationInspectOrigin.current);return}
+    if(panel?.kind==='reclassification'){
+      historyRequest.current?.abort()
+      if(panel.returnTo){show(panel.returnTo);returnFocus(reclassificationOrigin.current);return}
+    }
     if(panel?.kind==='suggestions'&&panel.returnTo){
       if(panel.returnTo.kind==='memory'){returnMemoryTask(panel.returnTo);return}
       show(panel.returnTo);returnFocus(suggestionOrigin.current);return
@@ -238,7 +288,7 @@ export function App({session}:{session?:Session}) {
     }
   }
   function openApproval(target:ApprovalTarget={}){
-    const returnTo=panel?.kind==='guide'?{kind:'guide' as const}:panel?.kind==='graph'||panel?.kind==='analysis'||panel?.kind==='memory'||panel?.kind==='suggestions'?panel:undefined
+    const returnTo=panel?.kind==='guide'?{kind:'guide' as const}:panel?.kind==='graph'||panel?.kind==='analysis'||panel?.kind==='memory'||panel?.kind==='suggestions'||panel?.kind==='relation-inspect'?panel:undefined
     if(returnTo) remember(approvalOrigin)
     openPanel({kind:'approval',target,returnTo})
   }
@@ -385,6 +435,7 @@ export function App({session}:{session?:Session}) {
     return()=>controller.abort()
   },[workspace?.path,token])
 
+  useEffect(()=>{if(panel?.kind!=='reclassification')historyRequest.current?.abort()},[panel?.kind])
   useEffect(()=>{
     if(viewer && viewer.kind!=='classic' && viewer.kind!=='compat') sceneHeading.current?.focus({preventScroll:true})
   },[viewer])
@@ -416,7 +467,7 @@ export function App({session}:{session?:Session}) {
           onCloseWorkspace={()=>{choose(true);show(undefined)}} onOpenNotes={openNotes}
           onOpenToday={()=>openPanel({kind:'today'})} onOpenGraph={item=>openPanel({kind:'graph',id:item.id})}
           onOpenGuide={()=>openGuide('workbench')} onOpenReaderGuide={()=>openGuide('reading')} guideName={persona?.name} onOpenTasks={()=>openMemory('tasks')} onOpenManagement={()=>openPanel({kind:'manage'})}
-          onOpenSuggestions={openSuggestions} onOpenApproval={initialBodyId=>openApproval({initialBodyId})} onOpenDomain={initialBodyId=>openDomain({initialMode:'domain',initialBodyId})} onOpenAnalysis={initialBodyId=>openAnalysis({initialBodyId})} dashboardRevision={dashboardRevision}
+          onOpenSuggestions={openSuggestions} onOpenRelationInspect={openRelationInspect} onOpenReclassification={openReclassification} onOpenApproval={initialBodyId=>openApproval({initialBodyId})} onOpenDomain={initialBodyId=>openDomain({initialMode:'domain',initialBodyId})} onOpenAnalysis={initialBodyId=>openAnalysis({initialBodyId})} dashboardRevision={dashboardRevision}
           language={lang as 'zh-CN'|'en'} notesRevision={notesRevision}
           initialBodyId={locateId} locateRevision={locateRevision}
           workspaceId={workspaceId} coldNote={coldNote} onCloseColdNote={closeColdNote}
@@ -449,8 +500,8 @@ export function App({session}:{session?:Session}) {
         {isPersonal&&workspace&&token&&(panel || guideLoaded) && !choosing && <aside hidden={!panel||!!viewer&&!viewerGuide} className="v2r-panel" data-panel-kind={panel?.kind} aria-label={t('工作台工具')} ref={mountPanel}>
           <header>
             <h2 ref={drawerHeading} tabIndex={-1}>{t(panel?.kind==='guide'?'AI 向导':panel?.kind==='notes'?'列表与笔记':
-              panel?.kind==='today'?'学习计划':panel?.kind==='graph'?'知识关系图':panel?.kind==='suggestions'?'统一建议区':panel?.kind==='approval'?'关系与变更审批':panel?.kind==='evidence'?panel.returnTo.kind==='domain'||panel.returnTo.kind==='analysis'||panel.returnTo.kind==='memory'?'资料原文':'原始依据':panel?.kind==='domain'?'建星与建域审批':panel?.kind==='analysis'?'候选分析与协作':panel?.kind==='memory'?'向导任务与记忆':'管理')}</h2>
-            <button onClick={closePanel}>{t(panel?.kind==='guide'?'收起向导':panel?.kind==='evidence'?panel.returnTo.kind==='domain'?'返回建域审批':panel.returnTo.kind==='analysis'?'返回候选分析':panel.returnTo.kind==='memory'?'返回任务与记忆':'返回变更审批':(panel?.kind==='approval'||panel?.kind==='domain'||panel?.kind==='analysis'||panel?.kind==='memory')&&panel.returnTo?.kind==='guide'?'返回向导':(panel?.kind==='domain'||panel?.kind==='analysis'||panel?.kind==='memory')&&panel.returnTo?.kind==='manage'?'返回管理':(panel?.kind==='approval'||panel?.kind==='domain')&&panel.returnTo?.kind==='analysis'?'返回候选分析':(panel?.kind==='approval'||panel?.kind==='domain'||panel?.kind==='analysis')&&panel.returnTo?.kind==='memory'?'返回任务与记忆':panel?.kind==='approval'&&panel.returnTo?.kind==='graph'?'返回关系图':panel?.kind==='approval'&&panel.returnTo?.kind==='suggestions'?'返回建议':panel?.kind==='suggestions'&&panel.returnTo?.kind==='guide'?'返回向导':panel?.kind==='suggestions'&&panel.returnTo?.kind==='memory'?'返回任务':panel?.kind==='suggestions'&&panel.returnTo?.kind==='manage'?'返回管理':panel?.kind==='approval'&&panel.returnTo?.kind==='notes'?'返回笔记档案':viewerGuide?'返回三维探索':'返回工作台')}</button>
+              panel?.kind==='today'?'学习计划':panel?.kind==='graph'?'知识关系图':panel?.kind==='suggestions'?'统一建议区':panel?.kind==='relation-inspect'?'关系与原始依据':panel?.kind==='reclassification'?'知识重新归类':panel?.kind==='approval'?'关系与变更审批':panel?.kind==='evidence'?panel.returnTo.kind==='domain'||panel.returnTo.kind==='analysis'||panel.returnTo.kind==='memory'?'资料原文':'原始依据':panel?.kind==='domain'?'建星与建域审批':panel?.kind==='analysis'?'候选分析与协作':panel?.kind==='memory'?'向导任务与记忆':'管理')}</h2>
+            <button onClick={closePanel}>{t(panel?.kind==='guide'?'收起向导':panel?.kind==='evidence'?panel.returnTo.kind==='domain'?'返回建域审批':panel.returnTo.kind==='analysis'?'返回候选分析':panel.returnTo.kind==='memory'?'返回任务与记忆':panel.returnTo.kind==='relation-inspect'?'返回关系原始依据':'返回变更审批':(panel?.kind==='approval'||panel?.kind==='domain'||panel?.kind==='analysis'||panel?.kind==='memory')&&panel.returnTo?.kind==='guide'?'返回向导':(panel?.kind==='domain'||panel?.kind==='analysis'||panel?.kind==='memory')&&panel.returnTo?.kind==='manage'?'返回管理':(panel?.kind==='approval'||panel?.kind==='domain')&&panel.returnTo?.kind==='analysis'?'返回候选分析':(panel?.kind==='approval'||panel?.kind==='domain'||panel?.kind==='analysis')&&panel.returnTo?.kind==='memory'?'返回任务与记忆':panel?.kind==='approval'&&panel.returnTo?.kind==='graph'?'返回关系图':(panel?.kind==='approval'||panel?.kind==='suggestions')&&panel.returnTo?.kind==='relation-inspect'?'返回关系原始依据':(panel?.kind==='relation-inspect'||panel?.kind==='reclassification')&&panel.returnTo?.kind==='notes'?'返回原始笔记':panel?.kind==='approval'&&panel.returnTo?.kind==='suggestions'?'返回建议':panel?.kind==='suggestions'&&panel.returnTo?.kind==='guide'?'返回向导':panel?.kind==='suggestions'&&panel.returnTo?.kind==='memory'?'返回任务':panel?.kind==='suggestions'&&panel.returnTo?.kind==='manage'?'返回管理':panel?.kind==='approval'&&panel.returnTo?.kind==='notes'?'返回笔记档案':viewerGuide?'返回三维探索':'返回工作台')}</button>
           </header>
           <LoadBoundary key={workspace.path} fallback={<p role="alert">{t('无法加载工作台工具，请刷新后重试。')}</p>}>
             <Suspense fallback={<p role="status">{t('正在加载…')}</p>}>
@@ -501,8 +552,19 @@ export function App({session}:{session?:Session}) {
                 key={instanceScope+':'+panel.noteId+':'+(panel.source?.version??'current')} path={workspace.path} noteId={panel.noteId} source={panel.source} workspaceId={workspaceId}/>
               </Suspense>}
               {panel?.kind==='notes' && <Notes key={instanceScope+":"+panel.id} workspacePath={workspace.path} workspaceId={workspaceId} workspaceInstanceScope={instanceScope} token={token} bodies={bodies}
-                locate={locateBody} requested={panel.target} onSaved={()=>reloadNotes(value=>value+1)} onReviewRelation={reviewNoteRelation}
+                locate={locateBody} requested={panel.target} onSaved={()=>reloadNotes(value=>value+1)} onReviewRelation={reviewNoteRelation} onOpenRelationInspect={openRelationInspect} onOpenReclassification={openReclassification}
                 onOpenMap={()=>openViewer({kind:'personal',focusId:panel.target?.bodyId})}/>}
+              {relationInspect&&<section hidden={panel?.kind!=='relation-inspect'} data-testid="v2r-d3-relation-drawer">
+                <D3NoteRelationsPanel key={'d3:'+instanceScope+':'+relationInspect.target.noteId} path={workspace.path} token={token} workspaceIdentity={instanceScope} workspaceId={workspaceId}
+                  target={relationInspect.target} visible={panel?.kind==='relation-inspect'} refreshRevision={notesRevision+dashboardRevision}
+                  onOpenReference={openRelationReference} onOpenSuggestion={suggestionId=>openSuggestions({tab:'suggestions',suggestionId})}
+                  onOpenRelation={relationId=>openApproval({relationId})}/>
+              </section>}
+              {panel?.kind==='reclassification'&&<section data-testid="v2r-d4-reclassification-drawer">
+                {historyError&&<p role="alert">{historyError}</p>}
+                <D4ReclassificationPanel key={'d4:'+instanceScope} path={workspace.path} token={token} workspaceIdentity={instanceScope} bodies={bodies} target={panel.target}
+                  visible={!viewer} refreshRevision={dashboardRevision} onApplied={applyChange} onLocateHistory={(id,target)=>void locateMigrationHistory(id,target)}/>
+              </section>}
               {suggestions&&<section hidden={panel?.kind!=='suggestions'} data-testid="v2r-d2-suggestions-drawer">
                 <D2MaintenancePanel key={'d2:'+instanceScope} workspaceIdentity={instanceScope} path={workspace.path} token={token}
                   visible={panel?.kind==='suggestions'} target={suggestions.target} refreshRevision={dashboardRevision}
@@ -537,7 +599,7 @@ export function App({session}:{session?:Session}) {
           <UniverseScene key={viewer.kind==='personal'?instanceScope:viewer.kind} bodies={viewer.kind==='personal'?bodies:viewer.bodies} focusId={viewer.focusId} onClose={closeViewer}
             workspacePath={viewer.kind==='personal'?workspace?.path:undefined} token={viewer.kind==='personal'?token:undefined}
             workspaceId={viewer.kind==='personal'?workspaceId:undefined} workspaceInstanceScope={viewer.kind==='personal'?instanceScope:undefined}
-            initialPlotId={viewer.kind==='personal'?viewer.plotId:undefined} onOpenReaderGuide={viewer.kind==='personal'?()=>openGuide('reading'):undefined} guideName={persona?.name} guideOverlayActive={viewerGuide&&!!panel} onOpenMaintenanceSuggestion={viewer.kind==='personal'?suggestionId=>openSuggestions({tab:'suggestions',suggestionId}):undefined}/>
+            initialPlotId={viewer.kind==='personal'?viewer.plotId:undefined} initialHistoryId={viewer.kind==='personal'?viewer.historyId:undefined} initialHistoryDestination={viewer.kind==='personal'?viewer.historyDestination:undefined} onOpenRelationInspect={viewer.kind==='personal'?openRelationInspect:undefined} onOpenReaderGuide={viewer.kind==='personal'?()=>openGuide('reading'):undefined} guideName={persona?.name} guideOverlayActive={viewerGuide&&!!panel} navigationRevision={dashboardRevision+approvalPolicyRevision+notesRevision} onOpenMaintenanceSuggestion={viewer.kind==='personal'?suggestionId=>openSuggestions({tab:'suggestions',suggestionId}):undefined}/>
         </Suspense>
       </LoadBoundary>
     </main>}

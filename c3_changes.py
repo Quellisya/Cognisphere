@@ -69,7 +69,7 @@ class Operation(Strict):
     reason: str = Field(min_length=1, max_length=500)
     dependsOn: list[KEY] = Field(default_factory=list, max_length=50)
     kind: Literal["body", "relation", "evidence"]
-    action: Literal["create", "reuse", "move", "remove", "update", "attach", "withdraw"]
+    action: Literal["create", "reuse", "move", "remove", "update", "attach", "withdraw", "restore"]
     body: dict | None = None
     relation: Relation | None = None
     evidence: Proof | None = None
@@ -284,8 +284,8 @@ def proof_state(db,edge,bundle,records,aliases=frozenset()):
     entries=bundle["proofs"]
     found={}
     source_groups=set()
-    stances={}
-    for uid,p in entries.items():
+    stances={};independent_stances={};source_stances={};root_ids={}
+    for uid,p in sorted(entries.items(),key=lambda pair:(pair[1]["ordinal"],pair[0])):
         source=records.get(p["noteId"]) if p["noteId"] not in aliases else None
         valid=False;loc=None;current=None;excerpt=""
         if source is not None:
@@ -309,13 +309,15 @@ def proof_state(db,edge,bundle,records,aliases=frozenset()):
                         and isinstance(note.get("source"),str) and bool(note["source"].strip())
                         and (not p.get("originKey") or source_identity(note["source"])==p["originKey"]))))
             if loc is not None and not p["withdrawn"]:excerpt=body[loc:loc+length]
-        copied=bool(source and p["method"]=="original" and
-                    any((p["normalizedDigest"]==other["normalizedDigest"] or
-                         (p.get("originKey") is not None and p["originKey"]==other.get("originKey"))) and
-                        normalize(p["claim"])==normalize(other["claim"]) and
-                        normalize(p["conditions"])==normalize(other["conditions"])
-                        and other["method"]=="original" and other["ordinal"]<p["ordinal"]
-                        for other in entries.values()))
+        matches=[(other_id,other) for other_id,other in entries.items()
+                 if other["method"]=="original" and other["ordinal"]<p["ordinal"]
+                 and normalize(p["claim"])==normalize(other["claim"])
+                 and normalize(p["conditions"])==normalize(other["conditions"])
+                 and (p["noteId"]==other["noteId"] or p["normalizedDigest"]==other["normalizedDigest"]
+                      or (p.get("originKey") is not None and p["originKey"]==other.get("originKey")))]
+        copied=bool(source and p["method"]=="original" and matches)
+        prior=min(matches,key=lambda pair:(pair[1]["ordinal"],pair[0]))[0] if matches else uid
+        root_ids[uid]=root_ids.get(prior,prior)
         # An identical quote does not create a second independent original.
         # A replacement with distinct proof can establish fresh support.
         found[uid]=dict(id=uid,noteId=p["noteId"],sourceVersion=p["sourceVersion"],currentVersion=current,
@@ -328,44 +330,126 @@ def proof_state(db,edge,bundle,records,aliases=frozenset()):
             group=(normalize(p["claim"]),normalize(p["conditions"]))
             if found[uid]["independent"]:
                 source_groups.add((p["noteId"],group,p["stance"]))
+                independent_stances.setdefault(group,set()).add(p["stance"])
+            source_stances.setdefault((group,root_ids[uid]),set()).add(p["stance"])
             stances.setdefault(group,set()).add(p["stance"])
     # Derivatives are visible but only valid while their real origin is valid;
     # no derivative chain or exact copy may revive a withdrawn origin.
     for p in found.values():
         if p["method"]=="derivative":
             p["valid"] &= bool(p["originIds"]) and all(found.get(x,{}).get("independent",False) for x in p["originIds"])
-        p["conflict"]=len(stances.get((normalize(p["claim"]),normalize(p["conditions"])),set()))>1
-    conflict=any(len(k)>1 for k in stances.values())
+        group=(normalize(p["claim"]),normalize(p["conditions"]))
+        p["independentConflict"]=len(independent_stances.get(group,set()))>1
+        p["sourceConflict"]=any(g==group and len(values)>1 for (g,_),values in source_stances.items())
+        p["conflict"]=p["independentConflict"] or p["sourceConflict"]
+    independent_conflict=any(len(k)>1 for k in independent_stances.values())
+    source_conflict=any(len(k)>1 for k in source_stances.values())
+    conflict=independent_conflict or source_conflict
     support=sum(1 for origin in source_groups if origin[2]=="support")
     required={tuple(key) for key in bundle.get("requiredClaims",[])}
     supported={group for _,group,stance in source_groups if stance=="support"}
     return dict(status="confirmed" if support and required<=supported and not conflict and import_valid(edge)
                 and endpoints_present(edge,records,aliases) else "pending",
-                conflict=conflict,independentCount=support,evidence=list(found.values()),
+                conflict=conflict,independentConflict=independent_conflict,sourceConflict=source_conflict,
+                independentCount=support,evidence=list(found.values()),
                 claimStates=[dict(claim=claim,conditions=cond,supported=(claim,cond) in supported,
-                                  required=(claim,cond) in required,conflict=len(stances.get((claim,cond),set()))>1)
+                                  required=(claim,cond) in required,
+                                  independentConflict=len(independent_stances.get((claim,cond),set()))>1,
+                                  sourceConflict=any(g==(claim,cond) and len(values)>1 for (g,_),values in source_stances.items()),
+                                  conflict=len(independent_stances.get((claim,cond),set()))>1 or
+                                           any(g==(claim,cond) and len(values)>1 for (g,_),values in source_stances.items()))
                              for claim,cond in sorted(required|stances.keys())])
 
 
+def _inactive_note_ids(db,rows):
+    import surface_layout as surface
+    sky=library_api.bodies(db);membership={}
+    def add(uid,bid):
+        if surface.is_planet(sky.get(bid),sky):membership.setdefault(uid,[]).append(bid)
+    for plot in surface.rows(db):
+        for uid in {plot["sourceNoteId"],*plot.get("noteRefs",[])}:add(uid,plot["planetId"])
+    for row in rows:
+        if row["kind"]=="投影":add(row["node"],row["target"])
+    return {uid for uid,bids in membership.items() if not any(surface.active_body(bid,sky) for bid in bids)}
+
+
 def effective_links(db, records, rows=None, aliases=frozenset()):
-    """Exclude pending managed edges from all confirmed navigation/inference."""
-    rows=link_rows(db).values() if rows is None else rows
-    managed_rows=evidence_rows(db)
+    """Exclude pending managed and archived-only edges from confirmed inference."""
+    rows=list(link_rows(db).values() if rows is None else rows)
+    managed_rows=evidence_rows(db);inactive=_inactive_note_ids(db,rows)
     return [dict(edge) for edge in rows if edge["kind"]=="投影" or
-            (import_valid(edge) and endpoints_present(edge,records,aliases) and
+            (import_valid(edge) and endpoints_present(edge,records,aliases)
+             and edge["node"] not in inactive and edge["target"] not in inactive and
              (edge["id"] not in managed_rows or
               proof_state(db,edge,managed_rows[edge["id"]],records,aliases)["status"]=="confirmed"))]
+
+
+def readable_relation_note(ctx,uid):
+    return uid in ctx["records"] and uid not in ctx["aliases"] and library_api.policy_for(
+        ctx["policy"],galaxies_for(ctx,uid))["read"]
+
+
+def active_relation_note(ctx,uid):
+    import surface_layout as surface
+    sky=ctx["sky"];planets=[bid for bid in ctx["domain"].get(uid,[]) if surface.is_planet(sky.get(bid),sky)]
+    return not planets or any(surface.active_body(bid,sky) for bid in planets)
+
+
+def redact_relation(row,ctx):
+    """Live read projection only; does not modify stored proof validity."""
+    if row is None:return None
+    if any(not readable_relation_note(ctx,row[k]) for k in ("node","target")):return None
+    all_proofs=row.get("evidence",[])
+    accessible=[q for q in all_proofs if readable_relation_note(ctx,q.get("noteId"))]
+    if len(accessible)==len(all_proofs):return row
+    ids={q["id"] for q in accessible}
+    claims={(normalize(q["claim"]),normalize(q["conditions"])) for q in accessible}
+    states=row.get("claimStates",[])
+    visible_states=[q for q in states if (normalize(q["claim"]),normalize(q["conditions"])) in claims]
+    return {**row,"evidence":[{**q,"originIds":[i for i in q.get("originIds",[]) if i in ids]} for q in accessible],
+            "claimStates":visible_states,"redactedEvidenceCount":len(all_proofs)-len(accessible),
+            "redactedClaimCount":len(states)-len(visible_states)}
+
+def pending_links(db,ctx,rows=None):
+    """Visible pending identity only; never eligible for navigation/inference.
+
+    Both original note endpoints must be locally available in at least one
+    active domain and readable under the stricter applicable read policy.
+    A denied source cannot be surfaced through a route or excerpt.
+    """
+    import surface_layout as surface
+    sky=ctx["sky"];records=ctx["records"];aliases=ctx["aliases"]
+    managed=evidence_rows(db)
+    if rows is None:rows=link_rows(db).values()
+    def available(uid):
+        if not readable_relation_note(ctx,uid):return False
+        members=ctx["domain"].get(uid,[])
+        return any(surface.is_planet(sky.get(bid),sky) and surface.active_body(bid,sky) for bid in members)
+    result=[]
+    for edge in rows:
+        if edge["kind"]=="投影" or edge["id"] not in managed:continue
+        if not available(edge["node"]) or not available(edge["target"]):continue
+        if proof_state(db,edge,managed[edge["id"]],records,aliases)["status"]=="pending":
+            result.append({**edge,"status":"pending"})
+    return result
+
+
+def redact_commit_result(result,ctx):
+    if "relationStates" not in result:return result
+    return {**result,"relationStates":[visible for row in result["relationStates"]
+                      if (visible:=redact_relation(row,ctx)) is not None]}
 
 
 def named_relation(edge,bundles,ctx):
     if edge is None:return None
     def name(uid):
         return library_api.title(ctx["records"][uid][1]) if uid in ctx["records"] else uid
-    return {**edge,"nodeTitle":name(edge["node"]),"targetTitle":name(edge["target"]),
+    if not readable_relation_note(ctx,edge["node"]) or not readable_relation_note(ctx,edge["target"]):return None
+    return redact_relation({**edge,"nodeTitle":name(edge["node"]),"targetTitle":name(edge["target"]),
         **(proof_state(ctx["db"],edge,bundles[edge["id"]],ctx["records"],ctx["aliases"])
         if edge["id"] in bundles else dict(
             status="legacy" if import_valid(edge) and endpoints_present(edge,ctx["records"],ctx["aliases"]) else "pending",
-            independentCount=0,evidence=[],conflict=False))}
+            independentCount=0,evidence=[],conflict=False))},ctx)
 
 
 class Service:
@@ -552,6 +636,8 @@ class Service:
             if not r or r["node"]==r["target"] or not {r["node"],r["target"]}<=ctx["records"].keys()-ctx["aliases"].keys():
                 fail(422,"endpoint","关系需两条不同且可解析的稳定原始笔记 ID")
             authorized((r["node"],r["target"]))
+            if any(not readable_relation_note(ctx,uid) for uid in (r["node"],r["target"])):
+                fail(403,"relation-read-denied","关系两端当前读取权限不足")
         def bundle_auth(bundle,r):
             prior_ids=[x["noteId"] for x in bundle["proofs"].values() if x["noteId"] in ctx["records"] and not x["withdrawn"]]
             authorized([r["node"],r["target"],*prior_ids])
@@ -621,7 +707,7 @@ class Service:
                             after_proofs.setdefault(rid,empty_proof())
                             needs_basis[rid]=uid
                 else:
-                    if action not in {"attach","withdraw"}:fail(422,"proof-shape","不支持的依据操作")
+                    if action not in {"attach","withdraw","restore"}:fail(422,"proof-shape","不支持的依据操作")
                     e=op["evidence"];rid=relation_ids.get(e["relationId"],e["relationId"])
                     edge=after_links.get(rid)
                     if not edge or edge["kind"]=="投影":
@@ -636,12 +722,34 @@ class Service:
                             fail(409,"proof-missing","依据已撤回或不存在")
                         authorized([edge["node"],edge["target"],before["noteId"]])
                         after={**before,"withdrawn":True}
+                    elif action=="restore":
+                        if p["origin"]!="manual":fail(403,"proof-restore-user","恢复原依据必须由创造者明确预览")
+                        evidence_id=e.get("id")
+                        before=bundle["proofs"].get(evidence_id)
+                        if not before or not before["withdrawn"]:
+                            fail(409,"proof-restore-state","只恢复已撤回的稳定原依据")
+                        if any(e.get(key) is not None for key in ("noteId","sourceVersion","offset","length","claim","conditions")):
+                            fail(422,"proof-restore-shape","恢复原依据不重新指定来源、结论或片段")
+                        authorized([edge["node"],edge["target"],before["noteId"]])
+                        if any(not active_relation_note(ctx,uid) for uid in (edge["node"],edge["target"])):
+                            fail(409,"proof-restore-archived","已归档端点不能恢复正式航道")
+                        for source_id in (edge["node"],edge["target"],before["noteId"]):
+                            if source_id not in ctx["records"] or source_id in ctx["aliases"] or not library_api.policy_for(
+                                ctx["policy"],galaxies_for(ctx,source_id))["read"]:
+                                fail(403,"proof-restore-source","原依据或关系端点当前不可访问")
+                        after={**before,"withdrawn":False}
+                        repaired={**bundle,"proofs":{**bundle["proofs"],evidence_id:after}}
+                        check=next(q for q in proof_state(db,edge,repaired,ctx["records"],ctx["aliases"])["evidence"] if q["id"]==evidence_id)
+                        if not check["valid"]:
+                            fail(409,"proof-restore-anchor","原依据锚点、版本或依赖源当前无效，不能恢复")
                     else:
                         evidence_id=proof_ids[uid];note_id=e.get("noteId")
                         needed={"noteId","sourceVersion","offset","length","claim","conditions"}
                         if not needed<=e.keys() or note_id not in ctx["records"] or note_id in ctx["aliases"] or e.get("id"):
                             fail(422,"proof-source","依据需稳定原文、版本、位置、结论与适用条件")
                         authorized([edge["node"],edge["target"],note_id])
+                        if not readable_relation_note(ctx,note_id):
+                            fail(403,"proof-read-denied","原始依据当前读取权限不足")
                         note=ctx["records"][note_id][1];pos=e["offset"];length=e["length"]
                         quote=note["body"][pos:pos+length]
                         if note["expected_version"]!=e["sourceVersion"] or len(quote)!=length or not quote.strip():
@@ -666,9 +774,9 @@ class Service:
                             stance=e["stance"],relation=edge_key(edge),withdrawn=False,
                             ordinal=max((s["ordinal"] for s in bundle["proofs"].values()),default=0)+1)
                     def show(proof):
-                        if proof is None:return None
-                        preview_state=proof_state(db,edge,dict(proofs={evidence_id:proof}),ctx["records"],ctx["aliases"])
-                        return {**preview_state["evidence"][0],"relationId":rid}
+                        if proof is None or not readable_relation_note(ctx,proof["noteId"]):return None
+                        preview_state=proof_state(db,edge,{**bundle,"proofs":{**bundle["proofs"],evidence_id:proof}},ctx["records"],ctx["aliases"])
+                        return {**next(value for value in preview_state["evidence"] if value["id"]==evidence_id),"relationId":rid}
                     item.update(before=show(before),after=show(after))
                     if uid in selected:
                         bundle["proofs"][evidence_id]=after
@@ -711,13 +819,15 @@ class Service:
         active_edges={uid for uid in before["links"].keys()|after["links"].keys()
                       if before["links"].get(uid)!=after["links"].get(uid) or before["proofs"].get(uid)!=after["proofs"].get(uid)}
         def view(material):
-            return [named_relation(edge,material["proofs"],ctx) for uid,edge in sorted(material["links"].items())
-                    if uid in active_edges and edge["kind"]!="投影"]
+            return [row for uid,edge in sorted(material["links"].items())
+                    if uid in active_edges and edge["kind"]!="投影"
+                    if (row:=named_relation(edge,material["proofs"],ctx)) is not None]
         node_ids={edge[k] for material in (before,after) for uid,edge in material["links"].items()
-                  if uid in active_edges for k in ("node","target")}
+                  if uid in active_edges and all(readable_relation_note(ctx,edge[k]) for k in ("node","target"))
+                  for k in ("node","target")}
         targets=[]
         for uid in sorted(node_ids):
-            if uid in ctx["records"]:
+            if readable_relation_note(ctx,uid):
                 info=library_api.info(ctx,uid)
                 targets.append(dict(id=uid,title=info["title"],planetId=next(iter(info["planetIds"]),None),
                                     galaxyId=next(iter(info["galaxyIds"]),None)))
@@ -749,13 +859,13 @@ class Service:
                 else:after[model][uid]=prior
                 if model=="links":
                     for e in (applied,prior):
-                        if e and not permitted(policy,ctx,[e["node"],e["target"]]):
+                        if e and (not permitted(policy,ctx,[e["node"],e["target"]]) or any(not readable_relation_note(ctx,u) for u in (e["node"],e["target"]))):
                             blocking.append("当前两端权限禁止逆向调整")
                 if model=="proofs":
                     edge=before["links"].get(uid) or after["links"].get(uid)
                     proof_sources=[entry["noteId"] for bundle in (applied,prior) if bundle for entry in bundle["proofs"].values()
                                    if not entry["withdrawn"] and entry["noteId"] in ctx["records"]]
-                    if edge and not permitted(policy,ctx,[edge["node"],edge["target"],*proof_sources]):
+                    if edge and (not permitted(policy,ctx,[edge["node"],edge["target"],*proof_sources]) or any(not readable_relation_note(ctx,u) for u in (edge["node"],edge["target"],*proof_sources))):
                         blocking.append("当前关系或原始依据的归属权限禁止撤销")
                 if model=="bodies":
                     candidates=[(b.get("parent") or b["id"]) for b in (applied,prior) if b]
@@ -783,7 +893,8 @@ class Service:
 
     def read_relations(self,root,db):
         ctx,_,links,proofs,_=self.state(root,db)
-        return {"relations":[named_relation(e,proofs,ctx) for e in links.values() if e["kind"]!="投影"]}
+        return {"relations":[row for e in links.values() if e["kind"]!="投影"
+                             if (row:=named_relation(e,proofs,ctx)) is not None]}
 
     def confirm(self,root,db,uid,data):
         db.exec_driver_sql("BEGIN IMMEDIATE")
@@ -798,12 +909,16 @@ class Service:
         if old:
             if old["signature"]!=signature:
                 fail(409,"request-conflict","幂等键已用于其他内容")
-            return json.loads(old["result"])
+            result=json.loads(old["result"])
+            current=self.state(root,db)[0]
+            return redact_commit_result(result,current)
         old=db.execute(text("SELECT * FROM c3_commits WHERE instance=:instance AND proposal=:id"),
                        dict(instance=instance,id=uid)).mappings().first()
         if old:
             if old["signature"]!=signature:fail(409,"version-conflict","此提案其他版本已经提交")
-            return json.loads(old["result"])
+            result=json.loads(old["result"])
+            current=self.state(root,db)[0]
+            return redact_commit_result(result,current)
         p=self.plan(root,uid)
         self.expect_version(p,data.version)
         if p["status"]!="preview":fail(409,"paused","请先恢复并重新预览，暂停状态不能确认")
@@ -847,8 +962,9 @@ class Service:
         after_ctx,_,actual_links,actual_proofs,revision=self.state(root,db)
         result=dict(changeId=change,proposalId=uid,version=p["version"],bodies=list(after_ctx["sky"].values()),
                     focusId=next((i for i,(prior,new) in delta["bodies"].items() if prior is None and new is not None),""),
-                    revision=revision,relationStates=no_original([named_relation(actual_links[rid],actual_proofs,after_ctx) for rid in
-                        sorted(delta["links"].keys()|delta["proofs"].keys()) if rid in actual_links]),undoAvailable=not p["undoOf"])
+                    revision=revision,relationStates=no_original([row for rid in
+                        sorted(delta["links"].keys()|delta["proofs"].keys()) if rid in actual_links
+                        if (row:=named_relation(actual_links[rid],actual_proofs,after_ctx)) is not None]),undoAvailable=not p["undoOf"])
         db.execute(text("UPDATE c3_commits SET result=:result WHERE id=:id"),dict(id=change,result=canonical(result)))
         return result
 
@@ -982,7 +1098,40 @@ def discover(world,ctx,scope_id,identity,profile):
     return not scope["parentId"] and "relation" in scope.get("changeActions",[])
 
 
-def history(db):
+def history(db,ctx=None):
     if not db.dialect.has_table(db,"c3_commits"):return []
-    return [json.loads(raw) for raw in db.scalars(text("SELECT summary FROM c3_commits ORDER BY rowid DESC"))]
+    rows=[json.loads(raw) for raw in db.scalars(text("SELECT summary FROM c3_commits ORDER BY rowid DESC"))]
+    if ctx is None:return rows
+    known=link_rows(db);known_proofs=evidence_rows(db)
+    def clean_shape(value,edges):
+        if not isinstance(value,dict):return value
+        if "node" in value and "target" in value:return redact_relation(value,ctx)
+        if "noteId" in value:
+            edge=edges.get(value.get("relationId"))
+            if not readable_relation_note(ctx,value["noteId"]) or not edge or any(
+                not readable_relation_note(ctx,edge[k]) for k in ("node","target")):return None
+            # Origin proof IDs alone may identify a withdrawn source; only
+            # retain links when the origin proof is also currently readable.
+            if value.get("originIds"):
+                bundle=known_proofs.get(edge["id"],{}).get("proofs",{})
+                return {**value,"originIds":[uid for uid in value["originIds"] if uid in bundle
+                         and readable_relation_note(ctx,bundle[uid]["noteId"])]}
+        return value
+    result=[]
+    for row in rows:
+        edges=dict(known)
+        for item in row.get("items",[]):
+            for key in ("before","after"):
+                value=item.get(key)
+                if isinstance(value,dict) and all(k in value for k in ("id","node","target")):
+                    edges[value["id"]]=value
+        changed=False;items=[]
+        for item in row.get("items",[]):
+            before=clean_shape(item.get("before"),edges);after=clean_shape(item.get("after"),edges)
+            if before!=item.get("before") or after!=item.get("after"):
+                changed=True
+                item={**item,"before":before,"after":after,"reason":"历史变更中的部分来源当前不可见"}
+            items.append(item)
+        result.append({**row,"title":"历史变更（部分来源当前不可见）" if changed else row["title"],"items":items})
+    return result
 

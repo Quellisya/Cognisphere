@@ -1,0 +1,1 @@
+D3 actual local API PASS: two source withdrawals, same proof restore, policy denial, stale anchor, restart, receipt idempotence and explicit undo; no auto relation from literal/reference.

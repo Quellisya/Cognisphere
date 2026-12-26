@@ -1,0 +1,9 @@
+{"kind": "click", "trusted": true, "relativeMs": 1096, "tag": "button", "role": "tab", "testId": null, "aria": null, "x": 789, "y": 53, "button": "认知核心", "segment": "actual-ui-and-history", "elapsedMs": 80932.106}
+{"kind": "click", "trusted": true, "relativeMs": 1221, "tag": "button", "role": null, "testId": "v2r-d4-open-core", "aria": null, "x": 1163, "y": 384, "button": "重新归类与迁移", "segment": "actual-ui-and-history", "elapsedMs": 81056.364}
+{"kind": "input", "trusted": false, "relativeMs": 1597.4000000003725, "tag": "select", "role": null, "testId": null, "aria": null, "segment": "actual-ui-and-history", "elapsedMs": 81432.993}
+{"kind": "change", "trusted": false, "relativeMs": 1597.5, "tag": "select", "role": null, "testId": null, "aria": null, "segment": "actual-ui-and-history", "elapsedMs": 81433.841}
+{"kind": "input", "trusted": false, "relativeMs": 1604.300000000745, "tag": "select", "role": null, "testId": null, "aria": null, "segment": "actual-ui-and-history", "elapsedMs": 81442.298}
+{"kind": "change", "trusted": false, "relativeMs": 1604.4000000003725, "tag": "select", "role": null, "testId": null, "aria": null, "segment": "actual-ui-and-history", "elapsedMs": 81443.349}
+{"kind": "click", "trusted": true, "relativeMs": 1675.6000000014901, "tag": "input", "role": null, "testId": null, "aria": null, "x": 812, "y": 613, "segment": "actual-ui-and-history", "elapsedMs": 81510.969}
+{"kind": "input", "trusted": true, "relativeMs": 1676.2000000011176, "tag": "input", "role": null, "testId": null, "aria": null, "segment": "actual-ui-and-history", "elapsedMs": 81511.475}
+{"kind": "change", "trusted": true, "relativeMs": 1676.300000000745, "tag": "input", "role": null, "testId": null, "aria": null, "segment": "actual-ui-and-history", "elapsedMs": 81511.99}

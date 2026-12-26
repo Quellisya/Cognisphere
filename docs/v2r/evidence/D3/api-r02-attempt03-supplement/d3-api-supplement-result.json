@@ -1,0 +1,138 @@
+{
+ "status": "passed",
+ "indexSHA256": "459293f2a816fdcb2d1a95ba1142d6323ae4740e44d19749518bd51209011ae1",
+ "prior": "docs/v2r/evidence/D3/api-r02-attempt02/d3-api-result.json",
+ "priorSHA256": "a0ca5e2df818bfd7a06d2ec69511cac702b2e25044f826a0e146913836c3dbbb",
+ "retainedSyntheticRoot": "C:\\Users\\JACK\\AppData\\Local\\Temp\\d3-real-retained-f6z3vv02",
+ "previousRefusedScopeChanged": {
+  "id": "7e725e42-4de0-5ed2-bc9a-0882b0e34ed2",
+  "revision": 3,
+  "kind": "cross-domain-reference",
+  "status": "expired",
+  "proposalId": null,
+  "changeId": null,
+  "claim": "建议来源已不可用",
+  "conditions": "",
+  "reason": "来源或授权发生变化",
+  "endpoints": [],
+  "evidence": [],
+  "sourceVersions": {},
+  "sourceRevision": null,
+  "fingerprint": "cfd6459e9db1a31ef45658d863c72723b9527aa6c04f605a861cdf1464caf2ad",
+  "canPreview": false,
+  "blocking": [
+   "来源或授权发生变化"
+  ]
+ },
+ "actualFreshScan": {
+  "id": "74bee09d-f5ce-491a-81ed-59ddd6437b9f",
+  "mode": "full",
+  "status": "completed",
+  "revision": 3,
+  "generation": 1,
+  "worksetRevision": "f7b4be1974d010ddb36e3c070495c28b5fea50017a0481c750e5fa4800dec604",
+  "total": 16,
+  "cursor": 16,
+  "processed": 16,
+  "scanned": 16,
+  "skipped": 0,
+  "failed": 0,
+  "pending": 0,
+  "unvisited": 0,
+  "batchSize": 8,
+  "maxItems": 500,
+  "runProcessed": 16,
+  "reason": null,
+  "createdAt": 1798262554.5266275,
+  "updatedAt": 1798262554.8553293,
+  "modelCalls": 0
+ },
+ "currentIgnored": {
+  "claim": "已有跨域原文引用",
+  "conditions": "原文中明示的同工作区稳定笔记链接：25432526-cb9e-45e4-bd88-ca7474e353fa→1f0f9560-56f8-4b68-924b-b938302bca8f",
+  "details": {
+   "direction": "authored-reference",
+   "sourceNoteId": "25432526-cb9e-45e4-bd88-ca7474e353fa",
+   "targetNoteId": "1f0f9560-56f8-4b68-924b-b938302bca8f"
+  },
+  "endpointIds": [
+   "42fd5160-ccbe-5d22-aaaa-7936a8e2a6a1",
+   "c4c681af-bcab-5ff5-b969-5cd36434cc9e"
+  ],
+  "evidence": [
+   {
+    "length": 47,
+    "noteId": "25432526-cb9e-45e4-bd88-ca7474e353fa",
+    "offset": 37,
+    "sourceVersion": "c21e28768d25aa29837646eb065ac2a9b3869f06ea56e1d07bdaacede8e04a11"
+   }
+  ],
+  "independence": "unknown",
+  "kind": "cross-domain-reference",
+  "reason": "源原文明确引用另一星系中的笔记；这是待复核的跨域线索，不等于已证实语义关系。",
+  "sourceVersions": {
+   "1f0f9560-56f8-4b68-924b-b938302bca8f": "a48dea6deba444469372386db9f7a0546516f6c2b88019fd3c445a5123529b02",
+   "25432526-cb9e-45e4-bd88-ca7474e353fa": "c21e28768d25aa29837646eb065ac2a9b3869f06ea56e1d07bdaacede8e04a11"
+  },
+  "id": "7e725e42-4de0-5ed2-bc9a-0882b0e34ed2",
+  "revision": 5,
+  "status": "ignored",
+  "endpoints": [
+   {
+    "id": "42fd5160-ccbe-5d22-aaaa-7936a8e2a6a1",
+    "knowledgeId": "42fd5160-ccbe-5d22-aaaa-7936a8e2a6a1",
+    "noteId": "25432526-cb9e-45e4-bd88-ca7474e353fa",
+    "title": "D2 来源不明C",
+    "planetIds": [
+     "8df93b33-6a25-4c96-9f26-b3c9b70fe677"
+    ]
+   },
+   {
+    "id": "c4c681af-bcab-5ff5-b969-5cd36434cc9e",
+    "knowledgeId": "c4c681af-bcab-5ff5-b969-5cd36434cc9e",
+    "noteId": "1f0f9560-56f8-4b68-924b-b938302bca8f",
+    "title": "D2 合成矩阵右",
+    "planetIds": [
+     "66e7b13a-2213-4cd2-b899-bbbbf5a33e63"
+    ]
+   }
+  ],
+  "fingerprint": "71e43eea9fb3a1424ee484fedd9d2098dc71773f56201cdb0de2c159d974b30a",
+  "sourceRevision": "9650311abc0bbfd1983d970368f519f6f189015697bf1d681b1a08fe7b05d059",
+  "canPreview": false,
+  "blocking": [
+   "仅供人工复核"
+  ],
+  "snoozeUntil": null,
+  "expiresAt": 1800854554,
+  "proposalId": null,
+  "changeId": null
+ },
+ "trueRestart": {
+  "sameId": "7e725e42-4de0-5ed2-bc9a-0882b0e34ed2",
+  "sameVersion": 5,
+  "stillIgnored": true,
+  "priorScopedUndoRemains": true
+ },
+ "sourceDeletion": {
+  "actualDeletedSHA256": "b5be7deaf40c5e388a11d3ef15431470afde31fe565ed2eb6fe3dd90a5055ac6",
+  "formalDiff": {
+   "tables": [],
+   "files": [
+    "knowledge/bf757a63-a90b-4999-9b7f-01a4fe4defc5.md"
+   ],
+   "database": []
+  },
+  "originalReadStatus": 404,
+  "stableRelation": "0e065025-44cc-5374-b661-208487d89439",
+  "relationPending": true,
+  "effectiveInferenceRemoved": true,
+  "noRevivedExcerpt": true
+ },
+ "usage": {
+  "modelCalls": 0,
+  "onlineCalls": 0,
+  "cost": 0
+ },
+ "sameProductionHashes": true
+}

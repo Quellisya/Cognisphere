@@ -1,0 +1,7 @@
+{
+ "status": "failed",
+ "indexSHA256": "459293f2a816fdcb2d1a95ba1142d6323ae4740e44d19749518bd51209011ae1",
+ "scope": "Isolated true product API; no actual paid calls.",
+ "retainedSyntheticRoot": "C:\\Users\\JACK\\AppData\\Local\\Temp\\d3-real-retained-sipsadux",
+ "failure": "Thermal/load preflight failed; no browser started"
+}

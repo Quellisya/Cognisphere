@@ -12,15 +12,17 @@ import {readHydrologyProtection,sameProtection,type ProtectionView} from './V2RH
 const FlightScene=lazy(()=>import('./V2RFlightScene'))
 type Props={
   planet:SceneBody,startDirection:[number,number,number],onReturn:()=>void,
-  workspacePath?:string,token?:string,workspaceId?:string,workspaceInstanceScope?:string,initialPlotId?:string,restoreNavigation?:FlightNavigationFrame,
+  workspacePath?:string,token?:string,workspaceId?:string,workspaceInstanceScope?:string,initialPlotId?:string,initialHistoryId?:string,restoreNavigation?:FlightNavigationFrame,
   initialNavigationKind?:NavigationRequest['kind'],initialRelationsVisible?:boolean,candidateTasks?:readonly C5Task[],initialCandidateVisible?:boolean,onRefreshCandidates?:()=>void,hasNavigationBack?:boolean,onBackNavigation?:()=>void,
-  onNavigate?:(request:NavigationRequest,frame:FlightNavigationFrame)=>void,onOpenReaderGuide?:()=>void,guideName?:string,guideOverlayActive?:boolean
+  onNavigate?:(request:NavigationRequest,frame:FlightNavigationFrame)=>void,onOpenReaderGuide?:()=>void,onOpenRelationInspect?:(target:{noteId:string;expectedVersion?:string;plotId?:string})=>void,guideName?:string,guideOverlayActive?:boolean,navigationRevision?:number
 }
 type FlightOwner={path:string;token:string;planetId:string;workspaceId?:string;workspaceInstanceScope?:string;recipeScope:string}
 type OwnedResult<T>={owner:FlightOwner;value:T}
+type NavigationRead={owner:FlightOwner;revision:number;refresh:number;surfaceRevision?:string|number}
+const EMPTY_VISIBLE_LINKS:NavigationSnapshot['links']=[]
 /** A flight uses only the current real workspace/planet. Demo and comparison
  * views receive neither credential nor workspace path and cannot access plots. */
-export function WorkspaceFlight({planet,startDirection,onReturn,workspacePath,token,workspaceId,workspaceInstanceScope,initialPlotId,restoreNavigation,initialNavigationKind,initialRelationsVisible,candidateTasks,initialCandidateVisible,onRefreshCandidates,hasNavigationBack,onBackNavigation,onNavigate,onOpenReaderGuide,guideName,guideOverlayActive}:Props){
+export function WorkspaceFlight({planet,startDirection,onReturn,workspacePath,token,workspaceId,workspaceInstanceScope,initialPlotId,initialHistoryId,restoreNavigation,initialNavigationKind,initialRelationsVisible,candidateTasks,initialCandidateVisible,onRefreshCandidates,hasNavigationBack,onBackNavigation,onNavigate,onOpenReaderGuide,onOpenRelationInspect,guideName,guideOverlayActive,navigationRevision=0}:Props){
   const recipe=useMemo(()=>persistedFlightEnvironment(planet),[planet.environmentRecipe?.version,planet.environmentRecipe?.visualType,planet.environmentRecipe?.seed])
   const recipeScope=recipe?JSON.stringify([recipe.version,recipe.visualType,recipe.seed]):'legacy'
   const owner=useMemo(()=>workspacePath&&token?{path:workspacePath,token,planetId:planet.id,workspaceId,workspaceInstanceScope,recipeScope}:undefined,
@@ -34,14 +36,16 @@ export function WorkspaceFlight({planet,startDirection,onReturn,workspacePath,to
   const [protectionRefresh,refreshProtection]=useState(0)
   const [surfaceRead,setSurface]=useState<OwnedResult<SurfaceView>>()
   const [surfaceFailure,fail]=useState<OwnedResult<string>>()
-  const [navigationRead,setNavigation]=useState<OwnedResult<NavigationSnapshot>>()
-  const [navigationFailure,failNav]=useState<OwnedResult<string>>()
+  const [navigationRefresh,refreshNavigation]=useState(0)
+  const [navigationRead,setNavigation]=useState<{request:NavigationRead;value:NavigationSnapshot}>()
+  const [navigationFailure,failNav]=useState<{request:NavigationRead;value:string}>()
   // A different live workspace or body may reuse this component. Reject stale
   // projections in render, before effect cleanup or a new read resolves.
   const surface=surfaceRead?.owner===owner?surfaceRead?.value:undefined
-  const navigation=navigationRead?.owner===owner?navigationRead?.value:undefined
+  const navigationRequest=useMemo<NavigationRead|undefined>(()=>owner&&!guideOverlayActive?{owner,revision:navigationRevision,refresh:navigationRefresh,surfaceRevision:surface?.revision}:undefined,[owner,guideOverlayActive,navigationRevision,navigationRefresh,surface?.revision])
+  const navigation=navigationRead?.request===navigationRequest?navigationRead?.value:undefined
   const error=surfaceFailure?.owner===owner?surfaceFailure?.value:undefined
-  const navError=navigationFailure?.owner===owner?navigationFailure?.value:undefined
+  const navError=navigationFailure?.request===navigationRequest?navigationFailure?.value:undefined
   const protection=protectionRead?.owner===owner?protectionRead?.value:undefined
   const protectionError=protectionFailure?.owner===owner?protectionFailure?.value:undefined
   const checking=protectionBusy?.owner===owner&&protectionBusy?.value
@@ -61,12 +65,18 @@ export function WorkspaceFlight({planet,startDirection,onReturn,workspacePath,to
     return()=>controller.abort()
   },[owner])
   useEffect(()=>{
-    if(!owner)return
+    if(!navigationRequest)return
     const controller=new AbortController()
-    readNavigation(owner.path,controller.signal).then(value=>{if(!controller.signal.aborted){setNavigation({owner,value});failNav(undefined)}})
-      .catch(error=>{if(!controller.signal.aborted)failNav({owner,value:error instanceof Error?error.message:'跨域关系读取失败。'})})
+    readNavigation(navigationRequest.owner.path,controller.signal).then(value=>{if(!controller.signal.aborted){setNavigation({request:navigationRequest,value});failNav(undefined)}})
+      .catch(error=>{if(!controller.signal.aborted)failNav({request:navigationRequest,value:error instanceof Error?error.message:'跨域关系读取失败。'})})
     return()=>controller.abort()
-  },[owner,surface?.revision])
+  },[navigationRequest])
+  useEffect(()=>{
+    if(!owner||guideOverlayActive)return
+    const recheck=()=>{if(!document.hidden)refreshNavigation(n=>n+1)}
+    window.addEventListener('focus',recheck);document.addEventListener('visibilitychange',recheck)
+    return()=>{window.removeEventListener('focus',recheck);document.removeEventListener('visibilitychange',recheck)}
+  },[owner,guideOverlayActive])
   useEffect(()=>{
     if(!protectionRequired||!owner)return
     const controller=new AbortController()
@@ -126,12 +136,12 @@ export function WorkspaceFlight({planet,startDirection,onReturn,workspacePath,to
       <FlightScene planet={planet} startDirection={startDirection} onReturn={onReturn}
         workspacePath={owner?.path} token={owner?.token}
         hydrologyProtection={protection?.footprints} hydrologyProtectionRevision={protection?.revision}
-        plots={surface?.plots} links={surface?.links} plotRevision={surface?.revision}
-        initialPlotId={surface?.plots.some(plot=>plot.id===initialPlotId)?initialPlotId:undefined}
+        plots={surface?.plots} links={navigation?.links??EMPTY_VISIBLE_LINKS} plotRevision={surface?.revision}
+        initialPlotId={surface?.plots.some(plot=>plot.id===initialPlotId)?initialPlotId:undefined} initialHistoryId={enabled?initialHistoryId:undefined}
         onAdjustPlot={enabled&&surface?adjust:undefined} navigation={navigation} candidateEdges={candidateEdges} initialCandidateVisible={initialCandidateVisible} onRefreshCandidates={onRefreshCandidates}
         restoreNavigation={restoreNavigation} initialNavigationKind={initialNavigationKind} initialRelationsVisible={initialRelationsVisible}
         hasNavigationBack={hasNavigationBack} onBackNavigation={onBackNavigation}
-        onNavigate={enabled&&navigation?onNavigate:undefined} onOpenReaderGuide={enabled?onOpenReaderGuide:undefined} guideName={guideName} guideOverlayActive={guideOverlayActive}/>
+        onNavigate={enabled&&navigation?onNavigate:undefined} onOpenReaderGuide={enabled?onOpenReaderGuide:undefined} onOpenRelationInspect={enabled?onOpenRelationInspect:undefined} guideName={guideName} guideOverlayActive={guideOverlayActive}/>
     </Suspense>
     {owner&&moving&&surface?.plots.includes(moving)&&<MovePlotDialog workspacePath={owner.path} token={owner.token} plot={moving}
       onSaved={value=>{setSurface({owner,value});closeMove()}} onClose={closeMove}/>}

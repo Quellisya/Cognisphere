@@ -1,3 +1,5 @@
+import type {D3NoteTarget} from './D3NoteRelationsPanel'
+import type {D4ReclassificationTarget} from './D4ReclassificationClient'
 import type {D2MaintenanceTarget} from './D2MaintenanceClient'
 import { lazy, Suspense, useDeferredValue, useEffect, useId, useMemo, useRef, useState, type ReactNode } from 'react'
 import type { Body } from './BodyEditor'
@@ -39,6 +41,8 @@ export type V2RWorkbenchProps = {
   notesRevision?: number
   dashboardRevision?: number
   onOpenSuggestions?:(target?:D2MaintenanceTarget)=>void
+  onOpenRelationInspect?:(target:D3NoteTarget)=>void
+  onOpenReclassification?:(target?:D4ReclassificationTarget)=>void
   onOpenApproval?:(bodyId?:string)=>void
   onOpenDomain?:(bodyId?:string)=>void
   onOpenAnalysis?:(bodyId?:string)=>void
@@ -238,7 +242,7 @@ export function V2RWorkbench(props: V2RWorkbenchProps) {
 function Workbench(props: V2RWorkbenchProps) {
   const {workspace, bodies:workspaceBodies, token, onCreate, onEditBody, onOpenUniverse, onExploreDemo,
     onCloseWorkspace, onOpenNotes, onOpenToday, onOpenGraph, onOpenGuide, onOpenManagement,
-    notesRevision,dashboardRevision, initialBodyId, locateRevision, language, headerActions,workspaceId,coldNote,onCloseColdNote,onOpenPlot,onSurfaceChanged,onOpenSuggestions,onOpenApproval,onOpenDomain,onOpenAnalysis,onOpenReaderGuide,guideName,onOpenTasks,onPlanetLifecycleApplied} = props
+    notesRevision,dashboardRevision, initialBodyId, locateRevision, language, headerActions,workspaceId,coldNote,onCloseColdNote,onOpenPlot,onSurfaceChanged,onOpenSuggestions,onOpenRelationInspect,onOpenReclassification,onOpenApproval,onOpenDomain,onOpenAnalysis,onOpenReaderGuide,guideName,onOpenTasks,onPlanetLifecycleApplied} = props
   const archivedIds=useMemo(()=>archivedBodyIds(workspaceBodies),[workspaceBodies])
   const bodies=useMemo(()=>activeWorkbenchBodies(workspaceBodies,archivedIds),[workspaceBodies,archivedIds])
   const fallback = useText()
@@ -587,6 +591,7 @@ function Workbench(props: V2RWorkbenchProps) {
                     {onOpenAnalysis&&<button type="button" onClick={()=>onOpenAnalysis(scope.id)}>候选分析与协作</button>}
                      {onOpenDomain&&<button type="button" onClick={()=>onOpenDomain(scope.id)}>建星与建域审批</button>}
                      {onOpenApproval&&<button type="button" onClick={()=>onOpenApproval(scope.id)}>{t('关系与变更审批')}</button>}
+                    {onOpenReclassification&&scopeKind!=='星系'&&scopeKind!=='卫星'&&<button type="button" data-testid="v2r-d4-open-planet" onClick={()=>onOpenReclassification({planetId:scope.id})}>重新归类与迁移</button>}
                     <button type="button" onClick={()=>onEditBody(scope)}>{t('编辑天体')}</button>
                   </div></details>}
                 </div>
@@ -716,6 +721,7 @@ function Workbench(props: V2RWorkbenchProps) {
             {onOpenSuggestions&&<div data-core-inspection><h3>{t('巡检建议')}</h3><p>{t('检查待整理内容和关系，建议不会计入成长。')}</p><button type="button" data-testid="v2r-d2-open-core" onClick={()=>onOpenSuggestions({tab:'suggestions'})}>{t('查看建议')}</button></div>}
             {onOpenGuide&&<button type="button" onClick={onOpenGuide}>{t('提问与整理')}</button>}
             {onOpenTasks&&<button type="button" data-testid="v2r-c6-open-tasks-core" onClick={onOpenTasks}>统一任务记录</button>}
+            {onOpenReclassification&&<button type="button" data-testid="v2r-d4-open-core" onClick={()=>onOpenReclassification({tab:'classification'})}>重新归类与迁移</button>}
             {onPlanetLifecycleApplied&&<Suspense fallback={<p role="status">{t('正在读取…')}</p>}>
               <PlanetLifecycle workspacePath={workspace.path} token={token} bodies={workspaceBodies}
                 initialPlanetId={history.at(-1)?.scopeId} onApplied={onPlanetLifecycleApplied}/>
@@ -738,6 +744,7 @@ function Workbench(props: V2RWorkbenchProps) {
           <button type="button" onClick={closePanel}>{referenceHistory.length?t('返回上一笔记'):navReturn?'返回导航与路径':cold?t('返回知识工作台'):t('返回笔记列表')}</button>
           {cold&&onOpenToday&&<button type="button" onClick={onOpenToday}>{t('今日安排')}</button>}
           {note && <button type="button" onClick={() => onOpenNotes({noteId:note.id,bodyId:scope?.id})}>{t('编辑笔记')}</button>}
+          {note&&currentLibrary?.resolvedId===note.id&&onOpenRelationInspect&&<button type="button" data-testid="v2r-d3-open-note" onClick={()=>onOpenRelationInspect({noteId:currentLibrary.resolvedId,expectedVersion:currentLibrary.note.expected_version,plotId:panel.plotId})}>关系辨析</button>}
           {onOpenReaderGuide&&<button type="button" data-testid="v2r-c6-guide-reading" onClick={onOpenReaderGuide}><C6GuideBadge name={guideName} decorative/>AI 向导</button>}
         </div>
         <p>{t('阅读笔记')}</p>
@@ -752,7 +759,9 @@ function Workbench(props: V2RWorkbenchProps) {
           {currentLibrary&&<LibraryOwnership detail={currentLibrary} locate={onOpenPlot}/>}
           {onOpenPlot&&<LibraryDisclosure label="知识地块操作" defaultOpen><SurfaceNoteActions key={note.id} workspacePath={workspace.path} token={token} bodies={bodies}
             note={{id:note.id,title:note.title}} initialPlanetId={scope?.id??Array.from(note.projections)[0]}
-            relatedNotes={(notes??[]).map(item=>({id:item.id,title:item.title}))} onLocate={onOpenPlot} onChanged={onSurfaceChanged}/></LibraryDisclosure>}
+            relatedNotes={(notes??[]).map(item=>({id:item.id,title:item.title}))} onLocate={onOpenPlot} onChanged={onSurfaceChanged}/>
+            {onOpenReclassification&&<button type="button" data-testid="v2r-d4-open-note" onClick={()=>onOpenReclassification({noteId:note.id,plotId:panel.plotId,planetId:scopeKind==='行星'?scope?.id:undefined})}>重新归类与迁移</button>}
+          </LibraryDisclosure>}
         </> : <p role={failed||!panel.id||libraryError||!!notes&&!listedNote?'alert':'status'}>{!panel.id?'笔记链接不属于当前工作区，或无法验证访问权限。':
           failed?'无法读取当前工作区的笔记。':!notes||listedNote&&!libraryError?'正在读取笔记…':libraryError?'无法确认原文或来源权限：'+libraryError:'笔记链接已失效，或目标已删除/不可访问。'}{listedNote&&libraryError&&<button type="button" onClick={()=>refreshLibrary(n=>n+1)}>重试读取原文</button>}</p>}
       </article>}

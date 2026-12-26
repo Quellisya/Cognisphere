@@ -1,11 +1,12 @@
 import * as T from 'three'
 export type NavigationEndpoint={position:readonly [number,number,number];normal?:readonly [number,number,number];planetId?:string;portal?:boolean;label?:string;visualRadius?:number}
 export type NavigationEdge={id?:string;node:string;target:string;kind:string;status?:string;state?:string}
-export type LayerKey='relations'|'jump'|'learning'|'candidates'
+export type LayerKey='relations'|'jump'|'learning'|'candidates'|'pending'
 type LayerVisibility=Partial<Record<LayerKey,boolean>>
 type Resolver=(id:string)=>NavigationEndpoint|undefined
 type Jump={from:string;to:string}
 export const LEGENDS={
+ pending:{label:'待复核关系',pattern:'灰色中断线 ×',color:0xa9afb9},
  relations:{label:'正式知识航道',pattern:'双实线 →',color:0xf4cca0},
  jump:{label:'自由跃迁（临时）',pattern:'短虚线 ➤',color:0x9bb8fd},
  learning:{label:'学习顺序',pattern:'长虚线 01',color:0xdaf9dc},
@@ -14,6 +15,10 @@ export const LEGENDS={
 const inactive=new Set(['invalid','pending','candidate','review','revoked','ignored','dismissed','proposed','待复核','失效','待证','候选','未确认'])
 export function isFormal(edge:NavigationEdge){
  return !!edge.id&&edge.node!==edge.target&&edge.kind!=='投影'&&!inactive.has(edge.status??'')&&!inactive.has(edge.state??'')
+}
+// A durable but unproven relation is neither an admitted route nor a candidate.
+export function isPending(edge:NavigationEdge){
+ return !!edge.id&&edge.node!==edge.target&&edge.kind!=='投影'&&(edge.status==='pending'||edge.state==='pending')
 }
 function vec(a:readonly [number,number,number]){return new T.Vector3(...a)}
 function valid(n:NavigationEndpoint|undefined):n is NavigationEndpoint{
@@ -32,7 +37,7 @@ export type RouteLayout={
  view?:{back:readonly [number,number,number];distances:readonly number[]}
 }
 export type RouteDisplayOptions={layout:RouteLayout;layer:LayerKey;trim?:boolean}
-const laneWeights:Record<LayerKey,number>={relations:1,jump:2,learning:3,candidates:4}
+const laneWeights:Record<LayerKey,number>={relations:1,jump:2,learning:3,candidates:4,pending:5}
 function flat(v:T.Vector3,plane:RouteLayout['plane']){return new T.Vector2(v.x,plane==='xy'?v.y:v.z)}
 function unflat(v:T.Vector2,height:number,plane:RouteLayout['plane']){return plane==='xy'?new T.Vector3(v.x,v.y,height):new T.Vector3(v.x,height,v.y)}
 function segmentClearanceSquared(a:T.Vector2,b:T.Vector2,p:T.Vector2){
@@ -64,7 +69,7 @@ export function planarRoutePoints(a:NavigationEndpoint,b:NavigationEndpoint,scal
  // receive opposite bends instead of reusing exactly the same directed rail.
  const canonical=axis.x<-.001||(Math.abs(axis.x)<=.001&&axis.y<0)?-1:1
  const tier=laneWeights[options.layer],gap=Math.max(scale*2.05,Math.min(.94,distance*.052))
- const preferred=options.layer==='relations'?1:options.layer==='jump'?-canonical:options.layer==='learning'?canonical:-canonical
+ const preferred=options.layer==='relations'?1:options.layer==='jump'?-canonical:options.layer==='learning'||options.layer==='pending'?canonical:-canonical
  const amplitude=gap*(.88+.62*(tier-1))
  const obstacles=(options.layout.obstacles??[]).flatMap(o=>{
   if(!Number.isFinite(o.radius)||o.radius<=0)return []
@@ -132,7 +137,7 @@ export function planarRoutePoints(a:NavigationEndpoint,b:NavigationEndpoint,scal
  if(!chosen)return []
  const points=worldRows(chosen.rows)
  if(!options.trim)return points
- const extra=options.layer==='candidates'?scale*.75:0
+ const extra=options.layer==='candidates'||options.layer==='pending'?scale*.75:0
  return trimEnds(points,start,end,Math.min((a.visualRadius??0)+extra,distance*.23),Math.min((b.visualRadius??0)+extra,distance*.23))
 }
 /** Shared route geometry. Spherical endpoints with normals stay above the very
@@ -176,9 +181,9 @@ export function makeNavigationLayers({resolve,scale=1,layout,arrowScale}:{resolv
  if(!Number.isFinite(scale)||scale<=0)throw Error('invalid navigation scale')
  const root=new T.Group();root.name='navigation-layers-read-only'
  const arrows=new Set<T.Mesh>()
- const groups:Record<LayerKey,T.Group>={relations:new T.Group(),jump:new T.Group(),learning:new T.Group(),candidates:new T.Group()}
- const visible:Record<LayerKey,boolean>={relations:true,jump:true,learning:true,candidates:false}
- const rendered:Record<LayerKey,Set<string>>={relations:new Set(),jump:new Set(),learning:new Set(),candidates:new Set()}
+ const groups:Record<LayerKey,T.Group>={relations:new T.Group(),jump:new T.Group(),learning:new T.Group(),candidates:new T.Group(),pending:new T.Group()}
+ const visible:Record<LayerKey,boolean>={relations:true,jump:true,learning:true,candidates:false,pending:true}
+ const rendered:Record<LayerKey,Set<string>>={relations:new Set(),jump:new Set(),learning:new Set(),candidates:new Set(),pending:new Set()}
  const materials=Object.fromEntries(Object.entries(LEGENDS).map(([k,l])=>[k,new T.LineBasicMaterial({color:l.color,depthTest:true,transparent:true,opacity:k==='candidates'?.93:.98})])) as Record<LayerKey,T.LineBasicMaterial>
  const glow=Object.fromEntries(Object.entries(LEGENDS).map(([k,l])=>[k,new T.MeshBasicMaterial({color:l.color,transparent:true,opacity:k==='candidates'?.18:.22,depthWrite:false,side:T.DoubleSide,blending:T.AdditiveBlending})])) as Record<LayerKey,T.MeshBasicMaterial>
  const candidateDotTexture=candidateGlyphTexture(false),candidateEndTexture=candidateGlyphTexture(true)
@@ -195,7 +200,7 @@ export function makeNavigationLayers({resolve,scale=1,layout,arrowScale}:{resolv
   if(points.length<2)return
   const p:T.Vector3[]=[]
   for(let i=0;i<points.length-1;i++){
-   const active=!dashed||(key==='candidates'?i%5===0:key==='jump'?i%5<2:i%12<8)
+   const active=key==='pending'?(Math.abs(i-(points.length-1)/2)>3&&i%7<4):!dashed||(key==='candidates'?i%5===0:key==='jump'?i%5<2:i%12<8)
    if(active)p.push(points[i],points[i+1])
   }
   const line=new T.LineSegments(new T.BufferGeometry().setFromPoints(p),materials[key])
@@ -257,7 +262,7 @@ export function makeNavigationLayers({resolve,scale=1,layout,arrowScale}:{resolv
   if(!layout&&key!=='relations')for(let i=1;i<p.length-1;i++){
    const t=i/(p.length-1),d=p[Math.min(i+1,p.length-1)].clone().sub(p[Math.max(i-1,0)]),n=normalAt(a,b,t)
    const side=d.cross(n).normalize(),height=p[i].length(),sphere=!!(a.normal&&b.normal&&height>1000)
-   const lane=key==='jump'?-1.6:key==='learning'?1.8:-3.3
+   const lane=key==='jump'?-1.6:key==='learning'?1.8:key==='pending'?3.9:-3.3
    p[i].addScaledVector(side,Math.sin(Math.PI*t)*scale*lane)
    if(sphere)p[i].normalize().multiplyScalar(height)
   }
@@ -272,7 +277,20 @@ export function makeNavigationLayers({resolve,scale=1,layout,arrowScale}:{resolv
    })
    lines(offsets(1),key,id);lines(offsets(-1),key,id)
   }else lines(p,key,id,true)
-  if(key!=='candidates'){arrow(p,key,id);portal(a,key,id);portal(b,key,id)}
+  if(key==='pending'){
+   // Visible interruption in the actual lane, never an arrow or gateway.
+   // Crossed thin bars in the path plane mark unavailable reasoning/travel.
+   const i=Math.floor(p.length/2),center=p[i],tangent=p[i+1].clone().sub(p[i-1]).normalize()
+   const normal=layout?(layout.plane==='xy'?new T.Vector3(0,0,1):new T.Vector3(0,1,0)):normalAt(a,b,.5)
+   const side=tangent.clone().cross(normal).normalize()
+   const size=layout?scale*1.6:scale*1.2,spans:T.Vector3[]=[]
+   for(const sign of [-1,1]){
+    const axis=tangent.clone().addScaledVector(side,sign).normalize().multiplyScalar(size)
+    spans.push(center.clone().sub(axis),center.clone().add(axis))
+   }
+   const stop=new T.LineSegments(new T.BufferGeometry().setFromPoints(spans),materials.pending)
+   stop.name='pending-unverified-interruption';stop.raycast=()=>{};track(stop,'pending',id);groups.pending.add(stop)
+  }else if(key!=='candidates'){arrow(p,key,id);portal(a,key,id);portal(b,key,id)}
  }
  function setRelations(edges:readonly NavigationEdge[]){
   clear('relations');const seen=new Set<string>()
@@ -281,6 +299,15 @@ export function makeNavigationLayers({resolve,scale=1,layout,arrowScale}:{resolv
    const a=resolve(edge.node),b=resolve(edge.target)
    if(!valid(a)||!valid(b))continue
    seen.add(edge.id!);addRoute('relations',edge.id!,a,b)
+  }
+ }
+ function setPending(edges:readonly NavigationEdge[]){
+  clear('pending');const seen=new Set<string>()
+  for(const edge of edges){
+   if(!isPending(edge)||seen.has(edge.id!))continue
+   const a=resolve(edge.node),b=resolve(edge.target)
+   if(!valid(a)||!valid(b))continue
+   seen.add(edge.id!);addRoute('pending',edge.id!,a,b)
   }
  }
  function setCandidates(edges:readonly NavigationEdge[]){
@@ -338,8 +365,8 @@ export function makeNavigationLayers({resolve,scale=1,layout,arrowScale}:{resolv
  }
  function updateVisualScale(){if(!arrowScale)return;for(const arrow of arrows){const size=arrowScale(arrow.position);if(Number.isFinite(size)&&size>0)arrow.scale.setScalar(size)}}
  function setVisible(next:LayerVisibility){for(const key of Object.keys(groups) as LayerKey[])if(typeof next[key]==='boolean'){visible[key]=next[key]!;groups[key].visible=visible[key];if(!visible[key])rendered[key].clear()}}
- return {root,setRelations,setCandidates,setJump,setLearning,setLearningTransfer,setVisible,updateVisualScale,clearDrawn(){for(const ids of Object.values(rendered))ids.clear()},
- drawn(){return {relations:[...rendered.relations],jump:[...rendered.jump],learning:[...rendered.learning],candidates:[...rendered.candidates]}},
+ return {root,setRelations,setCandidates,setPending,setJump,setLearning,setLearningTransfer,setVisible,updateVisualScale,clearDrawn(){for(const ids of Object.values(rendered))ids.clear()},
+ drawn(){return {relations:[...rendered.relations],jump:[...rendered.jump],learning:[...rendered.learning],candidates:[...rendered.candidates],pending:[...rendered.pending]}},
  dispose(){for(const key of Object.keys(groups) as LayerKey[]){clear(key);materials[key].dispose();filled[key].dispose();glow[key].dispose()}candidateDots.dispose();candidateEnds.dispose();candidateDotTexture.dispose();candidateEndTexture.dispose();root.removeFromParent()}}
 }
 

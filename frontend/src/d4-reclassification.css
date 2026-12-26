@@ -1,0 +1,9 @@
+.d4-plot-list{max-block-size:19rem;overflow:auto;overscroll-behavior:contain;border:1px solid #57718c66;border-radius:10px;background:#142337;padding:.35rem}
+.d4-plot-list li{padding:.18rem .45rem;border-bottom:1px solid #57718c33}
+.d4-plot-list label{cursor:pointer}
+.d4-plot-list label:has(input:checked){color:#f8d9a2}
+.d4-impact{grid-template-columns:repeat(2,minmax(0,1fr))}
+.d4-maintenance [data-d4-preview-kind] .d2-list>li,.d4-maintenance [data-d4-history-id]{padding:.65rem .7rem;background:#182c41;border:1px solid #6483a05e;border-radius:10px}
+[data-d3-layer] .d2-list>li{padding:.5rem .6rem;background:#15283d;border:1px solid #6483a055;border-radius:9px}
+[data-d3-layer] .d2-list>li>button{margin-top:.4rem}
+.d4-maintenance .d4-impact dd{font-variant-numeric:tabular-nums}

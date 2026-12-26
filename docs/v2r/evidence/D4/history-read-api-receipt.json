@@ -1,0 +1,20 @@
+{
+  "status": "pass",
+  "boundary": "actual production APIs on isolated synthetic workspace, no model/GPU",
+  "tests": [
+    {
+      "test": "historical intermediate denied, no old ID/reason/note/current leaked; ordinary local note unchanged",
+      "hidden": 2
+    },
+    {
+      "test": "after actual backend restart still hidden, original workspace data unchanged",
+      "hidden": 2
+    },
+    {
+      "test": "actual origin and current destination denied in turn, re-grant exact same port records and no formal writes"
+    },
+    {
+      "test": "D1 permanent deletion actual old source marked gone; no visitable port; original retained"
+    }
+  ]
+}

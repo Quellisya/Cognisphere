@@ -16,13 +16,13 @@ def digest(value):
     return sha256(json.dumps(value, sort_keys=True).encode()).hexdigest()
 
 
-def snapshot(db, root):
+def snapshot(db, root, records=None):
     def rows(table, sql):
         return [dict(row) for row in db.execute(text(sql)).mappings()] if db.dialect.has_table(db, table) else []
 
     sky = rows("sky", "SELECT data FROM sky WHERE id=1")
     bodies = json.loads(sky[0]["data"]) if sky else []
-    versions = {uid: note["expected_version"] for uid, (_, note) in notes.scan(root / "knowledge").items()}
+    versions = {uid: note["expected_version"] for uid, (_, note) in (notes.scan(root / "knowledge") if records is None else records).items()}
     manifest=json.loads((root/"universe.json").read_text("utf8"))
     revision = {
         "工作区": db.scalar(text("SELECT id FROM workspaces")),
@@ -70,13 +70,15 @@ def router(current, database, authorize, Body, persist):
         root = workspace(path)
         with notes.lock, database(root).begin() as db:
             db.exec_driver_sql("BEGIN")
-            bodies, _, revision = snapshot(db, root)
+            import library_api
+            ctx=library_api.context(current.parent,root,db)
+            bodies, _, revision = snapshot(db, root,ctx["records"])
             history = []
             if db.dialect.has_table(db, "graph_changes"):
                 history = [json.loads(item) for item in db.scalars(text(
                     "SELECT summary FROM graph_changes ORDER BY rowid DESC"))]
             import c3_changes
-            return dict(bodies=bodies, revision=revision, history=c3_changes.history(db)+history)
+            return dict(bodies=bodies, revision=revision, history=c3_changes.history(db,ctx)+history)
 
     def commit(data, key):
         root = workspace(data.path)

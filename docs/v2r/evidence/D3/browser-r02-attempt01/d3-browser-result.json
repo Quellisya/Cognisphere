@@ -1,0 +1,289 @@
+{
+  "status": "passed",
+  "scope": "Real three typed planets via signed C4, Chrome, synthetic local assessments only",
+  "indexSHA256": "459293f2a816fdcb2d1a95ba1142d6323ae4740e44d19749518bd51209011ae1",
+  "actualInspection": {
+    "id": "f73efb2a-0bbc-4d78-b7b1-d57d7d3e0526",
+    "mode": "full",
+    "status": "completed",
+    "revision": 3,
+    "generation": 1,
+    "worksetRevision": "5c29a19e7ec654307000e602f55c2e71d84ce3614cadf43b563598650f52c2b1",
+    "total": 4,
+    "cursor": 4,
+    "processed": 4,
+    "scanned": 4,
+    "skipped": 0,
+    "failed": 0,
+    "pending": 0,
+    "unvisited": 0,
+    "batchSize": 32,
+    "maxItems": 10000,
+    "runProcessed": 4,
+    "reason": null,
+    "createdAt": 1798262790.6034067,
+    "updatedAt": 1798262790.725681,
+    "modelCalls": 0
+  },
+  "literalReference": {
+    "from": "e90b9050-b4b4-4876-9f77-cb13dcb8fd46",
+    "sameTarget": "ecce3444-e5eb-4501-b442-c038602f7f6f",
+    "stableHref": "/?workspace=0b7ef1db-6673-4883-8798-a4db7b742356&note=ecce3444-e5eb-4501-b442-c038602f7f6f",
+    "candidate": "bcd157a0-f771-5768-80cd-31fb1f2f84f6"
+  },
+  "actualFourLayers": {
+    "noteId": "e90b9050-b4b4-4876-9f77-cb13dcb8fd46",
+    "reference": "ecce3444-e5eb-4501-b442-c038602f7f6f",
+    "candidate": "bcd157a0-f771-5768-80cd-31fb1f2f84f6",
+    "formalCount": 0
+  },
+  "formalRoute": {
+    "id": "b7d66755-fca2-5881-a2e2-f16851f40859",
+    "targetPlot": "plot:d794dbce-90be-51f2-afe8-98103c0efced",
+    "actualReturn": true
+  },
+  "pending": {
+    "id": "b7d66755-fca2-5881-a2e2-f16851f40859",
+    "actualNativeDraws": {
+      "relations": [],
+      "jump": [],
+      "learning": [],
+      "candidates": [],
+      "pending": [
+        "b7d66755-fca2-5881-a2e2-f16851f40859"
+      ]
+    },
+    "toggle": true,
+    "noSemanticRoute": true,
+    "changeId": "92cfc1e3-2775-4f96-a8da-da944a30a286"
+  },
+  "restored": {
+    "id": "b7d66755-fca2-5881-a2e2-f16851f40859",
+    "evidenceId": "1b0e4c9f-7694-5d0a-a53e-ed772d931980",
+    "changeId": "e035fca9-03bc-4ff0-8d43-37fde350ae3d"
+  },
+  "sameProductionHashes": true,
+  "timeline": [
+    {
+      "step": "G2_begin_actual_actual-reference-and-routes",
+      "elapsed_ms": 79950.56,
+      "segment": "actual-reference-and-routes"
+    },
+    {
+      "step": "actual_personal_orbit",
+      "elapsed_ms": 86520.92,
+      "segment": "actual-reference-and-routes",
+      "planet": "4fa2c7a0-0770-5449-acb6-68516d352af8",
+      "camera": {
+        "position": [
+          1.748657618920032e-06,
+          11.499999999994252,
+          1.1366274522980204e-05
+        ],
+        "target": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "step": "actual_trusted_route_click_origin",
+      "elapsed_ms": 87967.43,
+      "segment": "actual-reference-and-routes",
+      "tag": "d3-confirmed-relation",
+      "preLocatorScroll": 0,
+      "actualClickScroll": 0,
+      "actualPlotListScroll": 0,
+      "input": {
+        "at": 3989.9000000003725,
+        "trusted": true,
+        "label": "沿正式关系前往 · D4 合成知识 B",
+        "kind": "relation",
+        "routeId": "b7d66755-fca2-5881-a2e2-f16851f40859",
+        "targetPlot": "plot:d794dbce-90be-51f2-afe8-98103c0efced",
+        "scrollY": 0,
+        "plotListScroll": 0
+      }
+    },
+    {
+      "step": "actual_native_cross_world_route",
+      "elapsed_ms": 90024.78,
+      "segment": "actual-reference-and-routes",
+      "tag": "d3-confirmed-relation",
+      "kind": "relation",
+      "sourcePlanet": "4fa2c7a0-0770-5449-acb6-68516d352af8",
+      "destinationPlanet": "5b4e0a49-cf3a-5515-886e-142679e033e9",
+      "sourcePlot": "plot:17adbf26-a1dd-5f20-95ac-a4794eb49db4",
+      "destinationPlot": "plot:d794dbce-90be-51f2-afe8-98103c0efced",
+      "actualRouteId": "b7d66755-fca2-5881-a2e2-f16851f40859",
+      "samples": 254,
+      "nativeLayer": "relations",
+      "begin": {
+        "runtime": 1,
+        "at": 4238.9000000003725,
+        "kind": "relation",
+        "routeId": "b7d66755-fca2-5881-a2e2-f16851f40859",
+        "origin": "4fa2c7a0-0770-5449-acb6-68516d352af8",
+        "destination": "5b4e0a49-cf3a-5515-886e-142679e033e9",
+        "source": [
+          -6.946810083477378,
+          -4.306848850302545,
+          -1.224889436360501
+        ],
+        "target": [
+          -5.975225227943714,
+          -3.3819726852251892,
+          -2.1300962169166557
+        ],
+        "progress": 0,
+        "position": [
+          -6.946810083477378,
+          -4.306848850302545,
+          -1.224889436360501
+        ],
+        "camera": [
+          -5.067891989819248,
+          1.153852854077623,
+          7.722079919222599
+        ],
+        "drawn": {
+          "relations": [
+            "b7d66755-fca2-5881-a2e2-f16851f40859"
+          ],
+          "jump": [],
+          "learning": [],
+          "candidates": [],
+          "pending": []
+        },
+        "nativeDraws": 535,
+        "buffer": [
+          1326,
+          368
+        ]
+      },
+      "end": {
+        "runtime": 1,
+        "at": 5848.9000000003725,
+        "kind": "relation",
+        "routeId": "b7d66755-fca2-5881-a2e2-f16851f40859",
+        "origin": "4fa2c7a0-0770-5449-acb6-68516d352af8",
+        "destination": "5b4e0a49-cf3a-5515-886e-142679e033e9",
+        "source": [
+          -6.946810083477378,
+          -4.306848850302545,
+          -1.224889436360501
+        ],
+        "target": [
+          -5.975225227943714,
+          -3.3819726852251892,
+          -2.1300962169166557
+        ],
+        "progress": 1,
+        "position": [
+          -5.975225227943714,
+          -3.3819726852251892,
+          -2.1300962169166557
+        ],
+        "camera": [
+          -4.854143321601843,
+          1.3573256103946414,
+          7.522934427500245
+        ],
+        "drawn": {
+          "relations": [
+            "b7d66755-fca2-5881-a2e2-f16851f40859"
+          ],
+          "jump": [],
+          "learning": [],
+          "candidates": [],
+          "pending": []
+        },
+        "nativeDraws": 22035,
+        "buffer": [
+          1326,
+          368
+        ]
+      },
+      "skipped": false
+    },
+    {
+      "step": "actual_arrived_world_and_plot",
+      "elapsed_ms": 91088.31,
+      "segment": "actual-reference-and-routes",
+      "tag": "d3-confirmed-relation",
+      "planetId": "5b4e0a49-cf3a-5515-886e-142679e033e9",
+      "selected": "plot:d794dbce-90be-51f2-afe8-98103c0efced",
+      "world": "sphere-a8-v2r:5b4e0a49-cf3a-5515-886e-142679e033e9",
+      "nativePlotDraw": true
+    },
+    {
+      "step": "real_cross_world_back_exact",
+      "elapsed_ms": 92196.82,
+      "segment": "actual-reference-and-routes",
+      "tag": "d3-confirmed-return",
+      "restored": {
+        "cameraError": 0.0,
+        "worldId": "sphere-a8-v2r:4fa2c7a0-0770-5449-acb6-68516d352af8",
+        "plotId": "plot:17adbf26-a1dd-5f20-95ac-a4794eb49db4",
+        "filters": {
+          "地区": "",
+          "城市": "",
+          "街区": "",
+          "搜索地块": "",
+          "搜索自由目的地": "",
+          "自由目的地": "",
+          "学习计划": ""
+        },
+        "layers": {
+          "relations": true,
+          "jump": false,
+          "learning": false,
+          "candidates": false,
+          "pending": true
+        },
+        "view": "surface"
+      },
+      "originalScroll": 0,
+      "restoredScroll": 0
+    },
+    {
+      "step": "actual_personal_orbit",
+      "elapsed_ms": 96022.71,
+      "segment": "actual-reference-and-routes",
+      "planet": "4fa2c7a0-0770-5449-acb6-68516d352af8",
+      "camera": {
+        "position": [
+          1.748657618920032e-06,
+          11.499999999994252,
+          1.1366274522980204e-05
+        ],
+        "target": [
+          0,
+          0,
+          0
+        ]
+      }
+    }
+  ],
+  "external_attempts": [],
+  "page_errors": [],
+  "loopback_responses": 187,
+  "recordings": [
+    {
+      "name": "actual-reference-and-routes-01",
+      "frameCount": 120,
+      "durationMs": 18659.268,
+      "archive": "actual-reference-and-routes-01-raw-screencast.zip",
+      "errors": []
+    }
+  ],
+  "segments": [
+    {
+      "name": "actual-reference-and-routes",
+      "startMs": 79950.543
+    }
+  ],
+  "trustedUIEventCount": 51,
+  "allUIEventCount": 51
+}

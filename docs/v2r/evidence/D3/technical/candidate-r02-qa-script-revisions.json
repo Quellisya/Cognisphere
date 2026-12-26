@@ -1,0 +1,18 @@
+{
+  "scope": "QA-only revisions after original source/dist frozen; all 249 production and 123 runtime hashes unchanged. Exact original script bytes retained in the sibling ZIP.",
+  "originalQAArchiveSHA256": "28170e5cc71bc6df1f79f6271b99f56509bd17737ff6a2e0c5b9f0b782932069",
+  "scripts": {
+    "qa/d3_core_api.py": {
+      "frozenOriginalSHA256": "4a0a0909e7446b2e369b15e3a51c3393b06e90f9182464463320b7e4af05066b",
+      "currentQA_SHA256": "22a17b17dd142e6f352a61cba164bb09073d6267829d950696d80ca1849c1bb6"
+    },
+    "qa/d4_browser.py": {
+      "frozenOriginalSHA256": "582cc973b6073c7b00484d4b89caa0fac3c97e9c91baa8c8c13dad48b4ea2972",
+      "currentQA_SHA256": "d1f8c38f267d97796af0df1fc4b3df53817d88cd1cb983db67b7a8063870b616"
+    },
+    "qa/d4_reclassification_api.py": {
+      "frozenOriginalSHA256": "d7df2cc01ec25f66ae0d931e6211ad95101d91b60fb1336202aa600b1ab470b6",
+      "currentQA_SHA256": "8fcc05799c0c5f47e0e57c9649a061015b44237900f0841e19fbe74fdbb87787"
+    }
+  }
+}

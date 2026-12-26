@@ -1,0 +1,33 @@
+{
+  "status": "failed",
+  "scope": "Actual UI reclassification and historical spatial return, isolated synthetic only",
+  "indexSHA256": "459293f2a816fdcb2d1a95ba1142d6323ae4740e44d19749518bd51209011ae1",
+  "failure": "Locator.select_option: Timeout 9000ms exceeded.\nCall log:\n  - waiting for get_by_test_id(\"v2r-d4-reclassification\").get_by_label(\"目标星球\", exact=True)\n",
+  "timeline": [
+    {
+      "step": "G2_begin_actual_actual-ui-and-history",
+      "elapsed_ms": 79614.82,
+      "segment": "actual-ui-and-history"
+    }
+  ],
+  "external_attempts": [],
+  "page_errors": [],
+  "loopback_responses": 20,
+  "recordings": [
+    {
+      "name": "actual-ui-and-history-01",
+      "frameCount": 5,
+      "durationMs": 10843.84,
+      "archive": "actual-ui-and-history-01-raw-screencast.zip",
+      "errors": []
+    }
+  ],
+  "segments": [
+    {
+      "name": "actual-ui-and-history",
+      "startMs": 79614.804
+    }
+  ],
+  "trustedUIEventCount": 5,
+  "allUIEventCount": 9
+}

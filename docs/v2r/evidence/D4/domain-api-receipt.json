@@ -1,0 +1,78 @@
+{
+  "status": "pass",
+  "boundary": "actual isolated D4 core production API, no model/provider or GPU",
+  "checks": [
+    {
+      "test": "real cancelled split, explicit retained placement, historical origin, repeated receipt",
+      "port": {
+        "id": "cd2dbe69-b637-5622-b482-1ddb72fcc50f",
+        "changeId": "e2c1deb2-a7fc-4801-9626-9702e428e065",
+        "at": "2026-12-26T05:01:31.635122+00:00",
+        "reason": "D4明确分类合成核验",
+        "plotId": "plot:8e836285-9438-5932-8f1a-668d07625984",
+        "knowledgeId": "8e836285-9438-5932-8f1a-668d07625984",
+        "noteId": "0aa353d3-1696-4ca5-bd2f-74afb011ce97",
+        "fromPlanetId": "8cc56001-37f1-5d29-baf2-1dcf66f46e8f",
+        "from": {
+          "x": 60,
+          "z": -136
+        },
+        "toPlanetId": "439a507b-e5a7-5c97-a3e0-c19db5426024",
+        "to": {
+          "x": 60,
+          "z": -136
+        },
+        "current": {
+          "planetId": "439a507b-e5a7-5c97-a3e0-c19db5426024",
+          "x": 60,
+          "z": -136
+        },
+        "sourceGone": false,
+        "sourceArchived": false,
+        "status": "available"
+      }
+    },
+    {
+      "test": "existing plot, historic harbor and new river explicit coordinates blocked"
+    },
+    {
+      "test": "confirmed new classification planet; merged distinct group identities; chained history resolves actual current address",
+      "current": {
+        "id": "cd2dbe69-b637-5622-b482-1ddb72fcc50f",
+        "changeId": "e2c1deb2-a7fc-4801-9626-9702e428e065",
+        "at": "2026-12-26T05:01:31.635122+00:00",
+        "reason": "D4明确分类合成核验",
+        "plotId": "plot:8e836285-9438-5932-8f1a-668d07625984",
+        "knowledgeId": "8e836285-9438-5932-8f1a-668d07625984",
+        "noteId": "0aa353d3-1696-4ca5-bd2f-74afb011ce97",
+        "fromPlanetId": "8cc56001-37f1-5d29-baf2-1dcf66f46e8f",
+        "from": {
+          "x": 60,
+          "z": -136
+        },
+        "toPlanetId": "439a507b-e5a7-5c97-a3e0-c19db5426024",
+        "to": {
+          "x": 60,
+          "z": -136
+        },
+        "current": {
+          "planetId": "5184d55a-de71-594b-88f5-47b8347a2d36",
+          "x": 60,
+          "z": -136
+        },
+        "sourceGone": false,
+        "sourceArchived": false,
+        "status": "available"
+      }
+    },
+    {
+      "test": "explicit environment preview cancellation, stable previous recipe restore, unsafe existing plot blocking"
+    },
+    {
+      "test": "limited historical appearance restore without identity/coord/stage change"
+    },
+    {
+      "test": "actual backend restart persisted history and recipe, no writes on read"
+    }
+  ]
+}

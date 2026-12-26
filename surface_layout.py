@@ -206,6 +206,7 @@ def load_context(db, root, planet=None):
     layout=rows(db)
     records=notes.scan(root/"knowledge")
     links=[dict(row) for row in db.execute(text("SELECT * FROM knowledge_links ORDER BY id")).mappings()] if has(db,"knowledge_links") else []
+    all_links=links
     if has(db,"c3_relation_evidence"):
         from c3_changes import effective_links
         links=effective_links(db,records,links,redirects)
@@ -213,7 +214,7 @@ def load_context(db, root, planet=None):
     actual={
         "workspaceId":workspace_id,"planetId":planet,
         "layout":layout,"bodyIds":set(bodies),"bodies":bodies,"notes":{uid:note for uid,(_,note) in records.items()},
-        "links":links,"aliases":redirects,
+        "links":links,"aliases":redirects,"rawLinks":all_links,"records":records,"sourceRoot":root,
         "primary":primary_index(layout,redirects),
     }
     version=db.scalar(text(f"SELECT COALESCE(MAX(seq),0) FROM {HISTORY}")) if has(db,HISTORY) else 0
@@ -239,6 +240,20 @@ def grouping(planet,x,z):
 def collision(layout, planet, x, z, ignore=None):
     return any(entry["planetId"]==planet and entry["id"]!=ignore and
                abs(entry["x"]-x)<SPACING and abs(entry["z"]-z)<SPACING for entry in layout)
+
+
+def layout_with_origins(db,layout,ignore_plot=None):
+    """Historical ports reserve their old footprint, never a formal knowledge.
+
+    A plot can explicitly reclaim its own former site, without silently
+    moving any unrelated building or duplicating the source.
+    """
+    if not has(db,"d4_migration_ports"):
+        return list(layout)
+    reservations=[dict(id=p["plot_id"],planetId=p["from_planet"],x=p["from_x"],z=p["from_z"])
+        for p in db.execute(text("SELECT DISTINCT plot_id,from_planet,from_x,from_z FROM d4_migration_ports")).mappings()
+        if p["plot_id"]!=ignore_plot]
+    return [*layout,*reservations]
 
 
 def choose_position(layout,planet,body=None):
@@ -341,12 +356,38 @@ def formal_edges(context):
     return result
 
 
-def view(db,context):
+def navigation_relation_scope(context,home):
+    """Scope rendered relation edges, not ordinary owner-local note reading."""
+    if home is None:return None
+    import library_api as library
+    from collections import defaultdict
+    bodies=context["bodies"];domain=defaultdict(set)
+    for row in context["layout"]:
+        for uid in row["noteRefs"]:
+            canonical=resolve(uid,context["aliases"])
+            if canonical in context["notes"]:domain[canonical].update(library.ancestors(row["planetId"],bodies))
+    for e in context["rawLinks"]:
+        if e["kind"]=="投影":
+            canonical=resolve(e["node"],context["aliases"])
+            if canonical in context["notes"]:domain[canonical].update(library.ancestors(e["target"],bodies))
+    return dict(sky=bodies,records=context["records"],aliases=context["aliases"],domain=domain,
+                policy=library.load_policy(home,context["sourceRoot"]))
+
+
+def visible_navigation_edges(context,scoped):
+    rows=formal_edges(context)
+    if scoped is None:return rows
+    import c3_changes as c3
+    return [edge for edge in rows if all(c3.readable_relation_note(scoped,edge[k]) and c3.active_relation_note(scoped,edge[k])
+                                         for k in ("sourceNoteId","targetNoteId"))]
+
+
+def view(db,context,home=None):
     planet=context["planetId"]
     evidence=independent_tasks(db,context)
     visible=[decorate(e,context,evidence) for e in context["layout"] if e["planetId"]==planet]
     known={e["knowledgeId"] for e in visible}
-    mapped=[edge for edge in formal_edges(context) if known & {edge["node"],edge["target"]}]
+    mapped=[edge for edge in visible_navigation_edges(context,navigation_relation_scope(context,home)) if known & {edge["node"],edge["target"]}]
     unplaced={}
     for edge in context["links"]:
         node=resolve(edge["node"],context["aliases"])
@@ -356,7 +397,7 @@ def view(db,context):
 
 
 
-def navigation(db,context):
+def navigation(db,context,home=None):
     """B4 read-only actual workspace graph and explicit saved goal order.
 
     No planner creation, goal scheduling, relation inference, node allocation
@@ -422,9 +463,20 @@ def navigation(db,context):
                     name=name,done=False,skipped=stage.get("skipped",""),missing=plot["sourceMissing"] if plot else body is None and note is None))
             if steps:
                 routes.append(dict(id=uid,scope=goal["scope"],deadline=goal["deadline"],scheduled=uid in scheduled,steps=steps))
+    scoped=navigation_relation_scope(context,home)
     result=dict(workspaceId=context["workspaceId"],planets=planets,plots=plots,
-                links=[edge for edge in formal_edges(context) if {edge["node"],edge["target"]}<=plot_by_knowledge.keys()],
-                references=list(reference_map.values()),routes=routes)
+                links=[edge for edge in visible_navigation_edges(context,scoped) if {edge["node"],edge["target"]}<=plot_by_knowledge.keys()],
+                references=list(reference_map.values()),routes=routes,migrationPorts=[],pendingLinks=[])
+    if has(db,"d4_migration_ports"):
+        from d4_reclassification import migration_ports
+        result["migrationPorts"]=migration_ports(db,context,active_origins=True,read_policy=scoped["policy"] if scoped else None)
+    if scoped is not None and has(db,"c3_relation_evidence"):
+        import c3_changes as c3
+        for edge in c3.pending_links(db,scoped,context["rawLinks"]):
+            a,b=(owner_by_note.get(edge[key]) for key in ("node","target"))
+            if a and b and a["knowledgeId"]!=b["knowledgeId"]:
+                result["pendingLinks"].append(dict(id=edge["id"],node=a["knowledgeId"],target=b["knowledgeId"],kind=edge["kind"],
+                    sourceNoteId=edge["node"],targetNoteId=edge["target"],status="pending"))
     # Reflect changes in actual links, routes, references and note versions as
     # well as persistent plot history. This is a read-side receipt only.
     result["revision"]=digest(dict(layoutRevision=context["revision"],view=result,
@@ -487,7 +539,7 @@ def plan_place(db,context,data):
     if uid in context["notes"] or uid in context["bodyIds"] or any(row["knowledgeId"]==uid for row in context["layout"]):
         raise HTTPException(409,"正式知识身份冲突")
     planet=context["planetId"]
-    x,z=choose_position(context["layout"],planet,context["bodies"][planet])
+    x,z=choose_position(layout_with_origins(db,context["layout"]),planet,context["bodies"][planet])
     entry=dict(id="plot:"+uid,knowledgeId=uid,sourceNoteId=source,noteRefs=refs,
                planetId=planet,x=x,z=z,scale=1,name=data.name or label(context["notes"][source]),
                recipe=recipe(uid),**grouping(planet,x,z))
@@ -505,7 +557,7 @@ def plan_move(db,context,data):
         raise HTTPException(404,"地块不存在")
     if (entry["x"],entry["z"])==(data.x,data.z):
         raise HTTPException(422,"位置没有变化")
-    if collision(context["layout"],data.planetId,data.x,data.z,entry["id"]):
+    if collision(layout_with_origins(db,context["layout"],entry["id"]),data.planetId,data.x,data.z,entry["id"]):
         raise HTTPException(409,"新位置与其他地块重叠")
     if hydrology_guard.conflicts(context["bodies"][data.planetId],data.x,data.z):
         raise HTTPException(409,"新位置位于新增河道及安全岸带，请选择其他地块位置")
@@ -565,21 +617,21 @@ def plan_reference(db,context,data):
         referenceVersion=context["notes"].get(ref,{}).get("expected_version"))
     return next_entry,dict(previewToken=signed(receipt),revision=context["revision"],before=before,after=after)
 
-def router(active_workspace,database,authorize,structure,record_link):
+def router(active_workspace,database,authorize,structure,record_link,home=None):
     api=APIRouter(prefix="/api/v2/surface")
     @api.get("")
     def read(path:str,planetId:str):
         with notes.lock:
             root=active_workspace(path)
             with database(root).begin() as db:
-                return view(db,load_context(db,root,planetId))
+                return view(db,load_context(db,root,planetId),home=home)
 
     @api.get("/navigation")
     def read_navigation(path:str):
         with notes.lock:
             root=active_workspace(path)
             with database(root).begin() as db:
-                return navigation(db,load_context(db,root))
+                return navigation(db,load_context(db,root),home)
 
     # POST provides the existing same-origin + X-Session authentication in
     # real browsers; the operation itself is strictly read-only.
@@ -613,7 +665,7 @@ def router(active_workspace,database,authorize,structure,record_link):
                                dict(id=str(uuid4()),node=entry["sourceNoteId"],target=data.planetId))
                     record_link(db,before,"正式知识归属 · "+entry["name"],before["aliases"])
                 persist(db,entry)
-                return view(db,load_context(db,root,data.planetId))
+                return view(db,load_context(db,root,data.planetId),home=home)
 
     @api.post("/move-preview",dependencies=[Depends(authorize)])
     def move_preview(data:Move):
@@ -634,7 +686,7 @@ def router(active_workspace,database,authorize,structure,record_link):
                     raise HTTPException(409,"预览已失效，请重新确认")
                 previous=next(row for row in context["layout"] if row["id"]==entry["id"])
                 persist(db,entry,previous=previous)
-                return view(db,load_context(db,root,data.planetId))
+                return view(db,load_context(db,root,data.planetId),home=home)
 
     @api.post("/appearance-preview",dependencies=[Depends(authorize)])
     def appearance_preview(data:Appearance):
@@ -655,7 +707,7 @@ def router(active_workspace,database,authorize,structure,record_link):
                     raise HTTPException(409,"预览已失效，请重新确认")
                 previous=next(row for row in context["layout"] if row["id"]==entry["id"])
                 persist(db,entry,previous=previous,operation="appearance")
-                return view(db,load_context(db,root,data.planetId))
+                return view(db,load_context(db,root,data.planetId),home=home)
     @api.post("/reference-preview",dependencies=[Depends(authorize)])
     def reference_preview(data:Reference):
         with notes.lock:
@@ -675,6 +727,6 @@ def router(active_workspace,database,authorize,structure,record_link):
                     raise HTTPException(409,"引用预览已失效，请重新确认")
                 previous=next(row for row in context["layout"] if row["id"]==entry["id"])
                 persist(db,entry,previous=previous,operation="reference-"+data.action)
-                return view(db,load_context(db,root,data.planetId))
+                return view(db,load_context(db,root,data.planetId),home=home)
     return api
 

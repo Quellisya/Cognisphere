@@ -1,0 +1,1840 @@
+{
+ "status": "passed",
+ "indexSHA256": "459293f2a816fdcb2d1a95ba1142d6323ae4740e44d19749518bd51209011ae1",
+ "scope": "True isolated product API, four synthetic loopback verifier calls; no real personal or paid provider.",
+ "retainedSyntheticRoot": "C:\\Users\\JACK\\AppData\\Local\\Temp\\d4-real-retained-y5wd7lkw",
+ "cancelledPreview": {
+  "preview": {
+   "mode": "move",
+   "blocking": [],
+   "migrations": [
+    {
+     "knowledgeId": "064022de-95fc-5d32-ac47-8b780b6955df",
+     "plotId": "plot:064022de-95fc-5d32-ac47-8b780b6955df",
+     "noteId": "acc452ca-7714-4406-a7a5-83d159b69d5a",
+     "name": "D4 合成原始知识 A",
+     "fromPlanetId": "4bcbb374-d9c0-5938-96bf-cb490147650d",
+     "toPlanetId": "ca515690-7eb8-5284-a6e1-6b78a04fd646",
+     "oldPosition": {
+      "x": 60,
+      "z": -112
+     },
+     "position": {
+      "x": 60,
+      "z": -112
+     },
+     "positionChanged": false,
+     "sourceVersion": "ca9407d9a590e6159124d28aa290a87f7ffb39eb7fdaec5cc0449d0e9c033894"
+    }
+   ],
+   "impact": {
+    "notes": [
+     {
+      "noteId": "acc452ca-7714-4406-a7a5-83d159b69d5a",
+      "version": "ca9407d9a590e6159124d28aa290a87f7ffb39eb7fdaec5cc0449d0e9c033894",
+      "missing": false,
+      "references": [
+       {
+        "plotId": "plot:064022de-95fc-5d32-ac47-8b780b6955df",
+        "knowledgeId": "064022de-95fc-5d32-ac47-8b780b6955df",
+        "planetId": "4bcbb374-d9c0-5938-96bf-cb490147650d",
+        "name": "D4 合成原始知识 A",
+        "primary": true
+       }
+      ]
+     }
+    ],
+    "references": [
+     {
+      "id": "6185b6a5-20db-5287-be8c-5ca06ef51f12",
+      "noteId": "acc452ca-7714-4406-a7a5-83d159b69d5a",
+      "planetId": "4bcbb374-d9c0-5938-96bf-cb490147650d"
+     },
+     {
+      "id": "9c17ec8a-974c-59d6-acad-55d3f85e1336",
+      "noteId": "acc452ca-7714-4406-a7a5-83d159b69d5a",
+      "planetId": "ca515690-7eb8-5284-a6e1-6b78a04fd646"
+     }
+    ],
+    "relationships": [
+     {
+      "id": "382e1a7f-7683-54d0-81c1-5e75719a7f39",
+      "node": "acc452ca-7714-4406-a7a5-83d159b69d5a",
+      "target": "00514854-15a9-4387-8114-282e37b24f0b",
+      "kind": "应用"
+     }
+    ],
+    "plans": [
+     {
+      "id": "82269435-cb36-44cb-bf76-859d4f70af84",
+      "affectedStages": [
+       1
+      ]
+     }
+    ],
+    "projects": [
+     {
+      "id": "297fcfda-cccc-4b54-b542-ca8d997a15e8",
+      "entityId": "064022de-95fc-5d32-ac47-8b780b6955df",
+      "source": "学习日志",
+      "difficulty": "普通知识学习"
+     }
+    ],
+    "evidence": [
+     {
+      "taskId": "297fcfda-cccc-4b54-b542-ca8d997a15e8",
+      "entityId": "064022de-95fc-5d32-ac47-8b780b6955df",
+      "hasVerification": true
+     }
+    ],
+    "relationshipEvidence": [
+     {
+      "relationId": "382e1a7f-7683-54d0-81c1-5e75719a7f39",
+      "sources": [
+       "acc452ca-7714-4406-a7a5-83d159b69d5a"
+      ]
+     }
+    ]
+   },
+   "newPlanet": null,
+   "preservesHistory": true,
+   "addsSharedReferences": [],
+   "previewToken": "c96805703b8c947304f5ce4abdd3f1f100100ad37c3c565075c79d12fd44e51a"
+  },
+  "cancel": {
+   "cancelled": true,
+   "requestKey": "9ef2b103-019e-46e9-bf0d-b8c6b8ce9e30"
+  },
+  "blockedOldToken": true
+ },
+ "move": {
+  "receipt": {
+   "changeId": "a6a9ee76-2a26-4b43-a8b7-c71749901a3b",
+   "mode": "move",
+   "bodies": [
+    {
+     "id": "0ddadfe4-58e0-54cc-9030-0891ff93941f",
+     "name": "D4 原始湾岸 星系",
+     "kind": "星系",
+     "parent": "",
+     "x": 50,
+     "y": 50,
+     "form": "自动",
+     "color": "#88ccff"
+    },
+    {
+     "id": "4bcbb374-d9c0-5938-96bf-cb490147650d",
+     "name": "D4 原始湾岸 行星",
+     "kind": "天体",
+     "parent": "0ddadfe4-58e0-54cc-9030-0891ff93941f",
+     "x": 50,
+     "y": 50,
+     "form": "自动",
+     "color": "#88ccff",
+     "celestial": "行星",
+     "visualType": "temperate-coast",
+     "environmentRecipe": {
+      "version": 1,
+      "visualType": "temperate-coast",
+      "seed": 3088485764
+     }
+    },
+    {
+     "id": "43caf162-4691-5aee-9f4f-ed4d699b1dba",
+     "name": "D4 目标高地 星系",
+     "kind": "星系",
+     "parent": "",
+     "x": 50,
+     "y": 50,
+     "form": "自动",
+     "color": "#88ccff"
+    },
+    {
+     "id": "ca515690-7eb8-5284-a6e1-6b78a04fd646",
+     "name": "D4 目标高地 行星",
+     "kind": "天体",
+     "parent": "43caf162-4691-5aee-9f4f-ed4d699b1dba",
+     "x": 50,
+     "y": 50,
+     "form": "自动",
+     "color": "#88ccff",
+     "celestial": "行星",
+     "visualType": "rocky-highland",
+     "environmentRecipe": {
+      "version": 1,
+      "visualType": "rocky-highland",
+      "seed": 1592262487
+     }
+    },
+    {
+     "id": "bcae7b24-edf3-56f4-92ee-53eff2e64dcb",
+     "name": "D4 另一区湿地 星系",
+     "kind": "星系",
+     "parent": "",
+     "x": 50,
+     "y": 50,
+     "form": "自动",
+     "color": "#88ccff"
+    },
+    {
+     "id": "3cf78668-d513-5d24-8595-b87176025e67",
+     "name": "D4 另一区湿地 行星",
+     "kind": "天体",
+     "parent": "bcae7b24-edf3-56f4-92ee-53eff2e64dcb",
+     "x": 50,
+     "y": 50,
+     "form": "自动",
+     "color": "#88ccff",
+     "celestial": "行星",
+     "visualType": "wetland-archipelago",
+     "environmentRecipe": {
+      "version": 1,
+      "visualType": "wetland-archipelago",
+      "seed": 1810027963
+     }
+    }
+   ],
+   "migrations": [
+    {
+     "knowledgeId": "064022de-95fc-5d32-ac47-8b780b6955df",
+     "plotId": "plot:064022de-95fc-5d32-ac47-8b780b6955df",
+     "noteId": "acc452ca-7714-4406-a7a5-83d159b69d5a",
+     "name": "D4 合成原始知识 A",
+     "fromPlanetId": "4bcbb374-d9c0-5938-96bf-cb490147650d",
+     "toPlanetId": "ca515690-7eb8-5284-a6e1-6b78a04fd646",
+     "oldPosition": {
+      "x": 60,
+      "z": -112
+     },
+     "position": {
+      "x": 60,
+      "z": -112
+     },
+     "positionChanged": false,
+     "sourceVersion": "ca9407d9a590e6159124d28aa290a87f7ffb39eb7fdaec5cc0449d0e9c033894"
+    }
+   ]
+  },
+  "source": {
+   "id": "plot:064022de-95fc-5d32-ac47-8b780b6955df",
+   "knowledgeId": "064022de-95fc-5d32-ac47-8b780b6955df",
+   "sourceNoteId": "acc452ca-7714-4406-a7a5-83d159b69d5a",
+   "noteRefs": [
+    "acc452ca-7714-4406-a7a5-83d159b69d5a"
+   ],
+   "planetId": "4bcbb374-d9c0-5938-96bf-cb490147650d",
+   "x": 60,
+   "z": -112,
+   "scale": 1,
+   "name": "D4 合成原始知识 A",
+   "recipe": {
+    "version": 1,
+    "artRevision": 2,
+    "seed": 1452503023,
+    "archetype": "arcade",
+    "style": "slate",
+    "components": {
+     "window": 0,
+     "roof": 0,
+     "equipment": 1
+    }
+   },
+   "regionId": "region:4bcbb374-d9c0-5938-96bf-cb490147650d:0:0",
+   "cityId": "city:4bcbb374-d9c0-5938-96bf-cb490147650d:0:0",
+   "districtId": "district:4bcbb374-d9c0-5938-96bf-cb490147650d:0:0",
+   "noteId": "acc452ca-7714-4406-a7a5-83d159b69d5a",
+   "noteIds": [
+    "acc452ca-7714-4406-a7a5-83d159b69d5a"
+   ],
+   "sourceMissing": false,
+   "evidenceTaskIds": [
+    "297fcfda-cccc-4b54-b542-ca8d997a15e8"
+   ],
+   "status": "unlocked",
+   "stage": 1
+  },
+  "current": {
+   "id": "plot:064022de-95fc-5d32-ac47-8b780b6955df",
+   "knowledgeId": "064022de-95fc-5d32-ac47-8b780b6955df",
+   "sourceNoteId": "acc452ca-7714-4406-a7a5-83d159b69d5a",
+   "noteRefs": [
+    "acc452ca-7714-4406-a7a5-83d159b69d5a"
+   ],
+   "planetId": "ca515690-7eb8-5284-a6e1-6b78a04fd646",
+   "x": 60,
+   "z": -112,
+   "scale": 1,
+   "name": "D4 合成原始知识 A",
+   "recipe": {
+    "version": 1,
+    "artRevision": 2,
+    "seed": 1452503023,
+    "archetype": "arcade",
+    "style": "slate",
+    "components": {
+     "window": 0,
+     "roof": 0,
+     "equipment": 1
+    }
+   },
+   "regionId": "region:ca515690-7eb8-5284-a6e1-6b78a04fd646:0:0",
+   "cityId": "city:ca515690-7eb8-5284-a6e1-6b78a04fd646:0:0",
+   "districtId": "district:ca515690-7eb8-5284-a6e1-6b78a04fd646:0:0",
+   "noteId": "acc452ca-7714-4406-a7a5-83d159b69d5a",
+   "noteIds": [
+    "acc452ca-7714-4406-a7a5-83d159b69d5a"
+   ],
+   "sourceMissing": false,
+   "evidenceTaskIds": [
+    "297fcfda-cccc-4b54-b542-ca8d997a15e8"
+   ],
+   "status": "unlocked",
+   "stage": 1
+  },
+  "originalPort": {
+   "id": "bc783604-02b6-5b37-bdad-460a9f37cb7c",
+   "changeId": "a6a9ee76-2a26-4b43-a8b7-c71749901a3b",
+   "at": "2026-12-26T05:24:01.806111+00:00",
+   "reason": "D4 explicit synthetic author preview",
+   "plotId": "plot:064022de-95fc-5d32-ac47-8b780b6955df",
+   "knowledgeId": "064022de-95fc-5d32-ac47-8b780b6955df",
+   "noteId": "acc452ca-7714-4406-a7a5-83d159b69d5a",
+   "fromPlanetId": "4bcbb374-d9c0-5938-96bf-cb490147650d",
+   "from": {
+    "x": 60,
+    "z": -112
+   },
+   "toPlanetId": "ca515690-7eb8-5284-a6e1-6b78a04fd646",
+   "to": {
+    "x": 60,
+    "z": -112
+   },
+   "current": {
+    "planetId": "ca515690-7eb8-5284-a6e1-6b78a04fd646",
+    "x": 60,
+    "z": -112
+   },
+   "sourceGone": false,
+   "sourceArchived": false,
+   "status": "available"
+  }
+ },
+ "merge": {
+  "preview": {
+   "mode": "merge",
+   "blocking": [],
+   "migrations": [
+    {
+     "knowledgeId": "064022de-95fc-5d32-ac47-8b780b6955df",
+     "plotId": "plot:064022de-95fc-5d32-ac47-8b780b6955df",
+     "noteId": "acc452ca-7714-4406-a7a5-83d159b69d5a",
+     "name": "D4 合成原始知识 A",
+     "fromPlanetId": "ca515690-7eb8-5284-a6e1-6b78a04fd646",
+     "toPlanetId": "3cf78668-d513-5d24-8595-b87176025e67",
+     "oldPosition": {
+      "x": 60,
+      "z": -112
+     },
+     "position": {
+      "x": 60,
+      "z": -112
+     },
+     "positionChanged": false,
+     "sourceVersion": "ca9407d9a590e6159124d28aa290a87f7ffb39eb7fdaec5cc0449d0e9c033894"
+    },
+    {
+     "knowledgeId": "cf26c84b-4875-5e20-acfb-2ca435291131",
+     "plotId": "plot:cf26c84b-4875-5e20-acfb-2ca435291131",
+     "noteId": "b803515d-458a-4846-9347-35c47c7437a2",
+     "name": "D4 合成原始知识 A2",
+     "fromPlanetId": "4bcbb374-d9c0-5938-96bf-cb490147650d",
+     "toPlanetId": "3cf78668-d513-5d24-8595-b87176025e67",
+     "oldPosition": {
+      "x": -36,
+      "z": -64
+     },
+     "position": {
+      "x": -36,
+      "z": -64
+     },
+     "positionChanged": false,
+     "sourceVersion": "36a2f26d81b0cd5eff8cafbd42e6aa36f47a84db5feeec7ecd0ed2b0e02147a0"
+    }
+   ],
+   "impact": {
+    "notes": [
+     {
+      "noteId": "acc452ca-7714-4406-a7a5-83d159b69d5a",
+      "version": "ca9407d9a590e6159124d28aa290a87f7ffb39eb7fdaec5cc0449d0e9c033894",
+      "missing": false,
+      "references": [
+       {
+        "plotId": "plot:064022de-95fc-5d32-ac47-8b780b6955df",
+        "knowledgeId": "064022de-95fc-5d32-ac47-8b780b6955df",
+        "planetId": "ca515690-7eb8-5284-a6e1-6b78a04fd646",
+        "name": "D4 合成原始知识 A",
+        "primary": true
+       }
+      ]
+     },
+     {
+      "noteId": "b803515d-458a-4846-9347-35c47c7437a2",
+      "version": "36a2f26d81b0cd5eff8cafbd42e6aa36f47a84db5feeec7ecd0ed2b0e02147a0",
+      "missing": false,
+      "references": [
+       {
+        "plotId": "plot:cf26c84b-4875-5e20-acfb-2ca435291131",
+        "knowledgeId": "cf26c84b-4875-5e20-acfb-2ca435291131",
+        "planetId": "4bcbb374-d9c0-5938-96bf-cb490147650d",
+        "name": "D4 合成原始知识 A2",
+        "primary": true
+       }
+      ]
+     }
+    ],
+    "references": [
+     {
+      "id": "162b2cf5-46f0-5efe-a405-d3d4c539c4e9",
+      "noteId": "b803515d-458a-4846-9347-35c47c7437a2",
+      "planetId": "4bcbb374-d9c0-5938-96bf-cb490147650d"
+     },
+     {
+      "id": "6185b6a5-20db-5287-be8c-5ca06ef51f12",
+      "noteId": "acc452ca-7714-4406-a7a5-83d159b69d5a",
+      "planetId": "4bcbb374-d9c0-5938-96bf-cb490147650d"
+     },
+     {
+      "id": "9c17ec8a-974c-59d6-acad-55d3f85e1336",
+      "noteId": "acc452ca-7714-4406-a7a5-83d159b69d5a",
+      "planetId": "ca515690-7eb8-5284-a6e1-6b78a04fd646"
+     }
+    ],
+    "relationships": [
+     {
+      "id": "382e1a7f-7683-54d0-81c1-5e75719a7f39",
+      "node": "acc452ca-7714-4406-a7a5-83d159b69d5a",
+      "target": "00514854-15a9-4387-8114-282e37b24f0b",
+      "kind": "应用"
+     }
+    ],
+    "plans": [
+     {
+      "id": "82269435-cb36-44cb-bf76-859d4f70af84",
+      "affectedStages": [
+       1
+      ]
+     }
+    ],
+    "projects": [
+     {
+      "id": "297fcfda-cccc-4b54-b542-ca8d997a15e8",
+      "entityId": "064022de-95fc-5d32-ac47-8b780b6955df",
+      "source": "学习日志",
+      "difficulty": "普通知识学习"
+     }
+    ],
+    "evidence": [
+     {
+      "taskId": "297fcfda-cccc-4b54-b542-ca8d997a15e8",
+      "entityId": "064022de-95fc-5d32-ac47-8b780b6955df",
+      "hasVerification": true
+     }
+    ],
+    "relationshipEvidence": [
+     {
+      "relationId": "382e1a7f-7683-54d0-81c1-5e75719a7f39",
+      "sources": [
+       "acc452ca-7714-4406-a7a5-83d159b69d5a"
+      ]
+     }
+    ]
+   },
+   "newPlanet": null,
+   "preservesHistory": true,
+   "addsSharedReferences": [
+    {
+     "noteId": "acc452ca-7714-4406-a7a5-83d159b69d5a",
+     "planetId": "3cf78668-d513-5d24-8595-b87176025e67"
+    },
+    {
+     "noteId": "b803515d-458a-4846-9347-35c47c7437a2",
+     "planetId": "3cf78668-d513-5d24-8595-b87176025e67"
+    }
+   ],
+   "previewToken": "b60a654a2df9f9c4fb9533f9cd0d06eac37fc547234ee3bf3021452b49f08389"
+  },
+  "receipt": {
+   "changeId": "26822771-fd5c-4dfb-99d8-c6538972d94f",
+   "mode": "merge",
+   "bodies": [
+    {
+     "id": "0ddadfe4-58e0-54cc-9030-0891ff93941f",
+     "name": "D4 原始湾岸 星系",
+     "kind": "星系",
+     "parent": "",
+     "x": 50,
+     "y": 50,
+     "form": "自动",
+     "color": "#88ccff"
+    },
+    {
+     "id": "4bcbb374-d9c0-5938-96bf-cb490147650d",
+     "name": "D4 原始湾岸 行星",
+     "kind": "天体",
+     "parent": "0ddadfe4-58e0-54cc-9030-0891ff93941f",
+     "x": 50,
+     "y": 50,
+     "form": "自动",
+     "color": "#88ccff",
+     "celestial": "行星",
+     "visualType": "temperate-coast",
+     "environmentRecipe": {
+      "version": 1,
+      "visualType": "temperate-coast",
+      "seed": 3088485764
+     }
+    },
+    {
+     "id": "43caf162-4691-5aee-9f4f-ed4d699b1dba",
+     "name": "D4 目标高地 星系",
+     "kind": "星系",
+     "parent": "",
+     "x": 50,
+     "y": 50,
+     "form": "自动",
+     "color": "#88ccff"
+    },
+    {
+     "id": "ca515690-7eb8-5284-a6e1-6b78a04fd646",
+     "name": "D4 目标高地 行星",
+     "kind": "天体",
+     "parent": "43caf162-4691-5aee-9f4f-ed4d699b1dba",
+     "x": 50,
+     "y": 50,
+     "form": "自动",
+     "color": "#88ccff",
+     "celestial": "行星",
+     "visualType": "rocky-highland",
+     "environmentRecipe": {
+      "version": 1,
+      "visualType": "rocky-highland",
+      "seed": 1592262487
+     }
+    },
+    {
+     "id": "bcae7b24-edf3-56f4-92ee-53eff2e64dcb",
+     "name": "D4 另一区湿地 星系",
+     "kind": "星系",
+     "parent": "",
+     "x": 50,
+     "y": 50,
+     "form": "自动",
+     "color": "#88ccff"
+    },
+    {
+     "id": "3cf78668-d513-5d24-8595-b87176025e67",
+     "name": "D4 另一区湿地 行星",
+     "kind": "天体",
+     "parent": "bcae7b24-edf3-56f4-92ee-53eff2e64dcb",
+     "x": 50,
+     "y": 50,
+     "form": "自动",
+     "color": "#88ccff",
+     "celestial": "行星",
+     "visualType": "wetland-archipelago",
+     "environmentRecipe": {
+      "version": 1,
+      "visualType": "wetland-archipelago",
+      "seed": 1810027963
+     }
+    }
+   ],
+   "migrations": [
+    {
+     "knowledgeId": "064022de-95fc-5d32-ac47-8b780b6955df",
+     "plotId": "plot:064022de-95fc-5d32-ac47-8b780b6955df",
+     "noteId": "acc452ca-7714-4406-a7a5-83d159b69d5a",
+     "name": "D4 合成原始知识 A",
+     "fromPlanetId": "ca515690-7eb8-5284-a6e1-6b78a04fd646",
+     "toPlanetId": "3cf78668-d513-5d24-8595-b87176025e67",
+     "oldPosition": {
+      "x": 60,
+      "z": -112
+     },
+     "position": {
+      "x": 60,
+      "z": -112
+     },
+     "positionChanged": false,
+     "sourceVersion": "ca9407d9a590e6159124d28aa290a87f7ffb39eb7fdaec5cc0449d0e9c033894"
+    },
+    {
+     "knowledgeId": "cf26c84b-4875-5e20-acfb-2ca435291131",
+     "plotId": "plot:cf26c84b-4875-5e20-acfb-2ca435291131",
+     "noteId": "b803515d-458a-4846-9347-35c47c7437a2",
+     "name": "D4 合成原始知识 A2",
+     "fromPlanetId": "4bcbb374-d9c0-5938-96bf-cb490147650d",
+     "toPlanetId": "3cf78668-d513-5d24-8595-b87176025e67",
+     "oldPosition": {
+      "x": -36,
+      "z": -64
+     },
+     "position": {
+      "x": -36,
+      "z": -64
+     },
+     "positionChanged": false,
+     "sourceVersion": "36a2f26d81b0cd5eff8cafbd42e6aa36f47a84db5feeec7ecd0ed2b0e02147a0"
+    }
+   ]
+  },
+  "currentA": {
+   "id": "plot:064022de-95fc-5d32-ac47-8b780b6955df",
+   "knowledgeId": "064022de-95fc-5d32-ac47-8b780b6955df",
+   "sourceNoteId": "acc452ca-7714-4406-a7a5-83d159b69d5a",
+   "noteRefs": [
+    "acc452ca-7714-4406-a7a5-83d159b69d5a"
+   ],
+   "planetId": "3cf78668-d513-5d24-8595-b87176025e67",
+   "x": 60,
+   "z": -112,
+   "scale": 1,
+   "name": "D4 合成原始知识 A",
+   "recipe": {
+    "version": 1,
+    "artRevision": 2,
+    "seed": 1452503023,
+    "archetype": "arcade",
+    "style": "slate",
+    "components": {
+     "window": 0,
+     "roof": 0,
+     "equipment": 1
+    }
+   },
+   "regionId": "region:3cf78668-d513-5d24-8595-b87176025e67:0:0",
+   "cityId": "city:3cf78668-d513-5d24-8595-b87176025e67:0:0",
+   "districtId": "district:3cf78668-d513-5d24-8595-b87176025e67:0:0",
+   "noteId": "acc452ca-7714-4406-a7a5-83d159b69d5a",
+   "noteIds": [
+    "acc452ca-7714-4406-a7a5-83d159b69d5a"
+   ],
+   "sourceMissing": false,
+   "evidenceTaskIds": [
+    "297fcfda-cccc-4b54-b542-ca8d997a15e8"
+   ],
+   "status": "unlocked",
+   "stage": 1
+  },
+  "currentA2": {
+   "id": "plot:cf26c84b-4875-5e20-acfb-2ca435291131",
+   "knowledgeId": "cf26c84b-4875-5e20-acfb-2ca435291131",
+   "sourceNoteId": "b803515d-458a-4846-9347-35c47c7437a2",
+   "noteRefs": [
+    "b803515d-458a-4846-9347-35c47c7437a2"
+   ],
+   "planetId": "3cf78668-d513-5d24-8595-b87176025e67",
+   "x": -36,
+   "z": -64,
+   "scale": 1,
+   "name": "D4 合成原始知识 A2",
+   "recipe": {
+    "version": 1,
+    "artRevision": 2,
+    "seed": 653761905,
+    "archetype": "terrace",
+    "style": "slate",
+    "components": {
+     "window": 1,
+     "roof": 0,
+     "equipment": 2
+    }
+   },
+   "regionId": "region:3cf78668-d513-5d24-8595-b87176025e67:0:0",
+   "cityId": "city:3cf78668-d513-5d24-8595-b87176025e67:0:0",
+   "districtId": "district:3cf78668-d513-5d24-8595-b87176025e67:0:0",
+   "noteId": "b803515d-458a-4846-9347-35c47c7437a2",
+   "noteIds": [
+    "b803515d-458a-4846-9347-35c47c7437a2"
+   ],
+   "sourceMissing": false,
+   "evidenceTaskIds": [],
+   "status": "pending",
+   "stage": 0
+  },
+  "originalPortUpdated": {
+   "id": "bc783604-02b6-5b37-bdad-460a9f37cb7c",
+   "changeId": "a6a9ee76-2a26-4b43-a8b7-c71749901a3b",
+   "at": "2026-12-26T05:24:01.806111+00:00",
+   "reason": "D4 explicit synthetic author preview",
+   "plotId": "plot:064022de-95fc-5d32-ac47-8b780b6955df",
+   "knowledgeId": "064022de-95fc-5d32-ac47-8b780b6955df",
+   "noteId": "acc452ca-7714-4406-a7a5-83d159b69d5a",
+   "fromPlanetId": "4bcbb374-d9c0-5938-96bf-cb490147650d",
+   "from": {
+    "x": 60,
+    "z": -112
+   },
+   "toPlanetId": "ca515690-7eb8-5284-a6e1-6b78a04fd646",
+   "to": {
+    "x": 60,
+    "z": -112
+   },
+   "current": {
+    "planetId": "3cf78668-d513-5d24-8595-b87176025e67",
+    "x": 60,
+    "z": -112
+   },
+   "sourceGone": false,
+   "sourceArchived": false,
+   "status": "available"
+  }
+ },
+ "collisionPreview": {
+  "mode": "split",
+  "blocking": [
+   "选定的新位置与已有地块、原址港口或河廊安全区冲突"
+  ],
+  "migrations": [],
+  "impact": {
+   "notes": [
+    {
+     "noteId": "acc452ca-7714-4406-a7a5-83d159b69d5a",
+     "version": "ca9407d9a590e6159124d28aa290a87f7ffb39eb7fdaec5cc0449d0e9c033894",
+     "missing": false,
+     "references": [
+      {
+       "plotId": "plot:064022de-95fc-5d32-ac47-8b780b6955df",
+       "knowledgeId": "064022de-95fc-5d32-ac47-8b780b6955df",
+       "planetId": "3cf78668-d513-5d24-8595-b87176025e67",
+       "name": "D4 合成原始知识 A",
+       "primary": true
+      }
+     ]
+    }
+   ],
+   "references": [
+    {
+     "id": "6185b6a5-20db-5287-be8c-5ca06ef51f12",
+     "noteId": "acc452ca-7714-4406-a7a5-83d159b69d5a",
+     "planetId": "4bcbb374-d9c0-5938-96bf-cb490147650d"
+    },
+    {
+     "id": "7079e814-dbf3-55e2-9469-a0162c9ee8f3",
+     "noteId": "acc452ca-7714-4406-a7a5-83d159b69d5a",
+     "planetId": "3cf78668-d513-5d24-8595-b87176025e67"
+    },
+    {
+     "id": "9c17ec8a-974c-59d6-acad-55d3f85e1336",
+     "noteId": "acc452ca-7714-4406-a7a5-83d159b69d5a",
+     "planetId": "ca515690-7eb8-5284-a6e1-6b78a04fd646"
+    }
+   ],
+   "relationships": [
+    {
+     "id": "382e1a7f-7683-54d0-81c1-5e75719a7f39",
+     "node": "acc452ca-7714-4406-a7a5-83d159b69d5a",
+     "target": "00514854-15a9-4387-8114-282e37b24f0b",
+     "kind": "应用"
+    }
+   ],
+   "plans": [
+    {
+     "id": "82269435-cb36-44cb-bf76-859d4f70af84",
+     "affectedStages": [
+      1
+     ]
+    }
+   ],
+   "projects": [
+    {
+     "id": "297fcfda-cccc-4b54-b542-ca8d997a15e8",
+     "entityId": "064022de-95fc-5d32-ac47-8b780b6955df",
+     "source": "学习日志",
+     "difficulty": "普通知识学习"
+    }
+   ],
+   "evidence": [
+    {
+     "taskId": "297fcfda-cccc-4b54-b542-ca8d997a15e8",
+     "entityId": "064022de-95fc-5d32-ac47-8b780b6955df",
+     "hasVerification": true
+    }
+   ],
+   "relationshipEvidence": [
+    {
+     "relationId": "382e1a7f-7683-54d0-81c1-5e75719a7f39",
+     "sources": [
+      "acc452ca-7714-4406-a7a5-83d159b69d5a"
+     ]
+    }
+   ]
+  },
+  "newPlanet": null,
+  "preservesHistory": true,
+  "addsSharedReferences": [],
+  "previewToken": "d57858da1910b4036bbf880fa123005f91e6c618eebaff645bd6b0ef1158c1df"
+ },
+ "split": {
+  "preview": {
+   "mode": "split",
+   "blocking": [],
+   "migrations": [
+    {
+     "knowledgeId": "cf26c84b-4875-5e20-acfb-2ca435291131",
+     "plotId": "plot:cf26c84b-4875-5e20-acfb-2ca435291131",
+     "noteId": "b803515d-458a-4846-9347-35c47c7437a2",
+     "name": "D4 合成原始知识 A2",
+     "fromPlanetId": "3cf78668-d513-5d24-8595-b87176025e67",
+     "toPlanetId": "c673508c-f3df-55d2-beef-cbfca51ef27d",
+     "oldPosition": {
+      "x": -36,
+      "z": -64
+     },
+     "position": {
+      "x": -36,
+      "z": -64
+     },
+     "positionChanged": false,
+     "sourceVersion": "36a2f26d81b0cd5eff8cafbd42e6aa36f47a84db5feeec7ecd0ed2b0e02147a0"
+    }
+   ],
+   "impact": {
+    "notes": [
+     {
+      "noteId": "b803515d-458a-4846-9347-35c47c7437a2",
+      "version": "36a2f26d81b0cd5eff8cafbd42e6aa36f47a84db5feeec7ecd0ed2b0e02147a0",
+      "missing": false,
+      "references": [
+       {
+        "plotId": "plot:cf26c84b-4875-5e20-acfb-2ca435291131",
+        "knowledgeId": "cf26c84b-4875-5e20-acfb-2ca435291131",
+        "planetId": "3cf78668-d513-5d24-8595-b87176025e67",
+        "name": "D4 合成原始知识 A2",
+        "primary": true
+       }
+      ]
+     }
+    ],
+    "references": [
+     {
+      "id": "162b2cf5-46f0-5efe-a405-d3d4c539c4e9",
+      "noteId": "b803515d-458a-4846-9347-35c47c7437a2",
+      "planetId": "4bcbb374-d9c0-5938-96bf-cb490147650d"
+     },
+     {
+      "id": "43dfa3ba-4d0a-519e-9262-eebcf32301f4",
+      "noteId": "b803515d-458a-4846-9347-35c47c7437a2",
+      "planetId": "3cf78668-d513-5d24-8595-b87176025e67"
+     }
+    ],
+    "relationships": [],
+    "plans": [],
+    "projects": [],
+    "evidence": [],
+    "relationshipEvidence": []
+   },
+   "newPlanet": {
+    "id": "c673508c-f3df-55d2-beef-cbfca51ef27d",
+    "name": "D4 isolated split new planet",
+    "kind": "天体",
+    "parent": "bcae7b24-edf3-56f4-92ee-53eff2e64dcb",
+    "x": 40,
+    "y": 40,
+    "form": "自动",
+    "color": "#88ccff",
+    "celestial": "行星",
+    "visualType": "temperate-coast",
+    "environmentRecipe": {
+     "version": 1,
+     "visualType": "temperate-coast",
+     "seed": 255496604
+    }
+   },
+   "preservesHistory": true,
+   "addsSharedReferences": [
+    {
+     "noteId": "b803515d-458a-4846-9347-35c47c7437a2",
+     "planetId": "c673508c-f3df-55d2-beef-cbfca51ef27d"
+    }
+   ],
+   "previewToken": "0fb660532066445b8f88256541ec560a861a1b54e27d9bdcadd94a440e987311"
+  },
+  "receipt": {
+   "changeId": "55f35c13-79d3-4c12-8051-0475236b664f",
+   "mode": "split",
+   "bodies": [
+    {
+     "id": "0ddadfe4-58e0-54cc-9030-0891ff93941f",
+     "name": "D4 原始湾岸 星系",
+     "kind": "星系",
+     "parent": "",
+     "x": 50,
+     "y": 50,
+     "form": "自动",
+     "color": "#88ccff"
+    },
+    {
+     "id": "4bcbb374-d9c0-5938-96bf-cb490147650d",
+     "name": "D4 原始湾岸 行星",
+     "kind": "天体",
+     "parent": "0ddadfe4-58e0-54cc-9030-0891ff93941f",
+     "x": 50,
+     "y": 50,
+     "form": "自动",
+     "color": "#88ccff",
+     "celestial": "行星",
+     "visualType": "temperate-coast",
+     "environmentRecipe": {
+      "version": 1,
+      "visualType": "temperate-coast",
+      "seed": 3088485764
+     }
+    },
+    {
+     "id": "43caf162-4691-5aee-9f4f-ed4d699b1dba",
+     "name": "D4 目标高地 星系",
+     "kind": "星系",
+     "parent": "",
+     "x": 50,
+     "y": 50,
+     "form": "自动",
+     "color": "#88ccff"
+    },
+    {
+     "id": "ca515690-7eb8-5284-a6e1-6b78a04fd646",
+     "name": "D4 目标高地 行星",
+     "kind": "天体",
+     "parent": "43caf162-4691-5aee-9f4f-ed4d699b1dba",
+     "x": 50,
+     "y": 50,
+     "form": "自动",
+     "color": "#88ccff",
+     "celestial": "行星",
+     "visualType": "rocky-highland",
+     "environmentRecipe": {
+      "version": 1,
+      "visualType": "rocky-highland",
+      "seed": 1592262487
+     }
+    },
+    {
+     "id": "bcae7b24-edf3-56f4-92ee-53eff2e64dcb",
+     "name": "D4 另一区湿地 星系",
+     "kind": "星系",
+     "parent": "",
+     "x": 50,
+     "y": 50,
+     "form": "自动",
+     "color": "#88ccff"
+    },
+    {
+     "id": "3cf78668-d513-5d24-8595-b87176025e67",
+     "name": "D4 另一区湿地 行星",
+     "kind": "天体",
+     "parent": "bcae7b24-edf3-56f4-92ee-53eff2e64dcb",
+     "x": 50,
+     "y": 50,
+     "form": "自动",
+     "color": "#88ccff",
+     "celestial": "行星",
+     "visualType": "wetland-archipelago",
+     "environmentRecipe": {
+      "version": 1,
+      "visualType": "wetland-archipelago",
+      "seed": 1810027963
+     }
+    },
+    {
+     "id": "c673508c-f3df-55d2-beef-cbfca51ef27d",
+     "name": "D4 isolated split new planet",
+     "kind": "天体",
+     "parent": "bcae7b24-edf3-56f4-92ee-53eff2e64dcb",
+     "x": 40,
+     "y": 40,
+     "form": "自动",
+     "color": "#88ccff",
+     "celestial": "行星",
+     "visualType": "temperate-coast",
+     "environmentRecipe": {
+      "version": 1,
+      "visualType": "temperate-coast",
+      "seed": 255496604
+     }
+    }
+   ],
+   "migrations": [
+    {
+     "knowledgeId": "cf26c84b-4875-5e20-acfb-2ca435291131",
+     "plotId": "plot:cf26c84b-4875-5e20-acfb-2ca435291131",
+     "noteId": "b803515d-458a-4846-9347-35c47c7437a2",
+     "name": "D4 合成原始知识 A2",
+     "fromPlanetId": "3cf78668-d513-5d24-8595-b87176025e67",
+     "toPlanetId": "c673508c-f3df-55d2-beef-cbfca51ef27d",
+     "oldPosition": {
+      "x": -36,
+      "z": -64
+     },
+     "position": {
+      "x": -36,
+      "z": -64
+     },
+     "positionChanged": false,
+     "sourceVersion": "36a2f26d81b0cd5eff8cafbd42e6aa36f47a84db5feeec7ecd0ed2b0e02147a0"
+    }
+   ]
+  },
+  "newPlanet": "c673508c-f3df-55d2-beef-cbfca51ef27d"
+ },
+ "environmentCancel": {
+  "cancelled": true,
+  "requestKey": "8cea7944-b2a9-4a82-9f2d-457ee32da0d4"
+ },
+ "environment": {
+  "before": {
+   "version": 1,
+   "visualType": "wetland-archipelago",
+   "seed": 1810027963
+  },
+  "changed": {
+   "changeId": "d04412b0-d7ef-4a5a-8e54-27b795335035",
+   "historyId": "d04412b0-d7ef-4a5a-8e54-27b795335035",
+   "bodies": [
+    {
+     "id": "0ddadfe4-58e0-54cc-9030-0891ff93941f",
+     "name": "D4 原始湾岸 星系",
+     "kind": "星系",
+     "parent": "",
+     "x": 50,
+     "y": 50,
+     "form": "自动",
+     "color": "#88ccff"
+    },
+    {
+     "id": "4bcbb374-d9c0-5938-96bf-cb490147650d",
+     "name": "D4 原始湾岸 行星",
+     "kind": "天体",
+     "parent": "0ddadfe4-58e0-54cc-9030-0891ff93941f",
+     "x": 50,
+     "y": 50,
+     "form": "自动",
+     "color": "#88ccff",
+     "celestial": "行星",
+     "visualType": "temperate-coast",
+     "environmentRecipe": {
+      "version": 1,
+      "visualType": "temperate-coast",
+      "seed": 3088485764
+     }
+    },
+    {
+     "id": "43caf162-4691-5aee-9f4f-ed4d699b1dba",
+     "name": "D4 目标高地 星系",
+     "kind": "星系",
+     "parent": "",
+     "x": 50,
+     "y": 50,
+     "form": "自动",
+     "color": "#88ccff"
+    },
+    {
+     "id": "ca515690-7eb8-5284-a6e1-6b78a04fd646",
+     "name": "D4 目标高地 行星",
+     "kind": "天体",
+     "parent": "43caf162-4691-5aee-9f4f-ed4d699b1dba",
+     "x": 50,
+     "y": 50,
+     "form": "自动",
+     "color": "#88ccff",
+     "celestial": "行星",
+     "visualType": "rocky-highland",
+     "environmentRecipe": {
+      "version": 1,
+      "visualType": "rocky-highland",
+      "seed": 1592262487
+     }
+    },
+    {
+     "id": "bcae7b24-edf3-56f4-92ee-53eff2e64dcb",
+     "name": "D4 另一区湿地 星系",
+     "kind": "星系",
+     "parent": "",
+     "x": 50,
+     "y": 50,
+     "form": "自动",
+     "color": "#88ccff"
+    },
+    {
+     "id": "3cf78668-d513-5d24-8595-b87176025e67",
+     "name": "D4 另一区湿地 行星",
+     "kind": "天体",
+     "parent": "bcae7b24-edf3-56f4-92ee-53eff2e64dcb",
+     "x": 50,
+     "y": 50,
+     "form": "自动",
+     "color": "#88ccff",
+     "celestial": "行星",
+     "visualType": "temperate-coast",
+     "environmentRecipe": {
+      "version": 1,
+      "visualType": "temperate-coast",
+      "seed": 1810027963
+     }
+    },
+    {
+     "id": "c673508c-f3df-55d2-beef-cbfca51ef27d",
+     "name": "D4 isolated split new planet",
+     "kind": "天体",
+     "parent": "bcae7b24-edf3-56f4-92ee-53eff2e64dcb",
+     "x": 40,
+     "y": 40,
+     "form": "自动",
+     "color": "#88ccff",
+     "celestial": "行星",
+     "visualType": "temperate-coast",
+     "environmentRecipe": {
+      "version": 1,
+      "visualType": "temperate-coast",
+      "seed": 255496604
+     }
+    }
+   ],
+   "planetId": "3cf78668-d513-5d24-8595-b87176025e67",
+   "recipe": {
+    "version": 1,
+    "visualType": "temperate-coast",
+    "seed": 1810027963
+   },
+   "historyRevision": 1
+  },
+  "restored": {
+   "changeId": "07a5bcf2-f3fa-4fe5-9918-dea186b7870e",
+   "historyId": "07a5bcf2-f3fa-4fe5-9918-dea186b7870e",
+   "bodies": [
+    {
+     "id": "0ddadfe4-58e0-54cc-9030-0891ff93941f",
+     "name": "D4 原始湾岸 星系",
+     "kind": "星系",
+     "parent": "",
+     "x": 50,
+     "y": 50,
+     "form": "自动",
+     "color": "#88ccff"
+    },
+    {
+     "id": "4bcbb374-d9c0-5938-96bf-cb490147650d",
+     "name": "D4 原始湾岸 行星",
+     "kind": "天体",
+     "parent": "0ddadfe4-58e0-54cc-9030-0891ff93941f",
+     "x": 50,
+     "y": 50,
+     "form": "自动",
+     "color": "#88ccff",
+     "celestial": "行星",
+     "visualType": "temperate-coast",
+     "environmentRecipe": {
+      "version": 1,
+      "visualType": "temperate-coast",
+      "seed": 3088485764
+     }
+    },
+    {
+     "id": "43caf162-4691-5aee-9f4f-ed4d699b1dba",
+     "name": "D4 目标高地 星系",
+     "kind": "星系",
+     "parent": "",
+     "x": 50,
+     "y": 50,
+     "form": "自动",
+     "color": "#88ccff"
+    },
+    {
+     "id": "ca515690-7eb8-5284-a6e1-6b78a04fd646",
+     "name": "D4 目标高地 行星",
+     "kind": "天体",
+     "parent": "43caf162-4691-5aee-9f4f-ed4d699b1dba",
+     "x": 50,
+     "y": 50,
+     "form": "自动",
+     "color": "#88ccff",
+     "celestial": "行星",
+     "visualType": "rocky-highland",
+     "environmentRecipe": {
+      "version": 1,
+      "visualType": "rocky-highland",
+      "seed": 1592262487
+     }
+    },
+    {
+     "id": "bcae7b24-edf3-56f4-92ee-53eff2e64dcb",
+     "name": "D4 另一区湿地 星系",
+     "kind": "星系",
+     "parent": "",
+     "x": 50,
+     "y": 50,
+     "form": "自动",
+     "color": "#88ccff"
+    },
+    {
+     "id": "3cf78668-d513-5d24-8595-b87176025e67",
+     "name": "D4 另一区湿地 行星",
+     "kind": "天体",
+     "parent": "bcae7b24-edf3-56f4-92ee-53eff2e64dcb",
+     "x": 50,
+     "y": 50,
+     "form": "自动",
+     "color": "#88ccff",
+     "celestial": "行星",
+     "visualType": "wetland-archipelago",
+     "environmentRecipe": {
+      "version": 1,
+      "visualType": "wetland-archipelago",
+      "seed": 1810027963
+     }
+    },
+    {
+     "id": "c673508c-f3df-55d2-beef-cbfca51ef27d",
+     "name": "D4 isolated split new planet",
+     "kind": "天体",
+     "parent": "bcae7b24-edf3-56f4-92ee-53eff2e64dcb",
+     "x": 40,
+     "y": 40,
+     "form": "自动",
+     "color": "#88ccff",
+     "celestial": "行星",
+     "visualType": "temperate-coast",
+     "environmentRecipe": {
+      "version": 1,
+      "visualType": "temperate-coast",
+      "seed": 255496604
+     }
+    }
+   ],
+   "planetId": "3cf78668-d513-5d24-8595-b87176025e67",
+   "recipe": {
+    "version": 1,
+    "visualType": "wetland-archipelago",
+    "seed": 1810027963
+   },
+   "historyRevision": 2
+  }
+ },
+ "appearanceReplay": {
+  "change": {
+   "historySeq": 10,
+   "at": "2026-12-26T05:24:02.687375+00:00",
+   "plotId": "plot:064022de-95fc-5d32-ac47-8b780b6955df",
+   "knowledgeId": "064022de-95fc-5d32-ac47-8b780b6955df",
+   "planetId": "3cf78668-d513-5d24-8595-b87176025e67",
+   "before": {
+    "style": "slate",
+    "scale": 1
+   },
+   "after": {
+    "style": "jade",
+    "scale": 1.1
+   }
+  },
+  "restore": {
+   "changeId": "6433368d-0d5b-4085-9e6b-d728de457d07",
+   "plotId": "plot:064022de-95fc-5d32-ac47-8b780b6955df",
+   "planetId": "3cf78668-d513-5d24-8595-b87176025e67",
+   "appearance": {
+    "style": "slate",
+    "scale": 1
+   },
+   "bodies": [
+    {
+     "id": "0ddadfe4-58e0-54cc-9030-0891ff93941f",
+     "name": "D4 原始湾岸 星系",
+     "kind": "星系",
+     "parent": "",
+     "x": 50,
+     "y": 50,
+     "form": "自动",
+     "color": "#88ccff"
+    },
+    {
+     "id": "4bcbb374-d9c0-5938-96bf-cb490147650d",
+     "name": "D4 原始湾岸 行星",
+     "kind": "天体",
+     "parent": "0ddadfe4-58e0-54cc-9030-0891ff93941f",
+     "x": 50,
+     "y": 50,
+     "form": "自动",
+     "color": "#88ccff",
+     "celestial": "行星",
+     "visualType": "temperate-coast",
+     "environmentRecipe": {
+      "version": 1,
+      "visualType": "temperate-coast",
+      "seed": 3088485764
+     }
+    },
+    {
+     "id": "43caf162-4691-5aee-9f4f-ed4d699b1dba",
+     "name": "D4 目标高地 星系",
+     "kind": "星系",
+     "parent": "",
+     "x": 50,
+     "y": 50,
+     "form": "自动",
+     "color": "#88ccff"
+    },
+    {
+     "id": "ca515690-7eb8-5284-a6e1-6b78a04fd646",
+     "name": "D4 目标高地 行星",
+     "kind": "天体",
+     "parent": "43caf162-4691-5aee-9f4f-ed4d699b1dba",
+     "x": 50,
+     "y": 50,
+     "form": "自动",
+     "color": "#88ccff",
+     "celestial": "行星",
+     "visualType": "rocky-highland",
+     "environmentRecipe": {
+      "version": 1,
+      "visualType": "rocky-highland",
+      "seed": 1592262487
+     }
+    },
+    {
+     "id": "bcae7b24-edf3-56f4-92ee-53eff2e64dcb",
+     "name": "D4 另一区湿地 星系",
+     "kind": "星系",
+     "parent": "",
+     "x": 50,
+     "y": 50,
+     "form": "自动",
+     "color": "#88ccff"
+    },
+    {
+     "id": "3cf78668-d513-5d24-8595-b87176025e67",
+     "name": "D4 另一区湿地 行星",
+     "kind": "天体",
+     "parent": "bcae7b24-edf3-56f4-92ee-53eff2e64dcb",
+     "x": 50,
+     "y": 50,
+     "form": "自动",
+     "color": "#88ccff",
+     "celestial": "行星",
+     "visualType": "wetland-archipelago",
+     "environmentRecipe": {
+      "version": 1,
+      "visualType": "wetland-archipelago",
+      "seed": 1810027963
+     }
+    },
+    {
+     "id": "c673508c-f3df-55d2-beef-cbfca51ef27d",
+     "name": "D4 isolated split new planet",
+     "kind": "天体",
+     "parent": "bcae7b24-edf3-56f4-92ee-53eff2e64dcb",
+     "x": 40,
+     "y": 40,
+     "form": "自动",
+     "color": "#88ccff",
+     "celestial": "行星",
+     "visualType": "temperate-coast",
+     "environmentRecipe": {
+      "version": 1,
+      "visualType": "temperate-coast",
+      "seed": 255496604
+     }
+    }
+   ]
+  }
+ },
+ "trueRestart": {
+  "persistentOriginalPort": "bc783604-02b6-5b37-bdad-460a9f37cb7c",
+  "currentPlanet": "3cf78668-d513-5d24-8595-b87176025e67",
+  "splitPlanet": "c673508c-f3df-55d2-beef-cbfca51ef27d",
+  "sameBusiness": true
+ },
+ "lifecycleAfterReclass": {
+  "blockedSharedDelete": {
+   "operation": "delete",
+   "planet": {
+    "id": "3cf78668-d513-5d24-8595-b87176025e67",
+    "name": "D4 另一区湿地 行星",
+    "kind": "天体",
+    "parent": "bcae7b24-edf3-56f4-92ee-53eff2e64dcb",
+    "x": 50,
+    "y": 50,
+    "form": "自动",
+    "color": "#88ccff",
+    "celestial": "行星",
+    "visualType": "wetland-archipelago",
+    "environmentRecipe": {
+     "version": 1,
+     "visualType": "wetland-archipelago",
+     "seed": 1810027963
+    },
+    "archived": true
+   },
+   "impact": {
+    "children": [],
+    "primaryPlots": [
+     {
+      "knowledgeId": "064022de-95fc-5d32-ac47-8b780b6955df",
+      "plotId": "plot:064022de-95fc-5d32-ac47-8b780b6955df",
+      "noteId": "acc452ca-7714-4406-a7a5-83d159b69d5a",
+      "name": "D4 合成原始知识 A",
+      "destinations": [
+       {
+        "id": "4bcbb374-d9c0-5938-96bf-cb490147650d",
+        "name": "D4 原始湾岸 行星"
+       },
+       {
+        "id": "ca515690-7eb8-5284-a6e1-6b78a04fd646",
+        "name": "D4 目标高地 行星"
+       }
+      ]
+     },
+     {
+      "knowledgeId": "cc2fce0f-8c2b-5040-b472-7002e742a58c",
+      "plotId": "plot:cc2fce0f-8c2b-5040-b472-7002e742a58c",
+      "noteId": "812d79cc-5df5-472e-a5d9-0d38b4915e7a",
+      "name": "D4 合成知识 C",
+      "destinations": []
+     }
+    ],
+    "projections": [
+     {
+      "id": "43dfa3ba-4d0a-519e-9262-eebcf32301f4",
+      "noteId": "b803515d-458a-4846-9347-35c47c7437a2",
+      "planetId": "3cf78668-d513-5d24-8595-b87176025e67"
+     },
+     {
+      "id": "7079e814-dbf3-55e2-9469-a0162c9ee8f3",
+      "noteId": "acc452ca-7714-4406-a7a5-83d159b69d5a",
+      "planetId": "3cf78668-d513-5d24-8595-b87176025e67"
+     },
+     {
+      "id": "f2a2b070-8471-5467-8c79-c41a106fc4ba",
+      "noteId": "812d79cc-5df5-472e-a5d9-0d38b4915e7a",
+      "planetId": "3cf78668-d513-5d24-8595-b87176025e67"
+     }
+    ],
+    "notes": [
+     {
+      "noteId": "812d79cc-5df5-472e-a5d9-0d38b4915e7a",
+      "version": "ca5e92d9f2ab34d528d21b3b705a2d29df385d0739921ccecb33d7fee8904b09",
+      "references": [
+       {
+        "plotId": "plot:cc2fce0f-8c2b-5040-b472-7002e742a58c",
+        "knowledgeId": "cc2fce0f-8c2b-5040-b472-7002e742a58c",
+        "planetId": "3cf78668-d513-5d24-8595-b87176025e67",
+        "name": "D4 合成知识 C",
+        "primary": true
+       }
+      ],
+      "missing": false
+     },
+     {
+      "noteId": "acc452ca-7714-4406-a7a5-83d159b69d5a",
+      "version": "ca9407d9a590e6159124d28aa290a87f7ffb39eb7fdaec5cc0449d0e9c033894",
+      "references": [
+       {
+        "plotId": "plot:064022de-95fc-5d32-ac47-8b780b6955df",
+        "knowledgeId": "064022de-95fc-5d32-ac47-8b780b6955df",
+        "planetId": "3cf78668-d513-5d24-8595-b87176025e67",
+        "name": "D4 合成原始知识 A",
+        "primary": true
+       }
+      ],
+      "missing": false
+     },
+     {
+      "noteId": "b803515d-458a-4846-9347-35c47c7437a2",
+      "version": "36a2f26d81b0cd5eff8cafbd42e6aa36f47a84db5feeec7ecd0ed2b0e02147a0",
+      "references": [
+       {
+        "plotId": "plot:cf26c84b-4875-5e20-acfb-2ca435291131",
+        "knowledgeId": "cf26c84b-4875-5e20-acfb-2ca435291131",
+        "planetId": "c673508c-f3df-55d2-beef-cbfca51ef27d",
+        "name": "D4 合成原始知识 A2",
+        "primary": true
+       }
+      ],
+      "missing": false
+     }
+    ],
+    "relationships": [
+     {
+      "id": "382e1a7f-7683-54d0-81c1-5e75719a7f39",
+      "node": "acc452ca-7714-4406-a7a5-83d159b69d5a",
+      "target": "00514854-15a9-4387-8114-282e37b24f0b",
+      "kind": "应用"
+     }
+    ],
+    "plans": [
+     {
+      "id": "82269435-cb36-44cb-bf76-859d4f70af84",
+      "affectedStages": [
+       1
+      ]
+     }
+    ],
+    "projects": [
+     {
+      "id": "297fcfda-cccc-4b54-b542-ca8d997a15e8",
+      "entityId": "064022de-95fc-5d32-ac47-8b780b6955df",
+      "source": "学习日志",
+      "difficulty": "普通知识学习"
+     }
+    ],
+    "evidence": [
+     {
+      "taskId": "297fcfda-cccc-4b54-b542-ca8d997a15e8",
+      "entityId": "064022de-95fc-5d32-ac47-8b780b6955df",
+      "hasVerification": true
+     }
+    ],
+    "relationshipEvidence": [
+     {
+      "relationId": "382e1a7f-7683-54d0-81c1-5e75719a7f39",
+      "sources": [
+       "acc452ca-7714-4406-a7a5-83d159b69d5a"
+      ]
+     }
+    ],
+    "deletesOriginalNotes": false,
+    "preservesHistory": true
+   },
+   "migrations": [],
+   "blocking": [
+    "D4 合成原始知识 A：须选现有共享且可写的明确目标以保留主归属",
+    "D4 合成知识 C：须选现有共享且可写的明确目标以保留主归属"
+   ],
+   "previewToken": "d16189870ca922da1938b06f85ae27ef044ad223398d06a5ac4079f299a5d5e2"
+  },
+  "archived": {
+   "changeId": "0bc82a08-af31-4445-bf60-9df0bac27673",
+   "operation": "archive",
+   "bodies": [
+    {
+     "id": "0ddadfe4-58e0-54cc-9030-0891ff93941f",
+     "name": "D4 原始湾岸 星系",
+     "kind": "星系",
+     "parent": "",
+     "x": 50,
+     "y": 50,
+     "form": "自动",
+     "color": "#88ccff"
+    },
+    {
+     "id": "4bcbb374-d9c0-5938-96bf-cb490147650d",
+     "name": "D4 原始湾岸 行星",
+     "kind": "天体",
+     "parent": "0ddadfe4-58e0-54cc-9030-0891ff93941f",
+     "x": 50,
+     "y": 50,
+     "form": "自动",
+     "color": "#88ccff",
+     "celestial": "行星",
+     "visualType": "temperate-coast",
+     "environmentRecipe": {
+      "version": 1,
+      "visualType": "temperate-coast",
+      "seed": 3088485764
+     },
+     "archived": true
+    },
+    {
+     "id": "43caf162-4691-5aee-9f4f-ed4d699b1dba",
+     "name": "D4 目标高地 星系",
+     "kind": "星系",
+     "parent": "",
+     "x": 50,
+     "y": 50,
+     "form": "自动",
+     "color": "#88ccff"
+    },
+    {
+     "id": "ca515690-7eb8-5284-a6e1-6b78a04fd646",
+     "name": "D4 目标高地 行星",
+     "kind": "天体",
+     "parent": "43caf162-4691-5aee-9f4f-ed4d699b1dba",
+     "x": 50,
+     "y": 50,
+     "form": "自动",
+     "color": "#88ccff",
+     "celestial": "行星",
+     "visualType": "rocky-highland",
+     "environmentRecipe": {
+      "version": 1,
+      "visualType": "rocky-highland",
+      "seed": 1592262487
+     }
+    },
+    {
+     "id": "bcae7b24-edf3-56f4-92ee-53eff2e64dcb",
+     "name": "D4 另一区湿地 星系",
+     "kind": "星系",
+     "parent": "",
+     "x": 50,
+     "y": 50,
+     "form": "自动",
+     "color": "#88ccff"
+    },
+    {
+     "id": "3cf78668-d513-5d24-8595-b87176025e67",
+     "name": "D4 另一区湿地 行星",
+     "kind": "天体",
+     "parent": "bcae7b24-edf3-56f4-92ee-53eff2e64dcb",
+     "x": 50,
+     "y": 50,
+     "form": "自动",
+     "color": "#88ccff",
+     "celestial": "行星",
+     "visualType": "wetland-archipelago",
+     "environmentRecipe": {
+      "version": 1,
+      "visualType": "wetland-archipelago",
+      "seed": 1810027963
+     }
+    },
+    {
+     "id": "c673508c-f3df-55d2-beef-cbfca51ef27d",
+     "name": "D4 isolated split new planet",
+     "kind": "天体",
+     "parent": "bcae7b24-edf3-56f4-92ee-53eff2e64dcb",
+     "x": 40,
+     "y": 40,
+     "form": "自动",
+     "color": "#88ccff",
+     "celestial": "行星",
+     "visualType": "temperate-coast",
+     "environmentRecipe": {
+      "version": 1,
+      "visualType": "temperate-coast",
+      "seed": 255496604
+     }
+    }
+   ],
+   "migrations": []
+  },
+  "restored": {
+   "changeId": "1dc54875-5f41-43b2-86f4-d23dd81577c1",
+   "operation": "restore",
+   "bodies": [
+    {
+     "id": "0ddadfe4-58e0-54cc-9030-0891ff93941f",
+     "name": "D4 原始湾岸 星系",
+     "kind": "星系",
+     "parent": "",
+     "x": 50,
+     "y": 50,
+     "form": "自动",
+     "color": "#88ccff"
+    },
+    {
+     "id": "4bcbb374-d9c0-5938-96bf-cb490147650d",
+     "name": "D4 原始湾岸 行星",
+     "kind": "天体",
+     "parent": "0ddadfe4-58e0-54cc-9030-0891ff93941f",
+     "x": 50,
+     "y": 50,
+     "form": "自动",
+     "color": "#88ccff",
+     "celestial": "行星",
+     "visualType": "temperate-coast",
+     "environmentRecipe": {
+      "version": 1,
+      "visualType": "temperate-coast",
+      "seed": 3088485764
+     }
+    },
+    {
+     "id": "43caf162-4691-5aee-9f4f-ed4d699b1dba",
+     "name": "D4 目标高地 星系",
+     "kind": "星系",
+     "parent": "",
+     "x": 50,
+     "y": 50,
+     "form": "自动",
+     "color": "#88ccff"
+    },
+    {
+     "id": "ca515690-7eb8-5284-a6e1-6b78a04fd646",
+     "name": "D4 目标高地 行星",
+     "kind": "天体",
+     "parent": "43caf162-4691-5aee-9f4f-ed4d699b1dba",
+     "x": 50,
+     "y": 50,
+     "form": "自动",
+     "color": "#88ccff",
+     "celestial": "行星",
+     "visualType": "rocky-highland",
+     "environmentRecipe": {
+      "version": 1,
+      "visualType": "rocky-highland",
+      "seed": 1592262487
+     }
+    },
+    {
+     "id": "bcae7b24-edf3-56f4-92ee-53eff2e64dcb",
+     "name": "D4 另一区湿地 星系",
+     "kind": "星系",
+     "parent": "",
+     "x": 50,
+     "y": 50,
+     "form": "自动",
+     "color": "#88ccff"
+    },
+    {
+     "id": "3cf78668-d513-5d24-8595-b87176025e67",
+     "name": "D4 另一区湿地 行星",
+     "kind": "天体",
+     "parent": "bcae7b24-edf3-56f4-92ee-53eff2e64dcb",
+     "x": 50,
+     "y": 50,
+     "form": "自动",
+     "color": "#88ccff",
+     "celestial": "行星",
+     "visualType": "wetland-archipelago",
+     "environmentRecipe": {
+      "version": 1,
+      "visualType": "wetland-archipelago",
+      "seed": 1810027963
+     }
+    },
+    {
+     "id": "c673508c-f3df-55d2-beef-cbfca51ef27d",
+     "name": "D4 isolated split new planet",
+     "kind": "天体",
+     "parent": "bcae7b24-edf3-56f4-92ee-53eff2e64dcb",
+     "x": 40,
+     "y": 40,
+     "form": "自动",
+     "color": "#88ccff",
+     "celestial": "行星",
+     "visualType": "temperate-coast",
+     "environmentRecipe": {
+      "version": 1,
+      "visualType": "temperate-coast",
+      "seed": 255496604
+     }
+    }
+   ],
+   "migrations": []
+  },
+  "deletedOnlyOldPortalPlanet": {
+   "changeId": "62ddc2e2-0639-4122-a9de-f511f45b675a",
+   "operation": "delete",
+   "bodies": [
+    {
+     "id": "0ddadfe4-58e0-54cc-9030-0891ff93941f",
+     "name": "D4 原始湾岸 星系",
+     "kind": "星系",
+     "parent": "",
+     "x": 50,
+     "y": 50,
+     "form": "自动",
+     "color": "#88ccff"
+    },
+    {
+     "id": "43caf162-4691-5aee-9f4f-ed4d699b1dba",
+     "name": "D4 目标高地 星系",
+     "kind": "星系",
+     "parent": "",
+     "x": 50,
+     "y": 50,
+     "form": "自动",
+     "color": "#88ccff"
+    },
+    {
+     "id": "ca515690-7eb8-5284-a6e1-6b78a04fd646",
+     "name": "D4 目标高地 行星",
+     "kind": "天体",
+     "parent": "43caf162-4691-5aee-9f4f-ed4d699b1dba",
+     "x": 50,
+     "y": 50,
+     "form": "自动",
+     "color": "#88ccff",
+     "celestial": "行星",
+     "visualType": "rocky-highland",
+     "environmentRecipe": {
+      "version": 1,
+      "visualType": "rocky-highland",
+      "seed": 1592262487
+     }
+    },
+    {
+     "id": "bcae7b24-edf3-56f4-92ee-53eff2e64dcb",
+     "name": "D4 另一区湿地 星系",
+     "kind": "星系",
+     "parent": "",
+     "x": 50,
+     "y": 50,
+     "form": "自动",
+     "color": "#88ccff"
+    },
+    {
+     "id": "3cf78668-d513-5d24-8595-b87176025e67",
+     "name": "D4 另一区湿地 行星",
+     "kind": "天体",
+     "parent": "bcae7b24-edf3-56f4-92ee-53eff2e64dcb",
+     "x": 50,
+     "y": 50,
+     "form": "自动",
+     "color": "#88ccff",
+     "celestial": "行星",
+     "visualType": "wetland-archipelago",
+     "environmentRecipe": {
+      "version": 1,
+      "visualType": "wetland-archipelago",
+      "seed": 1810027963
+     }
+    },
+    {
+     "id": "c673508c-f3df-55d2-beef-cbfca51ef27d",
+     "name": "D4 isolated split new planet",
+     "kind": "天体",
+     "parent": "bcae7b24-edf3-56f4-92ee-53eff2e64dcb",
+     "x": 40,
+     "y": 40,
+     "form": "自动",
+     "color": "#88ccff",
+     "celestial": "行星",
+     "visualType": "temperate-coast",
+     "environmentRecipe": {
+      "version": 1,
+      "visualType": "temperate-coast",
+      "seed": 255496604
+     }
+    }
+   ],
+   "migrations": []
+  },
+  "portHistory": {
+   "id": "bc783604-02b6-5b37-bdad-460a9f37cb7c",
+   "changeId": "a6a9ee76-2a26-4b43-a8b7-c71749901a3b",
+   "at": "2026-12-26T05:24:01.806111+00:00",
+   "reason": "D4 explicit synthetic author preview",
+   "plotId": "plot:064022de-95fc-5d32-ac47-8b780b6955df",
+   "knowledgeId": "064022de-95fc-5d32-ac47-8b780b6955df",
+   "noteId": "acc452ca-7714-4406-a7a5-83d159b69d5a",
+   "fromPlanetId": "4bcbb374-d9c0-5938-96bf-cb490147650d",
+   "from": {
+    "x": 60,
+    "z": -112
+   },
+   "toPlanetId": "ca515690-7eb8-5284-a6e1-6b78a04fd646",
+   "to": {
+    "x": 60,
+    "z": -112
+   },
+   "current": {
+    "planetId": "3cf78668-d513-5d24-8595-b87176025e67",
+    "x": 60,
+    "z": -112
+   },
+   "sourceGone": true,
+   "sourceArchived": false,
+   "status": "available"
+  }
+ },
+ "sameProductionHashes": true
+}

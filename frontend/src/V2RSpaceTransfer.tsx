@@ -12,7 +12,7 @@ import {makeNavigationLayers,routePoints,type NavigationEndpoint,type LayerKey} 
 import type {NavigationSnapshot,NavigationTransition} from './V2RNavigationClient'
 
 export const planetMapPosition=globalBodyPosition
-const labels={relation:'正式知识航道',free:'自由跃迁（临时）',learning:'学习顺序（临时）'}
+const labels={history:'历史位置（不建关系）',relation:'正式知识航道',free:'自由跃迁（临时）',learning:'学习顺序（临时）'}
 export function SpaceTransfer({bodies,snapshot,transition,onArrive,onCancel}:{bodies:readonly SceneBody[],snapshot:NavigationSnapshot,transition:NavigationTransition,onArrive:()=>void,onCancel:()=>void}){
   const canvas=useRef<HTMLCanvasElement>(null),container=useRef<HTMLDivElement>(null)
   const skip=useRef(document.documentElement.dataset.cgReducedMotion==='true')
@@ -35,7 +35,7 @@ export function SpaceTransfer({bodies,snapshot,transition,onArrive,onCancel}:{bo
     const endpointA:NavigationEndpoint={position:source,planetId:transition.sourcePlanetId,visualRadius:.59};const endpointB:NavigationEndpoint={position:destination,planetId:transition.targetPlanetId,visualRadius:.59}
     const galaxies=projectBodies(bodies,'').filter(v=>v.role==='galaxy').sort((x,y)=>center.distanceTo(new T.Vector3(...x.xyz))-center.distanceTo(new T.Vector3(...y.xyz))||x.id.localeCompare(y.id)).slice(0,12)
     const layout=transferRouteLayout(bodies,galaxies,transition.sourcePlanetId,transition.targetPlanetId,source,destination)
-    const routeLayer:LayerKey=transition.kind==='relation'?'relations':transition.kind==='free'?'jump':'learning'
+    const routeLayer:LayerKey=transition.kind==='relation'?'relations':transition.kind==='free'||transition.kind==='history'?'jump':'learning'
     const originId=fromPlot?.knowledgeId??transition.sourcePlanetId,targetId=toPlot?.knowledgeId??transition.targetPlanetId
     const resolve=(id:string)=>id===originId?endpointA:id===targetId?endpointB:undefined
     const layers=makeNavigationLayers({resolve,scale:.48,layout,arrowScale:position=>{
@@ -43,7 +43,7 @@ export function SpaceTransfer({bodies,snapshot,transition,onArrive,onCancel}:{bo
       return 12*2*Math.tan(T.MathUtils.degToRad(camera.fov*.5))*depth/Math.max(1,host.clientHeight)
     }});scene.add(layers.root)
     if(transition.kind==='relation')layers.setRelations(snapshot.links.filter(e=>e.id===transition.edgeId))
-    else if(transition.kind==='free')layers.setJump({from:originId,to:targetId})
+    else if(transition.kind==='free'||transition.kind==='history')layers.setJump({from:originId,to:targetId})
     else if(transition.routeNumber)layers.setLearningTransfer({from:originId,to:targetId,number:transition.routeNumber})
     const route=routePoints(endpointA,endpointB,.48,64,{layout,layer:routeLayer,trim:false});if(!route.length){layers.dispose();disposeC5Visuals(scene);renderer.dispose();setFailure('geometry-blocked');report('unavailable');return}
     const removed:T.Object3D[]=[],sources:T.Group[]=[],drawnArt=new Set<string>(),drawnPlanets=new Set<string>()
@@ -88,7 +88,7 @@ export function SpaceTransfer({bodies,snapshot,transition,onArrive,onCancel}:{bo
     const lost=(event:Event)=>{event.preventDefault();contextLost=true;cancelAnimationFrame(frame);frame=0;setFailure('context-lost');report('unavailable')};el.addEventListener('webglcontextlost',lost);queue()
     return()=>{disposed=true;cancelAnimationFrame(frame);el.removeEventListener('webglcontextlost',lost);window.removeEventListener('resize',resize);layers.dispose();disposeC5Visuals(scene,...sources,...removed);renderer.dispose();queueMicrotask(()=>{if(!el.isConnected)renderer.forceContextLoss()})}
   },[transition])
-  return <section data-testid="v2r-space-transfer" data-route-kind={transition.kind} data-route-id={transition.edgeId??transition.routeId??''} data-source-planet={transition.sourcePlanetId} data-target-planet={transition.targetPlanetId} data-source-position={JSON.stringify(source)} data-target-position={JSON.stringify(destination)} data-route-state={state} data-route-error={failure} aria-label="跨域导航">
+  return <section data-testid="v2r-space-transfer" data-route-kind={transition.kind} data-route-id={transition.edgeId??transition.routeId??transition.historyId??''} data-source-planet={transition.sourcePlanetId} data-target-planet={transition.targetPlanetId} data-source-position={JSON.stringify(source)} data-target-position={JSON.stringify(destination)} data-route-state={state} data-route-error={failure} aria-label="跨域导航">
     <h2>{labels[transition.kind]}</h2><p>{from?.name}{fromPlot?' / '+fromPlot.name:''} → {to?.name}{toPlot?' / '+toPlot.name:''}{transition.routeNumber?' · 学习阶段 '+transition.routeNumber:''}</p>
     <p>{transition.kind==='relation'?'沿已确认的有向关系前往，不创建新关系。':'仅本次导航，不增加或改变正式关系。'}</p>
     <div ref={container} style={{height:'clamp(220px,48vh,520px)',background:'#081223',borderRadius:12}}><canvas ref={canvas} aria-label="实际星球间导航航道" style={{width:'100%',height:'100%',display:'block'}}/></div>

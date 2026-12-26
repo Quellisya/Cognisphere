@@ -9,9 +9,10 @@ import type {WaterSample} from './D1Waterfront'
 import type {HydrologyProtection} from './V2RHydrology'
 import {makeKnowledgeLandscape, plotCoordinate, type LandscapePlot, type LandscapeTarget} from './V2RKnowledgeLandscape'
 import {copyFlight, locateFeature, locateOverview, lookAtFeature} from './V2RFeatureFlight'
-import {makeNavigationLayers,isFormal,type NavigationEndpoint} from './V2RNavigationLayers'
+import {makeNavigationLayers,isFormal,isPending,type NavigationEndpoint} from './V2RNavigationLayers'
 import type {BoundCandidateEdge} from './C5CandidateOverlay'
-import type {NavigationSnapshot,NavStep} from './V2RNavigationClient'
+import {resolveHistoricalDestination,readNavigation,authorizeTransition,type NavigationSnapshot,type NavStep,type NavigationRequest} from './V2RNavigationClient'
+import {makeHistoricalMarkers,type MigrationHistory} from './V2RMigrationScene'
 import {V2RNoteReader,type ReaderReference} from './V2RNoteReader'
 import {LibraryPrivacyCard,LibraryOwnership,LibraryHistory} from './V2RLibraryPanels'
 import {readLibraryNote,readerAttachments,downloadLocalAttachment,type LibraryDetail} from './V2RLibraryClient'
@@ -35,24 +36,24 @@ type Plot=LandscapePlot & {noteId?:string;sourceNoteId?:string;sourceMissing?:bo
 type Props = {planet:SceneBody; onReturn:()=>void; startDirection?:Direction;
   workspacePath?:string; token?:string; hydrologyProtection?:HydrologyProtection;hydrologyProtectionRevision?:string;plots?:readonly Plot[]; links?:readonly FlightLink[];
   plotRevision?:string|number; initialPlotId?:string; onAdjustPlot?:(plotId:string)=>void;
-  navigation?:NavigationSnapshot;candidateEdges?:readonly BoundCandidateEdge[];initialCandidateVisible?:boolean;onRefreshCandidates?:()=>void;restoreNavigation?:FlightNavigationFrame;initialNavigationKind?:FlightNavigationRequest['kind'];initialRelationsVisible?:boolean;
+  navigation?:NavigationSnapshot;candidateEdges?:readonly BoundCandidateEdge[];initialCandidateVisible?:boolean;onRefreshCandidates?:()=>void;restoreNavigation?:FlightNavigationFrame;initialNavigationKind?:FlightNavigationRequest['kind'];initialRelationsVisible?:boolean;initialHistoryId?:string;
   onNavigate?:(request:FlightNavigationRequest,frame:FlightNavigationFrame)=>void;
-  onBackNavigation?:()=>void;hasNavigationBack?:boolean;onOpenReaderGuide?:()=>void;guideName?:string;guideOverlayActive?:boolean}
+  onBackNavigation?:()=>void;hasNavigationBack?:boolean;onOpenReaderGuide?:()=>void;onOpenRelationInspect?:(target:{noteId:string;expectedVersion?:string;plotId?:string})=>void;guideName?:string;guideOverlayActive?:boolean}
 type PlotPick = LandscapeTarget & {
   distance:number;point:Direction;mesh:string;instanceId?:number;
   geometryWorldScale?:Direction;geometryPalette:string[];visualStyle?:string
 }
 type OverviewNotice={mode:'full'|'partial'|'blocked';width?:number;depth?:number;included?:number;total?:number}
-export type FlightVisit = {pose:FlightState; selectedId:string; source:'ray'|'locate'|'';overviewNotice?:OverviewNotice}
+export type FlightVisit = {pose:FlightState; selectedId:string; source:'ray'|'locate'|'';overviewNotice?:OverviewNotice;historicalReceiptId?:string}
 type FlightView='surface'|'reader'|'tree'|'network'|'list'
-type LayerState={relations:boolean;jump:boolean;learning:boolean;candidates?:boolean}
-export type FlightNavigationRequest={kind:'relation'|'free'|'learning';targetPlanetId:string;targetPlotId?:string;knowledgeId?:string;routeId?:string;routeNumber?:number}
+type LayerState={relations:boolean;jump:boolean;learning:boolean;candidates?:boolean;pending?:boolean}
+export type FlightNavigationRequest=NavigationRequest
 export type FlightNavigationFrame={
   planetId:string;pose:FlightState;selectedPlotId:string;selectionSource:'ray'|'locate'|'';
   localHistory:FlightVisit[];regionFilter:string;cityFilter:string;districtFilter:string;query:string;page:number;overviewNotice?:OverviewNotice;
   paused:boolean;layers:LayerState;focusRouteIds?:string[];activeView?:FlightView;
   requestedNoteId?:string;readerTrail?:readonly ReaderVisit[];readerScroll?:number;learningRouteId?:string;freeDestination?:string;jumpTargetId?:string;freeQuery?:string;scrollY?:number;plotListScroll?:number;sidebarScroll?:number;
-  originRoute?:{kind:string;id?:string;plotId?:string;number?:string}
+  historicalReceiptId?:string;originRoute?:{kind:string;id?:string;plotId?:string;number?:string}
 }
 type ReaderVisit={id:string;scroll:number}
 const noteHeading=(body:string)=>(body.trim().split(/\r?\n/)[0]??'').replace(/^#{1,6}\s+/,'').trim()||'原始笔记'
@@ -60,6 +61,7 @@ type GroupKind='regionId'|'cityId'|'districtId'
 type FocusGroupKind=GroupKind|'public'
 const EMPTY_PLOTS:readonly Plot[]=[]
 const EMPTY_LINKS:readonly FlightLink[]=[]
+const EMPTY_HISTORIES:readonly MigrationHistory[]=[]
 const EMPTY_CANDIDATES:readonly BoundCandidateEdge[]=[]
 type Motion = 'forward'|'back'|'left'|'right'|'down'|'up'|'yawLeft'|'yawRight'|'pitchUp'|'pitchDown'
 type Drag = {x:number;y:number}
@@ -77,16 +79,16 @@ type Trace = {
   drawnSettlements:{id:string;lod:number;chartAnchor:[number,number]}[];waterfrontDraws:number;drawnWaterfrontComponents:string[];drawnWaterfronts:WaterfrontTrace[];
   renderedAssetIds:string[]; drawingBuffer:[number,number]; paused:boolean;
   selectedPlotId:string; relatedPlotIds:string[]; renderedPlotIds:string[]; landscapeDraws:number;
-  drawnRelationIds:string[]; relationshipDraws:number; landscapeRevision?:string|number;
-  navigationLayers:LayerState;drawnNavigation:{relations:string[];jump:string[];learning:string[];candidates:string[]};
+  drawnRelationIds:string[]; relationshipDraws:number; landscapeRevision?:string|number;drawnHistoryMarkerIds:string[];selectedHistoryId:string;
+  navigationLayers:LayerState;drawnNavigation:{relations:string[];jump:string[];learning:string[];candidates:string[];pending:string[]};
   learningRouteId?:string;activeView:FlightView;
   input:FlightInput
 }
 type Runtime = {
   pause(value:boolean):void; wake():void; release():void; steer(x:number,y:number):void
-  snapshot():FlightState; restore(pose:FlightState):void; suspend(value:boolean):void
+  snapshot():FlightState; restore(pose:FlightState):void; suspend(value:boolean,redactRoutes?:boolean):void
   setLandscape(plots:readonly LandscapePlot[]):void; highlight(id:string):void
-  focusPlot(id:string,locate:boolean):boolean; focusGroup(kind:FocusGroupKind,id:string):boolean;focusScenery(id:string):boolean;waterfrontBounds():WaterfrontBounds|undefined
+  focusPlot(id:string,locate:boolean):boolean;focusHistory(id:string):boolean;highlightHistory(id?:string):void; focusGroup(kind:FocusGroupKind,id:string):boolean;focusScenery(id:string):boolean;waterfrontBounds():WaterfrontBounds|undefined
   pick(x:number,y:number):PlotPick|undefined
   syncNavigation():void;setLayers(visibility:LayerState):void
 }
@@ -190,7 +192,7 @@ export function refreshLandscapeAtPose(rows:readonly LandscapePlot[],pose:Flight
 }
 
 export function V2RFlightScene({planet,onReturn,startDirection,workspacePath,token,hydrologyProtection,hydrologyProtectionRevision,plots=EMPTY_PLOTS,links=EMPTY_LINKS,
-  plotRevision,initialPlotId,onAdjustPlot,navigation,candidateEdges=EMPTY_CANDIDATES,initialCandidateVisible,onRefreshCandidates,restoreNavigation,initialNavigationKind,initialRelationsVisible,onNavigate,onBackNavigation,hasNavigationBack,onOpenReaderGuide,guideName,guideOverlayActive=false}:Props){
+  plotRevision,initialPlotId,onAdjustPlot,navigation,candidateEdges=EMPTY_CANDIDATES,initialCandidateVisible,onRefreshCandidates,restoreNavigation,initialNavigationKind,initialRelationsVisible,initialHistoryId,onNavigate,onBackNavigation,hasNavigationBack,onOpenReaderGuide,onOpenRelationInspect,guideName,guideOverlayActive=false}:Props){
   // The actual saved recipe determines both visuals and metric geometry. A
   // rename or an edited preview color cannot reinitialize the live world.
   const recipe=useMemo(()=>persistedFlightEnvironment(planet),
@@ -216,6 +218,9 @@ export function V2RFlightScene({planet,onReturn,startDirection,workspacePath,tok
   const pressed=useRef<{id:number;x:number;y:number;distance:number}|null>(null)
   const pausedRef=useRef(restored?.paused??false)
   const [selectedId,setSelectedId]=useState(restored?.selectedPlotId??'')
+  const [selectedHistoryId,setSelectedHistoryId]=useState(restored?.historicalReceiptId??'')
+  const [historyLocateError,setHistoryLocateError]=useState('')
+  const selectedHistoryRef=useRef(restored?.historicalReceiptId??'')
   const [selectionSource,setSelectionSource]=useState<'ray'|'locate'|''>(restored?.selectionSource??'')
   const selectedRef=useRef(restored?.selectedPlotId??''),sourceRef=useRef<'ray'|'locate'|''>(restored?.selectionSource??'')
   const [history,setHistory]=useState<FlightVisit[]>(()=>restored?.localHistory.map(v=>({...v,pose:copyFlight(v.pose)}))??[])
@@ -227,12 +232,12 @@ export function V2RFlightScene({planet,onReturn,startDirection,workspacePath,tok
   const [activeView,setActiveView]=useState<FlightView>(restored?.activeView??'surface')
   const reading=activeView!=='surface',readingRef=useRef(reading)
   const guideOverlayRef=useRef(guideOverlayActive);guideOverlayRef.current=guideOverlayActive
-  useEffect(()=>{runtime.current?.suspend(guideOverlayActive||readingRef.current)},[guideOverlayActive])
+  useEffect(()=>{runtime.current?.suspend(guideOverlayActive||readingRef.current,guideOverlayActive)},[guideOverlayActive])
   const viewRef=useRef<FlightView>(activeView);viewRef.current=activeView
   const [requestedNoteId,setRequestedNoteId]=useState<string|undefined>(restored?.requestedNoteId)
   const [readerTrail,setReaderTrail]=useState<ReaderVisit[]>(()=>restored?.readerTrail?.map(v=>({...v}))??[])
   const readerArea=useRef<HTMLElement>(null),readerRestore=useRef<{scroll:number;focusedId?:string}|undefined>(restored?.readerScroll!==undefined?{scroll:restored.readerScroll}:undefined)
-  const [layers,setLayers]=useState<LayerState>(restored?.layers??{relations:initialRelationsVisible??true,jump:false,learning:false,candidates:initialCandidateVisible??false})
+  const [layers,setLayers]=useState<LayerState>(restored?.layers??{relations:initialRelationsVisible??true,jump:false,learning:false,candidates:initialCandidateVisible??false,pending:true})
   const [learningRouteId,setLearningRouteId]=useState(restored?.learningRouteId??'')
   const [freeDestination,setFreeDestination]=useState(restored?.freeDestination??'')
   const [freeQuery,setFreeQuery]=useState(restored?.freeQuery??'')
@@ -249,10 +254,12 @@ export function V2RFlightScene({planet,onReturn,startDirection,workspacePath,tok
   plotsRef.current=actualPlots;linksRef.current=links;revisionRef.current=plotRevision
   const selected=actualPlots.find(p=>p.id===selectedId)
   const related=useMemo(()=>oneHopPlots(selectedId,actualPlots,links),[selectedId,actualPlots,links])
+  const localHistories=(navigation?.migrationPorts??EMPTY_HISTORIES).filter(h=>h.fromPlanetId===planet.id&&!h.sourceGone&&!h.sourceArchived)
   const allNavPlots=navigation?.plots??actualPlots
   const navByKnowledge=new Map(allNavPlots.map(p=>[p.knowledgeId,p]))
   const navByPlot=new Map(allNavPlots.map(p=>[p.id,p]))
   const outgoing=(navigation?.links??[]).filter(edge=>isFormal(edge)&&edge.node===selected?.knowledgeId&&navByKnowledge.has(edge.target))
+  const pendingEdges=(navigation?.pendingLinks??[]).filter(edge=>isPending(edge)&&!!selected&&(edge.node===selected.knowledgeId||edge.target===selected.knowledgeId))
   const incoming=(navigation?.links??[]).filter(edge=>isFormal(edge)&&edge.target===selected?.knowledgeId&&navByKnowledge.has(edge.node))
   const references=(navigation?.references??[]).filter(reference=>!!selected&&reference.plotIds.includes(selected.id))
   const referenceMeta=referenceLabels(references,navigation),allReferenceMeta=referenceLabels(navigation?.references??[],navigation)
@@ -307,18 +314,28 @@ export function V2RFlightScene({planet,onReturn,startDirection,workspacePath,tok
     if(frame.focusedId)Array.from(readerArea.current?.querySelectorAll<HTMLElement>('[data-reader-reference],[data-reader-reference-card]')??[]).find(el=>(el.dataset.readerReference??el.dataset.readerReferenceCard)===frame.focusedId)?.focus({preventScroll:true})
   })},[activeView,note,noteFailed])
 
-  useEffect(()=>{runtime.current?.highlight(selectedRef.current)},[navigation])
+  useEffect(()=>{
+    if(navigation&&selectedHistoryRef.current&&!localHistories.some(h=>h.id===selectedHistoryRef.current)){selectedHistoryRef.current='';setSelectedHistoryId('');runtime.current?.highlightHistory()}
+    runtime.current?.highlight(selectedRef.current)
+  },[navigation])
   useEffect(()=>{runtime.current?.syncNavigation()},[learningRouteId,jumpTargetId,candidateEdges])
   useEffect(()=>{runtime.current?.setLayers(layers)},[layers])
   useEffect(()=>{
-    if(!initialNavigationKind||arrivedRef.current||status!=='webgl2'||!runtime.current)return
+    if((!initialNavigationKind&&!initialHistoryId)||arrivedRef.current||status!=='webgl2'||!runtime.current)return
+    if(initialHistoryId){
+      if(!localHistories.some(h=>h.id===initialHistoryId)||!runtime.current.focusHistory(initialHistoryId))return
+      arrivedRef.current=true;setOverviewNotice(undefined)
+      selectedRef.current='';sourceRef.current='';setSelectedId('');setSelectionSource('')
+      selectedHistoryRef.current=initialHistoryId;setSelectedHistoryId(initialHistoryId);runtime.current.highlight('');runtime.current.highlightHistory(initialHistoryId)
+      return
+    }
     const target=actualPlots.find(p=>p.id===initialPlotId||p.knowledgeId===initialPlotId)
     if(!target||!runtime.current.focusPlot(target.id,true))return
     arrivedRef.current=true
     setOverviewNotice(undefined)
     selectedRef.current=target.id;sourceRef.current='locate';setSelectedId(target.id);setSelectionSource('locate')
     runtime.current.highlight(target.id)
-  },[status,actualPlots,initialNavigationKind,initialPlotId])
+  },[status,actualPlots,initialNavigationKind,initialPlotId,initialHistoryId,navigation])
 
   useEffect(()=>{
     if(!restored||scrollRestoredRef.current||plotRevision===undefined||!navigation||(!readingRef.current&&status!=='webgl2'))return
@@ -355,9 +372,31 @@ export function V2RFlightScene({planet,onReturn,startDirection,workspacePath,tok
       regionFilter,cityFilter,districtFilter,query,page,overviewNotice,paused:pausedRef.current,layers:{...layers},
       focusRouteIds:route?.steps.flatMap(s=>learningStepAvailable(s)&&s.knowledgeId?[s.knowledgeId]:[]),
       activeView:viewRef.current,requestedNoteId,readerTrail:readerTrail.map(v=>({...v})),readerScroll:readerArea.current?.scrollTop,learningRouteId,freeDestination,jumpTargetId,freeQuery,
-      scrollY:window.scrollY,sidebarScroll:rootElement.current?.querySelector<HTMLElement>('.v2rf-sidebar')?.scrollTop,plotListScroll:rootElement.current?.querySelector<HTMLElement>('.v2rf-live .v2rf-plot-list')?.scrollTop,originRoute}
+      historicalReceiptId:selectedHistoryRef.current||undefined,scrollY:window.scrollY,sidebarScroll:rootElement.current?.querySelector<HTMLElement>('.v2rf-sidebar')?.scrollTop,plotListScroll:rootElement.current?.querySelector<HTMLElement>('.v2rf-live .v2rf-plot-list')?.scrollTop,originRoute}
   }
   function navigate(request:FlightNavigationRequest){
+    if(request.kind==='history'){
+      const frame=frameSnapshot()
+      if(!frame)return
+      if(request.targetPlanetId===planet.id){
+        // No invented interplanetary arc for two addresses on one real sphere.
+        // A fresh snapshot still checks the actual receipt and existing plot.
+        if(!workspacePath||!request.historyId)return
+        const rt=runtime.current
+        setHistoryLocateError('')
+        void readNavigation(workspacePath).then(latest=>{
+          if(!rt||runtime.current!==rt)return
+          const allowed=authorizeTransition(latest,frame,request)
+          if(!allowed)throw Error('stale history')
+          if(request.historyTarget==='origin'){void locateHistoricalOrigin(request.historyId!);return}
+          const latestPlot=latest.plots.find(p=>p.id===allowed.targetPlotId)
+          const currentPlot=actualPlots.find(p=>p.id===allowed.targetPlotId)
+          if(!latestPlot||!currentPlot||currentPlot.x!==latestPlot.x||currentPlot.z!==latestPlot.z)throw Error('stale plot')
+          if(readingRef.current)closeReading();selectPlot(currentPlot.id,'locate')
+        }).catch(()=>{if(runtime.current===rt)setHistoryLocateError('实际地址已变更，请刷新后重试。')})
+      }else onNavigate?.(request,frame)
+      return
+    }
     if(request.targetPlanetId===planet.id){
       if(request.targetPlotId){if(readingRef.current)closeReading();selectPlot(request.targetPlotId,'locate')}
       return
@@ -376,30 +415,46 @@ export function V2RFlightScene({planet,onReturn,startDirection,workspacePath,tok
   function selectPlot(id:string,source:'ray'|'locate'){
     const rt=runtime.current
     if(!rt)return
-    const visit:FlightVisit={pose:rt.snapshot(),selectedId:selectedRef.current,source:sourceRef.current,overviewNotice}
+    const visit:FlightVisit={pose:rt.snapshot(),selectedId:selectedRef.current,source:sourceRef.current,overviewNotice,historicalReceiptId:selectedHistoryRef.current||undefined}
     if(!rt.focusPlot(id,source==='locate'))return
     setHistory(h=>[...h,visit]);setOverviewNotice(undefined);setSceneryStatus(undefined)
-    selectedRef.current=id;sourceRef.current=source;setSelectedId(id);setSelectionSource(source);setRequestedNoteId(undefined);setReaderTrail([])
+    selectedHistoryRef.current='';setSelectedHistoryId('');rt.highlightHistory();selectedRef.current=id;sourceRef.current=source;setSelectedId(id);setSelectionSource(source);setRequestedNoteId(undefined);setReaderTrail([])
     rt.highlight(id)
   }
   function locateGroup(kind:FocusGroupKind,id:string){
     const rt=runtime.current
     if(!rt||(!id&&kind!=='public'))return
-    const visit:FlightVisit={pose:rt.snapshot(),selectedId:selectedRef.current,source:sourceRef.current,overviewNotice}
+    const visit:FlightVisit={pose:rt.snapshot(),selectedId:selectedRef.current,source:sourceRef.current,overviewNotice,historicalReceiptId:selectedHistoryRef.current||undefined}
     setOverviewNotice(undefined)
     if(!rt.focusGroup(kind,id))return
     setHistory(h=>[...h,visit]);setSceneryStatus(undefined)
-    selectedRef.current='';sourceRef.current='';setSelectedId('');setSelectionSource('');setRequestedNoteId(undefined);setReaderTrail([])
+    selectedHistoryRef.current='';setSelectedHistoryId('');rt.highlightHistory();selectedRef.current='';sourceRef.current='';setSelectedId('');setSelectionSource('');setRequestedNoteId(undefined);setReaderTrail([])
     rt.highlight('')
   }
   function locateScenery(){
     const rt=runtime.current
     if(!rt||!sceneChoice)return
-    const visit:FlightVisit={pose:rt.snapshot(),selectedId:selectedRef.current,source:sourceRef.current,overviewNotice}
+    const visit:FlightVisit={pose:rt.snapshot(),selectedId:selectedRef.current,source:sourceRef.current,overviewNotice,historicalReceiptId:selectedHistoryRef.current||undefined}
     if(!rt.focusScenery(sceneChoice)){setSceneryStatus('blocked');return}
     setSceneryStatus('located');setHistory(h=>[...h,visit]);setOverviewNotice(undefined)
-    selectedRef.current='';sourceRef.current='';setSelectedId('');setSelectionSource('');setRequestedNoteId(undefined);setReaderTrail([])
+    selectedHistoryRef.current='';setSelectedHistoryId('');rt.highlightHistory();selectedRef.current='';sourceRef.current='';setSelectedId('');setSelectionSource('');setRequestedNoteId(undefined);setReaderTrail([])
     rt.highlight('')
+  }
+  async function locateHistoricalOrigin(id:string){
+    const rt=runtime.current,old=localHistories.find(h=>h.id===id)
+    if(!rt||!workspacePath||!navigation||!resolveHistoricalDestination(navigation,id,'origin')||!old)return
+    setHistoryLocateError('')
+    try{
+      const latest=await readNavigation(workspacePath)
+      if(runtime.current!==rt)return
+      const found=latest.migrationPorts?.find(h=>h.id===id)
+      if(!resolveHistoricalDestination(latest,id,'origin')||!found||found.from.x!==old.from.x||found.from.z!==old.from.z)throw Error('stale origin')
+    }catch{if(runtime.current===rt)setHistoryLocateError('历史原址已不可用，请刷新后重试。');return}
+    const visit:FlightVisit={pose:rt.snapshot(),selectedId:selectedRef.current,source:sourceRef.current,overviewNotice,historicalReceiptId:selectedHistoryRef.current||undefined}
+    if(!rt.focusHistory(id))return
+    setHistory(h=>[...h,visit]);setOverviewNotice(undefined);setSceneryStatus(undefined)
+    selectedRef.current='';sourceRef.current='';setSelectedId('');setSelectionSource('');setRequestedNoteId(undefined);setReaderTrail([])
+    selectedHistoryRef.current=id;setSelectedHistoryId(id);rt.highlight('');rt.highlightHistory(id)
   }
   function backPosition(){
     const last=history.at(-1)
@@ -407,7 +462,7 @@ export function V2RFlightScene({planet,onReturn,startDirection,workspacePath,tok
     const id=actualPlots.some(p=>p.id===last.selectedId)?last.selectedId:''
     runtime.current.restore(last.pose);setOverviewNotice(last.overviewNotice);setSceneryStatus(undefined)
     selectedRef.current=id;sourceRef.current=id?last.source:'';setSelectedId(id);setSelectionSource(sourceRef.current);setRequestedNoteId(undefined);setReaderTrail([])
-    runtime.current.highlight(id);setHistory(history.slice(0,-1))
+    selectedHistoryRef.current=localHistories.some(h=>h.id===last.historicalReceiptId)?last.historicalReceiptId!:'';setSelectedHistoryId(selectedHistoryRef.current);runtime.current.highlightHistory(selectedHistoryRef.current||undefined);runtime.current.highlight(id);setHistory(history.slice(0,-1))
   }
   function closeDetail(){
     selectedRef.current='';sourceRef.current='';setSelectedId('');setSelectionSource('');setRequestedNoteId(undefined);setReaderTrail([]);runtime.current?.highlight('')
@@ -494,7 +549,7 @@ export function V2RFlightScene({planet,onReturn,startDirection,workspacePath,tok
     if(state.altitude<requiredGround)state={...state,altitude:requiredGround}
     let disposed=false,contextLost=false,dirty=true,rendered=false,frame=0,lastTime=0,lastTrace=-Infinity,drawnFrames=0
     let terrainDraws=0,cloudDraws=0,biomeDraws=0,landscapeDraws=0,townDraws=0,relationshipDraws=0,waterTerrainDraws=0,submergedBedDraws=0,waterfrontDraws=0
-    const drawnAssets=new Set<string>(),drawnPlots=new Set<string>(),drawnRelations=new Set<string>()
+    const drawnAssets=new Set<string>(),drawnPlots=new Set<string>(),drawnRelations=new Set<string>(),drawnHistoryIds=new Set<string>()
     const drawnBiomes=new Set<string>(),drawnTownComponents=new Set<string>()
     const drawnSettlements=new Map<string,Trace['drawnSettlements'][number]>()
     const drawnWaterfronts=new Map<string,WaterfrontTrace>(),drawnWaterfrontComponents=new Set<string>()
@@ -545,11 +600,35 @@ export function V2RFlightScene({planet,onReturn,startDirection,workspacePath,tok
         planetId:planet.id,portal:true,label:target?.name??targetPlanet?.name}
     }
     const navigationLayers=makeNavigationLayers({resolve:resolveNavigation});scene.add(navigationLayers.root)
+    let historySource:readonly MigrationHistory[]=EMPTY_HISTORIES
+    let historicalMarkers:ReturnType<typeof makeHistoricalMarkers>|undefined
+    function syncHistoricalMarkers(){
+      const next=navigationRef.current?.migrationPorts??EMPTY_HISTORIES
+      if(next===historySource&&historicalMarkers)return
+      historySource=next;historicalMarkers?.dispose();historicalMarkers=makeHistoricalMarkers(planet.id,next,terrain.meshGroundHeight)
+      scene.add(historicalMarkers.root);historicalMarkers.highlight(selectedHistoryRef.current||undefined)
+    }
+    function traceHistoryMarkers(){
+      if(!historicalMarkers)return
+      historicalMarkers.update(camera.position)
+      for(const beacon of historicalMarkers.root.children){
+        const ids=beacon.userData.historyIds as string[]|undefined
+        if(!ids?.length)continue
+        beacon.traverse(n=>{
+          if(n instanceof T.Mesh&&!n.userData.historyTraceAttached){
+            n.userData.historyTraceAttached=true
+            n.onAfterRender=()=>{for(const id of ids)drawnHistoryIds.add(id)}
+          }
+        })
+      }
+    }
     function syncNavigation(){
+      syncHistoricalMarkers()
       const data=navigationRef.current
       const selected=plotsRef.current.find(p=>p.id===selectedRef.current)
       const incident=data&&selected?data.links.filter(e=>isFormal(e)&&(e.node===selected.knowledgeId||e.target===selected.knowledgeId)).slice(0,96):[]
       navigationLayers.setRelations(incident)
+      navigationLayers.setPending(data&&selected?(data.pendingLinks??[]).filter(e=>e.node===selected.knowledgeId||e.target===selected.knowledgeId).slice(0,96):[])
       navigationLayers.setCandidates(selected?candidateRef.current.filter(e=>e.node===selected.knowledgeId||e.target===selected.knowledgeId).slice(0,96):[])
       navigationLayers.setJump(jumpRef.current?{from:selected?.knowledgeId??currentEndpoint,to:jumpRef.current}:null)
       const plan=data?.routes.find(r=>r.id===learningRef.current)
@@ -658,6 +737,14 @@ export function V2RFlightScene({planet,onReturn,startDirection,workspacePath,tok
         }
       }catch{landscape?.dispose();landscape=undefined;setLandError(true)}
       highlight(selectedRef.current)
+    }
+    function focusHistory(id:string){
+      syncHistoricalMarkers()
+      const target=historicalMarkers?.coordinates(id)
+      if(!target)return false
+      releaseAll();state=locateFeature(state,target.position,heightAt,42,36)
+      historicalMarkers?.highlight(id)
+      dirty=true;lastTime=0;wake();return true
     }
     function focusPlot(id:string,locate:boolean){
       const t=landscape?.coordinates(id)
@@ -780,8 +867,19 @@ export function V2RFlightScene({planet,onReturn,startDirection,workspacePath,tok
     }
     runtime.current={wake:()=>{dirty=true;wake()},pause,release:releaseAll,
       snapshot:()=>copyFlight(state),restore:(pose)=>{releaseAll();state=copyFlight(pose);lastTime=0;dirty=true;wake()},
-      suspend:(value)=>{if(frame)cancelAnimationFrame(frame);frame=0;releaseAll();lastTime=0;if(!value)resize()},
-      setLandscape,highlight,focusPlot,focusGroup,focusScenery,waterfrontBounds:()=>landscape?.waterfrontBounds(),pick,syncNavigation,setLayers:setLayerVisibility,steer:(x,y)=>{
+      suspend:(value,redactRoutes)=>{
+        if(frame)cancelAnimationFrame(frame);frame=0;releaseAll();lastTime=0
+        if(value&&redactRoutes&&rendered&&!disposed&&!contextLost){
+          // Freeze a freshly redacted physical frame before a permission-changing
+          // overlay is visible. The camera and all actual geometry remain fixed;
+          // only the scoped relation and historic-address projections disappear.
+          navigationLayers.setRelations([]);navigationLayers.setPending([]);navigationLayers.setCandidates([])
+          clearOverlay();if(historicalMarkers)historicalMarkers.root.visible=false
+          navigationLayers.clearDrawn();renderer.render(scene,camera)
+        }
+        if(!value){syncNavigation();if(historicalMarkers)historicalMarkers.root.visible=true;resize()}
+      },
+      setLandscape,highlight,focusPlot,focusHistory,highlightHistory:id=>{historicalMarkers?.highlight(id);dirty=true;wake()},focusGroup,focusScenery,waterfrontBounds:()=>landscape?.waterfrontBounds(),pick,syncNavigation,setLayers:setLayerVisibility,steer:(x,y)=>{
       if(pausedRef.current||readingRef.current)return
       drag.x=clamp(drag.x+x/210,-.5,.5)
       drag.y=clamp(drag.y-y/210,-.5,.5)
@@ -814,6 +912,7 @@ export function V2RFlightScene({planet,onReturn,startDirection,workspacePath,tok
         scene.background=background
         stars.visible=altitude>9000
         terrain.update(camera.position)
+        traceHistoryMarkers()
         if(landscape){
           landscape.update(camera.position)
           if(!lastLandscapeInspection||lastLandscapeInspection.distanceToSquared(camera.position)>=64*64){
@@ -821,7 +920,7 @@ export function V2RFlightScene({planet,onReturn,startDirection,workspacePath,tok
           }
         }
         terrainDraws=0;cloudDraws=0;biomeDraws=0;landscapeDraws=0;townDraws=0;relationshipDraws=0;waterTerrainDraws=0;submergedBedDraws=0;waterfrontDraws=0
-        drawnAssets.clear();drawnPlots.clear();drawnRelations.clear();drawnBiomes.clear();drawnTownComponents.clear();drawnSettlements.clear();drawnWaterfrontComponents.clear();drawnWaterfronts.clear()
+        drawnAssets.clear();drawnPlots.clear();drawnRelations.clear();drawnHistoryIds.clear();drawnBiomes.clear();drawnTownComponents.clear();drawnSettlements.clear();drawnWaterfrontComponents.clear();drawnWaterfronts.clear()
         navigationLayers.clearDrawn();renderer.render(scene,camera);drawnFrames++
         if(!rendered||time-lastTrace>=85||!motion){
           lastTrace=time
@@ -848,7 +947,7 @@ export function V2RFlightScene({planet,onReturn,startDirection,workspacePath,tok
             biomeDraws,drawnBiomes:[...drawnBiomes],townDraws,drawnTownComponents:[...drawnTownComponents],drawnSettlements:[...drawnSettlements.values()],waterfrontDraws,drawnWaterfrontComponents:[...drawnWaterfrontComponents],drawnWaterfronts:[...drawnWaterfronts.values()],
             selectedPlotId:selectedRef.current,relatedPlotIds:[...highlightedIds],
             renderedPlotIds:[...drawnPlots],landscapeDraws,drawnRelationIds:[...new Set([...drawnRelations,...nativeNavigation.relations])],relationshipDraws:relationshipDraws+nativeNavigation.relations.length,landscapeRevision:revisionRef.current,
-            navigationLayers:{...layerRef.current},drawnNavigation:nativeNavigation,learningRouteId:learningRef.current,activeView:viewRef.current,
+            navigationLayers:{...layerRef.current},drawnNavigation:nativeNavigation,drawnHistoryMarkerIds:[...drawnHistoryIds],selectedHistoryId:selectedHistoryRef.current,learningRouteId:learningRef.current,activeView:viewRef.current,
             drawingBuffer:[buffer.x,buffer.y],paused:pausedRef.current,input
           }
           element.dataset.flightPose=JSON.stringify(trace)
@@ -887,7 +986,7 @@ export function V2RFlightScene({planet,onReturn,startDirection,workspacePath,tok
       disposed=true;cancelAnimationFrame(frame);runtime.current=null;active.current.clear();pressed.current=null
       observer?.disconnect();window.removeEventListener('resize',resize);window.removeEventListener('blur',releaseAll)
       document.removeEventListener('visibilitychange',visibility);element.removeEventListener('webglcontextlost',context)
-      clearOverlay();highlightedIds=[];navigationLayers.dispose();landscape?.dispose();terrain.dispose();stars.geometry.dispose();stars.material.dispose();renderer.dispose()
+      clearOverlay();highlightedIds=[];navigationLayers.dispose();historicalMarkers?.dispose();landscape?.dispose();terrain.dispose();stars.geometry.dispose();stars.material.dispose();renderer.dispose()
       delete element.dataset.flightPose;delete element.dataset.lastPlotPick;delete element.dataset.plotScreenPoints
       // On removal only; Strict Effects may immediately reuse the same canvas.
       queueMicrotask(()=>{if(!element.isConnected)renderer.forceContextLoss()})
@@ -1052,8 +1151,20 @@ export function V2RFlightScene({planet,onReturn,startDirection,workspacePath,tok
         <label><input type="checkbox" checked={layers.relations} onChange={e=>selectLayer('relations',e.target.checked)}/> 正式关系</label>
         <label><input type="checkbox" checked={layers.jump} onChange={e=>selectLayer('jump',e.target.checked)}/> 临时跃迁</label>
         <label><input type="checkbox" checked={layers.learning} onChange={e=>selectLayer('learning',e.target.checked)}/> 学习路线</label>
+          <label><input type="checkbox" checked={layers.pending??true} data-testid="v2r-flight-pending-toggle" onChange={e=>selectLayer('pending',e.target.checked)}/> 待复核关系</label>
           <label><input type="checkbox" checked={!!layers.candidates} data-testid="v2r-flight-candidate-toggle" onChange={e=>selectLayer('candidates',e.target.checked)}/> 候选关系（只读）</label>
       </div>
+      {(layers.pending??true)&&pendingEdges.length>0&&<section className="v2rf-route-card" aria-label="待复核关系" data-testid="v2r-flight-pending"><h4>灰色中断线 · 不可正式航行</h4><ul>{pendingEdges.slice(0,96).map(edge=><li key={edge.id} data-pending-route-id={edge.id}>{navByKnowledge.get(edge.node)?.name??'知识'} · {navByKnowledge.get(edge.target)?.name??'知识'} · 待复核</li>)}</ul></section>}
+      {localHistories.length>0&&<details className="v2rf-route-card" data-testid="v2r-flight-migration-history" open={selectedHistoryId?true:undefined}><summary>历史迁移原址</summary>
+        {historyLocateError&&<p role="alert">{historyLocateError}</p>}
+        <p>原址是真实历史地址，不是知识节点或正式关系。</p>
+        <ul>{localHistories.slice(0,96).map(h=>{
+          const dest=navigation&&resolveHistoricalDestination(navigation,h.id,'current')
+          return <li key={h.id} data-history-receipt-id={h.id}><span>{h.from.x}, {h.from.z} m</span>
+            <button type="button" data-history-origin={h.id} aria-pressed={selectedHistoryId===h.id} onClick={()=>void locateHistoricalOrigin(h.id)}>定位真实原址</button>
+            {dest&&onNavigate?<button type="button" data-route-kind="history" data-route-id={h.id} data-target-plot-id={dest.targetPlotId} onClick={()=>navigate(dest)}>查看当前知识位置</button>:<small>当前地址不可用</small>}
+          </li>
+        })}</ul></details>}
       {layers.candidates&&<section className="v2rf-route-card" aria-label="只读候选关系"><h4>灰色候选 · 不可航行</h4>{onRefreshCandidates&&<button type="button" onClick={onRefreshCandidates}>刷新候选</button>}{selected&&candidateEdges.some(e=>e.node===selected.knowledgeId||e.target===selected.knowledgeId)?<ul>{candidateEdges.filter(e=>e.node===selected.knowledgeId||e.target===selected.knowledgeId).map(e=><li key={e.id} data-candidate-id={e.candidateId}>{e.label} · 待独立审批</li>)}</ul>:<p>当前选中的真实地块没有已绑定两端的候选。</p>}</section>}
         <section className="v2rf-route-card" aria-label="正式关系目标">
         <h4>正式关系 · 已有有向航道</h4>
@@ -1124,7 +1235,7 @@ export function V2RFlightScene({planet,onReturn,startDirection,workspacePath,tok
     </aside>
     {activeView==='reader'&&<article ref={readerArea} className="v2rf-reader" data-v2r-flight-reader data-note-id={note?.id} data-reader-plot-context={notePlotContext}
       aria-labelledby="v2rf-reader-title">
-      <div className="v2rf-reader-actions"><button type="button" onClick={closeReading}>返回建筑详情</button>{readerTrail.length>0&&<button type="button" onClick={backReader}>返回上一笔记</button>}{onOpenReaderGuide&&<button type="button" data-testid="v2r-c6-guide-flight-reader" onClick={onOpenReaderGuide}><C6GuideBadge name={guideName} decorative/>AI 向导</button>}</div>
+      <div className="v2rf-reader-actions"><button type="button" onClick={closeReading}>返回建筑详情</button>{readerTrail.length>0&&<button type="button" onClick={backReader}>返回上一笔记</button>}{onOpenRelationInspect&&note?.id&&<button type="button" data-testid="v2r-d3-open-flight-reader" onClick={()=>onOpenRelationInspect({noteId:note.id!,expectedVersion:note.expected_version,plotId:note.id===primaryNoteId?selected?.id:undefined})}>关系与原始依据</button>}{onOpenReaderGuide&&<button type="button" data-testid="v2r-c6-guide-flight-reader" onClick={onOpenReaderGuide}><C6GuideBadge name={guideName} decorative/>AI 向导</button>}</div>
       <h2 ref={readerHeading} id="v2rf-reader-title" tabIndex={-1}>{note?noteHeading(note.body):activeReference?.name||selected?.name||'原始笔记'}</h2>
       {note&&library&&note.id===activeNoteId&&workspacePath?<>
         <V2RNoteReader key={note.id} note={note} workspaceId={navigation?.workspaceId} hideTitle references={readerReferences} onReference={followReader} attachments={readerAttachments(workspacePath,library)} onAttachment={downloadLocalAttachment}/>

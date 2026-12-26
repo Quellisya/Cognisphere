@@ -7,7 +7,7 @@ import {C3ApprovalError,c3String,c3ToggleSelection,c3Value,confirmC3,previewC3,p
  type C3Evidence,type C3EvidenceInput,type C3History,type C3Item,type C3Operation,type C3Proposal,type C3Receipt,type C3Relation,type C3RelationKind} from './C3ApprovalClient'
 import './c3-approval-flow.css'
 
-const labels={create:'新增',reuse:'复用',move:'迁移',remove:'移除',update:'调整',attach:'登记依据',withdraw:'撤回依据',undo:'撤销'} as const
+const labels={create:'新增',reuse:'复用',move:'迁移',remove:'移除',update:'调整',attach:'登记依据',withdraw:'撤回依据',restore:'恢复依据',undo:'撤销'} as const
 type Tab='proposals'|'relations'|'history'
 type Issue={kind:'conflict'|'expired'|'retry';message:string}
 export type C3NoteLocation={version:string;offset:number;length:number;excerpt?:string}
@@ -33,7 +33,7 @@ function itemPresentation(plan:C3Proposal,item:C3Item,names:Map<string,string>,o
  const display=(r:Record<string,unknown>)=>{
   if(!Object.keys(r).length)return ''
   if(item.kind==='relation')return [endpoint(r,'node'),c3String(r.kind),endpoint(r,'target')].filter(Boolean).join(' → ')
-  if(item.kind==='evidence')return [c3String(r.claim),c3String(r.conditions),r.valid===false?'已失效':''].filter(Boolean).join(' · ')
+  if(item.kind==='evidence')return [c3String(r.claim),c3String(r.conditions),r.withdrawn===true?'已撤回':r.valid===false?'已失效':r.withdrawn===false?'未撤回':''].filter(Boolean).join(' · ')
   const parent=c3String(r.parent),path=parent?names.get(parent)||parent:'认知核心';return [title(r),path].filter(Boolean).join(' · ')
  }
  const selected=Object.keys(b).length?b:a
@@ -214,7 +214,7 @@ function C3Instance({path,token,bodies,proposalId,relationId,initialBodyId,polic
      {phase==='candidate'&&<button type="button" disabled={locked} onClick={()=>changeStatus('pause')}>暂停此提案</button>}
      <button type="button" disabled={locked} onClick={()=>setCancelChoice(x=>!x)}>{cancelChoice?'继续保留提案':'取消提案'}</button>
     </div>}
-    {cancelChoice&&plan.status!=='committed'&&plan.status!=='cancelled'&&<div className="c3-flow-confirm-note"><p>取消此候选不改变已经确认的星图、笔记与历史。</p><button type="button" disabled={locked} onClick={()=>changeStatus('cancel')}>确认取消提案</button></div>}
+    {cancelChoice&&plan.status!=='committed'&&plan.status!=='cancelled'&&<div className="c3-flow-confirm-note"><p>取消此候选不改变已经确认的星图、笔记与历史。{plan.d2SuggestionId?' 如不希望再出现这条建议，请返回统一建议区忽略此版本。':''}</p><button type="button" disabled={locked} onClick={()=>changeStatus('cancel')}>确认取消提案</button></div>}
    </C3ProposalCard></div>
   </article>)}
   {!draft&&tab==='relations'&&<>
@@ -223,17 +223,29 @@ function C3Instance({path,token,bodies,proposalId,relationId,initialBodyId,polic
    {relation?<section data-c3-relation-id={relation.id} data-c3-relation-status={relation.status} className="c3-relation-detail">
     <div className="c3-flow-heading"><div><h4>{title(relation.node)} → {title(relation.target)}</h4><p>{relation.kind} · {relationStatus(relation)}</p></div><button type="button" disabled={locked} onClick={()=>setActiveRelation('')}>返回关系列表</button></div>
     {relation.status==='pending'&&<p className="c3-flow-problem">原关系仍保留原有身份。证据不足、失效或冲突时不作为已证实的学习依赖。</p>}
+    {!!relation.claimStates?.length&&<section data-d3-claim-states className="c3-flow-disclosure" aria-label="按结论和适用条件核验">
+     <h4>逐项结论与适用条件</h4>
+     {typeof relation.independentCount==='number'&&<small>当前有效独立支持记录 · {relation.independentCount}（不同条件独立核对）</small>}
+     <ul className="c3-flow-evidence">{relation.claimStates.map((state,i)=><li key={i} data-d3-claim-index={i} data-d3-claim-supported={state.supported}>
+      <strong>{state.claim||'未注明具体结论'}</strong><small>适用条件 · {state.conditions||'未注明'}</small>
+      <p>{state.required?'此条件为必需':'此条件非必需'} · {state.supported?'有有效独立支持':'缺乏有效独立支持'}</p>
+      {state.independentConflict&&<p className="c3-flow-problem">独立来源之间存在冲突，需要核验。</p>}
+      {state.sourceConflict&&<p className="c3-flow-problem">同源记录内部不一致，不计作两个独立来源。</p>}
+      {state.conflict&&!state.independentConflict&&!state.sourceConflict&&<p className="c3-flow-problem">此结论存在尚未消除的矛盾。</p>}
+     </li>)}</ul>
+    </section>}
     {!relation.evidence?.length&&<p className="c3-flow-caption">暂无登记的原文依据。</p>}
     <ul className="c3-flow-evidence">{(relation.evidence??[]).map(item=><li key={item.id} data-c3-evidence={item.id} data-c3-evidence-valid={item.valid}>
      <p className="c3-evidence-status">{item.method==='derivative'?'同源转引（不独立）':item.independent?'独立原始验证':item.method==='original'?'原始来源（不另计独立支持）':'来源待核'} · {item.withdrawn?'已撤回':item.valid?'有效':'已失效'}{item.stance==='contradict'?' · 反驳':item.stance==='support'?' · 支持':''}</p>
      <strong>{item.claim||'未登记具体结论'}</strong><small>适用条件 · {item.conditions||'未注明'}</small>
      <small>原文来源 · {item.noteTitle||item.source||(item.noteId?title(item.noteId):'无法定位')}{item.sourceVersion?' · 版本 '+item.sourceVersion.slice(0,12):''}{typeof item.offset==='number'?' · 位置 '+item.offset:''}</small>
      {item.valid&&item.excerpt&&<blockquote>{item.excerpt}</blockquote>}
-     {item.conflict&&<p className="c3-flow-problem">{typeof item.conflict==='string'?item.conflict:'该依据与其余来源存在冲突。'}</p>}
+     {item.independentConflict&&<p className="c3-flow-problem">当前适用条件下的独立来源存在矛盾。</p>}{item.sourceConflict&&<p className="c3-flow-problem">同源记录内部不一致，不是多份独立验证。</p>}{item.conflict&&!item.independentConflict&&!item.sourceConflict&&<p className="c3-flow-problem">{typeof item.conflict==='string'?item.conflict:'该依据与其余来源存在冲突。'}</p>}
      {item.originIds?.length? <small>依赖 {item.originIds.length} 条原始记录；转述不会算作独立支持。</small>:null}
      <div className="c3-flow-actions">
       {item.noteId&&onOpenNote&&item.currentVersion!==null&&<button type="button" disabled={locked} onClick={()=>onOpenNote(item.noteId!,noteTarget(item))}>{noteTarget(item)?'打开原始笔记':'查看当前笔记（非原始依据）'}</button>}
       {!item.withdrawn&&<button type="button" disabled={locked} onClick={()=>previewDraft(Array.from('撤回关系依据 · '+(item.claim||title(relation.node))).slice(0,120).join(''),[{id:crypto.randomUUID(),kind:'evidence',action:'withdraw',group:'原始依据',reason:'创造者要求预览撤回该证据。',evidence:{id:item.id,relationId:relation.id}}])}>预览撤回此依据</button>}
+       {item.withdrawn&&<button type="button" disabled={locked||item.restoreAvailable===false} onClick={()=>previewDraft(Array.from('恢复关系依据 · '+(item.claim||title(relation.node))).slice(0,120).join(''),[{id:crypto.randomUUID(),kind:'evidence',action:'restore',group:'原始依据',reason:'创造者要求核对原锚、来源及权限后恢复此同一依据。',evidence:{id:item.id,relationId:relation.id}}])}>预览恢复此依据</button>}
      </div></li>)}</ul>
     <div className="c3-flow-actions"><button type="button" disabled={locked} onClick={()=>setDraft({kind:'attach',relation})}>补充依据</button><button type="button" disabled={locked} onClick={()=>setDraft({kind:'update',relation})}>调整方向或类型</button></div>
     <details className="c3-flow-disclosure" open={initialRelationAction==='remove'&&relation.id===relationId?true:undefined}><summary>更多关系操作</summary><button type="button" disabled={locked} onClick={()=>previewDraft(Array.from('移除正式关系 · '+title(relation.node)+' → '+title(relation.target)).slice(0,120).join(''),[{id:crypto.randomUUID(),kind:'relation',action:'remove',group:'知识关系',reason:'创造者要求预览移除关系，原笔记保留。',relation:{id:relation.id,node:relation.node,target:relation.target,kind:relation.kind}}])}>预览移除关系</button></details>

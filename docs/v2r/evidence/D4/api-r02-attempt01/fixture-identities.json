@@ -1,0 +1,438 @@
+{
+ "A": {
+  "id": "acc452ca-7714-4406-a7a5-83d159b69d5a",
+  "body": "# D4 合成原始知识 A\n\n独立合成观察：此范围内矩阵分块提高数据复用。",
+  "source": "D4 independent synthetic D4 合成原始知识 A",
+  "expected_version": "ca9407d9a590e6159124d28aa290a87f7ffb39eb7fdaec5cc0449d0e9c033894"
+ },
+ "B": {
+  "id": "00514854-15a9-4387-8114-282e37b24f0b",
+  "body": "# D4 合成知识 B\n\n另一独立真实合成原文。",
+  "source": "D4 independent synthetic D4 合成知识 B",
+  "expected_version": "8fa5caababce2ae9d9144393ae9e19aaaa0561135841788174ceb8fb120d1847"
+ },
+ "A2": {
+  "id": "b803515d-458a-4846-9347-35c47c7437a2",
+  "body": "# D4 合成原始知识 A2\n\n分组中的独立原文。这里仅提及 D4 合成知识 B，不把文字提及当证明。 [明确正文引用](note:00514854-15a9-4387-8114-282e37b24f0b)",
+  "source": "D4 independent synthetic D4 合成原始知识 A2",
+  "expected_version": "36a2f26d81b0cd5eff8cafbd42e6aa36f47a84db5feeec7ecd0ed2b0e02147a0"
+ },
+ "C": {
+  "id": "812d79cc-5df5-472e-a5d9-0d38b4915e7a",
+  "body": "# D4 合成知识 C\n\n第三星域独立原文。",
+  "source": "D4 independent synthetic D4 合成知识 C",
+  "expected_version": "ca5e92d9f2ab34d528d21b3b705a2d29df385d0739921ccecb33d7fee8904b09"
+ },
+ "planetA": "4bcbb374-d9c0-5938-96bf-cb490147650d",
+ "planetB": "ca515690-7eb8-5284-a6e1-6b78a04fd646",
+ "planetC": "3cf78668-d513-5d24-8595-b87176025e67",
+ "recipes": {
+  "4bcbb374-d9c0-5938-96bf-cb490147650d": {
+   "version": 1,
+   "visualType": "temperate-coast",
+   "seed": 3088485764
+  },
+  "ca515690-7eb8-5284-a6e1-6b78a04fd646": {
+   "version": 1,
+   "visualType": "rocky-highland",
+   "seed": 1592262487
+  },
+  "3cf78668-d513-5d24-8595-b87176025e67": {
+   "version": 1,
+   "visualType": "wetland-archipelago",
+   "seed": 1810027963
+  }
+ },
+ "plot": {
+  "id": "plot:064022de-95fc-5d32-ac47-8b780b6955df",
+  "knowledgeId": "064022de-95fc-5d32-ac47-8b780b6955df",
+  "sourceNoteId": "acc452ca-7714-4406-a7a5-83d159b69d5a",
+  "noteRefs": [
+   "acc452ca-7714-4406-a7a5-83d159b69d5a"
+  ],
+  "planetId": "4bcbb374-d9c0-5938-96bf-cb490147650d",
+  "x": 60,
+  "z": -112,
+  "scale": 1,
+  "name": "D4 合成原始知识 A",
+  "recipe": {
+   "version": 1,
+   "artRevision": 2,
+   "seed": 1452503023,
+   "archetype": "arcade",
+   "style": "slate",
+   "components": {
+    "window": 0,
+    "roof": 0,
+    "equipment": 1
+   }
+  },
+  "regionId": "region:4bcbb374-d9c0-5938-96bf-cb490147650d:0:0",
+  "cityId": "city:4bcbb374-d9c0-5938-96bf-cb490147650d:0:0",
+  "districtId": "district:4bcbb374-d9c0-5938-96bf-cb490147650d:0:0",
+  "noteId": "acc452ca-7714-4406-a7a5-83d159b69d5a",
+  "noteIds": [
+   "acc452ca-7714-4406-a7a5-83d159b69d5a"
+  ],
+  "sourceMissing": false,
+  "evidenceTaskIds": [
+   "297fcfda-cccc-4b54-b542-ca8d997a15e8"
+  ],
+  "status": "unlocked",
+  "stage": 1
+ },
+ "plotA2": {
+  "id": "plot:cf26c84b-4875-5e20-acfb-2ca435291131",
+  "knowledgeId": "cf26c84b-4875-5e20-acfb-2ca435291131",
+  "sourceNoteId": "b803515d-458a-4846-9347-35c47c7437a2",
+  "noteRefs": [
+   "b803515d-458a-4846-9347-35c47c7437a2"
+  ],
+  "planetId": "4bcbb374-d9c0-5938-96bf-cb490147650d",
+  "x": -36,
+  "z": -64,
+  "scale": 1,
+  "name": "D4 合成原始知识 A2",
+  "recipe": {
+   "version": 1,
+   "artRevision": 2,
+   "seed": 653761905,
+   "archetype": "terrace",
+   "style": "slate",
+   "components": {
+    "window": 1,
+    "roof": 0,
+    "equipment": 2
+   }
+  },
+  "regionId": "region:4bcbb374-d9c0-5938-96bf-cb490147650d:0:0",
+  "cityId": "city:4bcbb374-d9c0-5938-96bf-cb490147650d:0:0",
+  "districtId": "district:4bcbb374-d9c0-5938-96bf-cb490147650d:0:0",
+  "noteId": "b803515d-458a-4846-9347-35c47c7437a2",
+  "noteIds": [
+   "b803515d-458a-4846-9347-35c47c7437a2"
+  ],
+  "sourceMissing": false,
+  "evidenceTaskIds": [],
+  "status": "pending",
+  "stage": 0
+ },
+ "plotB": {
+  "id": "plot:2b601769-a687-50d3-a349-038ee5446c6f",
+  "knowledgeId": "2b601769-a687-50d3-a349-038ee5446c6f",
+  "sourceNoteId": "00514854-15a9-4387-8114-282e37b24f0b",
+  "noteRefs": [
+   "00514854-15a9-4387-8114-282e37b24f0b"
+  ],
+  "planetId": "ca515690-7eb8-5284-a6e1-6b78a04fd646",
+  "x": -60,
+  "z": -64,
+  "scale": 1,
+  "name": "D4 合成知识 B",
+  "recipe": {
+   "version": 1,
+   "artRevision": 2,
+   "seed": 3139486232,
+   "archetype": "terrace",
+   "style": "jade",
+   "components": {
+    "window": 2,
+    "roof": 1,
+    "equipment": 2
+   }
+  },
+  "regionId": "region:ca515690-7eb8-5284-a6e1-6b78a04fd646:0:0",
+  "cityId": "city:ca515690-7eb8-5284-a6e1-6b78a04fd646:0:0",
+  "districtId": "district:ca515690-7eb8-5284-a6e1-6b78a04fd646:0:0",
+  "noteId": "00514854-15a9-4387-8114-282e37b24f0b",
+  "noteIds": [
+   "00514854-15a9-4387-8114-282e37b24f0b"
+  ],
+  "sourceMissing": false,
+  "evidenceTaskIds": [],
+  "status": "pending",
+  "stage": 0
+ },
+ "task": {
+  "id": "297fcfda-cccc-4b54-b542-ca8d997a15e8",
+  "core": false,
+  "body_id": "064022de-95fc-5d32-ac47-8b780b6955df",
+  "source": "学习日志",
+  "evidence": "D4 synthetic explicitly verified",
+  "scope": "D4合成学习",
+  "difficulty": "普通知识学习",
+  "output": "合成回答",
+  "criteria": [
+   {
+    "dimension": "理解",
+    "standard": "明确说明"
+   },
+   {
+    "dimension": "应用",
+    "standard": "独立应用"
+   }
+  ]
+ },
+ "verification": {
+  "revision": 4,
+  "history": [
+   {
+    "index": 0,
+    "question": "解释合成实例并给出独立例证",
+    "mode": "独立",
+    "answer": "合成独立回答0",
+    "score": 4,
+    "reason": "隔离合成证据",
+    "confidence": "high",
+    "critical_error": false,
+    "sufficient": true,
+    "passed": true,
+    "at": "2026-12-26T05:24:00.810243+00:00"
+   },
+   {
+    "index": 1,
+    "question": "解释合成实例并给出独立例证",
+    "mode": "独立",
+    "answer": "合成独立回答1",
+    "score": 4,
+    "reason": "隔离合成证据",
+    "confidence": "high",
+    "critical_error": false,
+    "sufficient": true,
+    "passed": true,
+    "at": "2026-12-26T05:24:00.886953+00:00"
+   }
+  ],
+  "current": null,
+  "count": 0,
+  "limit": 2,
+  "credited": 0
+ },
+ "goal": {
+  "id": "82269435-cb36-44cb-bf76-859d4f70af84",
+  "stages": [
+   {
+    "node": "064022de-95fc-5d32-ac47-8b780b6955df",
+    "done": false,
+    "skipped": ""
+   }
+  ],
+  "types": [
+   "探索"
+  ],
+  "scope": "D4 synthetic plan",
+  "deadline": "2031-01-01",
+  "budget": "一周",
+  "outcome": "正式原知识"
+ },
+ "contributions": [
+  {
+   "id": "297fcfda-cccc-4b54-b542-ca8d997a15e8",
+   "kind": "M",
+   "body_id": "064022de-95fc-5d32-ac47-8b780b6955df",
+   "name": "D4合成学习",
+   "detail": "普通知识学习",
+   "base": 0.5,
+   "quality": 1.0,
+   "growth": 1.0,
+   "dimensions": [
+    "理解",
+    "应用"
+   ],
+   "raw": 0.5,
+   "at": "2026-12-26T05:24:00.886953+00:00"
+  }
+ ],
+ "relation": {
+  "id": "382e1a7f-7683-54d0-81c1-5e75719a7f39",
+  "node": "acc452ca-7714-4406-a7a5-83d159b69d5a",
+  "target": "00514854-15a9-4387-8114-282e37b24f0b",
+  "kind": "应用",
+  "nodeTitle": "D4 合成原始知识 A",
+  "targetTitle": "D4 合成知识 B",
+  "status": "confirmed",
+  "conflict": false,
+  "independentConflict": false,
+  "sourceConflict": false,
+  "independentCount": 1,
+  "evidence": [
+   {
+    "id": "63c10c98-76e3-59c4-aa9f-b00f2c23d2e1",
+    "noteId": "acc452ca-7714-4406-a7a5-83d159b69d5a",
+    "sourceVersion": "ca9407d9a590e6159124d28aa290a87f7ffb39eb7fdaec5cc0449d0e9c033894",
+    "currentVersion": "ca9407d9a590e6159124d28aa290a87f7ffb39eb7fdaec5cc0449d0e9c033894",
+    "offset": 15,
+    "sourceOffset": 15,
+    "length": 22,
+    "claim": "限定条件的独立合成结论",
+    "conditions": "测试合成条件",
+    "method": "original",
+    "originIds": [],
+    "stance": "support",
+    "valid": true,
+    "independent": true,
+    "excerpt": "独立合成观察：此范围内矩阵分块提高数据复用。",
+    "withdrawn": false,
+    "conflict": false,
+    "noteTitle": "D4 合成原始知识 A",
+    "source": "D4 independent synthetic D4 合成原始知识 A",
+    "independentConflict": false,
+    "sourceConflict": false
+   }
+  ],
+  "claimStates": [
+   {
+    "claim": "限定条件的独立合成结论",
+    "conditions": "测试合成条件",
+    "supported": true,
+    "required": true,
+    "independentConflict": false,
+    "sourceConflict": false,
+    "conflict": false
+   }
+  ]
+ },
+ "approval": {
+  "changeId": "ec1ef6f2-e8b4-449a-b300-bca2cb510a6c",
+  "proposalId": "a59308ea-898e-4052-866a-61d7d19d8628",
+  "version": 1,
+  "bodies": [
+   {
+    "id": "0ddadfe4-58e0-54cc-9030-0891ff93941f",
+    "name": "D4 原始湾岸 星系",
+    "kind": "星系",
+    "parent": "",
+    "x": 50,
+    "y": 50,
+    "form": "自动",
+    "color": "#88ccff"
+   },
+   {
+    "id": "4bcbb374-d9c0-5938-96bf-cb490147650d",
+    "name": "D4 原始湾岸 行星",
+    "kind": "天体",
+    "parent": "0ddadfe4-58e0-54cc-9030-0891ff93941f",
+    "x": 50,
+    "y": 50,
+    "form": "自动",
+    "color": "#88ccff",
+    "celestial": "行星",
+    "visualType": "temperate-coast",
+    "environmentRecipe": {
+     "version": 1,
+     "visualType": "temperate-coast",
+     "seed": 3088485764
+    }
+   },
+   {
+    "id": "43caf162-4691-5aee-9f4f-ed4d699b1dba",
+    "name": "D4 目标高地 星系",
+    "kind": "星系",
+    "parent": "",
+    "x": 50,
+    "y": 50,
+    "form": "自动",
+    "color": "#88ccff"
+   },
+   {
+    "id": "ca515690-7eb8-5284-a6e1-6b78a04fd646",
+    "name": "D4 目标高地 行星",
+    "kind": "天体",
+    "parent": "43caf162-4691-5aee-9f4f-ed4d699b1dba",
+    "x": 50,
+    "y": 50,
+    "form": "自动",
+    "color": "#88ccff",
+    "celestial": "行星",
+    "visualType": "rocky-highland",
+    "environmentRecipe": {
+     "version": 1,
+     "visualType": "rocky-highland",
+     "seed": 1592262487
+    }
+   },
+   {
+    "id": "bcae7b24-edf3-56f4-92ee-53eff2e64dcb",
+    "name": "D4 另一区湿地 星系",
+    "kind": "星系",
+    "parent": "",
+    "x": 50,
+    "y": 50,
+    "form": "自动",
+    "color": "#88ccff"
+   },
+   {
+    "id": "3cf78668-d513-5d24-8595-b87176025e67",
+    "name": "D4 另一区湿地 行星",
+    "kind": "天体",
+    "parent": "bcae7b24-edf3-56f4-92ee-53eff2e64dcb",
+    "x": 50,
+    "y": 50,
+    "form": "自动",
+    "color": "#88ccff",
+    "celestial": "行星",
+    "visualType": "wetland-archipelago",
+    "environmentRecipe": {
+     "version": 1,
+     "visualType": "wetland-archipelago",
+     "seed": 1810027963
+    }
+   }
+  ],
+  "focusId": "",
+  "revision": {
+   "工作区实例": "ba8fd77ae3b2501a592674db67937e22240063ad8a6116d4e064de2c297806fb",
+   "星图": "0d401054f5987ffde9afd6b8f35239c60d1eae1841bd51fd0ba5062993919ba3",
+   "关系": "b2da280629dba26bbd29c239f9fce71600baafb8a91520a47926429477ea5ebe",
+   "笔记": "711859c7a97b8085d9d1187c1cdbb90aa52fc4b9c5c6b377737948004c200224",
+   "权限": "3d5812abc84c11768aa73a732c85d75dbed439188f5bb3239e9b762ea31d9862"
+  },
+  "relationStates": [
+   {
+    "id": "382e1a7f-7683-54d0-81c1-5e75719a7f39",
+    "node": "acc452ca-7714-4406-a7a5-83d159b69d5a",
+    "target": "00514854-15a9-4387-8114-282e37b24f0b",
+    "kind": "应用",
+    "status": "confirmed",
+    "conflict": false,
+    "independentConflict": false,
+    "sourceConflict": false,
+    "independentCount": 1,
+    "evidence": [
+     {
+      "id": "63c10c98-76e3-59c4-aa9f-b00f2c23d2e1",
+      "noteId": "acc452ca-7714-4406-a7a5-83d159b69d5a",
+      "sourceVersion": "ca9407d9a590e6159124d28aa290a87f7ffb39eb7fdaec5cc0449d0e9c033894",
+      "currentVersion": "ca9407d9a590e6159124d28aa290a87f7ffb39eb7fdaec5cc0449d0e9c033894",
+      "offset": 15,
+      "sourceOffset": 15,
+      "length": 22,
+      "claim": "限定条件的独立合成结论",
+      "conditions": "测试合成条件",
+      "method": "original",
+      "originIds": [],
+      "stance": "support",
+      "valid": true,
+      "independent": true,
+      "withdrawn": false,
+      "conflict": false,
+      "independentConflict": false,
+      "sourceConflict": false
+     }
+    ],
+    "claimStates": [
+     {
+      "claim": "限定条件的独立合成结论",
+      "conditions": "测试合成条件",
+      "supported": true,
+      "required": true,
+      "independentConflict": false,
+      "sourceConflict": false,
+      "conflict": false
+     }
+    ]
+   }
+  ],
+  "undoAvailable": true
+ }
+}

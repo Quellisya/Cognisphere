@@ -1,0 +1,67 @@
+[
+  {
+    "test": "b3_layout_api",
+    "exit": 0,
+    "seconds": 13.901
+  },
+  {
+    "test": "b4_navigation_api",
+    "exit": 0,
+    "seconds": 5.546
+  },
+  {
+    "test": "c2_library_api",
+    "exit": 0,
+    "seconds": 6.832
+  },
+  {
+    "test": "c3_approval_api",
+    "exit": 0,
+    "seconds": 7.489
+  },
+  {
+    "test": "c4_domain_api",
+    "exit": 0,
+    "seconds": 5.918
+  },
+  {
+    "test": "c5_core_api",
+    "exit": 0,
+    "seconds": 7.009
+  },
+  {
+    "test": "c6_core_api",
+    "exit": 0,
+    "seconds": 7.442
+  },
+  {
+    "test": "d1_domain_api",
+    "exit": 0,
+    "seconds": 6.306
+  },
+  {
+    "test": "d2_suggestions_api",
+    "exit": 0,
+    "seconds": 3.328
+  },
+  {
+    "test": "d2_queue_smoke",
+    "exit": 0,
+    "seconds": 5.389
+  },
+  {
+    "test": "d3_relation_api",
+    "exit": 0,
+    "seconds": 6.761
+  },
+  {
+    "test": "d4_domain_api",
+    "exit": 0,
+    "seconds": 5.386
+  },
+  {
+    "test": "d4_history_read_api",
+    "exit": 0,
+    "seconds": 5.068
+  }
+]

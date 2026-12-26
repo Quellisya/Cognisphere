@@ -1,3 +1,5 @@
+import type {D3NoteTarget} from './D3NoteRelationsPanel'
+import type {D4ReclassificationTarget} from './D4ReclassificationClient'
 import {useText} from './Display'
 import {noteReferences,stableNoteHref} from './StableNoteLink'
 import { Resources } from './Resources'
@@ -21,14 +23,14 @@ const isAI=(note:Note)=>note.metadata?.kind==='ai'
 const heading=(note:Note)=>(note.body.trim().split(/\r?\n/)[0]??'').replace(/^#{1,6}\s+/,'').trim()||'无标题笔记'
 const normal=(value:string)=>value.normalize('NFKC').toLowerCase()
 type StoredDraft={id?:string;source:string;body:string;expected_version?:string}
-type Target = { noteId?:string, bodyId?:string, query?:string, create?:boolean }
+type Target = { noteId?:string, bodyId?:string, query?:string, create?:boolean, read?:boolean }
 type GrowthView = {bodies:Body[],choose:(body:Body)=>void,notes:Note[],projected:(id:string|undefined,target:string)=>boolean}
 export type C3NoteReview = ({kind:'create';node:string;target:string;relationKind:C3RelationKind;nodeTitle:string;targetTitle:string}|{kind:'remove';relationId:string}|{kind:'history'})&{noteId?:string;bodyId?:string}
 type NotesProps = {
   workspacePath:string, locate:(body:Body)=>void, token:string, bodies:Body[],
   renderGrowth?:(view:GrowthView)=>void, choose?:(body:Body)=>void,
   related?:React.RefObject<(id:string)=>string[]>, sky?:HTMLDivElement|null,
-  requested?:Target, onSaved?:()=>void, onOpenMap?:()=>void,workspaceId?:string,workspaceInstanceScope?:string,onReviewRelation?:(event:C3NoteReview)=>void
+  requested?:Target, onSaved?:()=>void, onOpenMap?:()=>void,workspaceId?:string,workspaceInstanceScope?:string,onReviewRelation?:(event:C3NoteReview)=>void,onOpenRelationInspect?:(target:D3NoteTarget)=>void,onOpenReclassification?:(target?:D4ReclassificationTarget)=>void
 }
 const blank = { source: '', body: '' }
 
@@ -58,7 +60,7 @@ function NoteEvidence({query}:{query:string}) {
 }
 
 export function Notes({workspacePath, locate, token, bodies, sky, renderGrowth, choose:chooseBody, related:lookup,
-  requested,onSaved,onOpenMap,workspaceId,workspaceInstanceScope,onReviewRelation}:NotesProps) {
+  requested,onSaved,onOpenMap,workspaceId,workspaceInstanceScope,onReviewRelation,onOpenRelationInspect,onOpenReclassification}:NotesProps) {
   const scoped=(action:string)=>'/api/v1/'+action+(action.includes('?')?'&':'?')+'path='+encodeURIComponent(workspacePath)
   const tr=useText()
   const modern=!renderGrowth&&!chooseBody&&!sky
@@ -204,8 +206,8 @@ export function Notes({workspacePath, locate, token, bodies, sky, renderGrowth, 
   useEffect(()=>{
     if(!loaded || !requested || requestedOpened.current || (!requested.create && !requested.noteId)) return
     requestedOpened.current=true
-    const target=requested.create?blank:records.find(item=>item.id===(aliases[requested.noteId!] ?? requested.noteId))
-    if(target) open(target)
+    const target:Note|undefined=requested.create?blank:records.find(item=>item.id===(aliases[requested.noteId!] ?? requested.noteId))
+    if(target){if(modern&&requested.read&&target.id)openReader(target);else open(target)}
     else report('无法找到请求的笔记。')
   },[loaded,requested,records,aliases])
 
@@ -501,6 +503,8 @@ export function Notes({workspacePath, locate, token, bodies, sky, renderGrowth, 
       onClose={()=>{edit(blank);setReferenceTrail([]);setReadingTrail([]);setReaderDetail(undefined);setReaderHit(undefined);restoreDraft.current=undefined;editorBack.current=undefined;requestAnimationFrame(()=>{if(origin.current?.isConnected)origin.current.focus({preventScroll:true})})}}>
       {mode==='read'&&<article className="v2r-note-focus" data-v2r-focused-reader data-entity-id={readingId}>
         <div className="v2r-note-dialog-bar"><button type="button" onClick={closeReader}>{readingTrail.length>1?'返回上一笔记':'返回笔记列表'}</button>
+          {readerDetail&&onOpenRelationInspect&&<button type="button" data-testid="v2r-d3-open-library-note" onClick={()=>{const note=readerDetail.note;dialog.current?.close();onOpenRelationInspect({noteId:note.id,expectedVersion:note.expected_version})}}>关系辨析</button>}
+          {readerDetail&&onOpenReclassification&&<button type="button" data-testid="v2r-d4-open-library-note" onClick={()=>{const id=readerDetail.resolvedId;dialog.current?.close();onOpenReclassification({noteId:id})}}>重新归类与迁移</button>}
           {readerDetail&&<button type="button" className="cg-primary" onClick={()=>editReader(readerDetail.note)}>编辑笔记</button>}</div>
         <h2 tabIndex={-1} ref={readerHeading}>{readerDetail?heading(readerDetail.note):'阅读笔记'}</h2>
         {readerDetail?<>
@@ -582,9 +586,10 @@ export function Notes({workspacePath, locate, token, bodies, sky, renderGrowth, 
             <option key={n.id} value={n.id}>{heading(n)}{modern?' · '+(n.source||'未注明来源'):''}</option>)}
         </select></label>
         <button disabled={busy}>{modern?'预览建立联系':tr("建立联系")}</button>
-        <button type="button" disabled={busy || records.find(n => n.id === draft.id) !== draft}
-          onClick={e => {const target=String(new FormData(e.currentTarget.form!).get('target'));const record=notes.find(item=>item.id===target);if(record&&isAI(record)!==isAI(draft)){report('个人笔记与 AI 笔记不能合并，请使用独立引用。');return}show(target)}}>{tr("预览合并")}</button>
-        {preview && <section>
+        {modern&&onOpenReclassification&&<button type="button" disabled={busy||!draft.id||draft.body!==baseline.current.body||draft.source!==baseline.current.source} onClick={()=>{const id=draft.id;dialog.current?.close();onOpenReclassification({noteId:id})}}>预览归属拆合与迁移</button>}
+        {!modern&&<button type="button" disabled={busy || records.find(n => n.id === draft.id) !== draft}
+          onClick={e => {const target=String(new FormData(e.currentTarget.form!).get('target'));const record=notes.find(item=>item.id===target);if(record&&isAI(record)!==isAI(draft)){report('个人笔记与 AI 笔记不能合并，请使用独立引用。');return}show(target)}}>{tr("预览合并")}</button>}
+        {!modern&&preview && <section>
           <p>{tr("将")} {title(draft.id)} {tr("合并至")} {title(preview)}{tr("，保留原文与来源，去除重复联系和自引用。")}</p>
           {links.filter(l => l.node === draft.id || l.target === draft.id).map(l =>
             <div key={l.id}>{title(l.node === draft.id ? preview : l.node)} → {l.kind} → {title(l.target === draft.id ? preview : l.target)}</div>)}

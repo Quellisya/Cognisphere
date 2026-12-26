@@ -1,6 +1,6 @@
 import {describe,it,expect} from 'vitest'
 import * as T from 'three'
-import {makeNavigationLayers,routePoints,isFormal,type NavigationEndpoint,type NavigationEdge} from './V2RNavigationLayers'
+import {makeNavigationLayers,routePoints,isFormal,isPending,type NavigationEndpoint,type NavigationEdge} from './V2RNavigationLayers'
 const points:Record<string,NavigationEndpoint>={a:{position:[0,36020,0],normal:[0,1,0],planetId:'actual-home'},b:{position:[48,36020,0],normal:[.0013,1,0],planetId:'actual-home'},c:{position:[24,36025,60],normal:[0,1,0],planetId:'actual-home',portal:true,label:'跨域入口'}}
 const edge:NavigationEdge={id:'edge-real',node:'a',target:'b',kind:'前置知识'}
 const resolve=(id:string)=>points[id]
@@ -50,7 +50,7 @@ describe('B4 real navigation geometry',()=>{
   expect(portal.position.toArray()).toEqual([...b.position])
   expect(portal.userData.plotId).toBeUndefined()
   expect(portal.userData.portal).toBe(true)
-  expect(nav.drawn()).toEqual({relations:[],jump:[],learning:[],candidates:[]})
+  expect(nav.drawn()).toEqual({relations:[],jump:[],learning:[],candidates:[],pending:[]})
   nav.dispose()
  })
 })
@@ -95,5 +95,23 @@ it('candidate overlay is a grey dotted line without navigable portal or directio
  expect(dots).toBeInstanceOf(T.Points);expect(dots.material.sizeAttenuation).toBe(false);expect(dots.material.size).toBe(5.2)
  expect(ends.geometry.attributes.position.count).toBe(2);expect(ends.material.size).toBe(13);expect(ends.material.sizeAttenuation).toBe(false)
  expect(nav.root.getObjectByName('relations-navigation-layer')?.children.length).toBe(3)
+ nav.dispose()
+})
+
+it('D3 pending proof retains its actual identity in a separate interrupted nonnavigable lane',()=>{
+ const nav=makeNavigationLayers({resolve})
+ const pending={...edge,id:'actual-pending',status:'pending'}
+ const candidate={...edge,id:'actual-candidate',status:'candidate'}
+ nav.setRelations([edge,pending,candidate]);nav.setPending([pending,edge,candidate]);nav.setCandidates([candidate])
+ expect(isFormal(pending)).toBe(false);expect(isPending(pending)).toBe(true);expect(isPending(candidate)).toBe(false)
+ const layer=nav.root.getObjectByName('pending-navigation-layer')!
+ expect(layer.children.map(x=>x.userData.navigationId)).toEqual(['actual-pending','actual-pending'])
+ expect(layer.getObjectByName('pending-unverified-interruption')).toBeDefined()
+ expect(layer.getObjectByName('off-world-navigation-portal')).toBeUndefined()
+ expect(layer.getObjectByName('slender-direction-chevron')).toBeUndefined()
+ expect(layer.getObjectByName('candidate-grey-open-dot-chain')).toBeUndefined()
+ nav.setVisible({pending:false})
+ expect(layer.visible).toBe(false)
+ expect(nav.root.getObjectByName('relations-navigation-layer')!.children.length).toBe(3)
  nav.dispose()
 })

@@ -1,5 +1,5 @@
 import {projectBodies,type SceneBody} from './V2RSceneModel'
-import type {NavigationEdge,NavigationEndpoint} from './V2RNavigationLayers'
+import {isPending,type NavigationEdge,type NavigationEndpoint} from './V2RNavigationLayers'
 export type OrbitPlot={knowledgeId:string;planetId:string}
 export type ProjectedOrbitRoute=NavigationEdge & {id:string;edgeIds:string[];count:number;sourceLabel:string;targetLabel:string}
 function admitted(edge:NavigationEdge){
@@ -15,7 +15,7 @@ function ancestorPath(id:string,bodies:Map<string,SceneBody>){
  return result
 }
 function projectRoutes(
- edges:readonly NavigationEdge[],plots:readonly OrbitPlot[],bodies:readonly SceneBody[],scopeId:string,visibleIds?:readonly string[],candidate=false
+ edges:readonly NavigationEdge[],plots:readonly OrbitPlot[],bodies:readonly SceneBody[],scopeId:string,visibleIds:readonly string[]|undefined,mode:'formal'|'candidate'|'pending'
 ){
  const byId=new Map(bodies.map(b=>[b.id,b])),plotById=new Map(plots.map(p=>[p.knowledgeId,p]))
  const knownScope=scopeId?byId.get(scopeId):undefined
@@ -55,7 +55,7 @@ function projectRoutes(
  const grouped=new Map<string,ProjectedOrbitRoute>()
  const seen=new Set<string>()
  for(const edge of edges){
-  if((candidate?(!edge.id||edge.status!=='candidate'||edge.node===edge.target):!admitted(edge))||seen.has(edge.id!))continue;seen.add(edge.id!)
+  if((mode==='candidate'?(!edge.id||edge.status!=='candidate'||edge.node===edge.target):mode==='pending'?!isPending(edge):!admitted(edge))||seen.has(edge.id!))continue;seen.add(edge.id!)
   const source=endpoint(edge.node),target=endpoint(edge.target)
   if(!source||!target||source===target)continue
   // Don't show a transit solely between two external portals when this local
@@ -63,7 +63,7 @@ function projectRoutes(
   if(scopeId&&endpoints.get(source)?.portal&&endpoints.get(target)?.portal)continue
   const key=JSON.stringify([source,target]);const row=grouped.get(key)
   if(row){row.count++;row.edgeIds.push(edge.id!)}
-  else grouped.set(key,{id:edge.id!,node:source,target,kind:candidate?'候选关系（不可导航）':'正式知识航道',...(candidate?{status:'candidate'}:{}),edgeIds:[edge.id!],count:1,
+  else grouped.set(key,{id:edge.id!,node:source,target,kind:mode==='candidate'?'候选关系（不可导航）':mode==='pending'?'待复核关系':'正式知识航道',...(mode==='formal'?{}:{status:mode}),edgeIds:[edge.id!],count:1,
    sourceLabel:endpoints.get(source)?.label??source,targetLabel:endpoints.get(target)?.label??target})
  }
  // Representative ID is an actual admitted edge, never an invented aggregate ID.
@@ -72,10 +72,13 @@ function projectRoutes(
  return {endpoints,edges:routes,rows:routes,routes,endpointForKnowledge:endpoint,endpointForBody:bodyEndpoint}
 }
 export function projectFormalRoutes(edges:readonly NavigationEdge[],plots:readonly OrbitPlot[],bodies:readonly SceneBody[],scopeId:string,visibleIds?:readonly string[]){
- return projectRoutes(edges,plots,bodies,scopeId,visibleIds,false)
+ return projectRoutes(edges,plots,bodies,scopeId,visibleIds,'formal')
 }
 export function projectCandidateRoutes(edges:readonly NavigationEdge[],plots:readonly OrbitPlot[],bodies:readonly SceneBody[],scopeId:string,visibleIds?:readonly string[]){
- return projectRoutes(edges,plots,bodies,scopeId,visibleIds,true)
+ return projectRoutes(edges,plots,bodies,scopeId,visibleIds,'candidate')
+}
+export function projectPendingRoutes(edges:readonly NavigationEdge[],plots:readonly OrbitPlot[],bodies:readonly SceneBody[],scopeId:string,visibleIds?:readonly string[]){
+ return projectRoutes(edges,plots,bodies,scopeId,visibleIds,'pending')
 }
 /** The transfer scene composes the same canonical local chart through every
  * ancestor. No fixed sample coordinates and no assumption of one galaxy level. */

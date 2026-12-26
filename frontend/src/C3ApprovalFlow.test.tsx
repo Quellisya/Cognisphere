@@ -172,3 +172,36 @@ test('unproven notes-origin draft is a blocked candidate; edit re-previews same 
  expect(journal.filter(req=>req.url.endsWith('/changes/preview')).at(-1)?.body).toMatchObject({proposalId:'plan-c3',expectedVersion:1})
  expect(journal.some(req=>req.url.endsWith('/confirm'))).toBe(false)
 })
+
+test('claim conditions remain separate and a withdrawn proof restores only its stable identity through actual preview',async()=>{
+ const proof={id:'proof-original',relationId:'rel-stable',noteId:'note-a',sourceVersion:'a'.repeat(64),offset:4,length:2,claim:'条件甲结论',conditions:'条件甲',method:'original' as const,valid:false,independent:false,withdrawn:true}
+ const relation:C3Relation={id:'rel-stable',node:'note-a',target:'note-b',nodeTitle:'A知识',targetTitle:'B知识',kind:'依赖',status:'pending',evidence:[proof],independentCount:1,claimStates:[
+  {claim:'条件甲结论',conditions:'条件甲',required:true,supported:false,conflict:false},
+  {claim:'条件乙结论',conditions:'条件乙',required:true,supported:true,conflict:false},
+  {claim:'同源矛盾',conditions:'条件甲',required:false,supported:false,conflict:true,sourceConflict:true,independentConflict:false}
+ ]}
+ let plan:C3Proposal|undefined
+ const calls=mockServer(({url,body})=>{
+  if(url.includes('/relations?'))return Response.json({relations:[relation]})
+  if(url.includes('/proposals?'))return Response.json({proposals:plan?[plan]:[]})
+  if(url.includes('/read?'))return Response.json({history:[]})
+  if(url.endsWith('/preview')){
+   const requested=body.operations[0]
+   plan={...fixtures(1,[requested.id]),title:'恢复原依据',items:[{id:requested.id,group:'原始依据',kind:'evidence',action:'restore',reason:'恢复同一原始依据',before:proof,after:{...proof,withdrawn:false,valid:true},allowed:true,dependsOn:[]}],bodiesBefore:[],bodiesAfter:[]}
+   return Response.json(plan)
+  }
+  throw Error('unexpected '+url)
+ })
+ const {container}=renderFlow({relationId:relation.id})
+ const claim=await screen.findByRole('region',{name:'按结论和适用条件核验'})
+ expect(within(claim).getAllByText(/缺乏有效独立支持/)).toHaveLength(2)
+ expect(claim.querySelectorAll('[data-d3-claim-supported="true"]')).toHaveLength(1)
+ expect(within(claim).getByText(/同源记录内部不一致/)).toBeTruthy()
+ fireEvent.click(screen.getByRole('button',{name:'预览恢复此依据'}))
+ await screen.findByRole('button',{name:'确认所选变更'})
+ const requested=calls.find(c=>c.url.endsWith('/preview'))!.body.operations[0]
+ expect(requested).toMatchObject({kind:'evidence',action:'restore',evidence:{id:'proof-original',relationId:'rel-stable'}})
+ expect(requested.evidence).toEqual({id:'proof-original',relationId:'rel-stable'})
+ expect(calls.some(c=>c.url.endsWith('/confirm'))).toBe(false)
+ expect(container.textContent).toContain('恢复依据')
+})

@@ -201,9 +201,41 @@ class Body(BaseModel):
     archived: Literal[True] | None = None
 
 
-def bind_celestial_types(bodies, old):
+def bind_celestial_types(bodies, old, *, environment_change=None):
     """Type new planet/moon objects without reclassifying legacy hierarchies."""
     previous = {body["id"]: body for body in old}
+    approved_id=None
+    if environment_change is not None:
+        # Internal, exact D4 environment approval only; ordinary /api/bodies
+        # and all pre-existing callers never receive this override. No broader
+        # sky edit may ride along on a recipe confirmation.
+        if not isinstance(environment_change,dict) or set(environment_change)!={"planetId","visualType","recipe"}:
+            raise HTTPException(422,"invalid environment approval")
+        approved_id=environment_change["planetId"]
+        approved_visual=environment_change["visualType"]
+        prior=previous.get(approved_id)
+        parent=previous.get(prior.get("parent")) if prior else None
+        if (not prior or prior.get("archived") or not parent or parent.get("archived") or
+            parent.get("kind")!="星系" or prior.get("kind")!="天体" or
+            prior.get("celestial") not in (None,"行星")):
+            raise HTTPException(409,"environment approval target is not an active existing planet")
+        if {body.id for body in bodies}!=set(previous) or len(bodies)!=len(previous):
+            raise HTTPException(409,"environment approval cannot change sky membership")
+        approved_recipe=environment_change["recipe"]
+        try:
+            approved_recipe=planet_environment.Recipe.model_validate(approved_recipe).model_dump() if approved_recipe is not None else None
+        except ValueError as exc:raise HTTPException(422,"invalid environment recipe") from exc
+        if ((approved_visual is not None and approved_visual not in planet_environment.TYPES) or
+            (approved_recipe is not None and approved_recipe["visualType"]!=approved_visual)):
+            raise HTTPException(422,"environment recipe and visual type disagree")
+        for body in bodies:
+            saved=Body.model_validate(previous[body.id])
+            if body.id==approved_id:
+                current_recipe=body.environmentRecipe.model_dump() if body.environmentRecipe is not None else None
+                if body.visualType!=approved_visual or current_recipe!=approved_recipe or body.model_dump(exclude={"visualType","environmentRecipe"})!=saved.model_dump(exclude={"visualType","environmentRecipe"}):
+                    raise HTTPException(409,"environment approval does not match exact reviewed planet")
+            elif body.model_dump()!=saved.model_dump():
+                raise HTTPException(409,"environment approval cannot modify another body")
     result = []
     for body in bodies:
         saved = previous.get(body.id)
@@ -222,7 +254,9 @@ def bind_celestial_types(bodies, old):
             # or use a knowledge edit to change their type.
             prior_type=saved.get("visualType")
             prior_recipe=saved.get("environmentRecipe")
-            if prior_type is not None:
+            if body.id==approved_id:
+                pass # exact reviewed recipe pair was checked above
+            elif prior_type is not None:
                 if body.visualType not in (None,prior_type) or (body.environmentRecipe is not None and body.environmentRecipe.model_dump()!=prior_recipe):
                     raise HTTPException(409,"既有行星类型须保留；当前版本不支持静默重置环境")
                 body=body.model_copy(update={"visualType":prior_type,
@@ -264,13 +298,13 @@ def validate_projections(edges, galaxies):
         raise HTTPException(409, "投影目标不存在，请先移除对应投影")
 
 
-def persist_sky(db, bodies, *, lifecycle=False):
+def persist_sky(db, bodies, *, lifecycle=False, environment_change=None):
     if db.dialect.has_table(db, "knowledge_links"):
         validate_projections(links(db), {b.id for b in bodies})
     raw = db.scalar(text("SELECT data FROM sky WHERE id=1")) if db.dialect.has_table(db, "sky") else None
     old = json.loads(raw or "[]")
     bodies = d1_lifecycle.guard_sky(db,bodies,old,lifecycle=lifecycle)
-    bodies = bind_celestial_types(bodies, old)
+    bodies = bind_celestial_types(bodies, old, environment_change=environment_change)
     surface_layout.validate_planets(db,bodies)
     rows = [body.model_dump(exclude_none=True) for body in bodies]
     db.execute(text("CREATE TABLE IF NOT EXISTS sky (id INTEGER PRIMARY KEY, data TEXT NOT NULL)"))
@@ -964,7 +998,7 @@ import approval
 app.include_router(approval.router(current, database, authorize, Body, persist_sky))
 
 import surface_layout
-app.include_router(surface_layout.router(active_workspace,database,authorize,structure,record))
+app.include_router(surface_layout.router(active_workspace,database,authorize,structure,record,home=home))
 
 import library_api
 import guide_scopes
@@ -973,6 +1007,8 @@ changes=c3_changes.Service(home,active_workspace,database,Body,persist_sky,struc
 app.include_router(changes.routes(authorize))
 import d1_lifecycle
 app.include_router(d1_lifecycle.router(changes,authorize))
+import d4_reclassification
+app.include_router(d4_reclassification.router(changes,authorize))
 import c4_domain
 domains=c4_domain.Service(changes)
 app.include_router(domains.routes(authorize))

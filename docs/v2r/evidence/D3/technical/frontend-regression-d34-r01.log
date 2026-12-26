@@ -1,0 +1,299 @@
+
+> test
+> vitest run --environment jsdom --maxWorkers=1
+
+
+ RUN  v4.1.12 C:/Users/JACK/AppData/Local/Temp/cog-v2r-b1/frontend
+
+ 鉂?src/V2RUniverseCandidates.test.tsx (4 tests | 2 failed) 392ms
+   脳 refresh, revoke and guide return fail closed; superseded late data never becomes a ready empty or old path 79ms
+   脳 focus after another permission surface invalidates the read before an explicit server-validated empty result 21ms
+
+鈳幆鈳幆鈳幆鈳?Failed Tests 2 鈳幆鈳幆鈳幆鈳?
+ FAIL  src/V2RUniverseCandidates.test.tsx > refresh, revoke and guide return fail closed; superseded late data never becomes a ready empty or old path
+TestingLibraryElementError: Unable to find an element by: [data-testid="v2r-orbit-candidates"]
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <section
+      aria-label="涓夌淮鎺㈢储"
+      data-asset-state="not-loaded"
+      data-renderer="unavailable"
+      data-scope-id=""
+      data-testid="v2r-universe-scene"
+    >
+      <header>
+        <h2>
+          瀹囧畽鎬昏
+        </h2>
+        <button>
+          杩斿洖宸ヤ綔鍙?[0m
+        </button>
+      </header>
+      <div
+        class="v2r-orbit-viewport"
+        data-testid="v2r-orbit-viewport"
+      >
+        <canvas
+          aria-label="瀹炴椂涓汉瀹囧畽瑙嗗浘"
+          data-testid="v2r-space-canvas"
+          style="width: 100%; height: 100%; display: block; touch-action: none;"
+        />
+        <div
+          aria-hidden="true"
+          class="c5-celestial-labels"
+        >
+          <svg
+            aria-hidden="true"
+          >
+            <line
+              data-c5-label-leader="core:"
+            />
+            <line
+              data-c5-label-leader="galaxy:g1"
+            />
+            <line
+              data-c5-label-leader="galaxy:g2"
+            />
+          </svg>
+          <span
+            data-c5-celestial-label="core:"
+            data-role="core"
+          >
+            璁ょ煡鏍稿績
+          </span>
+          <span
+            data-c5-celestial-label="galaxy:g1"
+            data-role="galaxy"
+          >
+            鐪熷疄璁＄畻鏈?[0m
+          </span>
+          <span
+            data-c5-celestial-label="galaxy:g2"
+            data-role="galaxy"
+          >
+            鐪熷疄鏁板
+          </span>
+        </div>
+      </div>
+      <aside
+        aria-label="鏄熷浘璇︽儏涓庡鑸?
+        class="v2r-orbit-side"
+        data-testid="v2r-orbit-side"
+        tabindex="0"
+      >
+        <p
+          role="alert"
+        >
+          褰撳墠璁惧鏃犳硶鏄剧ず瀹炴椂涓夌淮鍦烘櫙銆傚彲浠ヨ繑鍥炲伐浣滃彴缁х画瀛︿範銆?[0m
+        </p>
+        <nav
+          aria-label="褰撳墠鍙澶╀綋"
+        >
+          <button
+            data-projection-id=""
+            data-role="core"
+            data-scene-x="0"
+            data-scene-y="0"
+            data-scene-z="0"
+          >
+            璁ょ煡鏍稿績
+          </button>
+          <button
+            data-body-id="g1"
+            data-body-x="25"
+            data-body-y="42"
+            data-projection-id="g1"
+            data-role="galaxy"
+            data-scene-x="1.013832658101003"
+            data-scene-y="5.567064149804663"
+            data-scene-z="-0.8740185997448862"
+          >
+            鐪熷疄璁＄畻鏈?[0m
+             路 鏄熺郴
+          </button>
+          <button
+            data-body-id="g2"
+            data-body-x="75"
+            data-body-y="42"
+            data-projection-id="g2"
+            data-role="galaxy"
+            data-scene-x="-6.491321495140048"
+            data-scene-y="-4.372935063646334"
+            data-scene-z="-0.8974566627293825"
+          >
+            鐪熷疄鏁板
+             路 鏄熺郴
+          </button>
+        </nav>
+        <p
+          aria-live="polite"
+        />
+      </aside>
+    </section>
+  </div>
+</body>
+ 鉂?Object.getElementError node_modules/@testing-library/dom/dist/config.js:37:19
+ 鉂?node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ 鉂?node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ 鉂?node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ 鉂?panel src/V2RUniverseCandidates.test.tsx:34:24
+     32|  return {queued,props,...render(<UniverseScene {...props}/>)}
+     33| }
+     34| const panel=()=>screen.getByTestId('v2r-orbit-candidates')
+       |                        ^
+     35| const toggle=()=>fireEvent.click(screen.getByTestId('v2r-orbit-candida鈥?     36| const state=()=>panel().getAttribute('data-candidate-status')
+ 鉂?state src/V2RUniverseCandidates.test.tsx:36:17
+ 鉂?src/V2RUniverseCandidates.test.tsx:68:66
+
+鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆[1/2]鈳?
+ FAIL  src/V2RUniverseCandidates.test.tsx > focus after another permission surface invalidates the read before an explicit server-validated empty result
+TestingLibraryElementError: Unable to find an element by: [data-testid="v2r-orbit-candidates"]
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <section
+      aria-label="涓夌淮鎺㈢储"
+      data-asset-state="not-loaded"
+      data-renderer="unavailable"
+      data-scope-id=""
+      data-testid="v2r-universe-scene"
+    >
+      <header>
+        <h2>
+          瀹囧畽鎬昏
+        </h2>
+        <button>
+          杩斿洖宸ヤ綔鍙?[0m
+        </button>
+      </header>
+      <div
+        class="v2r-orbit-viewport"
+        data-testid="v2r-orbit-viewport"
+      >
+        <canvas
+          aria-label="瀹炴椂涓汉瀹囧畽瑙嗗浘"
+          data-testid="v2r-space-canvas"
+          style="width: 100%; height: 100%; display: block; touch-action: none;"
+        />
+        <div
+          aria-hidden="true"
+          class="c5-celestial-labels"
+        >
+          <svg
+            aria-hidden="true"
+          >
+            <line
+              data-c5-label-leader="core:"
+            />
+            <line
+              data-c5-label-leader="galaxy:g1"
+            />
+            <line
+              data-c5-label-leader="galaxy:g2"
+            />
+          </svg>
+          <span
+            data-c5-celestial-label="core:"
+            data-role="core"
+          >
+            璁ょ煡鏍稿績
+          </span>
+          <span
+            data-c5-celestial-label="galaxy:g1"
+            data-role="galaxy"
+          >
+            鐪熷疄璁＄畻鏈?[0m
+          </span>
+          <span
+            data-c5-celestial-label="galaxy:g2"
+            data-role="galaxy"
+          >
+            鐪熷疄鏁板
+          </span>
+        </div>
+      </div>
+      <aside
+        aria-label="鏄熷浘璇︽儏涓庡鑸?
+        class="v2r-orbit-side"
+        data-testid="v2r-orbit-side"
+        tabindex="0"
+      >
+        <p
+          role="alert"
+        >
+          褰撳墠璁惧鏃犳硶鏄剧ず瀹炴椂涓夌淮鍦烘櫙銆傚彲浠ヨ繑鍥炲伐浣滃彴缁х画瀛︿範銆?[0m
+        </p>
+        <nav
+          aria-label="褰撳墠鍙澶╀綋"
+        >
+          <button
+            data-projection-id=""
+            data-role="core"
+            data-scene-x="0"
+            data-scene-y="0"
+            data-scene-z="0"
+          >
+            璁ょ煡鏍稿績
+          </button>
+          <button
+            data-body-id="g1"
+            data-body-x="25"
+            data-body-y="42"
+            data-projection-id="g1"
+            data-role="galaxy"
+            data-scene-x="1.013832658101003"
+            data-scene-y="5.567064149804663"
+            data-scene-z="-0.8740185997448862"
+          >
+            鐪熷疄璁＄畻鏈?[0m
+             路 鏄熺郴
+          </button>
+          <button
+            data-body-id="g2"
+            data-body-x="75"
+            data-body-y="42"
+            data-projection-id="g2"
+            data-role="galaxy"
+            data-scene-x="-6.491321495140048"
+            data-scene-y="-4.372935063646334"
+            data-scene-z="-0.8974566627293825"
+          >
+            鐪熷疄鏁板
+             路 鏄熺郴
+          </button>
+        </nav>
+        <p
+          aria-live="polite"
+        />
+      </aside>
+    </section>
+  </div>
+</body>
+ 鉂?Object.getElementError node_modules/@testing-library/dom/dist/config.js:37:19
+ 鉂?node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ 鉂?node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ 鉂?node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ 鉂?panel src/V2RUniverseCandidates.test.tsx:34:24
+     32|  return {queued,props,...render(<UniverseScene {...props}/>)}
+     33| }
+     34| const panel=()=>screen.getByTestId('v2r-orbit-candidates')
+       |                        ^
+     35| const toggle=()=>fireEvent.click(screen.getByTestId('v2r-orbit-candida鈥?     36| const state=()=>panel().getAttribute('data-candidate-status')
+ 鉂?state src/V2RUniverseCandidates.test.tsx:36:17
+ 鉂?src/V2RUniverseCandidates.test.tsx:88:91
+
+鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆[2/2]鈳?
+
+ Test Files  1 failed | 74 passed (75)
+      Tests  2 failed | 255 passed (257)
+   Start at  13:08:51
+   Duration  196.09s (transform 2.61s, setup 0ms, import 20.11s, tests 69.44s, environment 91.47s)
+
+npm notice
+npm notice New major version of npm available! 11.17.0 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice

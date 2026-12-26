@@ -1,0 +1,3 @@
+scan {'id': 'a1e05ee4-0c5c-43a2-aca8-3785a2dfcc5e', 'mode': 'full', 'status': 'completed', 'revision': 3, 'generation': 1, 'worksetRevision': '4a54b03e00f0cfd3908013949509b79d7e84f8399e5690c4e36fdb13c1420ce5', 'total': 2, 'cursor': 2, 'processed': 2, 'scanned': 2, 'skipped': 0, 'failed': 0, 'pending': 0, 'unvisited': 0, 'batchSize': 2, 'maxItems': 30, 'runProcessed': 2, 'reason': None, 'createdAt': 1798262269.3885517, 'updatedAt': 1798262269.4822876, 'modelCalls': 0}
+D2 actual ignore stale approval denied, C3 durable receipt and interrupted local ack repair idempotent 7e8020d8-3b71-4305-b165-0b6f66f0f462
+D2 proof-only change expires old evidence-review even with identical source versions

@@ -1,5 +1,5 @@
 import {describe,it,expect} from 'vitest'
-import {projectFormalRoutes,globalBodyPosition} from './V2ROrbitRouteModel'
+import {projectFormalRoutes,projectPendingRoutes,globalBodyPosition} from './V2ROrbitRouteModel'
 import {projectBodies,type SceneBody} from './V2RSceneModel'
 const g=(id:string,parent='',x=24,y=30):SceneBody=>({name:id,id,parent,kind:'星系',x,y,color:'#aabbcc'})
 const p=(id:string,parent:string):SceneBody=>({...g(id,parent,72,64),kind:'天体',celestial:'行星'})
@@ -37,3 +37,13 @@ describe('B4 formal map routes use only persisted entities and links',()=>{
  })
 })
 
+it('D3 pending projection preserves actual cross-domain endpoints and relation identity independently of formal routes',()=>{
+ const edge={id:'durable-edge-now-pending',node:'k1',target:'k3',kind:'应用',status:'pending'}
+ const before=JSON.stringify(edge)
+ expect(projectFormalRoutes([edge],plots,bodies,'').rows).toEqual([])
+ const pending=projectPendingRoutes([edge],plots,bodies,'')
+ expect(pending.rows).toMatchObject([{id:edge.id,node:'math',target:'cs',status:'pending',edgeIds:[edge.id]}])
+ expect(projectPendingRoutes([{...edge,status:'candidate'}],plots,bodies,'').rows).toEqual([])
+ expect(projectPendingRoutes([edge],plots,bodies,'',['math']).rows).toEqual([])
+ expect(JSON.stringify(edge)).toBe(before)
+})
