@@ -1,0 +1,19 @@
+{
+  "initialArchive": "r01-initial-qa-sources.zip",
+  "archiveSha256": "94bb3de727dd5797fd370f7cb32981626d2ad58e4149e4f689845b7e9d61c741",
+  "changes": {
+    "qa/d2_browser.py": {
+      "initial": "7d259ab9617d1033a63a790a74eb6b62c26f2e25d1b8568ceeac67a6a2621494",
+      "final": "b5532f75a8f9008dd7f73164ea2c34e103a4602daa3b3ac54ed06a30d51d18ac"
+    },
+    "qa/d2_maintenance_api.py": {
+      "initial": "ab97634af16aa45f69b5215dd0fb26efe9332c880c2afa6cd8b8c3ae39fb6bc7",
+      "final": "bdce306a5762efd87006005b9d5660883f1679f8dde27ae38b19b26aba51527c"
+    },
+    "qa/d2_provenance_fixture.py": {
+      "initial": "7f388c1864b75cd4f8149db5330e085353a6bacf4801784049c15a27f924716a",
+      "final": "1d261bbfabd612219acf4b4d1e6f74d6a7bf125a05f7f52910d950ee5d600995"
+    }
+  },
+  "scope": "Only independent harness corrections; same 242 production inputs and 118 dist files"
+}

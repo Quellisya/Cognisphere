@@ -1,0 +1,66 @@
+/* Cognisphere D2: quiet paper beneath the single glass workbench drawer. */
+.d2-maintenance { display:grid;gap:.85rem;padding:.65rem 0 1rem;color:var(--cg-ink,#eaf2fc);min-width:0;overflow-wrap:anywhere; }
+.d2-maintenance *{box-sizing:border-box;min-width:0}
+.d2-maintenance h2,.d2-maintenance h3,.d2-maintenance p{margin:.2rem 0 .45rem}
+.d2-maintenance h2{font-size:1.4rem;line-height:1.25}
+.d2-maintenance h3{font-size:1.08rem;line-height:1.38}
+.d2-maintenance small{display:block;color:var(--cg-muted,#bdcde0);font-size:.79rem;line-height:1.55;overflow-wrap:anywhere}
+.d2-hero{padding:1rem 1.05rem .7rem;border:1px solid var(--cg-line,#42566f);border-radius:16px;
+ background:linear-gradient(145deg,#25384d,#132337);box-shadow:inset 0 1px #eef4ff1b;}
+.d2-hero>small{font-weight:650;letter-spacing:.13em;color:#a6d8e2}
+.d2-hero p,.d2-muted{font-size:.87rem;color:var(--cg-muted,#bdcde0)}
+.d2-tabs,.d2-actions,.d2-section-title,.d2-item-head{display:flex;align-items:center;gap:.55rem;flex-wrap:wrap}
+.d2-tabs{border-bottom:1px solid var(--cg-line,#42566f);padding-bottom:.4rem}
+.d2-maintenance .d2-tabs button{flex:1 1 8rem}
+.d2-maintenance button{white-space:normal;overflow-wrap:anywhere;min-height:44px;margin:0}
+.d2-maintenance .d2-tabs button[aria-pressed=true]{background:var(--cg-accent,#edc580);color:#17202b;font-weight:660}
+.d2-section,.d2-job,.d2-suggestion-detail{display:grid;gap:.68rem}
+.d2-section{padding:.75rem;border:1px solid var(--cg-line,#42566f);border-radius:16px;background:#111e30}
+.d2-item-head,.d2-section-title{justify-content:space-between;align-items:flex-start}
+.d2-item-head>div,.d2-section-title>div{flex:1 1 10rem}
+.d2-badge{font-size:.78rem;padding:.25rem .5rem;border:1px solid #66839f8c;border-radius:999px;color:#c5d7e6;background:#21384b;max-width:100%}
+.d2-badge[data-status=expired],.d2-badge[data-status=withdrawn],.d2-badge[data-status=blocked]{border-color:#a17d6a;color:#ffddad;background:#3b3030}
+.d2-progress-line{display:flex;justify-content:space-between;align-items:end;gap:.4rem;flex-wrap:wrap}
+.d2-progress-line strong{font-size:1.55rem;font-variant-numeric:tabular-nums}
+.d2-progress-line span{color:var(--cg-muted,#bdcde0);font-size:.8rem}
+.d2-job progress{display:block;width:100%;height:.8rem;accent-color:#f0c580}
+.d2-metrics,.d2-detail{display:grid;gap:.45rem;margin:0}
+.d2-metrics{grid-template-columns:repeat(3,minmax(0,1fr))}
+.d2-metrics>div{padding:.46rem .5rem;background:#192b40;border:1px solid #6887a544;border-radius:9px}
+.d2-metrics dt,.d2-detail dt{font-size:.78rem;color:var(--cg-muted,#bdcde0)}
+.d2-metrics dd{margin:0;font-size:1.18rem;font-weight:650;font-variant-numeric:tabular-nums}
+.d2-detail>div{display:grid;grid-template-columns:minmax(5.8rem,1fr) minmax(0,1.6fr);gap:.5rem;border-bottom:1px solid #546d8833;padding:.4rem 0}
+.d2-detail dd{margin:0;overflow-wrap:anywhere;font-size:.86rem}
+.d2-maintenance :is(details,.d2-confirm,.d2-evidence){padding:.58rem .65rem;border:1px solid var(--cg-line,#42566f);border-radius:10px;background:#18273a}
+.d2-maintenance summary{display:list-item;cursor:pointer;min-height:44px;padding:.55rem 0;font-weight:630;color:#c2d6eb}
+.d2-maintenance details[open]>summary{margin-bottom:.55rem;border-bottom:1px solid #546d884f}
+.d2-maintenance details :is(label,select,textarea,form){margin-top:.45rem}
+.d2-maintenance :is(input:not([type=checkbox]),select,textarea){display:block;width:100%;min-height:44px;padding:.45rem;max-width:100%;border-radius:8px;font:inherit}
+.d2-maintenance textarea{resize:vertical;min-height:5rem;height:5rem}
+.d2-maintenance label{display:grid;gap:.23rem;color:#d5e2f0;font-size:.87rem}
+.d2-maintenance .d2-check{display:flex;align-items:center;gap:.5rem;min-height:44px}
+.d2-check input{width:auto}
+.d2-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem}
+.d2-settings-form{display:grid;gap:.6rem}
+.d2-maintenance :is(.d2-confirm,.d2-error){color:#ffdfb4;background:#3c302df2;border-color:#af826f}
+.d2-error{border:1px solid;border-radius:10px;padding:.55rem}
+.d2-confirm button+button{margin-left:.35rem}
+.d2-list{display:grid;gap:.5rem;list-style:none;padding:0;margin:0}
+.d2-list button{width:100%;text-align:left;background:#192b40;padding:.7rem;border-color:#627e9a7d;display:grid;gap:.25rem}
+.d2-list button strong{font-size:.96rem;line-height:1.42}
+.d2-maintenance .d2-link{background:transparent;color:var(--cg-accent,#edc580);border-color:transparent;text-align:start;padding-inline:.3rem;justify-self:start}
+.d2-endpoint{display:block;padding:.16rem 0}
+.d2-evidence{display:grid;gap:.38rem;margin-bottom:.5rem}
+.d2-maintenance :focus-visible{outline:2px solid var(--cg-focus,#ffe1a3);outline-offset:2px}
+.cg-chat .d2-guide-hint{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;margin:0 0 .6rem;padding:.55rem .65rem;background:#1b3149;border:1px solid #7597b45a;border-radius:10px}
+.cg-chat .d2-guide-hint>div{flex:1 1 11rem}
+.cg-chat .d2-guide-hint strong{font-size:.86rem;color:#f0d09d}
+.cg-chat .d2-guide-hint small{font-size:.8rem}
+.cg-chat .d2-guide-hint button{margin:0}
+@media(max-width:430px){
+ .d2-section,.d2-hero{padding:.65rem}
+ .d2-maintenance .d2-action,.d2-actions button{flex:1 1 7rem}
+ .d2-detail>div{grid-template-columns:minmax(4.8rem,1fr) minmax(0,1.65fr)}
+ .d2-progress-line strong{font-size:1.3rem}
+}
+.d2-source-state{display:grid;gap:.38rem;border-top:1px solid #627e9a55;padding-top:.5rem;margin-top:.3rem}

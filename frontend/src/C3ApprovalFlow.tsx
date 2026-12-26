@@ -12,7 +12,7 @@ type Tab='proposals'|'relations'|'history'
 type Issue={kind:'conflict'|'expired'|'retry';message:string}
 export type C3NoteLocation={version:string;offset:number;length:number;excerpt?:string}
 export type C3ApprovalProps={path:string;token:string;workspaceIdentity:string;bodies:Body[];proposalId?:string;relationId?:string;initialBodyId?:string;policyRevision?:number;
- initialDraft?:Extract<C3Compose,{kind:'create'}>;initialRelationAction?:'remove';initialTab?:Tab;onApplied?:(receipt:C3Receipt)=>void;onOpenNote?:(noteId:string,source?:C3NoteLocation)=>void;onDismiss?:()=>void}
+ initialDraft?:Extract<C3Compose,{kind:'create'}>;initialRelationAction?:'remove';initialTab?:Tab;initialChangeId?:string;onApplied?:(receipt:C3Receipt)=>void;onOpenNote?:(noteId:string,source?:C3NoteLocation)=>void;onDismiss?:()=>void}
 
 const readTime=(value:C3Proposal['expiresAt'])=>typeof value==='number'?(value<1e11?value*1000:value):typeof value==='string'?Date.parse(value):NaN
 const relationStatus=(rel:C3Relation)=>rel.status==='confirmed'?'已确认航道':rel.status==='pending'?'待复核 · 暂不作为已证实学习依赖':'正式关系 · 无已登记依据'
@@ -63,13 +63,14 @@ function editableProposal(plan:C3Proposal,names:Map<string,string>):Extract<C3Co
 /** The same server-backed approval surface is used from core, graph and guide.
  * Only the immutable selected preview can be confirmed; the model cannot submit it. */
 export function C3ApprovalFlow(props:C3ApprovalProps){return <C3Instance key={props.workspaceIdentity+'\0'+props.path} {...props}/>}
-function C3Instance({path,token,bodies,proposalId,relationId,initialBodyId,policyRevision,initialDraft,initialRelationAction,initialTab,onApplied,onOpenNote}:C3ApprovalProps){
+function C3Instance({path,token,bodies,proposalId,relationId,initialBodyId,policyRevision,initialDraft,initialRelationAction,initialTab,initialChangeId,onApplied,onOpenNote}:C3ApprovalProps){
  const [tab,setTab]=useState<Tab>(initialTab??(relationId?'relations':'proposals')),[plans,setPlans]=useState<C3Proposal[]>([]),[relations,setRelations]=useState<C3Relation[]>([]),[history,setHistory]=useState<C3History[]>([])
  const [active,setActive]=useState(proposalId??''),[activeRelation,setActiveRelation]=useState(relationId??''),[focus,setFocus]=useState('')
  const [message,setMessage]=useState(''),[issue,setIssue]=useState<Issue>(),[busy,setBusy]=useState(''),[readError,setReadError]=useState(''),[loading,setLoading]=useState(true)
  const [draft,setDraft]=useState<C3Compose|undefined>(initialDraft),[now,setNow]=useState(()=>Date.now()),[lastReceipt,setLastReceipt]=useState<C3Receipt>()
  const [undoChoice,setUndoChoice]=useState(''),[undoReason,setUndoReason]=useState(''),[policyStale,setPolicyStale]=useState(false),[cancelChoice,setCancelChoice]=useState(false)
  const mutate=useRef<AbortController|undefined>(undefined),read=useRef<AbortController|undefined>(undefined), policyRef=useRef(policyRevision),diffRef=useRef<HTMLDivElement>(null)
+ const historyFocus=useRef<HTMLLIElement|null>(null),focusedHistory=useRef<string|undefined>(undefined)
  const plan=plans.find(item=>item.proposalId===active), relation=relations.find(item=>item.id===activeRelation)
  const [retainedChoice,setRetainedChoice]=useState<{proposalId:string;selected:string[]}>()
  const readFailed=(e:unknown)=>e instanceof Error?e.message:'无法读取当前工作区。'
@@ -90,6 +91,8 @@ function C3Instance({path,token,bodies,proposalId,relationId,initialBodyId,polic
  useEffect(()=>{if(relationId){setTab('relations');setActiveRelation(relationId);setDraft(undefined);void refresh()}},[relationId])
  useEffect(()=>{if(initialDraft){setTab('proposals');setActive('');setDraft(initialDraft)}},[initialDraft])
  useEffect(()=>{if(initialTab)setTab(initialTab)},[initialTab])
+ useEffect(()=>{if(initialChangeId){focusedHistory.current=undefined;setTab('history')}},[initialChangeId])
+ useEffect(()=>{if(tab==='history'&&initialChangeId&&historyFocus.current&&focusedHistory.current!==initialChangeId){focusedHistory.current=initialChangeId;historyFocus.current.focus();historyFocus.current.scrollIntoView?.({block:'nearest'})}},[initialChangeId,history,tab])
  useEffect(()=>{if(policyRef.current!==policyRevision){policyRef.current=policyRevision;if(plan?.status==='preview'){setPolicyStale(true);setIssue({kind:'conflict',message:'关系与结构权限已变化，须重新预览并检查所选项。'})}void refresh()}},[policyRevision])
  useEffect(()=>{if(!plan||plan.status!=='preview')return;setNow(Date.now());const timer=window.setInterval(()=>setNow(Date.now()),1000);return()=>clearInterval(timer)},[plan?.proposalId,plan?.version,plan?.status])
  const expired=!!plan&&(plan.status==='expired'||plan.status==='preview'&&readTime(plan.expiresAt)<=now)
@@ -171,9 +174,9 @@ function C3Instance({path,token,bodies,proposalId,relationId,initialBodyId,polic
  for(const n of plan?.targets??[])names.set(n.id,n.title)
  for(const e of [...relations,...plan?.relationsBefore??[],...plan?.relationsAfter??[]]){if(e.nodeTitle)names.set(e.node,e.nodeTitle);if(e.targetTitle)names.set(e.target,e.targetTitle)}
  const title=(id:string)=>names.get(id)||'知识 '+id.slice(0,8),phase=plan?.status==='committed'?(plan.undoOf?'undone':'applied'):plan?.status==='cancelled'?'cancelled':plan?.status==='paused'?'paused':expired||issue?.kind==='expired'?'expired':plan?.summaryOnly||policyStale||issue?.kind==='conflict'?'conflict':'candidate'
- const requiresReview=phase==='conflict'||phase==='expired'||phase==='paused', canEdit=phase==='candidate'&&!locked&&!plan?.undoOf
+ const requiresReview=phase==='conflict'||phase==='expired'||phase==='paused', canEdit=phase==='candidate'&&!locked&&!plan?.undoOf&&!plan?.d2SuggestionId
  const showDetails=phase==='candidate'&&!!plan&&!plan.summaryOnly
- const editable=showDetails&&plan?editableProposal(plan,names):undefined
+ const editable=showDetails&&plan&&!plan.d2SuggestionId?editableProposal(plan,names):undefined
  const undone=new Set(history.map(record=>record.undoOf).filter(Boolean))
  return <section className="c3-approval-flow" aria-label="变更审批工作台" data-c3-approval>
   <nav className="c3-flow-switch c3-flow-nav" aria-label="变更审批视图">
@@ -200,11 +203,12 @@ function C3Instance({path,token,bodies,proposalId,relationId,initialBodyId,polic
     <button type="button" disabled={locked} onClick={()=>selectPlan('')}>返回提案队列</button></header>
    {showDetails&&<C3ChangesMap key={plan.proposalId} plan={plan} focused={focus} onFocus={fromMap}/>}
    <div ref={diffRef} data-c3-diff><C3ProposalCard title={plan.title} phase={phase} items={showDetails?plan.items.map(item=>itemPresentation(plan,item,names,onOpenNote)):[]} selected={plan.selected}
-    focusedId={focus} onFocus={setFocus} onToggle={showDetails&&!plan.undoOf?toggleItem:undefined} locked={!canEdit} notice={plan.status==='paused'?'这是保存的检查点，恢复后会重新读取真实差异。':requiresReview?'此版本不能提交，须重新预览。':showDetails&&plan.resumedManually?'旧任务权限未重新启用；将以手动提案重新审批。':undefined}>
+    focusedId={focus} onFocus={setFocus} onToggle={showDetails&&!plan.undoOf&&!plan.d2SuggestionId?toggleItem:undefined} locked={!canEdit} notice={plan.status==='paused'?'这是保存的检查点，恢复后会重新读取真实差异。':requiresReview?'此版本不能提交，须重新预览。':showDetails&&plan.resumedManually?'旧任务权限未重新启用；将以手动提案重新审批。':undefined}>
     {!!plan.blocking.length&&phase==='candidate'&&<ul className="c3-flow-blockers" aria-label="阻止提交的原因">{plan.blocking.map((item,i)=><li key={i}>{item}</li>)}</ul>}
     {plan.status==='committed'?<p role="status" data-c3-receipt-id={lastReceipt?.proposalId===plan.proposalId?lastReceipt.changeId:undefined}>已正式记录。<button type="button" onClick={()=>selectTab('history')}>查看实际变更</button></p>:null}
     {plan.status!=='committed'&&plan.status!=='cancelled'&&<div className="c3-flow-actions">
-     {requiresReview&&<button type="button" disabled={locked} onClick={repreview}>{phase==='paused'?'恢复并重新预览':'重新预览'}</button>}
+     {requiresReview&&plan.d2SuggestionId&&<p role="status">请返回统一建议区，重新核对当前原始片段再生成预览。</p>}
+     {requiresReview&&!plan.d2SuggestionId&&<button type="button" disabled={locked} onClick={repreview}>{phase==='paused'?'恢复并重新预览':'重新预览'}</button>}
      {phase==='candidate'&&<button type="button" className="cg-primary" data-c3-confirm disabled={locked||!!plan.blocking.length||!plan.selected.length} onClick={approve}>{plan.undoOf?'确认安全撤销':'确认所选变更'}</button>}
      {editable&&<button type="button" disabled={locked} onClick={()=>{setDraft(editable);setMessage('修改候选后会生成同一提案的新版本。')}}>编辑并补充依据</button>}
      {phase==='candidate'&&<button type="button" disabled={locked} onClick={()=>changeStatus('pause')}>暂停此提案</button>}
@@ -240,7 +244,7 @@ function C3Instance({path,token,bodies,proposalId,relationId,initialBodyId,polic
   {!draft&&tab==='history'&&<>
    <header className="c3-flow-heading"><div><h3>真实变更记录</h3><p>只能安全回退本次变化，不会覆盖之后独立保存的原文。</p></div></header>
    {!loading&&!history.length&&<p className="c3-flow-caption">暂无已提交的变更。</p>}
-   <ol className="c3-flow-history">{history.map(record=><li key={record.changeId} data-c3-change-id={record.changeId}>
+   <ol className="c3-flow-history">{history.map(record=><li key={record.changeId} data-c3-change-id={record.changeId} ref={record.changeId===initialChangeId?historyFocus:undefined} tabIndex={record.changeId===initialChangeId?-1:undefined}>
     <strong>{record.title||plans.find(p=>p.proposalId===record.proposalId)?.title||'星图变更'} · {record.undoOf?'撤销回执':undone.has(record.changeId)?'已撤销':'已提交'}</strong>
     <small>{record.actor||'创造者'} · {record.changeId.slice(0,12)}</small>
     {!!record.items?.length&&<ul>{record.items.map(item=><li key={item.id}>{labels[item.action]} · {item.reason}</li>)}</ul>}

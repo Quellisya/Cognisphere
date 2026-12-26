@@ -1,0 +1,448 @@
+{
+ "status": "passed",
+ "scope": "Isolated actual 10k D2 backend, actual service restarts; not creator personal learning or final UI/3D acceptance.",
+ "candidateIndex": "e3ac71627f5f495cd55caa496e358cf2fd56a0e3f224a80c6d6d80af551be2a4",
+ "retainedSyntheticWorkspace": "C:\\Users\\JACK\\AppData\\Local\\Temp\\d2-real-retained-rnxpoeh7\\volume\\workspace",
+ "calendarInitializationControl": {
+  "before": {
+   "schema": null,
+   "rows": []
+  },
+  "after": {
+   "schema": "CREATE TABLE calendar (id INTEGER PRIMARY KEY, zone TEXT, first_week TEXT)",
+   "rows": []
+  },
+  "delta": {
+   "tables": [
+    "calendar"
+   ],
+   "files": [],
+   "database": []
+  },
+  "request": "GET /api/session without zone, before any D2 call"
+ },
+ "pause": {
+  "id": "303ff1d3-be24-4793-bbdf-a6d9bcccb23c",
+  "revision": 3,
+  "generation": 1,
+  "status": "paused",
+  "worksetRevision": "45e3b2e59bf46ee8af7228475524be3c60c2b127b049738c5acc808f4e680da3",
+  "cursor": 256,
+  "total": 10000,
+  "processed": 256,
+  "scanned": 256,
+  "failed": 0,
+  "skipped": 0,
+  "pending": 9744,
+  "unvisited": 9744,
+  "modelCalls": 0
+ },
+ "restart": {
+  "id": "303ff1d3-be24-4793-bbdf-a6d9bcccb23c",
+  "revision": 3,
+  "generation": 1,
+  "status": "paused",
+  "worksetRevision": "45e3b2e59bf46ee8af7228475524be3c60c2b127b049738c5acc808f4e680da3",
+  "cursor": 256,
+  "total": 10000,
+  "processed": 256,
+  "scanned": 256,
+  "failed": 0,
+  "skipped": 0,
+  "pending": 9744,
+  "unvisited": 9744,
+  "modelCalls": 0
+ },
+ "actualWorksetCoverage": {
+  "distinctIds": 10000,
+  "stableCommitted": 256,
+  "actualFailed": [
+   {
+    "job_id": "303ff1d3-be24-4793-bbdf-a6d9bcccb23c",
+    "ordinal": 8085,
+    "item_id": "d060f7e2-e662-5ec1-af1e-827ffdb19491",
+    "item_revision": "ad68fa56039cd76d00035daaade37f9fd44babef4662cbc6ba0967a07f694eca",
+    "status": "failed",
+    "reason": "原文或索引项无效"
+   }
+  ]
+ },
+ "complete": {
+  "id": "303ff1d3-be24-4793-bbdf-a6d9bcccb23c",
+  "mode": "full",
+  "status": "completed",
+  "revision": 6,
+  "generation": 2,
+  "worksetRevision": "45e3b2e59bf46ee8af7228475524be3c60c2b127b049738c5acc808f4e680da3",
+  "total": 10000,
+  "cursor": 10000,
+  "processed": 10000,
+  "scanned": 9999,
+  "skipped": 0,
+  "failed": 1,
+  "pending": 0,
+  "unvisited": 0,
+  "batchSize": 128,
+  "maxItems": 10000,
+  "runProcessed": 9744,
+  "reason": null,
+  "createdAt": 1798259854.2429264,
+  "updatedAt": 1798259917.141458,
+  "modelCalls": 0,
+  "failures": [
+   {
+    "id": "d060f7e2-e662-5ec1-af1e-827ffdb19491",
+    "reason": "原文或索引项无效"
+   }
+  ]
+ },
+ "pair": {
+  "claim": "已有跨域原文引用",
+  "conditions": "原文中明示的同工作区稳定笔记链接：aed37c68-93c1-4c8c-9a85-9782dfb15628→cbe3bb13-94fc-4494-990e-f3029b697509",
+  "details": {
+   "direction": "authored-reference",
+   "sourceNoteId": "aed37c68-93c1-4c8c-9a85-9782dfb15628",
+   "targetNoteId": "cbe3bb13-94fc-4494-990e-f3029b697509"
+  },
+  "endpointIds": [
+   "00524895-88a5-5a0d-9c82-20c1c141fc9b",
+   "15ccf194-b30d-523a-8b21-1bcdb3feacc4"
+  ],
+  "evidence": [
+   {
+    "length": 51,
+    "noteId": "aed37c68-93c1-4c8c-9a85-9782dfb15628",
+    "offset": 73,
+    "sourceVersion": "9498dfc6659a4be1a72adb39b495810834a2884e6bfdb1d9c1daf8c0bdddafb9"
+   }
+  ],
+  "independence": "unknown",
+  "kind": "cross-domain-reference",
+  "reason": "源原文明确引用另一星系中的笔记；这是待复核的跨域线索，不等于已证实语义关系。",
+  "sourceVersions": {
+   "aed37c68-93c1-4c8c-9a85-9782dfb15628": "9498dfc6659a4be1a72adb39b495810834a2884e6bfdb1d9c1daf8c0bdddafb9",
+   "cbe3bb13-94fc-4494-990e-f3029b697509": "3a3ad4c28730ddf6df39a0fdd902699e5875e04a2acd4bc8aaf4ffc4fbca4665"
+  },
+  "id": "eafadba8-5cff-5668-b38c-cf8196593c7d",
+  "revision": 1,
+  "status": "pending",
+  "endpoints": [
+   {
+    "id": "00524895-88a5-5a0d-9c82-20c1c141fc9b",
+    "knowledgeId": "00524895-88a5-5a0d-9c82-20c1c141fc9b",
+    "noteId": "cbe3bb13-94fc-4494-990e-f3029b697509",
+    "title": "D2 独立合成知识 9999",
+    "planetIds": [
+     "621f2a43-480a-5e64-8944-b34e678e547b"
+    ]
+   },
+   {
+    "id": "15ccf194-b30d-523a-8b21-1bcdb3feacc4",
+    "knowledgeId": "15ccf194-b30d-523a-8b21-1bcdb3feacc4",
+    "noteId": "aed37c68-93c1-4c8c-9a85-9782dfb15628",
+    "title": "D2 独立合成知识 201",
+    "planetIds": [
+     "7388737e-b6e3-513f-992d-883439559183"
+    ]
+   }
+  ],
+  "fingerprint": "eca1776f6431fb10a73b9349f6f0f5eb690708df7d40e166990295ab1c3ffc4e",
+  "sourceRevision": "50e799c02985e3787c72ca2fc69faf3c2f5175b2c6d5c7431ccb7ac5aa6f64dc",
+  "canPreview": true,
+  "blocking": [],
+  "snoozeUntil": null,
+  "expiresAt": 1800851880,
+  "proposalId": null,
+  "changeId": null
+ },
+ "ignore": {
+  "claim": "已有跨域原文引用",
+  "conditions": "原文中明示的同工作区稳定笔记链接：aed37c68-93c1-4c8c-9a85-9782dfb15628→cbe3bb13-94fc-4494-990e-f3029b697509",
+  "details": {
+   "direction": "authored-reference",
+   "sourceNoteId": "aed37c68-93c1-4c8c-9a85-9782dfb15628",
+   "targetNoteId": "cbe3bb13-94fc-4494-990e-f3029b697509"
+  },
+  "endpointIds": [
+   "00524895-88a5-5a0d-9c82-20c1c141fc9b",
+   "15ccf194-b30d-523a-8b21-1bcdb3feacc4"
+  ],
+  "evidence": [
+   {
+    "length": 51,
+    "noteId": "aed37c68-93c1-4c8c-9a85-9782dfb15628",
+    "offset": 73,
+    "sourceVersion": "9498dfc6659a4be1a72adb39b495810834a2884e6bfdb1d9c1daf8c0bdddafb9"
+   }
+  ],
+  "independence": "unknown",
+  "kind": "cross-domain-reference",
+  "reason": "源原文明确引用另一星系中的笔记；这是待复核的跨域线索，不等于已证实语义关系。",
+  "sourceVersions": {
+   "aed37c68-93c1-4c8c-9a85-9782dfb15628": "9498dfc6659a4be1a72adb39b495810834a2884e6bfdb1d9c1daf8c0bdddafb9",
+   "cbe3bb13-94fc-4494-990e-f3029b697509": "3a3ad4c28730ddf6df39a0fdd902699e5875e04a2acd4bc8aaf4ffc4fbca4665"
+  },
+  "id": "eafadba8-5cff-5668-b38c-cf8196593c7d",
+  "revision": 2,
+  "status": "ignored",
+  "endpoints": [
+   {
+    "id": "00524895-88a5-5a0d-9c82-20c1c141fc9b",
+    "knowledgeId": "00524895-88a5-5a0d-9c82-20c1c141fc9b",
+    "noteId": "cbe3bb13-94fc-4494-990e-f3029b697509",
+    "title": "D2 独立合成知识 9999",
+    "planetIds": [
+     "621f2a43-480a-5e64-8944-b34e678e547b"
+    ]
+   },
+   {
+    "id": "15ccf194-b30d-523a-8b21-1bcdb3feacc4",
+    "knowledgeId": "15ccf194-b30d-523a-8b21-1bcdb3feacc4",
+    "noteId": "aed37c68-93c1-4c8c-9a85-9782dfb15628",
+    "title": "D2 独立合成知识 201",
+    "planetIds": [
+     "7388737e-b6e3-513f-992d-883439559183"
+    ]
+   }
+  ],
+  "fingerprint": "eca1776f6431fb10a73b9349f6f0f5eb690708df7d40e166990295ab1c3ffc4e",
+  "sourceRevision": "50e799c02985e3787c72ca2fc69faf3c2f5175b2c6d5c7431ccb7ac5aa6f64dc",
+  "canPreview": false,
+  "blocking": [
+   "仅供人工复核"
+  ],
+  "snoozeUntil": null,
+  "expiresAt": 1800851880,
+  "proposalId": null,
+  "changeId": null
+ },
+ "derivedStorageSchema": {
+  "d2_catalog": [
+   "id",
+   "kind",
+   "note_id",
+   "version",
+   "revision",
+   "row_epoch",
+   "title_norm",
+   "source_identity",
+   "record"
+  ],
+  "d2_dep": [
+   "src",
+   "target_note",
+   "kind"
+  ],
+  "d2_dirty": [
+   "item_id",
+   "revision",
+   "reason"
+  ],
+  "d2_file": [
+   "path",
+   "stamp",
+   "note_id",
+   "epoch",
+   "allowed",
+   "record"
+  ],
+  "d2_job": [
+   "id",
+   "workspace_id",
+   "profile",
+   "mode",
+   "status",
+   "revision",
+   "generation",
+   "workset_revision",
+   "total",
+   "batch_size",
+   "max_items",
+   "run_processed",
+   "reason",
+   "created",
+   "updated"
+  ],
+  "d2_meta": [
+   "key",
+   "value"
+  ],
+  "d2_req": [
+   "request_id",
+   "digest",
+   "job_id"
+  ],
+  "d2_settings": [
+   "id",
+   "revision",
+   "auto_enabled",
+   "period_minutes",
+   "batch_size",
+   "max_items",
+   "next_due"
+  ],
+  "d2_suggestions": [
+   "id",
+   "stable_key",
+   "revision",
+   "fingerprint",
+   "payload",
+   "scope",
+   "status",
+   "created_at",
+   "updated_at",
+   "expires_at",
+   "snooze_until",
+   "expired_reason",
+   "proposal_id",
+   "proposal_fingerprint",
+   "receipt_id"
+  ],
+  "d2_work_item": [
+   "job_id",
+   "ordinal",
+   "item_id",
+   "item_revision",
+   "status",
+   "reason",
+   "origin_reason"
+  ]
+ },
+ "actualCatalogIds": 10000,
+ "explicitEditDiff": {
+  "tables": [
+   "note_operations",
+   "note_versions"
+  ],
+  "files": [
+   "knowledge/cbe3bb13-94fc-4494-990e-f3029b697509.md"
+  ],
+  "database": []
+ },
+ "incremental": {
+  "id": "de90de9e-3f9f-4b28-830f-1bed75bf4c68",
+  "mode": "incremental",
+  "status": "completed",
+  "revision": 3,
+  "generation": 1,
+  "worksetRevision": "0abe74803d57e3fadcfe4ddddc2041d9cdea838405c139536c02891f9f477beb",
+  "total": 4,
+  "cursor": 4,
+  "processed": 4,
+  "scanned": 4,
+  "skipped": 0,
+  "failed": 0,
+  "pending": 0,
+  "unvisited": 0,
+  "batchSize": 128,
+  "maxItems": 10000,
+  "runProcessed": 4,
+  "reason": null,
+  "createdAt": 1798259957.1999679,
+  "updatedAt": 1798259962.4838893,
+  "modelCalls": 0,
+  "affectedIds": [
+   "00524895-88a5-5a0d-9c82-20c1c141fc9b",
+   "15ccf194-b30d-523a-8b21-1bcdb3feacc4",
+   "928d5837-95a8-5a5f-8a98-692579253170",
+   "c8151a58-8d0b-5ce2-bbc1-3fabfc9b53e4"
+  ],
+  "affectedReasons": {
+   "00524895-88a5-5a0d-9c82-20c1c141fc9b": "source-or-scope-change",
+   "15ccf194-b30d-523a-8b21-1bcdb3feacc4": "direct-dependency-or-bucket",
+   "928d5837-95a8-5a5f-8a98-692579253170": "direct-dependency-or-bucket",
+   "c8151a58-8d0b-5ce2-bbc1-3fabfc9b53e4": "direct-dependency-or-bucket"
+  },
+  "affectedTruncated": false
+ },
+ "incrementalExpectedIds": [
+  "00524895-88a5-5a0d-9c82-20c1c141fc9b",
+  "15ccf194-b30d-523a-8b21-1bcdb3feacc4",
+  "928d5837-95a8-5a5f-8a98-692579253170",
+  "c8151a58-8d0b-5ce2-bbc1-3fabfc9b53e4"
+ ],
+ "pairAfterSourceChange": {
+  "claim": "已有跨域原文引用",
+  "conditions": "原文中明示的同工作区稳定笔记链接：aed37c68-93c1-4c8c-9a85-9782dfb15628→cbe3bb13-94fc-4494-990e-f3029b697509",
+  "details": {
+   "direction": "authored-reference",
+   "sourceNoteId": "aed37c68-93c1-4c8c-9a85-9782dfb15628",
+   "targetNoteId": "cbe3bb13-94fc-4494-990e-f3029b697509"
+  },
+  "endpointIds": [
+   "00524895-88a5-5a0d-9c82-20c1c141fc9b",
+   "15ccf194-b30d-523a-8b21-1bcdb3feacc4"
+  ],
+  "evidence": [
+   {
+    "length": 51,
+    "noteId": "aed37c68-93c1-4c8c-9a85-9782dfb15628",
+    "offset": 73,
+    "sourceVersion": "9498dfc6659a4be1a72adb39b495810834a2884e6bfdb1d9c1daf8c0bdddafb9"
+   }
+  ],
+  "independence": "unknown",
+  "kind": "cross-domain-reference",
+  "reason": "源原文明确引用另一星系中的笔记；这是待复核的跨域线索，不等于已证实语义关系。",
+  "sourceVersions": {
+   "aed37c68-93c1-4c8c-9a85-9782dfb15628": "9498dfc6659a4be1a72adb39b495810834a2884e6bfdb1d9c1daf8c0bdddafb9",
+   "cbe3bb13-94fc-4494-990e-f3029b697509": "27d57944a4f57e3baac49cf1397216123036e1d1e335c0a6d4a73d4bb76acf8b"
+  },
+  "id": "eafadba8-5cff-5668-b38c-cf8196593c7d",
+  "revision": 3,
+  "status": "ignored",
+  "endpoints": [
+   {
+    "id": "00524895-88a5-5a0d-9c82-20c1c141fc9b",
+    "knowledgeId": "00524895-88a5-5a0d-9c82-20c1c141fc9b",
+    "noteId": "cbe3bb13-94fc-4494-990e-f3029b697509",
+    "title": "D2 独立合成知识 9999",
+    "planetIds": [
+     "621f2a43-480a-5e64-8944-b34e678e547b"
+    ]
+   },
+   {
+    "id": "15ccf194-b30d-523a-8b21-1bcdb3feacc4",
+    "knowledgeId": "15ccf194-b30d-523a-8b21-1bcdb3feacc4",
+    "noteId": "aed37c68-93c1-4c8c-9a85-9782dfb15628",
+    "title": "D2 独立合成知识 201",
+    "planetIds": [
+     "7388737e-b6e3-513f-992d-883439559183"
+    ]
+   }
+  ],
+  "fingerprint": "f6d9d3e91a3882095801c32ff0b57706717c6e7316c5f61f56bb67f82b3ebc3c",
+  "sourceRevision": "04f972b292526d030ebee1191e4e515558f59a9890408793a3358348eb75f284",
+  "canPreview": false,
+  "blocking": [
+   "仅供人工复核"
+  ],
+  "snoozeUntil": null,
+  "expiresAt": 1800851962,
+  "proposalId": null,
+  "changeId": null
+ },
+ "cancel": {
+  "id": "800f726f-104c-4d3c-92b7-55aaec354b17",
+  "revision": 3,
+  "generation": 2,
+  "status": "cancelled",
+  "worksetRevision": "bdcdf3e1508d479a1dff9b4e09894804a881946d96593df65d8e39c0fcf40777",
+  "cursor": 96,
+  "total": 10000,
+  "processed": 96,
+  "scanned": 96,
+  "failed": 0,
+  "skipped": 0,
+  "pending": 9904,
+  "unvisited": 9904,
+  "modelCalls": 0
+ },
+ "finalUsage": {
+  "modelCalls": 0,
+  "onlineCalls": 0,
+  "cost": 0
+ },
+ "sourceSnapshotsFormalDataUnchanged": true,
+ "sameProductionHashes": true
+}

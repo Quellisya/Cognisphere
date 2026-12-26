@@ -1,0 +1,1 @@
+C2 actual loopback API PASS: same-name originals and stable sharing; exact attachment bytes and source/AI versions; independent local/read/send policy; parent-child scopes, source-only one-shot grant, no bypass/revoke/stale/provider/budget; exact public anonymous export and zero source write

@@ -1,0 +1,98 @@
+{
+  "boundary": "real separate R07 loopback API; no user workspace/provider calls",
+  "sourceCommit": "2c8ccff25eade8549523591a7dfaea1c11b18724",
+  "tests": [
+    {
+      "check": "historic footprints persisted, three types and legacy, read-only",
+      "rows": {
+        "temperate-coast": {
+          "workspaceId": "4574e5f0-a4cf-4309-984f-26f86f573b97",
+          "planetId": "59a77ed1-bb8f-5747-be9b-f49ce17f68a9",
+          "revision": "357d2d77a89b72d54ce9a99c5abc03f397e5226c446ac7d91696845ba965cb1b",
+          "footprints": [
+            {
+              "x": 415,
+              "z": -280
+            }
+          ]
+        },
+        "rocky-highland": {
+          "workspaceId": "4574e5f0-a4cf-4309-984f-26f86f573b97",
+          "planetId": "daf68897-2758-51f4-a0c3-2139e5ddfb07",
+          "revision": "9120a975cffe8cfe722118bb113fd73a1441841fe9b19a09a635226f0242379b",
+          "footprints": [
+            {
+              "x": 445,
+              "z": -260
+            }
+          ]
+        },
+        "wetland-archipelago": {
+          "workspaceId": "4574e5f0-a4cf-4309-984f-26f86f573b97",
+          "planetId": "f5e0a3c5-1912-5461-a7a8-a6471e48c421",
+          "revision": "15f2fb3c2d7a40f6ff567662e810a1fa8d22ca5a1f7a0c573ae71e21d1dd9153",
+          "footprints": [
+            {
+              "x": 430,
+              "z": -130
+            }
+          ]
+        },
+        "legacy": {
+          "workspaceId": "4574e5f0-a4cf-4309-984f-26f86f573b97",
+          "planetId": "5f0774d6-afcd-4996-b51c-c49531ba0863",
+          "revision": "c79a0c6bc99b1eb4582fefb20ec6554a99b35760451c46d7dc9a9d5868c0b6da",
+          "footprints": []
+        }
+      }
+    },
+    {
+      "check": "three-family new river-region move preview/confirm 409, stale token/unknown planet denied, no writes"
+    },
+    {
+      "check": "ordinary create legal, new knowledge retains protected geometry",
+      "position": [
+        -60,
+        -64
+      ]
+    },
+    {
+      "check": "historical river island remains after explicit move to dry land",
+      "old": {
+        "workspaceId": "4574e5f0-a4cf-4309-984f-26f86f573b97",
+        "planetId": "daf68897-2758-51f4-a0c3-2139e5ddfb07",
+        "revision": "9120a975cffe8cfe722118bb113fd73a1441841fe9b19a09a635226f0242379b",
+        "footprints": [
+          {
+            "x": 445,
+            "z": -260
+          }
+        ]
+      },
+      "new": [
+        -60,
+        -64
+      ]
+    },
+    {
+      "check": "shared-owner migration only explicit new safe position, same formal identity/source",
+      "migration": {
+        "knowledgeId": "5a24076d-9f46-5c43-8ca1-7554c20ac120",
+        "plotId": "plot:5a24076d-9f46-5c43-8ca1-7554c20ac120",
+        "noteId": "3fc90ae6-99a1-5244-b3c8-bb97839ec0d1",
+        "fromPlanetId": "59a77ed1-bb8f-5747-be9b-f49ce17f68a9",
+        "toPlanetId": "daf68897-2758-51f4-a0c3-2139e5ddfb07",
+        "position": {
+          "x": -60,
+          "z": -64
+        },
+        "oldPosition": {
+          "x": 415,
+          "z": -280
+        }
+      },
+      "changeId": "944de518-02e9-4a19-ad41-46eb67570e8c"
+    }
+  ],
+  "status": "pass"
+}

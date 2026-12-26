@@ -18,6 +18,8 @@ import {GuideAccess,type GuideScope,type GuideMaterialGrant} from './V2RGuideAcc
 import {C6GuideVisual,type C6GuideForm} from './C6GuideVisual'
 import {useC6ChatJournal} from './C6ChatJournal'
 import type {C6Settings,C6Turn} from './C6MemoryClient'
+import {D2GuideSuggestionHint} from './D2GuideSuggestionHint'
+import type {D2MaintenanceTarget} from './D2MaintenanceClient'
 type RecommendedMode='planet'|'domain'|'relation'|'analysis'|'study'
 type ReplyOrigin={replyId:string;receipt:string}
 type GuideMessage={question:string;answer:string;rawReply?:string;origin?:ReplyOrigin;proposalId?:string;domainProposalId?:string;domainMode?:'planet'|'domain'}
@@ -35,7 +37,7 @@ export function Chat(props:Parameters<typeof Conversation>[0]) {
   return <Conversation key={JSON.stringify([props.path??null,props.workspaceIdentity??null])} {...props}/>
 }
 
-function Conversation({settingsRequest=0,token,path,commit,bodies=[],locate,onLocateKnowledge,scopedGuide=false,workspaceIdentity,onOpenSuggestions,onNotesChanged,onOpenProposal,onOpenDomain,onOpenAnalysis,persona,guideForm='icon',onGuideFormChange,guideContext='workbench',guideVisible=true,allowGuide3D=false,conversationRequest,journalRevision,onOpenJournal}: {settingsRequest?:number,locate:(body:Body)=>void,bodies?:Body[],token:string,path?:string,commit?:(added:Body[])=>Promise<void>,onLocateKnowledge?:(plot:import('./V2RSurfaceClient').KnowledgePlot)=>void,scopedGuide?:boolean,workspaceIdentity?:string,onOpenSuggestions?:()=>void,onNotesChanged?:()=>void,onOpenProposal?:(id:string)=>void,onOpenDomain?:(target:{proposalId?:string;initialMode?:'planet'|'domain';initialTitle?:string})=>void,onOpenAnalysis?:(target:{scopeId:string;skillId:string;skillVersion:number;initialPrompt:string;initialMode?:'chapters'|'analogy'|'planning'})=>void,persona?:C6Settings,guideForm?:C6GuideForm,onGuideFormChange?:(form:C6GuideForm)=>void,guideContext?:'workbench'|'star-map'|'reading',guideVisible?:boolean,allowGuide3D?:boolean,conversationRequest?:{id:string;serial:number},journalRevision?:number,onOpenJournal?:(tab:'tasks'|'memory'|'settings',scopeId?:string)=>void}) {
+function Conversation({settingsRequest=0,token,path,commit,bodies=[],locate,onLocateKnowledge,scopedGuide=false,workspaceIdentity,onOpenSuggestions,onNotesChanged,onOpenProposal,onOpenDomain,onOpenAnalysis,persona,guideForm='icon',onGuideFormChange,guideContext='workbench',guideVisible=true,allowGuide3D=false,conversationRequest,journalRevision,onOpenJournal}: {settingsRequest?:number,locate:(body:Body)=>void,bodies?:Body[],token:string,path?:string,commit?:(added:Body[])=>Promise<void>,onLocateKnowledge?:(plot:import('./V2RSurfaceClient').KnowledgePlot)=>void,scopedGuide?:boolean,workspaceIdentity?:string,onOpenSuggestions?:(target?:D2MaintenanceTarget)=>void,onNotesChanged?:()=>void,onOpenProposal?:(id:string)=>void,onOpenDomain?:(target:{proposalId?:string;initialMode?:'planet'|'domain';initialTitle?:string})=>void,onOpenAnalysis?:(target:{scopeId:string;skillId:string;skillVersion:number;initialPrompt:string;initialMode?:'chapters'|'analogy'|'planning'})=>void,persona?:C6Settings,guideForm?:C6GuideForm,onGuideFormChange?:(form:C6GuideForm)=>void,guideContext?:'workbench'|'star-map'|'reading',guideVisible?:boolean,allowGuide3D?:boolean,conversationRequest?:{id:string;serial:number},journalRevision?:number,onOpenJournal?:(tab:'tasks'|'memory'|'settings',scopeId?:string)=>void}) {
   const t=useText()
   const scoped=!!(scopedGuide&&path)
   const scope=path?'?path='+encodeURIComponent(path):''
@@ -240,7 +242,7 @@ function Conversation({settingsRequest=0,token,path,commit,bodies=[],locate,onLo
     if(proposalMode&&(!canPropose||!explicitSkill||personal.context.memories.length||materialGrant))return show('请在已授权的父任务中明确选择关系 Skill；不能把其他记忆或资料合并发送。')
     if(domainMode&&(!canProposeDomain||!explicitSkill||personal.context.memories.length||materialGrant||domainMode==='domain'&&!domainSkill))return show('请明确选择有对应能力且已授权的父任务 Skill；其他记忆和资料不能合并发送。')
     if (ordinary && intent!=='chat') clarify(undefined)
-    if (intent==='inspect') return answer(scoped?'可在认知核心的统一建议区查看、暂缓和忽略已有建议。离线不会自动调用模型。':'自动巡检尚未接入，请在更多工具中查看维护功能。')
+    if (intent==='inspect') return answer(scoped?'可在认知核心的统一建议区查看、暂缓和忽略已有建议。打开巡检与建议可明确开始检查；离线不会自动调用模型。':'自动巡检尚未接入，请在更多工具中查看维护功能。')
     if (intent==='review') return answer('对话复习尚未接入，请打开复习面板。')
     if (intent==='clarify') return answer('你想对哪个知识点做什么？')
     if (intent==='revise' && !plan && !tree) return answer('要修改哪份方案？请先生成预览。')
@@ -637,7 +639,9 @@ function Conversation({settingsRequest=0,token,path,commit,bodies=[],locate,onLo
       </button>
     </div>
     <div role="log" className="cg-chat-pane cg-chat-thread" tabIndex={0} aria-label={t('消息历史')} ref={log} onScroll={rememberLogPosition} hidden={toolsOpen}>
-      <fieldset className="cg-chat-content" disabled={busy}>{messages}{previews}</fieldset>
+      <fieldset className="cg-chat-content" disabled={busy}>
+        {path&&scoped&&onOpenSuggestions&&<D2GuideSuggestionHint path={path} token={token} enabled={guideVisible&&!toolsOpen&&!busy&&guideContext!=='reading'} revision={journalRevision} onOpen={onOpenSuggestions}/>}
+        {messages}{previews}</fieldset>
     </div>
     <section ref={toolsPane} className="cg-chat-pane cg-chat-tools" id={toolsId} aria-label={t('工具与设置')} hidden={!toolsOpen}>
       <fieldset className="cg-chat-content" disabled={busy}>
@@ -659,7 +663,7 @@ function Conversation({settingsRequest=0,token,path,commit,bodies=[],locate,onLo
           <button data-testid="v2r-c6-open-memory" type="button" onClick={()=>onOpenJournal('memory',accessScope?.id)}>记忆与历史</button>
           <button data-testid="v2r-c6-open-persona" type="button" onClick={()=>onOpenJournal('settings')}>向导设置</button>
         </nav>}
-        {onOpenSuggestions&&<button type="button" onClick={onOpenSuggestions}>查看建议</button>}
+        {onOpenSuggestions&&<button type="button" onClick={()=>onOpenSuggestions({tab:"suggestions"})}>查看建议</button>}
         {extraTools}
         {goals&&<details open={goal?true:undefined}><summary>长期目标</summary>{goals}</details>}
         <div className="cg-chat-service">

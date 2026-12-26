@@ -1,0 +1,132 @@
+{
+  "status": "failed",
+  "scope": "Actual D2 UI guide/core/star-map inspection candidate shared identity. No user data or paid service.",
+  "indexSHA256": "e3ac71627f5f495cd55caa496e358cf2fd56a0e3f224a80c6d6d80af551be2a4",
+  "cases": {
+    "coreGuide": {
+      "id": "30e2272d-feb3-50d7-a593-36f11bb92039",
+      "revision": 1,
+      "stableSame": true
+    },
+    "starMap": {
+      "id": "30e2272d-feb3-50d7-a593-36f11bb92039",
+      "revision": 1,
+      "sameCameraError": 0.0,
+      "guideIdentity": "guide.workspace",
+      "explicit3DForms": [
+        "solid",
+        "hologram"
+      ]
+    }
+  },
+  "candidate": {
+    "claim": "已有跨域原文引用",
+    "conditions": "原文中明示的同工作区稳定笔记链接：176f3a64-4c26-40db-b50d-2f8afc0bad26→30dd8608-79a5-4833-b055-f4c892acfc96",
+    "details": {
+      "direction": "authored-reference",
+      "sourceNoteId": "176f3a64-4c26-40db-b50d-2f8afc0bad26",
+      "targetNoteId": "30dd8608-79a5-4833-b055-f4c892acfc96"
+    },
+    "endpointIds": [
+      "72f125cd-970f-5474-85ba-8d3ac1f08d63",
+      "e58c5297-12be-5077-84a1-427bcafb163d"
+    ],
+    "evidence": [
+      {
+        "length": 50,
+        "noteId": "176f3a64-4c26-40db-b50d-2f8afc0bad26",
+        "offset": 74,
+        "sourceVersion": "234fcb000b897ff270c55a3491d9d328bf039f7ec3423b66941eef3044c7732a"
+      }
+    ],
+    "independence": "unknown",
+    "kind": "cross-domain-reference",
+    "reason": "源原文明确引用另一星系中的笔记；这是待复核的跨域线索，不等于已证实语义关系。",
+    "sourceVersions": {
+      "176f3a64-4c26-40db-b50d-2f8afc0bad26": "234fcb000b897ff270c55a3491d9d328bf039f7ec3423b66941eef3044c7732a",
+      "30dd8608-79a5-4833-b055-f4c892acfc96": "b233c67c29983f6eada2005f057cd87cd54e90297fb2803da051487fec08b747"
+    },
+    "id": "30e2272d-feb3-50d7-a593-36f11bb92039",
+    "revision": 1,
+    "status": "pending",
+    "endpoints": [
+      {
+        "id": "72f125cd-970f-5474-85ba-8d3ac1f08d63",
+        "knowledgeId": "72f125cd-970f-5474-85ba-8d3ac1f08d63",
+        "noteId": "30dd8608-79a5-4833-b055-f4c892acfc96",
+        "title": "D2 合成矩阵右",
+        "planetIds": [
+          "da219d74-144b-4212-9acc-02d2ca427caf"
+        ]
+      },
+      {
+        "id": "e58c5297-12be-5077-84a1-427bcafb163d",
+        "knowledgeId": "e58c5297-12be-5077-84a1-427bcafb163d",
+        "noteId": "176f3a64-4c26-40db-b50d-2f8afc0bad26",
+        "title": "D2 原始A",
+        "planetIds": [
+          "7f6dc3c6-1b90-4779-bc22-0953f39d1779"
+        ]
+      }
+    ],
+    "fingerprint": "58632b137f3f7312804e56d97fc2c2f71508fbecb9b2369a9177d524ec768483",
+    "sourceRevision": "4a275f39469bb0295cd96867a6a0265d59c34fd9231f298b2f90db21026cfbe8",
+    "canPreview": true,
+    "blocking": [],
+    "snoozeUntil": null,
+    "expiresAt": 1800852414,
+    "proposalId": null,
+    "changeId": null
+  },
+  "actualJob": {
+    "id": "73c77084-1194-432d-be48-e8e53ef435cb",
+    "mode": "full",
+    "status": "completed",
+    "revision": 3,
+    "generation": 1,
+    "worksetRevision": "6eb0a129bff6c22c30b5110448da19ed7754aae19fb3dc00f8e469a20f9b69e8",
+    "total": 15,
+    "cursor": 15,
+    "processed": 15,
+    "scanned": 15,
+    "skipped": 0,
+    "failed": 0,
+    "pending": 0,
+    "unvisited": 0,
+    "batchSize": 32,
+    "maxItems": 10000,
+    "runProcessed": 15,
+    "reason": null,
+    "createdAt": 1798260413.9989204,
+    "updatedAt": 1798260414.295519,
+    "modelCalls": 0
+  },
+  "failure": "{'tables': ['analogies', 'analogy_reviews'], 'files': [], 'database': []}",
+  "timeline": [
+    {
+      "step": "G2_begin_actual_desktop-scan-and-suggestion",
+      "elapsed_ms": 80785.0,
+      "segment": "desktop-scan-and-suggestion"
+    }
+  ],
+  "external_attempts": [],
+  "page_errors": [],
+  "loopback_responses": 186,
+  "recordings": [
+    {
+      "name": "desktop-scan-and-suggestion-01",
+      "frameCount": 55,
+      "durationMs": 11198.331,
+      "archive": "desktop-scan-and-suggestion-01-raw-screencast.zip",
+      "errors": []
+    }
+  ],
+  "segments": [
+    {
+      "name": "desktop-scan-and-suggestion",
+      "startMs": 80784.987
+    }
+  ],
+  "trustedUIEventCount": 32,
+  "allUIEventCount": 34
+}

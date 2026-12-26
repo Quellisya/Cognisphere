@@ -1,0 +1,140 @@
+{
+ "status": "failed",
+ "scope": "Isolated actual 10k D2 backend, actual service restarts; not creator personal learning or final UI/3D acceptance.",
+ "candidateIndex": "e3ac71627f5f495cd55caa496e358cf2fd56a0e3f224a80c6d6d80af551be2a4",
+ "pause": {
+  "id": "9144cfae-4b4c-4b3b-91a9-68a19b8c7ac6",
+  "revision": 3,
+  "generation": 1,
+  "status": "paused",
+  "worksetRevision": "f5c96c66d87418a94eab0dc2bbf941a6f37642db0e927871c6edfd66a5718d1b",
+  "cursor": 256,
+  "total": 10000,
+  "processed": 256,
+  "scanned": 256,
+  "failed": 0,
+  "skipped": 0,
+  "pending": 9744,
+  "unvisited": 9744,
+  "modelCalls": 0
+ },
+ "restart": {
+  "id": "9144cfae-4b4c-4b3b-91a9-68a19b8c7ac6",
+  "revision": 3,
+  "generation": 1,
+  "status": "paused",
+  "worksetRevision": "f5c96c66d87418a94eab0dc2bbf941a6f37642db0e927871c6edfd66a5718d1b",
+  "cursor": 256,
+  "total": 10000,
+  "processed": 256,
+  "scanned": 256,
+  "failed": 0,
+  "skipped": 0,
+  "pending": 9744,
+  "unvisited": 9744,
+  "modelCalls": 0
+ },
+ "actualWorksetCoverage": {
+  "distinctIds": 10000,
+  "stableCommitted": 256,
+  "actualFailed": [
+   {
+    "job_id": "9144cfae-4b4c-4b3b-91a9-68a19b8c7ac6",
+    "ordinal": 1773,
+    "item_id": "2cbdb217-0876-54b2-b59c-cd34370343e3",
+    "item_revision": "467b59344341f1ecf9d593ff117a2502fa20ec0e880a2e41747a74df4bf4b098",
+    "status": "failed",
+    "reason": "原文或索引项无效"
+   }
+  ]
+ },
+ "complete": {
+  "id": "9144cfae-4b4c-4b3b-91a9-68a19b8c7ac6",
+  "mode": "full",
+  "status": "completed",
+  "revision": 6,
+  "generation": 2,
+  "worksetRevision": "f5c96c66d87418a94eab0dc2bbf941a6f37642db0e927871c6edfd66a5718d1b",
+  "total": 10000,
+  "cursor": 10000,
+  "processed": 10000,
+  "scanned": 9999,
+  "skipped": 0,
+  "failed": 1,
+  "pending": 0,
+  "unvisited": 0,
+  "batchSize": 128,
+  "maxItems": 10000,
+  "runProcessed": 9744,
+  "reason": null,
+  "createdAt": 1798259545.0392857,
+  "updatedAt": 1798259601.626811,
+  "modelCalls": 0,
+  "failures": [
+   {
+    "id": "2cbdb217-0876-54b2-b59c-cd34370343e3",
+    "reason": "原文或索引项无效"
+   }
+  ]
+ },
+ "pair": {
+  "claim": "已有跨域原文引用",
+  "conditions": "原文中明示的同工作区稳定笔记链接：83f6f170-e11f-4781-b8ab-fe494325bf0c→f382f579-f0e7-4139-8165-ebb7245fe7c8",
+  "details": {
+   "direction": "authored-reference",
+   "sourceNoteId": "83f6f170-e11f-4781-b8ab-fe494325bf0c",
+   "targetNoteId": "f382f579-f0e7-4139-8165-ebb7245fe7c8"
+  },
+  "endpointIds": [
+   "8b6b9bf2-da6a-5666-ba34-ceb4c57b96ad",
+   "c7bd138c-eb1c-5685-9630-7875bf1fb778"
+  ],
+  "evidence": [
+   {
+    "length": 51,
+    "noteId": "83f6f170-e11f-4781-b8ab-fe494325bf0c",
+    "offset": 73,
+    "sourceVersion": "90195407406929a3bd89d61349d339ffa9fb2db9a56161dcde1fff3c1dfe8081"
+   }
+  ],
+  "independence": "unknown",
+  "kind": "cross-domain-reference",
+  "reason": "源原文明确引用另一星系中的笔记；这是待复核的跨域线索，不等于已证实语义关系。",
+  "sourceVersions": {
+   "83f6f170-e11f-4781-b8ab-fe494325bf0c": "90195407406929a3bd89d61349d339ffa9fb2db9a56161dcde1fff3c1dfe8081",
+   "f382f579-f0e7-4139-8165-ebb7245fe7c8": "f362966a46920cebe03316e652f7bbdad76df71baa62f276595d43107e055e5f"
+  },
+  "id": "796aafdc-3202-55ca-b990-4a7445801faf",
+  "revision": 1,
+  "status": "pending",
+  "endpoints": [
+   {
+    "id": "8b6b9bf2-da6a-5666-ba34-ceb4c57b96ad",
+    "knowledgeId": "8b6b9bf2-da6a-5666-ba34-ceb4c57b96ad",
+    "noteId": "f382f579-f0e7-4139-8165-ebb7245fe7c8",
+    "title": "D2 独立合成知识 9999",
+    "planetIds": [
+     "621f2a43-480a-5e64-8944-b34e678e547b"
+    ]
+   },
+   {
+    "id": "c7bd138c-eb1c-5685-9630-7875bf1fb778",
+    "knowledgeId": "c7bd138c-eb1c-5685-9630-7875bf1fb778",
+    "noteId": "83f6f170-e11f-4781-b8ab-fe494325bf0c",
+    "title": "D2 独立合成知识 201",
+    "planetIds": [
+     "7388737e-b6e3-513f-992d-883439559183"
+    ]
+   }
+  ],
+  "fingerprint": "9f72e035ffa552ae1d242a5657308f3258bf8536e81032333de11e294dd09a8e",
+  "sourceRevision": "4b3173a9b2631822997d07b5ec9eae4ab3e3261a9ad597f4297a1812d4dd3434",
+  "canPreview": true,
+  "blocking": [],
+  "snoozeUntil": null,
+  "expiresAt": 1800851593,
+  "proposalId": null,
+  "changeId": null
+ },
+ "failure": "{'tables': ['calendar'], 'files': [], 'database': []}"
+}

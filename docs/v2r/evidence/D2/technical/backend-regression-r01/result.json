@@ -1,0 +1,72 @@
+[
+  {
+    "seconds": 4.025,
+    "test": "b1_workspace_api",
+    "exit": 0
+  },
+  {
+    "seconds": 14.099,
+    "test": "b3_layout_api",
+    "exit": 0
+  },
+  {
+    "seconds": 5.017,
+    "test": "b4_navigation_api",
+    "exit": 0
+  },
+  {
+    "seconds": 7.555,
+    "test": "c1_model_api",
+    "exit": 0
+  },
+  {
+    "seconds": 6.57,
+    "test": "c2_library_api",
+    "exit": 0
+  },
+  {
+    "seconds": 6.76,
+    "test": "c3_approval_api",
+    "exit": 0
+  },
+  {
+    "seconds": 5.476,
+    "test": "c4_domain_api",
+    "exit": 0
+  },
+  {
+    "seconds": 6.937,
+    "test": "c5_core_api",
+    "exit": 0
+  },
+  {
+    "seconds": 7.948,
+    "test": "c6_core_api",
+    "exit": 0
+  },
+  {
+    "seconds": 8.117,
+    "test": "c6_draft_privacy_api",
+    "exit": 0
+  },
+  {
+    "seconds": 6.936,
+    "test": "d1_domain_api",
+    "exit": 0
+  },
+  {
+    "seconds": 3.748,
+    "test": "d2_suggestions_api",
+    "exit": 0
+  },
+  {
+    "seconds": 22.535,
+    "test": "g2_local_api",
+    "exit": 0
+  },
+  {
+    "seconds": 9.098,
+    "test": "d1_hydrology_api",
+    "exit": 0
+  }
+]

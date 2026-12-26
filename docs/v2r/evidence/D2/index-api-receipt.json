@@ -1,0 +1,73 @@
+{
+  "status": "pass",
+  "boundary": "actual isolated production API and local index, no external model/GPU",
+  "checks": [
+    {
+      "test": "actual canonical and missing source; no duplicate notes/projections; exact cross-domain pointer",
+      "report": {
+        "revision": "d88abcb21359e714eee418d7b4acc862331fa9a3fcd169f13257bcb9a75aca81",
+        "total": 6,
+        "counts": {
+          "knowledge": 3,
+          "note": 3
+        },
+        "changed": 6,
+        "dirtyCount": 6,
+        "parsedFiles": 5,
+        "statFiles": 5,
+        "auditedFiles": 0,
+        "affectedIds": [
+          "26a400bf-1c0f-5c10-a922-ed2abfe8164a",
+          "72db2ee4-9bb3-5cad-8fca-d38c77ec0d9c",
+          "79100240-fc4b-49ab-96fc-aab47eef5e80",
+          "90374239-ba53-4f1e-813c-ad4b43326d4e",
+          "b326caa7-8787-548b-8b80-4a2889af0861",
+          "e44fd073-ee72-41c0-b9a4-d66c18bec9d7"
+        ],
+        "indexEpoch": 1,
+        "metadataRebuilt": true
+      },
+      "endpoints": [
+        "72db2ee4-9bb3-5cad-8fca-d38c77ec0d9c",
+        "b326caa7-8787-548b-8b80-4a2889af0861"
+      ],
+      "pointer": {
+        "noteId": "4acf8f55-68c6-4f64-a78a-4a4654dca947",
+        "sourceVersion": "9b01a84a9993860864da320fe5d9bc5f05f86387af056e7f4bc635e911344cec",
+        "offset": 13,
+        "length": 47
+      }
+    },
+    {
+      "test": "product edit parses one file; exact reverse dependency chain; stale ack rejected",
+      "report": {
+        "revision": "80830bed0bedc17e080a8326d9eb0badc7110d08927f3abcb791476916b1a005",
+        "total": 6,
+        "counts": {
+          "knowledge": 3,
+          "note": 3
+        },
+        "changed": 1,
+        "dirtyCount": 4,
+        "parsedFiles": 1,
+        "statFiles": 5,
+        "auditedFiles": 4,
+        "affectedIds": [
+          "72db2ee4-9bb3-5cad-8fca-d38c77ec0d9c",
+          "90374239-ba53-4f1e-813c-ad4b43326d4e",
+          "b326caa7-8787-548b-8b80-4a2889af0861",
+          "e44fd073-ee72-41c0-b9a4-d66c18bec9d7"
+        ],
+        "indexEpoch": 2,
+        "metadataRebuilt": false
+      }
+    },
+    {
+      "test": "live revoked source denial, local metadata purged; regrant old authority not revived"
+    },
+    {
+      "test": "derived index survives connection restart",
+      "revision": "3b1a1ff21c37df1e73cd47330bc8ffe16cfb3f7f442a910ec02d866de51151ad"
+    }
+  ]
+}

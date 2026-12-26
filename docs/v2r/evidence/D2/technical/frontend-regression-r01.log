@@ -1,0 +1,18 @@
+
+> test
+> vitest run --environment jsdom --maxWorkers=1
+
+
+ RUN  v4.1.12 C:/Users/JACK/AppData/Local/Temp/cog-v2r-b1/frontend
+
+
+ Test Files  72 passed (72)
+      Tests  244 passed (244)
+   Start at  12:24:41
+   Duration  195.12s (transform 2.41s, setup 0ms, import 19.58s, tests 68.05s, environment 92.85s)
+
+npm notice
+npm notice New major version of npm available! 11.17.0 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice

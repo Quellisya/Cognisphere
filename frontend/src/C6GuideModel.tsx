@@ -1,5 +1,5 @@
 /**
- * The actual original A7 guide only loads when C6GuideVisual renders this
+ * The D2 original guide only loads when C6GuideVisual renders this
  * lazy component after explicit 3D activation. No profile or domain data.
  */
 import {useEffect,useRef,useState} from 'react'
@@ -8,8 +8,8 @@ import {GLTFLoader} from 'three/examples/jsm/loaders/GLTFLoader.js'
 import {OrbitControls} from 'three/examples/jsm/controls/OrbitControls.js'
 import {C6GuideBadge} from './C6GuideVisual'
 
-const solidURL=new URL('../../docs/v2r/evidence/A7/guide/guide-solid.glb',import.meta.url).href
-const hologramURL=new URL('../../docs/v2r/evidence/A7/guide/guide-hologram.glb',import.meta.url).href
+const solidURL='/d2-guide/guide-solid.glb'
+const hologramURL='/d2-guide/guide-hologram.glb'
 type Status='loading'|'loaded'|'unavailable'|'error'
 function dispose(root:T.Object3D){
  const geo=new Set<T.BufferGeometry>(),materials=new Set<T.Material>(),textures=new Set<T.Texture>()
@@ -75,7 +75,15 @@ export default function C6GuideModel({form,name}:{form:'solid'|'hologram';name:s
   resize()
   new GLTFLoader().loadAsync(form==='solid'?solidURL:hologramURL).then(gltf=>{
    if(dead){dispose(gltf.scene);return}
-   model=gltf.scene;model.name='original-a7-guide-'+form
+   let correctIdentity=false
+   gltf.scene.traverse(node=>{if(node.userData.guideIdentity==='guide.workspace')correctIdentity=true})
+   if(!correctIdentity){dispose(gltf.scene);throw Error('Guide asset identity mismatch')}
+   model=gltf.scene;model.name='original-d2-guide-'+form
+   const center=new T.Box3().setFromObject(model).getCenter(new T.Vector3())
+   if([center.x,center.y,center.z].every(Number.isFinite)){
+     const offset=start.clone().sub(target);target.copy(center);start.copy(center).add(offset)
+     cam.position.copy(start);controls.target.copy(target);controls.update()
+   }
    model.traverse(o=>{if(o instanceof T.Mesh)o.onAfterRender=()=>{
      if(!dead&&!painted){painted=true;setDrawn(true)}
    }})
@@ -96,14 +104,14 @@ export default function C6GuideModel({form,name}:{form:'solid'|'hologram';name:s
  },[form])
  const fallback=status==='unavailable'||status==='error'
  return <div className="c6-guide-model" data-c6-guide-model-form={form} data-c6-guide-model-state={status}
-  data-c6-guide-model-drawn={String(drawn)} data-c6-guide-asset={form==='solid'?'a7-guide-solid':'a7-guide-hologram'}>
+  data-c6-guide-model-drawn={String(drawn)} data-c6-guide-asset={form==='solid'?'d2-guide-solid':'d2-guide-hologram'} data-c6-guide-asset-url={form==='solid'?solidURL:hologramURL}>
   <div ref={viewport} className="c6-guide-model-viewport" style={fallback?{visibility:'hidden',height:0,minHeight:0,aspectRatio:'auto'}:undefined}>
-   <canvas ref={canvas} aria-label={name+' · 原 A7 三维向导'} tabIndex={fallback?-1:0} onKeyDown={e=>{
+   <canvas ref={canvas} aria-label={name+' · 青穹三维向导'} tabIndex={fallback?-1:0} onKeyDown={e=>{
      if(e.key==='ArrowLeft'||e.key==='ArrowRight'||e.key==='Home'){e.preventDefault();movement.current(e.key==='ArrowLeft'?'left':e.key==='ArrowRight'?'right':'reset')}
    }}/>
   </div>
   {fallback?<div className="c6-guide-model-fallback" role="status"><C6GuideBadge form={form} name={name}/><span>当前设备无法显示原模型，已使用同一向导的轻量外观。</span></div>:
-   <div className="c6-guide-model-status" role="status">{status==='loading'?'正在载入原 A7 向导模型…':drawn?'原 A7 模型 · 可旋转观察':'原模型正在绘制…'}</div>}
+   <div className="c6-guide-model-status" role="status">{status==='loading'?'正在载入青穹向导模型…':drawn?'原创青穹模型 · 可旋转观察':'原模型正在绘制…'}</div>}
   {!fallback&&status==='loaded'&&<div className="c6-guide-model-controls" aria-label="只旋转向导模型">
    <button type="button" onClick={()=>movement.current('left')}>向左旋转</button><button type="button" onClick={()=>movement.current('right')}>向右旋转</button><button type="button" onClick={()=>movement.current('reset')}>恢复外观视角</button>
   </div>}

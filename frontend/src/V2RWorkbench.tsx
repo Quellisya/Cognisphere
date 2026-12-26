@@ -1,3 +1,4 @@
+import type {D2MaintenanceTarget} from './D2MaintenanceClient'
 import { lazy, Suspense, useDeferredValue, useEffect, useId, useMemo, useRef, useState, type ReactNode } from 'react'
 import type { Body } from './BodyEditor'
 import { useText } from './Display'
@@ -37,7 +38,7 @@ export type V2RWorkbenchProps = {
   onOpenManagement?: () => void
   notesRevision?: number
   dashboardRevision?: number
-  onOpenSuggestions?:()=>void
+  onOpenSuggestions?:(target?:D2MaintenanceTarget)=>void
   onOpenApproval?:(bodyId?:string)=>void
   onOpenDomain?:(bodyId?:string)=>void
   onOpenAnalysis?:(bodyId?:string)=>void
@@ -153,7 +154,7 @@ const english: Record<string, string> = {
   '尚未记录':'Not recorded','建成、升级':'Completed, upgraded','近期增长、成长事件与装饰统计尚未记录。建设中不代表已经建成。':'Recent growth, growth events and decorations are not recorded yet. Under construction does not mean complete.',
   '查看知识地块':'Browse knowledge plots','今日继续':'Continue today','待复习':'Due reviews','正在读取复习队列…':'Loading review queue…','复习队列读取失败':'Review queue unavailable',
   '下一步任务':'Next tasks','安排读取失败':'Plan unavailable','今日已完成':'Completed today','分钟待办（含逾期）':'pending minutes (including overdue)','分钟':'min','逾期':'Overdue','没有到期的计划任务':'No due tasks',
-  '刷新概览':'Refresh overview','知识索引':'Knowledge index','打开计划与回响':'Open planner and recall','计划与回响':'Plan and recall','查看建议':'View suggestions','核心管理':'Core management',
+  '刷新概览':'Refresh overview','巡检与建议':'Inspection and suggestions','知识索引':'Knowledge index','打开计划与回响':'Open planner and recall','计划与回响':'Plan and recall','查看建议':'View suggestions','核心管理':'Core management',
   '提问与整理':'Ask and organize','从向导讨论知识，或记录一个待整理的想法。':'Discuss knowledge with the guide or capture an idea to organize later.',
   '快速浏览':'Quick browse','所有统计依据实际数据，不代表掌握比例。':'Counts reflect actual data, not mastery percentages.',
 
@@ -689,6 +690,7 @@ function Workbench(props: V2RWorkbenchProps) {
               <div className="v2rw-map-actions">
                 <button type="button" className="v2rw-map-explore" onClick={()=>scope?onOpenUniverse(scope.id):onOpenUniverse()}>{t(scope?'查看三维场景':'查看三维宇宙')} <span aria-hidden="true">↗</span></button>
                 <button type="button" className="v2rw-text-button" onClick={onExploreDemo}>{t('体验演示宇宙')}</button>
+                {onOpenSuggestions&&<button type="button" className="v2rw-text-button" data-testid="v2r-d2-open-home" onClick={()=>onOpenSuggestions({tab:'scan'})}>{t('巡检与建议')}</button>}
                 <button type="button" className="v2rw-text-button" onClick={overview.refresh}>{t('刷新概览')}</button>
               </div>
             </section>
@@ -711,7 +713,7 @@ function Workbench(props: V2RWorkbenchProps) {
           <GrowthSummary navigation={activeNavigation} t={t} {...growthActions}/>
           <CoreLedger navigation={activeNavigation} t={t} onHistory={origin=>showPanel({kind:'contributions'},origin)}/>
           <section className="v2rw-card"><h2>{t('核心管理')}</h2><p>{t('从向导讨论知识，或记录一个待整理的想法。')}</p>
-            {onOpenSuggestions&&<div data-core-inspection><h3>{t('巡检建议')}</h3><p>{t('检查待整理内容和关系，建议不会计入成长。')}</p><button type="button" onClick={onOpenSuggestions}>{t('查看建议')}</button></div>}
+            {onOpenSuggestions&&<div data-core-inspection><h3>{t('巡检建议')}</h3><p>{t('检查待整理内容和关系，建议不会计入成长。')}</p><button type="button" data-testid="v2r-d2-open-core" onClick={()=>onOpenSuggestions({tab:'suggestions'})}>{t('查看建议')}</button></div>}
             {onOpenGuide&&<button type="button" onClick={onOpenGuide}>{t('提问与整理')}</button>}
             {onOpenTasks&&<button type="button" data-testid="v2r-c6-open-tasks-core" onClick={onOpenTasks}>统一任务记录</button>}
             {onPlanetLifecycleApplied&&<Suspense fallback={<p role="status">{t('正在读取…')}</p>}>

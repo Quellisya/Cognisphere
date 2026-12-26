@@ -991,10 +991,27 @@ def journal_read_auth(x_session: str | None=Header(None), origin: str | None=Hea
         raise HTTPException(403,"当前会话无权读取私人历史")
 app.include_router(journal.routes(authorize,journal_read_auth))
 
+# D2 local-only maintenance uses the current marker's replacement identity as
+# an activation fence (A -> B -> A cannot publish results from the first A).
+def d2_activation():
+    st=current.stat()
+    return (st.st_dev,st.st_ino,st.st_mtime_ns,st.st_ctime_ns,st.st_size)
+
+import d2_maintenance
+import d2_suggestions
+inspection=d2_maintenance.Service(home,active_workspace,database,d2_activation)
+suggestions=d2_suggestions.Service(home,active_workspace,database,changes)
+changes.suggestion_context=suggestions.approval_context
+changes.suggestion_guard=suggestions.guard
+changes.suggestion_committed=suggestions.committed
+app.include_router(inspection.routes(authorize))
+app.include_router(suggestions.routes(authorize))
+
 # A configured local retention rule is honored automatically on active
 # workspace startup, on every journal/guide access, and during open sessions.
 import asyncio
 _journal_periodic=None
+_inspection_periodic=None
 def sweep_journal():
     if not current.exists():return
     with notes.lock,library_api.LOCK,guide_api.LOCK,guide_scopes.LOCK,c3_changes.LOCK,c5_analysis.LOCK,c6_journal.LOCK:
@@ -1016,6 +1033,22 @@ async def start_journal_sweep():
 @app.on_event("shutdown")
 async def stop_journal_sweep():
     if _journal_periodic:_journal_periodic.cancel()
+
+@app.on_event("startup")
+async def start_inspection_schedule():
+    global _inspection_periodic
+    async def loop():
+        while True:
+            # Scope and local-opt-in are checked by tick; no implicit scan
+            # when the user has not set an automatic local rule.
+            await asyncio.sleep(15)
+            await asyncio.to_thread(inspection.tick)
+    _inspection_periodic=asyncio.create_task(loop())
+
+@app.on_event("shutdown")
+async def stop_inspection_schedule():
+    if _inspection_periodic:_inspection_periodic.cancel()
+    await asyncio.to_thread(inspection.shutdown)
 
 app.include_router(guide_api.router(home,active_workspace,database,authorize,usage,materials,changes,domains,journal))
 app.include_router(library_api.router(home,active_workspace,database,authorize))

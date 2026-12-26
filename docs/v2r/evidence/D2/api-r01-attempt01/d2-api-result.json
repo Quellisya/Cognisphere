@@ -1,0 +1,6 @@
+{
+ "status": "failed",
+ "scope": "Isolated actual 10k D2 backend, actual service restarts; not creator personal learning or final UI/3D acceptance.",
+ "candidateIndex": "e3ac71627f5f495cd55caa496e358cf2fd56a0e3f224a80c6d6d80af551be2a4",
+ "failure": "No module named 'notes'"
+}

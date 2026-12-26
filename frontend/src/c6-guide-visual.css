@@ -27,3 +27,5 @@
 @media(max-width:480px){.c6-guide-visual:not(.c6-guide-compact){grid-template-columns:minmax(0,6rem) minmax(0,1fr);padding:.5rem;gap:.4rem .5rem}.c6-guide-visual[data-c6-guide-3d=requested]{grid-template-columns:minmax(0,1fr)}.c6-guide-visual .c6-guide-form-switch button{min-height:44px;font-size:.8rem}.c6-guide-model-viewport{max-height:160px}}
 .c6-guide-compact[data-c6-guide-3d=requested]{display:grid;grid-template-columns:minmax(0,1fr);width:100%}
 .c6-guide-compact[data-c6-guide-3d=requested] .c6-guide-art{width:100%;min-width:0;padding:0}
+
+.c6-guide-icon-hologram{filter:drop-shadow(0 0 2px #8af1e9b0);opacity:.9}

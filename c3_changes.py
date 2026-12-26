@@ -444,6 +444,8 @@ class Service:
         plans=self.local_plans(root)
         old=self.plan(root,data.proposalId) if data.proposalId else None
         if old:self.expect_version(old,data.expectedVersion)
+        if old and old.get("d2Suggestion"):
+            fail(409,"suggestion-repreview","请从当前建议重新复核来源并生成新预览")
         if old and old.get("undoOf") and data.operations is not None:
             fail(422,"undo-readonly","撤销内容只能由实际提交生成")
         if not old and (not data.operations or not data.title or data.expectedVersion is not None):
@@ -805,6 +807,9 @@ class Service:
         p=self.plan(root,uid)
         self.expect_version(p,data.version)
         if p["status"]!="preview":fail(409,"paused","请先恢复并重新预览，暂停状态不能确认")
+        if p.get("d2Suggestion"):
+            if not getattr(self,"suggestion_guard",None):fail(409,"suggestion-guard","建议审批授权不可用")
+            self.suggestion_guard(root,p)
         if time()>=p["expiresAt"]:fail(409,"expired","审批已过期，请重新预览")
         preview,before,after=self.build(root,db,p)
         old_revision=p["preview"]["baseRevision"]
@@ -898,11 +903,18 @@ class Service:
         def confirm(uid:str,data:Confirm):
             with notes.lock,library_api.LOCK,guide_api.LOCK,guide_scopes.LOCK,LOCK:
                 root=self.active(data.path)
-                with self.database(root).begin() as db:
-                    result=self.confirm(root,db,uid,data)
-                    self.active(data.path)
-                p=self.local_plans(root).get(uid)
-                if p:p["status"]="committed"
+                from contextlib import nullcontext
+                plan=self.local_plans(root).get(uid)
+                context=getattr(self,"suggestion_context",None)
+                with context(root,plan) if context else nullcontext():
+                    with self.database(root).begin() as db:
+                        result=self.confirm(root,db,uid,data)
+                        self.active(data.path)
+                    p=self.local_plans(root).get(uid)
+                    if p:
+                        p["status"]="committed"
+                        hook=getattr(self,"suggestion_committed",None)
+                        if hook:hook(root,p,result)
                 return result
 
         def stop(uid,data,status):
@@ -936,6 +948,7 @@ class Service:
                 for p in reversed(list(plans.values())):
                     if p["proposalId"] in done or p["status"]=="committed" or (getattr(self,"journal_cleaned",None) and self.journal_cleaned(root,p["proposalId"])):continue
                     summary={k:p[k] for k in ("proposalId","version","title","scopeId","origin","status","expiresAt","selected")}
+                    if p.get("d2Suggestion"):summary["d2SuggestionId"]=p["d2Suggestion"]["suggestionId"]
                     if p["status"]=="preview" and time()>=p["expiresAt"]:summary["status"]="expired"
                     visible=p.get("preview") or {}
                     if visible.get("baseRevision")!=live_revision or summary["status"]!="preview":

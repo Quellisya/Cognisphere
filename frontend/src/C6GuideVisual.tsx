@@ -1,26 +1,29 @@
-import {lazy,Suspense,useId} from 'react'
+import {lazy,Suspense,useId,useState} from 'react'
 import './c6-guide-visual.css'
 
 export type C6GuideForm='icon'|'hologram'|'solid'
 export const C6_GUIDE_ID='guide.workspace' // exact A7 visual identity; never a permission/profile key
 const Model=lazy(()=>import('./C6GuideModel'))
+export const D2_GUIDE_ICON_URL='/d2-guide/guide-icon.svg'
 const FORM_LABEL:Record<C6GuideForm,string>={icon:'简化图标',hologram:'全息投影',solid:'实体向导'}
 
 type BadgeProps={form?:C6GuideForm;name?:string;decorative?:boolean;className?:string}
-/** Lightweight original SVG adaptation of the A7 design language. A compact
+/** Production D2 SVG keeps the A7 visual identity; the original inline glyph is
+ * the lightweight fallback. A compact
  * icon remains a single warm pupil, dark bezel, two asymmetric folded wings,
  * and one short tail. The light overlay uses the same eye and physical
  * silhouette of the A7 full-frame hologram. No raster image or 3D dependency. */
 export function C6GuideBadge({form='icon',name='认知向导',decorative=false,className=''}:BadgeProps){
  const id=useId().replace(/[^a-zA-Z0-9_-]/g,'')
  const holo=form==='hologram'
- return <svg viewBox="0 0 120 76" className={`c6-guide-glyph ${className}`} data-c6-guide-badge={holo?'hologram':'icon'} role={decorative?undefined:'img'} aria-hidden={decorative||undefined}
+ const [artStatus,setArtStatus]=useState<'loading'|'loaded'|'error'>('loading')
+ return <svg viewBox="0 0 120 76" className={`c6-guide-glyph ${className}`} data-c6-guide-badge={holo?'hologram':'icon'} data-c6-guide-icon-state={artStatus} role={decorative?undefined:'img'} aria-hidden={decorative||undefined}
    aria-label={decorative?undefined:name+' · '+(holo?FORM_LABEL.hologram:FORM_LABEL.icon)} xmlns="http://www.w3.org/2000/svg">
    <defs>
     <linearGradient id={id+'rim'} x1=".1" y1="0" x2=".9" y2="1"><stop stopColor="#758e98"/><stop offset=".33" stopColor="#213b4b"/><stop offset="1" stopColor="#0b1d2d"/></linearGradient>
     <linearGradient id={id+'wing'} x1="0" y1=".1" x2="1" y2=".9"><stop stopColor="#e2f6ee"/><stop offset=".62" stopColor="#9bd9d7"/><stop offset="1" stopColor="#428f9e"/></linearGradient>
    </defs>
-   {holo?<>
+   {artStatus!=='loaded'&&(holo?<>
     <g fill="none" stroke="#7ed7df" strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round">
      <path d="M46 33 9 18 4 20 36 38 46 40M74 35l30-5 12 4-22 14-19-1"/>
      <path d="M14 23l6 9m6-8 5 12m8-7 4 10M88 33l-2 12m12-13-5 13m10-10-5 8" opacity=".7"/>
@@ -44,14 +47,18 @@ export function C6GuideBadge({form='icon',name='认知向导',decorative=false,c
     <ellipse cx="60" cy="42" rx="13" ry="13.5" fill="#d5f5ef" stroke="#659ba3" strokeWidth="1.1"/>
     <ellipse cx="60" cy="43" rx="5.3" ry="6.3" fill="#ffcf86" stroke="#edb869" strokeWidth=".8"/>
     <ellipse cx="58.2" cy="39.7" rx="1.4" ry="1.7" fill="#fff1c5"/>
-   </>}
+   </>)}
+   {artStatus!=='error'&&<image href={D2_GUIDE_ICON_URL} x="0" y="0" width="120" height="76" preserveAspectRatio="xMidYMid meet"
+     aria-hidden="true" opacity={artStatus==='loaded'?(holo ? .84 : 1):0} pointerEvents="none"
+     className={holo?'c6-guide-icon-hologram':undefined}
+     onLoad={()=>setArtStatus('loaded')} onError={()=>setArtStatus('error')}/>}
  </svg>
 }
 export type C6GuideVisualProps={
  form?:C6GuideForm;name?:string;compact?:boolean;allow3D?:boolean;onFormChange?:(form:C6GuideForm)=>void
 }
 /** Pure controlled appearance; it never reads or writes draft, memories,
- * identity, permissions, model settings or profile. A3/A7 assets are loaded
+ * identity, permissions, model settings or profile. The D2 3D assets are loaded
  * only behind an explicit host authorization for 3D and a selected form. */
 export function C6GuideVisual({form='icon',name='认知向导',compact=false,allow3D=false,onFormChange}:C6GuideVisualProps){
  const displayed=form==='solid'&&!allow3D?'icon':form
@@ -60,7 +67,7 @@ export function C6GuideVisual({form='icon',name='认知向导',compact=false,all
  return <section className={`c6-guide-visual${compact?' c6-guide-compact':''}${displayed==='hologram'?' c6-guide-holo':''}`} aria-label={name+' · 向导外观'}
   data-c6-guide-identity={C6_GUIDE_ID} data-c6-guide-form={displayed} data-c6-guide-requested-form={form} data-c6-guide-3d={actual3D?'requested':'off'}>
   <div className="c6-guide-art">
-   {actual3D?<Suspense fallback={<div className="c6-guide-model-fallback" role="status"><C6GuideBadge form={displayed} decorative/>正在载入原向导模型…</div>}><Model form={displayed as 'solid'|'hologram'} name={name}/></Suspense>:<C6GuideBadge form={displayed} name={name}/>}
+   {actual3D?<Suspense fallback={<div className="c6-guide-model-fallback" role="status"><C6GuideBadge form={displayed} decorative/>正在载入青穹向导模型…</div>}><Model form={displayed as 'solid'|'hologram'} name={name}/></Suspense>:<C6GuideBadge form={displayed} name={name}/>}
   </div>
   {!compact&&<div className="c6-guide-meta"><strong>{name}</strong><small>{label} · 同一向导</small>
    {form==='solid'&&!allow3D&&<span>实体外观仅在主动开启三维时显示；当前使用轻量图标。</span>}

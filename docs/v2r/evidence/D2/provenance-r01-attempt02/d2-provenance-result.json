@@ -1,0 +1,854 @@
+{
+ "status": "passed",
+ "scope": "Actual local D2 source/C3 preview coupling, separate synthetic provenance fixture; no creator signoff.",
+ "indexSHA256": "e3ac71627f5f495cd55caa496e358cf2fd56a0e3f224a80c6d6d80af551be2a4",
+ "oldApproval": {
+  "proposalId": "e1a32d11-45a0-4644-bf8b-002f53acfe1f",
+  "version": 1,
+  "suggestionId": "03e0d346-e5f8-592e-ac44-bb93e143ad69"
+ },
+ "beforeProof": {
+  "id": "f79217db-726a-52bb-8a84-7fba42f9fc15",
+  "node": "79681476-31f9-451d-9f2d-e4c34d324a15",
+  "target": "1255114f-b7b3-48c6-a95b-e05498379b75",
+  "kind": "应用",
+  "nodeTitle": "D2 合成缓存左",
+  "targetTitle": "D2 合成矩阵右",
+  "status": "confirmed",
+  "conflict": false,
+  "independentCount": 3,
+  "evidence": [
+   {
+    "id": "1935108c-0409-5494-b9a5-89c2c35d2124",
+    "noteId": "558e71c2-9f12-4389-96a1-2d01222a8446",
+    "sourceVersion": "8be8e8d881feefaeff7a790a51a9c7f529ba4ae3ae2cff4f14c648b144fc3751",
+    "currentVersion": "8be8e8d881feefaeff7a790a51a9c7f529ba4ae3ae2cff4f14c648b144fc3751",
+    "offset": 13,
+    "sourceOffset": 13,
+    "length": 71,
+    "claim": "合成声明：在明示条件下，局部性改善来自数据复用",
+    "conditions": "条件 X：同样的合成访问序列",
+    "method": "derivative",
+    "originIds": [
+     "d2374792-7c59-5103-b123-c0ab1173069b"
+    ],
+    "stance": "support",
+    "valid": true,
+    "independent": false,
+    "excerpt": "明确转述 A 观点，非独立的合成复述 X 1 [来源](note:47999ea2-8187-408b-aa06-2431b1ce5240)。",
+    "withdrawn": false,
+    "conflict": false,
+    "noteTitle": "D2 从A转引 1",
+    "source": "D2 从A转引 1.md"
+   },
+   {
+    "id": "26d70dd4-e25c-5574-9f59-a8c6b0a8b3d2",
+    "noteId": "0782ada6-0e85-4ef1-9f2d-1d66ac1b3e97",
+    "sourceVersion": "b602c466fe454633bbf9dd1fabb82b9055f8072a78958048680903d20d619674",
+    "currentVersion": "b602c466fe454633bbf9dd1fabb82b9055f8072a78958048680903d20d619674",
+    "offset": 13,
+    "sourceOffset": 13,
+    "length": 71,
+    "claim": "合成声明：在明示条件下，局部性改善来自数据复用",
+    "conditions": "条件 X：同样的合成访问序列",
+    "method": "derivative",
+    "originIds": [
+     "d2374792-7c59-5103-b123-c0ab1173069b"
+    ],
+    "stance": "support",
+    "valid": true,
+    "independent": false,
+    "excerpt": "明确转述 A 观点，非独立的合成复述 X 8 [来源](note:47999ea2-8187-408b-aa06-2431b1ce5240)。",
+    "withdrawn": false,
+    "conflict": false,
+    "noteTitle": "D2 从A转引 8",
+    "source": "D2 从A转引 8.md"
+   },
+   {
+    "id": "579db6c1-055b-5742-ac43-0de73ac1881c",
+    "noteId": "8286c89e-1e1d-4366-844d-e27085ad5770",
+    "sourceVersion": "bf136fe9f94f78c16d014a495d79bbf31be422cca4dfba0126021fbfac3bec5e",
+    "currentVersion": "bf136fe9f94f78c16d014a495d79bbf31be422cca4dfba0126021fbfac3bec5e",
+    "offset": 13,
+    "sourceOffset": 13,
+    "length": 71,
+    "claim": "合成声明：在明示条件下，局部性改善来自数据复用",
+    "conditions": "条件 X：同样的合成访问序列",
+    "method": "derivative",
+    "originIds": [
+     "d2374792-7c59-5103-b123-c0ab1173069b"
+    ],
+    "stance": "support",
+    "valid": true,
+    "independent": false,
+    "excerpt": "明确转述 A 观点，非独立的合成复述 X 2 [来源](note:47999ea2-8187-408b-aa06-2431b1ce5240)。",
+    "withdrawn": false,
+    "conflict": false,
+    "noteTitle": "D2 从A转引 2",
+    "source": "D2 从A转引 2.md"
+   },
+   {
+    "id": "5a43beb3-04dc-5186-8361-2c97af7a413b",
+    "noteId": "f7347cf8-2bdd-439d-b5e2-b0cf57523737",
+    "sourceVersion": "4c23e3db3b30e0cc59b647380aa4749ffcb9b34342697e7b3f823d49782b0b64",
+    "currentVersion": "4c23e3db3b30e0cc59b647380aa4749ffcb9b34342697e7b3f823d49782b0b64",
+    "offset": 13,
+    "sourceOffset": 13,
+    "length": 71,
+    "claim": "合成声明：在明示条件下，局部性改善来自数据复用",
+    "conditions": "条件 X：同样的合成访问序列",
+    "method": "derivative",
+    "originIds": [
+     "d2374792-7c59-5103-b123-c0ab1173069b"
+    ],
+    "stance": "support",
+    "valid": true,
+    "independent": false,
+    "excerpt": "明确转述 A 观点，非独立的合成复述 X 6 [来源](note:47999ea2-8187-408b-aa06-2431b1ce5240)。",
+    "withdrawn": false,
+    "conflict": false,
+    "noteTitle": "D2 从A转引 6",
+    "source": "D2 从A转引 6.md"
+   },
+   {
+    "id": "7088bc5e-bf88-5bc2-bd16-bd0617a5caa5",
+    "noteId": "d4958ccb-44ce-400b-997c-09b234d39a4d",
+    "sourceVersion": "8611097322b1d677fea0cbd6428db5889cd46e63fe502466b3a297de80dac5d0",
+    "currentVersion": "8611097322b1d677fea0cbd6428db5889cd46e63fe502466b3a297de80dac5d0",
+    "offset": 13,
+    "sourceOffset": 13,
+    "length": 71,
+    "claim": "合成声明：在明示条件下，局部性改善来自数据复用",
+    "conditions": "条件 X：同样的合成访问序列",
+    "method": "derivative",
+    "originIds": [
+     "d2374792-7c59-5103-b123-c0ab1173069b"
+    ],
+    "stance": "support",
+    "valid": true,
+    "independent": false,
+    "excerpt": "明确转述 A 观点，非独立的合成复述 X 9 [来源](note:47999ea2-8187-408b-aa06-2431b1ce5240)。",
+    "withdrawn": false,
+    "conflict": false,
+    "noteTitle": "D2 从A转引 9",
+    "source": "D2 从A转引 9.md"
+   },
+   {
+    "id": "7f4055a8-df15-5f7e-9318-f31e9ca5eb77",
+    "noteId": "2d230e27-9b21-47ac-aab4-dae35bc81bb1",
+    "sourceVersion": "da610d9632d8cd6e9421c612fbbbcc53e4c949430830ed04a535932ef85f3676",
+    "currentVersion": "da610d9632d8cd6e9421c612fbbbcc53e4c949430830ed04a535932ef85f3676",
+    "offset": 14,
+    "sourceOffset": 14,
+    "length": 72,
+    "claim": "合成声明：在明示条件下，局部性改善来自数据复用",
+    "conditions": "条件 X：同样的合成访问序列",
+    "method": "derivative",
+    "originIds": [
+     "d2374792-7c59-5103-b123-c0ab1173069b"
+    ],
+    "stance": "support",
+    "valid": true,
+    "independent": false,
+    "excerpt": "明确转述 A 观点，非独立的合成复述 X 10 [来源](note:47999ea2-8187-408b-aa06-2431b1ce5240)。",
+    "withdrawn": false,
+    "conflict": false,
+    "noteTitle": "D2 从A转引 10",
+    "source": "D2 从A转引 10.md"
+   },
+   {
+    "id": "be7702dd-b529-5cfd-96a7-0ec359251509",
+    "noteId": "ae810754-7270-4b9c-9d52-81c024be470b",
+    "sourceVersion": "c3d5a08df8867ea0dd2a708b2ec477abd1bfb5a4f6109af47a530a0c0da88f11",
+    "currentVersion": "c3d5a08df8867ea0dd2a708b2ec477abd1bfb5a4f6109af47a530a0c0da88f11",
+    "offset": 13,
+    "sourceOffset": 13,
+    "length": 71,
+    "claim": "合成声明：在明示条件下，局部性改善来自数据复用",
+    "conditions": "条件 X：同样的合成访问序列",
+    "method": "derivative",
+    "originIds": [
+     "d2374792-7c59-5103-b123-c0ab1173069b"
+    ],
+    "stance": "support",
+    "valid": true,
+    "independent": false,
+    "excerpt": "明确转述 A 观点，非独立的合成复述 X 5 [来源](note:47999ea2-8187-408b-aa06-2431b1ce5240)。",
+    "withdrawn": false,
+    "conflict": false,
+    "noteTitle": "D2 从A转引 5",
+    "source": "D2 从A转引 5.md"
+   },
+   {
+    "id": "d2374792-7c59-5103-b123-c0ab1173069b",
+    "noteId": "47999ea2-8187-408b-aa06-2431b1ce5240",
+    "sourceVersion": "642c4270eec7ab01a3ac76de4876089007088b64b3bff039d01960ab05569cba",
+    "currentVersion": "642c4270eec7ab01a3ac76de4876089007088b64b3bff039d01960ab05569cba",
+    "offset": 10,
+    "sourceOffset": 10,
+    "length": 31,
+    "claim": "合成声明：在明示条件下，局部性改善来自数据复用",
+    "conditions": "条件 X：同样的合成访问序列",
+    "method": "original",
+    "originIds": [],
+    "stance": "support",
+    "valid": true,
+    "independent": true,
+    "excerpt": "原始 A 的独立合成观测 X：在明示条件 X 下数据得到复用。",
+    "withdrawn": false,
+    "conflict": false,
+    "noteTitle": "D2 原始A",
+    "source": "D2 原始A.md"
+   },
+   {
+    "id": "d8864ee8-7910-5dae-88ec-e7115ecf8038",
+    "noteId": "b124c2e0-04d2-471e-b6cd-5c14e5c9ecf9",
+    "sourceVersion": "5584f04334f1fb5d5dfac8e18965c2201af209511a75c471977bcb5229cce554",
+    "currentVersion": "5584f04334f1fb5d5dfac8e18965c2201af209511a75c471977bcb5229cce554",
+    "offset": 10,
+    "sourceOffset": 10,
+    "length": 27,
+    "claim": "合成声明：在明示条件下，局部性改善来自数据复用",
+    "conditions": "条件 X：同样的合成访问序列",
+    "method": "original",
+    "originIds": [],
+    "stance": "support",
+    "valid": true,
+    "independent": true,
+    "excerpt": "原始 B 的独立合成复现 X：独立记录同样的数据复用。",
+    "withdrawn": false,
+    "conflict": false,
+    "noteTitle": "D2 原始B",
+    "source": "D2 原始B.md"
+   },
+   {
+    "id": "e4e5d93c-c51f-5c33-9a34-99342de46316",
+    "noteId": "e3215b50-296d-4026-a5ee-587c7d872b9e",
+    "sourceVersion": "2c09b6c2efb77a0802354abbd70e91e01fe3e32d581e99466b222a3665eca803",
+    "currentVersion": "2c09b6c2efb77a0802354abbd70e91e01fe3e32d581e99466b222a3665eca803",
+    "offset": 13,
+    "sourceOffset": 13,
+    "length": 71,
+    "claim": "合成声明：在明示条件下，局部性改善来自数据复用",
+    "conditions": "条件 X：同样的合成访问序列",
+    "method": "derivative",
+    "originIds": [
+     "d2374792-7c59-5103-b123-c0ab1173069b"
+    ],
+    "stance": "support",
+    "valid": true,
+    "independent": false,
+    "excerpt": "明确转述 A 观点，非独立的合成复述 X 3 [来源](note:47999ea2-8187-408b-aa06-2431b1ce5240)。",
+    "withdrawn": false,
+    "conflict": false,
+    "noteTitle": "D2 从A转引 3",
+    "source": "D2 从A转引 3.md"
+   },
+   {
+    "id": "e9193f8f-e9e3-56fd-a262-ce8a0fe8361e",
+    "noteId": "39502dc3-f96c-4786-ad46-a32678704034",
+    "sourceVersion": "5e1ae67109c5b26b1ad6dbc408bbc8ffcb536bb476f315c2004e9f5f10334840",
+    "currentVersion": "5e1ae67109c5b26b1ad6dbc408bbc8ffcb536bb476f315c2004e9f5f10334840",
+    "offset": 13,
+    "sourceOffset": 13,
+    "length": 71,
+    "claim": "合成声明：在明示条件下，局部性改善来自数据复用",
+    "conditions": "条件 X：同样的合成访问序列",
+    "method": "derivative",
+    "originIds": [
+     "d2374792-7c59-5103-b123-c0ab1173069b"
+    ],
+    "stance": "support",
+    "valid": true,
+    "independent": false,
+    "excerpt": "明确转述 A 观点，非独立的合成复述 X 7 [来源](note:47999ea2-8187-408b-aa06-2431b1ce5240)。",
+    "withdrawn": false,
+    "conflict": false,
+    "noteTitle": "D2 从A转引 7",
+    "source": "D2 从A转引 7.md"
+   },
+   {
+    "id": "f563eb60-6952-587b-bd48-f4510b5aa130",
+    "noteId": "870d5d4d-69d1-4a8e-8dd8-91b4a329b804",
+    "sourceVersion": "b0c536ce7e90eea91dd9503ffb2d614f63e790dbe68dcd33d5612338034e1695",
+    "currentVersion": "b0c536ce7e90eea91dd9503ffb2d614f63e790dbe68dcd33d5612338034e1695",
+    "offset": 13,
+    "sourceOffset": 13,
+    "length": 71,
+    "claim": "合成声明：在明示条件下，局部性改善来自数据复用",
+    "conditions": "条件 X：同样的合成访问序列",
+    "method": "derivative",
+    "originIds": [
+     "d2374792-7c59-5103-b123-c0ab1173069b"
+    ],
+    "stance": "support",
+    "valid": true,
+    "independent": false,
+    "excerpt": "明确转述 A 观点，非独立的合成复述 X 4 [来源](note:47999ea2-8187-408b-aa06-2431b1ce5240)。",
+    "withdrawn": false,
+    "conflict": false,
+    "noteTitle": "D2 从A转引 4",
+    "source": "D2 从A转引 4.md"
+   },
+   {
+    "id": "f64ef99b-1d7e-559d-a042-f4000217e022",
+    "noteId": "47999ea2-8187-408b-aa06-2431b1ce5240",
+    "sourceVersion": "642c4270eec7ab01a3ac76de4876089007088b64b3bff039d01960ab05569cba",
+    "currentVersion": "642c4270eec7ab01a3ac76de4876089007088b64b3bff039d01960ab05569cba",
+    "offset": 42,
+    "sourceOffset": 42,
+    "length": 31,
+    "claim": "合成声明：在明示条件下，局部性改善来自数据复用",
+    "conditions": "条件 Y：不同的合成访问序列",
+    "method": "original",
+    "originIds": [],
+    "stance": "support",
+    "valid": true,
+    "independent": true,
+    "excerpt": "原始 A 的独立合成观测 Y：在明示条件 Y 下数据得到复用。",
+    "withdrawn": false,
+    "conflict": false,
+    "noteTitle": "D2 原始A",
+    "source": "D2 原始A.md"
+   }
+  ],
+  "claimStates": [
+   {
+    "claim": "合成声明：在明示条件下，局部性改善来自数据复用",
+    "conditions": "条件 x：同样的合成访问序列",
+    "supported": true,
+    "required": true,
+    "conflict": false
+   },
+   {
+    "claim": "合成声明：在明示条件下，局部性改善来自数据复用",
+    "conditions": "条件 y：不同的合成访问序列",
+    "supported": true,
+    "required": true,
+    "conflict": false
+   }
+  ]
+ },
+ "withdrawal": {
+  "editedA": {
+   "id": "47999ea2-8187-408b-aa06-2431b1ce5240",
+   "body": "# D2 原始A 已经更正\n\n原合成实验的原材料撤回，不再支持原声明。",
+   "source": "D2 原始A.md",
+   "expected_version": "9b3199d2112fa9cd74804d22d19d7b9265b0afaee581216bc677c998b3d80dd0"
+  },
+  "relationAfter": {
+   "id": "f79217db-726a-52bb-8a84-7fba42f9fc15",
+   "node": "79681476-31f9-451d-9f2d-e4c34d324a15",
+   "target": "1255114f-b7b3-48c6-a95b-e05498379b75",
+   "kind": "应用",
+   "nodeTitle": "D2 合成缓存左",
+   "targetTitle": "D2 合成矩阵右",
+   "status": "pending",
+   "conflict": false,
+   "independentCount": 1,
+   "evidence": [
+    {
+     "id": "1935108c-0409-5494-b9a5-89c2c35d2124",
+     "noteId": "558e71c2-9f12-4389-96a1-2d01222a8446",
+     "sourceVersion": "8be8e8d881feefaeff7a790a51a9c7f529ba4ae3ae2cff4f14c648b144fc3751",
+     "currentVersion": "8be8e8d881feefaeff7a790a51a9c7f529ba4ae3ae2cff4f14c648b144fc3751",
+     "offset": 13,
+     "sourceOffset": 13,
+     "length": 71,
+     "claim": "合成声明：在明示条件下，局部性改善来自数据复用",
+     "conditions": "条件 X：同样的合成访问序列",
+     "method": "derivative",
+     "originIds": [
+      "d2374792-7c59-5103-b123-c0ab1173069b"
+     ],
+     "stance": "support",
+     "valid": false,
+     "independent": false,
+     "excerpt": "明确转述 A 观点，非独立的合成复述 X 1 [来源](note:47999ea2-8187-408b-aa06-2431b1ce5240)。",
+     "withdrawn": false,
+     "conflict": false,
+     "noteTitle": "D2 从A转引 1",
+     "source": "D2 从A转引 1.md"
+    },
+    {
+     "id": "26d70dd4-e25c-5574-9f59-a8c6b0a8b3d2",
+     "noteId": "0782ada6-0e85-4ef1-9f2d-1d66ac1b3e97",
+     "sourceVersion": "b602c466fe454633bbf9dd1fabb82b9055f8072a78958048680903d20d619674",
+     "currentVersion": "b602c466fe454633bbf9dd1fabb82b9055f8072a78958048680903d20d619674",
+     "offset": 13,
+     "sourceOffset": 13,
+     "length": 71,
+     "claim": "合成声明：在明示条件下，局部性改善来自数据复用",
+     "conditions": "条件 X：同样的合成访问序列",
+     "method": "derivative",
+     "originIds": [
+      "d2374792-7c59-5103-b123-c0ab1173069b"
+     ],
+     "stance": "support",
+     "valid": false,
+     "independent": false,
+     "excerpt": "明确转述 A 观点，非独立的合成复述 X 8 [来源](note:47999ea2-8187-408b-aa06-2431b1ce5240)。",
+     "withdrawn": false,
+     "conflict": false,
+     "noteTitle": "D2 从A转引 8",
+     "source": "D2 从A转引 8.md"
+    },
+    {
+     "id": "579db6c1-055b-5742-ac43-0de73ac1881c",
+     "noteId": "8286c89e-1e1d-4366-844d-e27085ad5770",
+     "sourceVersion": "bf136fe9f94f78c16d014a495d79bbf31be422cca4dfba0126021fbfac3bec5e",
+     "currentVersion": "bf136fe9f94f78c16d014a495d79bbf31be422cca4dfba0126021fbfac3bec5e",
+     "offset": 13,
+     "sourceOffset": 13,
+     "length": 71,
+     "claim": "合成声明：在明示条件下，局部性改善来自数据复用",
+     "conditions": "条件 X：同样的合成访问序列",
+     "method": "derivative",
+     "originIds": [
+      "d2374792-7c59-5103-b123-c0ab1173069b"
+     ],
+     "stance": "support",
+     "valid": false,
+     "independent": false,
+     "excerpt": "明确转述 A 观点，非独立的合成复述 X 2 [来源](note:47999ea2-8187-408b-aa06-2431b1ce5240)。",
+     "withdrawn": false,
+     "conflict": false,
+     "noteTitle": "D2 从A转引 2",
+     "source": "D2 从A转引 2.md"
+    },
+    {
+     "id": "5a43beb3-04dc-5186-8361-2c97af7a413b",
+     "noteId": "f7347cf8-2bdd-439d-b5e2-b0cf57523737",
+     "sourceVersion": "4c23e3db3b30e0cc59b647380aa4749ffcb9b34342697e7b3f823d49782b0b64",
+     "currentVersion": "4c23e3db3b30e0cc59b647380aa4749ffcb9b34342697e7b3f823d49782b0b64",
+     "offset": 13,
+     "sourceOffset": 13,
+     "length": 71,
+     "claim": "合成声明：在明示条件下，局部性改善来自数据复用",
+     "conditions": "条件 X：同样的合成访问序列",
+     "method": "derivative",
+     "originIds": [
+      "d2374792-7c59-5103-b123-c0ab1173069b"
+     ],
+     "stance": "support",
+     "valid": false,
+     "independent": false,
+     "excerpt": "明确转述 A 观点，非独立的合成复述 X 6 [来源](note:47999ea2-8187-408b-aa06-2431b1ce5240)。",
+     "withdrawn": false,
+     "conflict": false,
+     "noteTitle": "D2 从A转引 6",
+     "source": "D2 从A转引 6.md"
+    },
+    {
+     "id": "7088bc5e-bf88-5bc2-bd16-bd0617a5caa5",
+     "noteId": "d4958ccb-44ce-400b-997c-09b234d39a4d",
+     "sourceVersion": "8611097322b1d677fea0cbd6428db5889cd46e63fe502466b3a297de80dac5d0",
+     "currentVersion": "8611097322b1d677fea0cbd6428db5889cd46e63fe502466b3a297de80dac5d0",
+     "offset": 13,
+     "sourceOffset": 13,
+     "length": 71,
+     "claim": "合成声明：在明示条件下，局部性改善来自数据复用",
+     "conditions": "条件 X：同样的合成访问序列",
+     "method": "derivative",
+     "originIds": [
+      "d2374792-7c59-5103-b123-c0ab1173069b"
+     ],
+     "stance": "support",
+     "valid": false,
+     "independent": false,
+     "excerpt": "明确转述 A 观点，非独立的合成复述 X 9 [来源](note:47999ea2-8187-408b-aa06-2431b1ce5240)。",
+     "withdrawn": false,
+     "conflict": false,
+     "noteTitle": "D2 从A转引 9",
+     "source": "D2 从A转引 9.md"
+    },
+    {
+     "id": "7f4055a8-df15-5f7e-9318-f31e9ca5eb77",
+     "noteId": "2d230e27-9b21-47ac-aab4-dae35bc81bb1",
+     "sourceVersion": "da610d9632d8cd6e9421c612fbbbcc53e4c949430830ed04a535932ef85f3676",
+     "currentVersion": "da610d9632d8cd6e9421c612fbbbcc53e4c949430830ed04a535932ef85f3676",
+     "offset": 14,
+     "sourceOffset": 14,
+     "length": 72,
+     "claim": "合成声明：在明示条件下，局部性改善来自数据复用",
+     "conditions": "条件 X：同样的合成访问序列",
+     "method": "derivative",
+     "originIds": [
+      "d2374792-7c59-5103-b123-c0ab1173069b"
+     ],
+     "stance": "support",
+     "valid": false,
+     "independent": false,
+     "excerpt": "明确转述 A 观点，非独立的合成复述 X 10 [来源](note:47999ea2-8187-408b-aa06-2431b1ce5240)。",
+     "withdrawn": false,
+     "conflict": false,
+     "noteTitle": "D2 从A转引 10",
+     "source": "D2 从A转引 10.md"
+    },
+    {
+     "id": "be7702dd-b529-5cfd-96a7-0ec359251509",
+     "noteId": "ae810754-7270-4b9c-9d52-81c024be470b",
+     "sourceVersion": "c3d5a08df8867ea0dd2a708b2ec477abd1bfb5a4f6109af47a530a0c0da88f11",
+     "currentVersion": "c3d5a08df8867ea0dd2a708b2ec477abd1bfb5a4f6109af47a530a0c0da88f11",
+     "offset": 13,
+     "sourceOffset": 13,
+     "length": 71,
+     "claim": "合成声明：在明示条件下，局部性改善来自数据复用",
+     "conditions": "条件 X：同样的合成访问序列",
+     "method": "derivative",
+     "originIds": [
+      "d2374792-7c59-5103-b123-c0ab1173069b"
+     ],
+     "stance": "support",
+     "valid": false,
+     "independent": false,
+     "excerpt": "明确转述 A 观点，非独立的合成复述 X 5 [来源](note:47999ea2-8187-408b-aa06-2431b1ce5240)。",
+     "withdrawn": false,
+     "conflict": false,
+     "noteTitle": "D2 从A转引 5",
+     "source": "D2 从A转引 5.md"
+    },
+    {
+     "id": "d2374792-7c59-5103-b123-c0ab1173069b",
+     "noteId": "47999ea2-8187-408b-aa06-2431b1ce5240",
+     "sourceVersion": "642c4270eec7ab01a3ac76de4876089007088b64b3bff039d01960ab05569cba",
+     "currentVersion": "9b3199d2112fa9cd74804d22d19d7b9265b0afaee581216bc677c998b3d80dd0",
+     "offset": 10,
+     "sourceOffset": 10,
+     "length": 31,
+     "claim": "合成声明：在明示条件下，局部性改善来自数据复用",
+     "conditions": "条件 X：同样的合成访问序列",
+     "method": "original",
+     "originIds": [],
+     "stance": "support",
+     "valid": false,
+     "independent": false,
+     "excerpt": "",
+     "withdrawn": false,
+     "conflict": false,
+     "noteTitle": "D2 原始A 已经更正",
+     "source": "D2 原始A.md"
+    },
+    {
+     "id": "d8864ee8-7910-5dae-88ec-e7115ecf8038",
+     "noteId": "b124c2e0-04d2-471e-b6cd-5c14e5c9ecf9",
+     "sourceVersion": "5584f04334f1fb5d5dfac8e18965c2201af209511a75c471977bcb5229cce554",
+     "currentVersion": "5584f04334f1fb5d5dfac8e18965c2201af209511a75c471977bcb5229cce554",
+     "offset": 10,
+     "sourceOffset": 10,
+     "length": 27,
+     "claim": "合成声明：在明示条件下，局部性改善来自数据复用",
+     "conditions": "条件 X：同样的合成访问序列",
+     "method": "original",
+     "originIds": [],
+     "stance": "support",
+     "valid": true,
+     "independent": true,
+     "excerpt": "原始 B 的独立合成复现 X：独立记录同样的数据复用。",
+     "withdrawn": false,
+     "conflict": false,
+     "noteTitle": "D2 原始B",
+     "source": "D2 原始B.md"
+    },
+    {
+     "id": "e4e5d93c-c51f-5c33-9a34-99342de46316",
+     "noteId": "e3215b50-296d-4026-a5ee-587c7d872b9e",
+     "sourceVersion": "2c09b6c2efb77a0802354abbd70e91e01fe3e32d581e99466b222a3665eca803",
+     "currentVersion": "2c09b6c2efb77a0802354abbd70e91e01fe3e32d581e99466b222a3665eca803",
+     "offset": 13,
+     "sourceOffset": 13,
+     "length": 71,
+     "claim": "合成声明：在明示条件下，局部性改善来自数据复用",
+     "conditions": "条件 X：同样的合成访问序列",
+     "method": "derivative",
+     "originIds": [
+      "d2374792-7c59-5103-b123-c0ab1173069b"
+     ],
+     "stance": "support",
+     "valid": false,
+     "independent": false,
+     "excerpt": "明确转述 A 观点，非独立的合成复述 X 3 [来源](note:47999ea2-8187-408b-aa06-2431b1ce5240)。",
+     "withdrawn": false,
+     "conflict": false,
+     "noteTitle": "D2 从A转引 3",
+     "source": "D2 从A转引 3.md"
+    },
+    {
+     "id": "e9193f8f-e9e3-56fd-a262-ce8a0fe8361e",
+     "noteId": "39502dc3-f96c-4786-ad46-a32678704034",
+     "sourceVersion": "5e1ae67109c5b26b1ad6dbc408bbc8ffcb536bb476f315c2004e9f5f10334840",
+     "currentVersion": "5e1ae67109c5b26b1ad6dbc408bbc8ffcb536bb476f315c2004e9f5f10334840",
+     "offset": 13,
+     "sourceOffset": 13,
+     "length": 71,
+     "claim": "合成声明：在明示条件下，局部性改善来自数据复用",
+     "conditions": "条件 X：同样的合成访问序列",
+     "method": "derivative",
+     "originIds": [
+      "d2374792-7c59-5103-b123-c0ab1173069b"
+     ],
+     "stance": "support",
+     "valid": false,
+     "independent": false,
+     "excerpt": "明确转述 A 观点，非独立的合成复述 X 7 [来源](note:47999ea2-8187-408b-aa06-2431b1ce5240)。",
+     "withdrawn": false,
+     "conflict": false,
+     "noteTitle": "D2 从A转引 7",
+     "source": "D2 从A转引 7.md"
+    },
+    {
+     "id": "f563eb60-6952-587b-bd48-f4510b5aa130",
+     "noteId": "870d5d4d-69d1-4a8e-8dd8-91b4a329b804",
+     "sourceVersion": "b0c536ce7e90eea91dd9503ffb2d614f63e790dbe68dcd33d5612338034e1695",
+     "currentVersion": "b0c536ce7e90eea91dd9503ffb2d614f63e790dbe68dcd33d5612338034e1695",
+     "offset": 13,
+     "sourceOffset": 13,
+     "length": 71,
+     "claim": "合成声明：在明示条件下，局部性改善来自数据复用",
+     "conditions": "条件 X：同样的合成访问序列",
+     "method": "derivative",
+     "originIds": [
+      "d2374792-7c59-5103-b123-c0ab1173069b"
+     ],
+     "stance": "support",
+     "valid": false,
+     "independent": false,
+     "excerpt": "明确转述 A 观点，非独立的合成复述 X 4 [来源](note:47999ea2-8187-408b-aa06-2431b1ce5240)。",
+     "withdrawn": false,
+     "conflict": false,
+     "noteTitle": "D2 从A转引 4",
+     "source": "D2 从A转引 4.md"
+    },
+    {
+     "id": "f64ef99b-1d7e-559d-a042-f4000217e022",
+     "noteId": "47999ea2-8187-408b-aa06-2431b1ce5240",
+     "sourceVersion": "642c4270eec7ab01a3ac76de4876089007088b64b3bff039d01960ab05569cba",
+     "currentVersion": "9b3199d2112fa9cd74804d22d19d7b9265b0afaee581216bc677c998b3d80dd0",
+     "offset": 42,
+     "sourceOffset": 42,
+     "length": 31,
+     "claim": "合成声明：在明示条件下，局部性改善来自数据复用",
+     "conditions": "条件 Y：不同的合成访问序列",
+     "method": "original",
+     "originIds": [],
+     "stance": "support",
+     "valid": false,
+     "independent": false,
+     "excerpt": "",
+     "withdrawn": false,
+     "conflict": false,
+     "noteTitle": "D2 原始A 已经更正",
+     "source": "D2 原始A.md"
+    }
+   ],
+   "claimStates": [
+    {
+     "claim": "合成声明：在明示条件下，局部性改善来自数据复用",
+     "conditions": "条件 x：同样的合成访问序列",
+     "supported": true,
+     "required": true,
+     "conflict": false
+    },
+    {
+     "claim": "合成声明：在明示条件下，局部性改善来自数据复用",
+     "conditions": "条件 y：不同的合成访问序列",
+     "supported": false,
+     "required": true,
+     "conflict": false
+    }
+   ]
+  },
+  "conditionsAfter": {
+   "条件 x：同样的合成访问序列": {
+    "claim": "合成声明：在明示条件下，局部性改善来自数据复用",
+    "conditions": "条件 x：同样的合成访问序列",
+    "supported": true,
+    "required": true,
+    "conflict": false
+   },
+   "条件 y：不同的合成访问序列": {
+    "claim": "合成声明：在明示条件下，局部性改善来自数据复用",
+    "conditions": "条件 y：不同的合成访问序列",
+    "supported": false,
+    "required": true,
+    "conflict": false
+   }
+  },
+  "stableRelation": "f79217db-726a-52bb-8a84-7fba42f9fc15"
+ },
+ "explicitSourceEditDiff": {
+  "tables": [
+   "note_operations",
+   "note_versions"
+  ],
+  "files": [
+   "knowledge/47999ea2-8187-408b-aa06-2431b1ce5240.md"
+  ],
+  "database": []
+ },
+ "staleSuggestion": {
+  "id": "03e0d346-e5f8-592e-ac44-bb93e143ad69",
+  "revision": 2,
+  "kind": "cross-domain-reference",
+  "status": "expired",
+  "proposalId": null,
+  "changeId": null,
+  "claim": "建议来源已不可用",
+  "conditions": "",
+  "reason": "来源或授权发生变化",
+  "endpoints": [],
+  "evidence": [],
+  "sourceVersions": {},
+  "sourceRevision": null,
+  "fingerprint": "e0fd53c7e74981d7fe828accac9ffa1ff549f11aef38579f0c75960908287246",
+  "canPreview": false,
+  "blocking": [
+   "来源或授权发生变化"
+  ]
+ },
+ "oldApprovalRejected": {
+  "status": 409,
+  "detail": {
+   "code": "suggestion-version",
+   "message": "建议已变更，请重新读取"
+  }
+ },
+ "incremental": {
+  "id": "181bf10e-aa22-41e9-be8e-30412c4e7bf4",
+  "mode": "incremental",
+  "status": "completed",
+  "revision": 3,
+  "generation": 1,
+  "worksetRevision": "385df86382c940dd1b09c5867dbae1e393da4274502c7833b9e6a96da0c64caa",
+  "total": 14,
+  "cursor": 14,
+  "processed": 14,
+  "scanned": 14,
+  "skipped": 0,
+  "failed": 0,
+  "pending": 0,
+  "unvisited": 0,
+  "batchSize": 8,
+  "maxItems": 1000,
+  "runProcessed": 14,
+  "reason": null,
+  "createdAt": 1798260176.481181,
+  "updatedAt": 1798260176.7586985,
+  "modelCalls": 0,
+  "affectedIds": [
+   "0aff4840-36eb-5cfe-b246-3aeb632fbaf4",
+   "24cdd90f-5254-50de-b300-d3ac94232c88",
+   "2b9249a1-e9fb-54ee-a86f-ca227264e8cb",
+   "3d00a153-9b22-5eb3-8e65-d15bb8197402",
+   "49d734d5-6c15-5495-8227-287c37626e93",
+   "70b90879-92cf-51f8-8af3-30d447896f03",
+   "73e79ac2-dafc-548f-802f-fd9ce614ecac",
+   "7eea771f-b724-5b09-b7de-a8eadff0a731",
+   "810a33be-f113-5be3-bb1c-080c5bd808b2",
+   "8a412d18-57f1-5b65-9c80-04b941d58c0f",
+   "916daeb1-4af7-51f6-a5d5-269fab5b81e2",
+   "94e6d532-a0e5-5921-a0f9-076a06128e6e",
+   "9cf5f85a-4e6b-50b6-a9c0-dafd8d50aba7",
+   "dc4e1ff6-0fb4-5a9f-9024-a7a5fedcceeb"
+  ],
+  "affectedReasons": {
+   "0aff4840-36eb-5cfe-b246-3aeb632fbaf4": "direct-dependency-or-bucket",
+   "24cdd90f-5254-50de-b300-d3ac94232c88": "direct-dependency-or-bucket",
+   "2b9249a1-e9fb-54ee-a86f-ca227264e8cb": "direct-dependency-or-bucket",
+   "3d00a153-9b22-5eb3-8e65-d15bb8197402": "direct-dependency-or-bucket",
+   "49d734d5-6c15-5495-8227-287c37626e93": "direct-dependency-or-bucket",
+   "70b90879-92cf-51f8-8af3-30d447896f03": "direct-dependency-or-bucket",
+   "73e79ac2-dafc-548f-802f-fd9ce614ecac": "direct-dependency-or-bucket",
+   "7eea771f-b724-5b09-b7de-a8eadff0a731": "direct-dependency-or-bucket",
+   "810a33be-f113-5be3-bb1c-080c5bd808b2": "direct-dependency-or-bucket",
+   "8a412d18-57f1-5b65-9c80-04b941d58c0f": "source-or-scope-change",
+   "916daeb1-4af7-51f6-a5d5-269fab5b81e2": "direct-dependency-or-bucket",
+   "94e6d532-a0e5-5921-a0f9-076a06128e6e": "direct-dependency-or-bucket",
+   "9cf5f85a-4e6b-50b6-a9c0-dafd8d50aba7": "direct-dependency-or-bucket",
+   "dc4e1ff6-0fb4-5a9f-9024-a7a5fedcceeb": "direct-dependency-or-bucket"
+  },
+  "affectedTruncated": false
+ },
+ "realReviewSuggestions": [
+  {
+   "claim": "合成声明：在明示条件下，局部性改善来自数据复用",
+   "conditions": "条件 y：不同的合成访问序列",
+   "details": {
+    "claimSupported": false,
+    "independentSupport": 0,
+    "omittedSources": 0,
+    "proofRevision": "8e189e7b523d8c389db4abea98b3bd94c1fa0e57da0e90237b54f267b28f54e0",
+    "required": true,
+    "sourceStates": [
+     {
+      "currentVersion": "9b3199d2112fa9cd74804d22d19d7b9265b0afaee581216bc677c998b3d80dd0",
+      "independent": false,
+      "length": 31,
+      "method": "original",
+      "noteId": "47999ea2-8187-408b-aa06-2431b1ce5240",
+      "offset": 42,
+      "originIds": [],
+      "proofId": "f64ef99b-1d7e-559d-a042-f4000217e022",
+      "sourceVersion": "642c4270eec7ab01a3ac76de4876089007088b64b3bff039d01960ab05569cba",
+      "stance": "support",
+      "valid": false,
+      "withdrawn": false
+     }
+    ],
+    "state": "pending",
+    "unavailableSources": 0
+   },
+   "endpointIds": [
+    "73e79ac2-dafc-548f-802f-fd9ce614ecac",
+    "810a33be-f113-5be3-bb1c-080c5bd808b2"
+   ],
+   "evidence": [],
+   "independence": "missing",
+   "kind": "evidence-review",
+   "reason": "当前适用条件缺少有效独立支持；转引、相同出处或已撤回原文不补票。保留原关系 ID，待用户复核。",
+   "relationId": "f79217db-726a-52bb-8a84-7fba42f9fc15",
+   "sourceVersions": {
+    "1255114f-b7b3-48c6-a95b-e05498379b75": "ccb5c9aaf6ddc636a1e6becc72e0a08b570a09b60d2886217683cc8bb8147027",
+    "47999ea2-8187-408b-aa06-2431b1ce5240": "9b3199d2112fa9cd74804d22d19d7b9265b0afaee581216bc677c998b3d80dd0",
+    "79681476-31f9-451d-9f2d-e4c34d324a15": "d0f1524ef1fdf53d4fd43f6a8684855971fca5c9f654e78bb40cee0493f4eaa9"
+   },
+   "id": "c4817e6c-efc8-5488-9dca-6e4df42b9679",
+   "revision": 1,
+   "status": "pending",
+   "endpoints": [
+    {
+     "id": "73e79ac2-dafc-548f-802f-fd9ce614ecac",
+     "knowledgeId": "73e79ac2-dafc-548f-802f-fd9ce614ecac",
+     "noteId": "1255114f-b7b3-48c6-a95b-e05498379b75",
+     "title": "D2 合成矩阵右",
+     "planetIds": [
+      "b5c849dc-820c-4d77-8067-6c1d91549a37"
+     ]
+    },
+    {
+     "id": "810a33be-f113-5be3-bb1c-080c5bd808b2",
+     "knowledgeId": "810a33be-f113-5be3-bb1c-080c5bd808b2",
+     "noteId": "79681476-31f9-451d-9f2d-e4c34d324a15",
+     "title": "D2 合成缓存左",
+     "planetIds": [
+      "069189d6-6720-41be-b30a-63c3c4eb46db"
+     ]
+    }
+   ],
+   "fingerprint": "9842e69e69f9e89a0201879a0d785d44eac01a5db4415db65213eb80026fb93d",
+   "sourceRevision": "9f027613f79ef6a8c0bdbe693fce4f0fbc72b622cbf45c32c9e50060f4209659",
+   "canPreview": true,
+   "blocking": [],
+   "snoozeUntil": null,
+   "expiresAt": 1800852176,
+   "proposalId": null,
+   "changeId": null
+  }
+ ],
+ "usage": {
+  "modelCalls": 0,
+  "onlineCalls": 0,
+  "cost": 0
+ },
+ "sameProductionHashes": true
+}

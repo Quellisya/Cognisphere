@@ -90,3 +90,42 @@ qa/d1_browser_hydrology.py text eol=crlf
 qa/d1_browser_hydrology_history.py text eol=crlf
 qa/d1_hydrology_api.py text eol=lf
 qa/d1_restore_raw_evidence.py text eol=lf
+
+# D2 R01: exact tested source and raw evidence bytes, scoped to this checkpoint.
+c3_changes.py text eol=crlf
+d2_index.py text eol=lf
+d2_maintenance.py text eol=lf
+d2_scanner.py text eol=crlf
+d2_suggestions.py text eol=crlf
+docs/v2r/evidence/D2/** -text -whitespace
+frontend/public/d2-guide/** -text -whitespace
+frontend/src/C3ApprovalClient.ts text eol=lf
+frontend/src/C3ApprovalFlow.tsx text eol=lf
+frontend/src/C6GuideModel.tsx text eol=crlf
+frontend/src/C6GuideVisual.test.tsx text eol=crlf
+frontend/src/C6GuideVisual.tsx text eol=crlf
+frontend/src/C6MemoryFlow.test.tsx text eol=crlf
+frontend/src/C6MemoryFlow.tsx text eol=crlf
+frontend/src/D2GuideSuggestionHint.tsx text eol=crlf
+frontend/src/D2MaintenanceClient.ts text eol=crlf
+frontend/src/D2MaintenancePanel.test.tsx text eol=crlf
+frontend/src/D2MaintenancePanel.tsx text eol=crlf
+frontend/src/V2RD2CandidateOverlay.test.ts text eol=lf
+frontend/src/V2RD2CandidateOverlay.ts text eol=lf
+frontend/src/c6-guide-visual.css text eol=crlf
+frontend/src/d2-maintenance.css text eol=crlf
+qa/d2_api_helpers.py -text -whitespace
+qa/d2_auto_smoke.py text eol=lf
+qa/d2_browser.py -text -whitespace
+qa/d2_fixture.py text eol=crlf -whitespace
+qa/d2_index_api.py text eol=lf
+qa/d2_inspection_assertions.py text eol=crlf -whitespace
+qa/d2_maintenance_api.py -text -whitespace
+qa/d2_provenance_api.py text eol=crlf -whitespace
+qa/d2_provenance_fixture.py text eol=crlf -whitespace
+qa/d2_queue_fence.py text eol=lf
+qa/d2_queue_smoke.py text eol=lf
+qa/d2_snapshot.py -text -whitespace
+qa/d2_suggestions_api.py text eol=crlf -whitespace
+qa/test_d2_suggestions.py -text -whitespace
+test_d2_scanner.py text eol=crlf

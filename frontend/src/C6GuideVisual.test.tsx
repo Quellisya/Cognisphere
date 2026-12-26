@@ -25,7 +25,7 @@ test('default icon, holographic overlay and guide name retain a single controlle
  expect(node().getAttribute('data-c6-guide-form')).toBe('icon')
  expect(container.querySelector('canvas')).toBeNull();expect(lazyLoad).not.toHaveBeenCalled()
 })
-test('explicit form in permitted 3D host lazy-loads A7 model only after selection; icon always unloads',async()=>{
+test('explicit form in permitted 3D host lazy-loads D2 model only after selection; icon always unloads',async()=>{
  function Host(){
   const [form,setForm]=useState<C6GuideForm>('icon')
   return <div><textarea aria-label="草稿" defaultValue="保留真实草稿"/><C6GuideVisual name="认知向导" form={form} allow3D onFormChange={setForm}/></div>
@@ -53,4 +53,23 @@ test('compact A7 icon adaptation provides an explicit accessible name and no mod
  expect(container.querySelector('[aria-hidden=true]')).not.toBeNull()
  const gradients=[...container.querySelectorAll('linearGradient')].map(x=>x.id)
  expect(new Set(gradients).size).toBe(gradients.length)
+})
+
+test('production D2 icon is a two-dimensional static resource with original inline fallback if it fails',()=>{
+ const {container,rerender}=render(<C6GuideBadge name="青穹"/>)
+ const svg=container.querySelector('svg')!,icon=svg.querySelector('image')!
+ expect(icon.getAttribute('href')).toBe('/d2-guide/guide-icon.svg')
+ expect(svg.getAttribute('data-c6-guide-icon-state')).toBe('loading')
+ expect(svg.querySelectorAll('path').length).toBeGreaterThan(0)
+ fireEvent.load(icon)
+ expect(svg.getAttribute('data-c6-guide-icon-state')).toBe('loaded')
+ expect(svg.querySelectorAll('path')).toHaveLength(0)
+ expect(container.querySelector('canvas')).toBeNull()
+ rerender(<C6GuideBadge key="failed" name="青穹"/>)
+ const failed=container.querySelector('svg')!
+ fireEvent.error(failed.querySelector('image')!)
+ expect(failed.getAttribute('data-c6-guide-icon-state')).toBe('error')
+ expect(failed.querySelector('image')).toBeNull()
+ expect(failed.querySelectorAll('path').length).toBeGreaterThan(0)
+ expect(screen.getByRole('img',{name:'青穹 · 简化图标'})).toBe(failed)
 })

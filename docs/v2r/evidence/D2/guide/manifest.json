@@ -1,0 +1,42 @@
+{
+  "schema": "d2.guide.asset.v1",
+  "identity": "guide.workspace",
+  "source": "guide-editable.blend",
+  "entries": [
+    {
+      "form": "solid",
+      "file": "guide-solid.glb",
+      "sha256": "cc4ff81352eb40e0a5a3173ae51bb2bf73b6a38b6d7d1cd6a9120fc7262f4144",
+      "bytes": 281264,
+      "primitives": 21,
+      "triangles": 10636,
+      "animations": 4,
+      "identity": "guide.workspace"
+    },
+    {
+      "form": "hologram",
+      "file": "guide-hologram.glb",
+      "sha256": "2b5f6ccde4c9b3bfb11d3eab9f946b7cf83866c73c98746bb0ea0b8c3e3ccc76",
+      "bytes": 330560,
+      "primitives": 17,
+      "triangles": 12196,
+      "animations": 5,
+      "identity": "guide.workspace"
+    },
+    {
+      "file": "guide-icon.svg",
+      "bytes": 3157,
+      "sha256": "9f051cdb91999b8a7880645514e6bd994870fdf68fd67682a5e954e945ff33ee"
+    },
+    {
+      "file": "guide-editable.blend",
+      "bytes": 214756,
+      "sha256": "ba52590fdaa53451c1cbff88e1c72d560b8f72abf2aded34462b76d4016dfc11"
+    },
+    {
+      "file": "build.py",
+      "bytes": 11506,
+      "sha256": "8f34c5baea66fe470838dba68f60e9843b786989025edb759462185f0bd4583f"
+    }
+  ]
+}

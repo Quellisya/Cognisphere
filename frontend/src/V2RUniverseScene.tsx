@@ -15,6 +15,8 @@ import {createC5GalaxyArt} from './C5GalaxyArt'
 import {createOrbitPlanetPreview,createOrbitalRails,canReuseCoastalModel} from './C5OrbitArt'
 import {initialOrbitPose,orbitRouteLayout,placeCelestialLabels,silhouetteRadius,type LabelAnchor} from './C5OrbitalPresentation'
 import {boundCandidateEdges,readCandidateTasks} from './C5CandidateOverlay'
+import {readD2Suggestions,type D2Suggestion} from './D2MaintenanceClient'
+import {boundMaintenanceEdges} from './V2RD2CandidateOverlay'
 import type {C5Task} from './C5Client'
 import {authorizeTransition,readNavigation,type NavigationRequest,type NavigationSnapshot,type NavigationTransition} from './V2RNavigationClient'
 import {activeWorkbenchBodies} from './V2RActiveCelestials'
@@ -45,7 +47,7 @@ type FlightContext={initialPlotId?:string;initialNavigationKind?:NavigationReque
 type TravelVisit={scope:string;page:number;selected:string;history:Visit[];launch:FlightLaunch;frame:FlightNavigationFrame;context?:FlightContext;formalVisible:boolean;orbitScroll?:number;overlay:OrbitOverlay}
 type Transfer={source:TravelVisit;snapshot?:NavigationSnapshot;transition?:NavigationTransition;error?:string}
 type Arrival={planetId:string;plotId?:string;kind:NavigationRequest['kind']}
-type Props={bodies:readonly SceneBody[];focusId?:string;onSelect?:(id:string)=>void;onClose:()=>void;workspacePath?:string;token?:string;workspaceId?:string;workspaceInstanceScope?:string;initialPlotId?:string;onOpenReaderGuide?:()=>void;guideName?:string;guideOverlayActive?:boolean}
+type Props={bodies:readonly SceneBody[];focusId?:string;onSelect?:(id:string)=>void;onClose:()=>void;workspacePath?:string;token?:string;workspaceId?:string;workspaceInstanceScope?:string;initialPlotId?:string;onOpenReaderGuide?:()=>void;guideName?:string;guideOverlayActive?:boolean;onOpenMaintenanceSuggestion?:(suggestionId:string)=>void}
 const textFor={core:'认知核心',galaxy:'星系','management-star':'管理恒星',planet:'行星',moon:'卫星'}
 const localShade=(s:string)=>/^#[0-9a-f]{6}$/i.test(s)?s:'#8dbbdc'
 function disposeObjects(objects:T.Object3D[]){
@@ -73,7 +75,7 @@ function wireShape(item:VisibleBody,body?:SceneBody){
   }
   return createOrbitPlanetPreview(body,item.role==='moon'?.44:.91,localShade(item.color))
 }
-export default function V2RUniverseScene({bodies:storedBodies,focusId,onSelect,onClose,workspacePath,token,workspaceId,workspaceInstanceScope,initialPlotId,onOpenReaderGuide,guideName,guideOverlayActive=false}:Props){
+export default function V2RUniverseScene({bodies:storedBodies,focusId,onSelect,onClose,workspacePath,token,workspaceId,workspaceInstanceScope,initialPlotId,onOpenReaderGuide,guideName,guideOverlayActive=false,onOpenMaintenanceSuggestion}:Props){
   // Archive removes a branch from active exploration, never from the stored
   // roster or its explicitly opened historical references.
   const bodies=useMemo(()=>activeWorkbenchBodies(storedBodies),[storedBodies])
@@ -90,7 +92,7 @@ export default function V2RUniverseScene({bodies:storedBodies,focusId,onSelect,o
   const page=Math.min(pages-1,requestedPage)
   const visible=useMemo(()=>[allVisible[0],...allVisible.slice(1+16*page,17+16*page)],[allVisible,page])
   const byId=useMemo(()=>new Map(bodies.map(b=>[b.id,b])),[bodies])
-  const orbitOwner=useMemo(()=>workspacePath&&token?{path:workspacePath,token}:undefined,[workspacePath,token,bodies])
+  const orbitOwner=useMemo(()=>workspacePath&&token?{path:workspacePath,token}:undefined,[workspacePath,token,bodies,workspaceInstanceScope])
   const [orbitNavResult,setOrbitNavigation]=useState<{owner:OrbitOwner;value:NavigationSnapshot}>()
   const orbitNavigation=orbitNavResult?.owner===orbitOwner?orbitNavResult?.value:undefined
   const [formalVisible,setFormalVisible]=useState(true)
@@ -105,7 +107,13 @@ export default function V2RUniverseScene({bodies:storedBodies,focusId,onSelect,o
   const candidateStatus=!candidateRead?'suspended':currentCandidates?.status??'loading'
   const candidateTasks=currentCandidates?.status==='ready'?currentCandidates.tasks:NO_CANDIDATE_TASKS
   const candidateError=currentCandidates?.status==='error'?currentCandidates.message:''
-  const candidateEdges=useMemo(()=>orbitNavigation?boundCandidateEdges(candidateTasks,orbitNavigation):[],[candidateTasks,orbitNavigation])
+  const maintenanceRead=useMemo(()=>orbitOverlay.candidateVisible&&candidateRead&&onOpenMaintenanceSuggestion?candidateRead:undefined,
+    [orbitOverlay.candidateVisible,candidateRead,!!onOpenMaintenanceSuggestion])
+  const [maintenanceResult,setMaintenanceResult]=useState<{request:CandidateRead;items:D2Suggestion[];truncated:boolean;error?:boolean}>()
+  const maintenanceCurrent=maintenanceResult?.request===maintenanceRead?maintenanceResult:undefined
+  const maintenanceSuggestions=maintenanceCurrent?.items??[]
+  const maintenanceEdges=useMemo(()=>orbitNavigation?boundMaintenanceEdges(maintenanceSuggestions,orbitNavigation):[],[maintenanceCurrent,orbitNavigation])
+  const candidateEdges=useMemo(()=>orbitNavigation?[...boundCandidateEdges(candidateTasks,orbitNavigation),...maintenanceEdges]:[],[candidateTasks,orbitNavigation,maintenanceEdges])
   const [orbitNavError,setOrbitNavError]=useState('')
   const orbitRoutes=useMemo(()=>orbitNavigation?projectFormalRoutes(orbitNavigation.links,orbitNavigation.plots,bodies,scopeId,visible.map(v=>v.id)):undefined,[orbitNavigation,bodies,scopeId,visible])
   const orbitCandidates=useMemo(()=>orbitNavigation?projectCandidateRoutes(candidateEdges,orbitNavigation.plots,bodies,scopeId,visible.map(v=>v.id)):undefined,[candidateEdges,orbitNavigation,bodies,scopeId,visible])
@@ -136,6 +144,15 @@ export default function V2RUniverseScene({bodies:storedBodies,focusId,onSelect,o
       .catch(()=>{if(!controller.signal.aborted)setCandidateResult({request:candidateRead,status:'error',message:'无法读取候选分析；正式航道不受影响。'})})
     return()=>controller.abort()
   },[candidateRead])
+  useEffect(()=>{
+    if(!maintenanceRead){setMaintenanceResult(undefined);return}
+    const controller=new AbortController()
+    readD2Suggestions({...maintenanceRead.owner,signal:controller.signal},{status:'pending',kind:'cross-domain-reference',limit:100})
+      .then(page=>{if(!controller.signal.aborted)setMaintenanceResult({request:maintenanceRead,items:page.items,truncated:!!page.nextCursor})})
+      .catch(()=>{if(!controller.signal.aborted)setMaintenanceResult({request:maintenanceRead,items:[],truncated:false,error:true})})
+    return()=>controller.abort()
+  },[maintenanceRead])
+  const shownMaintenance=new Set((orbitCandidates?.rows??[]).flatMap(row=>row.edgeIds).filter(id=>id.startsWith('d2:')).map(id=>id.slice(3)))
   // A return from another window/tab can follow a permission withdrawal outside
   // this viewer. Close the old read immediately and re-check the current server.
   useEffect(()=>{
@@ -474,6 +491,10 @@ export default function V2RUniverseScene({bodies:storedBodies,focusId,onSelect,o
       </fieldset>}
       {orbitOverlay.learningVisible&&<><label>聚焦实际学习计划<select value={orbitOverlay.learningRouteId} onChange={e=>setOrbitOverlay(o=>({...o,learningRouteId:e.target.value}))}><option value="">不聚焦</option>{orbitNavigation.routes.map(r=><option key={r.id} value={r.id}>{r.scope}</option>)}</select></label>{orbitOverlay.learningRouteId&&<ul aria-label="真实学习顺序">{orbitNavigation.routes.find(r=>r.id===orbitOverlay.learningRouteId)?.steps.filter(s=>!s.done&&!s.missing).slice(0,32).map(s=><li key={s.number}>{s.number}. {s.name}</li>)}</ul>}</>}
       {orbitOverlay.candidateVisible&&<section aria-label="只读候选关系" data-testid="v2r-orbit-candidates" data-candidate-status={candidateStatus} aria-busy={candidateStatus==='loading'}><h4>候选关系 · 只读</h4><button type="button" onClick={()=>refreshCandidates(n=>n+1)}>刷新候选</button>{candidateStatus==='loading'||candidateStatus==='suspended'?<p role="status">正在核对当前工作区的候选及资料权限…</p>:candidateError?<p role="status">{candidateError}</p>:orbitCandidates?.rows.length?<ul>{orbitCandidates.rows.map(row=><li key={row.id} data-candidate-orbit-id={row.id}>{row.sourceLabel} ··· {row.targetLabel} · {row.count} 项待审</li>)}</ul>:<p>当前视角无可分辨的已绑定候选路径。同一显示天体内或未归属的候选请在候选分析台查看。</p>}</section>}
+      {orbitOverlay.candidateVisible&&onOpenMaintenanceSuggestion&&<section aria-label="巡检候选建议" data-testid="v2r-d2-orbit-candidates">
+        {maintenanceCurrent?.error?<p role="status">未能读取巡检建议；正式航道不受影响。</p>:!maintenanceCurrent?<p role="status">核对当前建议…</p>:<ul>{maintenanceSuggestions.filter(s=>shownMaintenance.has(s.id)).map(s=><li key={s.id}><button type="button" data-suggestion-id={s.id} onClick={()=>onOpenMaintenanceSuggestion(s.id)}>{s.endpoints.map(e=>e.title).join(' ↔ ')} · 查看建议</button></li>)}</ul>}
+        {maintenanceCurrent?.truncated&&<p>仅显示最近 100 条候选，完整记录在统一建议区。</p>}
+      </section>}
       {formalVisible&&<ul>{orbitRoutes?.rows.map(row=><li key={row.id} data-orbit-route-id={row.id} data-edge-ids={JSON.stringify(row.edgeIds)}>{row.sourceLabel} → {row.targetLabel} · {row.count} 条正式关系</li>)}</ul>}
       {formalVisible&&!orbitRoutes?.rows.length&&<p>当前视角无可显示的跨域正式航道。</p>}
     </section>}
