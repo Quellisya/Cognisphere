@@ -242,3 +242,5 @@ qa/g3_rework_resume_browser.py text eol=crlf -whitespace
 qa/g3_rework_review_diagnostics.py text eol=crlf -whitespace
 qa/g3_rework_snapshot.py -text -whitespace
 server.py text eol=lf
+
+docs/v2r/G3_POST_ACCEPTANCE_REWORK_20261226.md text eol=crlf

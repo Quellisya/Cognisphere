@@ -79,3 +79,7 @@ D1/D2 将四项要求纳入制作范围，G3 在真实个人宇宙中逐项实�
 ## G3 亲验第二次整改（2026-12-26 14:40，UTC+8）
 
 本轮 G3 未通过，工作台回归核心学习；全局拓展图与个人知识图明确分离，按用户主动目标、授权与真实证据生成，节点仅经选择、预览、确认后进入个人待建网络。悬浮 AI 向导合并候选分析/协作/建星/建域等二级功能，认知核心提供真实缺口指导与近期评价，导航查找与实际路线分开，工作台集合看板突出真实复习状态。完整八项规格及阶段边界见 [G3 创造者反馈](G3_FEEDBACK_20261226.md)。
+
+## S10 G3 放行后主助手执行重构（2026-12-26 16:10/16:13）
+
+创造者明确要求把新问题拆成后续工单并继续主线。G3基础放行；新增[#126](https://github.com/Quellisya/Cognisphere/issues/126)、[#128](https://github.com/Quellisya/Cognisphere/issues/128)、[#129](https://github.com/Quellisya/Cognisphere/issues/129)、[#127](https://github.com/Quellisya/Cognisphere/issues/127)、[#125](https://github.com/Quellisya/Cognisphere/issues/125)独立开放，依次接入E1、E3/E4、E5–E7、G4及F2/F3。完整[架构与实做合同](G3_POST_ACCEPTANCE_REWORK_20261226.md)；内置能力兼容，禁止CLI绕产品服务。
