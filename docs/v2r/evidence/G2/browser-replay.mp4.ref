@@ -1,0 +1,11 @@
+# G2 实机静音录像原档
+
+R07 课程与协作审批主段
+文件 browser-run/videos/01-course-and-AI-01-actual-silent.mp4
+SHA256 b54df3f7a4b28ef1e0fc82c760b2e47e7bc54ea60842798c2d75b4896d636ee5
+原始采集 212 帧，呈现 31.333 秒。八段完整录像及逐帧映射见 browser-run/video-encoding-verified.json 与 browser-report.md。
+
+R08 J02 GUI 配置、实际超时和显式重试的连续实机录像
+文件 supplement-r08-attempt04/videos/j02-03-actual-silent.mp4
+SHA256 7618ae5161749ae5b00f20ac847250f4f3f2cff6b4221960fe99ff9fade3ca0c
+原始采集 37 帧，呈现 50.467 秒。J11 和 AT07 录像、连续采集源及逐帧映射见 supplement-r08-attempt04/video-encoding-verified.json 与 supplement-r08-report.md。

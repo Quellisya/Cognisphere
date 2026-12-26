@@ -4,6 +4,8 @@
 
 G0 由创造者于 2026-12-24 22:44:50（UTC+8）明确批准通过，见 [签收](evidence/G0/owner.md)。S08 后续产品默认轻量知识管理、按需3D与形象化成长。A3 参考收集可与 A1 并行，A5 起须先通过 A1 和 A4。A1 跟踪 [启动检查 403](https://github.com/Quellisya/Cognisphere/issues/83#issuecomment-7948751634)。所有历史复用项等待新口径复测。下表按工单键维护，证据目录为 evidence/工单键/。状态取未开始、进行中、阻塞、失败、待复核、通过。状态变化同时记录提交、实测范围、差距、证据路径及下一步。
 
+2026-12-26 创造者明确签收 G2，正式进度 **23/40**。D1 按原生依赖启动。四项体验反馈纳入中期制作与实机验收。[G2 签收](evidence/G2/owner.md) · [#124 新增反馈](https://github.com/Quellisya/Cognisphere/issues/124#issuecomment-8081575935)
+
 |键|状态|交付|记录|
 |---|---|---|---|
 |A1|通过|隔离复现个人宇宙首次失败|冻结 148df76 独立重建，首击/普通消息/个人演示差异实测；测试端口 403 修正，来源负控仍拒绝；[报告](evidence/A1/report.md) · [独立复核](evidence/A1/review.md) · [录像](evidence/A1/first-use.webm)。仅 A1 通过，不代表新版体验通过。|
@@ -28,7 +30,7 @@ G0 由创造者于 2026-12-24 22:44:50（UTC+8）明确批准通过，见 [签�
 |C4|通过|对话共建并选择性导入星系|普通建星与显式建域、增量复用/歧义隔离/选择依赖、资料与历史分类、AI独立笔记同ID、C2 v2匿名元数据导入；六族持久环境配方和原创多视概念图册，A2/A10深空及A7原资产实际接入。149前端测试、真实Chrome R03、两阶段中断恢复与独审通过。[报告](evidence/C4/report.md) · [独审](evidence/C4/review.md) · [六族概念图册](evidence/C4/planet-atlas/README.md) · [实际类型](evidence/C4/actual-six-planet-family-picker-desktop.png)。D完整3D生态、C5/G2/#124未验。|
 |C5|通过|从碎片补齐多层与类比候选|真实原生分支并行、候选多层/类比、稳定证据指针、同名歧义与依赖、局部超时/预算/取消撤权/真实复习目标建议，C4人工确认才收录；S09-P原创三维认知天文仪、三族星系、四层航道、实际跨域往返与远近LOD。165前端测试、R08真实视觉+R09同冻结互补业务回归、独审通过。[报告](evidence/C5/report.md) · [独审](evidence/C5/review.md) · [真实宇宙](evidence/C5/actual-C5-four-independent-orbit-overlays.png)。真实外部模型、C6/G2/D1及#124未验。|
 |C6|通过|跨会话回忆和分层清理|真实跨会话、拒存、手动与周期分层清理、独立长期记忆、一次性明确外发；真实单会话草稿CAS及排除/并发ABA逻辑物理零残留；C3/C4/C5同ID任务、暂停重启且不重放、候选安全结构/新scope、源清理失效；S09-P原A7三态同身份、按需3D/统一阅读抽屉。181前端测试、真实Chrome R12及独审通过。[报告](evidence/C6/report.md) · [独审](evidence/C6/review.md) · [实际向导](evidence/C6/actual-C6-reader-requested-light-guide-same-draft.png)。G2真实授权模型及创造者验收仍未通过。|
-|G2|阻塞|独立核验多轮协作与权限|C1–C6均通过；固定CPU 14套+真实故障/费用专项，AT05新增按需装载、185前端测试，真实DeepSeek 28次/0.148676元保守估价（无用户资料），长路径检查点根因及实际C3–C6共享修复通过。R01/R02部分真实浏览器证据保留，R03/R04预检因现有GPU负载未启动；最终同候选完整回放/录像和创作者亲验仍待。[交接](evidence/G2/HANDOFF.md) · [固定CPU](evidence/G2/local-api-report.md) · [真实模型](evidence/G2/real-deepseek-report.md) · [Windows专项](evidence/G2/windows-checkpoint-report.md)。不放行D。|
+|G2|通过|独立核验多轮协作与权限|创造者明确签收基线 `6623504d`。固定 CPU 14套、真实 DeepSeek 28次（合成数据，¥0.148676 保守估算）、R07 四段实机录屏及 R08 同候选 J11/AT07/J02 补验与独审均归档。#124 四项体验反馈为中期硬条件，D1 按依赖启动。[签收](evidence/G2/owner.md) · [报告](evidence/G2/report.md) · [R07 独审](evidence/G2/review.md) · [R08 独审](evidence/G2/supplement-r08-review.md) · [录像索引](evidence/G2/browser-replay.mp4.ref)|
 |D1|未开始|在地表找到刚刚对话创建的知识|等待 G2|
 |D2|未开始|让向导巡检整张星图并持续维护|等待 D1|
 |D3|未开始|审查跨域类比并撤回自动关联|等待 D2|

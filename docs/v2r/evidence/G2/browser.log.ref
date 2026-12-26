@@ -1,0 +1,11 @@
+# G2 脱敏浏览器网络原日志
+
+R07 固定响应实机四段
+文件 browser-run/browser.log
+大小 290020 字节
+SHA256 0c8e4e37872bfaa7242a50f6d9745b8291051403ebc9924f4c09eba261d8d322
+
+R08 attempt04 同生产候选三项实机补验
+文件 supplement-r08-attempt04/browser.log
+大小 78946 字节
+SHA256 f38fce49af6d55d18e0aa1e94f15bb37c5a45ace54376f01f3266594c96ca7e6
