@@ -1,0 +1,67 @@
+{
+  "status": "passed",
+  "aIdentity": {
+    "workspaceId": "015fef6a-89c8-4db4-a1d1-de97fd5a9dbc",
+    "restoreInstance": null,
+    "profileKeySha256": "4936c9c992c4c49fa2c57a5e8be08145ce205dfbd97d6026abba1babcca09379"
+  },
+  "bIdentity": {
+    "workspaceId": "0b08d65b-1057-4420-9808-ee8c8b75607f",
+    "restoreInstance": null,
+    "profileKeySha256": "c16228dc72e72d4b9dd99cea52e83c0342d41dcc20f6a3e955d7272720ec7573"
+  },
+  "scopeId": "be101d95-31cb-4b6a-b593-ba91fc5c46bd",
+  "aConversationId": "936b6544-8d8c-41a2-86e0-7c7da17edf9c",
+  "bConversationId": "0bbc8da5-fc4b-45ac-afae-76fc38dc3a28",
+  "bOriginalNoteId": "709b09df-cec7-4d6c-b2f1-9466edc9d311",
+  "fixtureOnly": true,
+  "externalModelRequests": 0,
+  "originalNativeProviderCalls": 2,
+  "toolFollowups": 0,
+  "providerCalls": [
+    {
+      "lane": "ui",
+      "payloadSha256": "2caa26d887582616123fbf92e31da8ae708ebec2bc54d474463deef05d736279",
+      "released": true
+    },
+    {
+      "lane": "tcp",
+      "payloadSha256": "bc81fb6acc33ed56a9508a8e2accc828094dfee5079f2176520d08c991d98b89",
+      "released": true
+    }
+  ],
+  "browserOutcomes": [
+    {
+      "kind": "transport-failed",
+      "failure": "net::ERR_ABORTED",
+      "at": 312.0
+    }
+  ],
+  "actualWorkspaceOpenHTTP": 200,
+  "connectedOldPathHTTP": 409,
+  "connectedOldPathDetail": "工作区已切换，请重新打开",
+  "switchedWhileBothHeld": true,
+  "releasedOnlyInB": true,
+  "bOldScopeHTTP": 403,
+  "staleAPathHTTP": 409,
+  "bOldConversationHTTP": 404,
+  "explicitCancelActions": 0,
+  "aBeforeAndAfterSnapshotSha256": "de3407c3dd79bc9ad113465173c33f461fd48a7f0461c860f6a80a04ef4e5a66",
+  "bBeforeAndAfterSnapshotSha256": "66fcf59d53478e42d4e52dbcafed6073d5001fadec1053484f7cea9bcd0962cd",
+  "aBusinessAndJournalUnchanged": true,
+  "bBusinessAndJournalUnchanged": true,
+  "noCandidateRegistered": true,
+  "noScopeAutoSelectedOnReturn": true,
+  "releaseTimelineMs": {
+    "BActualActive": 484.0,
+    "explicitRelease": 687.0,
+    "ui": {
+      "entered": 0.0,
+      "released": 687.0
+    },
+    "tcp": {
+      "entered": 234.0,
+      "released": 687.0
+    }
+  }
+}

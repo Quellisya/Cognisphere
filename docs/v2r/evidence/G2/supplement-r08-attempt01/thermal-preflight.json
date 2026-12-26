@@ -1,0 +1,33 @@
+{
+  "samples": [
+    {
+      "at": "2026-12-26T09:01:38.2241701+08:00",
+      "cpu": 7.1,
+      "gpu": [
+        {
+          "temperature": 50,
+          "utilization": 0,
+          "memoryMiB": 0
+        }
+      ]
+    },
+    {
+      "at": "2026-12-26T09:02:15.9191533+08:00",
+      "cpu": 4.4,
+      "gpu": [
+        {
+          "temperature": 50,
+          "utilization": 0,
+          "memoryMiB": 0
+        }
+      ]
+    }
+  ],
+  "passed": true,
+  "limits": {
+    "minimumGapSeconds": 30,
+    "temperatureCMax": 65,
+    "cpuStrictMax": 45,
+    "gpuUtilizationStrictMax": 25
+  }
+}

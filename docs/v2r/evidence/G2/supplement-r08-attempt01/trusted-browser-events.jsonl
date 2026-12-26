@@ -1,0 +1,276 @@
+{"kind": "click", "trusted": true, "relativeMs": 268.0999999999767, "tag": "button", "role": null, "testId": null, "aria": null, "x": 561, "y": 399, "button": "创建工作区", "segment": "j11", "elapsedMs": 7047.164}
+{"kind": "input", "trusted": true, "relativeMs": 288, "tag": "input", "role": null, "testId": null, "aria": null, "segment": "j11", "elapsedMs": 7065.793}
+{"kind": "change", "trusted": true, "relativeMs": 313.5999999999767, "tag": "input", "role": null, "testId": null, "aria": null, "segment": "j11", "elapsedMs": 7090.957}
+{"kind": "click", "trusted": true, "relativeMs": 313.89999999990687, "tag": "button", "role": null, "testId": null, "aria": null, "x": 650, "y": 517, "button": "创建并进入", "segment": "j11", "elapsedMs": 7091.349}
+{"kind": "click", "trusted": true, "relativeMs": 364.0999999999767, "tag": "button", "role": null, "testId": null, "aria": null, "x": 1175, "y": 170, "button": "新建星系 ＋", "segment": "j11", "elapsedMs": 7600.64}
+{"kind": "input", "trusted": true, "relativeMs": 389.9000000000233, "tag": "input", "role": null, "testId": null, "aria": null, "segment": "j11", "elapsedMs": 7626.408}
+{"kind": "change", "trusted": true, "relativeMs": 397.9000000000233, "tag": "input", "role": null, "testId": null, "aria": null, "segment": "j11", "elapsedMs": 7633.89}
+{"kind": "input", "trusted": true, "relativeMs": 399.4000000000233, "tag": "input", "role": null, "testId": null, "aria": null, "segment": "j11", "elapsedMs": 7635.419}
+{"kind": "change", "trusted": true, "relativeMs": 404.5999999999767, "tag": "input", "role": null, "testId": null, "aria": null, "segment": "j11", "elapsedMs": 7640.661}
+{"kind": "input", "trusted": true, "relativeMs": 405.80000000004657, "tag": "input", "role": null, "testId": null, "aria": null, "segment": "j11", "elapsedMs": 7641.899}
+{"kind": "change", "trusted": true, "relativeMs": 428, "tag": "input", "role": null, "testId": null, "aria": null, "segment": "j11", "elapsedMs": 7664.129}
+{"kind": "click", "trusted": true, "relativeMs": 428.80000000004657, "tag": "button", "role": null, "testId": null, "aria": null, "x": 599, "y": 608, "button": "保存", "segment": "j11", "elapsedMs": 7664.776}
+{"kind": "click", "trusted": true, "relativeMs": 474.30000000004657, "tag": "span", "role": null, "testId": null, "aria": null, "x": 358, "y": 546, "button": "J11-B 隔离星系\n星系\n›", "segment": "j11", "elapsedMs": 7710.275}
+{"kind": "click", "trusted": true, "relativeMs": 567.6999999999534, "tag": "button", "role": null, "testId": null, "aria": null, "x": 506, "y": 540, "button": "新建行星", "segment": "j11", "elapsedMs": 7803.805}
+{"kind": "input", "trusted": true, "relativeMs": 595.9000000000233, "tag": "input", "role": null, "testId": null, "aria": null, "segment": "j11", "elapsedMs": 7832.777}
+{"kind": "change", "trusted": true, "relativeMs": 603.3000000000466, "tag": "input", "role": null, "testId": null, "aria": null, "segment": "j11", "elapsedMs": 7839.254}
+{"kind": "input", "trusted": true, "relativeMs": 604.5, "tag": "input", "role": null, "testId": null, "aria": null, "segment": "j11", "elapsedMs": 7840.325}
+{"kind": "change", "trusted": true, "relativeMs": 607.8000000000466, "tag": "input", "role": null, "testId": null, "aria": null, "segment": "j11", "elapsedMs": 7843.847}
+{"kind": "input", "trusted": true, "relativeMs": 609.5, "tag": "input", "role": null, "testId": null, "aria": null, "segment": "j11", "elapsedMs": 7846.182}
+{"kind": "change", "trusted": true, "relativeMs": 637.5, "tag": "input", "role": null, "testId": null, "aria": null, "segment": "j11", "elapsedMs": 7873.524}
+{"kind": "click", "trusted": true, "relativeMs": 638.0999999999767, "tag": "button", "role": null, "testId": null, "aria": null, "x": 372, "y": 719, "button": "保存", "segment": "j11", "elapsedMs": 7873.925}
+{"kind": "click", "trusted": true, "relativeMs": 123.59999999997672, "tag": "button", "role": null, "testId": null, "aria": null, "x": 1281, "y": 170, "button": "捕获想法", "segment": "j11", "elapsedMs": 8381.209}
+{"kind": "input", "trusted": true, "relativeMs": 482.30000000004657, "tag": "textarea", "role": null, "testId": null, "aria": null, "segment": "j11", "elapsedMs": 8739.718}
+{"kind": "input", "trusted": true, "relativeMs": 483.80000000004657, "tag": "textarea", "role": null, "testId": null, "aria": null, "segment": "j11", "elapsedMs": 8741.149}
+{"kind": "input", "trusted": true, "relativeMs": 483.9000000000233, "tag": "textarea", "role": null, "testId": null, "aria": null, "segment": "j11", "elapsedMs": 8741.553}
+{"kind": "input", "trusted": true, "relativeMs": 484, "tag": "textarea", "role": null, "testId": null, "aria": null, "segment": "j11", "elapsedMs": 8741.88}
+{"kind": "change", "trusted": true, "relativeMs": 489.20000000006985, "tag": "textarea", "role": null, "testId": null, "aria": null, "segment": "j11", "elapsedMs": 8746.442}
+{"kind": "input", "trusted": true, "relativeMs": 490.5999999999767, "tag": "input", "role": null, "testId": null, "aria": null, "segment": "j11", "elapsedMs": 8747.454}
+{"kind": "change", "trusted": true, "relativeMs": 573.5, "tag": "input", "role": null, "testId": null, "aria": null, "segment": "j11", "elapsedMs": 8831.542}
+{"kind": "click", "trusted": true, "relativeMs": 574.7000000000698, "tag": "button", "role": null, "testId": null, "aria": null, "x": 680, "y": 574, "button": "保存笔记", "segment": "j11", "elapsedMs": 8840.763}
+{"kind": "click", "trusted": true, "relativeMs": 655.4000000000233, "tag": "button", "role": null, "testId": null, "aria": null, "x": 680, "y": 657, "button": "关闭", "segment": "j11", "elapsedMs": 8912.552}
+{"kind": "click", "trusted": true, "relativeMs": 682.0999999999767, "tag": "button", "role": null, "testId": null, "aria": null, "x": 1295, "y": 36, "button": "返回工作台", "segment": "j11", "elapsedMs": 8939.388}
+{"kind": "input", "trusted": true, "relativeMs": 698.8000000000466, "tag": "input", "role": null, "testId": null, "aria": null, "segment": "j11", "elapsedMs": 8955.904}
+{"kind": "change", "trusted": true, "relativeMs": 730.5999999999767, "tag": "input", "role": null, "testId": null, "aria": null, "segment": "j11", "elapsedMs": 8988.124}
+{"kind": "click", "trusted": true, "relativeMs": 731.2000000000698, "tag": "span", "role": null, "testId": null, "aria": null, "x": 1007, "y": 445, "button": "J11-B 独立原文\nJ11-B 合成原作者\n›", "segment": "j11", "elapsedMs": 8988.526}
+{"kind": "click", "trusted": true, "relativeMs": 784.3000000000466, "tag": "button", "role": null, "testId": null, "aria": null, "x": 393, "y": 164, "button": "编辑笔记", "segment": "j11", "elapsedMs": 9041.547}
+{"kind": "click", "trusted": true, "relativeMs": 836.2000000000698, "tag": "summary", "role": null, "testId": null, "aria": null, "x": 683, "y": 681, "segment": "j11", "elapsedMs": 9093.201}
+{"kind": "input", "trusted": false, "relativeMs": 840.9000000000233, "tag": "select", "role": null, "testId": null, "aria": null, "segment": "j11", "elapsedMs": 9097.993}
+{"kind": "change", "trusted": false, "relativeMs": 841, "tag": "select", "role": null, "testId": null, "aria": null, "segment": "j11", "elapsedMs": 9098.421}
+{"kind": "click", "trusted": true, "relativeMs": 858.5999999999767, "tag": "button", "role": null, "testId": null, "aria": null, "x": 680, "y": 667, "button": "添加投影", "segment": "j11", "elapsedMs": 9115.82}
+{"kind": "click", "trusted": true, "relativeMs": 910.3000000000466, "tag": "button", "role": null, "testId": null, "aria": null, "x": 680, "y": 311, "button": "关闭", "segment": "j11", "elapsedMs": 9167.424}
+{"kind": "click", "trusted": true, "relativeMs": 935.5999999999767, "tag": "button", "role": null, "testId": null, "aria": null, "x": 1295, "y": 36, "button": "返回工作台", "segment": "j11", "elapsedMs": 9193.035}
+{"kind": "click", "trusted": true, "relativeMs": 960, "tag": "button", "role": null, "testId": null, "aria": null, "x": 282, "y": 164, "button": "返回笔记列表", "segment": "j11", "elapsedMs": 9217.749}
+{"kind": "keydown", "trusted": true, "relativeMs": 967.5, "tag": "input", "role": null, "testId": null, "aria": null, "segment": "j11", "elapsedMs": 9224.338}
+{"kind": "input", "trusted": true, "relativeMs": 968.2000000000698, "tag": "input", "role": null, "testId": null, "aria": null, "segment": "j11", "elapsedMs": 9225.177}
+{"kind": "change", "trusted": true, "relativeMs": 996.8000000000466, "tag": "input", "role": null, "testId": null, "aria": null, "segment": "j11", "elapsedMs": 9253.991}
+{"kind": "click", "trusted": true, "relativeMs": 997.0999999999767, "tag": "button", "role": null, "testId": null, "aria": null, "x": 1127, "y": 55, "button": "AI 向导", "segment": "j11", "elapsedMs": 9254.527}
+{"kind": "click", "trusted": true, "relativeMs": 1372.8000000000466, "tag": "button", "role": null, "testId": "v2r-c6-open-memory", "aria": null, "x": 974, "y": 299, "button": "记忆与历史", "segment": "j11", "elapsedMs": 9629.843}
+{"kind": "click", "trusted": true, "relativeMs": 1727, "tag": "button", "role": null, "testId": null, "aria": null, "x": 1066, "y": 226, "button": "本地记忆", "segment": "j11", "elapsedMs": 9984.817}
+{"kind": "click", "trusted": true, "relativeMs": 1742.8000000000466, "tag": "button", "role": null, "testId": null, "aria": null, "x": 1066, "y": 288, "button": "会话历史", "segment": "j11", "elapsedMs": 9999.886}
+{"kind": "click", "trusted": true, "relativeMs": 1760.3000000000466, "tag": "button", "role": null, "testId": null, "aria": null, "x": 1293, "y": 479, "button": "新建会话", "segment": "j11", "elapsedMs": 10017.323}
+{"kind": "input", "trusted": true, "relativeMs": 1773, "tag": "input", "role": null, "testId": null, "aria": null, "segment": "j11", "elapsedMs": 10030.155}
+{"kind": "input", "trusted": false, "relativeMs": 1778.4000000000233, "tag": "select", "role": null, "testId": null, "aria": null, "segment": "j11", "elapsedMs": 10035.613}
+{"kind": "change", "trusted": false, "relativeMs": 1778.5999999999767, "tag": "select", "role": null, "testId": null, "aria": null, "segment": "j11", "elapsedMs": 10035.97}
+{"kind": "change", "trusted": true, "relativeMs": 1796.4000000000233, "tag": "input", "role": null, "testId": null, "aria": null, "segment": "j11", "elapsedMs": 10053.547}
+{"kind": "click", "trusted": true, "relativeMs": 1796.7000000000698, "tag": "button", "role": null, "testId": null, "aria": null, "x": 1066, "y": 704, "button": "建立新会话", "segment": "j11", "elapsedMs": 10053.958}
+{"kind": "click", "trusted": true, "relativeMs": 1883.9000000000233, "tag": "button", "role": null, "testId": null, "aria": null, "x": 871, "y": 696, "button": "打开同一向导会话", "segment": "j11", "elapsedMs": 10141.563}
+{"kind": "input", "trusted": true, "relativeMs": 1981.8000000000466, "tag": "textarea", "role": null, "testId": null, "aria": "消息", "segment": "j11", "elapsedMs": 10239.353}
+{"kind": "change", "trusted": true, "relativeMs": 2293.4000000000233, "tag": "textarea", "role": null, "testId": null, "aria": "消息", "segment": "j11", "elapsedMs": 10550.485}
+{"kind": "click", "trusted": true, "relativeMs": 2293.70000000007, "tag": "button", "role": null, "testId": null, "aria": null, "x": 1303, "y": 36, "button": "收起向导", "segment": "j11", "elapsedMs": 10550.937}
+{"kind": "click", "trusted": true, "relativeMs": 2696.0999999999767, "tag": "summary", "role": null, "testId": null, "aria": null, "x": 1290, "y": 55, "segment": "j11", "elapsedMs": 10953.106}
+{"kind": "click", "trusted": true, "relativeMs": 2722.5, "tag": "button", "role": null, "testId": null, "aria": null, "x": 1237, "y": 259, "button": "关闭工作区", "segment": "j11", "elapsedMs": 10979.483}
+{"kind": "click", "trusted": true, "relativeMs": 2790.9000000000233, "tag": "button", "role": null, "testId": null, "aria": null, "x": 618, "y": 399, "button": "创建工作区", "segment": "j11", "elapsedMs": 11048.02}
+{"kind": "input", "trusted": true, "relativeMs": 2800.3000000000466, "tag": "input", "role": null, "testId": null, "aria": null, "segment": "j11", "elapsedMs": 11057.624}
+{"kind": "change", "trusted": true, "relativeMs": 2843.9000000000233, "tag": "input", "role": null, "testId": null, "aria": null, "segment": "j11", "elapsedMs": 11101.172}
+{"kind": "click", "trusted": true, "relativeMs": 2844.20000000007, "tag": "button", "role": null, "testId": null, "aria": null, "x": 650, "y": 581, "button": "创建并进入", "segment": "j11", "elapsedMs": 11101.582}
+{"kind": "click", "trusted": true, "relativeMs": 202.79999999993015, "tag": "button", "role": null, "testId": null, "aria": null, "x": 1175, "y": 170, "button": "新建星系 ＋", "segment": "j11", "elapsedMs": 11360.368}
+{"kind": "input", "trusted": true, "relativeMs": 216.19999999995343, "tag": "input", "role": null, "testId": null, "aria": null, "segment": "j11", "elapsedMs": 11373.615}
+{"kind": "change", "trusted": true, "relativeMs": 222.19999999995343, "tag": "input", "role": null, "testId": null, "aria": null, "segment": "j11", "elapsedMs": 11379.628}
+{"kind": "input", "trusted": true, "relativeMs": 223.69999999995343, "tag": "input", "role": null, "testId": null, "aria": null, "segment": "j11", "elapsedMs": 11381.273}
+{"kind": "change", "trusted": true, "relativeMs": 227.5, "tag": "input", "role": null, "testId": null, "aria": null, "segment": "j11", "elapsedMs": 11384.879}
+{"kind": "input", "trusted": true, "relativeMs": 228.69999999995343, "tag": "input", "role": null, "testId": null, "aria": null, "segment": "j11", "elapsedMs": 11386.036}
+{"kind": "change", "trusted": true, "relativeMs": 249.90000000002328, "tag": "input", "role": null, "testId": null, "aria": null, "segment": "j11", "elapsedMs": 11407.302}
+{"kind": "click", "trusted": true, "relativeMs": 250.69999999995343, "tag": "button", "role": null, "testId": null, "aria": null, "x": 599, "y": 608, "button": "保存", "segment": "j11", "elapsedMs": 11408.199}
+{"kind": "click", "trusted": true, "relativeMs": 298.5999999999767, "tag": "span", "role": null, "testId": null, "aria": null, "x": 358, "y": 546, "button": "C3 合成系统 C3_SYNTHETIC_PRIVATE_TITLE_F6\n星系\n›", "segment": "j11", "elapsedMs": 11456.125}
+{"kind": "click", "trusted": true, "relativeMs": 343.5999999999767, "tag": "button", "role": null, "testId": null, "aria": null, "x": 105, "y": 603, "button": "新建行星", "segment": "j11", "elapsedMs": 11501.019}
+{"kind": "input", "trusted": true, "relativeMs": 358.29999999993015, "tag": "input", "role": null, "testId": null, "aria": null, "segment": "j11", "elapsedMs": 11516.172}
+{"kind": "change", "trusted": true, "relativeMs": 381.5999999999767, "tag": "input", "role": null, "testId": null, "aria": null, "segment": "j11", "elapsedMs": 11539.071}
+{"kind": "input", "trusted": true, "relativeMs": 386.5999999999767, "tag": "input", "role": null, "testId": null, "aria": null, "segment": "j11", "elapsedMs": 11544.226}
+{"kind": "change", "trusted": true, "relativeMs": 390.29999999993015, "tag": "input", "role": null, "testId": null, "aria": null, "segment": "j11", "elapsedMs": 11547.457}
+{"kind": "input", "trusted": true, "relativeMs": 391.29999999993015, "tag": "input", "role": null, "testId": null, "aria": null, "segment": "j11", "elapsedMs": 11548.464}
+{"kind": "change", "trusted": true, "relativeMs": 430, "tag": "input", "role": null, "testId": null, "aria": null, "segment": "j11", "elapsedMs": 11587.94}
+{"kind": "click", "trusted": true, "relativeMs": 431.19999999995343, "tag": "button", "role": null, "testId": null, "aria": null, "x": 372, "y": 719, "button": "保存", "segment": "j11", "elapsedMs": 11588.636}
+{"kind": "click", "trusted": true, "relativeMs": 138.59999999997672, "tag": "button", "role": null, "testId": null, "aria": null, "x": 611, "y": 486, "button": "新建星系", "segment": "j11", "elapsedMs": 11762.887}
+{"kind": "input", "trusted": true, "relativeMs": 153.59999999997672, "tag": "input", "role": null, "testId": null, "aria": null, "segment": "j11", "elapsedMs": 11777.951}
+{"kind": "change", "trusted": true, "relativeMs": 159.79999999993015, "tag": "input", "role": null, "testId": null, "aria": null, "segment": "j11", "elapsedMs": 11784.012}
+{"kind": "input", "trusted": true, "relativeMs": 160.89999999990687, "tag": "input", "role": null, "testId": null, "aria": null, "segment": "j11", "elapsedMs": 11785.086}
+{"kind": "change", "trusted": true, "relativeMs": 165, "tag": "input", "role": null, "testId": null, "aria": null, "segment": "j11", "elapsedMs": 11789.275}
+{"kind": "input", "trusted": true, "relativeMs": 166, "tag": "input", "role": null, "testId": null, "aria": null, "segment": "j11", "elapsedMs": 11790.151}
+{"kind": "change", "trusted": true, "relativeMs": 180.69999999995343, "tag": "input", "role": null, "testId": null, "aria": null, "segment": "j11", "elapsedMs": 11805.085}
+{"kind": "click", "trusted": true, "relativeMs": 181.29999999993015, "tag": "button", "role": null, "testId": null, "aria": null, "x": 521, "y": 608, "button": "保存", "segment": "j11", "elapsedMs": 11805.644}
+{"kind": "click", "trusted": true, "relativeMs": 222, "tag": "span", "role": null, "testId": null, "aria": null, "x": 358, "y": 606, "button": "C3 合成跨域\n星系\n›", "segment": "j11", "elapsedMs": 11846.281}
+{"kind": "click", "trusted": true, "relativeMs": 251, "tag": "button", "role": null, "testId": null, "aria": null, "x": 506, "y": 540, "button": "新建行星", "segment": "j11", "elapsedMs": 11875.216}
+{"kind": "input", "trusted": true, "relativeMs": 265.19999999995343, "tag": "input", "role": null, "testId": null, "aria": null, "segment": "j11", "elapsedMs": 11889.982}
+{"kind": "change", "trusted": true, "relativeMs": 287.39999999990687, "tag": "input", "role": null, "testId": null, "aria": null, "segment": "j11", "elapsedMs": 11911.578}
+{"kind": "input", "trusted": true, "relativeMs": 288.39999999990687, "tag": "input", "role": null, "testId": null, "aria": null, "segment": "j11", "elapsedMs": 11912.685}
+{"kind": "change", "trusted": true, "relativeMs": 295.19999999995343, "tag": "input", "role": null, "testId": null, "aria": null, "segment": "j11", "elapsedMs": 11919.473}
+{"kind": "input", "trusted": true, "relativeMs": 296.5, "tag": "input", "role": null, "testId": null, "aria": null, "segment": "j11", "elapsedMs": 11921.011}
+{"kind": "change", "trusted": true, "relativeMs": 316.79999999993015, "tag": "input", "role": null, "testId": null, "aria": null, "segment": "j11", "elapsedMs": 11941.06}
+{"kind": "click", "trusted": true, "relativeMs": 317.39999999990687, "tag": "button", "role": null, "testId": null, "aria": null, "x": 372, "y": 719, "button": "保存", "segment": "j11", "elapsedMs": 11941.536}
+{"kind": "click", "trusted": true, "relativeMs": 113.20000000006985, "tag": "button", "role": null, "testId": null, "aria": null, "x": 1281, "y": 170, "button": "捕获想法", "segment": "j11", "elapsedMs": 12085.213}
+{"kind": "input", "trusted": true, "relativeMs": 466.70000000006985, "tag": "textarea", "role": null, "testId": null, "aria": null, "segment": "j11", "elapsedMs": 12438.817}
+{"kind": "input", "trusted": true, "relativeMs": 467.5, "tag": "textarea", "role": null, "testId": null, "aria": null, "segment": "j11", "elapsedMs": 12439.275}
+{"kind": "input", "trusted": true, "relativeMs": 467.60000000009313, "tag": "textarea", "role": null, "testId": null, "aria": null, "segment": "j11", "elapsedMs": 12439.572}
+{"kind": "input", "trusted": true, "relativeMs": 467.60000000009313, "tag": "textarea", "role": null, "testId": null, "aria": null, "segment": "j11", "elapsedMs": 12439.941}
+{"kind": "change", "trusted": true, "relativeMs": 472.10000000009313, "tag": "textarea", "role": null, "testId": null, "aria": null, "segment": "j11", "elapsedMs": 12443.736}
+{"kind": "input", "trusted": true, "relativeMs": 473.20000000006985, "tag": "input", "role": null, "testId": null, "aria": null, "segment": "j11", "elapsedMs": 12444.765}
+{"kind": "change", "trusted": true, "relativeMs": 493, "tag": "input", "role": null, "testId": null, "aria": null, "segment": "j11", "elapsedMs": 12464.649}
+{"kind": "click", "trusted": true, "relativeMs": 493.5, "tag": "button", "role": null, "testId": null, "aria": null, "x": 680, "y": 574, "button": "保存笔记", "segment": "j11", "elapsedMs": 12465.114}
+{"kind": "click", "trusted": true, "relativeMs": 584.6000000000931, "tag": "button", "role": null, "testId": null, "aria": null, "x": 680, "y": 657, "button": "关闭", "segment": "j11", "elapsedMs": 12556.253}
+{"kind": "click", "trusted": true, "relativeMs": 612.5, "tag": "button", "role": null, "testId": null, "aria": null, "x": 1295, "y": 36, "button": "返回工作台", "segment": "j11", "elapsedMs": 12584.282}
+{"kind": "click", "trusted": true, "relativeMs": 635.7000000000698, "tag": "button", "role": null, "testId": null, "aria": null, "x": 1281, "y": 170, "button": "捕获想法", "segment": "j11", "elapsedMs": 12607.444}
+{"kind": "input", "trusted": true, "relativeMs": 743.2000000000698, "tag": "textarea", "role": null, "testId": null, "aria": null, "segment": "j11", "elapsedMs": 12714.885}
+{"kind": "input", "trusted": true, "relativeMs": 743.7000000000698, "tag": "textarea", "role": null, "testId": null, "aria": null, "segment": "j11", "elapsedMs": 12715.392}
+{"kind": "input", "trusted": true, "relativeMs": 743.8000000000466, "tag": "textarea", "role": null, "testId": null, "aria": null, "segment": "j11", "elapsedMs": 12715.709}
+{"kind": "input", "trusted": true, "relativeMs": 743.8000000000466, "tag": "textarea", "role": null, "testId": null, "aria": null, "segment": "j11", "elapsedMs": 12716.104}
+{"kind": "change", "trusted": true, "relativeMs": 748, "tag": "textarea", "role": null, "testId": null, "aria": null, "segment": "j11", "elapsedMs": 12719.573}
+{"kind": "input", "trusted": true, "relativeMs": 749.1000000000931, "tag": "input", "role": null, "testId": null, "aria": null, "segment": "j11", "elapsedMs": 12720.665}
+{"kind": "change", "trusted": true, "relativeMs": 779.9000000000233, "tag": "input", "role": null, "testId": null, "aria": null, "segment": "j11", "elapsedMs": 12751.503}
+{"kind": "click", "trusted": true, "relativeMs": 780.4000000000233, "tag": "button", "role": null, "testId": null, "aria": null, "x": 680, "y": 574, "button": "保存笔记", "segment": "j11", "elapsedMs": 12751.951}
+{"kind": "click", "trusted": true, "relativeMs": 860.8000000000466, "tag": "button", "role": null, "testId": null, "aria": null, "x": 680, "y": 657, "button": "关闭", "segment": "j11", "elapsedMs": 12832.696}
+{"kind": "click", "trusted": true, "relativeMs": 894.5, "tag": "button", "role": null, "testId": null, "aria": null, "x": 1295, "y": 36, "button": "返回工作台", "segment": "j11", "elapsedMs": 12866.353}
+{"kind": "click", "trusted": true, "relativeMs": 920.1000000000931, "tag": "button", "role": null, "testId": null, "aria": null, "x": 1281, "y": 170, "button": "捕获想法", "segment": "j11", "elapsedMs": 12891.874}
+{"kind": "input", "trusted": true, "relativeMs": 987.5, "tag": "textarea", "role": null, "testId": null, "aria": null, "segment": "j11", "elapsedMs": 12959.239}
+{"kind": "input", "trusted": true, "relativeMs": 988, "tag": "textarea", "role": null, "testId": null, "aria": null, "segment": "j11", "elapsedMs": 12959.625}
+{"kind": "input", "trusted": true, "relativeMs": 988.1000000000931, "tag": "textarea", "role": null, "testId": null, "aria": null, "segment": "j11", "elapsedMs": 12959.926}
+{"kind": "input", "trusted": true, "relativeMs": 988.1000000000931, "tag": "textarea", "role": null, "testId": null, "aria": null, "segment": "j11", "elapsedMs": 12960.319}
+{"kind": "change", "trusted": true, "relativeMs": 992, "tag": "textarea", "role": null, "testId": null, "aria": null, "segment": "j11", "elapsedMs": 12963.432}
+{"kind": "input", "trusted": true, "relativeMs": 992.8000000000466, "tag": "input", "role": null, "testId": null, "aria": null, "segment": "j11", "elapsedMs": 12964.199}
+{"kind": "change", "trusted": true, "relativeMs": 1008.9000000000233, "tag": "input", "role": null, "testId": null, "aria": null, "segment": "j11", "elapsedMs": 12980.589}
+{"kind": "click", "trusted": true, "relativeMs": 1009.5, "tag": "button", "role": null, "testId": null, "aria": null, "x": 680, "y": 574, "button": "保存笔记", "segment": "j11", "elapsedMs": 12981.074}
+{"kind": "click", "trusted": true, "relativeMs": 1090.9000000000233, "tag": "button", "role": null, "testId": null, "aria": null, "x": 680, "y": 657, "button": "关闭", "segment": "j11", "elapsedMs": 13062.593}
+{"kind": "click", "trusted": true, "relativeMs": 1129.3000000000466, "tag": "button", "role": null, "testId": null, "aria": null, "x": 1295, "y": 36, "button": "返回工作台", "segment": "j11", "elapsedMs": 13102.275}
+{"kind": "click", "trusted": true, "relativeMs": 1160.8000000000466, "tag": "button", "role": null, "testId": null, "aria": null, "x": 1281, "y": 170, "button": "捕获想法", "segment": "j11", "elapsedMs": 13132.703}
+{"kind": "input", "trusted": true, "relativeMs": 1223, "tag": "textarea", "role": null, "testId": null, "aria": null, "segment": "j11", "elapsedMs": 13195.019}
+{"kind": "input", "trusted": true, "relativeMs": 1223.6000000000931, "tag": "textarea", "role": null, "testId": null, "aria": null, "segment": "j11", "elapsedMs": 13195.563}
+{"kind": "input", "trusted": true, "relativeMs": 1223.7000000000698, "tag": "textarea", "role": null, "testId": null, "aria": null, "segment": "j11", "elapsedMs": 13195.867}
+{"kind": "input", "trusted": true, "relativeMs": 1223.7000000000698, "tag": "textarea", "role": null, "testId": null, "aria": null, "segment": "j11", "elapsedMs": 13196.237}
+{"kind": "change", "trusted": true, "relativeMs": 1228.3000000000466, "tag": "textarea", "role": null, "testId": null, "aria": null, "segment": "j11", "elapsedMs": 13199.931}
+{"kind": "input", "trusted": true, "relativeMs": 1229.5, "tag": "input", "role": null, "testId": null, "aria": null, "segment": "j11", "elapsedMs": 13201.0}
+{"kind": "change", "trusted": true, "relativeMs": 1248, "tag": "input", "role": null, "testId": null, "aria": null, "segment": "j11", "elapsedMs": 13219.722}
+{"kind": "click", "trusted": true, "relativeMs": 1248.5, "tag": "button", "role": null, "testId": null, "aria": null, "x": 680, "y": 574, "button": "保存笔记", "segment": "j11", "elapsedMs": 13220.178}
+{"kind": "click", "trusted": true, "relativeMs": 1325, "tag": "button", "role": null, "testId": null, "aria": null, "x": 680, "y": 657, "button": "关闭", "segment": "j11", "elapsedMs": 13296.739}
+{"kind": "click", "trusted": true, "relativeMs": 1354.8000000000466, "tag": "button", "role": null, "testId": null, "aria": null, "x": 1295, "y": 36, "button": "返回工作台", "segment": "j11", "elapsedMs": 13326.454}
+{"kind": "click", "trusted": true, "relativeMs": 1384.7000000000698, "tag": "button", "role": null, "testId": null, "aria": null, "x": 1281, "y": 170, "button": "捕获想法", "segment": "j11", "elapsedMs": 13356.465}
+{"kind": "input", "trusted": true, "relativeMs": 1452.1000000000931, "tag": "textarea", "role": null, "testId": null, "aria": null, "segment": "j11", "elapsedMs": 13423.919}
+{"kind": "input", "trusted": true, "relativeMs": 1452.7000000000698, "tag": "textarea", "role": null, "testId": null, "aria": null, "segment": "j11", "elapsedMs": 13424.422}
+{"kind": "input", "trusted": true, "relativeMs": 1452.7000000000698, "tag": "textarea", "role": null, "testId": null, "aria": null, "segment": "j11", "elapsedMs": 13424.791}
+{"kind": "input", "trusted": true, "relativeMs": 1452.7000000000698, "tag": "textarea", "role": null, "testId": null, "aria": null, "segment": "j11", "elapsedMs": 13425.155}
+{"kind": "input", "trusted": true, "relativeMs": 1452.8000000000466, "tag": "textarea", "role": null, "testId": null, "aria": null, "segment": "j11", "elapsedMs": 13425.605}
+{"kind": "input", "trusted": true, "relativeMs": 1452.8000000000466, "tag": "textarea", "role": null, "testId": null, "aria": null, "segment": "j11", "elapsedMs": 13425.917}
+{"kind": "input", "trusted": true, "relativeMs": 1452.9000000000233, "tag": "textarea", "role": null, "testId": null, "aria": null, "segment": "j11", "elapsedMs": 13426.192}
+{"kind": "input", "trusted": true, "relativeMs": 1452.9000000000233, "tag": "textarea", "role": null, "testId": null, "aria": null, "segment": "j11", "elapsedMs": 13426.497}
+{"kind": "input", "trusted": true, "relativeMs": 1452.9000000000233, "tag": "textarea", "role": null, "testId": null, "aria": null, "segment": "j11", "elapsedMs": 13426.767}
+{"kind": "input", "trusted": true, "relativeMs": 1452.9000000000233, "tag": "textarea", "role": null, "testId": null, "aria": null, "segment": "j11", "elapsedMs": 13427.015}
+{"kind": "change", "trusted": true, "relativeMs": 1459.5, "tag": "textarea", "role": null, "testId": null, "aria": null, "segment": "j11", "elapsedMs": 13431.363}
+{"kind": "input", "trusted": true, "relativeMs": 1461.1000000000931, "tag": "input", "role": null, "testId": null, "aria": null, "segment": "j11", "elapsedMs": 13432.681}
+{"kind": "change", "trusted": true, "relativeMs": 1483.4000000000233, "tag": "input", "role": null, "testId": null, "aria": null, "segment": "j11", "elapsedMs": 13455.123}
+{"kind": "click", "trusted": true, "relativeMs": 1484, "tag": "button", "role": null, "testId": null, "aria": null, "x": 680, "y": 574, "button": "保存笔记", "segment": "j11", "elapsedMs": 13455.622}
+{"kind": "click", "trusted": true, "relativeMs": 1564.1000000000931, "tag": "button", "role": null, "testId": null, "aria": null, "x": 680, "y": 657, "button": "关闭", "segment": "j11", "elapsedMs": 13535.829}
+{"kind": "click", "trusted": true, "relativeMs": 1592.4000000000233, "tag": "button", "role": null, "testId": null, "aria": null, "x": 1295, "y": 36, "button": "返回工作台", "segment": "j11", "elapsedMs": 13563.951}
+{"kind": "input", "trusted": true, "relativeMs": 1606, "tag": "input", "role": null, "testId": null, "aria": null, "segment": "j11", "elapsedMs": 13577.877}
+{"kind": "change", "trusted": true, "relativeMs": 1627.2000000000698, "tag": "input", "role": null, "testId": null, "aria": null, "segment": "j11", "elapsedMs": 13598.68}
+{"kind": "click", "trusted": true, "relativeMs": 1627.8000000000466, "tag": "span", "role": null, "testId": null, "aria": null, "x": 1007, "y": 445, "button": "C3 条件 X 缓存结论\nC3 合成缓存站作者\n›", "segment": "j11", "elapsedMs": 13599.503}
+{"kind": "click", "trusted": true, "relativeMs": 1685.4000000000233, "tag": "button", "role": null, "testId": null, "aria": null, "x": 393, "y": 164, "button": "编辑笔记", "segment": "j11", "elapsedMs": 13657.112}
+{"kind": "click", "trusted": true, "relativeMs": 1751.9000000000233, "tag": "summary", "role": null, "testId": null, "aria": null, "x": 683, "y": 612, "segment": "j11", "elapsedMs": 13723.57}
+{"kind": "input", "trusted": false, "relativeMs": 1756.2000000000698, "tag": "select", "role": null, "testId": null, "aria": null, "segment": "j11", "elapsedMs": 13727.886}
+{"kind": "change", "trusted": false, "relativeMs": 1756.2000000000698, "tag": "select", "role": null, "testId": null, "aria": null, "segment": "j11", "elapsedMs": 13728.227}
+{"kind": "click", "trusted": true, "relativeMs": 1774.9000000000233, "tag": "button", "role": null, "testId": null, "aria": null, "x": 680, "y": 721, "button": "添加投影", "segment": "j11", "elapsedMs": 13746.468}
+{"kind": "click", "trusted": true, "relativeMs": 1822.5, "tag": "button", "role": null, "testId": null, "aria": null, "x": 680, "y": 317, "button": "关闭", "segment": "j11", "elapsedMs": 13794.058}
+{"kind": "click", "trusted": true, "relativeMs": 1842, "tag": "button", "role": null, "testId": null, "aria": null, "x": 1295, "y": 36, "button": "返回工作台", "segment": "j11", "elapsedMs": 13813.62}
+{"kind": "click", "trusted": true, "relativeMs": 1879.1000000000931, "tag": "button", "role": null, "testId": null, "aria": null, "x": 282, "y": 164, "button": "返回笔记列表", "segment": "j11", "elapsedMs": 13851.197}
+{"kind": "keydown", "trusted": true, "relativeMs": 1887.5, "tag": "input", "role": null, "testId": null, "aria": null, "segment": "j11", "elapsedMs": 13859.181}
+{"kind": "input", "trusted": true, "relativeMs": 1888.3000000000466, "tag": "input", "role": null, "testId": null, "aria": null, "segment": "j11", "elapsedMs": 13860.183}
+{"kind": "input", "trusted": true, "relativeMs": 1899.1000000000931, "tag": "input", "role": null, "testId": null, "aria": null, "segment": "j11", "elapsedMs": 13870.7}
+{"kind": "change", "trusted": true, "relativeMs": 1916.7000000000698, "tag": "input", "role": null, "testId": null, "aria": null, "segment": "j11", "elapsedMs": 13888.318}
+{"kind": "click", "trusted": true, "relativeMs": 1917.1000000000931, "tag": "span", "role": null, "testId": null, "aria": null, "x": 1007, "y": 445, "button": "C3 条件 X 应用\nC3 合成系统章节\n›", "segment": "j11", "elapsedMs": 13889.276}
+{"kind": "click", "trusted": true, "relativeMs": 1963.4000000000233, "tag": "button", "role": null, "testId": null, "aria": null, "x": 393, "y": 164, "button": "编辑笔记", "segment": "j11", "elapsedMs": 13935.046}
+{"kind": "click", "trusted": true, "relativeMs": 2024.9000000000233, "tag": "summary", "role": null, "testId": null, "aria": null, "x": 683, "y": 612, "segment": "j11", "elapsedMs": 13996.376}
+{"kind": "input", "trusted": false, "relativeMs": 2030.4000000000233, "tag": "select", "role": null, "testId": null, "aria": null, "segment": "j11", "elapsedMs": 14001.986}
+{"kind": "change", "trusted": false, "relativeMs": 2030.4000000000233, "tag": "select", "role": null, "testId": null, "aria": null, "segment": "j11", "elapsedMs": 14002.427}
+{"kind": "click", "trusted": true, "relativeMs": 2048.8000000000466, "tag": "button", "role": null, "testId": null, "aria": null, "x": 680, "y": 721, "button": "添加投影", "segment": "j11", "elapsedMs": 14020.493}
+{"kind": "click", "trusted": true, "relativeMs": 2092.100000000093, "tag": "button", "role": null, "testId": null, "aria": null, "x": 680, "y": 317, "button": "关闭", "segment": "j11", "elapsedMs": 14063.839}
+{"kind": "click", "trusted": true, "relativeMs": 2116.70000000007, "tag": "button", "role": null, "testId": null, "aria": null, "x": 1295, "y": 36, "button": "返回工作台", "segment": "j11", "elapsedMs": 14088.698}
+{"kind": "click", "trusted": true, "relativeMs": 2141, "tag": "button", "role": null, "testId": null, "aria": null, "x": 282, "y": 164, "button": "返回笔记列表", "segment": "j11", "elapsedMs": 14112.878}
+{"kind": "keydown", "trusted": true, "relativeMs": 2149.100000000093, "tag": "input", "role": null, "testId": null, "aria": null, "segment": "j11", "elapsedMs": 14120.677}
+{"kind": "input", "trusted": true, "relativeMs": 2149.600000000093, "tag": "input", "role": null, "testId": null, "aria": null, "segment": "j11", "elapsedMs": 14121.713}
+{"kind": "input", "trusted": true, "relativeMs": 2162.70000000007, "tag": "input", "role": null, "testId": null, "aria": null, "segment": "j11", "elapsedMs": 14135.136}
+{"kind": "change", "trusted": true, "relativeMs": 2185.8000000000466, "tag": "input", "role": null, "testId": null, "aria": null, "segment": "j11", "elapsedMs": 14157.5}
+{"kind": "click", "trusted": true, "relativeMs": 2186.4000000000233, "tag": "span", "role": null, "testId": null, "aria": null, "x": 1007, "y": 445, "button": "C3 条件 Y 跨域概念\nC3 合成分布区作者\n›", "segment": "j11", "elapsedMs": 14158.14}
+{"kind": "click", "trusted": true, "relativeMs": 2224.100000000093, "tag": "button", "role": null, "testId": null, "aria": null, "x": 393, "y": 164, "button": "编辑笔记", "segment": "j11", "elapsedMs": 14195.824}
+{"kind": "click", "trusted": true, "relativeMs": 2290.5, "tag": "summary", "role": null, "testId": null, "aria": null, "x": 683, "y": 612, "segment": "j11", "elapsedMs": 14262.157}
+{"kind": "input", "trusted": false, "relativeMs": 2296.8000000000466, "tag": "select", "role": null, "testId": null, "aria": null, "segment": "j11", "elapsedMs": 14268.726}
+{"kind": "change", "trusted": false, "relativeMs": 2296.9000000000233, "tag": "select", "role": null, "testId": null, "aria": null, "segment": "j11", "elapsedMs": 14269.096}
+{"kind": "click", "trusted": true, "relativeMs": 2318.8000000000466, "tag": "button", "role": null, "testId": null, "aria": null, "x": 680, "y": 721, "button": "添加投影", "segment": "j11", "elapsedMs": 14290.681}
+{"kind": "click", "trusted": true, "relativeMs": 2379.8000000000466, "tag": "button", "role": null, "testId": null, "aria": null, "x": 680, "y": 317, "button": "关闭", "segment": "j11", "elapsedMs": 14351.353}
+{"kind": "click", "trusted": true, "relativeMs": 2403.70000000007, "tag": "button", "role": null, "testId": null, "aria": null, "x": 1295, "y": 36, "button": "返回工作台", "segment": "j11", "elapsedMs": 14375.59}
+{"kind": "click", "trusted": true, "relativeMs": 2425, "tag": "button", "role": null, "testId": null, "aria": null, "x": 282, "y": 164, "button": "返回笔记列表", "segment": "j11", "elapsedMs": 14396.899}
+{"kind": "keydown", "trusted": true, "relativeMs": 2436.3000000000466, "tag": "input", "role": null, "testId": null, "aria": null, "segment": "j11", "elapsedMs": 14408.392}
+{"kind": "input", "trusted": true, "relativeMs": 2437.100000000093, "tag": "input", "role": null, "testId": null, "aria": null, "segment": "j11", "elapsedMs": 14409.338}
+{"kind": "input", "trusted": true, "relativeMs": 2448.70000000007, "tag": "input", "role": null, "testId": null, "aria": null, "segment": "j11", "elapsedMs": 14420.516}
+{"kind": "change", "trusted": true, "relativeMs": 2476, "tag": "input", "role": null, "testId": null, "aria": null, "segment": "j11", "elapsedMs": 14447.819}
+{"kind": "click", "trusted": true, "relativeMs": 2476.600000000093, "tag": "span", "role": null, "testId": null, "aria": null, "x": 1007, "y": 445, "button": "C3 独立 Y 结论\nC3 合成学习资料\n›", "segment": "j11", "elapsedMs": 14448.352}
+{"kind": "click", "trusted": true, "relativeMs": 2524.70000000007, "tag": "button", "role": null, "testId": null, "aria": null, "x": 393, "y": 164, "button": "编辑笔记", "segment": "j11", "elapsedMs": 14496.437}
+{"kind": "click", "trusted": true, "relativeMs": 2585.70000000007, "tag": "summary", "role": null, "testId": null, "aria": null, "x": 683, "y": 612, "segment": "j11", "elapsedMs": 14557.208}
+{"kind": "input", "trusted": false, "relativeMs": 2591.8000000000466, "tag": "select", "role": null, "testId": null, "aria": null, "segment": "j11", "elapsedMs": 14563.519}
+{"kind": "change", "trusted": false, "relativeMs": 2591.9000000000233, "tag": "select", "role": null, "testId": null, "aria": null, "segment": "j11", "elapsedMs": 14563.882}
+{"kind": "click", "trusted": true, "relativeMs": 2610.600000000093, "tag": "button", "role": null, "testId": null, "aria": null, "x": 680, "y": 721, "button": "添加投影", "segment": "j11", "elapsedMs": 14582.404}
+{"kind": "click", "trusted": true, "relativeMs": 2673.70000000007, "tag": "button", "role": null, "testId": null, "aria": null, "x": 680, "y": 317, "button": "关闭", "segment": "j11", "elapsedMs": 14645.333}
+{"kind": "click", "trusted": true, "relativeMs": 2696.70000000007, "tag": "button", "role": null, "testId": null, "aria": null, "x": 1295, "y": 36, "button": "返回工作台", "segment": "j11", "elapsedMs": 14668.381}
+{"kind": "click", "trusted": true, "relativeMs": 2722.8000000000466, "tag": "button", "role": null, "testId": null, "aria": null, "x": 282, "y": 164, "button": "返回笔记列表", "segment": "j11", "elapsedMs": 14694.32}
+{"kind": "keydown", "trusted": true, "relativeMs": 2730.600000000093, "tag": "input", "role": null, "testId": null, "aria": null, "segment": "j11", "elapsedMs": 14702.309}
+{"kind": "input", "trusted": true, "relativeMs": 2731.20000000007, "tag": "input", "role": null, "testId": null, "aria": null, "segment": "j11", "elapsedMs": 14703.362}
+{"kind": "input", "trusted": true, "relativeMs": 2742.8000000000466, "tag": "input", "role": null, "testId": null, "aria": null, "segment": "j11", "elapsedMs": 14714.59}
+{"kind": "change", "trusted": true, "relativeMs": 2764.5, "tag": "input", "role": null, "testId": null, "aria": null, "segment": "j11", "elapsedMs": 14736.266}
+{"kind": "click", "trusted": true, "relativeMs": 2765, "tag": "span", "role": null, "testId": null, "aria": null, "x": 1007, "y": 445, "button": "条件 X 原始实验\nC3 合成原始实验 A\n›", "segment": "j11", "elapsedMs": 14736.785}
+{"kind": "click", "trusted": true, "relativeMs": 2800.5, "tag": "button", "role": null, "testId": null, "aria": null, "x": 393, "y": 164, "button": "编辑笔记", "segment": "j11", "elapsedMs": 14772.283}
+{"kind": "click", "trusted": true, "relativeMs": 2856.9000000000233, "tag": "summary", "role": null, "testId": null, "aria": null, "x": 683, "y": 612, "segment": "j11", "elapsedMs": 14830.005}
+{"kind": "input", "trusted": false, "relativeMs": 2862.600000000093, "tag": "select", "role": null, "testId": null, "aria": null, "segment": "j11", "elapsedMs": 14834.125}
+{"kind": "change", "trusted": false, "relativeMs": 2862.600000000093, "tag": "select", "role": null, "testId": null, "aria": null, "segment": "j11", "elapsedMs": 14834.529}
+{"kind": "click", "trusted": true, "relativeMs": 2885.5, "tag": "button", "role": null, "testId": null, "aria": null, "x": 680, "y": 721, "button": "添加投影", "segment": "j11", "elapsedMs": 14857.198}
+{"kind": "click", "trusted": true, "relativeMs": 2927.8000000000466, "tag": "button", "role": null, "testId": null, "aria": null, "x": 680, "y": 317, "button": "关闭", "segment": "j11", "elapsedMs": 14899.464}
+{"kind": "click", "trusted": true, "relativeMs": 2954.20000000007, "tag": "button", "role": null, "testId": null, "aria": null, "x": 1295, "y": 36, "button": "返回工作台", "segment": "j11", "elapsedMs": 14926.168}
+{"kind": "click", "trusted": true, "relativeMs": 2983.8000000000466, "tag": "button", "role": null, "testId": null, "aria": null, "x": 282, "y": 164, "button": "返回笔记列表", "segment": "j11", "elapsedMs": 14955.456}
+{"kind": "keydown", "trusted": true, "relativeMs": 2993.3000000000466, "tag": "input", "role": null, "testId": null, "aria": null, "segment": "j11", "elapsedMs": 14965.012}
+{"kind": "input", "trusted": true, "relativeMs": 2993.9000000000233, "tag": "input", "role": null, "testId": null, "aria": null, "segment": "j11", "elapsedMs": 14965.478}
+{"kind": "input", "trusted": true, "relativeMs": 3007.9000000000233, "tag": "input", "role": null, "testId": null, "aria": null, "segment": "j11", "elapsedMs": 14979.684}
+{"kind": "change", "trusted": true, "relativeMs": 3027, "tag": "input", "role": null, "testId": null, "aria": null, "segment": "j11", "elapsedMs": 14999.73}
+{"kind": "click", "trusted": true, "relativeMs": 3027.70000000007, "tag": "span", "role": null, "testId": null, "aria": null, "x": 1007, "y": 445, "button": "C3 条件 X 缓存结论\nC3 合成缓存站作者\n›", "segment": "j11", "elapsedMs": 15000.16}
+{"kind": "click", "trusted": true, "relativeMs": 3075.20000000007, "tag": "button", "role": null, "testId": null, "aria": null, "x": 393, "y": 164, "button": "编辑笔记", "segment": "j11", "elapsedMs": 15047.481}
+{"kind": "click", "trusted": true, "relativeMs": 3135.5, "tag": "summary", "role": null, "testId": null, "aria": null, "x": 683, "y": 542, "segment": "j11", "elapsedMs": 15107.698}
+{"kind": "input", "trusted": false, "relativeMs": 3158.4000000000233, "tag": "input", "role": null, "testId": null, "aria": null, "segment": "j11", "elapsedMs": 15130.019}
+{"kind": "change", "trusted": false, "relativeMs": 3158.5, "tag": "input", "role": null, "testId": null, "aria": null, "segment": "j11", "elapsedMs": 15130.379}
+{"kind": "click", "trusted": true, "relativeMs": 3216.600000000093, "tag": "button", "role": null, "testId": null, "aria": null, "x": 344, "y": 384, "button": "关联资料", "segment": "j11", "elapsedMs": 15188.278}
+{"kind": "click", "trusted": true, "relativeMs": 3253.70000000007, "tag": "button", "role": null, "testId": null, "aria": null, "x": 680, "y": 384, "button": "关闭", "segment": "j11", "elapsedMs": 15225.361}
+{"kind": "click", "trusted": true, "relativeMs": 3276.4000000000233, "tag": "button", "role": null, "testId": null, "aria": null, "x": 1295, "y": 36, "button": "返回工作台", "segment": "j11", "elapsedMs": 15248.147}
+{"kind": "click", "trusted": true, "relativeMs": 3301.5, "tag": "button", "role": null, "testId": null, "aria": null, "x": 282, "y": 164, "button": "返回笔记列表", "segment": "j11", "elapsedMs": 15273.174}
+{"kind": "keydown", "trusted": true, "relativeMs": 3310.100000000093, "tag": "input", "role": null, "testId": null, "aria": null, "segment": "j11", "elapsedMs": 15281.604}
+{"kind": "input", "trusted": true, "relativeMs": 3310.600000000093, "tag": "input", "role": null, "testId": null, "aria": null, "segment": "j11", "elapsedMs": 15282.458}
+{"kind": "change", "trusted": true, "relativeMs": 3339.8000000000466, "tag": "input", "role": null, "testId": null, "aria": null, "segment": "j11", "elapsedMs": 15311.578}
+{"kind": "click", "trusted": true, "relativeMs": 3340.20000000007, "tag": "button", "role": null, "testId": null, "aria": null, "x": 1127, "y": 55, "button": "AI 向导", "segment": "j11", "elapsedMs": 15311.993}
+{"kind": "click", "trusted": true, "relativeMs": 3670.3000000000466, "tag": "button", "role": null, "testId": null, "aria": null, "x": 1310, "y": 161, "button": "配置 AI", "segment": "j11", "elapsedMs": 15642.025}
+{"kind": "click", "trusted": true, "relativeMs": 3752.3000000000466, "tag": "button", "role": null, "testId": null, "aria": null, "x": 1066, "y": 329, "button": "本地兼容服务", "segment": "j11", "elapsedMs": 15724.053}
+{"kind": "input", "trusted": true, "relativeMs": 3759.600000000093, "tag": "input", "role": null, "testId": null, "aria": null, "segment": "j11", "elapsedMs": 15731.294}
+{"kind": "change", "trusted": true, "relativeMs": 3763.9000000000233, "tag": "input", "role": null, "testId": null, "aria": null, "segment": "j11", "elapsedMs": 15735.656}
+{"kind": "input", "trusted": true, "relativeMs": 3766.3000000000466, "tag": "input", "role": null, "testId": null, "aria": null, "segment": "j11", "elapsedMs": 15738.092}
+{"kind": "change", "trusted": true, "relativeMs": 3781, "tag": "input", "role": null, "testId": null, "aria": null, "segment": "j11", "elapsedMs": 15752.662}
+{"kind": "click", "trusted": true, "relativeMs": 3781.3000000000466, "tag": "button", "role": null, "testId": null, "aria": null, "x": 847, "y": 556, "button": "保存配置", "segment": "j11", "elapsedMs": 15753.255}
+{"kind": "click", "trusted": true, "relativeMs": 3829.100000000093, "tag": "button", "role": null, "testId": null, "aria": null, "x": 967, "y": 328, "button": "测试工具调用", "segment": "j11", "elapsedMs": 15800.609}
+{"kind": "click", "trusted": true, "relativeMs": 3907.8000000000466, "tag": "button", "role": null, "testId": "v2r-c6-open-memory", "aria": null, "x": 974, "y": 299, "button": "记忆与历史", "segment": "j11", "elapsedMs": 15879.381}
+{"kind": "click", "trusted": true, "relativeMs": 4250.800000000047, "tag": "button", "role": null, "testId": null, "aria": null, "x": 1066, "y": 226, "button": "本地记忆", "segment": "j11", "elapsedMs": 16222.496}
+{"kind": "click", "trusted": true, "relativeMs": 4272.600000000093, "tag": "button", "role": null, "testId": null, "aria": null, "x": 1066, "y": 288, "button": "会话历史", "segment": "j11", "elapsedMs": 16244.416}
+{"kind": "click", "trusted": true, "relativeMs": 4291.800000000047, "tag": "button", "role": null, "testId": null, "aria": null, "x": 1293, "y": 479, "button": "新建会话", "segment": "j11", "elapsedMs": 16263.43}
+{"kind": "input", "trusted": true, "relativeMs": 4300.600000000093, "tag": "input", "role": null, "testId": null, "aria": null, "segment": "j11", "elapsedMs": 16272.387}
+{"kind": "input", "trusted": false, "relativeMs": 4305.600000000093, "tag": "select", "role": null, "testId": null, "aria": null, "segment": "j11", "elapsedMs": 16277.261}
+{"kind": "change", "trusted": false, "relativeMs": 4305.70000000007, "tag": "select", "role": null, "testId": null, "aria": null, "segment": "j11", "elapsedMs": 16277.868}
+{"kind": "change", "trusted": true, "relativeMs": 4320.800000000047, "tag": "input", "role": null, "testId": null, "aria": null, "segment": "j11", "elapsedMs": 16292.439}
+{"kind": "click", "trusted": true, "relativeMs": 4321.100000000093, "tag": "button", "role": null, "testId": null, "aria": null, "x": 1066, "y": 704, "button": "建立新会话", "segment": "j11", "elapsedMs": 16292.846}
+{"kind": "click", "trusted": true, "relativeMs": 4407.800000000047, "tag": "button", "role": null, "testId": null, "aria": null, "x": 871, "y": 696, "button": "打开同一向导会话", "segment": "j11", "elapsedMs": 16379.448}
+{"kind": "click", "trusted": true, "relativeMs": 4555.300000000047, "tag": "summary", "role": null, "testId": null, "aria": null, "x": 1066, "y": 329, "segment": "j11", "elapsedMs": 16527.109}
+{"kind": "input", "trusted": true, "relativeMs": 4586.400000000023, "tag": "input", "role": null, "testId": null, "aria": null, "segment": "j11", "elapsedMs": 16558.048}
+{"kind": "change", "trusted": true, "relativeMs": 4605.20000000007, "tag": "input", "role": null, "testId": null, "aria": null, "segment": "j11", "elapsedMs": 16576.818}
+{"kind": "click", "trusted": true, "relativeMs": 4605.600000000093, "tag": "input", "role": null, "testId": null, "aria": null, "x": 824, "y": 329, "segment": "j11", "elapsedMs": 16577.335}
+{"kind": "input", "trusted": true, "relativeMs": 4605.900000000023, "tag": "input", "role": null, "testId": null, "aria": null, "segment": "j11", "elapsedMs": 16577.74}
+{"kind": "change", "trusted": true, "relativeMs": 4606, "tag": "input", "role": null, "testId": null, "aria": null, "segment": "j11", "elapsedMs": 16577.991}
+{"kind": "input", "trusted": true, "relativeMs": 4612.20000000007, "tag": "input", "role": null, "testId": null, "aria": null, "segment": "j11", "elapsedMs": 16584.029}
+{"kind": "change", "trusted": true, "relativeMs": 4616.5, "tag": "input", "role": null, "testId": null, "aria": null, "segment": "j11", "elapsedMs": 16588.345}
+{"kind": "input", "trusted": true, "relativeMs": 4619.20000000007, "tag": "input", "role": null, "testId": null, "aria": null, "segment": "j11", "elapsedMs": 16590.875}
+{"kind": "change", "trusted": true, "relativeMs": 4637, "tag": "input", "role": null, "testId": null, "aria": null, "segment": "j11", "elapsedMs": 16608.596}
+{"kind": "click", "trusted": true, "relativeMs": 4637.5, "tag": "button", "role": null, "testId": null, "aria": null, "x": 868, "y": 555, "button": "建立资料任务", "segment": "j11", "elapsedMs": 16609.567}
+{"kind": "click", "trusted": true, "relativeMs": 4680.900000000023, "tag": "summary", "role": null, "testId": null, "aria": null, "x": 1066, "y": 267, "segment": "j11", "elapsedMs": 16652.541}
+{"kind": "click", "trusted": true, "relativeMs": 4699.100000000093, "tag": "button", "role": null, "testId": null, "aria": null, "x": 908, "y": 407, "button": "授权本任务生成关系提案", "segment": "j11", "elapsedMs": 16672.021}
+{"kind": "click", "trusted": true, "relativeMs": 4744.5, "tag": "summary", "role": null, "testId": null, "aria": null, "x": 1066, "y": 367, "segment": "j11", "elapsedMs": 16716.162}
+{"kind": "click", "trusted": true, "relativeMs": 4764, "tag": "button", "role": null, "testId": null, "aria": null, "x": 1066, "y": 558, "button": "课程建域\n内置 · v1", "segment": "j11", "elapsedMs": 16736.475}
+{"kind": "click", "trusted": true, "relativeMs": 4805.20000000007, "tag": "button", "role": null, "testId": "v2r-skill-invoke", "aria": null, "x": 859, "y": 348, "button": "在对话中 @Skill", "segment": "j11", "elapsedMs": 16776.872}
+{"kind": "input", "trusted": true, "relativeMs": 4819.800000000047, "tag": "textarea", "role": null, "testId": null, "aria": "消息", "segment": "j11", "elapsedMs": 16791.6}

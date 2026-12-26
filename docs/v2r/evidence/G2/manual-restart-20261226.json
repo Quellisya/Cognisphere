@@ -1,0 +1,26 @@
+{
+  "observedUtc": "2026-12-26T01:10:39.312819+00:00",
+  "scope": "restart-read-only-existing-synthetic-fixture",
+  "servedRoot": "http://127.0.0.1:8170",
+  "rootStatus": 200,
+  "entryPath": "/assets/index-YtVIEZd7.js",
+  "entrySha256": "83d919422e340fc77e1ac7df37690c342ef1929413e189fa154a80e9468ef152",
+  "fixtureIdentity": "run-20261225-223835-be3a45b5",
+  "workspaceIdentityVerified": true,
+  "workspaceName": "知穹 G2 创造者验收 · 隔离合成宇宙",
+  "profile": {
+    "mode": "skip",
+    "configured": false,
+    "onlineConfigured": false
+  },
+  "bodyCount": 8,
+  "environmentRecipeCount": 6,
+  "pausedFixtureTasksConfirmed": 3,
+  "seedProviderStopped": true,
+  "creatorAcceptance": false,
+  "browserOpenedByAgent": false,
+  "paidExternalCalls": 0,
+  "currentlyServed": true,
+  "listenerIndependentSocketTable": "not asserted; Uvicorn runtime log confirms loopback-only listener",
+  "verificationCorrection": "initial verifier mistakenly GET /api/bodies (404); retrieved actual bodies from supported GET /api/session, never PUT any data"
+}
