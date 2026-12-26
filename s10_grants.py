@@ -41,11 +41,13 @@ class Service:
     def __init__(self,home,active_workspace,database,activation):
         self.home=home;self.active_workspace=active_workspace;self.database=database;self.activation=activation
         self.lock=RLock();self.rows={}
-    def validate_scope(self,scope_id,identity,profile,ctx):
+    def validate_scope(self,scope_id,identity,profile,ctx,*,transport="native"):
         if scope_id is None:return None
         import surface_layout
         with guide_scopes.LOCK:
             row,chain=guide_scopes.get_scope(scope_id,identity,profile,ctx)
+            if any(s.get("transport","native")!=transport for s in chain):
+                raise HTTPException(403,"Scope transport mismatch")
             if row["parentId"] or not all(g in ctx["sky"] and ctx["sky"][g].get("kind")=="星系" and surface_layout.active_body(g,ctx["sky"]) for g in row["galaxyIds"]):
                 raise HTTPException(409,"授权父范围不存在、失效或已归档")
             return row
@@ -61,7 +63,7 @@ class Service:
     def view(self,r,signature):
         return {"id":r["id"],"version":r["version"],"state":self.state(r,signature),"purpose":r["purpose"],
             "scopeId":r["scopeId"],"conversationId":r["conversationId"],"profileRevision":r["signature"][2][0],
-            "model":r["signature"][2][2],"mode":r["signature"][2][1],"expiresAt":r["expiresAt"],
+            "model":r.get("cliModel",r["signature"][2][2]),"mode":r["signature"][2][1],"transport":r.get("transport","native"),"expiresAt":r["expiresAt"],
             "capabilities":list(r["capabilities"]),"allowPaid":r["allowPaid"],"feeUnknown":r["feeUnknown"],
             "outputPerCall":r["outputPerCall"],"remaining":{"calls":r["maxCalls"]-r["calls"],
                 "inputChars":r["maxInputChars"]-r["inputChars"],"outputTokens":r["maxOutputTokens"]-r["outputTokens"],
@@ -70,9 +72,11 @@ class Service:
         r=self.rows.get(uid)
         if not r or r["signature"][0]!=identity:raise HTTPException(403,"任务预算授权不存在或不属于当前工作区")
         return r
-    def guard(self,uid,identity,profile,policy_revision,scope_id,capability,conversation_id=None):
+    def guard(self,uid,identity,profile,policy_revision,scope_id,capability,conversation_id=None,*,transport="native",model=None):
         with self.lock:
             r=self.lookup(uid,identity);signature=self.signature(identity,profile,policy_revision)
+            if r.get("transport","native")!=transport or (transport!="native" and r.get("cliModel")!=model):
+                raise HTTPException(403,"Grant transport or model mismatch")
             if self.state(r,signature)!="active":raise HTTPException(409,"会话或任务授权已撤回、到期或范围变化")
             if r["scopeId"]!=scope_id or capability not in r["capabilities"] or r["conversationId"] is not None and r["conversationId"]!=conversation_id:
                 raise HTTPException(403,"授权范围或能力不匹配")
@@ -106,6 +110,25 @@ class Service:
         with self.lock:
             r=self.guard(uid,identity,profile,policy_revision,scope_id,capability,conversation_id)
             return self.view(r,self.signature(identity,profile,policy_revision))
+    def create_cli(self,data,identity,profile,ctx,*,transport,model,goal):
+        """Trusted host entry only: no public transport selector on native grant route."""
+        if transport not in ("codex-cli","claude-cli") or goal not in ("expand","draft") or not data.scopeId or data.purpose!="task" or data.maxCalls!=1 or not data.allowPaid or data.maxFeeCents is not None or data.conversationId is not None:
+            raise HTTPException(422,"External usage requires an explicit single-task grant")
+        if set(data.capabilities)-{"skill-preview","domain-draft","knowledge-expand"} or len(set(data.capabilities))!=len(data.capabilities):
+            raise HTTPException(403,"Unsupported CLI capability")
+        with self.lock:
+            self.validate_scope(data.scopeId,identity,profile,ctx,transport=transport)
+            for k,r in list(self.rows.items()):
+                if monotonic()>r["deadline"]+3600:self.rows.pop(k,None)
+            if len(self.rows)>=1000:raise HTTPException(429,"Grant limit reached")
+            signature=self.signature(identity,profile,ctx["policy"]["revision"])
+            r={**data.model_dump(exclude={"path","ttlSeconds"}),"id":str(uuid4()),"version":1,"signature":signature,
+                "transport":transport,"cliModel":model,"cliGoal":goal,"capabilities":tuple(data.capabilities),"deadline":monotonic()+data.ttlSeconds,
+                "expiresAt":int(time()+data.ttlSeconds),"revoked":False,"calls":0,"inputChars":0,"outputTokens":0,"feeCents":0,
+                "feeUnknown":True,"outputPerCall":min(4096,data.maxOutputTokens)}
+            self.rows[r["id"]]=r
+            return self.view(r,signature)
+
     def routes(self,authorize):
         import guide_api
         api=APIRouter(prefix="/api/v2/agent/grants",route_class=guide_api.RedactedRoute)
@@ -143,7 +166,7 @@ class Service:
                 root,identity,profile,revision=context(data.path);r=self.lookup(uid,identity);signature=self.signature(identity,profile,revision)
                 if r["scopeId"] and self.state(r,signature)=="active":
                     try:
-                        with self.database(root).begin() as db:self.validate_scope(r["scopeId"],identity,profile,library_api.context(self.home,root,db))
+                        with self.database(root).begin() as db:self.validate_scope(r["scopeId"],identity,profile,library_api.context(self.home,root,db),transport=r.get("transport","native"))
                     except HTTPException:return self.view(r,None)
                 return self.view(r,signature)
         @api.post("/{uid}/revoke",dependencies=[Depends(authorize)])

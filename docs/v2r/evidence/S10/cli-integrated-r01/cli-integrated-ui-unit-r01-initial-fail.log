@@ -1,0 +1,54 @@
+
+ RUN  v4.1.12 C:/Users/JACK/AppData/Local/Temp/cog-s10-cli-integrated-r01/frontend
+
+(node:31540) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ 鉂?src/S10ExternalChat.test.tsx (2 tests | 2 failed) 691ms
+   脳 same workbench composer sends only explicit CLI request without native model credentials 418ms
+   脳 failed CLI startup preserves the single draft and does not fall back to native chat 272ms
+(node:34444) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ 鉂?src/S10GrantChat.test.tsx (1 test | 1 failed) 652ms
+   脳 one explicit workspace conversation budget actually supplies the same grant to consecutive messages, and revocation stops it 652ms
+
+鈳幆鈳幆鈳幆鈳?Failed Tests 3 鈳幆鈳幆鈳幆鈳?
+ FAIL  src/S10ExternalChat.test.tsx > same workbench composer sends only explicit CLI request without native model credentials
+ FAIL  src/S10ExternalChat.test.tsx > failed CLI startup preserves the single draft and does not fall back to native chat
+TypeError: Cannot read properties of undefined (reading 'clear')
+ 鉂?src/S10ExternalChat.test.tsx:10:61
+      8| const galaxy:Body={id:'g1',name:'鍚堟垚鏄熺郴',kind:'鏄熺郴',parent:'',x:0,y:0,col鈥?      9| const archived:Body={...galaxy,id:'g2',name:'褰掓。鏄熺郴',archived:true}
+     10| afterEach(()=>{cleanup();vi.unstubAllGlobals();localStorage.clear()})
+       |                                                             ^
+     11| function fixture(accept:boolean){
+     12|  const starts:Record<string,unknown>[]=[],paths:string[]=[]
+
+鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆[1/4]鈳?
+ FAIL  src/S10ExternalChat.test.tsx > failed CLI startup preserves the single draft and does not fall back to native chat
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ 鉂?src/S10ExternalChat.test.tsx:66:24
+     64|  await screen.findByText(/鏈彇寰楀疄闄呮帓闃熷洖鎵э紝鍘熻崏绋夸繚鐣?)
+     65|  expect(input.value).toBe('鎷撳睍 CSAPP 楂橀€熺紦瀛樼煡璇?)
+     66|  expect(send.disabled).toBe(true)
+       |                        ^
+     67|  expect(starts).toHaveLength(1)
+     68|  expect(paths.some(x=>x.endsWith('/guide/chat')||x.endsWith('/agent/ac鈥?
+鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆[2/4]鈳?
+ FAIL  src/S10GrantChat.test.tsx > one explicit workspace conversation budget actually supplies the same grant to consecutive messages, and revocation stops it
+TypeError: Cannot read properties of undefined (reading 'clear')
+ 鉂?src/S10GrantChat.test.tsx:6:61
+
+
+ Test Files  2 failed | 2 passed (4)
+      Tests  3 failed | 10 passed (13)
+   Start at  18:48:31
+   Duration  13.36s (transform 528ms, setup 0ms, import 2.26s, tests 2.98s, environment 6.99s)
+
+
+鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆[3/4]鈳?

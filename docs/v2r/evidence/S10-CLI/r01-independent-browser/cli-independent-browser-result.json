@@ -1,0 +1,76 @@
+{
+  "status": "failed",
+  "indexSHA256": "0656cd75c3430a3edbc38b42a51c03e92cc1762cef1acbee1301bcb51486b3b6",
+  "default1366": {
+    "default": "builtin",
+    "actualDisabled": true,
+    "oneComposer": true,
+    "width": 1366
+  },
+  "default390": {
+    "default": "builtin",
+    "actualDisabled": true,
+    "oneComposer": true,
+    "width": 390
+  },
+  "failure": "AssertionError('Locator expected to be visible\\nActual value: hidden \\nCall log:\\n  - Expect \"to_be_visible\" locator(\"[data-panel-kind=\\\\\"guide\\\\\"]\").get_by_test_id(\"v2r-s10-external-agent\").locator(\"[data-cli-task-id]\") with timeout 15000ms\\n  - waiting for locator(\"[data-panel-kind=\\\\\"guide\\\\\"]\").get_by_test_id(\"v2r-s10-external-agent\").locator(\"[data-cli-task-id]\")\\n    32 × locator resolved to <section class=\"s10x-task\" aria-label=\"CLI 任务状态\" data-cli-task-id=\"7ca37256-f85b-4316-9ae5-5341f894f988\">…</section>\\n       - unexpected value \"hidden\"\\n\\nAria snapshot:\\n- main:\\n  - text: 知穹\\n  - heading \"知识工作台\" [level=1]\\n  - paragraph: S10 actual isolated synthetic CLI\\n  - tablist \"工作台\":\\n    - tab \"工作台\" [selected]\\n    - tab \"知识库\"\\n    - tab \"学习\"\\n    - tab \"认知核心\"\\n  - button \"管理\": 设置\\n  - group: 更多 ⌄\\n  - tabpanel \"工作台\":\\n    - text: PERSONAL KNOWLEDGE UNIVERSE\\n    - heading \"我的知识宇宙\" [level=2]\\n    - paragraph: 从星图进入星系，或直接搜索笔记。\\n    - search:\\n      - text: 搜索知识、星系或天体\\n      - searchbox \"搜索知识、星系或天体\"\\n    - button \"捕获想法\"\\n    - text: LEARNING JOURNAL\\n    - heading \"近期学习成果\" [level=2]\\n    - text: 最近 7 天\\n    - paragraph: 2026-12-19 至 2026-12-26 · 已记录事件，非学习时长或知识掌握率\\n    - strong: \"0\"\\n    - text: 独立核验通过记录\\n    - strong: \"0\"\\n    - text: 独立正确复习记录\\n    - strong: \"0\"\\n    - text: 学习贡献事件\\n    - paragraph: 本区间没有核验与复习事件。可从今天的任务或复习开始。\\n    - text: 今日计划\\n    - strong: 0/0\\n    - text: 待办\\n    - strong: \"0\"\\n    - text: 待复习\\n    - strong: \"0\"\\n    - button \"今日复习\"\\n    - button \"计划与回响\"\\n    - region \"二维星图\":\\n      - strong: 个人宇宙\\n      - text: · 轻量星图\\n      - button \"缩小星图\": −\\n      - button \"还原星图缩放\": 100%\\n      - button \"放大星图\": ＋\\n      - group \"可交互的二维宇宙星图\":\\n        - button \"认知核心\"\\n        - button \"S10 CSAPP 星系 · 星系\": S10 CSAPP 星系\\n        - button \"S10 unrelated 星系 · 星系\": S10 unrelated\\n      - text: 显示当前范围内真实天体 · 正式航道来自已确认关系\\n      - button \"查看三维宇宙\"\\n      - button \"体验演示宇宙\"\\n      - button \"新建星系\"\\n      - button \"刷新概览\"\\n    - region \"文明成长\":\\n      - text: CIVILIZATION\\n      - heading \"文明成长\" [level=2]\\n      - paragraph: 全宇宙 · 仅统计实际知识地块\\n      - text: 已收录知识（去重）\\n      - strong: \"4\"\\n      - text: 4 地块 · 3 实际街区\\n      - list \"实际建设状态\":\\n        - listitem:\\n          - strong: \"4\"\\n          - text: 待建地块\\n        - listitem:\\n          - strong: \"0\"\\n          - text: 核验解锁 · 建设中\\n        - listitem:\\n          - strong: 尚未记录\\n          - text: 已建与升级\\n      - region \"成长的下一步\":\\n        - heading \"下一步 · 解锁建设\" [level=3]\\n        - strong: S10 unrelated 行星 · S10 other scope\\n        - combobox \"选择目标地块\":\\n          - option \"S10 real existing CSAPP · S10 CSAPP 行星\"\\n          - option \"S10 other scope · S10 unrelated 行星\" [selected]\\n          - option \"卷积 · CNN synthetic fixture\"\\n          - option \"池化 · CNN synthetic fixture\"\\n        - button \"阅读源笔记\"\\n        - button \"在三维中定位\"\\n      - heading \"提升建设度\" [level=3]\\n      - strong: S10 other scope\\n      - paragraph: 独立合格核验尚差 1 项；通过后解锁建设，不代表建成。\\n      - button \"发起核验\"\\n      - paragraph:\\n        - strong: 距城镇升级\\n        - text: · 无已批准的量化条件，暂不能计算差额。\\n      - button \"核心与资源\"\\n      - button \"查看知识地块\"\\n    - term: 星系数量\\n    - definition: \"2\"\\n    - term: 行星数量\\n    - definition: \"3\"\\n    - term: 本地笔记数量\\n    - definition: \"4\"\\n    - text: KNOWLEDGE PROSPERITY\\n    - heading \"知识繁荣度\" [level=2]\\n    - paragraph: 核验覆盖率 · 当前真实知识状态，非正式繁荣分数\\n    - strong: 0 / 4\\n    - text: 0%\\n    - progressbar \"核验覆盖率\"\\n    - paragraph: 正式评分规则尚未接入。待复核状态从覆盖率分母单独排除（0 项）。\\n    - heading \"各知识点状态\" [level=3]\\n    - paragraph: 优先展示到期、待建设等知识，共 4 个实际知识点；没有正式繁荣分数。\\n    - list:\\n      - listitem:\\n        - strong: S10 other scope\\n        - text: 待建\\n        - paragraph: 繁荣度：未接入 · 合格核验任务 0 · 尚缺标准 —\\n        - paragraph: 最近复习：尚未记录 · 无已记录复习计划\\n        - button \"查看建设进度\"\\n        - button \"阅读原文\"\\n      - listitem:\\n        - strong: S10 real existing CSAPP\\n        - text: 待建\\n        - paragraph: 繁荣度：未接入 · 合格核验任务 0 · 尚缺标准 —\\n        - paragraph: 最近复习：尚未记录 · 无已记录复习计划\\n        - button \"查看建设进度\"\\n        - button \"阅读原文\"\\n      - listitem:\\n        - strong: 卷积\\n        - text: 待建\\n        - paragraph: 繁荣度：未接入 · 合格核验任务 0 · 尚缺标准 —\\n        - paragraph: 最近复习：尚未记录 · 无已记录复习计划\\n        - button \"查看建设进度\"\\n        - button \"阅读原文\"\\n      - listitem:\\n        - strong: 池化\\n        - text: 待建\\n        - paragraph: 繁荣度：未接入 · 合格核验任务 0 · 尚缺标准 —\\n        - paragraph: 最近复习：尚未记录 · 无已记录复习计划\\n        - button \"查看建设进度\"\\n        - button \"阅读原文\"\\n    - button \"打开知识库 ↗\"\\n    - text: REVIEW RADAR\\n    - heading \"复习集合\" [level=2]\\n    - button \"打开复习 ↗\"\\n    - strong: \"0\"\\n    - text: 逾期\\n    - strong: \"0\"\\n    - text: 当前到期\\n    - strong: \"0\"\\n    - text: 未到期\\n    - paragraph: 没有已记录的到期复习项。\\n- dialog \"AI 向导\":\\n  - banner:\\n    - heading \"AI 向导\" [level=2]\\n    - button \"收起向导\"\\n  - text: Codex CLI · 待就绪或授权\\n  - button \"工具与设置\"\\n  - log \"消息历史\":\\n    - group:\\n      - article:\\n        - paragraph: 拓展CSAPP知识\\n        - text: 向导\\n        - paragraph: 外接 CLI 已取得真实排队回执，查看工具与设置中的任务进展。候选尚未批准为正式知识。\\n        - button \"保存为建议\"\\n  - status: 已取得实际排队回执；可以查看任务状态。\\n  - group:\\n    - textbox \"消息\":\\n      - /placeholder: 我想学人工智能，从注意力机制开始\\n    - button \"发送\" [disabled]')",
+  "timeline": [
+    {
+      "step": "G2_begin_actual_default-1366",
+      "elapsed_ms": 79535.54,
+      "segment": "default-1366"
+    },
+    {
+      "step": "G2_begin_actual_default-390",
+      "elapsed_ms": 82891.04,
+      "segment": "default-390"
+    },
+    {
+      "step": "G2_begin_actual_synthetic-browser",
+      "elapsed_ms": 87605.22,
+      "segment": "synthetic-browser"
+    }
+  ],
+  "external_attempts": [],
+  "page_errors": [],
+  "loopback_responses": 99,
+  "recordings": [
+    {
+      "name": "default-1366-01",
+      "frameCount": 5,
+      "durationMs": 3184.627,
+      "archive": "default-1366-01-raw-screencast.zip",
+      "errors": []
+    },
+    {
+      "name": "default-390-02",
+      "frameCount": 5,
+      "durationMs": 2359.58,
+      "archive": "default-390-02-raw-screencast.zip",
+      "errors": []
+    },
+    {
+      "name": "synthetic-browser-03",
+      "frameCount": 10,
+      "durationMs": 16945.647,
+      "archive": "synthetic-browser-03-raw-screencast.zip",
+      "errors": []
+    }
+  ],
+  "segments": [
+    {
+      "name": "default-1366",
+      "startMs": 79535.527
+    },
+    {
+      "name": "default-390",
+      "startMs": 82891.023
+    },
+    {
+      "name": "synthetic-browser",
+      "startMs": 87605.209
+    }
+  ],
+  "trustedUIEventCount": 26,
+  "allUIEventCount": 40
+}

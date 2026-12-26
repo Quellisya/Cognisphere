@@ -1,0 +1,38 @@
+{
+  "status": "passed",
+  "indexSHA256": "0656cd75c3430a3edbc38b42a51c03e92cc1762cef1acbee1301bcb51486b3b6",
+  "trustedSynthetic": {
+    "graphId": "2beadc15-4482-54d8-b1b8-1c3f94fb9e4a",
+    "version": 2,
+    "oneComposer": true,
+    "cancelledCandidate": true
+  },
+  "actualExpiryRejected": true,
+  "timeline": [
+    {
+      "step": "G2_begin_actual_synthetic-browser",
+      "elapsed_ms": 81630.2,
+      "segment": "synthetic-browser"
+    }
+  ],
+  "external_attempts": [],
+  "page_errors": [],
+  "loopback_responses": 42,
+  "recordings": [
+    {
+      "name": "synthetic-browser-01",
+      "frameCount": 13,
+      "durationMs": 5129.033,
+      "archive": "synthetic-browser-01-raw-screencast.zip",
+      "errors": []
+    }
+  ],
+  "segments": [
+    {
+      "name": "synthetic-browser",
+      "startMs": 81630.178
+    }
+  ],
+  "trustedUIEventCount": 29,
+  "allUIEventCount": 37
+}

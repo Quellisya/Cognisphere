@@ -1,0 +1,1026 @@
+{
+  "status": "passed",
+  "indexSHA256": "0656cd75c3430a3edbc38b42a51c03e92cc1762cef1acbee1301bcb51486b3b6",
+  "retainedSyntheticRoot": "C:\\Users\\JACK\\AppData\\Local\\Temp\\cli-independent-w42odj_x",
+  "actualReadOnlyDiscovery": [
+    {
+      "provider": "codex",
+      "installed": true,
+      "kind": "metadata-unavailable",
+      "trusted": false,
+      "installId": null,
+      "version": null,
+      "status": "metadata-unavailable",
+      "actualMcp": null,
+      "canStart": false,
+      "selected": false
+    },
+    {
+      "provider": "claude",
+      "installed": true,
+      "kind": "unsupported-wrapper",
+      "trusted": false,
+      "installId": null,
+      "version": null,
+      "status": "unsupported-wrapper",
+      "actualMcp": null,
+      "canStart": false,
+      "selected": false
+    }
+  ],
+  "syntheticTransport": {
+    "codexGraph": {
+      "id": "2beadc15-4482-54d8-b1b8-1c3f94fb9e4a",
+      "goal": "CSAPP independent actual CLI",
+      "galaxyIds": [
+        "27de32de-a12e-59d2-a962-cf98e14c1612"
+      ],
+      "version": 1,
+      "nodes": [
+        {
+          "source": "Synthetic peer",
+          "reason": "课程范围",
+          "uncertainty": "待核验",
+          "title": "CSAPP 独立合成候选",
+          "id": "4fbfcd07-6ed2-5ea4-92ec-8c9679592347",
+          "modelSuggested": true,
+          "taskId": "b69cc705-e97c-44ee-a635-8869e10421b2",
+          "version": 1
+        },
+        {
+          "source": "Synthetic peer",
+          "reason": "存储层级",
+          "uncertainty": "待核验",
+          "title": "缓存合成候选",
+          "id": "d9c72f5f-b137-5715-92be-685ddbe0f639",
+          "modelSuggested": true,
+          "taskId": "b69cc705-e97c-44ee-a635-8869e10421b2",
+          "version": 1
+        }
+      ],
+      "edges": [
+        {
+          "sourceId": "4fbfcd07-6ed2-5ea4-92ec-8c9679592347",
+          "targetId": "d9c72f5f-b137-5715-92be-685ddbe0f639",
+          "kind": "包含",
+          "source": "Synthetic peer",
+          "reason": "章节",
+          "uncertainty": "待核验",
+          "id": "c176a898-2178-5489-aec6-885690e17a89",
+          "modelSuggested": true,
+          "taskId": "b69cc705-e97c-44ee-a635-8869e10421b2",
+          "version": 1
+        }
+      ],
+      "history": [
+        {
+          "version": 1,
+          "taskId": "b69cc705-e97c-44ee-a635-8869e10421b2",
+          "model": "fixture-model",
+          "skillId": "builtin:analysis",
+          "skillVersion": 1,
+          "focus": [],
+          "at": 1798282586,
+          "changes": [
+            {
+              "source": "Synthetic peer",
+              "reason": "课程范围",
+              "uncertainty": "待核验",
+              "title": "CSAPP 独立合成候选",
+              "id": "4fbfcd07-6ed2-5ea4-92ec-8c9679592347",
+              "modelSuggested": true,
+              "taskId": "b69cc705-e97c-44ee-a635-8869e10421b2",
+              "version": 1
+            },
+            {
+              "source": "Synthetic peer",
+              "reason": "存储层级",
+              "uncertainty": "待核验",
+              "title": "缓存合成候选",
+              "id": "d9c72f5f-b137-5715-92be-685ddbe0f639",
+              "modelSuggested": true,
+              "taskId": "b69cc705-e97c-44ee-a635-8869e10421b2",
+              "version": 1
+            },
+            {
+              "sourceId": "4fbfcd07-6ed2-5ea4-92ec-8c9679592347",
+              "targetId": "d9c72f5f-b137-5715-92be-685ddbe0f639",
+              "kind": "包含",
+              "source": "Synthetic peer",
+              "reason": "章节",
+              "uncertainty": "待核验",
+              "id": "c176a898-2178-5489-aec6-885690e17a89",
+              "modelSuggested": true,
+              "taskId": "b69cc705-e97c-44ee-a635-8869e10421b2",
+              "version": 1
+            }
+          ]
+        }
+      ]
+    },
+    "codexReceipt": {
+      "type": "completed",
+      "taskId": "b69cc705-e97c-44ee-a635-8869e10421b2",
+      "requestId": "9ae6d933-c756-498a-a5fc-a453e5a208dd",
+      "provider": "codex",
+      "model": "fixture-model",
+      "version": "synthetic-fixture",
+      "cursor": 11,
+      "grantRevision": 2,
+      "parentScopeRevision": 1,
+      "attempt": 1,
+      "elapsedMs": 593,
+      "usage": {
+        "inputTokens": 31,
+        "outputTokens": 19
+      },
+      "reason": null,
+      "status": "completed",
+      "receipts": [
+        {
+          "results": [],
+          "total": 0,
+          "nextOffset": null,
+          "writesPerformed": 0
+        },
+        {
+          "results": [],
+          "total": 0,
+          "nextOffset": null,
+          "writesPerformed": 0
+        },
+        {
+          "graph": {
+            "id": "2beadc15-4482-54d8-b1b8-1c3f94fb9e4a",
+            "goal": "CSAPP independent actual CLI",
+            "galaxyIds": [
+              "27de32de-a12e-59d2-a962-cf98e14c1612"
+            ],
+            "version": 1,
+            "nodes": [
+              {
+                "source": "Synthetic peer",
+                "reason": "课程范围",
+                "uncertainty": "待核验",
+                "title": "CSAPP 独立合成候选",
+                "id": "4fbfcd07-6ed2-5ea4-92ec-8c9679592347",
+                "modelSuggested": true,
+                "taskId": "b69cc705-e97c-44ee-a635-8869e10421b2",
+                "version": 1
+              },
+              {
+                "source": "Synthetic peer",
+                "reason": "存储层级",
+                "uncertainty": "待核验",
+                "title": "缓存合成候选",
+                "id": "d9c72f5f-b137-5715-92be-685ddbe0f639",
+                "modelSuggested": true,
+                "taskId": "b69cc705-e97c-44ee-a635-8869e10421b2",
+                "version": 1
+              }
+            ],
+            "edges": [
+              {
+                "sourceId": "4fbfcd07-6ed2-5ea4-92ec-8c9679592347",
+                "targetId": "d9c72f5f-b137-5715-92be-685ddbe0f639",
+                "kind": "包含",
+                "source": "Synthetic peer",
+                "reason": "章节",
+                "uncertainty": "待核验",
+                "id": "c176a898-2178-5489-aec6-885690e17a89",
+                "modelSuggested": true,
+                "taskId": "b69cc705-e97c-44ee-a635-8869e10421b2",
+                "version": 1
+              }
+            ],
+            "history": [
+              {
+                "version": 1,
+                "taskId": "b69cc705-e97c-44ee-a635-8869e10421b2",
+                "model": "fixture-model",
+                "skillId": "builtin:analysis",
+                "skillVersion": 1,
+                "focus": [],
+                "at": 1798282586,
+                "changes": [
+                  {
+                    "source": "Synthetic peer",
+                    "reason": "课程范围",
+                    "uncertainty": "待核验",
+                    "title": "CSAPP 独立合成候选",
+                    "id": "4fbfcd07-6ed2-5ea4-92ec-8c9679592347",
+                    "modelSuggested": true,
+                    "taskId": "b69cc705-e97c-44ee-a635-8869e10421b2",
+                    "version": 1
+                  },
+                  {
+                    "source": "Synthetic peer",
+                    "reason": "存储层级",
+                    "uncertainty": "待核验",
+                    "title": "缓存合成候选",
+                    "id": "d9c72f5f-b137-5715-92be-685ddbe0f639",
+                    "modelSuggested": true,
+                    "taskId": "b69cc705-e97c-44ee-a635-8869e10421b2",
+                    "version": 1
+                  },
+                  {
+                    "sourceId": "4fbfcd07-6ed2-5ea4-92ec-8c9679592347",
+                    "targetId": "d9c72f5f-b137-5715-92be-685ddbe0f639",
+                    "kind": "包含",
+                    "source": "Synthetic peer",
+                    "reason": "章节",
+                    "uncertainty": "待核验",
+                    "id": "c176a898-2178-5489-aec6-885690e17a89",
+                    "modelSuggested": true,
+                    "taskId": "b69cc705-e97c-44ee-a635-8869e10421b2",
+                    "version": 1
+                  }
+                ]
+              }
+            ]
+          },
+          "writesPerformed": 0
+        }
+      ],
+      "launchesLeft": 0,
+      "toolsLeft": 17
+    },
+    "revokedProposal": {
+      "proposalId": "b70b298c-c6f3-4716-9e0c-d8f76d11a5c2",
+      "version": 1,
+      "status": "preview",
+      "origin": "native",
+      "scopeId": "5da5184b-fcb7-4a20-b5b2-2c4878133ce3",
+      "title": "S10 CSAPP 行星",
+      "mode": "domain",
+      "draft": {
+        "mode": "domain",
+        "galaxyName": "S10 CSAPP 星系",
+        "galaxyId": "27de32de-a12e-59d2-a962-cf98e14c1612",
+        "planetName": "S10 CSAPP 行星",
+        "planetId": "fab25279-d386-562a-b75e-3bbfd241bb05",
+        "knowledge": [
+          {
+            "id": "d9c72f5f-b137-5715-92be-685ddbe0f639",
+            "name": "缓存合成候选",
+            "dependsOn": []
+          }
+        ],
+        "relations": []
+      },
+      "selected": [
+        "galaxy",
+        "planet",
+        "d9c72f5f-b137-5715-92be-685ddbe0f639"
+      ],
+      "expiresAt": 1798282886,
+      "items": [
+        {
+          "id": "galaxy",
+          "kind": "galaxy",
+          "name": "S10 CSAPP 星系",
+          "action": "reuse",
+          "dependsOn": [],
+          "allowed": true,
+          "before": {
+            "id": "27de32de-a12e-59d2-a962-cf98e14c1612",
+            "name": "S10 CSAPP 星系",
+            "kind": "星系",
+            "parent": "",
+            "x": 50,
+            "y": 50,
+            "form": "自动",
+            "color": "#88ccff"
+          },
+          "after": {
+            "id": "27de32de-a12e-59d2-a962-cf98e14c1612",
+            "name": "S10 CSAPP 星系",
+            "kind": "星系",
+            "parent": "",
+            "x": 50,
+            "y": 50,
+            "form": "自动",
+            "color": "#88ccff"
+          }
+        },
+        {
+          "id": "planet",
+          "kind": "planet",
+          "name": "S10 CSAPP 行星",
+          "action": "reuse",
+          "dependsOn": [],
+          "allowed": true,
+          "before": {
+            "id": "fab25279-d386-562a-b75e-3bbfd241bb05",
+            "name": "S10 CSAPP 行星",
+            "kind": "天体",
+            "parent": "27de32de-a12e-59d2-a962-cf98e14c1612",
+            "x": 50,
+            "y": 50,
+            "form": "自动",
+            "color": "#88ccff",
+            "celestial": "行星",
+            "visualType": "temperate-coast",
+            "environmentRecipe": {
+              "version": 1,
+              "visualType": "temperate-coast",
+              "seed": 1507707097
+            }
+          },
+          "after": {
+            "id": "fab25279-d386-562a-b75e-3bbfd241bb05",
+            "name": "S10 CSAPP 行星",
+            "kind": "天体",
+            "parent": "27de32de-a12e-59d2-a962-cf98e14c1612",
+            "x": 50,
+            "y": 50,
+            "form": "自动",
+            "color": "#88ccff",
+            "celestial": "行星",
+            "visualType": "temperate-coast",
+            "environmentRecipe": {
+              "version": 1,
+              "visualType": "temperate-coast",
+              "seed": 1507707097
+            }
+          }
+        },
+        {
+          "id": "d9c72f5f-b137-5715-92be-685ddbe0f639",
+          "kind": "knowledge",
+          "name": "缓存合成候选",
+          "action": "create",
+          "dependsOn": [
+            "planet"
+          ],
+          "allowed": true,
+          "before": null,
+          "after": {
+            "itemId": "d9c72f5f-b137-5715-92be-685ddbe0f639",
+            "noteId": "894ecd6e-3538-5305-bbf0-a20639e57a95",
+            "knowledgeId": "d2f6f9c9-671e-5e14-89c7-3700f2535062",
+            "plotId": "plot:d2f6f9c9-671e-5e14-89c7-3700f2535062",
+            "planetId": "fab25279-d386-562a-b75e-3bbfd241bb05"
+          }
+        }
+      ],
+      "blocking": [],
+      "bodiesBefore": [
+        {
+          "id": "27de32de-a12e-59d2-a962-cf98e14c1612",
+          "name": "S10 CSAPP 星系",
+          "kind": "星系",
+          "parent": "",
+          "x": 50,
+          "y": 50,
+          "form": "自动",
+          "color": "#88ccff"
+        },
+        {
+          "id": "fab25279-d386-562a-b75e-3bbfd241bb05",
+          "name": "S10 CSAPP 行星",
+          "kind": "天体",
+          "parent": "27de32de-a12e-59d2-a962-cf98e14c1612",
+          "x": 50,
+          "y": 50,
+          "form": "自动",
+          "color": "#88ccff",
+          "celestial": "行星",
+          "visualType": "temperate-coast",
+          "environmentRecipe": {
+            "version": 1,
+            "visualType": "temperate-coast",
+            "seed": 1507707097
+          }
+        },
+        {
+          "id": "275f6030-badb-555d-b500-850d28051d6c",
+          "name": "S10 unrelated 星系",
+          "kind": "星系",
+          "parent": "",
+          "x": 50,
+          "y": 50,
+          "form": "自动",
+          "color": "#88ccff"
+        },
+        {
+          "id": "6eb018f6-3639-555a-87fc-4e62f5a3c270",
+          "name": "S10 unrelated 行星",
+          "kind": "天体",
+          "parent": "275f6030-badb-555d-b500-850d28051d6c",
+          "x": 50,
+          "y": 50,
+          "form": "自动",
+          "color": "#88ccff",
+          "celestial": "行星",
+          "visualType": "rocky-highland",
+          "environmentRecipe": {
+            "version": 1,
+            "visualType": "rocky-highland",
+            "seed": 3020041333
+          }
+        }
+      ],
+      "bodiesAfter": [
+        {
+          "id": "27de32de-a12e-59d2-a962-cf98e14c1612",
+          "name": "S10 CSAPP 星系",
+          "kind": "星系",
+          "parent": "",
+          "x": 50,
+          "y": 50,
+          "form": "自动",
+          "color": "#88ccff"
+        },
+        {
+          "id": "fab25279-d386-562a-b75e-3bbfd241bb05",
+          "name": "S10 CSAPP 行星",
+          "kind": "天体",
+          "parent": "27de32de-a12e-59d2-a962-cf98e14c1612",
+          "x": 50,
+          "y": 50,
+          "form": "自动",
+          "color": "#88ccff",
+          "celestial": "行星",
+          "visualType": "temperate-coast",
+          "environmentRecipe": {
+            "version": 1,
+            "visualType": "temperate-coast",
+            "seed": 1507707097
+          }
+        },
+        {
+          "id": "275f6030-badb-555d-b500-850d28051d6c",
+          "name": "S10 unrelated 星系",
+          "kind": "星系",
+          "parent": "",
+          "x": 50,
+          "y": 50,
+          "form": "自动",
+          "color": "#88ccff"
+        },
+        {
+          "id": "6eb018f6-3639-555a-87fc-4e62f5a3c270",
+          "name": "S10 unrelated 行星",
+          "kind": "天体",
+          "parent": "275f6030-badb-555d-b500-850d28051d6c",
+          "x": 50,
+          "y": 50,
+          "form": "自动",
+          "color": "#88ccff",
+          "celestial": "行星",
+          "visualType": "rocky-highland",
+          "environmentRecipe": {
+            "version": 1,
+            "visualType": "rocky-highland",
+            "seed": 3020041333
+          }
+        }
+      ],
+      "visualType": "temperate-coast",
+      "environmentRecipe": {
+        "version": 1,
+        "visualType": "temperate-coast",
+        "seed": 1507707097
+      },
+      "baseRevision": {
+        "工作区实例": "fd32974e24717a876f769f4fdb7563adb82e37bfc4222124396b813bb4c5ee6a",
+        "星图": "9121414382a99932bdb72930e132d106d29cc4f5c2800d8c4fb6ddf3e0db3a05",
+        "关系": "2d0258bd7f96871e65a1bc315e08ee88e5a32e037a4bb03df5fcda7e50615331",
+        "笔记": "bae4b744b8dfd045dbfbacd8b3e29c28c8021ecd329142dbe52bef5f4ef449a7",
+        "权限": "3d5812abc84c11768aa73a732c85d75dbed439188f5bb3239e9b762ea31d9862"
+      },
+      "remainingCandidates": []
+    },
+    "claudeReceipt": {
+      "type": "completed",
+      "taskId": "44d47b91-b208-4d3e-8b6c-15d68114e066",
+      "requestId": "5d1fa42f-eb2a-4a87-977e-f6a8d73f8e16",
+      "provider": "claude",
+      "model": "fixture-model",
+      "version": "synthetic-fixture",
+      "cursor": 10,
+      "grantRevision": 2,
+      "parentScopeRevision": 1,
+      "attempt": 1,
+      "elapsedMs": 391,
+      "usage": {
+        "feeUsd": 0.0
+      },
+      "reason": null,
+      "status": "completed",
+      "receipts": [
+        {
+          "results": [
+            {
+              "id": "27de32de-a12e-59d2-a962-cf98e14c1612",
+              "kind": "galaxy",
+              "parentId": null,
+              "name": "S10 CSAPP 星系"
+            },
+            {
+              "id": "fab25279-d386-562a-b75e-3bbfd241bb05",
+              "kind": "planet",
+              "parentId": "27de32de-a12e-59d2-a962-cf98e14c1612",
+              "name": "S10 CSAPP 行星"
+            }
+          ],
+          "total": 2,
+          "nextOffset": null,
+          "writesPerformed": 0
+        },
+        {
+          "proposal": {
+            "proposalId": "2a385ff7-d840-4e37-9394-9ddf0733d750",
+            "version": 1,
+            "status": "preview",
+            "origin": "native",
+            "scopeId": "8128f040-e508-45f0-9291-654ab5c80dfc",
+            "title": "CNN synthetic fixture",
+            "mode": "domain",
+            "draft": {
+              "mode": "domain",
+              "galaxyName": "S10 CSAPP 星系",
+              "galaxyId": "27de32de-a12e-59d2-a962-cf98e14c1612",
+              "planetName": "CNN synthetic fixture",
+              "definition": "卷积神经网络",
+              "scope": "卷积与池化",
+              "route": "从卷积到池化",
+              "knowledge": [
+                {
+                  "id": "conv",
+                  "name": "卷积",
+                  "dependsOn": []
+                },
+                {
+                  "id": "pool",
+                  "name": "池化",
+                  "dependsOn": [
+                    "conv"
+                  ]
+                }
+              ],
+              "relations": [
+                {
+                  "id": "edge",
+                  "source": "conv",
+                  "target": "pool",
+                  "kind": "依赖"
+                }
+              ]
+            },
+            "selected": [
+              "galaxy",
+              "planet",
+              "conv",
+              "pool"
+            ],
+            "expiresAt": 1798282886,
+            "items": [
+              {
+                "id": "galaxy",
+                "kind": "galaxy",
+                "name": "S10 CSAPP 星系",
+                "action": "reuse",
+                "dependsOn": [],
+                "allowed": true,
+                "before": {
+                  "id": "27de32de-a12e-59d2-a962-cf98e14c1612",
+                  "name": "S10 CSAPP 星系",
+                  "kind": "星系",
+                  "parent": "",
+                  "x": 50,
+                  "y": 50,
+                  "form": "自动",
+                  "color": "#88ccff"
+                },
+                "after": {
+                  "id": "27de32de-a12e-59d2-a962-cf98e14c1612",
+                  "name": "S10 CSAPP 星系",
+                  "kind": "星系",
+                  "parent": "",
+                  "x": 50,
+                  "y": 50,
+                  "form": "自动",
+                  "color": "#88ccff"
+                }
+              },
+              {
+                "id": "planet",
+                "kind": "planet",
+                "name": "CNN synthetic fixture",
+                "action": "create",
+                "dependsOn": [],
+                "allowed": true,
+                "before": null,
+                "after": {
+                  "id": "4e539cde-b17e-5d22-9bd0-62806e877b6b",
+                  "name": "CNN synthetic fixture",
+                  "parent": "27de32de-a12e-59d2-a962-cf98e14c1612",
+                  "kind": "天体",
+                  "celestial": "行星",
+                  "x": 50,
+                  "y": 50,
+                  "color": "#88ccff",
+                  "form": "自动",
+                  "visualType": "temperate-coast",
+                  "environmentRecipe": {
+                    "version": 1,
+                    "visualType": "temperate-coast",
+                    "seed": 1854277325
+                  }
+                }
+              },
+              {
+                "id": "conv",
+                "kind": "knowledge",
+                "name": "卷积",
+                "action": "create",
+                "dependsOn": [
+                  "planet"
+                ],
+                "allowed": true,
+                "before": null,
+                "after": {
+                  "itemId": "conv",
+                  "noteId": "353c4323-ae9c-5920-9630-f2d326989d7e",
+                  "knowledgeId": "2471d9ed-5097-5b7e-9502-dc04d0639d61",
+                  "plotId": "plot:2471d9ed-5097-5b7e-9502-dc04d0639d61",
+                  "planetId": "4e539cde-b17e-5d22-9bd0-62806e877b6b"
+                }
+              },
+              {
+                "id": "pool",
+                "kind": "knowledge",
+                "name": "池化",
+                "action": "create",
+                "dependsOn": [
+                  "planet",
+                  "conv"
+                ],
+                "allowed": true,
+                "before": null,
+                "after": {
+                  "itemId": "pool",
+                  "noteId": "17632202-1fde-5aaf-bc9b-3bdd5ec1df3f",
+                  "knowledgeId": "3e504275-fed0-5cdf-aed9-b0ad58761f32",
+                  "plotId": "plot:3e504275-fed0-5cdf-aed9-b0ad58761f32",
+                  "planetId": "4e539cde-b17e-5d22-9bd0-62806e877b6b"
+                }
+              },
+              {
+                "id": "edge",
+                "kind": "relation",
+                "name": "依赖",
+                "action": "review",
+                "dependsOn": [
+                  "conv",
+                  "pool"
+                ],
+                "allowed": false,
+                "before": null,
+                "after": {
+                  "node": "353c4323-ae9c-5920-9630-f2d326989d7e",
+                  "target": "17632202-1fde-5aaf-bc9b-3bdd5ec1df3f",
+                  "kind": "依赖"
+                },
+                "issue": "关系还需要独立原始依据，保持待复核候选"
+              }
+            ],
+            "blocking": [],
+            "bodiesBefore": [
+              {
+                "id": "27de32de-a12e-59d2-a962-cf98e14c1612",
+                "name": "S10 CSAPP 星系",
+                "kind": "星系",
+                "parent": "",
+                "x": 50,
+                "y": 50,
+                "form": "自动",
+                "color": "#88ccff"
+              },
+              {
+                "id": "fab25279-d386-562a-b75e-3bbfd241bb05",
+                "name": "S10 CSAPP 行星",
+                "kind": "天体",
+                "parent": "27de32de-a12e-59d2-a962-cf98e14c1612",
+                "x": 50,
+                "y": 50,
+                "form": "自动",
+                "color": "#88ccff",
+                "celestial": "行星",
+                "visualType": "temperate-coast",
+                "environmentRecipe": {
+                  "version": 1,
+                  "visualType": "temperate-coast",
+                  "seed": 1507707097
+                }
+              },
+              {
+                "id": "275f6030-badb-555d-b500-850d28051d6c",
+                "name": "S10 unrelated 星系",
+                "kind": "星系",
+                "parent": "",
+                "x": 50,
+                "y": 50,
+                "form": "自动",
+                "color": "#88ccff"
+              },
+              {
+                "id": "6eb018f6-3639-555a-87fc-4e62f5a3c270",
+                "name": "S10 unrelated 行星",
+                "kind": "天体",
+                "parent": "275f6030-badb-555d-b500-850d28051d6c",
+                "x": 50,
+                "y": 50,
+                "form": "自动",
+                "color": "#88ccff",
+                "celestial": "行星",
+                "visualType": "rocky-highland",
+                "environmentRecipe": {
+                  "version": 1,
+                  "visualType": "rocky-highland",
+                  "seed": 3020041333
+                }
+              }
+            ],
+            "bodiesAfter": [
+              {
+                "id": "27de32de-a12e-59d2-a962-cf98e14c1612",
+                "name": "S10 CSAPP 星系",
+                "kind": "星系",
+                "parent": "",
+                "x": 50,
+                "y": 50,
+                "form": "自动",
+                "color": "#88ccff"
+              },
+              {
+                "id": "fab25279-d386-562a-b75e-3bbfd241bb05",
+                "name": "S10 CSAPP 行星",
+                "kind": "天体",
+                "parent": "27de32de-a12e-59d2-a962-cf98e14c1612",
+                "x": 50,
+                "y": 50,
+                "form": "自动",
+                "color": "#88ccff",
+                "celestial": "行星",
+                "visualType": "temperate-coast",
+                "environmentRecipe": {
+                  "version": 1,
+                  "visualType": "temperate-coast",
+                  "seed": 1507707097
+                }
+              },
+              {
+                "id": "275f6030-badb-555d-b500-850d28051d6c",
+                "name": "S10 unrelated 星系",
+                "kind": "星系",
+                "parent": "",
+                "x": 50,
+                "y": 50,
+                "form": "自动",
+                "color": "#88ccff"
+              },
+              {
+                "id": "6eb018f6-3639-555a-87fc-4e62f5a3c270",
+                "name": "S10 unrelated 行星",
+                "kind": "天体",
+                "parent": "275f6030-badb-555d-b500-850d28051d6c",
+                "x": 50,
+                "y": 50,
+                "form": "自动",
+                "color": "#88ccff",
+                "celestial": "行星",
+                "visualType": "rocky-highland",
+                "environmentRecipe": {
+                  "version": 1,
+                  "visualType": "rocky-highland",
+                  "seed": 3020041333
+                }
+              },
+              {
+                "id": "4e539cde-b17e-5d22-9bd0-62806e877b6b",
+                "name": "CNN synthetic fixture",
+                "parent": "27de32de-a12e-59d2-a962-cf98e14c1612",
+                "kind": "天体",
+                "celestial": "行星",
+                "x": 50,
+                "y": 50,
+                "color": "#88ccff",
+                "form": "自动",
+                "visualType": "temperate-coast",
+                "environmentRecipe": {
+                  "version": 1,
+                  "visualType": "temperate-coast",
+                  "seed": 1854277325
+                }
+              }
+            ],
+            "visualType": "temperate-coast",
+            "environmentRecipe": {
+              "version": 1,
+              "visualType": "temperate-coast",
+              "seed": 1854277325
+            },
+            "baseRevision": {
+              "工作区实例": "fd32974e24717a876f769f4fdb7563adb82e37bfc4222124396b813bb4c5ee6a",
+              "星图": "9121414382a99932bdb72930e132d106d29cc4f5c2800d8c4fb6ddf3e0db3a05",
+              "关系": "2d0258bd7f96871e65a1bc315e08ee88e5a32e037a4bb03df5fcda7e50615331",
+              "笔记": "bae4b744b8dfd045dbfbacd8b3e29c28c8021ecd329142dbe52bef5f4ef449a7",
+              "权限": "3d5812abc84c11768aa73a732c85d75dbed439188f5bb3239e9b762ea31d9862"
+            },
+            "remainingCandidates": [
+              "edge"
+            ]
+          },
+          "writesPerformed": 0
+        }
+      ],
+      "launchesLeft": 0,
+      "toolsLeft": 18
+    },
+    "actualApprovedPendingPlots": [
+      {
+        "id": "plot:2471d9ed-5097-5b7e-9502-dc04d0639d61",
+        "knowledgeId": "2471d9ed-5097-5b7e-9502-dc04d0639d61",
+        "sourceNoteId": "353c4323-ae9c-5920-9630-f2d326989d7e",
+        "noteRefs": [
+          "353c4323-ae9c-5920-9630-f2d326989d7e"
+        ],
+        "planetId": "4e539cde-b17e-5d22-9bd0-62806e877b6b",
+        "x": -60,
+        "z": -64,
+        "scale": 1,
+        "name": "卷积",
+        "recipe": {
+          "version": 1,
+          "artRevision": 2,
+          "seed": 789746323,
+          "archetype": "rotunda",
+          "style": "slate",
+          "components": {
+            "window": 2,
+            "roof": 0,
+            "equipment": 0
+          }
+        },
+        "regionId": "region:4e539cde-b17e-5d22-9bd0-62806e877b6b:0:0",
+        "cityId": "city:4e539cde-b17e-5d22-9bd0-62806e877b6b:0:0",
+        "districtId": "district:4e539cde-b17e-5d22-9bd0-62806e877b6b:0:0",
+        "noteId": "353c4323-ae9c-5920-9630-f2d326989d7e",
+        "noteIds": [
+          "353c4323-ae9c-5920-9630-f2d326989d7e"
+        ],
+        "sourceMissing": false,
+        "evidenceTaskIds": [],
+        "status": "pending",
+        "stage": 0
+      },
+      {
+        "id": "plot:3e504275-fed0-5cdf-aed9-b0ad58761f32",
+        "knowledgeId": "3e504275-fed0-5cdf-aed9-b0ad58761f32",
+        "sourceNoteId": "17632202-1fde-5aaf-bc9b-3bdd5ec1df3f",
+        "noteRefs": [
+          "17632202-1fde-5aaf-bc9b-3bdd5ec1df3f"
+        ],
+        "planetId": "4e539cde-b17e-5d22-9bd0-62806e877b6b",
+        "x": -36,
+        "z": -64,
+        "scale": 1,
+        "name": "池化",
+        "recipe": {
+          "version": 1,
+          "artRevision": 2,
+          "seed": 2360429821,
+          "archetype": "rotunda",
+          "style": "jade",
+          "components": {
+            "window": 1,
+            "roof": 2,
+            "equipment": 0
+          }
+        },
+        "regionId": "region:4e539cde-b17e-5d22-9bd0-62806e877b6b:0:0",
+        "cityId": "city:4e539cde-b17e-5d22-9bd0-62806e877b6b:0:0",
+        "districtId": "district:4e539cde-b17e-5d22-9bd0-62806e877b6b:0:0",
+        "noteId": "17632202-1fde-5aaf-bc9b-3bdd5ec1df3f",
+        "noteIds": [
+          "17632202-1fde-5aaf-bc9b-3bdd5ec1df3f"
+        ],
+        "sourceMissing": false,
+        "evidenceTaskIds": [],
+        "status": "pending",
+        "stage": 0
+      }
+    ],
+    "actualPendingReceipt": {
+      "changeId": "f27cbc6b-0ea9-4888-8bd1-98b5cc6692f6",
+      "proposalId": "2a385ff7-d840-4e37-9394-9ddf0733d750",
+      "version": 1,
+      "revision": {
+        "提交": "f27cbc6b-0ea9-4888-8bd1-98b5cc6692f6"
+      },
+      "focusId": "4e539cde-b17e-5d22-9bd0-62806e877b6b",
+      "bodies": [
+        {
+          "id": "27de32de-a12e-59d2-a962-cf98e14c1612",
+          "name": "S10 CSAPP 星系",
+          "kind": "星系",
+          "parent": "",
+          "x": 50,
+          "y": 50,
+          "form": "自动",
+          "color": "#88ccff"
+        },
+        {
+          "id": "fab25279-d386-562a-b75e-3bbfd241bb05",
+          "name": "S10 CSAPP 行星",
+          "kind": "天体",
+          "parent": "27de32de-a12e-59d2-a962-cf98e14c1612",
+          "x": 50,
+          "y": 50,
+          "form": "自动",
+          "color": "#88ccff",
+          "celestial": "行星",
+          "visualType": "temperate-coast",
+          "environmentRecipe": {
+            "version": 1,
+            "visualType": "temperate-coast",
+            "seed": 1507707097
+          }
+        },
+        {
+          "id": "275f6030-badb-555d-b500-850d28051d6c",
+          "name": "S10 unrelated 星系",
+          "kind": "星系",
+          "parent": "",
+          "x": 50,
+          "y": 50,
+          "form": "自动",
+          "color": "#88ccff"
+        },
+        {
+          "id": "6eb018f6-3639-555a-87fc-4e62f5a3c270",
+          "name": "S10 unrelated 行星",
+          "kind": "天体",
+          "parent": "275f6030-badb-555d-b500-850d28051d6c",
+          "x": 50,
+          "y": 50,
+          "form": "自动",
+          "color": "#88ccff",
+          "celestial": "行星",
+          "visualType": "rocky-highland",
+          "environmentRecipe": {
+            "version": 1,
+            "visualType": "rocky-highland",
+            "seed": 3020041333
+          }
+        },
+        {
+          "id": "4e539cde-b17e-5d22-9bd0-62806e877b6b",
+          "name": "CNN synthetic fixture",
+          "kind": "天体",
+          "parent": "27de32de-a12e-59d2-a962-cf98e14c1612",
+          "x": 50,
+          "y": 50,
+          "form": "自动",
+          "color": "#88ccff",
+          "celestial": "行星",
+          "visualType": "temperate-coast",
+          "environmentRecipe": {
+            "version": 1,
+            "visualType": "temperate-coast",
+            "seed": 1854277325
+          }
+        }
+      ],
+      "createdKnowledge": [
+        {
+          "itemId": "conv",
+          "noteId": "353c4323-ae9c-5920-9630-f2d326989d7e",
+          "knowledgeId": "2471d9ed-5097-5b7e-9502-dc04d0639d61",
+          "plotId": "plot:2471d9ed-5097-5b7e-9502-dc04d0639d61",
+          "planetId": "4e539cde-b17e-5d22-9bd0-62806e877b6b"
+        },
+        {
+          "itemId": "pool",
+          "noteId": "17632202-1fde-5aaf-bc9b-3bdd5ec1df3f",
+          "knowledgeId": "3e504275-fed0-5cdf-aed9-b0ad58761f32",
+          "plotId": "plot:3e504275-fed0-5cdf-aed9-b0ad58761f32",
+          "planetId": "4e539cde-b17e-5d22-9bd0-62806e877b6b"
+        }
+      ],
+      "reusedKnowledge": [],
+      "remainingCandidates": [
+        "edge"
+      ],
+      "publicMetadataCount": 0,
+      "resources": 0,
+      "routes": 0,
+      "noteId": null,
+      "taskId": null
+    },
+    "zeroRealProviderCalls": true
+  }
+}

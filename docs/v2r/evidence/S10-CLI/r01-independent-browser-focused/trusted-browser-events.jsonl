@@ -1,0 +1,37 @@
+{"kind": "click", "trusted": true, "relativeMs": 1092.5, "tag": "svg", "role": null, "testId": null, "aria": null, "x": 1308, "y": 710, "button": "AI 向导", "segment": "synthetic-browser", "elapsedMs": 82850.374}
+{"kind": "click", "trusted": true, "relativeMs": 1567.3000000044703, "tag": "button", "role": null, "testId": null, "aria": null, "x": 1271, "y": 164, "button": "工具与设置", "segment": "synthetic-browser", "elapsedMs": 83324.244}
+{"kind": "input", "trusted": false, "relativeMs": 1597.9000000059605, "tag": "select", "role": null, "testId": null, "aria": "工作执行器", "segment": "synthetic-browser", "elapsedMs": 83358.345}
+{"kind": "change", "trusted": false, "relativeMs": 1598.1000000014901, "tag": "select", "role": null, "testId": null, "aria": "工作执行器", "segment": "synthetic-browser", "elapsedMs": 83358.706}
+{"kind": "click", "trusted": true, "relativeMs": 1628.1000000014901, "tag": "button", "role": null, "testId": null, "aria": null, "x": 988, "y": 389, "button": "检测本机 CLI", "segment": "synthetic-browser", "elapsedMs": 83385.11}
+{"kind": "click", "trusted": true, "relativeMs": 1688.4000000059605, "tag": "button", "role": null, "testId": null, "aria": null, "x": 998, "y": 575, "button": "选择可信安装", "segment": "synthetic-browser", "elapsedMs": 83445.603}
+{"kind": "input", "trusted": false, "relativeMs": 1723.2000000029802, "tag": "select", "role": null, "testId": null, "aria": "CLI 任务类型", "segment": "synthetic-browser", "elapsedMs": 83480.053}
+{"kind": "change", "trusted": false, "relativeMs": 1723.4000000059605, "tag": "select", "role": null, "testId": null, "aria": "CLI 任务类型", "segment": "synthetic-browser", "elapsedMs": 83480.518}
+{"kind": "input", "trusted": false, "relativeMs": 1728.5, "tag": "select", "role": null, "testId": null, "aria": "CLI 模型", "segment": "synthetic-browser", "elapsedMs": 83485.579}
+{"kind": "change", "trusted": false, "relativeMs": 1728.7000000029802, "tag": "select", "role": null, "testId": null, "aria": "CLI 模型", "segment": "synthetic-browser", "elapsedMs": 83486.156}
+{"kind": "click", "trusted": true, "relativeMs": 1742.2000000029802, "tag": "input", "role": null, "testId": null, "aria": null, "x": 951, "y": 420, "segment": "synthetic-browser", "elapsedMs": 83498.997}
+{"kind": "input", "trusted": true, "relativeMs": 1742.8000000044703, "tag": "input", "role": null, "testId": null, "aria": null, "segment": "synthetic-browser", "elapsedMs": 83499.415}
+{"kind": "change", "trusted": true, "relativeMs": 1742.8000000044703, "tag": "input", "role": null, "testId": null, "aria": null, "segment": "synthetic-browser", "elapsedMs": 83499.705}
+{"kind": "click", "trusted": true, "relativeMs": 1773.3000000044703, "tag": "input", "role": null, "testId": null, "aria": null, "x": 943, "y": 419, "segment": "synthetic-browser", "elapsedMs": 83530.287}
+{"kind": "input", "trusted": true, "relativeMs": 1773.7000000029802, "tag": "input", "role": null, "testId": null, "aria": null, "segment": "synthetic-browser", "elapsedMs": 83530.746}
+{"kind": "change", "trusted": true, "relativeMs": 1773.8000000044703, "tag": "input", "role": null, "testId": null, "aria": null, "segment": "synthetic-browser", "elapsedMs": 83531.058}
+{"kind": "click", "trusted": true, "relativeMs": 1791.5, "tag": "input", "role": null, "testId": null, "aria": null, "x": 943, "y": 473, "segment": "synthetic-browser", "elapsedMs": 83548.302}
+{"kind": "input", "trusted": true, "relativeMs": 1791.9000000059605, "tag": "input", "role": null, "testId": null, "aria": null, "segment": "synthetic-browser", "elapsedMs": 83548.669}
+{"kind": "change", "trusted": true, "relativeMs": 1792, "tag": "input", "role": null, "testId": null, "aria": null, "segment": "synthetic-browser", "elapsedMs": 83549.388}
+{"kind": "click", "trusted": true, "relativeMs": 1820.6000000014901, "tag": "button", "role": null, "testId": null, "aria": null, "x": 1029, "y": 543, "button": "确认独立 CLI 任务授权", "segment": "synthetic-browser", "elapsedMs": 83577.45}
+{"kind": "click", "trusted": true, "relativeMs": 1893.1000000014901, "tag": "input", "role": null, "testId": null, "aria": null, "x": 936, "y": 419, "segment": "synthetic-browser", "elapsedMs": 83650.715}
+{"kind": "input", "trusted": true, "relativeMs": 1893.6000000014901, "tag": "input", "role": null, "testId": null, "aria": null, "segment": "synthetic-browser", "elapsedMs": 83651.099}
+{"kind": "change", "trusted": true, "relativeMs": 1893.7000000029802, "tag": "input", "role": null, "testId": null, "aria": null, "segment": "synthetic-browser", "elapsedMs": 83651.88}
+{"kind": "input", "trusted": true, "relativeMs": 1902.2000000029802, "tag": "textarea", "role": null, "testId": null, "aria": "消息", "segment": "synthetic-browser", "elapsedMs": 83659.302}
+{"kind": "change", "trusted": true, "relativeMs": 1949.9000000059605, "tag": "textarea", "role": null, "testId": null, "aria": "消息", "segment": "synthetic-browser", "elapsedMs": 83706.625}
+{"kind": "click", "trusted": true, "relativeMs": 1950.5, "tag": "button", "role": null, "testId": null, "aria": null, "x": 1291, "y": 695, "button": "发送", "segment": "synthetic-browser", "elapsedMs": 83707.799}
+{"kind": "click", "trusted": true, "relativeMs": 2099.10000000149, "tag": "button", "role": null, "testId": null, "aria": null, "x": 1271, "y": 164, "button": "工具与设置", "segment": "synthetic-browser", "elapsedMs": 83855.941}
+{"kind": "click", "trusted": true, "relativeMs": 4256.80000000447, "tag": "button", "role": null, "testId": null, "aria": null, "x": 1070, "y": 407, "button": "发布至共享候选图（非正式收录）", "segment": "synthetic-browser", "elapsedMs": 86013.598}
+{"kind": "click", "trusted": true, "relativeMs": 4385.60000000149, "tag": "summary", "role": null, "testId": null, "aria": null, "x": 1108, "y": 514, "segment": "synthetic-browser", "elapsedMs": 86142.368}
+{"kind": "click", "trusted": true, "relativeMs": 4415.20000000298, "tag": "input", "role": null, "testId": null, "aria": null, "x": 951, "y": 407, "segment": "synthetic-browser", "elapsedMs": 86172.059}
+{"kind": "input", "trusted": true, "relativeMs": 4415.80000000447, "tag": "input", "role": null, "testId": null, "aria": null, "segment": "synthetic-browser", "elapsedMs": 86173.082}
+{"kind": "change", "trusted": true, "relativeMs": 4415.80000000447, "tag": "input", "role": null, "testId": null, "aria": null, "segment": "synthetic-browser", "elapsedMs": 86173.568}
+{"kind": "input", "trusted": false, "relativeMs": 4422.5, "tag": "select", "role": null, "testId": null, "aria": null, "segment": "synthetic-browser", "elapsedMs": 86179.345}
+{"kind": "change", "trusted": false, "relativeMs": 4422.60000000149, "tag": "select", "role": null, "testId": null, "aria": null, "segment": "synthetic-browser", "elapsedMs": 86179.96}
+{"kind": "click", "trusted": true, "relativeMs": 4444.9000000059605, "tag": "button", "role": null, "testId": null, "aria": null, "x": 1014, "y": 571, "button": "生成选点收录预览", "segment": "synthetic-browser", "elapsedMs": 86201.707}
+{"kind": "click", "trusted": true, "relativeMs": 4571.5, "tag": "button", "role": null, "testId": null, "aria": null, "x": 1014, "y": 407, "button": "启用正式审批候选", "segment": "synthetic-browser", "elapsedMs": 86328.273}
+{"kind": "click", "trusted": true, "relativeMs": 5074.10000000149, "tag": "button", "role": null, "testId": null, "aria": null, "x": 1150, "y": 407, "button": "撤销 CLI 授权", "segment": "synthetic-browser", "elapsedMs": 86830.964}

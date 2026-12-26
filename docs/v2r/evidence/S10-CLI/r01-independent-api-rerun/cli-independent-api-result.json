@@ -1,0 +1,32 @@
+{
+  "status": "failed",
+  "indexSHA256": "0656cd75c3430a3edbc38b42a51c03e92cc1762cef1acbee1301bcb51486b3b6",
+  "retainedSyntheticRoot": "C:\\Users\\JACK\\AppData\\Local\\Temp\\cli-independent-jan_oibo",
+  "actualReadOnlyDiscovery": [
+    {
+      "provider": "codex",
+      "installed": true,
+      "kind": "metadata-unavailable",
+      "trusted": false,
+      "installId": null,
+      "version": null,
+      "status": "metadata-unavailable",
+      "actualMcp": null,
+      "canStart": false,
+      "selected": false
+    },
+    {
+      "provider": "claude",
+      "installed": true,
+      "kind": "unsupported-wrapper",
+      "trusted": false,
+      "installId": null,
+      "version": null,
+      "status": "unsupported-wrapper",
+      "actualMcp": null,
+      "canStart": false,
+      "selected": false
+    }
+  ],
+  "failure": "AssertionError({'type': 'failed', 'taskId': '950c2e8d-7fc7-4b76-8f51-7fc68a31f170', 'requestId': '82da2996-b2b6-49c2-a8f1-bfd0a49a7c5a', 'provider': 'codex', 'model': 'fixture-model', 'version': 'synthetic-fixture', 'cursor': 7, 'grantRevision': 2, 'parentScopeRevision': 1, 'attempt': 1, 'elapsedMs': 453, 'usage': None, 'reason': 'read_required', 'status': 'failed', 'receipts': [{'results': [], 'total': 0, 'nextOffset': None, 'writesPerformed': 0}], 'launchesLeft': 0, 'toolsLeft': 19})"
+}

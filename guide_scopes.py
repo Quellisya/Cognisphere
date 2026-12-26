@@ -79,17 +79,21 @@ def eligible_chain(chain,ctx):
 
 
 def public_scope(s,chain,ctx):
-    return dict(id=s["id"],label=s["label"],galaxyIds=list(s["galaxyIds"]),noteIds=sorted(eligible_chain(chain,ctx)),parentId=s["parentId"],model=s["model"],service=s["service"],
+    return dict(id=s["id"],label=s["label"],galaxyIds=list(s["galaxyIds"]),noteIds=sorted(eligible_chain(chain,ctx)),parentId=s["parentId"],model=s["model"],service=s["service"],transport=s.get("transport","native"),
                 maxCalls=s["maxCalls"],maxInputChars=s["maxInputChars"],remainingCalls=min(x["maxCalls"]-x["calls"] for x in chain),
                 remainingInputChars=min(x["maxInputChars"]-x["chars"] for x in chain),active=s["active"],
                 changeActions=list(s.get("changeActions",[])) if not s["parentId"] and s["active"] else [])
 
 
-def create(data,identity,profile,ctx,parent_id=None):
+def create(data,identity,profile,ctx,parent_id=None,*,transport="native"):
+    if transport not in ("native","codex-cli","claude-cli"):
+        raise HTTPException(403,"Unsupported scope transport")
     with LOCK:
         galaxies=set(data.galaxyIds)
         if len(galaxies)!=len(data.galaxyIds) or any(g not in ctx["sky"] or ctx["sky"][g]["kind"]!="星系" for g in galaxies):raise HTTPException(422,"任务星系范围无效")
         parent,chain=get_scope(parent_id,identity,profile,ctx) if parent_id else (None,[])
+        if parent and any(x.get("transport","native") != transport for x in chain):
+            raise HTTPException(403,"Scope transport mismatch")
         if parent and (not galaxies<=set(parent["galaxyIds"]) or data.maxCalls>min(x["maxCalls"]-x["calls"] for x in chain) or data.maxInputChars>min(x["maxInputChars"]-x["chars"] for x in chain)):
             raise HTTPException(403,"子任务不得扩大父任务域或预算")
         eligible=set()
@@ -106,7 +110,7 @@ def create(data,identity,profile,ctx,parent_id=None):
             eligible=wanted
         if len(SCOPES)>2000:raise HTTPException(409,"本次会话任务数量已达上限，请重新开启服务")
         s=dict(id=str(uuid4()),identity=identity,label=data.label,galaxyIds=sorted(galaxies),noteIds=sorted(eligible),parentId=parent_id,
-               model=model(profile),service=service(profile),config=config_key(profile),policyRevision=ctx["policy"]["revision"],
+               model=model(profile),service=service(profile),transport=transport,config=config_key(profile),policyRevision=ctx["policy"]["revision"],
                unassignedExplicit=sorted(eligible) if not galaxies and data.noteIds is not None else [],
                maxCalls=data.maxCalls,maxInputChars=data.maxInputChars,calls=0,chars=0,active=True,expires=monotonic()+MAX_AGE)
         SCOPES[s["id"]]=s;return public_scope(s,[s,*chain],ctx)
@@ -171,6 +175,9 @@ def tools(scope_id,identity,profile,ctx):
 def preview(data,identity,profile,ctx):
     with LOCK:
         if not model(profile) or service(profile)=="offline":raise HTTPException(409,"离线模式不授予模型外发")
+        _,chain=get_scope(data.scopeId,identity,profile,ctx)
+        if any(x.get("transport","native")!="native" for x in chain):
+            raise HTTPException(403,"Native material grant cannot consume CLI scope")
         row=material(ctx,data.materialId,identity,profile,data.scopeId)
         if not row["shareEligible"]:raise HTTPException(403,"严格本地资料或域权限禁止外发")
         if row["version"]!=data.version:raise HTTPException(409,"资料、权限或服务版本已改变")
@@ -186,6 +193,9 @@ def confirm(data,identity,profile,ctx):
         request=data.model_dump(exclude={"previewToken"})
         if not old or old["identity"]!=identity or old["request"]!=request or old["expires"]<monotonic() or old["config"]!=config_key(profile) or old["policyRevision"]!=ctx["policy"]["revision"]:
             raise HTTPException(409,"外发预览已失效，请重新确认")
+        _,chain=get_scope(data.scopeId,identity,profile,ctx)
+        if any(x.get("transport","native")!="native" for x in chain):
+            raise HTTPException(403,"Native material grant cannot consume CLI scope")
         row=material(ctx,data.materialId,identity,profile,data.scopeId)
         if not row["shareEligible"] or row["version"]!=data.version:raise HTTPException(403,"资料授权范围已改变")
         PREVIEWS.pop(data.previewToken)
@@ -211,6 +221,8 @@ def admit(scope_id,token,prompt,payload_cost,identity,profile,ctx,charge):
             if token:raise HTTPException(403,"外发授权必须绑定当前任务")
             charge();return dict(evidence="",materialId=None,materialVersion=None)
         s,chain=get_scope(scope_id,identity,profile,ctx)
+        if any(x.get("transport","native")!="native" for x in chain):
+            raise HTTPException(403,"Native provider cannot consume CLI scope")
         evidence="";material_id=material_version_value=None
         if token:
             grant=GRANTS.get(token)

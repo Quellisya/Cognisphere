@@ -24,6 +24,8 @@ import type {G3KnowledgeMapTarget} from './G3KnowledgeMapClient'
 import {g3KnowledgeMapIntent} from './G3KnowledgeMapIntent'
 import {E1GoalPanel,type E1AssessmentTarget} from './E1GoalPanel'
 import {S10GrantControls} from './S10GrantControls'
+import {S10ExternalAgentPanel,type S10ExternalAgentHandle,type S10ExternalMode} from './S10ExternalAgentPanel'
+import {activeWorkbenchBodies} from './V2RActiveCelestials'
 import {isAgentGrantActive,queryAgentGrant,revokeAgentGrant,previewAgentAction,type AgentGrantBinding} from './S10AgentClient'
 type RecommendedMode='planet'|'domain'|'relation'|'analysis'|'study'
 type ReplyOrigin={replyId:string;receipt:string}
@@ -68,6 +70,8 @@ function Conversation({settingsRequest=0,token,path,commit,bodies=[],locate,onLo
   const [profile,setProfile]=useState<GuideSettings>()
   const [profileError,setProfileError]=useState(''),[profileRetry,retryProfile]=useState(0)
   const [paid,setPaid]=useState(false)
+  const [externalMode,setExternalMode]=useState<S10ExternalMode>('builtin'),[externalReady,setExternalReady]=useState(false)
+  const externalAgent=useRef<S10ExternalAgentHandle>(null)
   const [agentGrant,setAgentGrant]=useState<AgentGrantBinding>(),[taskMode,setTaskMode]=useState(false),[grantToolsOpen,setGrantToolsOpen]=useState(false)
   const [accessScope,setAccessScope]=useState<GuideScope>(),[materialGrant,setMaterialGrant]=useState<GuideMaterialGrant>(),[accessRevision,refreshAccess]=useState(0)
   const [activeSkill,setActiveSkill]=useState<{id:string,version:number,selector:string,capabilities:string[],recommendedMode?:RecommendedMode}>()
@@ -240,6 +244,25 @@ function Conversation({settingsRequest=0,token,path,commit,bodies=[],locate,onLo
       show('')
       clearSent()
       allow(false)
+    }
+    // The explicit CLI choice routes this same composer to its independently
+    // authorized task; no native model is invoked and no implicit materials
+    // are copied. Only a real queued receipt completes the durable draft.
+    if(scoped&&externalMode!=='builtin'){
+      if(!ordinary||proposalMode||domainMode){showTools(true);return show('外接 CLI 使用独立工作授权。切回内置助手后才能执行此内置操作。')}
+      if(!externalReady||!externalAgent.current){showTools(true);return show('外接 CLI 尚未取得就绪与当前任务授权；未调用。')}
+      if(activeSkill||materialGrant||journal.grant||personal.context.memories.length)return show('外接 CLI 只使用当前明确任务与范围，请先取消其他 Skill、片段和记忆授权。')
+      const host=externalAgent.current
+      wait(true);showTools(true);show('正在提交已授权的外接 CLI 任务…')
+      try{
+        if(!await durable.prepare(sentDraft)||!sameContext())return show('输入或会话已变化；原草稿保留，未启动。')
+        const accepted=await host.start(prompt)
+        if(!sameContext())return
+        if(!accepted)return show('未取得实际排队回执，原草稿保留；请在工具与设置核对。')
+        appendMessage({question:prompt,answer:'外接 CLI 已取得真实排队回执，查看工具与设置中的任务进展。候选尚未批准为正式知识。'})
+        clearSent();show('已取得实际排队回执；可以查看任务状态。')
+      }catch{if(sameContext())show('外接 CLI 启动未确认，原草稿保留；请核对任务授权，不要重复启动。')}
+      finally{wait(false)}return
     }
     // Once the user chooses a real authorized execution mode the model, not
     // front-end keyword routing, selects the permitted native product tool.
@@ -633,7 +656,7 @@ function Conversation({settingsRequest=0,token,path,commit,bodies=[],locate,onLo
     </details>}
       </details>
   const goals = !scoped&&enabled&&path&&<Goals bodies={bodies} locate={locate} token={token} path={path} onLocateKnowledge={onLocateKnowledge} draft={goal} interview={interview}/>
-  const sendDisabled=!prompt.trim()||scoped&&(!durable.loaded||journal.busy)||(taskMode?!grantTask:!localAction&&(!configured||!!item&&!allowed||scoped&&mode==='online'&&!paid&&!grantChat||scoped&&!!activeSkill&&profile?.nativeTools!=='supported'))
+  const sendDisabled=!prompt.trim()||scoped&&(!durable.loaded||journal.busy)||(scoped&&externalMode!=='builtin'?!externalReady||prompt.length>4000:taskMode?!grantTask:!localAction&&(!configured||!!item&&!allowed||scoped&&mode==='online'&&!paid&&!grantChat||scoped&&!!activeSkill&&profile?.nativeTools!=='supported'))
   const compose = <div className="guide-compose">
       <textarea ref={composer} maxLength={32000} aria-label={t('消息')} placeholder={t('我想学人工智能，从注意力机制开始')} rows={scoped?2:3}
         value={prompt} disabled={scoped&&(journal.busy||!durable.loaded)} onChange={e => changePrompt(e.target.value)} onBlur={()=>{if(scoped)void durable.flush()}}
@@ -667,6 +690,7 @@ function Conversation({settingsRequest=0,token,path,commit,bodies=[],locate,onLo
   let sendHint=''
   if(!toolsOpen&&!result&&!busy){
     if(draftError)sendHint=durable.status
+    else if(externalMode!=='builtin'&&prompt.trim())sendHint=externalReady?'当前消息将提交至已授权的外接 CLI。':'请在工具与设置确认外接 CLI 的实际就绪与独立任务授权。'
     else if(materialGrant||journal.grant)sendHint='本次消息含已授权片段，可在「工具与设置」中撤销。'
     else if(prompt.trim()&&!localAction){
       if(!configured)sendHint='在「工具与设置」中配置 AI 服务。'
@@ -674,9 +698,13 @@ function Conversation({settingsRequest=0,token,path,commit,bodies=[],locate,onLo
       else if(taskMode&&!grantTask)sendHint='工作执行授权已失效或额度不足，请重新核对。'
     }
   }
+  const activeBodies=activeWorkbenchBodies(bodies)
+  const externalGalaxies=activeBodies.filter(body=>body.kind==='星系').map(({id,name})=>({id,name}))
+  const externalPlanets=activeBodies.filter(body=>body.kind==='天体'&&body.celestial!=='卫星'&&externalGalaxies.some(g=>g.id===body.parent)).map(({id,name,parent})=>({id,name,galaxyId:parent}))
   return <div className="chat cg-chat" ref={chatHost} data-guide-pane={toolsOpen?'tools':'conversation'} onKeyDown={handleChatEscape}>
     <div className="cg-chat-toolbar">
-      {taskMode&&<span className="s10-task-mode" data-testid="v2r-s10-task-mode">工作执行 · {grantTask?'授权内':'待授权'}</span>}
+      {externalMode!=='builtin'&&<span className="s10-task-mode" data-testid="v2r-s10-external-mode">{externalMode==='codex'?'Codex CLI':'Claude Code CLI'} · {externalReady?'授权内':'待就绪或授权'}</span>}
+      {externalMode==='builtin'&&taskMode&&<span className="s10-task-mode" data-testid="v2r-s10-task-mode">工作执行 · {grantTask?'授权内':'待授权'}</span>}
       <button type="button" ref={toolsToggle} disabled={busy} aria-expanded={toolsOpen} aria-controls={toolsId} onClick={()=>showTools(open=>!open)}>
         {t('工具与设置')} <span className="cg-chat-chevron" aria-hidden="true"/>
       </button>
@@ -688,6 +716,10 @@ function Conversation({settingsRequest=0,token,path,commit,bodies=[],locate,onLo
     </div>
     <section ref={toolsPane} className="cg-chat-pane cg-chat-tools" id={toolsId} aria-label={t('工具与设置')} hidden={!toolsOpen}>
       <fieldset className="cg-chat-content" disabled={busy}>
+        <S10ExternalAgentPanel ref={externalAgent} path={path} token={token} workspaceIdentity={workspaceIdentity}
+          mode={externalMode} onModeChange={value=>{setExternalMode(value);setExternalReady(false);show('')}}
+          galaxyOptions={externalGalaxies} planetOptions={externalPlanets} onReadyChange={setExternalReady}
+          onOpenDomain={target=>onOpenDomain?.(target)} onOpenKnowledgeMap={target=>onOpenKnowledgeMap?.(target)}/>
         <div className="cg-chat-service">
           <div className="cg-guide-identity" data-guide-context={guideContext}>
             <small>{mode==='skip'?'仅离线 · 不调用模型':mode==='local'?'本地兼容服务':'在线 API'}{model?' · '+model:''}</small>
@@ -742,7 +774,7 @@ function Conversation({settingsRequest=0,token,path,commit,bodies=[],locate,onLo
       <div className="cg-chat-status">
         <output role="status">{result||sendHint||''}</output>
         {busy&&request.current&&<button type="button" onClick={()=>request.current?.abort('cancel')}>取消发送</button>}
-        {busy&&agentGrant?.receipt.state==='active'&&<button type="button" onClick={()=>void revokeInFlight()}>撤销授权并停止</button>}
+        {externalMode==='builtin'&&busy&&agentGrant?.receipt.state==='active'&&<button type="button" onClick={()=>void revokeInFlight()}>撤销授权并停止</button>}
       </div>
       <fieldset className="cg-chat-content" disabled={busy}>{compose}</fieldset>
     </div>

@@ -1,0 +1,20 @@
+{
+  "planet": "fab25279-d386-562a-b75e-3bbfd241bb05",
+  "galaxy": "27de32de-a12e-59d2-a962-cf98e14c1612",
+  "galaxyName": "S10 CSAPP 星系",
+  "otherGalaxy": "275f6030-badb-555d-b500-850d28051d6c",
+  "notes": [
+    {
+      "id": "85c4bcf7-1ead-404d-8cdb-b6991ffe6802",
+      "body": "# S10 real existing CSAPP\n\nSynthetic owned local context",
+      "source": "D4 independent synthetic S10 real existing CSAPP",
+      "expected_version": "3e5d544019fbbdc7c79883fe573d7f5e45e324fdb7103e87f33fa79e1a6265c8"
+    },
+    {
+      "id": "bf8f40ce-b5d5-4d61-8b74-c43112ddad4d",
+      "body": "# S10 other scope\n\nE3_UNAUTHORIZED_OTHER_SCOPE_RAW_MARKER",
+      "source": "D4 independent synthetic S10 other scope",
+      "expected_version": "89731f6fa26776340616ee2cad9f38f7dcd6fbfd89a1aea36912bcac48d6a95d"
+    }
+  ]
+}

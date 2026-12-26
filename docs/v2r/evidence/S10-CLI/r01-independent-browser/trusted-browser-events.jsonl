@@ -1,0 +1,40 @@
+{"kind": "click", "trusted": true, "relativeMs": 1584.7999999970198, "tag": "svg", "role": null, "testId": null, "aria": null, "x": 1308, "y": 710, "button": "AI 向导", "segment": "default-1366", "elapsedMs": 81303.266}
+{"kind": "click", "trusted": true, "relativeMs": 2005.5, "tag": "button", "role": null, "testId": null, "aria": null, "x": 1271, "y": 164, "button": "工具与设置", "segment": "default-1366", "elapsedMs": 81722.762}
+{"kind": "input", "trusted": false, "relativeMs": 2046.6999999955297, "tag": "select", "role": null, "testId": null, "aria": "工作执行器", "segment": "default-1366", "elapsedMs": 81763.929}
+{"kind": "change", "trusted": false, "relativeMs": 2046.8999999985099, "tag": "select", "role": null, "testId": null, "aria": "工作执行器", "segment": "default-1366", "elapsedMs": 81764.497}
+{"kind": "click", "trusted": true, "relativeMs": 2071.39999999851, "tag": "button", "role": null, "testId": null, "aria": null, "x": 988, "y": 389, "button": "检测本机 CLI", "segment": "default-1366", "elapsedMs": 81788.639}
+{"kind": "input", "trusted": false, "relativeMs": 2916.39999999851, "tag": "select", "role": null, "testId": null, "aria": "工作执行器", "segment": "default-1366", "elapsedMs": 82635.762}
+{"kind": "change", "trusted": false, "relativeMs": 2916.60000000149, "tag": "select", "role": null, "testId": null, "aria": "工作执行器", "segment": "default-1366", "elapsedMs": 82636.146}
+{"kind": "click", "trusted": true, "relativeMs": 867, "tag": "svg", "role": null, "testId": null, "aria": null, "x": 344, "y": 798, "button": "AI 向导", "segment": "default-390", "elapsedMs": 83900.462}
+{"kind": "click", "trusted": true, "relativeMs": 1277.1000000014901, "tag": "button", "role": null, "testId": null, "aria": null, "x": 318, "y": 103, "button": "工具与设置", "segment": "default-390", "elapsedMs": 84309.952}
+{"kind": "input", "trusted": false, "relativeMs": 1318.8999999985099, "tag": "select", "role": null, "testId": null, "aria": "工作执行器", "segment": "default-390", "elapsedMs": 84351.821}
+{"kind": "change", "trusted": false, "relativeMs": 1319.1000000014901, "tag": "select", "role": null, "testId": null, "aria": "工作执行器", "segment": "default-390", "elapsedMs": 84352.178}
+{"kind": "click", "trusted": true, "relativeMs": 1408.6000000014901, "tag": "button", "role": null, "testId": null, "aria": null, "x": 91, "y": 319, "button": "检测本机 CLI", "segment": "default-390", "elapsedMs": 84443.049}
+{"kind": "input", "trusted": false, "relativeMs": 2251.89999999851, "tag": "select", "role": null, "testId": null, "aria": "工作执行器", "segment": "default-390", "elapsedMs": 85284.857}
+{"kind": "change", "trusted": false, "relativeMs": 2252.10000000149, "tag": "select", "role": null, "testId": null, "aria": "工作执行器", "segment": "default-390", "elapsedMs": 85285.335}
+{"kind": "click", "trusted": true, "relativeMs": 975.3999999985099, "tag": "svg", "role": null, "testId": null, "aria": null, "x": 1308, "y": 710, "button": "AI 向导", "segment": "synthetic-browser", "elapsedMs": 88691.987}
+{"kind": "click", "trusted": true, "relativeMs": 1345.7000000029802, "tag": "button", "role": null, "testId": null, "aria": null, "x": 1271, "y": 164, "button": "工具与设置", "segment": "synthetic-browser", "elapsedMs": 89062.049}
+{"kind": "input", "trusted": false, "relativeMs": 1375.1000000014901, "tag": "select", "role": null, "testId": null, "aria": "工作执行器", "segment": "synthetic-browser", "elapsedMs": 89091.199}
+{"kind": "change", "trusted": false, "relativeMs": 1375.2999999970198, "tag": "select", "role": null, "testId": null, "aria": "工作执行器", "segment": "synthetic-browser", "elapsedMs": 89091.914}
+{"kind": "click", "trusted": true, "relativeMs": 1398.2999999970198, "tag": "button", "role": null, "testId": null, "aria": null, "x": 988, "y": 389, "button": "检测本机 CLI", "segment": "synthetic-browser", "elapsedMs": 89114.32}
+{"kind": "click", "trusted": true, "relativeMs": 1476.6000000014901, "tag": "button", "role": null, "testId": null, "aria": null, "x": 998, "y": 575, "button": "选择可信安装", "segment": "synthetic-browser", "elapsedMs": 89192.622}
+{"kind": "input", "trusted": false, "relativeMs": 1499.2999999970198, "tag": "select", "role": null, "testId": null, "aria": "CLI 任务类型", "segment": "synthetic-browser", "elapsedMs": 89215.424}
+{"kind": "change", "trusted": false, "relativeMs": 1499.3999999985099, "tag": "select", "role": null, "testId": null, "aria": "CLI 任务类型", "segment": "synthetic-browser", "elapsedMs": 89215.864}
+{"kind": "input", "trusted": false, "relativeMs": 1504.5, "tag": "select", "role": null, "testId": null, "aria": "CLI 模型", "segment": "synthetic-browser", "elapsedMs": 89220.628}
+{"kind": "change", "trusted": false, "relativeMs": 1504.7000000029802, "tag": "select", "role": null, "testId": null, "aria": "CLI 模型", "segment": "synthetic-browser", "elapsedMs": 89221.21}
+{"kind": "click", "trusted": true, "relativeMs": 1539.2999999970198, "tag": "input", "role": null, "testId": null, "aria": null, "x": 951, "y": 420, "segment": "synthetic-browser", "elapsedMs": 89256.056}
+{"kind": "input", "trusted": true, "relativeMs": 1540.1000000014901, "tag": "input", "role": null, "testId": null, "aria": null, "segment": "synthetic-browser", "elapsedMs": 89258.512}
+{"kind": "change", "trusted": true, "relativeMs": 1540.5, "tag": "input", "role": null, "testId": null, "aria": null, "segment": "synthetic-browser", "elapsedMs": 89259.329}
+{"kind": "click", "trusted": true, "relativeMs": 1570.3999999985099, "tag": "input", "role": null, "testId": null, "aria": null, "x": 943, "y": 419, "segment": "synthetic-browser", "elapsedMs": 89286.701}
+{"kind": "input", "trusted": true, "relativeMs": 1571, "tag": "input", "role": null, "testId": null, "aria": null, "segment": "synthetic-browser", "elapsedMs": 89287.245}
+{"kind": "change", "trusted": true, "relativeMs": 1571.1000000014901, "tag": "input", "role": null, "testId": null, "aria": null, "segment": "synthetic-browser", "elapsedMs": 89287.694}
+{"kind": "click", "trusted": true, "relativeMs": 1590, "tag": "input", "role": null, "testId": null, "aria": null, "x": 943, "y": 473, "segment": "synthetic-browser", "elapsedMs": 89305.858}
+{"kind": "input", "trusted": true, "relativeMs": 1590.3999999985099, "tag": "input", "role": null, "testId": null, "aria": null, "segment": "synthetic-browser", "elapsedMs": 89306.296}
+{"kind": "change", "trusted": true, "relativeMs": 1590.3999999985099, "tag": "input", "role": null, "testId": null, "aria": null, "segment": "synthetic-browser", "elapsedMs": 89306.777}
+{"kind": "click", "trusted": true, "relativeMs": 1608.7000000029802, "tag": "button", "role": null, "testId": null, "aria": null, "x": 1029, "y": 543, "button": "确认独立 CLI 任务授权", "segment": "synthetic-browser", "elapsedMs": 89326.328}
+{"kind": "click", "trusted": true, "relativeMs": 1670.7000000029802, "tag": "input", "role": null, "testId": null, "aria": null, "x": 936, "y": 419, "segment": "synthetic-browser", "elapsedMs": 89386.475}
+{"kind": "input", "trusted": true, "relativeMs": 1671, "tag": "input", "role": null, "testId": null, "aria": null, "segment": "synthetic-browser", "elapsedMs": 89386.965}
+{"kind": "change", "trusted": true, "relativeMs": 1671.1000000014901, "tag": "input", "role": null, "testId": null, "aria": null, "segment": "synthetic-browser", "elapsedMs": 89387.728}
+{"kind": "input", "trusted": true, "relativeMs": 1679.2000000029802, "tag": "textarea", "role": null, "testId": null, "aria": "消息", "segment": "synthetic-browser", "elapsedMs": 89395.27}
+{"kind": "change", "trusted": true, "relativeMs": 1706.3999999985099, "tag": "textarea", "role": null, "testId": null, "aria": "消息", "segment": "synthetic-browser", "elapsedMs": 89422.367}
+{"kind": "click", "trusted": true, "relativeMs": 1707.1000000014901, "tag": "button", "role": null, "testId": null, "aria": null, "x": 1291, "y": 695, "button": "发送", "segment": "synthetic-browser", "elapsedMs": 89423.243}

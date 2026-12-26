@@ -1,0 +1,19 @@
+/* Lightweight task execution controls; stays inside the existing Guide input. */
+.s10-external { min-width:0;max-width:100%;display:grid;gap:.45rem;border:1px solid var(--cg-line,#7893b051);border-radius:10px;padding:.55rem;margin-block:.4rem;background:var(--cg-surface,#172739);overflow-wrap:anywhere; }
+.s10-external * { box-sizing:border-box; }
+.s10-external p,.s10-external h4 { margin:.25rem 0; }
+.s10-external label { display:grid;gap:.2rem;min-width:0; }
+.s10-external fieldset { min-width:0;margin:.35rem 0;padding:.4rem;border:1px solid var(--cg-line,#7592a64d);border-radius:7px; }
+.s10-external :is(select,input):not([type=checkbox]) { width:100%;max-width:100%;min-width:0; }
+.s10-external button,.s10-external summary { white-space:normal;overflow-wrap:anywhere;max-width:100%; }
+.s10-external summary { cursor:pointer; }
+.s10-external button:focus-visible,.s10-external summary:focus-visible { outline:2px solid #f0c783;outline-offset:2px; }
+.s10x-muted { color:var(--cg-muted,#bccee4);font-size:.84rem; }
+.s10x-actions { display:flex;flex-wrap:wrap;gap:.4rem;align-items:center;margin-block:.3rem; }
+.s10x-grid { display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,8rem),1fr));gap:.4rem; }
+.s10x-check { display:flex!important;gap:.4rem;align-items:flex-start;margin-block:.35rem; }
+.s10x-check input { flex:none;margin-top:.2rem; }
+.s10x-list { max-height:12rem;overflow:auto;min-width:0; }
+.s10x-receipt,.s10x-install { border:1px solid var(--cg-line,#7893b051);border-radius:8px;padding:.45rem;margin-block:.35rem;min-width:0;background:#0e192a40; }
+.s10x-error { color:#ffd1bc;border-inline-start:2px solid #e69b82;padding:.35rem;background:#422c3655; }
+@media(max-width:450px){.s10-external {padding:.4rem}.s10x-grid{grid-template-columns:minmax(0,1fr)}}

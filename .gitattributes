@@ -321,3 +321,74 @@ qa/e2_independent_fixture.py -text -whitespace
 qa/e2_resource_match_unit.py -text -whitespace
 qa/e2_resources_unit.py text eol=lf
 server.py text eol=lf
+cli_domain.py text eol=crlf
+cli_host.py text eol=crlf
+cli_installations.py text eol=crlf
+cli_mcp.py text eol=crlf
+cli_process.py text eol=crlf
+cli_protocol_fixture.py text eol=crlf
+cli_receipts.py text eol=crlf
+cli_runner.py text eol=crlf
+docs/v2r/S10_CLI_AGENT.md text eol=crlf
+guide_scopes.py text eol=crlf
+test_cli_domain.py text eol=crlf
+test_cli_host.py text eol=crlf
+test_cli_installations.py -text -whitespace
+test_cli_process.py text eol=crlf
+test_cli_runner.py text eol=crlf
+test_cli_receipts.py -text -whitespace
+frontend/src/S10ExternalAgentClient.ts -text -whitespace
+frontend/src/S10ExternalAgentPanel.tsx text eol=lf
+frontend/src/S10ExternalAgentPanel.test.tsx text eol=lf
+frontend/src/s10-external-agent.css text eol=lf
+cli_http.py text eol=lf
+frontend/src/S10ExternalChat.test.tsx text eol=lf
+docs/v2r/evidence/S10/cli-integrated-r01/candidate.json text eol=lf
+docs/v2r/evidence/S10/cli-integrated-r01/cli-integrated-build-input-assets.json text eol=crlf
+docs/v2r/evidence/S10/cli-integrated-r01/cli-integrated-build-r01-initial-fail.log text eol=crlf
+docs/v2r/evidence/S10/cli-integrated-r01/cli-integrated-build.log text eol=crlf
+docs/v2r/evidence/S10/cli-integrated-r01/cli-integrated-host-unit-before-receipt-hardening.log text eol=crlf
+docs/v2r/evidence/S10/cli-integrated-r01/cli-integrated-host-unit-r01-initial-fail.log text eol=crlf
+docs/v2r/evidence/S10/cli-integrated-r01/cli-integrated-host-unit.log text eol=crlf
+docs/v2r/evidence/S10/cli-integrated-r01/cli-integrated-typecheck.log text eol=crlf
+docs/v2r/evidence/S10/cli-integrated-r01/cli-integrated-ui-unit-r01-initial-fail.log text eol=crlf
+docs/v2r/evidence/S10/cli-integrated-r01/cli-integrated-ui-unit.log text eol=crlf
+docs/v2r/evidence/S10-CLI/r01-independent-api-rerun/cli-independent-api-result.json text eol=crlf
+docs/v2r/evidence/S10-CLI/r01-independent-api-rerun/fixture-identities.json text eol=crlf
+docs/v2r/evidence/S10-CLI/r01-independent-api-rerun/thermal.jsonl -text -whitespace
+docs/v2r/evidence/S10-CLI/r01-independent-api-rerun2/cli-independent-api-result.json text eol=crlf
+docs/v2r/evidence/S10-CLI/r01-independent-api-rerun2/fixture-identities.json text eol=crlf
+docs/v2r/evidence/S10-CLI/r01-independent-api-rerun2/thermal.jsonl -text -whitespace
+docs/v2r/evidence/S10-CLI/r01-independent-browser/backend-logs/server-1.log -text -whitespace
+docs/v2r/evidence/S10-CLI/r01-independent-browser/backend-logs/server-2.log -text -whitespace
+docs/v2r/evidence/S10-CLI/r01-independent-browser/backend-logs/server-3.log -text -whitespace
+docs/v2r/evidence/S10-CLI/r01-independent-browser/backend-logs/server-4.log -text -whitespace
+docs/v2r/evidence/S10-CLI/r01-independent-browser/browser.log -text -whitespace
+docs/v2r/evidence/S10-CLI/r01-independent-browser/cli-independent-browser-result.json text eol=crlf
+docs/v2r/evidence/S10-CLI/r01-independent-browser/default-1366/CLI-disabled-and-fallback.png -text
+docs/v2r/evidence/S10-CLI/r01-independent-browser/default-390/CLI-disabled-and-fallback.png -text
+docs/v2r/evidence/S10-CLI/r01-independent-browser/SHA256SUMS.txt -text -whitespace
+docs/v2r/evidence/S10-CLI/r01-independent-browser/synthetic-browser/failed-synthetic.png -text
+docs/v2r/evidence/S10-CLI/r01-independent-browser/thermal.jsonl -text -whitespace
+docs/v2r/evidence/S10-CLI/r01-independent-browser/trusted-browser-events.jsonl -text -whitespace
+docs/v2r/evidence/S10-CLI/r01-independent-browser/videos/default-1366-01-raw-screencast.zip -text
+docs/v2r/evidence/S10-CLI/r01-independent-browser/videos/default-390-02-raw-screencast.zip -text
+docs/v2r/evidence/S10-CLI/r01-independent-browser/videos/synthetic-browser-03-raw-screencast.zip -text
+docs/v2r/evidence/S10-CLI/r01-independent-browser-focused/backend-logs/server-1.log -text -whitespace
+docs/v2r/evidence/S10-CLI/r01-independent-browser-focused/backend-logs/server-2.log -text -whitespace
+docs/v2r/evidence/S10-CLI/r01-independent-browser-focused/backend-logs/server-3.log -text -whitespace
+docs/v2r/evidence/S10-CLI/r01-independent-browser-focused/backend-logs/server-4.log -text -whitespace
+docs/v2r/evidence/S10-CLI/r01-independent-browser-focused/backend-logs/server-5.log -text -whitespace
+docs/v2r/evidence/S10-CLI/r01-independent-browser-focused/browser.log -text -whitespace
+docs/v2r/evidence/S10-CLI/r01-independent-browser-focused/cli-independent-browser-result.json text eol=crlf
+docs/v2r/evidence/S10-CLI/r01-independent-browser-focused/SHA256SUMS.txt -text -whitespace
+docs/v2r/evidence/S10-CLI/r01-independent-browser-focused/synthetic-browser/CLI-candidate-approval-not-committed.png -text
+docs/v2r/evidence/S10-CLI/r01-independent-browser-focused/synthetic-browser/CLI-real-task-graph-v2.png -text
+docs/v2r/evidence/S10-CLI/r01-independent-browser-focused/thermal.jsonl -text -whitespace
+docs/v2r/evidence/S10-CLI/r01-independent-browser-focused/trusted-browser-events.jsonl -text -whitespace
+docs/v2r/evidence/S10-CLI/r01-independent-browser-focused/videos/synthetic-browser-01-raw-screencast.zip -text
+qa/s10_cli_actual_api.py -text -whitespace
+qa/s10_cli_actual_browser.py -text -whitespace
+qa/s10_cli_actual_child.py -text -whitespace
+docs/v2r/evidence/S10-CLI/report.md text eol=crlf
+docs/v2r/evidence/S10-CLI/qa-evidence-index.json text eol=crlf
