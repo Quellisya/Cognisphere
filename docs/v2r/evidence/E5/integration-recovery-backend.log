@@ -1,0 +1,78 @@
+C:\Users\JACK\cog-v2r-dot-workspaces\v2r-py310-recovered\lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+test_empty_aggregates_and_stage_scope_is_only_confirmed_members (qa.e5_mastery_unit.MasteryTests) ... ok
+test_exact_rational_and_approved_weight_versions (qa.e5_mastery_unit.MasteryTests) ... ok
+test_explicit_85_node_and_90_vs_92_5_verified_only (qa.e5_mastery_unit.MasteryTests) ... ok
+test_missing_and_conflicting_weights_never_invent_value (qa.e5_mastery_unit.MasteryTests) ... ok
+test_repeat_receipt_and_conflicting_current_sources_cannot_inflate (qa.e5_mastery_unit.MasteryTests) ... ok
+test_rule_must_be_confirmed_complete_and_zero_is_measured (qa.e5_mastery_unit.MasteryTests) ... ok
+test_confirmed_stage_intersection_and_new_stage_no_rebase (qa.e5_progress_unit.Progress) ... ok
+test_real_scores_weighted_and_approved_stages_correction (qa.e5_progress_unit.Progress) ... ok
+test_cli_candidate_plan_is_collected_only_after_actual_c4_confirmation (qa.e5_mastery_authority_unit.E5MasteryAuthority) ... C:\Users\JACK\cog-v2r-dot-workspaces\v2r-build-recovered2\maintenance.py:99: DeprecationWarning: 
+        on_event is deprecated, use lifespan event handlers instead.
+
+        Read more about it in the
+        [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+        
+  @router.on_event("startup")
+C:\Users\JACK\cog-v2r-dot-workspaces\v2r-build-recovered2\server.py:1026: DeprecationWarning: 
+        on_event is deprecated, use lifespan event handlers instead.
+
+        Read more about it in the
+        [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+        
+  @app.on_event("startup")
+C:\Users\JACK\cog-v2r-dot-workspaces\v2r-py310-recovered\lib\site-packages\fastapi\applications.py:4723: DeprecationWarning: 
+        on_event is deprecated, use lifespan event handlers instead.
+
+        Read more about it in the
+        [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+        
+  return self.router.on_event(event_type)  # ty: ignore[deprecated]
+C:\Users\JACK\cog-v2r-dot-workspaces\v2r-build-recovered2\server.py:1101: DeprecationWarning: 
+        on_event is deprecated, use lifespan event handlers instead.
+
+        Read more about it in the
+        [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+        
+  @app.on_event("startup")
+C:\Users\JACK\cog-v2r-dot-workspaces\v2r-py310-recovered\lib\site-packages\fastapi\applications.py:4723: DeprecationWarning: 
+        on_event is deprecated, use lifespan event handlers instead.
+
+        Read more about it in the
+        [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+        
+  return self.router.on_event(event_type)  # ty: ignore[deprecated]
+C:\Users\JACK\cog-v2r-dot-workspaces\v2r-build-recovered2\server.py:1111: DeprecationWarning: 
+        on_event is deprecated, use lifespan event handlers instead.
+
+        Read more about it in the
+        [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+        
+  @app.on_event("shutdown")
+C:\Users\JACK\cog-v2r-dot-workspaces\v2r-build-recovered2\server.py:1115: DeprecationWarning: 
+        on_event is deprecated, use lifespan event handlers instead.
+
+        Read more about it in the
+        [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+        
+  @app.on_event("startup")
+C:\Users\JACK\cog-v2r-dot-workspaces\v2r-build-recovered2\server.py:1126: DeprecationWarning: 
+        on_event is deprecated, use lifespan event handlers instead.
+
+        Read more about it in the
+        [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+        
+  @app.on_event("shutdown")
+ok
+test_confirmed_stage_intersection_exact_and_unplanned_is_not_zero (qa.e5_mastery_authority_unit.E5MasteryAuthority) ... ok
+test_conflicting_receipts_and_weights_fail_closed_without_max_selection (qa.e5_mastery_authority_unit.E5MasteryAuthority) ... ok
+test_measured_zero_and_pending_or_unapproved_rule_are_distinct (qa.e5_mastery_authority_unit.E5MasteryAuthority) ... ok
+test_ordinary_risk_does_not_replace_evidence_but_withdrawal_invalidates_only_current_item (qa.e5_mastery_authority_unit.E5MasteryAuthority) ... ok
+test_production_authority_accepts_real_e3_receipt_not_browser_score (qa.e5_mastery_authority_unit.E5MasteryAuthority) ... ok
+test_weighted_is_90_not_unweighted_92_5_and_coverage_does_not_dilute (qa.e5_mastery_authority_unit.E5MasteryAuthority) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 5.907s
+
+OK

@@ -1,0 +1,14 @@
+{
+  "status": "failed",
+  "indexSHA256": "d0195ae59d78a01ccc6d07bebdee05fcd681e671e77291161e51cb12900c7040",
+  "manifestSHA256": "f14c7fe3136ee37a4c72361e19ad02b70bbc3b679e72fc51ea4497e832abba4b",
+  "failure": "RuntimeError('Thermal/load preflight failed; no browser started')",
+  "timeline": [],
+  "external_attempts": [],
+  "page_errors": [],
+  "loopback_responses": 0,
+  "recordings": [],
+  "segments": [],
+  "trustedUIEventCount": 0,
+  "allUIEventCount": 0
+}

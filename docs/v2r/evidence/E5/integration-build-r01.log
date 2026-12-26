@@ -1,0 +1,158 @@
+vite v8.4.4 building client environment for production...
+transforming...
+✓ 259 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                           0.49 kB │ gzip:   0.34 kB
+dist/assets/KaTeX_Size3-Regular-CTq5MqoE.woff             4.42 kB
+dist/assets/KaTeX_Size4-Regular-Dl5lxZxV.woff2            4.92 kB
+dist/assets/KaTeX_Size2-Regular-Dy4dx90m.woff2            5.20 kB
+dist/assets/KaTeX_Size1-Regular-mCD8mA8B.woff2            5.46 kB
+dist/assets/KaTeX_Size4-Regular-BF-4gkZK.woff             5.98 kB
+dist/assets/KaTeX_Size2-Regular-oD1tc_U0.woff             6.18 kB
+dist/assets/KaTeX_Size1-Regular-C195tn64.woff             6.49 kB
+dist/assets/KaTeX_Caligraphic-Regular-Di6jR-x-.woff2      6.90 kB
+dist/assets/KaTeX_Caligraphic-Bold-Dq_IR9rO.woff2         6.91 kB
+dist/assets/KaTeX_Size3-Regular-DgpXs0kz.ttf              7.58 kB
+dist/assets/KaTeX_Caligraphic-Regular-CTRA-rTL.woff       7.65 kB
+dist/assets/KaTeX_Caligraphic-Bold-BEiXGLvX.woff          7.71 kB
+dist/assets/KaTeX_Script-Regular-D3wIWfF6.woff2           9.64 kB
+dist/assets/KaTeX_SansSerif-Regular-DDBCnlJ7.woff2       10.34 kB
+dist/assets/KaTeX_Size4-Regular-DWFBv043.ttf             10.36 kB
+dist/assets/KaTeX_Script-Regular-D5yQViql.woff           10.58 kB
+dist/assets/KaTeX_Fraktur-Regular-CTYiF6lA.woff2         11.31 kB
+dist/assets/KaTeX_Fraktur-Bold-CL6g_b3V.woff2            11.34 kB
+dist/assets/KaTeX_Size2-Regular-B7gKUWhC.ttf             11.50 kB
+dist/assets/KaTeX_SansSerif-Italic-C3H0VqGB.woff2        12.02 kB
+dist/assets/KaTeX_SansSerif-Bold-D1sUS0GD.woff2          12.21 kB
+dist/assets/KaTeX_Size1-Regular-Dbsnue_I.ttf             12.22 kB
+dist/assets/KaTeX_SansSerif-Regular-CS6fqUqJ.woff        12.31 kB
+dist/assets/KaTeX_Caligraphic-Regular-wX97UBjC.ttf       12.34 kB
+dist/assets/KaTeX_Caligraphic-Bold-ATXxdsX0.ttf          12.36 kB
+dist/assets/KaTeX_Fraktur-Regular-Dxdc4cR9.woff          13.20 kB
+dist/assets/KaTeX_Fraktur-Bold-BsDP51OF.woff             13.29 kB
+dist/assets/KaTeX_Typewriter-Regular-CO6r4hn1.woff2      13.56 kB
+dist/assets/KaTeX_SansSerif-Italic-DN2j7dab.woff         14.11 kB
+dist/assets/KaTeX_SansSerif-Bold-DbIhKOiC.woff           14.40 kB
+dist/assets/KaTeX_Typewriter-Regular-C0xS9mPB.woff       16.02 kB
+dist/assets/KaTeX_Math-BoldItalic-CZnvNsCZ.woff2         16.40 kB
+dist/assets/KaTeX_Math-Italic-t53AETM-.woff2             16.44 kB
+dist/assets/KaTeX_Script-Regular-C5JkGWo-.ttf            16.64 kB
+dist/assets/KaTeX_Main-BoldItalic-DxDJ3AOS.woff2         16.78 kB
+dist/assets/KaTeX_Main-Italic-NWA7e6Wa.woff2             16.98 kB
+dist/assets/KaTeX_Math-BoldItalic-iY-2wyZ7.woff          18.66 kB
+dist/assets/KaTeX_Math-Italic-DA0__PXp.woff              18.74 kB
+dist/assets/KaTeX_Main-BoldItalic-SpSLRI95.woff          19.41 kB
+dist/assets/KaTeX_SansSerif-Regular-BNo7hRIc.ttf         19.43 kB
+dist/assets/KaTeX_Fraktur-Regular-CB_wures.ttf           19.57 kB
+dist/assets/KaTeX_Fraktur-Bold-BdnERNNW.ttf              19.58 kB
+dist/assets/KaTeX_Main-Italic-BMLOBm91.woff              19.67 kB
+dist/assets/KaTeX_SansSerif-Italic-YYjJ1zSn.ttf          22.36 kB
+dist/assets/KaTeX_SansSerif-Bold-CFMepnvq.ttf            24.50 kB
+dist/assets/KaTeX_Main-Bold-Cx986IdX.woff2               25.32 kB
+dist/assets/KaTeX_Main-Regular-B22Nviop.woff2            26.27 kB
+dist/assets/KaTeX_Typewriter-Regular-D3Ib7_Hf.ttf        27.55 kB
+dist/assets/KaTeX_AMS-Regular-BQhdFMY1.woff2             28.07 kB
+dist/assets/KaTeX_Main-Bold-Jm3AIy58.woff                29.91 kB
+dist/assets/KaTeX_Main-Regular-Dr94JaBh.woff             30.77 kB
+dist/assets/KaTeX_Math-BoldItalic-B3XSjfu4.ttf           31.19 kB
+dist/assets/KaTeX_Math-Italic-flOr_0UB.ttf               31.30 kB
+dist/assets/KaTeX_Main-BoldItalic-DzxPMmG6.ttf           32.96 kB
+dist/assets/KaTeX_AMS-Regular-DMm9YOAa.woff              33.51 kB
+dist/assets/KaTeX_Main-Italic-3WenGoN9.ttf               33.58 kB
+dist/assets/KaTeX_Main-Bold-waoOVXN0.ttf                 51.33 kB
+dist/assets/KaTeX_Main-Regular-ypZvNtVU.ttf              53.58 kB
+dist/assets/KaTeX_AMS-Regular-DRggAlZN.ttf               63.63 kB
+dist/assets/tidal-walk-far-DeD4njG_.glb                 193.82 kB
+dist/assets/tidal-walk-CxtRiSdW.glb                     317.18 kB
+dist/assets/management-star-CFAUgXcr.glb              1,137.03 kB
+dist/assets/ml-planet-BJ7gwVyW.glb                    1,337.05 kB
+dist/assets/D4ReclassificationPanel-BImtm4Rq.css          0.77 kB │ gzip:   0.40 kB
+dist/assets/C3RelationPolicy-DyN-BeRG.css                 0.98 kB │ gzip:   0.43 kB
+dist/assets/V2RPlanetLifecycle-D2P3NVHw.css               1.01 kB │ gzip:   0.46 kB
+dist/assets/PlanetGraph-C6EWSEbu.css                      1.11 kB │ gzip:   0.58 kB
+dist/assets/G3KnowledgeMapPanel-Caiu02kg.css              1.36 kB │ gzip:   0.59 kB
+dist/assets/Controls-DNF7UTLe.css                         2.30 kB │ gzip:   0.94 kB
+dist/assets/Sharing-PSRYDb7Z.css                          2.37 kB │ gzip:   0.84 kB
+dist/assets/E1AssessmentRoute-D6BL03ME.css                2.70 kB │ gzip:   0.93 kB
+dist/assets/E1GoalPanel-B_-R2Dvt.css                      3.64 kB │ gzip:   1.21 kB
+dist/assets/C6MemoryFlow-CKGSxNHu.css                     4.63 kB │ gzip:   1.66 kB
+dist/assets/V2RUniverseScene-DSw1d6AC.css                 4.99 kB │ gzip:   1.52 kB
+dist/assets/d2-maintenance-Bkr_22s5.css                   5.23 kB │ gzip:   1.68 kB
+dist/assets/C5Flow-BhB0qIw5.css                           5.54 kB │ gzip:   1.82 kB
+dist/assets/C3ApprovalFlow-DQlik26c.css                   8.68 kB │ gzip:   2.57 kB
+dist/assets/E4ProjectPanel-CZ0RN9zc.css                   8.71 kB │ gzip:   2.34 kB
+dist/assets/V2RFlightScene-rLH7avNU.css                   8.77 kB │ gzip:   2.46 kB
+dist/assets/LegacyApp-BqRBfFpJ.css                        9.26 kB │ gzip:   2.89 kB
+dist/assets/Chat-BoHVTY2o.css                            17.84 kB │ gzip:   4.35 kB
+dist/assets/Notes-DZvUdv87.css                           23.41 kB │ gzip:   4.52 kB
+dist/assets/index-Cb26EaUQ.css                          120.33 kB │ gzip:  28.99 kB
+dist/assets/saveFile-BBqUFpwg.js                          0.61 kB │ gzip:   0.46 kB
+dist/assets/rolldown-runtime-BLXQ4ufn.js                  0.77 kB │ gzip:   0.44 kB
+dist/assets/GuideClient-C4PTnM2N.js                       0.99 kB │ gzip:   0.61 kB
+dist/assets/G3VerificationRoute-CJnYIMRS.js               2.02 kB │ gzip:   1.13 kB
+dist/assets/Backup-CbsF70bc.js                            2.24 kB │ gzip:   1.38 kB
+dist/assets/C3EvidenceReader-C8xcyBAv.js                  2.30 kB │ gzip:   1.31 kB
+dist/assets/PlanetGraph-DdYINYD_.js                       3.05 kB │ gzip:   1.55 kB
+dist/assets/C3RelationPolicy-CJ6h5SqS.js                  3.45 kB │ gzip:   1.84 kB
+dist/assets/C5Client-Svwku3XI.js                          3.55 kB │ gzip:   1.71 kB
+dist/assets/C3ApprovalClient-HnWkd8O7.js                  3.95 kB │ gzip:   1.84 kB
+dist/assets/E1LearningClient-FFEYNHvy.js                  4.61 kB │ gzip:   2.14 kB
+dist/assets/G3KnowledgeMap3D-pdN6EOTr.js                  5.04 kB │ gzip:   2.73 kB
+dist/assets/Resources-B_k1_u1T.js                         5.35 kB │ gzip:   2.70 kB
+dist/assets/C6GuideModel-CTcGF3np.js                      5.53 kB │ gzip:   2.65 kB
+dist/assets/C4PlanReview-DP2Pmk8y.js                      6.69 kB │ gzip:   2.99 kB
+dist/assets/V2RPlanetLifecycle-BRcqT7Ud.js                7.90 kB │ gzip:   3.17 kB
+dist/assets/D3NoteRelationsPanel-IpVIJbfy.js              9.39 kB │ gzip:   3.81 kB
+dist/assets/Echoes-CqNBWRj5.js                            9.57 kB │ gzip:   4.34 kB
+dist/assets/Sharing-DIYILRiy.js                          15.02 kB │ gzip:   5.66 kB
+dist/assets/Controls-C--olKOW.js                         15.36 kB │ gzip:   6.35 kB
+dist/assets/Tasks-DocLCUuj.js                            15.93 kB │ gzip:   5.85 kB
+dist/assets/E1Planner-BGeLRs8k.js                        16.92 kB │ gzip:   5.98 kB
+dist/assets/OrbitControls-DPYyEEXa.js                    20.06 kB │ gzip:   4.41 kB
+dist/assets/G3KnowledgeMapPanel-DUmIEOvG.js              20.69 kB │ gzip:   7.84 kB
+dist/assets/D4ReclassificationPanel-Dos18OGx.js          23.88 kB │ gzip:   7.65 kB
+dist/assets/C4DomainFlow-B0rwnlKY.js                     24.62 kB │ gzip:   8.18 kB
+dist/assets/E1GoalPanel-CTjPvPdh.js                      25.40 kB │ gzip:   8.12 kB
+dist/assets/D2MaintenancePanel-CVcG9Sbs.js               25.58 kB │ gzip:   8.90 kB
+dist/assets/E1AssessmentRoute-BHzeDi9v.js                27.24 kB │ gzip:   9.35 kB
+dist/assets/LegacyApp-CfZCA6pP.js                        30.95 kB │ gzip:  12.16 kB
+dist/assets/C5Flow-n_VGva3b.js                           44.85 kB │ gzip:  15.02 kB
+dist/assets/C3ApprovalFlow-CmsHVzxm.js                   46.63 kB │ gzip:  15.68 kB
+dist/assets/C6MemoryFlow-BDfWQQHU.js                     49.90 kB │ gzip:  14.23 kB
+dist/assets/GLTFLoader-BE0aRMar.js                       50.65 kB │ gzip:  14.53 kB
+dist/assets/V2RUniverseScene-DOnoV6K7.js                 63.91 kB │ gzip:  23.76 kB
+dist/assets/E4ProjectPanel-DPEStoDs.js                   93.38 kB │ gzip:  27.49 kB
+dist/assets/V2RFlightScene-Cagm9wjE.js                  135.60 kB │ gzip:  50.55 kB
+dist/assets/Chat-Dkbemd4c.js                            151.68 kB │ gzip:  48.94 kB
+dist/assets/PlanetScene-AjZJQ9Ja.js                     177.05 kB │ gzip:  56.42 kB
+dist/assets/Notes-v9WWhej0.js                           277.16 kB │ gzip:  94.92 kB
+dist/assets/three.module-B_Uq_tr1.js                    364.46 kB │ gzip:  88.52 kB
+dist/assets/index-GXQsTfhm.js                         1,192.20 kB │ gzip: 353.77 kB
+
+[plugin builtin:vite-reporter] 
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+[MODULE_LEVEL_DIRECTIVE] The semantics of the module level directive "use client" in "node_modules/@xyflow/react/dist/index.js" may not be preserved when bundling.
+   ╭─[ node_modules/@xyflow/react/dist/index.js:1:1 ]
+   │
+ 1 │ "use client";
+   │ ──────┬──────  
+   │       ╰──────── module level directive may not be preserved
+   │ 
+   │ Help: For more information, see https://rolldown.rs/in-depth/directives#other-directives
+───╯
+
+[MODULE_LEVEL_DIRECTIVE] The semantics of the module level directive "use no memo" in "node_modules/react-compiler-runtime/dist/index.js" may not be preserved when bundling.
+    ╭─[ node_modules/react-compiler-runtime/dist/index.js:14:1 ]
+    │
+ 14 │ "use no memo";
+    │ ───────┬──────  
+    │        ╰──────── module level directive may not be preserved
+    │ 
+    │ Help: For more information, see https://rolldown.rs/in-depth/directives#other-directives
+────╯
+
+✓ built in 500ms

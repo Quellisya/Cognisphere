@@ -6,13 +6,14 @@ import {readNavigation,type NavigationSnapshot,type NavigationRequest} from './V
 import {boundCandidateEdges} from './C5CandidateOverlay'
 import type {C5Task} from './C5Client'
 import type {FlightNavigationFrame} from './V2RFlightScene'
+import type {E5VerificationTarget} from './E5MasteryPresentation'
 import {persistedFlightEnvironment} from './V2RFlightEntry'
 import {readHydrologyProtection,sameProtection,type ProtectionView} from './V2RHydrologyClient'
 
 const FlightScene=lazy(()=>import('./V2RFlightScene'))
 type Props={
   planet:SceneBody,startDirection:[number,number,number],onReturn:()=>void,
-  workspacePath?:string,token?:string,workspaceId?:string,workspaceInstanceScope?:string,initialPlotId?:string,initialHistoryId?:string,restoreNavigation?:FlightNavigationFrame,
+  workspacePath?:string,token?:string,workspaceId?:string,profileInstanceId?:string|null,workspaceInstanceScope?:string,onOpenMasteryAssessment?:(target:E5VerificationTarget)=>void,initialPlotId?:string,initialHistoryId?:string,restoreNavigation?:FlightNavigationFrame,
   initialNavigationKind?:NavigationRequest['kind'],initialRelationsVisible?:boolean,candidateTasks?:readonly C5Task[],initialCandidateVisible?:boolean,onRefreshCandidates?:()=>void,hasNavigationBack?:boolean,onBackNavigation?:()=>void,
   onNavigate?:(request:NavigationRequest,frame:FlightNavigationFrame)=>void,onOpenReaderGuide?:()=>void,onOpenRelationInspect?:(target:{noteId:string;expectedVersion?:string;plotId?:string})=>void,guideName?:string,guideOverlayActive?:boolean,navigationRevision?:number
 }
@@ -22,7 +23,7 @@ type NavigationRead={owner:FlightOwner;revision:number;refresh:number;surfaceRev
 const EMPTY_VISIBLE_LINKS:NavigationSnapshot['links']=[]
 /** A flight uses only the current real workspace/planet. Demo and comparison
  * views receive neither credential nor workspace path and cannot access plots. */
-export function WorkspaceFlight({planet,startDirection,onReturn,workspacePath,token,workspaceId,workspaceInstanceScope,initialPlotId,initialHistoryId,restoreNavigation,initialNavigationKind,initialRelationsVisible,candidateTasks,initialCandidateVisible,onRefreshCandidates,hasNavigationBack,onBackNavigation,onNavigate,onOpenReaderGuide,onOpenRelationInspect,guideName,guideOverlayActive,navigationRevision=0}:Props){
+export function WorkspaceFlight({planet,startDirection,onReturn,workspacePath,token,workspaceId,profileInstanceId,workspaceInstanceScope,onOpenMasteryAssessment,initialPlotId,initialHistoryId,restoreNavigation,initialNavigationKind,initialRelationsVisible,candidateTasks,initialCandidateVisible,onRefreshCandidates,hasNavigationBack,onBackNavigation,onNavigate,onOpenReaderGuide,onOpenRelationInspect,guideName,guideOverlayActive,navigationRevision=0}:Props){
   const recipe=useMemo(()=>persistedFlightEnvironment(planet),[planet.environmentRecipe?.version,planet.environmentRecipe?.visualType,planet.environmentRecipe?.seed])
   const recipeScope=recipe?JSON.stringify([recipe.version,recipe.visualType,recipe.seed]):'legacy'
   const owner=useMemo(()=>workspacePath&&token?{path:workspacePath,token,planetId:planet.id,workspaceId,workspaceInstanceScope,recipeScope}:undefined,
@@ -55,15 +56,15 @@ export function WorkspaceFlight({planet,startDirection,onReturn,workspacePath,to
   const [moving,setMoving]=useState<KnowledgePlot>()
   const origin=useRef<HTMLElement|null>(null)
   const enabled=!!owner
+  useEffect(()=>setMoving(undefined),[owner])
   useEffect(()=>{
-    setMoving(undefined)
-    if(!owner)return
+    if(!owner||guideOverlayActive)return
     const controller=new AbortController()
     readSurface({path:owner.path,planetId:owner.planetId},controller.signal)
-      .then(value=>{if(!controller.signal.aborted)setSurface({owner,value})})
-      .catch(error=>{if(!controller.signal.aborted)fail({owner,value:error instanceof Error?error.message:'无法读取星球地块。'})})
+      .then(value=>{if(!controller.signal.aborted){setSurface({owner,value});fail(undefined)}})
+      .catch(error=>{if(!controller.signal.aborted){setSurface(prior=>prior?.owner===owner?undefined:prior);fail({owner,value:error instanceof Error?error.message:'无法读取星球地块。'})}})
     return()=>controller.abort()
-  },[owner])
+  },[owner,navigationRevision,guideOverlayActive])
   useEffect(()=>{
     if(!navigationRequest)return
     const controller=new AbortController()
@@ -134,7 +135,7 @@ export function WorkspaceFlight({planet,startDirection,onReturn,workspacePath,to
     <Suspense fallback={<div><p role="status">正在打开 {planet.name} 的实时轨道…</p>
       <button onClick={onReturn}>返回轨道视角</button></div>}>
       <FlightScene planet={planet} startDirection={startDirection} onReturn={onReturn}
-        workspacePath={owner?.path} token={owner?.token}
+        workspacePath={owner?.path} token={owner?.token} profileInstanceId={profileInstanceId} onOpenMasteryAssessment={enabled&&navigation?onOpenMasteryAssessment:undefined} masteryRevision={navigationRevision}
         hydrologyProtection={protection?.footprints} hydrologyProtectionRevision={protection?.revision}
         plots={surface?.plots} links={navigation?.links??EMPTY_VISIBLE_LINKS} plotRevision={surface?.revision}
         initialPlotId={surface?.plots.some(plot=>plot.id===initialPlotId)?initialPlotId:undefined} initialHistoryId={enabled?initialHistoryId:undefined}

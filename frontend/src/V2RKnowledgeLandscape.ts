@@ -152,7 +152,7 @@ export function makeKnowledgeLandscape(planetId:string,plots:readonly LandscapeP
   const obj=new T.Group();obj.name=row.id;obj.userData.plotId=row.id;obj.userData.target=t;obj.userData.lod=lod
   place(obj,row.x,row.z,height)
   const display={...row,stage:row.status==='unlocked'?Math.max(1,Math.min(4,row.stage)):0}
-  // Stages 0–1 are the approved survey / foundation forms; no finished house.
+  // Stage follows the authoritative persisted/rule-projected value; the kit only renders 0–4.
   const body=kit.build(display,{lod,batchNear:true})
   const scale=row.scale??1
   if(!Number.isFinite(scale)||scale<.8||scale>1.2)throw Error('invalid durable visual scale')

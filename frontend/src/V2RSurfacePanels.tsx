@@ -6,7 +6,7 @@ import {readSurface,previewPlace,confirmPlace,previewMove,confirmMove,previewApp
 import './v2r-surface-panels.css'
 
 const errorText=(error:unknown)=>error instanceof Error?error.message:'操作失败，请重试。'
-export const plotState=(plot:KnowledgePlot)=>plot.status==='unlocked'?'已解锁建设':'待建 · 尚未核验'
+export const plotState=(plot:KnowledgePlot)=>plot.status==='unlocked'?plot.stage>1?'建设阶段 '+plot.stage+' / 4':'已解锁建设':'待建 · 尚未核验'
 const styles:Record<PlotRecipe['style'],string>={jade:'青玉',copper:'铜金',slate:'灰岩'}
 const appearanceName=(plot:KnowledgePlot)=>`${styles[plot.recipe.style]} · ${plot.scale??1} 倍`
 function PreviewReadout({preview,appearance=false}:{preview:SurfacePreview,appearance?:boolean}){

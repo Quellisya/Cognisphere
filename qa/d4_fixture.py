@@ -16,7 +16,7 @@ LIFE="/api/v2/surface/lifecycle"
 class D4:
     def __init__(self,c,path):
         self.c=c;self.path=Path(path).resolve();self.q={"path":str(self.path)}
-        assert self.path.name=="workspace" and self.path.is_relative_to((Path.home()/"AppData/Local/Temp").resolve())
+        assert self.path.name=="workspace" and (self.path.is_relative_to((Path.home()/"AppData/Local/Temp").resolve()) or self.path.is_relative_to((Path.home()/"cog-v2r-dot-workspaces/qa-scratch").resolve()))
     def get(self,route,**q):return ok(self.c.get(route,params={**self.q,**q}))
     def raw(self,route,**body):return self.c.post(route,json={**self.q,**body})
     def post(self,route,**body):return ok(self.raw(route,**body))
@@ -95,6 +95,7 @@ def prepare(c,path):
     return {"A":a,"B":b,"A2":a2,"C":c1,"planetA":pa,"planetB":pb,"planetC":pc,
             "recipes":{pa:ea,pb:eb,pc:ec},"plot":original,"plotA2":d.plot(pa,a2["id"]),"plotB":d.plot(pb,b["id"]),
             "task":task,"verification":verification,"goal":goal,"contributions":contributions,"relation":relation,"approval":approval}
+
 
 
 

@@ -14,7 +14,6 @@ import type { C3ApprovalProps } from './C3ApprovalFlow'
 import type { C3NoteReview } from './Notes'
 import type {C6GuideForm} from './C6GuideVisual'
 import {V2RGuideLauncher} from './V2RGuideLauncher'
-import type {E1AssessmentTarget} from './E1GoalPanel'
 import type {AssessmentRouteTarget} from './E1AssessmentRoute'
 import type {E3DiagnosisAction} from './E3ExamClient'
 import type {VerificationTarget as ProjectVerificationTarget,CandidateTarget} from './E4ProjectPresentation'
@@ -275,11 +274,16 @@ export function App({session}:{session?:Session}) {
     if(!goalId)return
     if(viewer){view(undefined);setViewerGuide(false);setGuideForm('icon');setGuideContext('workbench')}show(undefined);reloadDashboard(n=>n+1);setLearningRequest({goalId,serial:++learningSerial.current})
   }
-  function openAssessment(target:E1AssessmentTarget & {plotId?:string}){
+  function openAssessment(target:AssessmentTarget){
     if(!target.knowledgeId&&!target.taskId&&!target.reviewUnitId)return
     const returnTo=panel?.kind==='today'?{kind:'today' as const}:panel?.kind==='guide'?{kind:'guide' as const}:undefined
     if(returnTo)remember(assessmentOrigin)
     openPanel({kind:'assessment',target,returnTo})
+  }
+  function openSceneMasteryAssessment(target:AssessmentTarget){
+    if(viewer?.kind!=='personal'||!target.knowledgeId||!target.plotId)return
+    if(!viewerGuide){beforeViewerGuide.current=panel;remember(viewerGuideOrigin);setViewerGuide(true);setGuideContext('star-map')}
+    openPanel({kind:'assessment',target})
   }
   function openProjectVerification(target:ProjectVerificationTarget){
     // The project owns a persistent actual task ID; E1/E3 performs the
@@ -576,7 +580,7 @@ export function App({session}:{session?:Session}) {
           onOpenSuggestions={openSuggestions} onOpenRelationInspect={openRelationInspect} onOpenReclassification={openReclassification} onOpenApproval={initialBodyId=>openApproval({initialBodyId})} onOpenDomain={initialBodyId=>openDomain({initialMode:'domain',initialBodyId})} onOpenAnalysis={initialBodyId=>openAnalysis({initialBodyId})} dashboardRevision={dashboardRevision}
           language={lang as 'zh-CN'|'en'} notesRevision={notesRevision}
           initialBodyId={locateId} locateRevision={locateRevision}
-          workspaceId={workspaceId} coldNote={coldNote} onCloseColdNote={closeColdNote}
+          workspaceId={workspaceId} profileInstanceId={profileInstanceId} coldNote={coldNote} onCloseColdNote={closeColdNote}
           onOpenPlot={(planetId,plotId)=>openViewer({kind:'personal',focusId:planetId,plotId})}
           onPlanetLifecycleApplied={applyChange} onOpenVerification={openVerification} globalGraphs={globalGraphs} onExpandGraph={expandGlobal} onPreviewGlobalImport={previewGlobalImport} openGlobalRequest={globalGraphRequest} openLearningRequest={learningRequest} onOpenAssessment={openAssessment}
           onSurfaceChanged={()=>reloadNotes(value=>value+1)}/></div>
@@ -706,7 +710,7 @@ export function App({session}:{session?:Session}) {
           <button onClick={closeViewer}>{t('返回工作台')}</button></div>}>
           <UniverseScene key={viewer.kind==='personal'?instanceScope:viewer.kind} bodies={viewer.kind==='personal'?bodies:viewer.bodies} focusId={viewer.focusId} onClose={closeViewer}
             workspacePath={viewer.kind==='personal'?workspace?.path:undefined} token={viewer.kind==='personal'?token:undefined}
-            workspaceId={viewer.kind==='personal'?workspaceId:undefined} workspaceInstanceScope={viewer.kind==='personal'?instanceScope:undefined}
+            workspaceId={viewer.kind==='personal'?workspaceId:undefined} profileInstanceId={viewer.kind==='personal'?profileInstanceId:undefined} workspaceInstanceScope={viewer.kind==='personal'?instanceScope:undefined} onOpenMasteryAssessment={viewer.kind==='personal'?openSceneMasteryAssessment:undefined}
             initialPlotId={viewer.kind==='personal'?viewer.plotId:undefined} initialHistoryId={viewer.kind==='personal'?viewer.historyId:undefined} initialHistoryDestination={viewer.kind==='personal'?viewer.historyDestination:undefined} onOpenRelationInspect={viewer.kind==='personal'?openRelationInspect:undefined} onOpenReaderGuide={viewer.kind==='personal'?()=>openGuide('reading'):undefined} guideName={persona?.name} guideOverlayActive={viewerGuide&&!!panel} navigationRevision={dashboardRevision+approvalPolicyRevision+notesRevision} onOpenMaintenanceSuggestion={viewer.kind==='personal'?suggestionId=>openSuggestions({tab:'suggestions',suggestionId}):undefined}/>
         </Suspense>
       </LoadBoundary>

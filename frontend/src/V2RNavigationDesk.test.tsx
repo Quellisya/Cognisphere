@@ -6,9 +6,18 @@ import type {KnowledgePlot} from './V2RSurfaceClient'
 const make=(id:string,noteId:string):KnowledgePlot=>({id:'plot:'+id,knowledgeId:id,noteId,sourceNoteId:noteId,noteIds:[noteId,'shared'],planetId:'p'+id,regionId:'r',cityId:'c',districtId:'d',x:40,z:-100,name:id,status:'pending',stage:0,sourceMissing:false,recipe:{version:1,artRevision:2,seed:20,archetype:'arcade',style:'jade'}})
 const a=make('a','note:a'),b=make('b','note:b'),c=make('c','note:c')
 const snapshot:NavigationSnapshot={workspaceId:'w',revision:'r',planets:['a','b','c'].map(id=>({id:'p'+id,name:'planet '+id,parent:'g',kind:'天体',celestial:'行星'})),plots:[a,b,c],links:[{id:'edge',node:'a',target:'b',kind:'依赖'}],references:[{noteId:'shared',name:'Original',ownerKnowledgeId:'a',plotIds:[a.id,b.id,c.id],missing:false}],routes:[{id:'plan',scope:'Actual exam',deadline:'2027-01-01',scheduled:true,steps:[{number:2,nodeId:'b',knowledgeId:'b',plotId:b.id,planetId:b.planetId,name:'b',done:false,skipped:'previous-a',missing:false},{number:4,nodeId:'c',knowledgeId:'c',plotId:c.id,planetId:c.planetId,name:'c',done:false,skipped:'',missing:false}]}]}
+const masteryPath='/api/v2/learning/mastery/knowledge/'
+function masteryRead(input:string,init?:RequestInit){
+ const u=new URL(input,'http://localhost');if(!u.pathname.startsWith(masteryPath))return
+ const id=decodeURIComponent(u.pathname.slice(masteryPath.length)),p=snapshot.plots.find(r=>r.knowledgeId===id)
+ expect(p).toBeTruthy();expect(u.searchParams.get('scopeId')).toBe(p!.planetId);expect(u.searchParams.get('path')).toBe('C:/p')
+ expect((init?.headers as Record<string,string>)?.['X-Session']).toBe('t');expect(init?.method).toBeUndefined();expect(init?.body).toBeUndefined()
+ const k={knowledgeId:id,plotId:p!.id,noteId:p!.noteId,title:id,planetId:p!.planetId,weight:null,ruleVersion:null,state:'pending',value:null,criteria:[],availableCriteria:[],stage:0,historicalStage:0,currentState:'pending',practiceCount:0,review:{knownUnits:0,overdue:0}}
+ return Response.json({workspaceId:'w',profileInstanceId:null,scopeId:p!.planetId,ruleRevision:0,ruleVersion:null,weightVersion:null,mastery:{status:'pending',value:null,missingWeightIds:[]},coverage:{verified:0,pending:1,total:1,percent:0},exploration:{revision:0,currentStageId:null,stages:[]},knowledgeRows:[k],knowledge:k,candidateOptions:[],planetOptions:[],defaultDimensionWeights:{},ruleHistory:[]})
+}
 afterEach(()=>{cleanup();vi.unstubAllGlobals()})
 test('light projections preserve stable focus, navigate actual edge and learning step, read one shared original in distinct contexts',async()=>{
- const calls:string[]=[];vi.stubGlobal('fetch',vi.fn(async(input:string)=>{calls.push(input);return Response.json(snapshot)}))
+ const calls:string[]=[];vi.stubGlobal('fetch',vi.fn(async(input:string,init?:RequestInit)=>{calls.push(input);return masteryRead(input,init)??Response.json(snapshot)}))
  const read=vi.fn(),locate=vi.fn();render(<NavigationDesk path="C:/p" token="t" workspaceId="w" active notes={[]} onRead={read} onLocate={locate}/>)
  fireEvent.click(await screen.findByRole('button',{name:'a'}))
  const desk=screen.getByTestId('v2r-navigation-desk')
@@ -26,13 +35,14 @@ test('light projections preserve stable focus, navigate actual edge and learning
  const stage=screen.getByRole('button',{name:'查看阶段 2'});expect(stage.getAttribute('data-stage-number')).toBe('2');expect(stage.textContent).toContain('上一阶段的先修已跳过')
  fireEvent.click(stage);expect(desk.dataset.selectedKnowledge).toBe('b')
  const stage4=screen.getByRole('button',{name:'查看阶段 4'});expect(stage4.getAttribute('data-stage-number')).toBe('4');fireEvent.click(stage4);expect(desk.dataset.selectedKnowledge).toBe('c');fireEvent.click(screen.getByRole('button',{name:'退出学习聚焦'}));expect(desk.dataset.selectedKnowledge).toBe('a')
- expect(document.querySelector('canvas')).toBeNull();expect(calls).toEqual(['/api/v2/surface/navigation?path=C%3A%2Fp'])
+ expect(document.querySelector('canvas')).toBeNull();expect(calls.filter(c=>!c.startsWith(masteryPath))).toEqual(['/api/v2/surface/navigation?path=C%3A%2Fp']);expect(calls.some(c=>c.startsWith(masteryPath+'a?'))).toBe(true);expect(calls.some(c=>c.startsWith(masteryPath+'b?'))).toBe(true);expect((await screen.findByTestId('e5-knowledge-mastery')).dataset.knowledgeId).toBe('a')
 })
 test('reference-only removal uses preview/confirm; owning original cannot be detached',async()=>{
  const calls:{url:string,body?:unknown}[]=[]
  const detached={...b,noteIds:['note:b']}
  vi.stubGlobal('fetch',vi.fn(async(input:string,init?:RequestInit)=>{
    calls.push({url:input,body:init?.body&&JSON.parse(String(init.body))})
+   const mastery=masteryRead(input,init);if(mastery)return mastery
    if(input.endsWith('reference-preview'))return Response.json({previewToken:'receipt',revision:'r',before:b,after:detached})
    if(input.endsWith('/reference'))return Response.json({planetId:b.planetId,revision:'s',plots:[detached],links:[],unplaced:[]})
    return Response.json(snapshot)
@@ -40,7 +50,7 @@ test('reference-only removal uses preview/confirm; owning original cannot be det
  render(<NavigationDesk path="C:/p" token="t" workspaceId="w" active notes={[]} onRead={()=>{}} onLocate={()=>{}}/>)
  fireEvent.click(await screen.findByRole('button',{name:'a'}));fireEvent.click(screen.getByRole('button',{name:'管理共享引用'}));expect(screen.queryByRole('button',{name:'预览解除引用 · Original'})).toBeNull()
  fireEvent.click(screen.getByRole('button',{name:'b'}));fireEvent.click(screen.getByRole('button',{name:'管理共享引用'}));fireEvent.click(screen.getByRole('button',{name:'预览解除引用 · Original'}))
- const preview=await screen.findByTestId('v2r-reference-preview');fireEvent.click(within(preview).getByRole('button',{name:'取消预览'}));expect(calls).toHaveLength(2)
+ const preview=await screen.findByTestId('v2r-reference-preview');fireEvent.click(within(preview).getByRole('button',{name:'取消预览'}));expect(calls.filter(c=>!c.url.startsWith(masteryPath))).toHaveLength(2);expect(calls.filter(c=>c.url.startsWith(masteryPath)).every(c=>c.body===undefined)).toBe(true)
  fireEvent.click(screen.getByRole('button',{name:'预览解除引用 · Original'}));fireEvent.click(await screen.findByRole('button',{name:'确认解除引用'}))
  await vi.waitFor(()=>expect(calls.some(c=>c.url.endsWith('/reference'))).toBe(true))
  expect(calls.find(c=>c.url.endsWith('/reference'))?.body).toEqual({path:'C:/p',planetId:b.planetId,plotId:b.id,noteId:'shared',action:'detach',previewToken:'receipt'})

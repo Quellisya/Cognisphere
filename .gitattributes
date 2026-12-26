@@ -530,3 +530,127 @@ qa/e4_independent_provider.py -text -whitespace
 qa/e4_projects_unit.py text eol=crlf
 qa/e4_provenance_unit.py text eol=lf
 surface_layout.py text eol=crlf
+
+# E5 R01 exact source and independently verified evidence
+c4_domain.py text eol=lf
+docs/v2r/PROGRESS.md text eol=lf
+docs/v2r/evidence/E5/INDEPENDENT-QA-CONTRACT.md -text -whitespace
+docs/v2r/evidence/E5/MASTERY-COMPONENT-EVIDENCE.md text eol=lf
+docs/v2r/evidence/E5/desktop-actual.png -text
+docs/v2r/evidence/E5/independent-authority-unit.md -text -whitespace
+docs/v2r/evidence/E5/integration-backend-r01.log -text -whitespace
+docs/v2r/evidence/E5/integration-build-r01.log -text -whitespace
+docs/v2r/evidence/E5/integration-frontend-r01-failed.log -text -whitespace
+docs/v2r/evidence/E5/integration-frontend-r01.log -text -whitespace
+docs/v2r/evidence/E5/integration-recovery-backend.log -text -whitespace
+docs/v2r/evidence/E5/integration-recovery-tsc.log -text -whitespace
+docs/v2r/evidence/E5/integration-tsc-r01.log -text -whitespace
+docs/v2r/evidence/E5/narrow-actual.png -text
+docs/v2r/evidence/E5/r01-candidate.json text eol=lf
+docs/v2r/evidence/E5/r01-final-candidate.json text eol=lf
+docs/v2r/evidence/E5/r01-independent-browser/SHA256SUMS.txt text eol=crlf
+docs/v2r/evidence/E5/r01-independent-browser/backend-logs/server-1.log -text -whitespace
+docs/v2r/evidence/E5/r01-independent-browser/backend-logs/server-2.log -text -whitespace
+docs/v2r/evidence/E5/r01-independent-browser/backend-logs/server-3.log -text -whitespace
+docs/v2r/evidence/E5/r01-independent-browser/browser.log -text -whitespace
+docs/v2r/evidence/E5/r01-independent-browser/e5-independent-browser-result.json text eol=crlf
+docs/v2r/evidence/E5/r01-independent-browser/thermal.jsonl -text -whitespace
+docs/v2r/evidence/E5/r01-independent-browser/trusted-browser-events.jsonl -text -whitespace
+docs/v2r/evidence/E5/r02-independent-browser/SHA256SUMS.txt text eol=crlf
+docs/v2r/evidence/E5/r02-independent-browser/backend-logs/server-1.log -text -whitespace
+docs/v2r/evidence/E5/r02-independent-browser/backend-logs/server-2.log -text -whitespace
+docs/v2r/evidence/E5/r02-independent-browser/backend-logs/server-3.log -text -whitespace
+docs/v2r/evidence/E5/r02-independent-browser/browser.log -text -whitespace
+docs/v2r/evidence/E5/r02-independent-browser/e5-independent-browser-result.json text eol=crlf
+docs/v2r/evidence/E5/r02-independent-browser/thermal.jsonl -text -whitespace
+docs/v2r/evidence/E5/r02-independent-browser/trusted-browser-events.jsonl -text -whitespace
+docs/v2r/evidence/E5/r02-recovered-partial-evidence/RECOVERY.md text eol=crlf
+docs/v2r/evidence/E5/r02-recovered-partial-evidence/e5-independent-api-result.json text eol=crlf
+docs/v2r/evidence/E5/r02-recovered-partial-evidence/fixture-identities.json text eol=crlf
+docs/v2r/evidence/E5/r02-recovered-partial-evidence/thermal.jsonl -text -whitespace
+docs/v2r/evidence/E5/r03-independent-api/e5-independent-api-result.json text eol=crlf
+docs/v2r/evidence/E5/r03-independent-api/thermal.jsonl -text -whitespace
+docs/v2r/evidence/E5/r03-independent-browser/SHA256SUMS.txt text eol=crlf
+docs/v2r/evidence/E5/r03-independent-browser/backend-logs/server-1.log -text -whitespace
+docs/v2r/evidence/E5/r03-independent-browser/backend-logs/server-2.log -text -whitespace
+docs/v2r/evidence/E5/r03-independent-browser/backend-logs/server-3.log -text -whitespace
+docs/v2r/evidence/E5/r03-independent-browser/browser.log -text -whitespace
+docs/v2r/evidence/E5/r03-independent-browser/e5-independent-browser-result.json text eol=crlf
+docs/v2r/evidence/E5/r03-independent-browser/thermal.jsonl -text -whitespace
+docs/v2r/evidence/E5/r03-independent-browser/trusted-browser-events.jsonl -text -whitespace
+docs/v2r/evidence/E5/r04-independent-api/e5-independent-api-result.json text eol=crlf
+docs/v2r/evidence/E5/r04-independent-api/fixture-identities.json text eol=crlf
+docs/v2r/evidence/E5/r04-independent-api/thermal.jsonl -text -whitespace
+docs/v2r/evidence/E5/r04-independent-browser/SHA256SUMS.txt text eol=crlf
+docs/v2r/evidence/E5/r04-independent-browser/backend-logs/server-1.log -text -whitespace
+docs/v2r/evidence/E5/r04-independent-browser/backend-logs/server-2.log -text -whitespace
+docs/v2r/evidence/E5/r04-independent-browser/backend-logs/server-3.log -text -whitespace
+docs/v2r/evidence/E5/r04-independent-browser/browser.log -text -whitespace
+docs/v2r/evidence/E5/r04-independent-browser/e5-independent-browser-result.json text eol=crlf
+docs/v2r/evidence/E5/r04-independent-browser/thermal.jsonl -text -whitespace
+docs/v2r/evidence/E5/r04-independent-browser/trusted-browser-events.jsonl -text -whitespace
+docs/v2r/evidence/E5/r05-independent-api/e5-independent-api-result.json text eol=crlf
+docs/v2r/evidence/E5/r05-independent-api/fixture-identities.json text eol=crlf
+docs/v2r/evidence/E5/r05-independent-api/thermal.jsonl -text -whitespace
+docs/v2r/evidence/E5/r05-independent-browser/E5-1366/E5-actual-stage4-growth-replay.png -text
+docs/v2r/evidence/E5/r05-independent-browser/E5-1366/E5-real-stage-plan-1366.png -text
+docs/v2r/evidence/E5/r05-independent-browser/E5-1366/E5-real-weighted-criterion-1366.png -text
+docs/v2r/evidence/E5/r05-independent-browser/E5-1366/E5-scoped-real-mastery-1366.png -text
+docs/v2r/evidence/E5/r05-independent-browser/E5-390/E5-real-stage-plan-390.png -text
+docs/v2r/evidence/E5/r05-independent-browser/E5-390/E5-real-weighted-criterion-390.png -text
+docs/v2r/evidence/E5/r05-independent-browser/E5-390/E5-scoped-real-mastery-390.png -text
+docs/v2r/evidence/E5/r05-independent-browser/SHA256SUMS.txt text eol=crlf
+docs/v2r/evidence/E5/r05-independent-browser/backend-logs/server-1.log -text -whitespace
+docs/v2r/evidence/E5/r05-independent-browser/backend-logs/server-2.log -text -whitespace
+docs/v2r/evidence/E5/r05-independent-browser/backend-logs/server-3.log -text -whitespace
+docs/v2r/evidence/E5/r05-independent-browser/backend-logs/server-4.log -text -whitespace
+docs/v2r/evidence/E5/r05-independent-browser/browser.log -text -whitespace
+docs/v2r/evidence/E5/r05-independent-browser/e5-independent-browser-result.json text eol=crlf
+docs/v2r/evidence/E5/r05-independent-browser/thermal.jsonl -text -whitespace
+docs/v2r/evidence/E5/r05-independent-browser/trusted-browser-events.jsonl -text -whitespace
+docs/v2r/evidence/E5/r05-independent-browser/videos/E5-1366-01-raw-screencast.zip -text
+docs/v2r/evidence/E5/r05-independent-browser/videos/E5-390-02-raw-screencast.zip -text
+docs/v2r/evidence/E5/r06-independent-api/e5-independent-api-result.json text eol=crlf
+docs/v2r/evidence/E5/r06-independent-api/fixture-identities.json text eol=crlf
+docs/v2r/evidence/E5/r06-independent-api/thermal.jsonl -text -whitespace
+docs/v2r/evidence/E5/recovery-environment.json text eol=lf
+docs/v2r/evidence/E5/report.md text eol=lf
+docs/v2r/evidence/E5/review.md text eol=lf
+e3_evaluation.py text eol=crlf
+e4_projects.py text eol=crlf
+e5_mastery.py text eol=lf
+e5_progress.py text eol=crlf
+frontend/src/App.tsx text eol=crlf
+frontend/src/E1AssessmentRoute.tsx text eol=crlf
+frontend/src/E5Mastery.test.tsx -text -whitespace
+frontend/src/E5MasteryClient.ts -text -whitespace
+frontend/src/E5MasteryOverview.tsx -text -whitespace
+frontend/src/E5MasteryPresentation.tsx -text -whitespace
+frontend/src/E5RuleEditor.tsx text eol=lf
+frontend/src/E5StageExploration.tsx text eol=lf
+frontend/src/G3HomeOverview.test.tsx text eol=crlf
+frontend/src/G3HomeOverview.tsx text eol=crlf
+frontend/src/V2RFlightScene.tsx text eol=crlf
+frontend/src/V2RKnowledgeLandscape.ts text eol=crlf
+frontend/src/V2RNavigationDesk.test.tsx text eol=crlf
+frontend/src/V2RNavigationDesk.tsx text eol=crlf
+frontend/src/V2RSurfaceClient.ts text eol=crlf
+frontend/src/V2RSurfacePanels.tsx text eol=crlf
+frontend/src/V2RUniverseScene.tsx text eol=crlf
+frontend/src/V2RWorkbench.test.tsx text eol=crlf
+frontend/src/V2RWorkbench.tsx -text -whitespace
+frontend/src/V2RWorkbenchOverview.tsx text eol=crlf
+frontend/src/V2RWorkspaceFlight.tsx text eol=crlf
+frontend/src/e5-mastery.css -text -whitespace
+frontend/src/v2r-home.css -text -whitespace
+qa/d4_fixture.py -text -whitespace
+qa/e5_independent_api.py -text -whitespace
+qa/e5_independent_browser.py -text -whitespace
+qa/e5_independent_finish.py -text -whitespace
+qa/e5_independent_fixture.py -text -whitespace
+qa/e5_independent_resume.py -text -whitespace
+qa/e5_mastery_authority_unit.py text eol=crlf
+qa/e5_mastery_unit.py text eol=lf
+qa/e5_progress_unit.py text eol=crlf
+server.py text eol=lf
+surface_layout.py text eol=crlf

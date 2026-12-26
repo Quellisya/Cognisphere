@@ -1,0 +1,31 @@
+{"elapsed": 0.734, "mode": "CPU-only, no browser or WebGL", "window": 1, "devices": [{"index": 0, "celsius": 56, "load": 0}]}
+{"elapsed": 5.859, "mode": "CPU-only, no browser or WebGL", "window": 1, "devices": [{"index": 0, "celsius": 56, "load": 0}]}
+{"elapsed": 11.609, "mode": "CPU-only, no browser or WebGL", "window": 1, "devices": [{"index": 0, "celsius": 56, "load": 0}]}
+{"elapsed": 16.765, "mode": "CPU-only, no browser or WebGL", "window": 1, "devices": [{"index": 0, "celsius": 56, "load": 0}]}
+{"elapsed": 22.031, "mode": "CPU-only, no browser or WebGL", "window": 1, "devices": [{"index": 0, "celsius": 57, "load": 0}]}
+{"elapsed": 27.797, "mode": "CPU-only, no browser or WebGL", "window": 1, "devices": [{"index": 0, "celsius": 56, "load": 0}]}
+{"elapsed": 32.922, "mode": "CPU-only, no browser or WebGL", "window": 1, "devices": [{"index": 0, "celsius": 55, "load": 0}]}
+{"elapsed": 38.656, "mode": "CPU-only, no browser or WebGL", "window": 1, "devices": [{"index": 0, "celsius": 55, "load": 0}]}
+{"elapsed": 38.656, "mode": "CPU-only, no browser or WebGL", "window": 1, "cpuPercent": 12.5816563858833}
+{"elapsed": 38.703, "mode": "CPU-only, no browser or WebGL", "window": 2, "devices": [{"index": 0, "celsius": 55, "load": 0}]}
+{"elapsed": 44.484, "mode": "CPU-only, no browser or WebGL", "window": 2, "devices": [{"index": 0, "celsius": 56, "load": 0}]}
+{"elapsed": 50.281, "mode": "CPU-only, no browser or WebGL", "window": 2, "devices": [{"index": 0, "celsius": 56, "load": 0}]}
+{"elapsed": 56.047, "mode": "CPU-only, no browser or WebGL", "window": 2, "devices": [{"index": 0, "celsius": 56, "load": 0}]}
+{"elapsed": 61.797, "mode": "CPU-only, no browser or WebGL", "window": 2, "devices": [{"index": 0, "celsius": 56, "load": 0}]}
+{"elapsed": 67.562, "mode": "CPU-only, no browser or WebGL", "window": 2, "devices": [{"index": 0, "celsius": 55, "load": 0}]}
+{"elapsed": 72.703, "mode": "CPU-only, no browser or WebGL", "window": 2, "devices": [{"index": 0, "celsius": 54, "load": 0}]}
+{"elapsed": 78.531, "mode": "CPU-only, no browser or WebGL", "window": 2, "devices": [{"index": 0, "celsius": 55, "load": 0}]}
+{"elapsed": 78.531, "mode": "CPU-only, no browser or WebGL", "window": 2, "cpuPercent": 11.345253716143432}
+{"elapsed": 78.593, "mode": "CPU-only, no browser or WebGL", "active": true, "devices": [{"index": 0, "celsius": 55, "load": 0}], "cpuPercent": 14.457831325301207}
+{"elapsed": 79.734, "mode": "CPU-only, no browser or WebGL", "active": true, "devices": [{"index": 0, "celsius": 54, "load": 0}], "cpuPercent": 12.717164697706739}
+{"elapsed": 81.531, "mode": "CPU-only, no browser or WebGL", "active": true, "devices": [{"index": 0, "celsius": 55, "load": 0}], "cpuPercent": 15.186378278877132}
+{"elapsed": 83.25, "mode": "CPU-only, no browser or WebGL", "active": true, "devices": [{"index": 0, "celsius": 55, "load": 0}], "cpuPercent": 12.073378839590443}
+{"elapsed": 84.875, "mode": "CPU-only, no browser or WebGL", "active": true, "devices": [{"index": 0, "celsius": 55, "load": 0}], "cpuPercent": 12.892322549492995}
+{"elapsed": 86.828, "mode": "CPU-only, no browser or WebGL", "active": true, "devices": [{"index": 0, "celsius": 56, "load": 0}], "cpuPercent": 14.9980213692125}
+{"elapsed": 87.875, "mode": "CPU-only, no browser or WebGL", "active": true, "devices": [{"index": 0, "celsius": 55, "load": 0}], "cpuPercent": 13.203300825206298}
+{"elapsed": 88.953, "mode": "CPU-only, no browser or WebGL", "active": true, "devices": [{"index": 0, "celsius": 55, "load": 0}], "cpuPercent": 11.409883720930235}
+{"elapsed": 90.015, "mode": "CPU-only, no browser or WebGL", "active": true, "devices": [{"index": 0, "celsius": 55, "load": 0}], "cpuPercent": 11.786786786786784}
+{"elapsed": 91.531, "mode": "CPU-only, no browser or WebGL", "active": true, "devices": [{"index": 0, "celsius": 56, "load": 0}], "cpuPercent": 14.699453551912567}
+{"elapsed": 92.656, "mode": "CPU-only, no browser or WebGL", "active": true, "devices": [{"index": 0, "celsius": 56, "load": 0}], "cpuPercent": 11.957205789804902}
+{"elapsed": 93.797, "mode": "CPU-only, no browser or WebGL", "active": true, "devices": [{"index": 0, "celsius": 56, "load": 0}], "cpuPercent": 18.169112508735154}
+{"elapsed": 94.937, "mode": "CPU-only, no browser or WebGL", "active": true, "devices": [{"index": 0, "celsius": 56, "load": 0}], "cpuPercent": 17.32501732501732}

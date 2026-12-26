@@ -1,0 +1,475 @@
+{
+  "notes": [
+    {
+      "id": "c58d9b18-5baa-4936-985d-39ecf2825306",
+      "body": "# E5 weighted knowledge 001\n\nSynthetic distinct point 1, exact independent criterion only.",
+      "source": "D4 independent synthetic E5 weighted knowledge 001",
+      "expected_version": "8a8cc62ffcf84c282457194297672f05905c47c6759a8813aa3e5d6df29eb3f8"
+    },
+    {
+      "id": "0b032be6-4fd6-4eeb-a5d0-e831c3dd990b",
+      "body": "# E5 weighted knowledge 002\n\nSynthetic distinct point 2, exact independent criterion only.",
+      "source": "D4 independent synthetic E5 weighted knowledge 002",
+      "expected_version": "076d8391fe2cb5cf0b741339745c1f2365a0109a6ae269244887199e02fc4722"
+    },
+    {
+      "id": "96c458d1-8de4-474b-8785-73073867b7b3",
+      "body": "# E5 weighted knowledge 003\n\nSynthetic distinct point 3, exact independent criterion only.",
+      "source": "D4 independent synthetic E5 weighted knowledge 003",
+      "expected_version": "df0ddaee93c2ddd867de5b75e88a77e077d08d569bbc72712d18ef42e10f7e7c"
+    },
+    {
+      "id": "fc1a303b-f58b-4bae-bf58-60ef433ff64e",
+      "body": "# E5 weighted knowledge 004\n\nSynthetic distinct point 4, exact independent criterion only.",
+      "source": "D4 independent synthetic E5 weighted knowledge 004",
+      "expected_version": "3d313b8e65c744c7a158c21c270b8a6c97e71e6184c267a6529567d4c7e84850"
+    },
+    {
+      "id": "0624a71e-fa28-4959-9c6b-40331bbb222d",
+      "body": "# E5 weighted knowledge 005\n\nSynthetic distinct point 5, exact independent criterion only.",
+      "source": "D4 independent synthetic E5 weighted knowledge 005",
+      "expected_version": "12957134af60c7af206b0460520de72e592a559d519b6ccea7f2c340fe792fd8"
+    },
+    {
+      "id": "05efc645-4d1c-44d8-b496-803f0e11fca3",
+      "body": "# E5 weighted knowledge 006\n\nSynthetic distinct point 6, exact independent criterion only.",
+      "source": "D4 independent synthetic E5 weighted knowledge 006",
+      "expected_version": "60b25e6a0b7427ef73632f3c8ce541d0645966aa996baca569e107d43189c5a1"
+    },
+    {
+      "id": "de9d5d22-9618-4acc-a4e4-7b8581b9680b",
+      "body": "# E5 weighted knowledge 007\n\nSynthetic distinct point 7, exact independent criterion only.",
+      "source": "D4 independent synthetic E5 weighted knowledge 007",
+      "expected_version": "9231f76f599fda9ef9f13bfb39409949928d71f6fa86b0d2bbddc229f23d3a69"
+    },
+    {
+      "id": "d2bdf1fa-26fe-4962-b476-d0a0e3f9a47f",
+      "body": "# E5 weighted knowledge 008\n\nSynthetic distinct point 8, exact independent criterion only.",
+      "source": "D4 independent synthetic E5 weighted knowledge 008",
+      "expected_version": "8a837261c912f959b7be1cb73de4554b542e4b1ea55bb99c0175f531b61b9a03"
+    },
+    {
+      "id": "e4322ac3-a818-4cca-8c3c-a7e7fb983257",
+      "body": "# E5 weighted knowledge 009\n\nSynthetic distinct point 9, exact independent criterion only.",
+      "source": "D4 independent synthetic E5 weighted knowledge 009",
+      "expected_version": "304e8203a6849c1f7d5c2cb6d2930ab8f3b9c3b250c65dd6bda6cbd34186cfc7"
+    },
+    {
+      "id": "aa202109-c1c7-40ea-b987-b209633e1781",
+      "body": "# E5 weighted knowledge 010\n\nSynthetic distinct point 10, exact independent criterion only.",
+      "source": "D4 independent synthetic E5 weighted knowledge 010",
+      "expected_version": "7b658d6f1e14fba274775ca853466e42c290f2360858c15f74ac41c4d311c915"
+    }
+  ],
+  "planet": "8d484142-dc96-5623-a09f-97a1ee717c70",
+  "galaxy": "4909d033-514c-5fc6-8de9-bef03bfc9bd6",
+  "galaxyName": "E5 scoring domain 星系",
+  "stageNote": {
+    "id": "af1a4b7a-aa5e-4204-9ee4-9d26e0393ad3",
+    "body": "# E5 stage progression\n\nSynthetic independent understanding and practice evidence.",
+    "source": "D4 independent synthetic E5 stage progression",
+    "expected_version": "8089c704f87ca28969f53d48a6f9507589aba48c7e80a1449da8c1a1142bdbd4"
+  },
+  "stagePlanet": "ea374b8c-166d-517c-98c4-9e79b9fa68e1",
+  "stageGalaxy": "1816cea2-fc60-5e85-8587-7e67f781d4d1",
+  "stagePlot": {
+    "id": "plot:5c100e5f-de79-5d97-8218-0e907511c159",
+    "knowledgeId": "5c100e5f-de79-5d97-8218-0e907511c159",
+    "sourceNoteId": "af1a4b7a-aa5e-4204-9ee4-9d26e0393ad3",
+    "noteRefs": [
+      "af1a4b7a-aa5e-4204-9ee4-9d26e0393ad3"
+    ],
+    "planetId": "ea374b8c-166d-517c-98c4-9e79b9fa68e1",
+    "x": -60,
+    "z": -64,
+    "scale": 1,
+    "name": "E5 stage progression",
+    "recipe": {
+      "version": 1,
+      "artRevision": 2,
+      "seed": 401823734,
+      "archetype": "terrace",
+      "style": "jade",
+      "components": {
+        "window": 0,
+        "roof": 0,
+        "equipment": 2
+      }
+    },
+    "regionId": "region:ea374b8c-166d-517c-98c4-9e79b9fa68e1:0:0",
+    "cityId": "city:ea374b8c-166d-517c-98c4-9e79b9fa68e1:0:0",
+    "districtId": "district:ea374b8c-166d-517c-98c4-9e79b9fa68e1:0:0",
+    "noteId": "af1a4b7a-aa5e-4204-9ee4-9d26e0393ad3",
+    "noteIds": [
+      "af1a4b7a-aa5e-4204-9ee4-9d26e0393ad3"
+    ],
+    "sourceMissing": false,
+    "evidenceTaskIds": [],
+    "status": "pending",
+    "stage": 0
+  },
+  "pendingPlanet": "89e73504-7338-54f3-ad4f-b8a4399759ff",
+  "weightedPlots": [
+    {
+      "id": "plot:441a87e3-6f0a-5634-8b2c-b29bf97f2893",
+      "knowledgeId": "441a87e3-6f0a-5634-8b2c-b29bf97f2893",
+      "sourceNoteId": "c58d9b18-5baa-4936-985d-39ecf2825306",
+      "noteRefs": [
+        "c58d9b18-5baa-4936-985d-39ecf2825306"
+      ],
+      "planetId": "8d484142-dc96-5623-a09f-97a1ee717c70",
+      "x": -60,
+      "z": -64,
+      "scale": 1,
+      "name": "E5 weighted knowledge 001",
+      "recipe": {
+        "version": 1,
+        "artRevision": 2,
+        "seed": 2641761220,
+        "archetype": "terrace",
+        "style": "copper",
+        "components": {
+          "window": 1,
+          "roof": 2,
+          "equipment": 1
+        }
+      },
+      "regionId": "region:8d484142-dc96-5623-a09f-97a1ee717c70:0:0",
+      "cityId": "city:8d484142-dc96-5623-a09f-97a1ee717c70:0:0",
+      "districtId": "district:8d484142-dc96-5623-a09f-97a1ee717c70:0:0",
+      "noteId": "c58d9b18-5baa-4936-985d-39ecf2825306",
+      "noteIds": [
+        "c58d9b18-5baa-4936-985d-39ecf2825306"
+      ],
+      "sourceMissing": false,
+      "evidenceTaskIds": [],
+      "status": "pending",
+      "stage": 0
+    },
+    {
+      "id": "plot:4b4925f7-56a8-5f0f-b79d-d84ff9b53cc2",
+      "knowledgeId": "4b4925f7-56a8-5f0f-b79d-d84ff9b53cc2",
+      "sourceNoteId": "0b032be6-4fd6-4eeb-a5d0-e831c3dd990b",
+      "noteRefs": [
+        "0b032be6-4fd6-4eeb-a5d0-e831c3dd990b"
+      ],
+      "planetId": "8d484142-dc96-5623-a09f-97a1ee717c70",
+      "x": -36,
+      "z": -64,
+      "scale": 1,
+      "name": "E5 weighted knowledge 002",
+      "recipe": {
+        "version": 1,
+        "artRevision": 2,
+        "seed": 3985516504,
+        "archetype": "arcade",
+        "style": "jade",
+        "components": {
+          "window": 2,
+          "roof": 0,
+          "equipment": 1
+        }
+      },
+      "regionId": "region:8d484142-dc96-5623-a09f-97a1ee717c70:0:0",
+      "cityId": "city:8d484142-dc96-5623-a09f-97a1ee717c70:0:0",
+      "districtId": "district:8d484142-dc96-5623-a09f-97a1ee717c70:0:0",
+      "noteId": "0b032be6-4fd6-4eeb-a5d0-e831c3dd990b",
+      "noteIds": [
+        "0b032be6-4fd6-4eeb-a5d0-e831c3dd990b"
+      ],
+      "sourceMissing": false,
+      "evidenceTaskIds": [],
+      "status": "pending",
+      "stage": 0
+    },
+    {
+      "id": "plot:462a973e-68be-5cd2-90af-cb43eb90e401",
+      "knowledgeId": "462a973e-68be-5cd2-90af-cb43eb90e401",
+      "sourceNoteId": "96c458d1-8de4-474b-8785-73073867b7b3",
+      "noteRefs": [
+        "96c458d1-8de4-474b-8785-73073867b7b3"
+      ],
+      "planetId": "8d484142-dc96-5623-a09f-97a1ee717c70",
+      "x": -12,
+      "z": -64,
+      "scale": 1,
+      "name": "E5 weighted knowledge 003",
+      "recipe": {
+        "version": 1,
+        "artRevision": 2,
+        "seed": 480867593,
+        "archetype": "rotunda",
+        "style": "copper",
+        "components": {
+          "window": 1,
+          "roof": 2,
+          "equipment": 2
+        }
+      },
+      "regionId": "region:8d484142-dc96-5623-a09f-97a1ee717c70:0:0",
+      "cityId": "city:8d484142-dc96-5623-a09f-97a1ee717c70:0:0",
+      "districtId": "district:8d484142-dc96-5623-a09f-97a1ee717c70:0:0",
+      "noteId": "96c458d1-8de4-474b-8785-73073867b7b3",
+      "noteIds": [
+        "96c458d1-8de4-474b-8785-73073867b7b3"
+      ],
+      "sourceMissing": false,
+      "evidenceTaskIds": [],
+      "status": "pending",
+      "stage": 0
+    },
+    {
+      "id": "plot:37d0b4d2-72cb-52b5-a6fa-561e1a860866",
+      "knowledgeId": "37d0b4d2-72cb-52b5-a6fa-561e1a860866",
+      "sourceNoteId": "fc1a303b-f58b-4bae-bf58-60ef433ff64e",
+      "noteRefs": [
+        "fc1a303b-f58b-4bae-bf58-60ef433ff64e"
+      ],
+      "planetId": "8d484142-dc96-5623-a09f-97a1ee717c70",
+      "x": 12,
+      "z": -64,
+      "scale": 1,
+      "name": "E5 weighted knowledge 004",
+      "recipe": {
+        "version": 1,
+        "artRevision": 2,
+        "seed": 1041102386,
+        "archetype": "rotunda",
+        "style": "slate",
+        "components": {
+          "window": 0,
+          "roof": 0,
+          "equipment": 0
+        }
+      },
+      "regionId": "region:8d484142-dc96-5623-a09f-97a1ee717c70:0:0",
+      "cityId": "city:8d484142-dc96-5623-a09f-97a1ee717c70:0:0",
+      "districtId": "district:8d484142-dc96-5623-a09f-97a1ee717c70:0:0",
+      "noteId": "fc1a303b-f58b-4bae-bf58-60ef433ff64e",
+      "noteIds": [
+        "fc1a303b-f58b-4bae-bf58-60ef433ff64e"
+      ],
+      "sourceMissing": false,
+      "evidenceTaskIds": [],
+      "status": "pending",
+      "stage": 0
+    },
+    {
+      "id": "plot:1bcf04ce-17ec-5603-bbc1-c18c8154c866",
+      "knowledgeId": "1bcf04ce-17ec-5603-bbc1-c18c8154c866",
+      "sourceNoteId": "0624a71e-fa28-4959-9c6b-40331bbb222d",
+      "noteRefs": [
+        "0624a71e-fa28-4959-9c6b-40331bbb222d"
+      ],
+      "planetId": "8d484142-dc96-5623-a09f-97a1ee717c70",
+      "x": 36,
+      "z": -64,
+      "scale": 1,
+      "name": "E5 weighted knowledge 005",
+      "recipe": {
+        "version": 1,
+        "artRevision": 2,
+        "seed": 3752960388,
+        "archetype": "terrace",
+        "style": "jade",
+        "components": {
+          "window": 1,
+          "roof": 2,
+          "equipment": 1
+        }
+      },
+      "regionId": "region:8d484142-dc96-5623-a09f-97a1ee717c70:0:0",
+      "cityId": "city:8d484142-dc96-5623-a09f-97a1ee717c70:0:0",
+      "districtId": "district:8d484142-dc96-5623-a09f-97a1ee717c70:0:0",
+      "noteId": "0624a71e-fa28-4959-9c6b-40331bbb222d",
+      "noteIds": [
+        "0624a71e-fa28-4959-9c6b-40331bbb222d"
+      ],
+      "sourceMissing": false,
+      "evidenceTaskIds": [],
+      "status": "pending",
+      "stage": 0
+    },
+    {
+      "id": "plot:b6f20718-adad-508e-aa9e-90339364ee30",
+      "knowledgeId": "b6f20718-adad-508e-aa9e-90339364ee30",
+      "sourceNoteId": "05efc645-4d1c-44d8-b496-803f0e11fca3",
+      "noteRefs": [
+        "05efc645-4d1c-44d8-b496-803f0e11fca3"
+      ],
+      "planetId": "c8521b4f-b287-50d8-ad66-e1bf92af8348",
+      "x": -60,
+      "z": -64,
+      "scale": 1,
+      "name": "E5 weighted knowledge 006",
+      "recipe": {
+        "version": 1,
+        "artRevision": 2,
+        "seed": 1984794728,
+        "archetype": "arcade",
+        "style": "copper",
+        "components": {
+          "window": 0,
+          "roof": 0,
+          "equipment": 0
+        }
+      },
+      "regionId": "region:c8521b4f-b287-50d8-ad66-e1bf92af8348:0:0",
+      "cityId": "city:c8521b4f-b287-50d8-ad66-e1bf92af8348:0:0",
+      "districtId": "district:c8521b4f-b287-50d8-ad66-e1bf92af8348:0:0",
+      "noteId": "05efc645-4d1c-44d8-b496-803f0e11fca3",
+      "noteIds": [
+        "05efc645-4d1c-44d8-b496-803f0e11fca3"
+      ],
+      "sourceMissing": false,
+      "evidenceTaskIds": [],
+      "status": "pending",
+      "stage": 0
+    },
+    {
+      "id": "plot:009ca58f-d564-537a-aeab-431d6f2aa772",
+      "knowledgeId": "009ca58f-d564-537a-aeab-431d6f2aa772",
+      "sourceNoteId": "de9d5d22-9618-4acc-a4e4-7b8581b9680b",
+      "noteRefs": [
+        "de9d5d22-9618-4acc-a4e4-7b8581b9680b"
+      ],
+      "planetId": "c8521b4f-b287-50d8-ad66-e1bf92af8348",
+      "x": -36,
+      "z": -64,
+      "scale": 1,
+      "name": "E5 weighted knowledge 007",
+      "recipe": {
+        "version": 1,
+        "artRevision": 2,
+        "seed": 147303744,
+        "archetype": "rotunda",
+        "style": "slate",
+        "components": {
+          "window": 0,
+          "roof": 1,
+          "equipment": 0
+        }
+      },
+      "regionId": "region:c8521b4f-b287-50d8-ad66-e1bf92af8348:0:0",
+      "cityId": "city:c8521b4f-b287-50d8-ad66-e1bf92af8348:0:0",
+      "districtId": "district:c8521b4f-b287-50d8-ad66-e1bf92af8348:0:0",
+      "noteId": "de9d5d22-9618-4acc-a4e4-7b8581b9680b",
+      "noteIds": [
+        "de9d5d22-9618-4acc-a4e4-7b8581b9680b"
+      ],
+      "sourceMissing": false,
+      "evidenceTaskIds": [],
+      "status": "pending",
+      "stage": 0
+    },
+    {
+      "id": "plot:97685a00-39a9-5943-ac65-63ba3e8dd098",
+      "knowledgeId": "97685a00-39a9-5943-ac65-63ba3e8dd098",
+      "sourceNoteId": "d2bdf1fa-26fe-4962-b476-d0a0e3f9a47f",
+      "noteRefs": [
+        "d2bdf1fa-26fe-4962-b476-d0a0e3f9a47f"
+      ],
+      "planetId": "c8521b4f-b287-50d8-ad66-e1bf92af8348",
+      "x": -12,
+      "z": -64,
+      "scale": 1,
+      "name": "E5 weighted knowledge 008",
+      "recipe": {
+        "version": 1,
+        "artRevision": 2,
+        "seed": 824655323,
+        "archetype": "arcade",
+        "style": "jade",
+        "components": {
+          "window": 2,
+          "roof": 1,
+          "equipment": 0
+        }
+      },
+      "regionId": "region:c8521b4f-b287-50d8-ad66-e1bf92af8348:0:0",
+      "cityId": "city:c8521b4f-b287-50d8-ad66-e1bf92af8348:0:0",
+      "districtId": "district:c8521b4f-b287-50d8-ad66-e1bf92af8348:0:0",
+      "noteId": "d2bdf1fa-26fe-4962-b476-d0a0e3f9a47f",
+      "noteIds": [
+        "d2bdf1fa-26fe-4962-b476-d0a0e3f9a47f"
+      ],
+      "sourceMissing": false,
+      "evidenceTaskIds": [],
+      "status": "pending",
+      "stage": 0
+    },
+    {
+      "id": "plot:b838d215-8568-5213-bfcc-4c467243128c",
+      "knowledgeId": "b838d215-8568-5213-bfcc-4c467243128c",
+      "sourceNoteId": "e4322ac3-a818-4cca-8c3c-a7e7fb983257",
+      "noteRefs": [
+        "e4322ac3-a818-4cca-8c3c-a7e7fb983257"
+      ],
+      "planetId": "c8521b4f-b287-50d8-ad66-e1bf92af8348",
+      "x": 12,
+      "z": -64,
+      "scale": 1,
+      "name": "E5 weighted knowledge 009",
+      "recipe": {
+        "version": 1,
+        "artRevision": 2,
+        "seed": 2267488278,
+        "archetype": "arcade",
+        "style": "slate",
+        "components": {
+          "window": 0,
+          "roof": 0,
+          "equipment": 0
+        }
+      },
+      "regionId": "region:c8521b4f-b287-50d8-ad66-e1bf92af8348:0:0",
+      "cityId": "city:c8521b4f-b287-50d8-ad66-e1bf92af8348:0:0",
+      "districtId": "district:c8521b4f-b287-50d8-ad66-e1bf92af8348:0:0",
+      "noteId": "e4322ac3-a818-4cca-8c3c-a7e7fb983257",
+      "noteIds": [
+        "e4322ac3-a818-4cca-8c3c-a7e7fb983257"
+      ],
+      "sourceMissing": false,
+      "evidenceTaskIds": [],
+      "status": "pending",
+      "stage": 0
+    },
+    {
+      "id": "plot:cc8dd62d-9184-5b62-9369-3b08a02fc200",
+      "knowledgeId": "cc8dd62d-9184-5b62-9369-3b08a02fc200",
+      "sourceNoteId": "aa202109-c1c7-40ea-b987-b209633e1781",
+      "noteRefs": [
+        "aa202109-c1c7-40ea-b987-b209633e1781"
+      ],
+      "planetId": "c8521b4f-b287-50d8-ad66-e1bf92af8348",
+      "x": 36,
+      "z": -64,
+      "scale": 1,
+      "name": "E5 weighted knowledge 010",
+      "recipe": {
+        "version": 1,
+        "artRevision": 2,
+        "seed": 1848863111,
+        "archetype": "arcade",
+        "style": "copper",
+        "components": {
+          "window": 2,
+          "roof": 0,
+          "equipment": 0
+        }
+      },
+      "regionId": "region:c8521b4f-b287-50d8-ad66-e1bf92af8348:0:0",
+      "cityId": "city:c8521b4f-b287-50d8-ad66-e1bf92af8348:0:0",
+      "districtId": "district:c8521b4f-b287-50d8-ad66-e1bf92af8348:0:0",
+      "noteId": "aa202109-c1c7-40ea-b987-b209633e1781",
+      "noteIds": [
+        "aa202109-c1c7-40ea-b987-b209633e1781"
+      ],
+      "sourceMissing": false,
+      "evidenceTaskIds": [],
+      "status": "pending",
+      "stage": 0
+    }
+  ],
+  "secondPlanet": "c8521b4f-b287-50d8-ad66-e1bf92af8348"
+}

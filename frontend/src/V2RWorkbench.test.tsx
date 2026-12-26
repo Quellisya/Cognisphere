@@ -2,7 +2,7 @@ import { afterEach, expect, test, vi } from 'vitest'
 import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import type { Body } from './BodyEditor'
 import { V2RWorkbench, type V2RWorkbenchProps } from './V2RWorkbench'
-import {localDay,summarizeGrowth,summarizeToday} from './V2RWorkbenchOverview'
+import {GrowthSummary,localDay,summarizeGrowth,summarizeToday} from './V2RWorkbenchOverview'
 import type {LearningOverview} from './G3HomeOverview'
 import type {KnowledgePlot} from './V2RSurfaceClient'
 
@@ -452,4 +452,17 @@ test('archived planets and satellites leave the ordinary desk, but raw recovery 
   rerender(<V2RWorkbench {...setup} bodies={[galaxy,source,active,satellite]}/>)
   expect(screen.getByRole('button',{name:'历史计算'})).toBeTruthy()
   expect(screen.getByRole('button',{name:'已归档私人原文'})).toBeTruthy()
+})
+test('approved persisted stage 2–4 is displayed distinctly from first independent unlock',()=>{
+ const plots=[plot('a','ka','p','unlocked',{stage:1,stageRuleVersion:'stages:1',evidenceTaskIds:['t1']}),
+  plot('b','kb','p','unlocked',{stage:3,stageRuleVersion:'stages:1',evidenceTaskIds:['t2']}),
+  plot('c','kc','p','unlocked',{stage:4,stageRuleVersion:'stages:1',evidenceTaskIds:['t3']}),
+  plot('d','kd','p','pending',{stage:0,stageRuleVersion:'stages:1',evidenceTaskIds:[]})]
+ const navigation={workspaceId:'one',revision:'actual',planets:[],plots,links:[],references:[],routes:[]}
+ const {container}=render(<GrowthSummary navigation={{state:'ready',data:navigation}} t={s=>s} select={vi.fn()} onRead={vi.fn()} hasNotes/>)
+ expect(container.querySelector('[data-growth-stage=pending] strong')?.textContent).toBe('1')
+ expect(container.querySelector('[data-growth-stage=construction] strong')?.textContent).toBe('1')
+ expect(container.querySelector('[data-growth-stage=complete] strong')?.textContent).toBe('2')
+ expect(container.querySelector('[data-growth-stage-breakdown]')?.textContent).toContain('阶段 2：0 · 3：1 · 4：1')
+ expect(container.querySelector('[data-growth-stage=uncertain]')).toBeNull()
 })

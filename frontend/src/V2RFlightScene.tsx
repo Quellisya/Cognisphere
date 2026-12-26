@@ -19,6 +19,8 @@ import {readLibraryNote,readerAttachments,downloadLocalAttachment,type LibraryDe
 import {noteReferences,stableNoteHref} from './StableNoteLink'
 import {referenceLabels} from './V2RReferenceLabel'
 import {C6GuideBadge} from './C6GuideVisual'
+import {E5KnowledgeMasteryPanel} from './E5MasteryOverview'
+import type {E5VerificationTarget} from './E5MasteryPresentation'
 import './v2r-flight-scene.css'
 
 type Direction = [number,number,number]
@@ -34,7 +36,7 @@ const sceneLabel=(key:string,family:string)=>key==='spring'?'水源与泉眼':ke
 export type FlightLink = {id?:string;node:string;target:string;kind:string;status?:string;state?:string}
 type Plot=LandscapePlot & {noteId?:string;sourceNoteId?:string;sourceMissing?:boolean;noteIds?:string[]}
 type Props = {planet:SceneBody; onReturn:()=>void; startDirection?:Direction;
-  workspacePath?:string; token?:string; hydrologyProtection?:HydrologyProtection;hydrologyProtectionRevision?:string;plots?:readonly Plot[]; links?:readonly FlightLink[];
+  workspacePath?:string; token?:string; profileInstanceId?:string|null; onOpenMasteryAssessment?:(target:E5VerificationTarget)=>void; masteryRevision?:number|string; hydrologyProtection?:HydrologyProtection;hydrologyProtectionRevision?:string;plots?:readonly Plot[]; links?:readonly FlightLink[];
   plotRevision?:string|number; initialPlotId?:string; onAdjustPlot?:(plotId:string)=>void;
   navigation?:NavigationSnapshot;candidateEdges?:readonly BoundCandidateEdge[];initialCandidateVisible?:boolean;onRefreshCandidates?:()=>void;restoreNavigation?:FlightNavigationFrame;initialNavigationKind?:FlightNavigationRequest['kind'];initialRelationsVisible?:boolean;initialHistoryId?:string;
   onNavigate?:(request:FlightNavigationRequest,frame:FlightNavigationFrame)=>void;
@@ -191,7 +193,7 @@ export function refreshLandscapeAtPose(rows:readonly LandscapePlot[],pose:Flight
     new T.Vector3(...flightPose(pose).position),waterAt,protection)
 }
 
-export function V2RFlightScene({planet,onReturn,startDirection,workspacePath,token,hydrologyProtection,hydrologyProtectionRevision,plots=EMPTY_PLOTS,links=EMPTY_LINKS,
+export function V2RFlightScene({planet,onReturn,startDirection,workspacePath,token,profileInstanceId,onOpenMasteryAssessment,masteryRevision,hydrologyProtection,hydrologyProtectionRevision,plots=EMPTY_PLOTS,links=EMPTY_LINKS,
   plotRevision,initialPlotId,onAdjustPlot,navigation,candidateEdges=EMPTY_CANDIDATES,initialCandidateVisible,onRefreshCandidates,restoreNavigation,initialNavigationKind,initialRelationsVisible,initialHistoryId,onNavigate,onBackNavigation,hasNavigationBack,onOpenReaderGuide,onOpenRelationInspect,guideName,guideOverlayActive=false}:Props){
   // The actual saved recipe determines both visuals and metric geometry. A
   // rename or an edited preview color cannot reinitialize the live world.
@@ -1119,7 +1121,8 @@ export function V2RFlightScene({planet,onReturn,startDirection,workspacePath,tok
         data-plot-state={selected.status} aria-label="知识建筑详情">
         <header className="v2rf-bar"><h3>{selected.name}</h3>
           <button type="button" onClick={closeDetail}>关闭详情</button></header>
-        <p>{selected.status==='pending'?'待建地块：尚未经独立核验解锁。':'已解锁建设：当前阶段 '+selected.stage+'，不等于已全部完工。'}</p>
+        <p>{selected.status==='pending'?'待建地块：尚未经独立核验解锁。':'已解锁建设：当前阶段 '+selected.stage+' / 4。'}</p>
+        {workspacePath&&token&&navigation?.workspaceId&&<E5KnowledgeMasteryPanel key={selected.knowledgeId} access={{path:workspacePath,token,workspaceId:navigation.workspaceId,profileInstanceId}} knowledgeId={selected.knowledgeId} scopeId={selected.planetId} revision={masteryRevision??plotRevision} onOpenVerification={onOpenMasteryAssessment}/>}
         <p>固定坐标：{selected.x}, {selected.z} 米</p>
         <p>{selectionSource==='ray'?'实际模型点击选择':'主动定位选择'}</p>
         {related.length>0&&<div className="v2rf-related">

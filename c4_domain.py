@@ -556,6 +556,10 @@ class Service:
                             noteId=state["intake"]["noteId"] if state["intake"] else None,taskId=state.get("taskId"))
                 db.execute(text("INSERT INTO c4_commits VALUES (:id,:i,:p,:v,:k,:result)"),
                            dict(id=cid,i=identity,p=proposal,v=user.version,k=user.requestKey,result=c3.canonical(result)))
+                # A real formal collection may complete an already confirmed exploration stage.
+                # Preserve its completed historical snapshot atomically without planning or mastery writes.
+                import e5_progress
+                e5_progress.record_collections(db,self.home,root,cid)
                 self.active(str(root))
             committed=True
             notes.recover(folder,engine)

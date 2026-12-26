@@ -386,6 +386,11 @@ class Service:
             if kind.startswith("attach:") and value.get("inherited"):
                 uid=value["taskId"];raw=db.scalar(text("SELECT snapshot FROM cognitive_tasks WHERE id=:id"),dict(id=uid))
                 apply_result(db,uid,json.loads(raw),verification.load(db,uid,readonly=True),"attach")
+            if changed and (kind.startswith("withdraw:") or kind.startswith("attach:")):
+                import e5_progress
+                event_source=("evidence-withdrawn" if value.get("withdrawn") else "evidence-restored") if kind.startswith("withdraw:") else "approved-formal-attachment"
+                e5_progress.record_stage_events(db,self.home,_root,data.requestKey,event_source,
+                    taskId=value.get("taskId") if kind.startswith("attach:") else None)
             return self.view(db,ctx,m,p,result(db,pid,data,kind,value))
     def artifact(self,pid,data):
         def add(db,ctx,p,*_):

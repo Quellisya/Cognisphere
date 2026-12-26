@@ -1,0 +1,137 @@
+C:\Users\JACK\AppData\Local\Temp\cog-v2r-b1-py\lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+test_empty_aggregates_and_stage_scope_is_only_confirmed_members (qa.e5_mastery_unit.MasteryTests) ... ok
+test_exact_rational_and_approved_weight_versions (qa.e5_mastery_unit.MasteryTests) ... ok
+test_explicit_85_node_and_90_vs_92_5_verified_only (qa.e5_mastery_unit.MasteryTests) ... ok
+test_missing_and_conflicting_weights_never_invent_value (qa.e5_mastery_unit.MasteryTests) ... ok
+test_repeat_receipt_and_conflicting_current_sources_cannot_inflate (qa.e5_mastery_unit.MasteryTests) ... ok
+test_rule_must_be_confirmed_complete_and_zero_is_measured (qa.e5_mastery_unit.MasteryTests) ... ok
+test_cli_candidate_plan_is_collected_only_after_actual_c4_confirmation (qa.e5_mastery_authority_unit.E5MasteryAuthority) ... C:\Users\JACK\AppData\Local\Temp\cog-v2r-b1\maintenance.py:99: DeprecationWarning: 
+        on_event is deprecated, use lifespan event handlers instead.
+
+        Read more about it in the
+        [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+        
+  @router.on_event("startup")
+C:\Users\JACK\AppData\Local\Temp\cog-v2r-b1\server.py:1026: DeprecationWarning: 
+        on_event is deprecated, use lifespan event handlers instead.
+
+        Read more about it in the
+        [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+        
+  @app.on_event("startup")
+C:\Users\JACK\AppData\Local\Temp\cog-v2r-b1-py\lib\site-packages\fastapi\applications.py:4723: DeprecationWarning: 
+        on_event is deprecated, use lifespan event handlers instead.
+
+        Read more about it in the
+        [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+        
+  return self.router.on_event(event_type)  # ty: ignore[deprecated]
+C:\Users\JACK\AppData\Local\Temp\cog-v2r-b1\server.py:1101: DeprecationWarning: 
+        on_event is deprecated, use lifespan event handlers instead.
+
+        Read more about it in the
+        [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+        
+  @app.on_event("startup")
+C:\Users\JACK\AppData\Local\Temp\cog-v2r-b1-py\lib\site-packages\fastapi\applications.py:4723: DeprecationWarning: 
+        on_event is deprecated, use lifespan event handlers instead.
+
+        Read more about it in the
+        [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+        
+  return self.router.on_event(event_type)  # ty: ignore[deprecated]
+C:\Users\JACK\AppData\Local\Temp\cog-v2r-b1\server.py:1111: DeprecationWarning: 
+        on_event is deprecated, use lifespan event handlers instead.
+
+        Read more about it in the
+        [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+        
+  @app.on_event("shutdown")
+C:\Users\JACK\AppData\Local\Temp\cog-v2r-b1\server.py:1115: DeprecationWarning: 
+        on_event is deprecated, use lifespan event handlers instead.
+
+        Read more about it in the
+        [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+        
+  @app.on_event("startup")
+C:\Users\JACK\AppData\Local\Temp\cog-v2r-b1\server.py:1126: DeprecationWarning: 
+        on_event is deprecated, use lifespan event handlers instead.
+
+        Read more about it in the
+        [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+        
+  @app.on_event("shutdown")
+ok
+test_confirmed_stage_intersection_exact_and_unplanned_is_not_zero (qa.e5_mastery_authority_unit.E5MasteryAuthority) ... ok
+test_conflicting_receipts_and_weights_fail_closed_without_max_selection (qa.e5_mastery_authority_unit.E5MasteryAuthority) ... ok
+test_measured_zero_and_pending_or_unapproved_rule_are_distinct (qa.e5_mastery_authority_unit.E5MasteryAuthority) ... ok
+test_ordinary_risk_does_not_replace_evidence_but_withdrawal_invalidates_only_current_item (qa.e5_mastery_authority_unit.E5MasteryAuthority) ... ok
+test_production_authority_accepts_real_e3_receipt_not_browser_score (qa.e5_mastery_authority_unit.E5MasteryAuthority) ... ok
+test_weighted_is_90_not_unweighted_92_5_and_coverage_does_not_dilute (qa.e5_mastery_authority_unit.E5MasteryAuthority) ... ok
+test_confirmed_stage_intersection_and_new_stage_no_rebase (qa.e5_progress_unit.Progress) ... ok
+test_real_scores_weighted_and_approved_stages_correction (qa.e5_progress_unit.Progress) ... ok
+test_actual_native_pass_replay_and_single_history_credit (qa.e3_evaluation_unit.E3Verification) ... ok
+test_correction_preserves_prior_version_and_does_not_double_reward (qa.e3_evaluation_unit.E3Verification) ... ok
+test_cross_shared_note_requires_full_actual_domain_before_any_call (qa.e3_evaluation_unit.E3Verification) ... ok
+test_explicit_cancel_late_native_response_leaves_state_and_usage (qa.e3_evaluation_unit.E3Verification) ... ok
+test_grant_denial_plain_reply_and_old_or_duplicate_stale (qa.e3_evaluation_unit.E3Verification) ... ok
+test_revoked_grant_late_result_does_not_create_score (qa.e3_evaluation_unit.E3Verification) ... ok
+test_material_and_unbound_historical_candidate (qa.e4_projects_unit.Project) ... ok
+test_personal_work_requires_actual_artifact_and_note_not_project_proof (qa.e4_projects_unit.Project) ... ok
+test_project_real_native_selective_evidence_credit_and_withdraw (qa.e4_projects_unit.Project) ... ok
+test_real_receipt_used_only_a_does_not_inherit_unused_b (qa.e4_projects_unit.Project) ... ok
+test_source_revocation_during_native_response_has_no_new_grade (qa.e4_projects_unit.Project) ... ok
+test_actual_cli_route_unconfigured_wrong_domain_or_consent_rejected (qa.e3_cli_evaluation_unit.E3CliRoute) ... ok
+test_actual_cli_route_with_skip_profile_one_use_receipts_and_replay (qa.e3_cli_evaluation_unit.E3CliRoute) ... ok
+test_cancel_during_authorization_before_cli_launch (qa.e3_cli_evaluation_unit.E3CliRoute) ... ok
+test_formal_knowledge_actual_shared_scope_and_no_raw_direct_note (qa.e3_cli_evaluation_unit.E3CliRoute) ... ok
+test_real_cli_grant_revoke_or_activation_change_blocks_late_result (qa.e3_cli_evaluation_unit.E3CliRoute) ... ok
+test_structured_failure_and_cancellation_no_business_writes (qa.e3_cli_evaluation_unit.E3CliRoute) ... ok
+test_actual_mock_78_separate_from_official_and_read_only (qa.e1_goals_unit.GoalRouterTests) ... ok
+test_adopt_legacy_stage_and_rule_identity (qa.e1_goals_unit.GoalRouterTests) ... ok
+test_freeform_preview_cancel_replay_and_no_side_effect (qa.e1_goals_unit.GoalRouterTests) ... ok
+test_frozen_whole_task_cannot_bind_single_criterion (qa.e1_goals_unit.GoalRouterTests) ... ok
+test_official_provenance_history_correction_and_private_payload (qa.e1_goals_unit.GoalRouterTests) ... ok
+test_stale_preview_and_instance_no_replay (qa.e1_goals_unit.GoalRouterTests) ... ok
+test_conclusion_statement_and_actual_exam_context_never_fabricate_score (qa.e4_provenance_unit.ProvenanceTests) ... ok
+test_immutable_versions_cross_project_bounds_and_raw_tamper (qa.e4_provenance_unit.ProvenanceTests) ... ok
+test_inert_references_image_and_role_cannot_be_independent (qa.e4_provenance_unit.ProvenanceTests) ... ok
+test_lineage_dedup_per_condition_and_withdraw_restore (qa.e4_provenance_unit.ProvenanceTests) ... ok
+test_real_text_code_docx_pdf_ranges_and_sha256 (qa.e4_provenance_unit.ProvenanceTests) ... ok
+test_selected_fragments_not_implicit_roots_or_other_conditions (qa.e4_provenance_unit.ProvenanceTests) ... ok
+test_actual_objective_grade_no_keys_or_answers_exposed (qa.e1_evidence_unit.EvidenceTests) ... ok
+test_current_correction_not_archived_pass_and_unrelated_writes_dont_change_fingerprint (qa.e1_evidence_unit.EvidenceTests) ... ok
+test_independent_mode_confidence_sufficiency_and_knowledge_exact (qa.e1_evidence_unit.EvidenceTests) ... ok
+test_later_binding_cannot_weaken_whole_frozen_task_or_knowledge_rule (qa.e1_evidence_unit.EvidenceTests) ... ok
+test_legacy_checkbox_is_not_a_goal_outcome (qa.e1_evidence_unit.EvidenceTests) ... ok
+test_mock_pending_unsubmitted_even_expired_and_nonmock_is_not_bound (qa.e1_evidence_unit.EvidenceTests) ... ok
+test_official_result_needs_source_and_attestation_and_explicit_pass_flag (qa.e1_evidence_unit.EvidenceTests) ... ok
+test_personal_external_artifact_only_application_or_transfer_and_withdraw_no_fallback (qa.e1_evidence_unit.EvidenceTests) ... ok
+test_same_exam_and_same_attested_external_record_are_not_double_counted (qa.e1_evidence_unit.EvidenceTests) ... ok
+test_task_only_active_body_is_checked_but_true_standalone_allowed (qa.e1_evidence_unit.EvidenceTests) ... ok
+test_three_separate_metrics_real_simulation_78_not_official_success (qa.e1_evidence_unit.EvidenceTests) ... ok
+test_actual_cli_grade_appeal_and_native_separation (qa.e3_exam_unit.ExamTests) ... ok
+test_actual_cli_wrong_score_and_revocation_never_commit (qa.e3_exam_unit.ExamTests) ... ok
+test_material_without_authorization_is_not_sent (qa.e3_exam_unit.ExamTests) ... ok
+test_objective_recoverable_exact_and_expired_get_readonly (qa.e3_exam_unit.ExamTests) ... ok
+test_pdf_native_grade_and_versioned_human_appeal_no_silent_plan (qa.e3_exam_unit.ExamTests) ... ok
+test_profile_instance_and_same_origin_read_guard (qa.e3_exam_unit.ExamTests) ... ok
+test_revocation_drops_actual_late_structured_grade (qa.e3_exam_unit.ExamTests) ... ok
+test_unreadable_pdf_and_invalid_native_leave_pending (qa.e3_exam_unit.ExamTests) ... ok
+test_domain_draft_registers_a_native_preview_and_rechecks_live_grant (test_cli_domain.CliDomainTest) ... ok
+test_expansion_returns_real_versioned_candidate_graph_and_minimal_result (test_cli_domain.CliDomainTest) ... ok
+test_graph_handoff_uses_only_selected_nodes_and_requires_matching_graph_version (test_cli_domain.CliDomainTest) ... ok
+test_native_draft_can_be_explicitly_confirmed_and_replayed_by_the_user (test_cli_domain.CliDomainTest) ... ok
+test_only_complete_draft_with_scoped_galaxy_and_local_candidate_endpoints_is_accepted (test_cli_domain.CliDomainTest) ... ok
+test_scope_revision_is_distinct_and_repeated_draft_is_identical (test_cli_domain.CliDomainTest) ... ok
+test_scoped_reads_hide_private_content_and_use_stable_positions (test_cli_domain.CliDomainTest) ... ok
+test_shared_graph_list_hidden_scope_and_title_pagination (test_cli_domain.CliDomainTest) ... ok
+test_shared_graph_publication_cas_and_cross_task_reload (test_cli_domain.CliDomainTest) ... ok
+test_shared_note_requires_every_galaxy_even_for_evidence (test_cli_domain.CliDomainTest) ... ok
+test_stale_graph_blocks_confirmation (test_cli_domain.CliDomainTest) ... ok
+
+----------------------------------------------------------------------
+Ran 74 tests in 28.459s
+
+OK

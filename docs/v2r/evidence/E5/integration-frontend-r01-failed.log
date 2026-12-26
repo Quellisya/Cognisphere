@@ -1,0 +1,53 @@
+
+ RUN  v4.1.12 C:/Users/JACK/AppData/Local/Temp/cog-v2r-b1/frontend
+
+ ❯ src/V2RNavigationDesk.test.tsx (6 tests | 2 failed) 1981ms
+   × light projections preserve stable focus, navigate actual edge and learning step, read one shared original in distinct contexts 542ms
+   × reference-only removal uses preview/confirm; owning original cannot be detached 344ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/V2RNavigationDesk.test.tsx > light projections preserve stable focus, navigate actual edge and learning step, read one shared original in distinct contexts
+AssertionError: expected [ …(5) ] to deeply equal [ Array(1) ]
+
+- Expected
++ Received
+
+  [
+    "/api/v2/surface/navigation?path=C%3A%2Fp",
++   "/api/v2/learning/mastery/knowledge/a?path=C%3A%2Fp&scopeId=pa",
++   "/api/v2/learning/mastery/knowledge/b?path=C%3A%2Fp&scopeId=pb",
++   "/api/v2/learning/mastery/knowledge/a?path=C%3A%2Fp&scopeId=pa",
++   "/api/v2/learning/mastery/knowledge/a?path=C%3A%2Fp&scopeId=pa",
+  ]
+
+ ❯ src/V2RNavigationDesk.test.tsx:29:68
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  src/V2RNavigationDesk.test.tsx > reference-only removal uses preview/confirm; owning original cannot be detached
+AssertionError: expected [ { …(2) }, { …(2) }, { …(2) }, …(1) ] to have a length of 2 but got 4
+
+- Expected
++ Received
+
+- 2
++ 4
+
+ ❯ src/V2RNavigationDesk.test.tsx:43:148
+     41|  fireEvent.click(await screen.findByRole('button',{name:'a'}));fireEve…
+     42|  fireEvent.click(screen.getByRole('button',{name:'b'}));fireEvent.clic…
+     43|  const preview=await screen.findByTestId('v2r-reference-preview');fire…
+       |                                                                                                                                                    ^
+     44|  fireEvent.click(screen.getByRole('button',{name:'预览解除引用 · Original'})…
+     45|  await vi.waitFor(()=>expect(calls.some(c=>c.url.endsWith('/reference'…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed | 12 passed (13)
+      Tests  2 failed | 85 passed (87)
+   Start at  20:05:15
+   Duration  37.78s (transform 1.57s, setup 0ms, import 4.20s, tests 20.91s, environment 10.43s)
+

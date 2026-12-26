@@ -22,15 +22,16 @@ function growthModel(plots:readonly KnowledgePlot[],planetIds?:ReadonlySet<strin
     const group=groups.get(plot.knowledgeId)
     if(group)group.push(plot);else groups.set(plot.knowledgeId,[plot])
   }
-  const pending:KnowledgePlot[]=[],construction:KnowledgePlot[]=[],uncertain:KnowledgePlot[]=[]
+  const pending:KnowledgePlot[]=[],construction:KnowledgePlot[]=[],uncertain:KnowledgePlot[]=[],completed:KnowledgePlot[]=[]
+  const stageCounts=[0,0,0,0,0],stageRuleDefined=plots.some(p=>(!planetIds||planetIds.has(p.planetId))&&!!p.stageRuleVersion)
   const evidence=new Set<string>()
   let missingEvidence=false
   for(const group of groups.values()){
     const first=group[0]
     if(group.some(p=>p.sourceMissing||!p.noteId||!p.planetId)){uncertain.push(first);continue}
-    if(group.every(p=>p.status==='pending'&&p.stage===0&&!p.evidenceTaskIds?.length))pending.push(first)
-    else if(group.every(p=>p.status==='unlocked'&&p.stage===1&&(!p.evidenceTaskIds||p.evidenceTaskIds.some(Boolean)))){
-      construction.push(first)
+    if(group.every(p=>p.status==='pending'&&p.stage===0&&!p.evidenceTaskIds?.length)){pending.push(first);stageCounts[0]++}
+    else if(Number.isInteger(first.stage)&&first.stage>=1&&first.stage<=4&&group.every(p=>p.status==='unlocked'&&p.stage===first.stage&&(!p.evidenceTaskIds||p.evidenceTaskIds.some(Boolean)))){
+      stageCounts[first.stage]++;if(first.stage===1)construction.push(first);else completed.push(first)
       for(const p of group){
         if(!p.evidenceTaskIds)missingEvidence=true
         p.evidenceTaskIds?.forEach(id=>{if(id)evidence.add(id)})
@@ -39,7 +40,7 @@ function growthModel(plots:readonly KnowledgePlot[],planetIds?:ReadonlySet<strin
     else uncertain.push(first)
   }
   return {counts:{knowledge:groups.size,plots:plotIds.size,districts:districts.size,pending:pending.length,construction:construction.length,uncertain:uncertain.length},
-    pending,construction,uncertain,evidence:missingEvidence?undefined:evidence.size}
+    pending,construction,uncertain,completed,stageCounts,stageRuleDefined:stageRuleDefined||completed.length>0,evidence:missingEvidence?undefined:evidence.size}
 }
 export function summarizeGrowth(plots:readonly KnowledgePlot[],planetIds?:ReadonlySet<string>){
   return growthModel(plots,planetIds).counts
@@ -117,10 +118,11 @@ export function GrowthSummary({selected,select,navigation,scopeIds,scopeName,t,o
   const growth=model?.counts
   // If a deliberately chosen plot unlocks while this desk is open, follow
   // that same plot rather than silently switching to another pending one.
-  const previousSelection=model?.construction.find(plot=>plot.id===selected)
+  const grown=model?[...model.construction,...model.completed]:undefined
+  const previousSelection=grown?.find(plot=>plot.id===selected)
   const candidates=model?.pending.length
     ?previousSelection?[previousSelection,...model.pending]:model.pending
-    :model?.construction
+    :grown
   const target=candidates?.find(p=>p.id===selected)??candidates?.[0]
   const planetNames=new Map(data?.planets.map(p=>[p.id,p.name])??[])
   const planet=target&&planetNames.get(target.planetId)
@@ -134,12 +136,12 @@ export function GrowthSummary({selected,select,navigation,scopeIds,scopeName,t,o
       <li data-growth-stage="pending"><BuildingIcon kind="pending"/><div><strong>{growth?.pending??'—'}</strong><span>{t('待建地块')}</span></div></li>
       <li data-growth-stage="construction"><BuildingIcon kind="construction"/><div><strong>{growth?.construction??'—'}</strong><span>{t('核验解锁 · 建设中')}</span></div></li>
       {!!growth?.uncertain&&<li data-growth-stage="uncertain"><BuildingIcon kind="uncertain"/><div><strong>{growth.uncertain}</strong><span>{t('来源或状态待复核')}</span></div></li>}
-      <li data-growth-stage="complete"><BuildingIcon kind="unrecorded"/><div><strong className="v2rw-unrecorded">{t('尚未记录')}</strong><span>{t('已建与升级')}</span></div></li>
+      <li data-growth-stage="complete"><BuildingIcon kind={model?.stageRuleDefined?'construction':'unrecorded'}/><div><strong className={!model?.stageRuleDefined?'v2rw-unrecorded':undefined}>{model?.stageRuleDefined?model.completed.length:t('尚未记录')}</strong><span>{t('已建与升级')}</span>{model?.stageRuleDefined&&<small data-growth-stage-breakdown>阶段 2：{model.stageCounts[2]} · 3：{model.stageCounts[3]} · 4：{model.stageCounts[4]}</small>}</div></li>
     </ul>
     {growth&&<section className="v2rw-goal" data-growth-target={target?.id} aria-label={t('成长的下一步')}>
       <h3>{t(waiting?'下一步 · 解锁建设':target?'下一步 · 跟进在建地块':growth.uncertain?'先复核地块':'从知识地块开始')}</h3>
       {target?<><strong>{planet?planet+' · ':''}{label(target)}</strong>
-        {!constructionAction&&<p>{waiting?t('需通过本知识核验任务的全部标准，才解锁建设。'):t('已解锁建设。建成条件尚未确定。')}</p>}
+        {!constructionAction&&<p>{waiting?t('需通过本知识核验任务的全部标准，才解锁建设。'):target.stage>1?'根据有效核验证据，当前建设阶段 '+target.stage+' / 4。':t('已解锁建设。建成条件需确认正式规则。')}</p>}
         {candidates&&candidates.length>1&&<select aria-label={t('选择目标地块')} value={target.id} onChange={event=>select(event.currentTarget.value)}>
           {candidates.map(p=><option key={p.id} value={p.id}>{label(p)}{planetNames.has(p.planetId)?' · '+planetNames.get(p.planetId):''}</option>)}
         </select>}
@@ -164,7 +166,7 @@ export function CoreLedger({navigation,t,onHistory}:{onHistory:(origin:HTMLEleme
   return <section className="v2rw-card v2rw-ledger" data-core-ledger>
     <div className="v2rw-kicker">CORE RECORDS</div><h2>{t('核验与资源')}</h2>
     <p>{t('关联独立核验任务（去重）')} <strong>{model?.evidence??t(navigation.state==='loading'?'正在读取…':navigation.state==='unavailable'?'读取失败':'尚未记录')}</strong></p>
-    <p className="v2rw-caption">{t('仅统计来源有效、状态一致的在建地块。核心等级与升级条件待确认。')}</p>
+    <p className="v2rw-caption">{t('仅统计来源有效、状态一致的已核验地块。核心等级与升级条件待确认。')}</p>
     <p>{t('历史学习贡献单独记录，不计作可用资源。')}</p>
     <button type="button" className="v2rw-text-button" onClick={event=>onHistory(event.currentTarget)}>{t('查看历史贡献')}</button>
     <dl data-core-resource-status="unrecorded" aria-label={t('认知核心资源记录')}>{['资源余额','资源产出','能量储存','能量转化'].map(label=><div key={label}><dt>{t(label)}</dt><dd>{t('尚未记录')}</dd></div>)}</dl>

@@ -474,6 +474,11 @@ class Service:
         if project_managed:
             e4_projects.apply_result(db,uid,task,state,turn.action,turn.objection)
             need(not signal.is_set(),409,"Project evaluation cancelled before commit")
+        if turn.action in ("answer","appeal") and decision is not None:
+            import e5_progress
+            e5_progress.record_stage_events(db,self.home,self.active_workspace(turn.path),record["attemptId"],
+                "assessment-corrected" if turn.action=="appeal" else "independent-verification",taskId=uid)
+            need(not signal.is_set(),409,"Evaluation cancelled before stage event commit")
         return final,state
 
     def execute(self,path_uid,turn,signal=None):

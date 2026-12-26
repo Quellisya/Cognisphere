@@ -1128,7 +1128,7 @@ async def stop_inspection_schedule():
     if _inspection_periodic:_inspection_periodic.cancel()
     await asyncio.to_thread(inspection.shutdown)
 
-import e1_goals,e1_schedule,s10_grants,s10_agent_actions,e2_resources,cli_host,cli_http,e3_evaluation,e3_exam_service,cli_evaluation_provider,cli_evaluation_transport,e4_projects
+import e1_goals,e1_schedule,s10_grants,s10_agent_actions,e2_resources,cli_host,cli_http,e3_evaluation,e3_exam_service,cli_evaluation_provider,cli_evaluation_transport,e4_projects,e5_progress
 agent_grants=s10_grants.Service(home,active_workspace,database,d2_activation)
 analyses.agent_grants=agent_grants
 app.include_router(agent_grants.routes(authorize))
@@ -1141,6 +1141,7 @@ app.include_router(e3_evaluation.router(home,active_workspace,database,authorize
 e3_exams=e3_exam_service.Service(home,active_workspace,database,agent_grants,cli=structured_cli)
 app.include_router(e3_exams.routes(authorize))
 app.include_router(e4_projects.router(home,active_workspace,database,authorize,d2_activation))
+app.include_router(e5_progress.router(home,active_workspace,database,authorize,d2_activation))
 app.include_router(e1_goals.router(active_workspace,database,authorize))
 app.include_router(e1_schedule.Service().routes(authorize,active_workspace,database))
 app.include_router(e2_resources.router(home,active_workspace,database,authorize))

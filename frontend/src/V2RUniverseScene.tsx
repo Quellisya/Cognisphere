@@ -21,6 +21,7 @@ import type {C5Task} from './C5Client'
 import {authorizeTransition,readNavigation,type NavigationRequest,type NavigationSnapshot,type NavigationTransition} from './V2RNavigationClient'
 import {activeWorkbenchBodies} from './V2RActiveCelestials'
 import type {FlightNavigationFrame} from './V2RFlightScene'
+import type {E5VerificationTarget} from './E5MasteryPresentation'
 import './v2r-universe-scene.css'
 
 // These are the approved A7 local assets, not the A10 scene containing sample entities.
@@ -47,7 +48,7 @@ type FlightContext={initialPlotId?:string;initialHistoryId?:string;initialNaviga
 type TravelVisit={scope:string;page:number;selected:string;history:Visit[];launch:FlightLaunch;frame:FlightNavigationFrame;context?:FlightContext;formalVisible:boolean;orbitScroll?:number;overlay:OrbitOverlay}
 type Transfer={source:TravelVisit;snapshot?:NavigationSnapshot;transition?:NavigationTransition;error?:string}
 type Arrival={planetId:string;plotId?:string;kind:NavigationRequest['kind'];historyId?:string}
-type Props={bodies:readonly SceneBody[];focusId?:string;onSelect?:(id:string)=>void;onClose:()=>void;workspacePath?:string;token?:string;workspaceId?:string;workspaceInstanceScope?:string;initialPlotId?:string;initialHistoryId?:string;initialHistoryDestination?:boolean;onOpenReaderGuide?:()=>void;onOpenRelationInspect?:(target:{noteId:string;expectedVersion?:string;plotId?:string})=>void;guideName?:string;guideOverlayActive?:boolean;navigationRevision?:number;onOpenMaintenanceSuggestion?:(suggestionId:string)=>void}
+type Props={bodies:readonly SceneBody[];focusId?:string;onSelect?:(id:string)=>void;onClose:()=>void;workspacePath?:string;token?:string;workspaceId?:string;profileInstanceId?:string|null;workspaceInstanceScope?:string;onOpenMasteryAssessment?:(target:E5VerificationTarget)=>void;initialPlotId?:string;initialHistoryId?:string;initialHistoryDestination?:boolean;onOpenReaderGuide?:()=>void;onOpenRelationInspect?:(target:{noteId:string;expectedVersion?:string;plotId?:string})=>void;guideName?:string;guideOverlayActive?:boolean;navigationRevision?:number;onOpenMaintenanceSuggestion?:(suggestionId:string)=>void}
 const textFor={core:'认知核心',galaxy:'星系','management-star':'管理恒星',planet:'行星',moon:'卫星'}
 const localShade=(s:string)=>/^#[0-9a-f]{6}$/i.test(s)?s:'#8dbbdc'
 function disposeObjects(objects:T.Object3D[]){
@@ -75,7 +76,7 @@ function wireShape(item:VisibleBody,body?:SceneBody){
   }
   return createOrbitPlanetPreview(body,item.role==='moon'?.44:.91,localShade(item.color))
 }
-export default function V2RUniverseScene({bodies:storedBodies,focusId,onSelect,onClose,workspacePath,token,workspaceId,workspaceInstanceScope,initialPlotId,initialHistoryId,initialHistoryDestination,onOpenReaderGuide,onOpenRelationInspect,guideName,guideOverlayActive=false,navigationRevision=0,onOpenMaintenanceSuggestion}:Props){
+export default function V2RUniverseScene({bodies:storedBodies,focusId,onSelect,onClose,workspacePath,token,workspaceId,profileInstanceId,workspaceInstanceScope,onOpenMasteryAssessment,initialPlotId,initialHistoryId,initialHistoryDestination,onOpenReaderGuide,onOpenRelationInspect,guideName,guideOverlayActive=false,navigationRevision=0,onOpenMaintenanceSuggestion}:Props){
   // Archive removes a branch from active exploration, never from the stored
   // roster or its explicitly opened historical references.
   const bodies=useMemo(()=>activeWorkbenchBodies(storedBodies),[storedBodies])
@@ -453,7 +454,7 @@ export default function V2RUniverseScene({bodies:storedBodies,focusId,onSelect,o
   if(flight)return <section className="v2r-flight-entry" data-flight-active="true" data-flight-planet-id={flight.planet.id}>
     <FlightBoundary back={returnFromFlight}>
       <WorkspaceFlight key={flight.planet.id} planet={flight.planet} startDirection={flight.direction} onReturn={returnFromFlight}
-        workspacePath={workspacePath} token={token} workspaceId={workspaceId} workspaceInstanceScope={workspaceInstanceScope} candidateTasks={candidateTasks} initialCandidateVisible={orbitOverlay.candidateVisible} onRefreshCandidates={()=>refreshCandidates(n=>n+1)}
+        workspacePath={workspacePath} token={token} workspaceId={workspaceId} profileInstanceId={profileInstanceId} workspaceInstanceScope={workspaceInstanceScope} onOpenMasteryAssessment={onOpenMasteryAssessment} candidateTasks={candidateTasks} initialCandidateVisible={orbitOverlay.candidateVisible} onRefreshCandidates={()=>refreshCandidates(n=>n+1)}
         initialPlotId={flightContext?.initialPlotId} initialHistoryId={flightContext?.initialHistoryId} initialNavigationKind={flightContext?.initialNavigationKind}
         restoreNavigation={flightContext?.restoreNavigation} initialRelationsVisible={formalVisible} hasNavigationBack={!!backVisit} onBackNavigation={backCross}
         onNavigate={workspacePath&&token?navigateBetween:undefined} onOpenReaderGuide={onOpenReaderGuide} onOpenRelationInspect={onOpenRelationInspect} guideName={guideName} guideOverlayActive={guideOverlayActive} navigationRevision={navigationRevision}/>

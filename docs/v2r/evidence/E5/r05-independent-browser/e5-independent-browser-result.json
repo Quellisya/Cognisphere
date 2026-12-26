@@ -1,0 +1,66 @@
+{
+  "status": "passed",
+  "indexSHA256": "d0195ae59d78a01ccc6d07bebdee05fcd681e671e77291161e51cb12900c7040",
+  "manifestSHA256": "f14c7fe3136ee37a4c72361e19ad02b70bbc3b679e72fc51ea4497e832abba4b",
+  "1366": {
+    "scopeId": "d0f7a44f-9253-5d66-8c24-bb4f976985b4",
+    "knowledgeId": "56537a1c-2c67-590d-87de-46f863b302af",
+    "weighted": 90,
+    "coverage": 10,
+    "exploration": 40,
+    "width": 1366,
+    "zeroDraws": true
+  },
+  "390": {
+    "scopeId": "d0f7a44f-9253-5d66-8c24-bb4f976985b4",
+    "knowledgeId": "56537a1c-2c67-590d-87de-46f863b302af",
+    "weighted": 90,
+    "coverage": 10,
+    "exploration": 40,
+    "width": 390,
+    "zeroDraws": true
+  },
+  "timeline": [
+    {
+      "step": "G2_begin_actual_E5-1366",
+      "elapsed_ms": 85013.19,
+      "segment": "E5-1366"
+    },
+    {
+      "step": "G2_begin_actual_E5-390",
+      "elapsed_ms": 92591.09,
+      "segment": "E5-390"
+    }
+  ],
+  "external_attempts": [],
+  "page_errors": [],
+  "loopback_responses": 54,
+  "recordings": [
+    {
+      "name": "E5-1366-01",
+      "frameCount": 13,
+      "durationMs": 7433.94,
+      "archive": "E5-1366-01-raw-screencast.zip",
+      "errors": []
+    },
+    {
+      "name": "E5-390-02",
+      "frameCount": 7,
+      "durationMs": 4123.558,
+      "archive": "E5-390-02-raw-screencast.zip",
+      "errors": []
+    }
+  ],
+  "segments": [
+    {
+      "name": "E5-1366",
+      "startMs": 85013.17
+    },
+    {
+      "name": "E5-390",
+      "startMs": 92591.058
+    }
+  ],
+  "trustedUIEventCount": 18,
+  "allUIEventCount": 20
+}

@@ -19,13 +19,14 @@ function GlobalGraphDesk({state,target,onChoose,onExpand,onPreview}:{state?:Glob
 import {referenceLabels} from './V2RReferenceLabel'
 import './v2r-navigation-desk.css'
 import type {E1AssessmentTarget} from './E1GoalPanel'
+import {E5KnowledgeMasteryPanel} from './E5MasteryOverview'
 type Mode='tree'|'network'|'list'
 type Frame={area:'knowledge'|'learning',graph:'personal'|'global',mode:Mode,selected:string,query:string,route:string,stage?:number,globalTarget?:string,scroll:number,listScroll?:number[]}
 const modes:Record<Mode,string>={tree:'知识树',network:'关系网络',list:'列表'}
-type Props={path:string,token:string,workspaceId?:string,revision?:number,initialPlotId?:string,active:boolean,
-  openGlobalRequest?:{graphId:string;serial:number},openLearningRequest?:{goalId:string;serial:number},onOpenAssessment?:(target:E1AssessmentTarget & {plotId?:string})=>void,globalGraphs?:GlobalGraphState,onExpandGraph?:(graphId?:string,focus?:string[])=>void,onPreviewGlobalImport?:(graphId:string,version:number,selected:string[])=>void,notes:readonly {id:string,title:string,source?:string}[],onRead:(noteId:string,plotId?:string)=>void,onLocate:(planetId:string,plotId:string)=>void,onChanged?:()=>void}
+type Props={path:string,token:string,workspaceId?:string,profileInstanceId?:string|null,revision?:number,masteryRevision?:number|string,initialPlotId?:string,active:boolean,
+  openGlobalRequest?:{graphId:string;serial:number},openLearningRequest?:{goalId:string;serial:number},onOpenAssessment?:(target:E1AssessmentTarget & {plotId?:string;criterionIndex?:number})=>void,globalGraphs?:GlobalGraphState,onExpandGraph?:(graphId?:string,focus?:string[])=>void,onPreviewGlobalImport?:(graphId:string,version:number,selected:string[])=>void,notes:readonly {id:string,title:string,source?:string}[],onRead:(noteId:string,plotId?:string)=>void,onLocate:(planetId:string,plotId:string)=>void,onChanged?:()=>void}
 const label=(p?:KnowledgePlot)=>p?.name??'目标已失效'
-export function NavigationDesk({path,token,workspaceId,revision,initialPlotId,active,notes,onRead,onLocate,onChanged,openGlobalRequest,openLearningRequest,onOpenAssessment,globalGraphs,onExpandGraph,onPreviewGlobalImport}:Props){
+export function NavigationDesk({path,token,workspaceId,profileInstanceId,revision,masteryRevision,initialPlotId,active,notes,onRead,onLocate,onChanged,openGlobalRequest,openLearningRequest,onOpenAssessment,globalGraphs,onExpandGraph,onPreviewGlobalImport}:Props){
   const [data,setData]=useState<NavigationSnapshot>(),[error,fail]=useState(''),[retry,reload]=useState(0)
   const [frame,setFrame]=useState<Frame>(()=>({area:'knowledge',graph:'personal',mode:'network',selected:initialPlotId??'',query:'',route:'',scroll:0}))
   const [history,setHistory]=useState<Frame[]>([])
@@ -116,7 +117,8 @@ export function NavigationDesk({path,token,workspaceId,revision,initialPlotId,ac
           {!filtered.length&&<p>当前没有匹配的正式知识。</p>}
         </div>
         <aside className="v2r-nav-inspector" aria-label="知识详情">
-          {selected?<article aria-label="所选知识" data-testid="v2r-nav-selection"><small>当前知识</small><h3>{selected.name}</h3><p>{data.planets.find(p=>p.id===selected.planetId)?.name} · {selected.status==='unlocked'?'已解锁建设':'待建'}</p>
+          {selected?<article aria-label="所选知识" data-testid="v2r-nav-selection"><small>当前知识</small><h3>{selected.name}</h3><p>{data.planets.find(p=>p.id===selected.planetId)?.name} · {selected.status==='unlocked'?selected.stage>1?'建设阶段 '+selected.stage+' / 4':'已解锁建设':'待建'}</p>
+            {active&&workspaceId===data.workspaceId&&<E5KnowledgeMasteryPanel key={selected.knowledgeId} access={{path,token,workspaceId,profileInstanceId}} knowledgeId={selected.knowledgeId} scopeId={selected.planetId} revision={masteryRevision??revision} onOpenVerification={onOpenAssessment} onLocate={onLocate}/>}
             {onOpenAssessment&&<><button className="v2r-nav-action" onClick={()=>onOpenAssessment({knowledgeId:selected.knowledgeId,plotId:selected.id})}>查看学习成果与核验 · {selected.name}</button><small>成果评估中可按需查看可信外部资源及前置证据缺口。</small></>}
             {selected.noteId&&!selected.sourceMissing&&(onOpenAssessment?<details><summary>原始笔记佐证（可选）</summary><button onClick={()=>onRead(selected.noteId,selected.id)}>打开原始笔记 · {selected.name}</button></details>:<button className="v2r-nav-action" onClick={()=>onRead(selected.noteId,selected.id)}>打开原始笔记 · {selected.name}</button>)}
             <button onClick={()=>onLocate(selected.planetId,selected.id)}>星图定位 · {selected.name}</button>

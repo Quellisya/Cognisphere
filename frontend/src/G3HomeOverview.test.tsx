@@ -24,3 +24,25 @@ test('learning-overview read is scoped, plot exact and late response cannot reap
  function View({path,id}:{path:string;id:string}){const {summary}=useLearningOverview(path,path,id);return <ConstructionAction summary={summary} onReview={vi.fn()}/>}
  const {rerender}=render(<View path="one" id="plot-k"/>);rerender(<View path="two" id="other"/>);await waitFor(()=>expect(screen.getByText(/学习记录暂不可用/)).toBeTruthy());late?.(Response.json(data));await waitFor(()=>expect(screen.queryByText('高速缓存')).toBeNull());expect(new URL(api.mock.calls[1][0],'http://localhost').searchParams.get('plotId')).toBe('other')
 })
+test('actual higher stage prompts a single skippable update and correction cancels stale animation',()=>{
+ const p={id:'p',name:'缓存',status:'unlocked',stage:1,sourceMissing:false,evidenceTaskIds:['accepted'],stageRuleVersion:'stage:1'} as unknown as KnowledgePlot
+ const nav=(plot:KnowledgePlot)=>({plots:[plot]}) as NavigationSnapshot
+ const {rerender}=render(<GrowthEvent workspaceKey="one" navigation={nav(p)}/>)
+ const stage3={...p,stage:3 as const}
+ rerender(<GrowthEvent workspaceKey="one" navigation={nav(stage3)}/>)
+ expect(screen.getByText('建设阶段更新 · 缓存')).toBeTruthy()
+ expect(screen.getByText(/阶段 1 → 3/)).toBeTruthy()
+ fireEvent.click(screen.getByRole('button',{name:'跳过演出'}))
+ rerender(<GrowthEvent workspaceKey="one" navigation={nav(stage3)}/>)
+ expect(screen.queryByText('跳过演出')).toBeNull()
+ rerender(<GrowthEvent workspaceKey="one" navigation={nav({...stage3,stage:4})}/>)
+ expect(screen.getByText(/阶段 3 → 4/)).toBeTruthy()
+ rerender(<GrowthEvent workspaceKey="one" navigation={nav({...p,status:'pending',stage:0,evidenceTaskIds:[],historicalStage:4})}/>)
+ expect(screen.queryByText('跳过演出')).toBeNull()
+})
+test('modern mastery replaces the old proxy score but keeps real review board',()=>{
+ const {container}=render(<HomeBoards summary={{state:'ready',data}} onReview={vi.fn()} onBrowse={vi.fn()} mastery={<section data-testid="actual-master">正式掌握 90%</section>}/>)
+ expect(screen.getByTestId('actual-master')).toBeTruthy()
+ expect(container.querySelector('[data-g3-prosperity]')).toBeNull()
+ expect(container.querySelector('[data-g3-review-board]')).toBeTruthy()
+})

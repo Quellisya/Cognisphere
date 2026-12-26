@@ -1,0 +1,20 @@
+{"kind": "click", "trusted": true, "relativeMs": 2832.8000000044703, "tag": "circle", "role": null, "testId": null, "aria": null, "x": 323, "y": 384, "segment": "E5-1366", "elapsedMs": 87994.503}
+{"kind": "click", "trusted": true, "relativeMs": 3427.10000000149, "tag": "button", "role": null, "testId": null, "aria": null, "x": 1222, "y": 384, "button": "查看掌握与探索详情", "segment": "E5-1366", "elapsedMs": 88588.448}
+{"kind": "click", "trusted": true, "relativeMs": 3528.2000000029802, "tag": "button", "role": null, "testId": null, "aria": null, "x": 212, "y": 139, "button": "知识掌握明细", "segment": "E5-1366", "elapsedMs": 88689.388}
+{"kind": "input", "trusted": true, "relativeMs": 3536.60000000149, "tag": "input", "role": null, "testId": null, "aria": null, "segment": "E5-1366", "elapsedMs": 88698.03}
+{"kind": "change", "trusted": true, "relativeMs": 3572.8000000044703, "tag": "input", "role": null, "testId": null, "aria": null, "segment": "E5-1366", "elapsedMs": 88735.283}
+{"kind": "click", "trusted": true, "relativeMs": 3574, "tag": "span", "role": null, "testId": null, "aria": null, "x": 358, "y": 601, "button": "E5 weighted knowledge 006\n85% · 权重 2 · 扩展设施", "segment": "E5-1366", "elapsedMs": 88735.879}
+{"kind": "click", "trusted": true, "relativeMs": 3759.8000000044703, "tag": "button", "role": null, "testId": null, "aria": null, "x": 479, "y": 139, "button": "阶段探索规划", "segment": "E5-1366", "elapsedMs": 88921.034}
+{"kind": "click", "trusted": true, "relativeMs": 5034.39999999851, "tag": "button", "role": null, "testId": null, "aria": null, "x": 1183, "y": 72, "button": "关闭", "segment": "E5-1366", "elapsedMs": 90195.636}
+{"kind": "click", "trusted": true, "relativeMs": 1114.2999999970198, "tag": "rect", "role": null, "testId": null, "aria": null, "x": 633, "y": 383, "segment": "E5-1366", "elapsedMs": 91322.24}
+{"kind": "input", "trusted": false, "relativeMs": 1351.1000000014901, "tag": "select", "role": null, "testId": null, "aria": null, "segment": "E5-1366", "elapsedMs": 91558.809}
+{"kind": "change", "trusted": false, "relativeMs": 1351.2999999970198, "tag": "select", "role": null, "testId": null, "aria": null, "segment": "E5-1366", "elapsedMs": 91559.633}
+{"kind": "click", "trusted": true, "relativeMs": 1370.1000000014901, "tag": "button", "role": null, "testId": null, "aria": null, "x": 1217, "y": 526, "button": "播放实际成长反馈", "segment": "E5-1366", "elapsedMs": 91577.671}
+{"kind": "click", "trusted": true, "relativeMs": 1525.2999999970198, "tag": "button", "role": null, "testId": null, "aria": null, "x": 296, "y": 717, "button": "跳过回放", "segment": "E5-1366", "elapsedMs": 91733.025}
+{"kind": "click", "trusted": true, "relativeMs": 2321.1999999955297, "tag": "circle", "role": null, "testId": null, "aria": null, "x": 113, "y": 421, "segment": "E5-390", "elapsedMs": 95025.364}
+{"kind": "click", "trusted": true, "relativeMs": 2789, "tag": "button", "role": null, "testId": null, "aria": null, "x": 108, "y": 421, "button": "查看掌握与探索详情", "segment": "E5-390", "elapsedMs": 95492.08}
+{"kind": "click", "trusted": true, "relativeMs": 2827, "tag": "button", "role": null, "testId": null, "aria": null, "x": 77, "y": 184, "button": "知识掌握明细", "segment": "E5-390", "elapsedMs": 95530.265}
+{"kind": "input", "trusted": true, "relativeMs": 2835.10000000149, "tag": "input", "role": null, "testId": null, "aria": null, "segment": "E5-390", "elapsedMs": 95538.213}
+{"kind": "change", "trusted": true, "relativeMs": 2856.1999999955297, "tag": "input", "role": null, "testId": null, "aria": null, "segment": "E5-390", "elapsedMs": 95559.504}
+{"kind": "click", "trusted": true, "relativeMs": 2857, "tag": "span", "role": null, "testId": null, "aria": null, "x": 195, "y": 421, "button": "E5 weighted knowledge 006\n85% · 权重 2 · 扩展设施", "segment": "E5-390", "elapsedMs": 95559.988}
+{"kind": "click", "trusted": true, "relativeMs": 2946.2999999970198, "tag": "button", "role": null, "testId": null, "aria": null, "x": 77, "y": 235, "button": "阶段探索规划", "segment": "E5-390", "elapsedMs": 95649.434}

@@ -18,6 +18,7 @@ import {C6GuideBadge} from './C6GuideVisual'
 import {activeWorkbenchBodies,archivedBodyIds} from './V2RActiveCelestials'
 import './v2r-workbench.css'
 import {ConstructionAction,GrowthEvent,HomeBoards,RecentLearning,useLearningOverview,type VerificationTarget} from './G3HomeOverview'
+import {E5MasteryOverview} from './E5MasteryOverview'
 import './v2r-home.css'
 
 const Echoes = lazy(() => import('./Echoes').then(module => ({default: module.Echoes})))
@@ -41,7 +42,7 @@ export type V2RWorkbenchProps = {
   onPreviewGlobalImport?:(graphId:string,version:number,selected:string[])=>void
   openGlobalRequest?:{graphId:string;serial:number}
   openLearningRequest?:{goalId:string;serial:number}
-  onOpenAssessment?:(target:E1AssessmentTarget & {plotId?:string})=>void
+  onOpenAssessment?:(target:E1AssessmentTarget & {plotId?:string;criterionIndex?:number})=>void
   onOpenGraph?: (body: Body) => void
   onOpenGuide?: () => void
   onOpenReaderGuide?:()=>void
@@ -61,6 +62,7 @@ export type V2RWorkbenchProps = {
   initialBodyId?: string
   locateRevision?: number
   workspaceId?:string
+  profileInstanceId?:string|null
   coldNote?:string|null
   onCloseColdNote?:()=>void
   onOpenPlot?:(planetId:string,plotId:string)=>void
@@ -246,13 +248,13 @@ function AINoteProvenance({note,association,plots,t}:{note:LocalNote;association
 }
 
 export function V2RWorkbench(props: V2RWorkbenchProps) {
-  return <Workbench key={JSON.stringify([props.workspace.path,props.workspaceId??null])} {...props}/>
+  return <Workbench key={JSON.stringify([props.workspace.path,props.workspaceId??null,props.profileInstanceId??null])} {...props}/>
 }
 
 function Workbench(props: V2RWorkbenchProps) {
   const {workspace, bodies:workspaceBodies, token, onCreate, onEditBody, onOpenUniverse, onExploreDemo,
     onCloseWorkspace, onOpenNotes, onOpenToday, onOpenGraph, onOpenGuide, onOpenManagement,
-    notesRevision,dashboardRevision, initialBodyId, locateRevision, language, headerActions,workspaceId,coldNote,onCloseColdNote,onOpenPlot,onSurfaceChanged,onOpenSuggestions,onOpenRelationInspect,onOpenReclassification,onOpenApproval,onOpenDomain,onOpenAnalysis,onOpenReaderGuide,guideName,onOpenTasks,onPlanetLifecycleApplied} = props
+    notesRevision,dashboardRevision, initialBodyId, locateRevision, language, headerActions,workspaceId,profileInstanceId,coldNote,onCloseColdNote,onOpenPlot,onSurfaceChanged,onOpenSuggestions,onOpenRelationInspect,onOpenReclassification,onOpenApproval,onOpenDomain,onOpenAnalysis,onOpenReaderGuide,guideName,onOpenTasks,onPlanetLifecycleApplied} = props
   const archivedIds=useMemo(()=>archivedBodyIds(workspaceBodies),[workspaceBodies])
   const bodies=useMemo(()=>activeWorkbenchBodies(workspaceBodies,archivedIds),[workspaceBodies,archivedIds])
   const fallback = useText()
@@ -560,6 +562,15 @@ function Workbench(props: V2RWorkbenchProps) {
   const section=destination.section
   const learningOverview=useLearningOverview(workspace.path,workspaceId, destination.growthPlotId || undefined,notesRevision,dashboardRevision)
   const learningSummary=learningOverview.summary
+  const [masteryRefresh,refreshMastery]=useState(0)
+  // Only real active formal planet/galaxy scopes may own an E5 aggregate.
+  const masteryScope=scopeKind==='星系'||scopeKind==='行星'?scope:scopeKind==='卫星'?byId.get(scope?.parent??''):undefined
+  const masteryRevision=JSON.stringify([notesRevision,dashboardRevision,masteryRefresh])
+  const constructionPlot=learningSummary.state==='ready'?navData?.plots.find(p=>p.id===learningSummary.data.target?.plotId):undefined
+  const masteryChanged=()=>{overview.refresh();learningOverview.refresh();onSurfaceChanged?.()}
+  const masteryOverview=workspaceId?<E5MasteryOverview access={{path:workspace.path,token,workspaceId,profileInstanceId}}
+    scopeId={section==='core'?'universe':masteryScope?.id??'universe'} scopeName={section==='core'?undefined:masteryScope?.name} revision={masteryRevision}
+    onOpenVerification={props.onOpenAssessment} onLocate={onOpenPlot} onChanged={masteryChanged}/>:undefined
   const browseKnowledge=()=>navigate({...home,section:'knowledge'})
   const targetConstruction=(plotId:string)=>{setDestination(previous=>({...previous,growthPlotId:plotId}));requestAnimationFrame(()=>{const target=document.querySelector<HTMLElement>('[data-g3-construction]');target?.scrollIntoView?.({block:'nearest'});target?.focus()})}
   const browsing=section==='workbench'||section==='knowledge'
@@ -715,7 +726,7 @@ function Workbench(props: V2RWorkbenchProps) {
                 <span aria-current="location">{query?t('搜索结果'):scope?.name}</span>
               </nav>}
           {section==='knowledge'&&knowledgeIndex}
-          {section==='workbench'&&!query&&<><GrowthEvent workspaceKey={workspace.path+'|'+(workspaceId??'')} navigation={navData}/><RecentLearning summary={learningSummary} onReview={showReview} onPlan={onOpenToday}/></>}
+          {section==='workbench'&&!query&&<><GrowthEvent workspaceKey={JSON.stringify([workspace.path,workspaceId,profileInstanceId])} navigation={navData}/><RecentLearning summary={learningSummary} onReview={showReview} onPlan={onOpenToday}/></>}
           {!query&&<div className={'v2rw-hero '+(section==='knowledge'?'v2rw-hero-knowledge':'g3-home-hero')}>
             <section className="v2rw-map-panel" aria-label={t('二维星图')}>
               <V2RMacroMap key={scope?.id??'core'} bodies={bodies} scopeId={scope?.id} selectedId={scope?.id} language={language}
@@ -725,18 +736,19 @@ function Workbench(props: V2RWorkbenchProps) {
                 <button type="button" className="v2rw-map-explore" onClick={()=>scope?onOpenUniverse(scope.id):onOpenUniverse()}>{t(scope?'查看三维场景':'查看三维宇宙')} <span aria-hidden="true">↗</span></button>
                 <button type="button" className="v2rw-text-button" onClick={onExploreDemo}>{t('体验演示宇宙')}</button>
                 {section==='workbench'&&!firstCreate&&!scope&&<button type="button" className="v2rw-text-button" onClick={()=>onCreate('星系','')}>{t('新建星系')}</button>}
-                <button type="button" className="v2rw-text-button" onClick={()=>{overview.refresh();learningOverview.refresh()}}>{t('刷新概览')}</button>
+                <button type="button" className="v2rw-text-button" onClick={()=>{overview.refresh();learningOverview.refresh();refreshMastery(n=>n+1)}}>{t('刷新概览')}</button>
               </div>
             </section>
             <GrowthSummary navigation={activeNavigation} scopeIds={scope?descendants:undefined} scopeName={scope?.name} t={t}
-              {...growthActions} onCore={mapCore} constructionAction={section==='workbench'?<ConstructionAction summary={learningSummary} onOpenVerification={props.onOpenVerification} onReview={showReview} onRead={growthActions.onRead}/>:undefined}/>
+              {...growthActions} onCore={mapCore} constructionAction={section==='workbench'?<ConstructionAction summary={learningSummary} actualPlot={constructionPlot} onOpenVerification={props.onOpenVerification} onReview={showReview} onRead={growthActions.onRead}/>:undefined}/>
           </div>}
           {!query&&<dl className="v2rw-metrics" aria-label={t('工作区概览')}>
             {metrics.map(({label,value,type}) => <div key={label}>
               <span className={'v2rw-icon v2rw-icon-' + type}><Icon type={type}/></span><dt>{t(label)}</dt><dd>{value}</dd>
             </div>)}
           </dl>}
-          {section==='workbench'&&!query&&<HomeBoards summary={learningSummary} onReview={showReview} onBrowse={browseKnowledge} onTarget={targetConstruction} onRead={growthActions.onRead}/>}
+          {section==='workbench'&&!query&&<HomeBoards summary={learningSummary} onReview={showReview} onBrowse={browseKnowledge} onTarget={targetConstruction} onRead={growthActions.onRead} mastery={masteryOverview}/>}
+          {section==='knowledge'&&!query&&masteryOverview}
         </>}
         {section==='learning'&&<div className="v2rw-learning-view"><TodaySummary planner={overview.planner} review={overview.review} t={t} onReview={showReview} onPlan={onOpenToday}/>
           {onOpenPlot&&<section className="v2rw-card v2rw-learning-path"><div className="v2rw-kicker">LEARNING ROUTES</div><h2>学习路线</h2><p>{navData?navData.routes.filter(route=>route.scheduled).length+' 个已排程路线':t(overview.navigation.state==='unavailable'?'读取失败':'正在读取…')}</p><button type="button" onClick={e=>showNavigation(e.currentTarget)}>导航与路径</button></section>}
@@ -744,7 +756,7 @@ function Workbench(props: V2RWorkbenchProps) {
         {section==='core'&&<div className="v2rw-core-view">
           <V2RMacroMap bodies={bodies} onSelect={selectMapBody} language={language} links={navData?.links} plots={navData?.plots}/>
           <RecentLearning summary={learningSummary} onReview={showReview} onPlan={onOpenToday}/>
-          <GrowthSummary navigation={activeNavigation} t={t} {...growthActions} constructionAction={<ConstructionAction summary={learningSummary} onOpenVerification={props.onOpenVerification} onReview={showReview} onRead={growthActions.onRead}/>}/>
+          <GrowthSummary navigation={activeNavigation} t={t} {...growthActions} constructionAction={<ConstructionAction summary={learningSummary} actualPlot={constructionPlot} onOpenVerification={props.onOpenVerification} onReview={showReview} onRead={growthActions.onRead}/>}/>
           <CoreLedger navigation={activeNavigation} t={t} onHistory={origin=>showPanel({kind:'contributions'},origin)}/>
           <details className="v2rw-card g3-core-settings"><summary>{t('核心管理')}</summary><p>{t('从向导讨论知识，或记录一个待整理的想法。')}</p>
             {onOpenSuggestions&&<div data-core-inspection><h3>{t('巡检建议')}</h3><p>{t('检查待整理内容和关系，建议不会计入成长。')}</p><button type="button" data-testid="v2r-d2-open-core" onClick={()=>onOpenSuggestions({tab:'suggestions'})}>{t('查看建议')}</button></div>}
@@ -757,12 +769,12 @@ function Workbench(props: V2RWorkbenchProps) {
             </Suspense>}
           </details>
           <details className="v2rw-card v2rw-directory v2rw-core-inbox g3-core-settings"><summary>待整理 AI 笔记</summary>{notes?noteList('ai',inboxAI,inboxPage,!!navData):<p>{t(failed?'读取失败':'正在读取…')}</p>}
-          {!navData&&<p className="v2rw-caption">{t('挂载状态待确认')}</p>}</details><HomeBoards summary={learningSummary} onReview={showReview} onBrowse={browseKnowledge} onTarget={targetConstruction} onRead={growthActions.onRead}/></div>}
+          {!navData&&<p className="v2rw-caption">{t('挂载状态待确认')}</p>}</details><HomeBoards summary={learningSummary} onReview={showReview} onBrowse={browseKnowledge} onTarget={targetConstruction} onRead={growthActions.onRead} mastery={masteryOverview}/></div>}
       </div>
 
       {navMounted&&onOpenPlot&&<div hidden={panel?.kind!=='navigation'} onKeyDown={onEscape}>
         <button type="button" onClick={closePanel}>返回知识工作台</button>
-        <NavigationDesk path={workspace.path} token={token} workspaceId={workspaceId} revision={notesRevision}
+        <NavigationDesk path={workspace.path} token={token} workspaceId={workspaceId} profileInstanceId={profileInstanceId} revision={notesRevision} masteryRevision={masteryRevision}
           active={panel?.kind==='navigation'} globalGraphs={props.globalGraphs} onExpandGraph={props.onExpandGraph} onPreviewGlobalImport={props.onPreviewGlobalImport} openGlobalRequest={props.openGlobalRequest} openLearningRequest={props.openLearningRequest} onOpenAssessment={props.onOpenAssessment} notes={(notes??[]).map(n=>({id:n.id,title:n.title,source:n.source}))}
           onRead={(noteId,plotId)=>{navNoteOrigin.current={scroll:window.scrollY,element:document.activeElement instanceof HTMLElement?document.activeElement:null};setNavReturn(true);setReferenceHistory([]);setCold(false);setPanel({kind:'note',id:noteId,plotId})}}
           onLocate={onOpenPlot} onChanged={onSurfaceChanged}/>

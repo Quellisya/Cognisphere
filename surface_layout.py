@@ -386,10 +386,27 @@ def visible_navigation_edges(context,scoped):
                                          for k in ("sourceNoteId","targetNoteId"))]
 
 
+def current_stage_overlay(db,context,home,plots):
+    # E5 independently verified stage projection; view only, never settle or
+    # infer geometry from time/risk. Existing default 0/1 remains when E5 has
+    # no approved rule. Historical maximum stays separate.
+    if home is None or not has(db,"e5_progress_state"):return plots
+    import e5_progress
+    current=e5_progress.stage_projection(db,home,context["sourceRoot"])
+    for plot in plots:
+        record=current.get(plot["knowledgeId"])
+        if record is None:continue
+        plot.update(stage=record["stage"],historicalStage=record["historicalStage"],stageRuleVersion=record["stageRuleVersion"],
+                    stageMissingReason=record["stageMissingReason"],nextStageThreshold=record["nextStageThreshold"],
+                    mastery=record["value"],masteryExact=record["exact"],masteryState=record["state"],currentState=record["currentState"],
+                    practiceCount=record["practiceCount"])
+    return plots
+
 def view(db,context,home=None):
     planet=context["planetId"]
     evidence=independent_tasks(db,context)
     visible=[decorate(e,context,evidence) for e in context["layout"] if e["planetId"]==planet]
+    current_stage_overlay(db,context,home,visible)
     known={e["knowledgeId"] for e in visible}
     mapped=[edge for edge in visible_navigation_edges(context,navigation_relation_scope(context,home)) if known & {edge["node"],edge["target"]}]
     unplaced={}
@@ -412,6 +429,7 @@ def navigation(db,context,home=None):
     planet_ids={b["id"] for b in planets}
     evidence=independent_tasks(db,context)
     plots=[decorate(row,context,evidence) for row in context["layout"] if row["planetId"] in planet_ids]
+    current_stage_overlay(db,context,home,plots)
     plot_by_knowledge={row["knowledgeId"]:row for row in plots}
     owner_by_note={row["noteId"]:row for row in plots}
     all_owners=primary_index(context["layout"],context["aliases"])

@@ -1,0 +1,2061 @@
+{
+  "status": "failed",
+  "indexSHA256": "d0195ae59d78a01ccc6d07bebdee05fcd681e671e77291161e51cb12900c7040",
+  "manifestSHA256": "f14c7fe3136ee37a4c72361e19ad02b70bbc3b679e72fc51ea4497e832abba4b",
+  "retainedSyntheticRoot": "C:\\Users\\JACK\\AppData\\Local\\Temp\\e5-independent-0d56la1w",
+  "scope": "Actual product owned native HTTP model, no user account/fees, no fake DB grades",
+  "actualAcceptedReceipts": [
+    {
+      "knowledgeId": "441a87e3-6f0a-5634-8b2c-b29bf97f2893",
+      "taskId": "e655cd2b-2a9c-4dec-85c5-3bdcaf51b419",
+      "proof": [
+        {
+          "dimension": "理解",
+          "score": 4,
+          "taskId": "e655cd2b-2a9c-4dec-85c5-3bdcaf51b419",
+          "criterionIndex": 0,
+          "receiptId": "f61f3aee-0397-422d-8c55-ea893379a06e",
+          "usage": {
+            "provider": {
+              "mode": "local",
+              "runnerId": "internal-native-evaluation-v1",
+              "model": "E3-owned-synthetic"
+            },
+            "attemptId": "2e3dfb5a-ccd8-43ed-b87b-420e43a4805e",
+            "requestBinding": "9ae12b5617ee07c3ac3ccbd2d4de8ad20f537aefce1d1dc0a2fe7573d302672e",
+            "calls": 1,
+            "inputChars": 3844,
+            "outputTokens": 23,
+            "outputEstimated": false,
+            "elapsedMs": 14,
+            "billing": "free",
+            "feeCents": 0,
+            "receiptId": "f61f3aee-0397-422d-8c55-ea893379a06e"
+          }
+        }
+      ],
+      "criterionWeights": {
+        "理解": 1
+      },
+      "expectedScore": 100,
+      "expectedWeight": 1
+    },
+    {
+      "knowledgeId": "4b4925f7-56a8-5f0f-b79d-d84ff9b53cc2",
+      "taskId": "c27e2191-7522-4339-b235-9f76cddfe25a",
+      "proof": [
+        {
+          "dimension": "理解",
+          "score": 4,
+          "taskId": "c27e2191-7522-4339-b235-9f76cddfe25a",
+          "criterionIndex": 0,
+          "receiptId": "8ce056e6-086d-43db-b6ce-51eaa775e089",
+          "usage": {
+            "provider": {
+              "mode": "local",
+              "runnerId": "internal-native-evaluation-v1",
+              "model": "E3-owned-synthetic"
+            },
+            "attemptId": "9754f7b0-e00d-40e2-91b7-8ac5ca2e10e0",
+            "requestBinding": "e0640925b933a6f0025402f87177ddefa40ed498cd2c4d03cc9c136b1015528b",
+            "calls": 1,
+            "inputChars": 3844,
+            "outputTokens": 23,
+            "outputEstimated": false,
+            "elapsedMs": 0,
+            "billing": "free",
+            "feeCents": 0,
+            "receiptId": "8ce056e6-086d-43db-b6ce-51eaa775e089"
+          }
+        }
+      ],
+      "criterionWeights": {
+        "理解": 1
+      },
+      "expectedScore": 100,
+      "expectedWeight": 1
+    },
+    {
+      "knowledgeId": "462a973e-68be-5cd2-90af-cb43eb90e401",
+      "taskId": "9155935b-6965-46ad-8d7c-cef7427e929c",
+      "proof": [
+        {
+          "dimension": "理解",
+          "score": 4,
+          "taskId": "9155935b-6965-46ad-8d7c-cef7427e929c",
+          "criterionIndex": 0,
+          "receiptId": "5f307263-16d1-483b-8f2d-ab34681d40d8",
+          "usage": {
+            "provider": {
+              "mode": "local",
+              "runnerId": "internal-native-evaluation-v1",
+              "model": "E3-owned-synthetic"
+            },
+            "attemptId": "20789eb2-438b-46c5-a608-14739403a87e",
+            "requestBinding": "7cd4b1ecf6a5d40a844da9ebdbf14aceafaaef555466199a1ce1ddf90be49e47",
+            "calls": 1,
+            "inputChars": 3844,
+            "outputTokens": 23,
+            "outputEstimated": false,
+            "elapsedMs": 0,
+            "billing": "free",
+            "feeCents": 0,
+            "receiptId": "5f307263-16d1-483b-8f2d-ab34681d40d8"
+          }
+        }
+      ],
+      "criterionWeights": {
+        "理解": 1
+      },
+      "expectedScore": 100,
+      "expectedWeight": 1
+    },
+    {
+      "knowledgeId": "37d0b4d2-72cb-52b5-a6fa-561e1a860866",
+      "taskId": "56e0e744-db89-4568-b284-bd56028cce6f",
+      "proof": [
+        {
+          "dimension": "理解",
+          "score": 4,
+          "taskId": "56e0e744-db89-4568-b284-bd56028cce6f",
+          "criterionIndex": 0,
+          "receiptId": "aa5714fb-6680-4c19-9e1b-2cc861d29101",
+          "usage": {
+            "provider": {
+              "mode": "local",
+              "runnerId": "internal-native-evaluation-v1",
+              "model": "E3-owned-synthetic"
+            },
+            "attemptId": "6a76f7d5-3e6a-49a1-98a2-82efb9388286",
+            "requestBinding": "9663c2a70646f4826691252867273038a0354c86911de8dd5261d2130167fe07",
+            "calls": 1,
+            "inputChars": 3844,
+            "outputTokens": 23,
+            "outputEstimated": false,
+            "elapsedMs": 16,
+            "billing": "free",
+            "feeCents": 0,
+            "receiptId": "aa5714fb-6680-4c19-9e1b-2cc861d29101"
+          }
+        }
+      ],
+      "criterionWeights": {
+        "理解": 1
+      },
+      "expectedScore": 100,
+      "expectedWeight": 1
+    },
+    {
+      "knowledgeId": "1bcf04ce-17ec-5603-bbc1-c18c8154c866",
+      "taskId": "7cecf43b-5b2f-4c7d-8bcd-33aa9a8a9c08",
+      "proof": [
+        {
+          "dimension": "理解",
+          "score": 4,
+          "taskId": "7cecf43b-5b2f-4c7d-8bcd-33aa9a8a9c08",
+          "criterionIndex": 0,
+          "receiptId": "5e5dff95-eaed-43ef-a77a-d9d5678215c5",
+          "usage": {
+            "provider": {
+              "mode": "local",
+              "runnerId": "internal-native-evaluation-v1",
+              "model": "E3-owned-synthetic"
+            },
+            "attemptId": "368d038d-737d-46e0-8974-cd057355269d",
+            "requestBinding": "2958da7d15192c7f7864663fce56a61b79e3a5bd1769dddb6477fe159295114f",
+            "calls": 1,
+            "inputChars": 3844,
+            "outputTokens": 23,
+            "outputEstimated": false,
+            "elapsedMs": 30,
+            "billing": "free",
+            "feeCents": 0,
+            "receiptId": "5e5dff95-eaed-43ef-a77a-d9d5678215c5"
+          }
+        }
+      ],
+      "criterionWeights": {
+        "理解": 1
+      },
+      "expectedScore": 100,
+      "expectedWeight": 1
+    },
+    {
+      "knowledgeId": "b6f20718-adad-508e-aa9e-90339364ee30",
+      "taskId": "e2dddfcc-be62-412d-a8a6-8a41c6d21ca2",
+      "proof": [
+        {
+          "dimension": "理解",
+          "score": 3,
+          "taskId": "e2dddfcc-be62-412d-a8a6-8a41c6d21ca2",
+          "criterionIndex": 0,
+          "receiptId": "9f4d8f37-a0bb-4672-b2f9-7efd4c20f3a2",
+          "usage": {
+            "provider": {
+              "mode": "local",
+              "runnerId": "internal-native-evaluation-v1",
+              "model": "E3-owned-synthetic"
+            },
+            "attemptId": "c1627cdb-f003-430a-b4b5-534162f84a3d",
+            "requestBinding": "841e224e7954b1e6272bba55e7abcf205dfebe80691d9b1d2e2a1d0a4601e632",
+            "calls": 1,
+            "inputChars": 3844,
+            "outputTokens": 23,
+            "outputEstimated": false,
+            "elapsedMs": 0,
+            "billing": "free",
+            "feeCents": 0,
+            "receiptId": "9f4d8f37-a0bb-4672-b2f9-7efd4c20f3a2"
+          }
+        },
+        {
+          "dimension": "应用",
+          "score": 4,
+          "taskId": "e2dddfcc-be62-412d-a8a6-8a41c6d21ca2",
+          "criterionIndex": 1,
+          "receiptId": "ae232bb1-2791-4430-934c-6cdb7dcd09bd",
+          "usage": {
+            "provider": {
+              "mode": "local",
+              "runnerId": "internal-native-evaluation-v1",
+              "model": "E3-owned-synthetic"
+            },
+            "attemptId": "182893f5-d1d3-4eaf-9625-250738c13339",
+            "requestBinding": "f1e54d39f4b0aecab6b4380d2c0857f3b5c859b056e596e973ddf7d4ac905d83",
+            "calls": 1,
+            "inputChars": 3844,
+            "outputTokens": 23,
+            "outputEstimated": false,
+            "elapsedMs": 0,
+            "billing": "free",
+            "feeCents": 0,
+            "receiptId": "ae232bb1-2791-4430-934c-6cdb7dcd09bd"
+          }
+        }
+      ],
+      "criterionWeights": {
+        "理解": 3,
+        "应用": 2
+      },
+      "expectedScore": 85,
+      "expectedWeight": 2
+    },
+    {
+      "knowledgeId": "009ca58f-d564-537a-aeab-431d6f2aa772",
+      "taskId": "f4e495ef-03c9-42e1-96e0-abeea6beff0c",
+      "proof": [
+        {
+          "dimension": "理解",
+          "score": 3,
+          "taskId": "f4e495ef-03c9-42e1-96e0-abeea6beff0c",
+          "criterionIndex": 0,
+          "receiptId": "d19f0c94-d438-4451-8846-d2c4db8ac443",
+          "usage": {
+            "provider": {
+              "mode": "local",
+              "runnerId": "internal-native-evaluation-v1",
+              "model": "E3-owned-synthetic"
+            },
+            "attemptId": "8596d1c2-4499-43d9-ac7b-fd097de7dfa2",
+            "requestBinding": "125685ca742ba19ffd795f0a5f71f1fdffcae4bfb0ea793229d0fee1af83e7df",
+            "calls": 1,
+            "inputChars": 3844,
+            "outputTokens": 23,
+            "outputEstimated": false,
+            "elapsedMs": 16,
+            "billing": "free",
+            "feeCents": 0,
+            "receiptId": "d19f0c94-d438-4451-8846-d2c4db8ac443"
+          }
+        },
+        {
+          "dimension": "应用",
+          "score": 4,
+          "taskId": "f4e495ef-03c9-42e1-96e0-abeea6beff0c",
+          "criterionIndex": 1,
+          "receiptId": "9be86f90-3dc8-45c8-97ba-78f086efa8af",
+          "usage": {
+            "provider": {
+              "mode": "local",
+              "runnerId": "internal-native-evaluation-v1",
+              "model": "E3-owned-synthetic"
+            },
+            "attemptId": "e3c9518d-9415-45f8-b77c-a7235cf1f58b",
+            "requestBinding": "44fc10699726e513e35a6eba53035fa1c45563367c2050481d467cb957bea176",
+            "calls": 1,
+            "inputChars": 3844,
+            "outputTokens": 23,
+            "outputEstimated": false,
+            "elapsedMs": 14,
+            "billing": "free",
+            "feeCents": 0,
+            "receiptId": "9be86f90-3dc8-45c8-97ba-78f086efa8af"
+          }
+        }
+      ],
+      "criterionWeights": {
+        "理解": 3,
+        "应用": 2
+      },
+      "expectedScore": 85,
+      "expectedWeight": 2
+    },
+    {
+      "knowledgeId": "97685a00-39a9-5943-ac65-63ba3e8dd098",
+      "taskId": "cd39ee18-2962-455c-ad76-f5691365ff9a",
+      "proof": [
+        {
+          "dimension": "理解",
+          "score": 3,
+          "taskId": "cd39ee18-2962-455c-ad76-f5691365ff9a",
+          "criterionIndex": 0,
+          "receiptId": "6b989e5b-d7b7-4e7a-83e8-87529a7d6219",
+          "usage": {
+            "provider": {
+              "mode": "local",
+              "runnerId": "internal-native-evaluation-v1",
+              "model": "E3-owned-synthetic"
+            },
+            "attemptId": "d8171997-dd61-4def-8961-8550bfe2647b",
+            "requestBinding": "f73d39fad7b0e3423dcd4a60db623a93a5a42d5b24e40889ba98b3ca4f603a21",
+            "calls": 1,
+            "inputChars": 3844,
+            "outputTokens": 23,
+            "outputEstimated": false,
+            "elapsedMs": 16,
+            "billing": "free",
+            "feeCents": 0,
+            "receiptId": "6b989e5b-d7b7-4e7a-83e8-87529a7d6219"
+          }
+        },
+        {
+          "dimension": "应用",
+          "score": 4,
+          "taskId": "cd39ee18-2962-455c-ad76-f5691365ff9a",
+          "criterionIndex": 1,
+          "receiptId": "fb8b7eaa-4fca-4a84-b20c-5d9fc47a58d0",
+          "usage": {
+            "provider": {
+              "mode": "local",
+              "runnerId": "internal-native-evaluation-v1",
+              "model": "E3-owned-synthetic"
+            },
+            "attemptId": "86593c0e-2724-485a-8403-c9bd38edeb96",
+            "requestBinding": "ef1a05a0fde6aa7721c73db65e6f003f8224d227786145374531e12013c6e7aa",
+            "calls": 1,
+            "inputChars": 3844,
+            "outputTokens": 23,
+            "outputEstimated": false,
+            "elapsedMs": 14,
+            "billing": "free",
+            "feeCents": 0,
+            "receiptId": "fb8b7eaa-4fca-4a84-b20c-5d9fc47a58d0"
+          }
+        }
+      ],
+      "criterionWeights": {
+        "理解": 3,
+        "应用": 2
+      },
+      "expectedScore": 85,
+      "expectedWeight": 2
+    },
+    {
+      "knowledgeId": "b838d215-8568-5213-bfcc-4c467243128c",
+      "taskId": "e8985749-9332-424e-9faa-872766bcc7a1",
+      "proof": [
+        {
+          "dimension": "理解",
+          "score": 3,
+          "taskId": "e8985749-9332-424e-9faa-872766bcc7a1",
+          "criterionIndex": 0,
+          "receiptId": "6f9bf483-c29a-49bf-ad79-04fcf1ba2f7b",
+          "usage": {
+            "provider": {
+              "mode": "local",
+              "runnerId": "internal-native-evaluation-v1",
+              "model": "E3-owned-synthetic"
+            },
+            "attemptId": "63e905e9-57ed-432b-865e-47962acdb28f",
+            "requestBinding": "918744f512d31d60cc1c9aa1f4a0cde38e851a605453a99cd17e2d42699d7a97",
+            "calls": 1,
+            "inputChars": 3844,
+            "outputTokens": 23,
+            "outputEstimated": false,
+            "elapsedMs": 15,
+            "billing": "free",
+            "feeCents": 0,
+            "receiptId": "6f9bf483-c29a-49bf-ad79-04fcf1ba2f7b"
+          }
+        },
+        {
+          "dimension": "应用",
+          "score": 4,
+          "taskId": "e8985749-9332-424e-9faa-872766bcc7a1",
+          "criterionIndex": 1,
+          "receiptId": "50547b00-e911-4d23-9b16-dc06e4e4e675",
+          "usage": {
+            "provider": {
+              "mode": "local",
+              "runnerId": "internal-native-evaluation-v1",
+              "model": "E3-owned-synthetic"
+            },
+            "attemptId": "479a1fcd-e86b-4547-8f29-c4e3b492d05a",
+            "requestBinding": "7c72dea67fec48fd2bad0ed209e429ab2c5086fcc7c5f30c39159f199f873ee3",
+            "calls": 1,
+            "inputChars": 3844,
+            "outputTokens": 23,
+            "outputEstimated": false,
+            "elapsedMs": 16,
+            "billing": "free",
+            "feeCents": 0,
+            "receiptId": "50547b00-e911-4d23-9b16-dc06e4e4e675"
+          }
+        }
+      ],
+      "criterionWeights": {
+        "理解": 3,
+        "应用": 2
+      },
+      "expectedScore": 85,
+      "expectedWeight": 2
+    },
+    {
+      "knowledgeId": "cc8dd62d-9184-5b62-9369-3b08a02fc200",
+      "taskId": "0fda3d56-b11a-4bc7-9042-c753cd337329",
+      "proof": [
+        {
+          "dimension": "理解",
+          "score": 3,
+          "taskId": "0fda3d56-b11a-4bc7-9042-c753cd337329",
+          "criterionIndex": 0,
+          "receiptId": "9d0cac7b-44bf-4173-983f-53bb6c0894fb",
+          "usage": {
+            "provider": {
+              "mode": "local",
+              "runnerId": "internal-native-evaluation-v1",
+              "model": "E3-owned-synthetic"
+            },
+            "attemptId": "ba96194c-3326-4109-9c5b-538a6bfbaae8",
+            "requestBinding": "279b347724b4a7e12297d1aff138b6cda4e14e44e8ad63aa06fb7bb16c6c4bf1",
+            "calls": 1,
+            "inputChars": 3844,
+            "outputTokens": 23,
+            "outputEstimated": false,
+            "elapsedMs": 14,
+            "billing": "free",
+            "feeCents": 0,
+            "receiptId": "9d0cac7b-44bf-4173-983f-53bb6c0894fb"
+          }
+        },
+        {
+          "dimension": "应用",
+          "score": 4,
+          "taskId": "0fda3d56-b11a-4bc7-9042-c753cd337329",
+          "criterionIndex": 1,
+          "receiptId": "9642f30e-7645-420e-96ab-91a96e0ae724",
+          "usage": {
+            "provider": {
+              "mode": "local",
+              "runnerId": "internal-native-evaluation-v1",
+              "model": "E3-owned-synthetic"
+            },
+            "attemptId": "c6509596-2780-4cb0-b785-aa41dcb89de3",
+            "requestBinding": "16bb5661ca051c1527e9ba0bbb21e9be004838471416c258aec76dbc149c3cf0",
+            "calls": 1,
+            "inputChars": 3844,
+            "outputTokens": 23,
+            "outputEstimated": false,
+            "elapsedMs": 0,
+            "billing": "free",
+            "feeCents": 0,
+            "receiptId": "9642f30e-7645-420e-96ab-91a96e0ae724"
+          }
+        }
+      ],
+      "criterionWeights": {
+        "理解": 3,
+        "应用": 2
+      },
+      "expectedScore": 85,
+      "expectedWeight": 2
+    }
+  ],
+  "weighted10": {
+    "workspaceId": "5e572973-b60c-45a5-a812-d106bcffa78c",
+    "profileInstanceId": null,
+    "scopeId": "4909d033-514c-5fc6-8de9-bef03bfc9bd6",
+    "ruleRevision": 1,
+    "ruleVersion": "rule:1",
+    "weightVersion": "weights:1",
+    "ruleHistory": [
+      {
+        "after": {
+          "coverage": {
+            "exact": {
+              "denominator": 3,
+              "numerator": 250
+            },
+            "measured": 10,
+            "pending": 2,
+            "percent": 83.33333333333333,
+            "total": 12,
+            "verified": 10
+          },
+          "mastery": {
+            "exact": {
+              "denominator": 1,
+              "numerator": 90
+            },
+            "missingRuleIds": [],
+            "missingWeightIds": [],
+            "ordinary": 92.5,
+            "ordinaryExact": {
+              "denominator": 2,
+              "numerator": 185
+            },
+            "reason": "current-formal-score",
+            "status": "verified",
+            "value": 90,
+            "weightDigest": "2d5a16dd0dcba6c3b017e752b7d2326a1f5842440468c71207d27b0e6c6df31f",
+            "weightSum": {
+              "denominator": 1,
+              "numerator": 15
+            },
+            "weightVersion": "weights:1",
+            "weightedNumerator": {
+              "denominator": 1,
+              "numerator": 1350
+            }
+          }
+        },
+        "at": "2026-12-26T12:12:12.459636+00:00",
+        "before": {
+          "coverage": {
+            "exact": {
+              "denominator": 1,
+              "numerator": 0
+            },
+            "measured": 10,
+            "pending": 12,
+            "percent": 0,
+            "total": 12,
+            "verified": 0
+          },
+          "mastery": {
+            "exact": null,
+            "missingRuleIds": [
+              "441a87e3-6f0a-5634-8b2c-b29bf97f2893",
+              "4b4925f7-56a8-5f0f-b79d-d84ff9b53cc2",
+              "462a973e-68be-5cd2-90af-cb43eb90e401",
+              "37d0b4d2-72cb-52b5-a6fa-561e1a860866",
+              "1bcf04ce-17ec-5603-bbc1-c18c8154c866",
+              "b6f20718-adad-508e-aa9e-90339364ee30",
+              "009ca58f-d564-537a-aeab-431d6f2aa772",
+              "97685a00-39a9-5943-ac65-63ba3e8dd098",
+              "b838d215-8568-5213-bfcc-4c467243128c",
+              "cc8dd62d-9184-5b62-9369-3b08a02fc200"
+            ],
+            "missingWeightIds": [],
+            "ordinary": null,
+            "ordinaryExact": null,
+            "reason": "unconfirmed-knowledge-rules",
+            "status": "pending",
+            "value": null,
+            "weightDigest": null,
+            "weightSum": null,
+            "weightVersion": null,
+            "weightedNumerator": null
+          }
+        },
+        "knowledgeRules": [
+          {
+            "availableCriteria": [
+              {
+                "criterionId": "772faa88-3270-5ea5-b809-86ec7df426ab",
+                "criterionIndex": 0,
+                "dimension": "理解",
+                "standard": "Independent synthetic 理解 assessment of E5 weighted knowledge 001",
+                "taskId": "e655cd2b-2a9c-4dec-85c5-3bdcaf51b419"
+              }
+            ],
+            "criteria": [
+              {
+                "criterionId": "772faa88-3270-5ea5-b809-86ec7df426ab",
+                "reason": "Explicit synthetic rubric relative importance approved for test",
+                "weight": 1
+              }
+            ],
+            "knowledgeId": "441a87e3-6f0a-5634-8b2c-b29bf97f2893"
+          },
+          {
+            "availableCriteria": [
+              {
+                "criterionId": "f68128bc-9125-5cfc-a260-82696f6bd1fc",
+                "criterionIndex": 0,
+                "dimension": "理解",
+                "standard": "Independent synthetic 理解 assessment of E5 weighted knowledge 002",
+                "taskId": "c27e2191-7522-4339-b235-9f76cddfe25a"
+              }
+            ],
+            "criteria": [
+              {
+                "criterionId": "f68128bc-9125-5cfc-a260-82696f6bd1fc",
+                "reason": "Explicit synthetic rubric relative importance approved for test",
+                "weight": 1
+              }
+            ],
+            "knowledgeId": "4b4925f7-56a8-5f0f-b79d-d84ff9b53cc2"
+          },
+          {
+            "availableCriteria": [
+              {
+                "criterionId": "2eb9fc36-796e-5476-a1ae-446cc8aaf698",
+                "criterionIndex": 0,
+                "dimension": "理解",
+                "standard": "Independent synthetic 理解 assessment of E5 weighted knowledge 003",
+                "taskId": "9155935b-6965-46ad-8d7c-cef7427e929c"
+              }
+            ],
+            "criteria": [
+              {
+                "criterionId": "2eb9fc36-796e-5476-a1ae-446cc8aaf698",
+                "reason": "Explicit synthetic rubric relative importance approved for test",
+                "weight": 1
+              }
+            ],
+            "knowledgeId": "462a973e-68be-5cd2-90af-cb43eb90e401"
+          },
+          {
+            "availableCriteria": [
+              {
+                "criterionId": "5f2674c6-b6ec-55b9-ba62-d6627d4fe625",
+                "criterionIndex": 0,
+                "dimension": "理解",
+                "standard": "Independent synthetic 理解 assessment of E5 weighted knowledge 004",
+                "taskId": "56e0e744-db89-4568-b284-bd56028cce6f"
+              }
+            ],
+            "criteria": [
+              {
+                "criterionId": "5f2674c6-b6ec-55b9-ba62-d6627d4fe625",
+                "reason": "Explicit synthetic rubric relative importance approved for test",
+                "weight": 1
+              }
+            ],
+            "knowledgeId": "37d0b4d2-72cb-52b5-a6fa-561e1a860866"
+          },
+          {
+            "availableCriteria": [
+              {
+                "criterionId": "79d2fc10-8560-5966-9224-fb29c956da0e",
+                "criterionIndex": 0,
+                "dimension": "理解",
+                "standard": "Independent synthetic 理解 assessment of E5 weighted knowledge 005",
+                "taskId": "7cecf43b-5b2f-4c7d-8bcd-33aa9a8a9c08"
+              }
+            ],
+            "criteria": [
+              {
+                "criterionId": "79d2fc10-8560-5966-9224-fb29c956da0e",
+                "reason": "Explicit synthetic rubric relative importance approved for test",
+                "weight": 1
+              }
+            ],
+            "knowledgeId": "1bcf04ce-17ec-5603-bbc1-c18c8154c866"
+          },
+          {
+            "availableCriteria": [
+              {
+                "criterionId": "6ac4d59d-254a-56e4-8dc0-ff9999d54742",
+                "criterionIndex": 0,
+                "dimension": "理解",
+                "standard": "Independent synthetic 理解 assessment of E5 weighted knowledge 006",
+                "taskId": "e2dddfcc-be62-412d-a8a6-8a41c6d21ca2"
+              },
+              {
+                "criterionId": "4f158310-1152-5285-81cd-ae36f30db7b1",
+                "criterionIndex": 1,
+                "dimension": "应用",
+                "standard": "Independent synthetic 应用 assessment of E5 weighted knowledge 006",
+                "taskId": "e2dddfcc-be62-412d-a8a6-8a41c6d21ca2"
+              }
+            ],
+            "criteria": [
+              {
+                "criterionId": "4f158310-1152-5285-81cd-ae36f30db7b1",
+                "reason": "Explicit synthetic rubric relative importance approved for test",
+                "weight": 2
+              },
+              {
+                "criterionId": "6ac4d59d-254a-56e4-8dc0-ff9999d54742",
+                "reason": "Explicit synthetic rubric relative importance approved for test",
+                "weight": 3
+              }
+            ],
+            "knowledgeId": "b6f20718-adad-508e-aa9e-90339364ee30"
+          },
+          {
+            "availableCriteria": [
+              {
+                "criterionId": "6518a9fe-5466-56a3-ac8e-202787539214",
+                "criterionIndex": 0,
+                "dimension": "理解",
+                "standard": "Independent synthetic 理解 assessment of E5 weighted knowledge 007",
+                "taskId": "f4e495ef-03c9-42e1-96e0-abeea6beff0c"
+              },
+              {
+                "criterionId": "c55073f7-ee35-5384-aa97-869df6c0e3b9",
+                "criterionIndex": 1,
+                "dimension": "应用",
+                "standard": "Independent synthetic 应用 assessment of E5 weighted knowledge 007",
+                "taskId": "f4e495ef-03c9-42e1-96e0-abeea6beff0c"
+              }
+            ],
+            "criteria": [
+              {
+                "criterionId": "6518a9fe-5466-56a3-ac8e-202787539214",
+                "reason": "Explicit synthetic rubric relative importance approved for test",
+                "weight": 3
+              },
+              {
+                "criterionId": "c55073f7-ee35-5384-aa97-869df6c0e3b9",
+                "reason": "Explicit synthetic rubric relative importance approved for test",
+                "weight": 2
+              }
+            ],
+            "knowledgeId": "009ca58f-d564-537a-aeab-431d6f2aa772"
+          },
+          {
+            "availableCriteria": [
+              {
+                "criterionId": "10eb7b91-10e2-556a-93c8-9c5cef1ce178",
+                "criterionIndex": 0,
+                "dimension": "理解",
+                "standard": "Independent synthetic 理解 assessment of E5 weighted knowledge 008",
+                "taskId": "cd39ee18-2962-455c-ad76-f5691365ff9a"
+              },
+              {
+                "criterionId": "0190f573-20e3-5b2e-a13a-9805b6b5351a",
+                "criterionIndex": 1,
+                "dimension": "应用",
+                "standard": "Independent synthetic 应用 assessment of E5 weighted knowledge 008",
+                "taskId": "cd39ee18-2962-455c-ad76-f5691365ff9a"
+              }
+            ],
+            "criteria": [
+              {
+                "criterionId": "0190f573-20e3-5b2e-a13a-9805b6b5351a",
+                "reason": "Explicit synthetic rubric relative importance approved for test",
+                "weight": 2
+              },
+              {
+                "criterionId": "10eb7b91-10e2-556a-93c8-9c5cef1ce178",
+                "reason": "Explicit synthetic rubric relative importance approved for test",
+                "weight": 3
+              }
+            ],
+            "knowledgeId": "97685a00-39a9-5943-ac65-63ba3e8dd098"
+          },
+          {
+            "availableCriteria": [
+              {
+                "criterionId": "018ade3b-9176-5f94-bef6-8db2d443c419",
+                "criterionIndex": 0,
+                "dimension": "理解",
+                "standard": "Independent synthetic 理解 assessment of E5 weighted knowledge 009",
+                "taskId": "e8985749-9332-424e-9faa-872766bcc7a1"
+              },
+              {
+                "criterionId": "846086b9-aee3-5971-8476-26bf3023e193",
+                "criterionIndex": 1,
+                "dimension": "应用",
+                "standard": "Independent synthetic 应用 assessment of E5 weighted knowledge 009",
+                "taskId": "e8985749-9332-424e-9faa-872766bcc7a1"
+              }
+            ],
+            "criteria": [
+              {
+                "criterionId": "018ade3b-9176-5f94-bef6-8db2d443c419",
+                "reason": "Explicit synthetic rubric relative importance approved for test",
+                "weight": 3
+              },
+              {
+                "criterionId": "846086b9-aee3-5971-8476-26bf3023e193",
+                "reason": "Explicit synthetic rubric relative importance approved for test",
+                "weight": 2
+              }
+            ],
+            "knowledgeId": "b838d215-8568-5213-bfcc-4c467243128c"
+          },
+          {
+            "availableCriteria": [
+              {
+                "criterionId": "52f8e0bc-6b92-513e-bffa-0b351d674b23",
+                "criterionIndex": 0,
+                "dimension": "理解",
+                "standard": "Independent synthetic 理解 assessment of E5 weighted knowledge 010",
+                "taskId": "0fda3d56-b11a-4bc7-9042-c753cd337329"
+              },
+              {
+                "criterionId": "8991824e-ba76-575f-a575-78d22edb7c15",
+                "criterionIndex": 1,
+                "dimension": "应用",
+                "standard": "Independent synthetic 应用 assessment of E5 weighted knowledge 010",
+                "taskId": "0fda3d56-b11a-4bc7-9042-c753cd337329"
+              }
+            ],
+            "criteria": [
+              {
+                "criterionId": "52f8e0bc-6b92-513e-bffa-0b351d674b23",
+                "reason": "Explicit synthetic rubric relative importance approved for test",
+                "weight": 3
+              },
+              {
+                "criterionId": "8991824e-ba76-575f-a575-78d22edb7c15",
+                "reason": "Explicit synthetic rubric relative importance approved for test",
+                "weight": 2
+              }
+            ],
+            "knowledgeId": "cc8dd62d-9184-5b62-9369-3b08a02fc200"
+          }
+        ],
+        "memberWeights": [
+          {
+            "knowledgeId": "441a87e3-6f0a-5634-8b2c-b29bf97f2893",
+            "reason": "Explicit synthetic aggregate importance approved for test",
+            "weight": 1
+          },
+          {
+            "knowledgeId": "4b4925f7-56a8-5f0f-b79d-d84ff9b53cc2",
+            "reason": "Explicit synthetic aggregate importance approved for test",
+            "weight": 1
+          },
+          {
+            "knowledgeId": "462a973e-68be-5cd2-90af-cb43eb90e401",
+            "reason": "Explicit synthetic aggregate importance approved for test",
+            "weight": 1
+          },
+          {
+            "knowledgeId": "37d0b4d2-72cb-52b5-a6fa-561e1a860866",
+            "reason": "Explicit synthetic aggregate importance approved for test",
+            "weight": 1
+          },
+          {
+            "knowledgeId": "1bcf04ce-17ec-5603-bbc1-c18c8154c866",
+            "reason": "Explicit synthetic aggregate importance approved for test",
+            "weight": 1
+          },
+          {
+            "knowledgeId": "b6f20718-adad-508e-aa9e-90339364ee30",
+            "reason": "Explicit synthetic aggregate importance approved for test",
+            "weight": 2
+          },
+          {
+            "knowledgeId": "009ca58f-d564-537a-aeab-431d6f2aa772",
+            "reason": "Explicit synthetic aggregate importance approved for test",
+            "weight": 2
+          },
+          {
+            "knowledgeId": "97685a00-39a9-5943-ac65-63ba3e8dd098",
+            "reason": "Explicit synthetic aggregate importance approved for test",
+            "weight": 2
+          },
+          {
+            "knowledgeId": "b838d215-8568-5213-bfcc-4c467243128c",
+            "reason": "Explicit synthetic aggregate importance approved for test",
+            "weight": 2
+          },
+          {
+            "knowledgeId": "cc8dd62d-9184-5b62-9369-3b08a02fc200",
+            "reason": "Explicit synthetic aggregate importance approved for test",
+            "weight": 2
+          }
+        ],
+        "revision": 1,
+        "ruleVersion": "rule:1",
+        "stageChanges": [],
+        "stageRule": null,
+        "weightVersion": "weights:1"
+      }
+    ],
+    "stageRule": null,
+    "stageEvents": [],
+    "defaultDimensionWeights": {
+      "识别": 5,
+      "回忆": 15,
+      "理解": 30,
+      "关联": 15,
+      "应用": 25,
+      "迁移": 10
+    },
+    "defaultWeightVersion": "legacy-algorithms-rules-3.2-proposal",
+    "exploration": {
+      "revision": 0,
+      "currentStageId": null,
+      "stages": [],
+      "current": null
+    },
+    "candidateOptions": [],
+    "planetOptions": [
+      {
+        "planetId": "8d484142-dc96-5623-a09f-97a1ee717c70",
+        "title": "E5 scoring domain 行星"
+      },
+      {
+        "planetId": "c8521b4f-b287-50d8-ad66-e1bf92af8348",
+        "title": "E5 second scored planet"
+      }
+    ],
+    "mastery": {
+      "status": "verified",
+      "value": 90,
+      "exact": {
+        "numerator": 90,
+        "denominator": 1
+      },
+      "ordinary": 92.5,
+      "ordinaryExact": {
+        "numerator": 185,
+        "denominator": 2
+      },
+      "weightVersion": "weights:1",
+      "weightDigest": "2d5a16dd0dcba6c3b017e752b7d2326a1f5842440468c71207d27b0e6c6df31f",
+      "weightedNumerator": {
+        "numerator": 1350,
+        "denominator": 1
+      },
+      "weightSum": {
+        "numerator": 15,
+        "denominator": 1
+      },
+      "missingWeightIds": [],
+      "reason": "current-formal-score",
+      "missingRuleIds": []
+    },
+    "coverage": {
+      "verified": 10,
+      "pending": 0,
+      "total": 10,
+      "percent": 100,
+      "exact": {
+        "numerator": 100,
+        "denominator": 1
+      },
+      "measured": 10
+    },
+    "knowledgeRows": [
+      {
+        "knowledgeId": "441a87e3-6f0a-5634-8b2c-b29bf97f2893",
+        "plotId": "plot:441a87e3-6f0a-5634-8b2c-b29bf97f2893",
+        "noteId": "c58d9b18-5baa-4936-985d-39ecf2825306",
+        "title": "E5 weighted knowledge 001",
+        "planetId": "8d484142-dc96-5623-a09f-97a1ee717c70",
+        "planetIds": [
+          "8d484142-dc96-5623-a09f-97a1ee717c70"
+        ],
+        "sourceMissing": false,
+        "historicalUnlocked": true,
+        "ruleVersion": "rule:1",
+        "ruleDigest": "a3528df48c0847e195ea1d4c3df32c724bfb957e42226a8b44899fd74e06133f",
+        "state": "verified",
+        "value": 100,
+        "exact": {
+          "numerator": 100,
+          "denominator": 1
+        },
+        "criteria": [
+          {
+            "criterionId": "772faa88-3270-5ea5-b809-86ec7df426ab",
+            "dimension": "理解",
+            "standard": "Independent synthetic 理解 assessment of E5 weighted knowledge 001",
+            "taskId": "e655cd2b-2a9c-4dec-85c5-3bdcaf51b419",
+            "criterionIndex": 0,
+            "weight": 1,
+            "reason": "Explicit synthetic rubric relative importance approved for test",
+            "score": 4,
+            "receiptId": "f61f3aee-0397-422d-8c55-ea893379a06e",
+            "state": "verified",
+            "passed": true,
+            "history": [],
+            "legacyHistory": [],
+            "evidenceFingerprint": "81699d780c3b9ce5166973e5c44ceef45f2e724436608ea31199999f4a0ffee6",
+            "weightExact": {
+              "numerator": 1,
+              "denominator": 1
+            },
+            "maxScore": 4,
+            "stateReason": "current-assessment"
+          }
+        ],
+        "availableCriteria": [
+          {
+            "criterionId": "772faa88-3270-5ea5-b809-86ec7df426ab",
+            "dimension": "理解",
+            "standard": "Independent synthetic 理解 assessment of E5 weighted knowledge 001",
+            "taskId": "e655cd2b-2a9c-4dec-85c5-3bdcaf51b419",
+            "criterionIndex": 0,
+            "weight": 30,
+            "reason": "旧算法维度权重建议，尚未批准",
+            "score": 4,
+            "receiptId": "f61f3aee-0397-422d-8c55-ea893379a06e",
+            "state": "verified",
+            "passed": true,
+            "history": [],
+            "legacyHistory": [],
+            "evidenceFingerprint": "81699d780c3b9ce5166973e5c44ceef45f2e724436608ea31199999f4a0ffee6"
+          }
+        ],
+        "evidenceReceiptIds": [
+          "f61f3aee-0397-422d-8c55-ea893379a06e"
+        ],
+        "missingCriterionIds": [],
+        "reason": "current-formal-score",
+        "weight": 1,
+        "weightReason": "Explicit synthetic aggregate importance approved for test",
+        "stage": 1,
+        "currentState": "unlocked",
+        "historicalStage": 1,
+        "stageRuleVersion": null,
+        "stageMissingReason": "stage-rule-unconfirmed",
+        "nextStageThreshold": null,
+        "historicalScore": null,
+        "historicalExact": null,
+        "practiceCount": 0,
+        "localPractices": [],
+        "review": {
+          "knownUnits": 1,
+          "due": 0,
+          "overdue": 0,
+          "nextDueAt": "2026-12-27T12:12:05.776815+00:00"
+        },
+        "risk": "current"
+      },
+      {
+        "knowledgeId": "4b4925f7-56a8-5f0f-b79d-d84ff9b53cc2",
+        "plotId": "plot:4b4925f7-56a8-5f0f-b79d-d84ff9b53cc2",
+        "noteId": "0b032be6-4fd6-4eeb-a5d0-e831c3dd990b",
+        "title": "E5 weighted knowledge 002",
+        "planetId": "8d484142-dc96-5623-a09f-97a1ee717c70",
+        "planetIds": [
+          "8d484142-dc96-5623-a09f-97a1ee717c70"
+        ],
+        "sourceMissing": false,
+        "historicalUnlocked": true,
+        "ruleVersion": "rule:1",
+        "ruleDigest": "ff46c0f28df5783d51e84a096af82414a3cf341da59c683820c3b533edd1f44c",
+        "state": "verified",
+        "value": 100,
+        "exact": {
+          "numerator": 100,
+          "denominator": 1
+        },
+        "criteria": [
+          {
+            "criterionId": "f68128bc-9125-5cfc-a260-82696f6bd1fc",
+            "dimension": "理解",
+            "standard": "Independent synthetic 理解 assessment of E5 weighted knowledge 002",
+            "taskId": "c27e2191-7522-4339-b235-9f76cddfe25a",
+            "criterionIndex": 0,
+            "weight": 1,
+            "reason": "Explicit synthetic rubric relative importance approved for test",
+            "score": 4,
+            "receiptId": "8ce056e6-086d-43db-b6ce-51eaa775e089",
+            "state": "verified",
+            "passed": true,
+            "history": [],
+            "legacyHistory": [],
+            "evidenceFingerprint": "cf64c7724d53847fb1e08b853cad7b94e9077740cc7c7506dd283c00751d0de9",
+            "weightExact": {
+              "numerator": 1,
+              "denominator": 1
+            },
+            "maxScore": 4,
+            "stateReason": "current-assessment"
+          }
+        ],
+        "availableCriteria": [
+          {
+            "criterionId": "f68128bc-9125-5cfc-a260-82696f6bd1fc",
+            "dimension": "理解",
+            "standard": "Independent synthetic 理解 assessment of E5 weighted knowledge 002",
+            "taskId": "c27e2191-7522-4339-b235-9f76cddfe25a",
+            "criterionIndex": 0,
+            "weight": 30,
+            "reason": "旧算法维度权重建议，尚未批准",
+            "score": 4,
+            "receiptId": "8ce056e6-086d-43db-b6ce-51eaa775e089",
+            "state": "verified",
+            "passed": true,
+            "history": [],
+            "legacyHistory": [],
+            "evidenceFingerprint": "cf64c7724d53847fb1e08b853cad7b94e9077740cc7c7506dd283c00751d0de9"
+          }
+        ],
+        "evidenceReceiptIds": [
+          "8ce056e6-086d-43db-b6ce-51eaa775e089"
+        ],
+        "missingCriterionIds": [],
+        "reason": "current-formal-score",
+        "weight": 1,
+        "weightReason": "Explicit synthetic aggregate importance approved for test",
+        "stage": 1,
+        "currentState": "unlocked",
+        "historicalStage": 1,
+        "stageRuleVersion": null,
+        "stageMissingReason": "stage-rule-unconfirmed",
+        "nextStageThreshold": null,
+        "historicalScore": null,
+        "historicalExact": null,
+        "practiceCount": 0,
+        "localPractices": [],
+        "review": {
+          "knownUnits": 1,
+          "due": 0,
+          "overdue": 0,
+          "nextDueAt": "2026-12-27T12:12:06.097866+00:00"
+        },
+        "risk": "current"
+      },
+      {
+        "knowledgeId": "462a973e-68be-5cd2-90af-cb43eb90e401",
+        "plotId": "plot:462a973e-68be-5cd2-90af-cb43eb90e401",
+        "noteId": "96c458d1-8de4-474b-8785-73073867b7b3",
+        "title": "E5 weighted knowledge 003",
+        "planetId": "8d484142-dc96-5623-a09f-97a1ee717c70",
+        "planetIds": [
+          "8d484142-dc96-5623-a09f-97a1ee717c70"
+        ],
+        "sourceMissing": false,
+        "historicalUnlocked": true,
+        "ruleVersion": "rule:1",
+        "ruleDigest": "39a74eda8eee2521870b08d0cf97b44d8d899c5cf6c7ed018a8f0acedc7ac563",
+        "state": "verified",
+        "value": 100,
+        "exact": {
+          "numerator": 100,
+          "denominator": 1
+        },
+        "criteria": [
+          {
+            "criterionId": "2eb9fc36-796e-5476-a1ae-446cc8aaf698",
+            "dimension": "理解",
+            "standard": "Independent synthetic 理解 assessment of E5 weighted knowledge 003",
+            "taskId": "9155935b-6965-46ad-8d7c-cef7427e929c",
+            "criterionIndex": 0,
+            "weight": 1,
+            "reason": "Explicit synthetic rubric relative importance approved for test",
+            "score": 4,
+            "receiptId": "5f307263-16d1-483b-8f2d-ab34681d40d8",
+            "state": "verified",
+            "passed": true,
+            "history": [],
+            "legacyHistory": [],
+            "evidenceFingerprint": "8f8c056c8e6cc84f3746181aad1e6d82e4a80d4803e81d958b5a591e8892728b",
+            "weightExact": {
+              "numerator": 1,
+              "denominator": 1
+            },
+            "maxScore": 4,
+            "stateReason": "current-assessment"
+          }
+        ],
+        "availableCriteria": [
+          {
+            "criterionId": "2eb9fc36-796e-5476-a1ae-446cc8aaf698",
+            "dimension": "理解",
+            "standard": "Independent synthetic 理解 assessment of E5 weighted knowledge 003",
+            "taskId": "9155935b-6965-46ad-8d7c-cef7427e929c",
+            "criterionIndex": 0,
+            "weight": 30,
+            "reason": "旧算法维度权重建议，尚未批准",
+            "score": 4,
+            "receiptId": "5f307263-16d1-483b-8f2d-ab34681d40d8",
+            "state": "verified",
+            "passed": true,
+            "history": [],
+            "legacyHistory": [],
+            "evidenceFingerprint": "8f8c056c8e6cc84f3746181aad1e6d82e4a80d4803e81d958b5a591e8892728b"
+          }
+        ],
+        "evidenceReceiptIds": [
+          "5f307263-16d1-483b-8f2d-ab34681d40d8"
+        ],
+        "missingCriterionIds": [],
+        "reason": "current-formal-score",
+        "weight": 1,
+        "weightReason": "Explicit synthetic aggregate importance approved for test",
+        "stage": 1,
+        "currentState": "unlocked",
+        "historicalStage": 1,
+        "stageRuleVersion": null,
+        "stageMissingReason": "stage-rule-unconfirmed",
+        "nextStageThreshold": null,
+        "historicalScore": null,
+        "historicalExact": null,
+        "practiceCount": 0,
+        "localPractices": [],
+        "review": {
+          "knownUnits": 1,
+          "due": 0,
+          "overdue": 0,
+          "nextDueAt": "2026-12-27T12:12:06.863411+00:00"
+        },
+        "risk": "current"
+      },
+      {
+        "knowledgeId": "37d0b4d2-72cb-52b5-a6fa-561e1a860866",
+        "plotId": "plot:37d0b4d2-72cb-52b5-a6fa-561e1a860866",
+        "noteId": "fc1a303b-f58b-4bae-bf58-60ef433ff64e",
+        "title": "E5 weighted knowledge 004",
+        "planetId": "8d484142-dc96-5623-a09f-97a1ee717c70",
+        "planetIds": [
+          "8d484142-dc96-5623-a09f-97a1ee717c70"
+        ],
+        "sourceMissing": false,
+        "historicalUnlocked": true,
+        "ruleVersion": "rule:1",
+        "ruleDigest": "4adf6c17c2e61cb23cea0b41d9a35c7448906a16f83b1bdab4872b9486738c28",
+        "state": "verified",
+        "value": 100,
+        "exact": {
+          "numerator": 100,
+          "denominator": 1
+        },
+        "criteria": [
+          {
+            "criterionId": "5f2674c6-b6ec-55b9-ba62-d6627d4fe625",
+            "dimension": "理解",
+            "standard": "Independent synthetic 理解 assessment of E5 weighted knowledge 004",
+            "taskId": "56e0e744-db89-4568-b284-bd56028cce6f",
+            "criterionIndex": 0,
+            "weight": 1,
+            "reason": "Explicit synthetic rubric relative importance approved for test",
+            "score": 4,
+            "receiptId": "aa5714fb-6680-4c19-9e1b-2cc861d29101",
+            "state": "verified",
+            "passed": true,
+            "history": [],
+            "legacyHistory": [],
+            "evidenceFingerprint": "7528b4aa8c3554fea9b976c8dcc8b03999c87f5bbe9a9829ef057835a62e1cff",
+            "weightExact": {
+              "numerator": 1,
+              "denominator": 1
+            },
+            "maxScore": 4,
+            "stateReason": "current-assessment"
+          }
+        ],
+        "availableCriteria": [
+          {
+            "criterionId": "5f2674c6-b6ec-55b9-ba62-d6627d4fe625",
+            "dimension": "理解",
+            "standard": "Independent synthetic 理解 assessment of E5 weighted knowledge 004",
+            "taskId": "56e0e744-db89-4568-b284-bd56028cce6f",
+            "criterionIndex": 0,
+            "weight": 30,
+            "reason": "旧算法维度权重建议，尚未批准",
+            "score": 4,
+            "receiptId": "aa5714fb-6680-4c19-9e1b-2cc861d29101",
+            "state": "verified",
+            "passed": true,
+            "history": [],
+            "legacyHistory": [],
+            "evidenceFingerprint": "7528b4aa8c3554fea9b976c8dcc8b03999c87f5bbe9a9829ef057835a62e1cff"
+          }
+        ],
+        "evidenceReceiptIds": [
+          "aa5714fb-6680-4c19-9e1b-2cc861d29101"
+        ],
+        "missingCriterionIds": [],
+        "reason": "current-formal-score",
+        "weight": 1,
+        "weightReason": "Explicit synthetic aggregate importance approved for test",
+        "stage": 1,
+        "currentState": "unlocked",
+        "historicalStage": 1,
+        "stageRuleVersion": null,
+        "stageMissingReason": "stage-rule-unconfirmed",
+        "nextStageThreshold": null,
+        "historicalScore": null,
+        "historicalExact": null,
+        "practiceCount": 0,
+        "localPractices": [],
+        "review": {
+          "knownUnits": 1,
+          "due": 0,
+          "overdue": 0,
+          "nextDueAt": "2026-12-27T12:12:07.257637+00:00"
+        },
+        "risk": "current"
+      },
+      {
+        "knowledgeId": "1bcf04ce-17ec-5603-bbc1-c18c8154c866",
+        "plotId": "plot:1bcf04ce-17ec-5603-bbc1-c18c8154c866",
+        "noteId": "0624a71e-fa28-4959-9c6b-40331bbb222d",
+        "title": "E5 weighted knowledge 005",
+        "planetId": "8d484142-dc96-5623-a09f-97a1ee717c70",
+        "planetIds": [
+          "8d484142-dc96-5623-a09f-97a1ee717c70"
+        ],
+        "sourceMissing": false,
+        "historicalUnlocked": true,
+        "ruleVersion": "rule:1",
+        "ruleDigest": "c62ec9b975ee9289bf306b83c6aee397d4c3f2cd52000af4a90eefe8e9556906",
+        "state": "verified",
+        "value": 100,
+        "exact": {
+          "numerator": 100,
+          "denominator": 1
+        },
+        "criteria": [
+          {
+            "criterionId": "79d2fc10-8560-5966-9224-fb29c956da0e",
+            "dimension": "理解",
+            "standard": "Independent synthetic 理解 assessment of E5 weighted knowledge 005",
+            "taskId": "7cecf43b-5b2f-4c7d-8bcd-33aa9a8a9c08",
+            "criterionIndex": 0,
+            "weight": 1,
+            "reason": "Explicit synthetic rubric relative importance approved for test",
+            "score": 4,
+            "receiptId": "5e5dff95-eaed-43ef-a77a-d9d5678215c5",
+            "state": "verified",
+            "passed": true,
+            "history": [],
+            "legacyHistory": [],
+            "evidenceFingerprint": "57c6029c35778252b6be4be3ac5f95fd1a9d5fad8e27b8c9f4fdd2b19678c2c6",
+            "weightExact": {
+              "numerator": 1,
+              "denominator": 1
+            },
+            "maxScore": 4,
+            "stateReason": "current-assessment"
+          }
+        ],
+        "availableCriteria": [
+          {
+            "criterionId": "79d2fc10-8560-5966-9224-fb29c956da0e",
+            "dimension": "理解",
+            "standard": "Independent synthetic 理解 assessment of E5 weighted knowledge 005",
+            "taskId": "7cecf43b-5b2f-4c7d-8bcd-33aa9a8a9c08",
+            "criterionIndex": 0,
+            "weight": 30,
+            "reason": "旧算法维度权重建议，尚未批准",
+            "score": 4,
+            "receiptId": "5e5dff95-eaed-43ef-a77a-d9d5678215c5",
+            "state": "verified",
+            "passed": true,
+            "history": [],
+            "legacyHistory": [],
+            "evidenceFingerprint": "57c6029c35778252b6be4be3ac5f95fd1a9d5fad8e27b8c9f4fdd2b19678c2c6"
+          }
+        ],
+        "evidenceReceiptIds": [
+          "5e5dff95-eaed-43ef-a77a-d9d5678215c5"
+        ],
+        "missingCriterionIds": [],
+        "reason": "current-formal-score",
+        "weight": 1,
+        "weightReason": "Explicit synthetic aggregate importance approved for test",
+        "stage": 1,
+        "currentState": "unlocked",
+        "historicalStage": 1,
+        "stageRuleVersion": null,
+        "stageMissingReason": "stage-rule-unconfirmed",
+        "nextStageThreshold": null,
+        "historicalScore": null,
+        "historicalExact": null,
+        "practiceCount": 0,
+        "localPractices": [],
+        "review": {
+          "knownUnits": 1,
+          "due": 0,
+          "overdue": 0,
+          "nextDueAt": "2026-12-27T12:12:07.697101+00:00"
+        },
+        "risk": "current"
+      },
+      {
+        "knowledgeId": "b6f20718-adad-508e-aa9e-90339364ee30",
+        "plotId": "plot:b6f20718-adad-508e-aa9e-90339364ee30",
+        "noteId": "05efc645-4d1c-44d8-b496-803f0e11fca3",
+        "title": "E5 weighted knowledge 006",
+        "planetId": "c8521b4f-b287-50d8-ad66-e1bf92af8348",
+        "planetIds": [
+          "c8521b4f-b287-50d8-ad66-e1bf92af8348"
+        ],
+        "sourceMissing": false,
+        "historicalUnlocked": true,
+        "ruleVersion": "rule:1",
+        "ruleDigest": "ba2571fa35a239c78702d6510cd6329706dba0763e86f99745ce92274b5687c9",
+        "state": "verified",
+        "value": 85,
+        "exact": {
+          "numerator": 85,
+          "denominator": 1
+        },
+        "criteria": [
+          {
+            "criterionId": "4f158310-1152-5285-81cd-ae36f30db7b1",
+            "dimension": "应用",
+            "standard": "Independent synthetic 应用 assessment of E5 weighted knowledge 006",
+            "taskId": "e2dddfcc-be62-412d-a8a6-8a41c6d21ca2",
+            "criterionIndex": 1,
+            "weight": 2,
+            "reason": "Explicit synthetic rubric relative importance approved for test",
+            "score": 4,
+            "receiptId": "ae232bb1-2791-4430-934c-6cdb7dcd09bd",
+            "state": "verified",
+            "passed": true,
+            "history": [],
+            "legacyHistory": [],
+            "evidenceFingerprint": "6e2e28e1472d9447790f0fb41d04de194acc0e95363935b3e03924783b59322f",
+            "weightExact": {
+              "numerator": 2,
+              "denominator": 1
+            },
+            "maxScore": 4,
+            "stateReason": "current-assessment"
+          },
+          {
+            "criterionId": "6ac4d59d-254a-56e4-8dc0-ff9999d54742",
+            "dimension": "理解",
+            "standard": "Independent synthetic 理解 assessment of E5 weighted knowledge 006",
+            "taskId": "e2dddfcc-be62-412d-a8a6-8a41c6d21ca2",
+            "criterionIndex": 0,
+            "weight": 3,
+            "reason": "Explicit synthetic rubric relative importance approved for test",
+            "score": 3,
+            "receiptId": "9f4d8f37-a0bb-4672-b2f9-7efd4c20f3a2",
+            "state": "verified",
+            "passed": true,
+            "history": [],
+            "legacyHistory": [],
+            "evidenceFingerprint": "7085497c771d0c334db6cff08e83489a88199f0c222e9ec0e6adf4c5dd050b97",
+            "weightExact": {
+              "numerator": 3,
+              "denominator": 1
+            },
+            "maxScore": 4,
+            "stateReason": "current-assessment"
+          }
+        ],
+        "availableCriteria": [
+          {
+            "criterionId": "4f158310-1152-5285-81cd-ae36f30db7b1",
+            "dimension": "应用",
+            "standard": "Independent synthetic 应用 assessment of E5 weighted knowledge 006",
+            "taskId": "e2dddfcc-be62-412d-a8a6-8a41c6d21ca2",
+            "criterionIndex": 1,
+            "weight": 25,
+            "reason": "旧算法维度权重建议，尚未批准",
+            "score": 4,
+            "receiptId": "ae232bb1-2791-4430-934c-6cdb7dcd09bd",
+            "state": "verified",
+            "passed": true,
+            "history": [],
+            "legacyHistory": [],
+            "evidenceFingerprint": "6e2e28e1472d9447790f0fb41d04de194acc0e95363935b3e03924783b59322f"
+          },
+          {
+            "criterionId": "6ac4d59d-254a-56e4-8dc0-ff9999d54742",
+            "dimension": "理解",
+            "standard": "Independent synthetic 理解 assessment of E5 weighted knowledge 006",
+            "taskId": "e2dddfcc-be62-412d-a8a6-8a41c6d21ca2",
+            "criterionIndex": 0,
+            "weight": 30,
+            "reason": "旧算法维度权重建议，尚未批准",
+            "score": 3,
+            "receiptId": "9f4d8f37-a0bb-4672-b2f9-7efd4c20f3a2",
+            "state": "verified",
+            "passed": true,
+            "history": [],
+            "legacyHistory": [],
+            "evidenceFingerprint": "7085497c771d0c334db6cff08e83489a88199f0c222e9ec0e6adf4c5dd050b97"
+          }
+        ],
+        "evidenceReceiptIds": [
+          "9f4d8f37-a0bb-4672-b2f9-7efd4c20f3a2",
+          "ae232bb1-2791-4430-934c-6cdb7dcd09bd"
+        ],
+        "missingCriterionIds": [],
+        "reason": "current-formal-score",
+        "weight": 2,
+        "weightReason": "Explicit synthetic aggregate importance approved for test",
+        "stage": 1,
+        "currentState": "unlocked",
+        "historicalStage": 1,
+        "stageRuleVersion": null,
+        "stageMissingReason": "stage-rule-unconfirmed",
+        "nextStageThreshold": null,
+        "historicalScore": null,
+        "historicalExact": null,
+        "practiceCount": 1,
+        "localPractices": [
+          {
+            "criterionId": "4f158310-1152-5285-81cd-ae36f30db7b1",
+            "taskId": "e2dddfcc-be62-412d-a8a6-8a41c6d21ca2",
+            "criterionIndex": 1,
+            "receiptId": "ae232bb1-2791-4430-934c-6cdb7dcd09bd",
+            "planetId": "c8521b4f-b287-50d8-ad66-e1bf92af8348",
+            "projectId": null,
+            "projectItemId": null,
+            "score": 4
+          }
+        ],
+        "review": {
+          "knownUnits": 2,
+          "due": 0,
+          "overdue": 0,
+          "nextDueAt": "2026-12-27T12:12:08.117864+00:00"
+        },
+        "risk": "current"
+      },
+      {
+        "knowledgeId": "009ca58f-d564-537a-aeab-431d6f2aa772",
+        "plotId": "plot:009ca58f-d564-537a-aeab-431d6f2aa772",
+        "noteId": "de9d5d22-9618-4acc-a4e4-7b8581b9680b",
+        "title": "E5 weighted knowledge 007",
+        "planetId": "c8521b4f-b287-50d8-ad66-e1bf92af8348",
+        "planetIds": [
+          "c8521b4f-b287-50d8-ad66-e1bf92af8348"
+        ],
+        "sourceMissing": false,
+        "historicalUnlocked": true,
+        "ruleVersion": "rule:1",
+        "ruleDigest": "a3df378156270db7d3d55ec688d635af435dd1358049ff8d344ea6ce6011286c",
+        "state": "verified",
+        "value": 85,
+        "exact": {
+          "numerator": 85,
+          "denominator": 1
+        },
+        "criteria": [
+          {
+            "criterionId": "6518a9fe-5466-56a3-ac8e-202787539214",
+            "dimension": "理解",
+            "standard": "Independent synthetic 理解 assessment of E5 weighted knowledge 007",
+            "taskId": "f4e495ef-03c9-42e1-96e0-abeea6beff0c",
+            "criterionIndex": 0,
+            "weight": 3,
+            "reason": "Explicit synthetic rubric relative importance approved for test",
+            "score": 3,
+            "receiptId": "d19f0c94-d438-4451-8846-d2c4db8ac443",
+            "state": "verified",
+            "passed": true,
+            "history": [],
+            "legacyHistory": [],
+            "evidenceFingerprint": "f8048ae65138226e90fdb754ca0fd88e2a6c58bd6adc9d1cbc656960f2b3640c",
+            "weightExact": {
+              "numerator": 3,
+              "denominator": 1
+            },
+            "maxScore": 4,
+            "stateReason": "current-assessment"
+          },
+          {
+            "criterionId": "c55073f7-ee35-5384-aa97-869df6c0e3b9",
+            "dimension": "应用",
+            "standard": "Independent synthetic 应用 assessment of E5 weighted knowledge 007",
+            "taskId": "f4e495ef-03c9-42e1-96e0-abeea6beff0c",
+            "criterionIndex": 1,
+            "weight": 2,
+            "reason": "Explicit synthetic rubric relative importance approved for test",
+            "score": 4,
+            "receiptId": "9be86f90-3dc8-45c8-97ba-78f086efa8af",
+            "state": "verified",
+            "passed": true,
+            "history": [],
+            "legacyHistory": [],
+            "evidenceFingerprint": "a8614bfe54933f0912537c822c26c7c6f36f0007b757b80b1950e7c6732e0c2a",
+            "weightExact": {
+              "numerator": 2,
+              "denominator": 1
+            },
+            "maxScore": 4,
+            "stateReason": "current-assessment"
+          }
+        ],
+        "availableCriteria": [
+          {
+            "criterionId": "6518a9fe-5466-56a3-ac8e-202787539214",
+            "dimension": "理解",
+            "standard": "Independent synthetic 理解 assessment of E5 weighted knowledge 007",
+            "taskId": "f4e495ef-03c9-42e1-96e0-abeea6beff0c",
+            "criterionIndex": 0,
+            "weight": 30,
+            "reason": "旧算法维度权重建议，尚未批准",
+            "score": 3,
+            "receiptId": "d19f0c94-d438-4451-8846-d2c4db8ac443",
+            "state": "verified",
+            "passed": true,
+            "history": [],
+            "legacyHistory": [],
+            "evidenceFingerprint": "f8048ae65138226e90fdb754ca0fd88e2a6c58bd6adc9d1cbc656960f2b3640c"
+          },
+          {
+            "criterionId": "c55073f7-ee35-5384-aa97-869df6c0e3b9",
+            "dimension": "应用",
+            "standard": "Independent synthetic 应用 assessment of E5 weighted knowledge 007",
+            "taskId": "f4e495ef-03c9-42e1-96e0-abeea6beff0c",
+            "criterionIndex": 1,
+            "weight": 25,
+            "reason": "旧算法维度权重建议，尚未批准",
+            "score": 4,
+            "receiptId": "9be86f90-3dc8-45c8-97ba-78f086efa8af",
+            "state": "verified",
+            "passed": true,
+            "history": [],
+            "legacyHistory": [],
+            "evidenceFingerprint": "a8614bfe54933f0912537c822c26c7c6f36f0007b757b80b1950e7c6732e0c2a"
+          }
+        ],
+        "evidenceReceiptIds": [
+          "9be86f90-3dc8-45c8-97ba-78f086efa8af",
+          "d19f0c94-d438-4451-8846-d2c4db8ac443"
+        ],
+        "missingCriterionIds": [],
+        "reason": "current-formal-score",
+        "weight": 2,
+        "weightReason": "Explicit synthetic aggregate importance approved for test",
+        "stage": 1,
+        "currentState": "unlocked",
+        "historicalStage": 1,
+        "stageRuleVersion": null,
+        "stageMissingReason": "stage-rule-unconfirmed",
+        "nextStageThreshold": null,
+        "historicalScore": null,
+        "historicalExact": null,
+        "practiceCount": 1,
+        "localPractices": [
+          {
+            "criterionId": "c55073f7-ee35-5384-aa97-869df6c0e3b9",
+            "taskId": "f4e495ef-03c9-42e1-96e0-abeea6beff0c",
+            "criterionIndex": 1,
+            "receiptId": "9be86f90-3dc8-45c8-97ba-78f086efa8af",
+            "planetId": "c8521b4f-b287-50d8-ad66-e1bf92af8348",
+            "projectId": null,
+            "projectItemId": null,
+            "score": 4
+          }
+        ],
+        "review": {
+          "knownUnits": 2,
+          "due": 0,
+          "overdue": 0,
+          "nextDueAt": "2026-12-27T12:12:08.888670+00:00"
+        },
+        "risk": "current"
+      },
+      {
+        "knowledgeId": "97685a00-39a9-5943-ac65-63ba3e8dd098",
+        "plotId": "plot:97685a00-39a9-5943-ac65-63ba3e8dd098",
+        "noteId": "d2bdf1fa-26fe-4962-b476-d0a0e3f9a47f",
+        "title": "E5 weighted knowledge 008",
+        "planetId": "c8521b4f-b287-50d8-ad66-e1bf92af8348",
+        "planetIds": [
+          "c8521b4f-b287-50d8-ad66-e1bf92af8348"
+        ],
+        "sourceMissing": false,
+        "historicalUnlocked": true,
+        "ruleVersion": "rule:1",
+        "ruleDigest": "c1aecbd55e636e04c099c4221a5e272bca4c2b79e84076b8e4655e5ee088d718",
+        "state": "verified",
+        "value": 85,
+        "exact": {
+          "numerator": 85,
+          "denominator": 1
+        },
+        "criteria": [
+          {
+            "criterionId": "0190f573-20e3-5b2e-a13a-9805b6b5351a",
+            "dimension": "应用",
+            "standard": "Independent synthetic 应用 assessment of E5 weighted knowledge 008",
+            "taskId": "cd39ee18-2962-455c-ad76-f5691365ff9a",
+            "criterionIndex": 1,
+            "weight": 2,
+            "reason": "Explicit synthetic rubric relative importance approved for test",
+            "score": 4,
+            "receiptId": "fb8b7eaa-4fca-4a84-b20c-5d9fc47a58d0",
+            "state": "verified",
+            "passed": true,
+            "history": [],
+            "legacyHistory": [],
+            "evidenceFingerprint": "d55d8039c0a2f467970619a736ca24c4b228e107f3cb7f3577644eb44605a23d",
+            "weightExact": {
+              "numerator": 2,
+              "denominator": 1
+            },
+            "maxScore": 4,
+            "stateReason": "current-assessment"
+          },
+          {
+            "criterionId": "10eb7b91-10e2-556a-93c8-9c5cef1ce178",
+            "dimension": "理解",
+            "standard": "Independent synthetic 理解 assessment of E5 weighted knowledge 008",
+            "taskId": "cd39ee18-2962-455c-ad76-f5691365ff9a",
+            "criterionIndex": 0,
+            "weight": 3,
+            "reason": "Explicit synthetic rubric relative importance approved for test",
+            "score": 3,
+            "receiptId": "6b989e5b-d7b7-4e7a-83e8-87529a7d6219",
+            "state": "verified",
+            "passed": true,
+            "history": [],
+            "legacyHistory": [],
+            "evidenceFingerprint": "231f81b16e56cb6be811b2eca67c1bbe9aadaa60bb8c824ca36a315e5922bd51",
+            "weightExact": {
+              "numerator": 3,
+              "denominator": 1
+            },
+            "maxScore": 4,
+            "stateReason": "current-assessment"
+          }
+        ],
+        "availableCriteria": [
+          {
+            "criterionId": "0190f573-20e3-5b2e-a13a-9805b6b5351a",
+            "dimension": "应用",
+            "standard": "Independent synthetic 应用 assessment of E5 weighted knowledge 008",
+            "taskId": "cd39ee18-2962-455c-ad76-f5691365ff9a",
+            "criterionIndex": 1,
+            "weight": 25,
+            "reason": "旧算法维度权重建议，尚未批准",
+            "score": 4,
+            "receiptId": "fb8b7eaa-4fca-4a84-b20c-5d9fc47a58d0",
+            "state": "verified",
+            "passed": true,
+            "history": [],
+            "legacyHistory": [],
+            "evidenceFingerprint": "d55d8039c0a2f467970619a736ca24c4b228e107f3cb7f3577644eb44605a23d"
+          },
+          {
+            "criterionId": "10eb7b91-10e2-556a-93c8-9c5cef1ce178",
+            "dimension": "理解",
+            "standard": "Independent synthetic 理解 assessment of E5 weighted knowledge 008",
+            "taskId": "cd39ee18-2962-455c-ad76-f5691365ff9a",
+            "criterionIndex": 0,
+            "weight": 30,
+            "reason": "旧算法维度权重建议，尚未批准",
+            "score": 3,
+            "receiptId": "6b989e5b-d7b7-4e7a-83e8-87529a7d6219",
+            "state": "verified",
+            "passed": true,
+            "history": [],
+            "legacyHistory": [],
+            "evidenceFingerprint": "231f81b16e56cb6be811b2eca67c1bbe9aadaa60bb8c824ca36a315e5922bd51"
+          }
+        ],
+        "evidenceReceiptIds": [
+          "6b989e5b-d7b7-4e7a-83e8-87529a7d6219",
+          "fb8b7eaa-4fca-4a84-b20c-5d9fc47a58d0"
+        ],
+        "missingCriterionIds": [],
+        "reason": "current-formal-score",
+        "weight": 2,
+        "weightReason": "Explicit synthetic aggregate importance approved for test",
+        "stage": 1,
+        "currentState": "unlocked",
+        "historicalStage": 1,
+        "stageRuleVersion": null,
+        "stageMissingReason": "stage-rule-unconfirmed",
+        "nextStageThreshold": null,
+        "historicalScore": null,
+        "historicalExact": null,
+        "practiceCount": 1,
+        "localPractices": [
+          {
+            "criterionId": "0190f573-20e3-5b2e-a13a-9805b6b5351a",
+            "taskId": "cd39ee18-2962-455c-ad76-f5691365ff9a",
+            "criterionIndex": 1,
+            "receiptId": "fb8b7eaa-4fca-4a84-b20c-5d9fc47a58d0",
+            "planetId": "c8521b4f-b287-50d8-ad66-e1bf92af8348",
+            "projectId": null,
+            "projectItemId": null,
+            "score": 4
+          }
+        ],
+        "review": {
+          "knownUnits": 2,
+          "due": 0,
+          "overdue": 0,
+          "nextDueAt": "2026-12-27T12:12:09.761267+00:00"
+        },
+        "risk": "current"
+      },
+      {
+        "knowledgeId": "b838d215-8568-5213-bfcc-4c467243128c",
+        "plotId": "plot:b838d215-8568-5213-bfcc-4c467243128c",
+        "noteId": "e4322ac3-a818-4cca-8c3c-a7e7fb983257",
+        "title": "E5 weighted knowledge 009",
+        "planetId": "c8521b4f-b287-50d8-ad66-e1bf92af8348",
+        "planetIds": [
+          "c8521b4f-b287-50d8-ad66-e1bf92af8348"
+        ],
+        "sourceMissing": false,
+        "historicalUnlocked": true,
+        "ruleVersion": "rule:1",
+        "ruleDigest": "1637fb6b28c44e6383988a560376b873870ec5a3458355d6cfb189ceffe724a3",
+        "state": "verified",
+        "value": 85,
+        "exact": {
+          "numerator": 85,
+          "denominator": 1
+        },
+        "criteria": [
+          {
+            "criterionId": "018ade3b-9176-5f94-bef6-8db2d443c419",
+            "dimension": "理解",
+            "standard": "Independent synthetic 理解 assessment of E5 weighted knowledge 009",
+            "taskId": "e8985749-9332-424e-9faa-872766bcc7a1",
+            "criterionIndex": 0,
+            "weight": 3,
+            "reason": "Explicit synthetic rubric relative importance approved for test",
+            "score": 3,
+            "receiptId": "6f9bf483-c29a-49bf-ad79-04fcf1ba2f7b",
+            "state": "verified",
+            "passed": true,
+            "history": [],
+            "legacyHistory": [],
+            "evidenceFingerprint": "cee11aa77656bd25320fb3a6fd37508df65bc2efb9d0e2204efebb51af5cdbe7",
+            "weightExact": {
+              "numerator": 3,
+              "denominator": 1
+            },
+            "maxScore": 4,
+            "stateReason": "current-assessment"
+          },
+          {
+            "criterionId": "846086b9-aee3-5971-8476-26bf3023e193",
+            "dimension": "应用",
+            "standard": "Independent synthetic 应用 assessment of E5 weighted knowledge 009",
+            "taskId": "e8985749-9332-424e-9faa-872766bcc7a1",
+            "criterionIndex": 1,
+            "weight": 2,
+            "reason": "Explicit synthetic rubric relative importance approved for test",
+            "score": 4,
+            "receiptId": "50547b00-e911-4d23-9b16-dc06e4e4e675",
+            "state": "verified",
+            "passed": true,
+            "history": [],
+            "legacyHistory": [],
+            "evidenceFingerprint": "abbdf1eca7445f36710e4811ec20467e0d75c8ac0d7eb80e5e38615600265e6b",
+            "weightExact": {
+              "numerator": 2,
+              "denominator": 1
+            },
+            "maxScore": 4,
+            "stateReason": "current-assessment"
+          }
+        ],
+        "availableCriteria": [
+          {
+            "criterionId": "018ade3b-9176-5f94-bef6-8db2d443c419",
+            "dimension": "理解",
+            "standard": "Independent synthetic 理解 assessment of E5 weighted knowledge 009",
+            "taskId": "e8985749-9332-424e-9faa-872766bcc7a1",
+            "criterionIndex": 0,
+            "weight": 30,
+            "reason": "旧算法维度权重建议，尚未批准",
+            "score": 3,
+            "receiptId": "6f9bf483-c29a-49bf-ad79-04fcf1ba2f7b",
+            "state": "verified",
+            "passed": true,
+            "history": [],
+            "legacyHistory": [],
+            "evidenceFingerprint": "cee11aa77656bd25320fb3a6fd37508df65bc2efb9d0e2204efebb51af5cdbe7"
+          },
+          {
+            "criterionId": "846086b9-aee3-5971-8476-26bf3023e193",
+            "dimension": "应用",
+            "standard": "Independent synthetic 应用 assessment of E5 weighted knowledge 009",
+            "taskId": "e8985749-9332-424e-9faa-872766bcc7a1",
+            "criterionIndex": 1,
+            "weight": 25,
+            "reason": "旧算法维度权重建议，尚未批准",
+            "score": 4,
+            "receiptId": "50547b00-e911-4d23-9b16-dc06e4e4e675",
+            "state": "verified",
+            "passed": true,
+            "history": [],
+            "legacyHistory": [],
+            "evidenceFingerprint": "abbdf1eca7445f36710e4811ec20467e0d75c8ac0d7eb80e5e38615600265e6b"
+          }
+        ],
+        "evidenceReceiptIds": [
+          "50547b00-e911-4d23-9b16-dc06e4e4e675",
+          "6f9bf483-c29a-49bf-ad79-04fcf1ba2f7b"
+        ],
+        "missingCriterionIds": [],
+        "reason": "current-formal-score",
+        "weight": 2,
+        "weightReason": "Explicit synthetic aggregate importance approved for test",
+        "stage": 1,
+        "currentState": "unlocked",
+        "historicalStage": 1,
+        "stageRuleVersion": null,
+        "stageMissingReason": "stage-rule-unconfirmed",
+        "nextStageThreshold": null,
+        "historicalScore": null,
+        "historicalExact": null,
+        "practiceCount": 1,
+        "localPractices": [
+          {
+            "criterionId": "846086b9-aee3-5971-8476-26bf3023e193",
+            "taskId": "e8985749-9332-424e-9faa-872766bcc7a1",
+            "criterionIndex": 1,
+            "receiptId": "50547b00-e911-4d23-9b16-dc06e4e4e675",
+            "planetId": "c8521b4f-b287-50d8-ad66-e1bf92af8348",
+            "projectId": null,
+            "projectItemId": null,
+            "score": 4
+          }
+        ],
+        "review": {
+          "knownUnits": 2,
+          "due": 0,
+          "overdue": 0,
+          "nextDueAt": "2026-12-27T12:12:10.499527+00:00"
+        },
+        "risk": "current"
+      },
+      {
+        "knowledgeId": "cc8dd62d-9184-5b62-9369-3b08a02fc200",
+        "plotId": "plot:cc8dd62d-9184-5b62-9369-3b08a02fc200",
+        "noteId": "aa202109-c1c7-40ea-b987-b209633e1781",
+        "title": "E5 weighted knowledge 010",
+        "planetId": "c8521b4f-b287-50d8-ad66-e1bf92af8348",
+        "planetIds": [
+          "c8521b4f-b287-50d8-ad66-e1bf92af8348"
+        ],
+        "sourceMissing": false,
+        "historicalUnlocked": true,
+        "ruleVersion": "rule:1",
+        "ruleDigest": "dfb81179de84ae51c7c2ebecad0b5eed1db85cc7b38cf66122dc7f46bd496098",
+        "state": "verified",
+        "value": 85,
+        "exact": {
+          "numerator": 85,
+          "denominator": 1
+        },
+        "criteria": [
+          {
+            "criterionId": "52f8e0bc-6b92-513e-bffa-0b351d674b23",
+            "dimension": "理解",
+            "standard": "Independent synthetic 理解 assessment of E5 weighted knowledge 010",
+            "taskId": "0fda3d56-b11a-4bc7-9042-c753cd337329",
+            "criterionIndex": 0,
+            "weight": 3,
+            "reason": "Explicit synthetic rubric relative importance approved for test",
+            "score": 3,
+            "receiptId": "9d0cac7b-44bf-4173-983f-53bb6c0894fb",
+            "state": "verified",
+            "passed": true,
+            "history": [],
+            "legacyHistory": [],
+            "evidenceFingerprint": "9c1c3b8e1a68f2acf7419747899eb0b342b37b65299f5a0cc74b86dc5ddaa463",
+            "weightExact": {
+              "numerator": 3,
+              "denominator": 1
+            },
+            "maxScore": 4,
+            "stateReason": "current-assessment"
+          },
+          {
+            "criterionId": "8991824e-ba76-575f-a575-78d22edb7c15",
+            "dimension": "应用",
+            "standard": "Independent synthetic 应用 assessment of E5 weighted knowledge 010",
+            "taskId": "0fda3d56-b11a-4bc7-9042-c753cd337329",
+            "criterionIndex": 1,
+            "weight": 2,
+            "reason": "Explicit synthetic rubric relative importance approved for test",
+            "score": 4,
+            "receiptId": "9642f30e-7645-420e-96ab-91a96e0ae724",
+            "state": "verified",
+            "passed": true,
+            "history": [],
+            "legacyHistory": [],
+            "evidenceFingerprint": "76e37ce7c6cd08258f671eb6b8c3e2691a84c0d338687d18479abd576b765732",
+            "weightExact": {
+              "numerator": 2,
+              "denominator": 1
+            },
+            "maxScore": 4,
+            "stateReason": "current-assessment"
+          }
+        ],
+        "availableCriteria": [
+          {
+            "criterionId": "52f8e0bc-6b92-513e-bffa-0b351d674b23",
+            "dimension": "理解",
+            "standard": "Independent synthetic 理解 assessment of E5 weighted knowledge 010",
+            "taskId": "0fda3d56-b11a-4bc7-9042-c753cd337329",
+            "criterionIndex": 0,
+            "weight": 30,
+            "reason": "旧算法维度权重建议，尚未批准",
+            "score": 3,
+            "receiptId": "9d0cac7b-44bf-4173-983f-53bb6c0894fb",
+            "state": "verified",
+            "passed": true,
+            "history": [],
+            "legacyHistory": [],
+            "evidenceFingerprint": "9c1c3b8e1a68f2acf7419747899eb0b342b37b65299f5a0cc74b86dc5ddaa463"
+          },
+          {
+            "criterionId": "8991824e-ba76-575f-a575-78d22edb7c15",
+            "dimension": "应用",
+            "standard": "Independent synthetic 应用 assessment of E5 weighted knowledge 010",
+            "taskId": "0fda3d56-b11a-4bc7-9042-c753cd337329",
+            "criterionIndex": 1,
+            "weight": 25,
+            "reason": "旧算法维度权重建议，尚未批准",
+            "score": 4,
+            "receiptId": "9642f30e-7645-420e-96ab-91a96e0ae724",
+            "state": "verified",
+            "passed": true,
+            "history": [],
+            "legacyHistory": [],
+            "evidenceFingerprint": "76e37ce7c6cd08258f671eb6b8c3e2691a84c0d338687d18479abd576b765732"
+          }
+        ],
+        "evidenceReceiptIds": [
+          "9642f30e-7645-420e-96ab-91a96e0ae724",
+          "9d0cac7b-44bf-4173-983f-53bb6c0894fb"
+        ],
+        "missingCriterionIds": [],
+        "reason": "current-formal-score",
+        "weight": 2,
+        "weightReason": "Explicit synthetic aggregate importance approved for test",
+        "stage": 1,
+        "currentState": "unlocked",
+        "historicalStage": 1,
+        "stageRuleVersion": null,
+        "stageMissingReason": "stage-rule-unconfirmed",
+        "nextStageThreshold": null,
+        "historicalScore": null,
+        "historicalExact": null,
+        "practiceCount": 1,
+        "localPractices": [
+          {
+            "criterionId": "8991824e-ba76-575f-a575-78d22edb7c15",
+            "taskId": "0fda3d56-b11a-4bc7-9042-c753cd337329",
+            "criterionIndex": 1,
+            "receiptId": "9642f30e-7645-420e-96ab-91a96e0ae724",
+            "planetId": "c8521b4f-b287-50d8-ad66-e1bf92af8348",
+            "projectId": null,
+            "projectItemId": null,
+            "score": 4
+          }
+        ],
+        "review": {
+          "knownUnits": 2,
+          "due": 0,
+          "overdue": 0,
+          "nextDueAt": "2026-12-27T12:12:11.271702+00:00"
+        },
+        "risk": "current"
+      }
+    ]
+  },
+  "failure": "NameError(\"name 'Expected' is not defined\")"
+}

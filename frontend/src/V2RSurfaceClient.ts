@@ -5,7 +5,7 @@ export type PlotRecipe={
 export type KnowledgePlot={
   id:string;knowledgeId:string;noteId:string;sourceNoteId:string;noteIds:string[];
   planetId:string;regionId:string;cityId:string;districtId:string;x:number;z:number;
-  name:string;scale?:number;status:'pending'|'unlocked';stage:0|1;recipe:PlotRecipe;sourceMissing:boolean;evidenceTaskIds?:string[]
+  name:string;scale?:number;status:'pending'|'unlocked';stage:0|1|2|3|4;stageRuleVersion?:string|null;historicalStage?:0|1|2|3|4|null;mastery?:number|null;stageMissingReason?:string;nextStageThreshold?:{stage:2|3|4;minimumMastery:number|string;reason:string}|null;recipe:PlotRecipe;sourceMissing:boolean;evidenceTaskIds?:string[]
 }
 export type SurfaceLink={id:string;node:string;target:string;kind:string}
 export type SurfaceView={
