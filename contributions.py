@@ -60,7 +60,7 @@ def mastery(db, uid, task, history, at, objection=""):
     if not original and len(scores) != len(task["criteria"]):
         return
     base = BASE[task["difficulty"]]
-    quality = sum(scores.values()) / (4 * len(scores))
+    quality = sum(scores.values()) / (4 * len(scores)) if scores else 0
     if "迁移" in new and not claim(db, key(task["evidence"]), "迁移成果", uid):
         new.remove("迁移")
     growth = len(new) / len(dimensions)

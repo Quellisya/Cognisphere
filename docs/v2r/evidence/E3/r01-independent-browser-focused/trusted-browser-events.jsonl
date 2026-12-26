@@ -1,0 +1,4 @@
+{"kind": "click", "trusted": true, "relativeMs": 990.5, "tag": "button", "role": null, "testId": null, "aria": null, "x": 193, "y": 683, "button": "计划与回响", "segment": "E3-390", "elapsedMs": 82732.782}
+{"kind": "click", "trusted": true, "relativeMs": 1373.1000000014901, "tag": "button", "role": null, "testId": null, "aria": null, "x": 60, "y": 194, "button": "配置试卷", "segment": "E3-390", "elapsedMs": 83113.414}
+{"kind": "click", "trusted": true, "relativeMs": 1487.6000000014901, "tag": "button", "role": null, "testId": null, "aria": null, "x": 110, "y": 458, "button": "查看真实结果", "segment": "E3-390", "elapsedMs": 83228.557}
+{"kind": "click", "trusted": true, "relativeMs": 1694.8999999985099, "tag": "summary", "role": null, "testId": null, "aria": null, "x": 195, "y": 139, "segment": "E3-390", "elapsedMs": 83435.349}

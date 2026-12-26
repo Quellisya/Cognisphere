@@ -49,7 +49,7 @@ def load(db, uid, *, readonly=False):
     return json.loads(state) if state else dict(revision=0, history=[], current=None, count=0)
 
 
-def advance(db, uid, turn):
+def advance(db, uid, turn, *, evaluated=None, receipt=None):
     snapshot = db.scalar(text("SELECT snapshot FROM cognitive_tasks WHERE id=:id"), dict(id=uid))
     if not snapshot:
         raise HTTPException(404)
@@ -60,6 +60,11 @@ def advance(db, uid, turn):
         raise HTTPException(409)
 
     def request(schema, prompt, **context):
+        # The E3 adapter has already validated the actual structured native
+        # result under current task/grant/source CAS. This optional outcome is
+        # trusted server code only, never a Turn input or HTTP result field.
+        if evaluated is not None:
+            return schema.model_validate(evaluated(schema, context))
         try:
             data = Message(mode="local", endpoint=turn.endpoint, model=turn.model, prompt=prompt)
             return schema.model_validate_json(complete(data, dict(task=task, **context))["reply"])
@@ -90,6 +95,7 @@ def advance(db, uid, turn):
         item.setdefault("versions", []).append(previous)
         item.update(**grade.model_dump(), objection=turn.objection, supplement=turn.answer,
                     at=datetime.now(timezone.utc).isoformat(), passed=grade.passes(item["mode"]))
+        if receipt is not None:item["evaluationReceipt"] = receipt
     elif active:
         if not turn.answer.strip():
             raise HTTPException(422)
@@ -100,6 +106,7 @@ def advance(db, uid, turn):
             criterion=criteria[active["index"]], question=active["question"], answer=turn.answer)
         history.append(dict(**active, mode=turn.mode, answer=turn.answer, **grade.model_dump(),
                             passed=grade.passes(turn.mode), at=datetime.now(timezone.utc).isoformat()))
+        if receipt is not None:history[-1]["evaluationReceipt"] = receipt
         state["current"] = None
     else:
         pending = set(range(len(criteria))) - passed
@@ -116,6 +123,7 @@ def advance(db, uid, turn):
             state["limit"] = max(2, min(5, len(pending)))
         state["count"] += 1
         state["current"] = dict(index=index, question=question.question)
+        if receipt is not None:state["current"]["questionReceipt"] = receipt
 
     if not state["current"] and state["count"] == state.get("limit"):
         state["count"] = 0

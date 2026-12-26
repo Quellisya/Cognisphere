@@ -1,0 +1,1 @@
+node node_modules/typescript/bin/tsc --noEmit exited 0, no stdout; actual Vite and 36 frontend tests followed.

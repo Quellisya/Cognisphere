@@ -392,3 +392,89 @@ qa/s10_cli_actual_browser.py -text -whitespace
 qa/s10_cli_actual_child.py -text -whitespace
 docs/v2r/evidence/S10-CLI/report.md text eol=crlf
 docs/v2r/evidence/S10-CLI/qa-evidence-index.json text eol=crlf
+cli_evaluation_fixture.py text eol=crlf
+cli_evaluation_provider.py text eol=crlf
+cli_evaluation_transport.py text eol=crlf
+contributions.py text eol=crlf
+docs/v2r/evidence/E3/EXAM-COMPONENT-EVIDENCE.md text eol=crlf
+docs/v2r/evidence/E3/INDEPENDENT-QA-CONTRACT.md -text -whitespace
+docs/v2r/evidence/E3/actual-e3-1366-expiry-before-locator-timeout.png -text
+docs/v2r/evidence/E3/actual-e3-390-pdf-and-score-history.png -text
+docs/v2r/evidence/E3/integration-backend-r01.log -text -whitespace
+docs/v2r/evidence/E3/integration-build-r01.log -text -whitespace
+docs/v2r/evidence/E3/integration-frontend-r01.log -text -whitespace
+docs/v2r/evidence/E3/integration-typecheck-r01.log -text -whitespace
+docs/v2r/evidence/E3/r01-candidate.json text eol=lf
+docs/v2r/evidence/E3/r01-final-candidate.json text eol=lf
+docs/v2r/evidence/E3/r01-independent-api/e3-independent-api-result.json text eol=crlf
+docs/v2r/evidence/E3/r01-independent-api/fixture-identities.json text eol=crlf
+docs/v2r/evidence/E3/r01-independent-api/thermal.jsonl -text -whitespace
+docs/v2r/evidence/E3/r01-independent-browser-diagnosis/E3-390/E3-actual-PDF-and-score-history.png -text
+docs/v2r/evidence/E3/r01-independent-browser-diagnosis/E3-390/E3-actual-diagnosis-target.png -text
+docs/v2r/evidence/E3/r01-independent-browser-diagnosis/SHA256SUMS.txt -text -whitespace
+docs/v2r/evidence/E3/r01-independent-browser-diagnosis/backend-logs/server-1.log -text -whitespace
+docs/v2r/evidence/E3/r01-independent-browser-diagnosis/backend-logs/server-2.log -text -whitespace
+docs/v2r/evidence/E3/r01-independent-browser-diagnosis/backend-logs/server-3.log -text -whitespace
+docs/v2r/evidence/E3/r01-independent-browser-diagnosis/backend-logs/server-4.log -text -whitespace
+docs/v2r/evidence/E3/r01-independent-browser-diagnosis/backend-logs/server-5.log -text -whitespace
+docs/v2r/evidence/E3/r01-independent-browser-diagnosis/backend-logs/server-6.log -text -whitespace
+docs/v2r/evidence/E3/r01-independent-browser-diagnosis/browser.log -text -whitespace
+docs/v2r/evidence/E3/r01-independent-browser-diagnosis/e3-independent-browser-result.json text eol=crlf
+docs/v2r/evidence/E3/r01-independent-browser-diagnosis/thermal.jsonl -text -whitespace
+docs/v2r/evidence/E3/r01-independent-browser-diagnosis/trusted-browser-events.jsonl -text -whitespace
+docs/v2r/evidence/E3/r01-independent-browser-diagnosis/videos/E3-390-01-raw-screencast.zip -text
+docs/v2r/evidence/E3/r01-independent-browser-focused/E3-390/failed-390.png -text
+docs/v2r/evidence/E3/r01-independent-browser-focused/SHA256SUMS.txt -text -whitespace
+docs/v2r/evidence/E3/r01-independent-browser-focused/backend-logs/server-1.log -text -whitespace
+docs/v2r/evidence/E3/r01-independent-browser-focused/backend-logs/server-2.log -text -whitespace
+docs/v2r/evidence/E3/r01-independent-browser-focused/backend-logs/server-3.log -text -whitespace
+docs/v2r/evidence/E3/r01-independent-browser-focused/backend-logs/server-4.log -text -whitespace
+docs/v2r/evidence/E3/r01-independent-browser-focused/backend-logs/server-5.log -text -whitespace
+docs/v2r/evidence/E3/r01-independent-browser-focused/browser.log -text -whitespace
+docs/v2r/evidence/E3/r01-independent-browser-focused/e3-independent-browser-result.json text eol=crlf
+docs/v2r/evidence/E3/r01-independent-browser-focused/thermal.jsonl -text -whitespace
+docs/v2r/evidence/E3/r01-independent-browser-focused/trusted-browser-events.jsonl -text -whitespace
+docs/v2r/evidence/E3/r01-independent-browser-focused/videos/E3-390-01-raw-screencast.zip -text
+docs/v2r/evidence/E3/r01-independent-browser/E3-1366/failed-1366.png -text
+docs/v2r/evidence/E3/r01-independent-browser/SHA256SUMS.txt -text -whitespace
+docs/v2r/evidence/E3/r01-independent-browser/backend-logs/server-1.log -text -whitespace
+docs/v2r/evidence/E3/r01-independent-browser/backend-logs/server-2.log -text -whitespace
+docs/v2r/evidence/E3/r01-independent-browser/backend-logs/server-3.log -text -whitespace
+docs/v2r/evidence/E3/r01-independent-browser/backend-logs/server-4.log -text -whitespace
+docs/v2r/evidence/E3/r01-independent-browser/browser.log -text -whitespace
+docs/v2r/evidence/E3/r01-independent-browser/e3-independent-browser-result.json text eol=crlf
+docs/v2r/evidence/E3/r01-independent-browser/thermal.jsonl -text -whitespace
+docs/v2r/evidence/E3/r01-independent-browser/trusted-browser-events.jsonl -text -whitespace
+docs/v2r/evidence/E3/r01-independent-browser/videos/E3-1366-01-raw-screencast.zip -text
+docs/v2r/evidence/E3/r01-independent-forgetting/e3-ordinary-forgetting-contrast.json text eol=crlf
+docs/v2r/evidence/E3/r01-independent-forgetting/thermal.jsonl -text -whitespace
+docs/v2r/evidence/E3/report.md text eol=lf
+docs/v2r/evidence/E3/review.md text eol=lf
+docs/v2r/evidence/E3/shared-route-unit.log -text -whitespace
+e1_evidence.py -text -whitespace
+e3_evaluation.py text eol=crlf
+e3_exam_policy.py text eol=lf
+e3_exam_service.py text eol=crlf
+frontend/src/E3Assessment.test.tsx -text -whitespace
+frontend/src/E3AuthorizationControls.tsx -text -whitespace
+frontend/src/E3EvaluationClient.ts -text -whitespace
+frontend/src/E3ExamClient.ts -text -whitespace
+frontend/src/E3ExamDesk.tsx text eol=lf
+frontend/src/E3Papers.tsx text eol=lf
+frontend/src/E3VerificationPanel.tsx text eol=lf
+frontend/src/e3-assessment.css text eol=lf
+papers.py -text -whitespace
+qa/e3_cli_evaluation_unit.py text eol=crlf
+qa/e3_evaluation_unit.py text eol=lf
+qa/e3_exam_cli_child.py text eol=crlf
+qa/e3_exam_unit.py text eol=crlf
+qa/e3_independent_api.py -text -whitespace
+qa/e3_independent_browser.py -text -whitespace
+qa/e3_independent_cli_child.py text eol=crlf
+qa/e3_independent_fixture.py -text -whitespace
+qa/e3_independent_forgetting.py text eol=lf
+qa/e3_independent_provider.py -text -whitespace
+test_cli_evaluation.py text eol=crlf
+verification.py text eol=lf
+qa/e3_independent_cli_child.py -text -whitespace
+qa/e3_independent_forgetting.py -text -whitespace

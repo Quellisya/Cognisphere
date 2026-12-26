@@ -1,0 +1,6 @@
+{"kind": "click", "trusted": true, "relativeMs": 919.6000000014901, "tag": "button", "role": null, "testId": null, "aria": null, "x": 193, "y": 683, "button": "计划与回响", "segment": "E3-390", "elapsedMs": 84064.792}
+{"kind": "click", "trusted": true, "relativeMs": 1304, "tag": "button", "role": null, "testId": null, "aria": null, "x": 60, "y": 194, "button": "配置试卷", "segment": "E3-390", "elapsedMs": 84448.186}
+{"kind": "click", "trusted": true, "relativeMs": 1430.6000000014901, "tag": "button", "role": null, "testId": null, "aria": null, "x": 110, "y": 458, "button": "查看真实结果", "segment": "E3-390", "elapsedMs": 84574.967}
+{"kind": "click", "trusted": true, "relativeMs": 1625.1000000014901, "tag": "summary", "role": null, "testId": null, "aria": null, "x": 195, "y": 139, "segment": "E3-390", "elapsedMs": 84769.224}
+{"kind": "click", "trusted": true, "relativeMs": 1657.3999999985099, "tag": "button", "role": null, "testId": null, "aria": null, "x": 224, "y": 759, "button": "查看专项学习建议", "segment": "E3-390", "elapsedMs": 84801.45}
+{"kind": "click", "trusted": true, "relativeMs": 1805.2000000029802, "tag": "button", "role": null, "testId": null, "aria": null, "x": 150, "y": 759, "button": "前往真实目标与评估入口", "segment": "E3-390", "elapsedMs": 84949.212}

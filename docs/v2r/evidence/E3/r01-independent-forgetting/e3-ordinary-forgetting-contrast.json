@@ -1,0 +1,203 @@
+{
+  "status": "passed",
+  "scope": "ordinary failure contrast only; 21-day synthetic clock; no E6 certification",
+  "event": {
+    "scope": "D4合成学习",
+    "dimension": "应用",
+    "standard": "独立应用",
+    "question": "回忆卡 · 请用自己的话回答。解释合成实例并给出独立例证",
+    "answer": "Synthetic ordinary forgotten answer",
+    "hinted": false,
+    "score": 0,
+    "reason": "Synthetic ordinary forgetting failure only",
+    "confidence": "high",
+    "critical_error": true,
+    "sufficient": true,
+    "result": "关键失败",
+    "stage": 0,
+    "days": 1,
+    "local_day": "2027-01-16",
+    "at": "2027-01-16T11:15:51.584160+00:00",
+    "due": "2027-01-17T11:15:51.584160+00:00",
+    "next": "e68e52c2-308c-4c98-9441-46880f2fea24"
+  },
+  "actualHistoricalGoal": {
+    "conditionMode": "all",
+    "conditions": [
+      {
+        "criterionIndex": 1,
+        "id": "deb0b6e9-1f73-5224-995d-95a7c0a0fdd7",
+        "kind": "independent-criterion",
+        "knowledgeId": "a59e8cba-3ea9-53ed-b4c0-e6960f4d2f1e",
+        "label": "previously passed application criterion",
+        "operator": "verified",
+        "personalScope": null,
+        "scale": null,
+        "taskId": "74f2e363-8991-45d6-9169-f3c849c86bec",
+        "threshold": null
+      }
+    ],
+    "dayBudgetMinutes": 30,
+    "deadline": "2027-02-24",
+    "history": [
+      {
+        "at": "2026-12-26T11:15:51.422470+00:00",
+        "id": "389656be-77e5-5290-835f-f316fef3ed22",
+        "operation": "create",
+        "reason": null,
+        "removedConditionIds": []
+      },
+      {
+        "assessmentFingerprint": "ad594616ef0d826a31284fd74cf24a97f2f4a6ff3cb2b919c26c4f91ea445959",
+        "at": "2026-12-26T11:15:51.479005+00:00",
+        "conditions": [
+          {
+            "fingerprint": "e63e979fd2adbad7319be48f9557912ce4185e43ea2392e726b9f09e5471e540",
+            "id": "deb0b6e9-1f73-5224-995d-95a7c0a0fdd7",
+            "kind": "independent-criterion",
+            "observations": [
+              {
+                "assessmentScale": 4,
+                "assessmentScore": 4,
+                "assessmentVersion": 1,
+                "at": "2026-12-26T11:07:52.047024+00:00",
+                "confidence": "high",
+                "criterionIndex": 1,
+                "criticalError": false,
+                "dimension": "应用",
+                "historyIndex": 1,
+                "knowledgeId": "a59e8cba-3ea9-53ed-b4c0-e6960f4d2f1e",
+                "provenance": "independent-frozen-criterion",
+                "qualified": true,
+                "score": null,
+                "source": "学习日志",
+                "status": "met",
+                "sufficient": true,
+                "taskId": "74f2e363-8991-45d6-9169-f3c849c86bec"
+              }
+            ],
+            "reason": "按冻结标准及当前独立证据判定，不计算虚构掌握分。",
+            "status": "met"
+          }
+        ],
+        "id": "af58a624-1629-5922-afb2-07208398a1d7",
+        "metrics": {
+          "independent": [
+            {
+              "assessmentScale": 4,
+              "assessmentScore": 4,
+              "assessmentVersion": 1,
+              "at": "2026-12-26T11:07:52.047024+00:00",
+              "conditionId": "deb0b6e9-1f73-5224-995d-95a7c0a0fdd7",
+              "confidence": "high",
+              "criterionIndex": 1,
+              "criticalError": false,
+              "dimension": "应用",
+              "historyIndex": 1,
+              "knowledgeId": "a59e8cba-3ea9-53ed-b4c0-e6960f4d2f1e",
+              "provenance": "independent-frozen-criterion",
+              "qualified": true,
+              "score": null,
+              "source": "学习日志",
+              "status": "met",
+              "sufficient": true,
+              "taskId": "74f2e363-8991-45d6-9169-f3c849c86bec"
+            }
+          ],
+          "mock": [],
+          "official": []
+        },
+        "operation": "record-completion",
+        "reason": null
+      }
+    ],
+    "id": "2cc71178-69cf-5465-8108-8931367ed5de",
+    "outcome": "Synthetic evidence condition remains historically valid",
+    "restDays": [],
+    "revision": 2,
+    "scope": "E3 synthetic ordinary forgetting independent mastery",
+    "stageRecords": [
+      {
+        "done": false,
+        "id": "fbf26613-ebd7-584b-8976-b23865db82ca",
+        "knowledgeId": "a59e8cba-3ea9-53ed-b4c0-e6960f4d2f1e",
+        "nodeId": "a59e8cba-3ea9-53ed-b4c0-e6960f4d2f1e",
+        "skipped": "",
+        "taskId": null,
+        "title": "CSAPP cache practice"
+      }
+    ],
+    "state": "completed",
+    "types": [
+      "知识"
+    ],
+    "evidence": [],
+    "assessment": {
+      "status": "met",
+      "conditions": [
+        {
+          "id": "deb0b6e9-1f73-5224-995d-95a7c0a0fdd7",
+          "kind": "independent-criterion",
+          "status": "met",
+          "observations": [
+            {
+              "taskId": "74f2e363-8991-45d6-9169-f3c849c86bec",
+              "criterionIndex": 1,
+              "dimension": "应用",
+              "qualified": true,
+              "score": null,
+              "status": "met",
+              "historyIndex": 1,
+              "assessmentVersion": 1,
+              "at": "2026-12-26T11:07:52.047024+00:00",
+              "assessmentScore": 4,
+              "assessmentScale": 4,
+              "confidence": "high",
+              "sufficient": true,
+              "criticalError": false,
+              "knowledgeId": "a59e8cba-3ea9-53ed-b4c0-e6960f4d2f1e",
+              "source": "学习日志",
+              "provenance": "independent-frozen-criterion"
+            }
+          ],
+          "reason": "按冻结标准及当前独立证据判定，不计算虚构掌握分。",
+          "fingerprint": "e63e979fd2adbad7319be48f9557912ce4185e43ea2392e726b9f09e5471e540"
+        }
+      ],
+      "metrics": {
+        "mock": [],
+        "official": [],
+        "independent": [
+          {
+            "taskId": "74f2e363-8991-45d6-9169-f3c849c86bec",
+            "criterionIndex": 1,
+            "dimension": "应用",
+            "qualified": true,
+            "score": null,
+            "status": "met",
+            "historyIndex": 1,
+            "assessmentVersion": 1,
+            "at": "2026-12-26T11:07:52.047024+00:00",
+            "assessmentScore": 4,
+            "assessmentScale": 4,
+            "confidence": "high",
+            "sufficient": true,
+            "criticalError": false,
+            "knowledgeId": "a59e8cba-3ea9-53ed-b4c0-e6960f4d2f1e",
+            "source": "学习日志",
+            "provenance": "independent-frozen-criterion",
+            "conditionId": "deb0b6e9-1f73-5224-995d-95a7c0a0fdd7"
+          }
+        ]
+      },
+      "fingerprint": "ad594616ef0d826a31284fd74cf24a97f2f4a6ff3cb2b919c26c4f91ea445959"
+    },
+    "currentStatus": "met",
+    "effectiveActive": false
+  },
+  "taskEvidenceUnchanged": true,
+  "contributionUnchanged": true,
+  "actualCoreStageUnchanged": true,
+  "planUnchanged": true,
+  "correctionCurrentStatus": "needs-evidence"
+}

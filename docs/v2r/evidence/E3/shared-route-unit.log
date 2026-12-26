@@ -1,0 +1,7 @@
+Integrated actual source E1/G3 lightweight route targeted tests, Node26 with NODE_OPTIONS=--no-webstorage
+node node_modules/vitest/vitest.mjs run src/E1AssessmentRoute.test.tsx src/G3VerificationRoute.test.tsx --environment jsdom --maxWorkers 1
+Test Files 2 passed (2)
+Tests 9 passed (9)
+Start at 19:00:40, Duration 4.05s, exit 0
+Includes modern E3 GET actual task, no implicit model writes, stale ID refusal, true due review, and diagnosis chooses actual graph/review links only.
+App isolated route import openAPI smoke: 198 paths, E3 tasks, exam CLI authorization, grade, CLI ready present; all trusted provider registries default empty.

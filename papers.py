@@ -91,58 +91,109 @@ class Draft(BaseModel):
     revision: int
 
 
-def attempts(db):
+def _ensure_exams(db):
     db.execute(text("""CREATE TABLE IF NOT EXISTS exams (
         id TEXT PRIMARY KEY, snapshot TEXT NOT NULL, deadline REAL NOT NULL,
         submitted INTEGER DEFAULT 0, revision INTEGER DEFAULT 0)"""))
-    db.execute(text("UPDATE exams SET submitted=1 WHERE submitted=0 AND deadline<=:now"), dict(now=time.time()))
-    results = [graded(dict(**json.loads(row.snapshot), id=row.id, deadline=row.deadline,
-                 submitted=bool(row.submitted), revision=row.revision))
-            for row in db.execute(text("SELECT * FROM exams ORDER BY rowid DESC"))]
 
 
-    for exam in results:
-        targets = exam["paper"].get("targets")
-        if not targets or not exam.get("grades") or "credited" in exam:
-            continue
-        at = exam.get("submitted_at", exam["deadline"])
-        items = [(uid, question, answer) for uid, question, answer, grade in zip(
-            targets, exam["paper"]["questions"], exam["answers"], exam["grades"])
-            if uid and answer.strip() and grade["score"] == exam["paper"]["points"]]
-        exam["credited"] = echoes.credit(db, items, at, "考试", exam["id"])
-        db.execute(text("UPDATE exams SET snapshot=json_set(snapshot,'$.credited',:n) WHERE id=:id"),
-                   dict(n=exam["credited"], id=exam["id"]))
-    return results
+def _exam_row(db, uid):
+    if not db.dialect.has_table(db, "exams"):
+        raise HTTPException(404)
+    row = db.execute(text("SELECT * FROM exams WHERE id=:id"), dict(id=uid)).mappings().first()
+    if not row:
+        raise HTTPException(404)
+    return row
 
 
-def start(db, paper):
-    attempts(db)
+def _view(row):
+    payload = json.loads(row["snapshot"])
+    return graded(dict(**payload, id=row["id"], deadline=row["deadline"],
+                       submitted=bool(row["submitted"]), revision=row["revision"],
+                       expired=not row["submitted"] and row["deadline"] <= time.time()))
+
+
+def exam(db, uid):
+    """Read-only actual exam; a GET never executes a submission or reward."""
+    return _view(_exam_row(db, uid))
+
+
+def attempts(db, *, include_managed=False):
+    if not db.dialect.has_table(db, "exams"):
+        return []
+    rows = [_view(row) for row in db.execute(text("SELECT * FROM exams ORDER BY rowid DESC")).mappings()]
+    return rows if include_managed else [row for row in rows if not row['paper'].get('managedE3')]
+
+
+def _guard_managed(snapshot, managed):
+    if bool(snapshot.get("paper", snapshot).get("managedE3")) != bool(managed):
+        raise HTTPException(409, "该试卷需使用对应版本的考试工作台")
+
+
+def start(db, paper, *, managed=False):
+    _guard_managed(paper, managed)
+    _ensure_exams(db)
     size = len(paper["questions"])
+    paper = dict(paper)
     snapshot = dict(keys=paper.pop("keys", []), paper=paper, answers=[""]*size, marked=[False]*size)
     db.execute(text("INSERT OR IGNORE INTO exams(id,snapshot,deadline) VALUES(:id,:data,:end)"),
                dict(id=paper["id"], data=json.dumps(snapshot), end=time.time()+60*paper["minutes"]))
-    return next(a for a in attempts(db) if a["id"] == paper["id"])
+    return exam(db, paper["id"])
 
 
-def save(db, key, draft):
-    exam = next((a for a in attempts(db) if a["id"] == key), None)
-    if not exam:
-        raise HTTPException(404)
-    if exam["submitted"]:
-        return exam
-    if draft.revision != exam["revision"]:
-        raise HTTPException(409)
-    if not len(draft.answers) == len(draft.marked) == len(exam["answers"]):
+def settle_legacy_credit(db, key):
+    """Keep legacy credit behavior only at actual explicit write transitions.
+    Managed E3 exams are simulations; a full mark is not a new independent
+    verification receipt, and never directly credits an echo.
+    """
+    row = _exam_row(db, key)
+    snapshot = json.loads(row["snapshot"])
+    if snapshot["paper"].get("managedE3") or not row["submitted"] or "credited" in snapshot:
+        return
+    result = _view(row)
+    targets = result["paper"].get("targets")
+    if not targets or not result.get("grades"):
+        return
+    at = snapshot.get("submitted_at", row["deadline"])
+    items = [(uid, question, answer) for uid, question, answer, grade in zip(
+        targets, result["paper"]["questions"], result["answers"], result["grades"])
+        if uid and answer.strip() and grade["score"] == result["paper"]["points"]]
+    snapshot["credited"] = echoes.credit(db, items, at, "考试", key)
+    db.execute(text("UPDATE exams SET snapshot=:data WHERE id=:id AND revision=:rev"),
+               dict(data=json.dumps(snapshot), id=key, rev=row["revision"]))
+
+
+def save(db, key, draft, *, managed=False):
+    row = _exam_row(db, key)
+    snapshot = json.loads(row["snapshot"])
+    _guard_managed(snapshot, managed)
+    if row["submitted"]:
+        return _view(row)
+    if draft.revision != row["revision"]:
+        raise HTTPException(409, "试卷版本已变化，请重新载入原保存版本")
+    if not len(draft.answers) == len(draft.marked) == len(snapshot["answers"]):
         raise HTTPException(422)
-    snapshot = json.loads(db.scalar(text("SELECT snapshot FROM exams WHERE id=:id"), dict(id=key)))
-    if draft.submit:
-        snapshot["submitted_at"] = echoes.datetime.now(echoes.timezone.utc).timestamp()
-    snapshot.update(answers=draft.answers, marked=draft.marked)
-    db.execute(text("""UPDATE exams SET snapshot=:data, submitted=:done,
-        revision=revision+1 WHERE id=:id AND submitted=0 AND deadline>:now"""),
-        dict(data=json.dumps(snapshot), done=draft.submit, id=key, now=time.time()))
-    return next(a for a in attempts(db) if a["id"] == key)
-
+    if any(not isinstance(a, str) or len(a)>16000 for a in draft.answers):
+        raise HTTPException(422, "单题回答过长")
+    now = time.time()
+    expired = now >= row["deadline"]
+    if expired:
+        # Explicit reconcile of a deadline uses the already frozen saved answers;
+        # never incorporates a stale client's late edits.
+        snapshot["submitted_at"] = row["deadline"]
+    else:
+        snapshot.update(answers=draft.answers, marked=draft.marked)
+        if draft.submit:
+            snapshot["submitted_at"] = now
+    done = draft.submit or expired
+    changed = db.execute(text("""UPDATE exams SET snapshot=:data, submitted=:done,
+        revision=revision+1 WHERE id=:id AND submitted=0 AND revision=:revision"""),
+        dict(data=json.dumps(snapshot), done=done, id=key, revision=draft.revision))
+    if not changed.rowcount:
+        raise HTTPException(409, "试卷版本已变化")
+    if done and not managed:
+        settle_legacy_credit(db, key)
+    return exam(db, key)
 
 
 def graded(exam):
@@ -158,13 +209,13 @@ def graded(exam):
                 advice="尝试变式题" if correct else "复盘各选项并独立重做"))
     return exam
 
-
 class Diagnosis(BaseModel):
     causes: list[str]
     confirm: bool
 
 
 def diagnose(db, key, data):
+    _guard_managed(json.loads(_exam_row(db,key)["snapshot"]), False)
     from datetime import date, timedelta
     exam = next((a for a in attempts(db) if a["id"] == key and a["submitted"]), None)
     if not exam or not exam.get("grades") or len(data.causes) != len(exam["grades"]):
@@ -187,7 +238,7 @@ def diagnose(db, key, data):
         db.execute(text("INSERT INTO long_goals VALUES (:id,:data)"), dict(id=uuid.uuid4().hex, data=json.dumps(goal)))
         snapshot["planned"] = True
     db.execute(text("UPDATE exams SET snapshot=:data WHERE id=:id"), dict(id=key, data=json.dumps(snapshot)))
-    return next(a for a in attempts(db) if a["id"] == key)
+    return exam(db,key)
 
 
 class ModelRequest(BaseModel):
@@ -208,6 +259,7 @@ class Report(BaseModel):
 
 
 def mark(db, key, data):
+    _guard_managed(json.loads(_exam_row(db,key)["snapshot"]), False)
     raw = db.scalar(text("SELECT snapshot FROM exams WHERE id=:id AND submitted=1"), dict(id=key))
     if not raw:
         raise HTTPException(409)
@@ -227,6 +279,8 @@ def mark(db, key, data):
     except ValueError:
         raise HTTPException(502) from None
     snapshot.update(report.model_dump())
-    db.execute(text("UPDATE exams SET snapshot=:data WHERE id=:id AND snapshot=:raw"),
+    saved = db.execute(text("UPDATE exams SET snapshot=:data,revision=revision+1 WHERE id=:id AND snapshot=:raw"),
                dict(id=key, data=json.dumps(snapshot), raw=raw))
-    return next(a for a in attempts(db) if a["id"] == key)
+    if not saved.rowcount:raise HTTPException(409,"评分版本已变化")
+    settle_legacy_credit(db,key)
+    return exam(db,key)

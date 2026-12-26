@@ -1,0 +1,44 @@
+{
+  "status": "passed",
+  "indexSHA256": "e8afc07fa2c9aa979d408ff3c42135254320f8175558fef28421d892f005e41b",
+  "expiryAutoSubmit": {
+    "oneRevision": true,
+    "actualScore": 78,
+    "sameSavedAnswers": true,
+    "priorBrowserLog": "r01-independent-browser/browser.log"
+  },
+  "390": {
+    "examId": "3a79338f51464083aad5c27957957009",
+    "historyVersions": 2,
+    "pdfExtracted": true,
+    "width": 390,
+    "zeroWebGLDraws": true
+  },
+  "timeline": [
+    {
+      "step": "G2_begin_actual_E3-390",
+      "elapsed_ms": 82929.43,
+      "segment": "E3-390"
+    }
+  ],
+  "external_attempts": [],
+  "page_errors": [],
+  "loopback_responses": 49,
+  "recordings": [
+    {
+      "name": "E3-390-01",
+      "frameCount": 8,
+      "durationMs": 2229.818,
+      "archive": "E3-390-01-raw-screencast.zip",
+      "errors": []
+    }
+  ],
+  "segments": [
+    {
+      "name": "E3-390",
+      "startMs": 82929.406
+    }
+  ],
+  "trustedUIEventCount": 6,
+  "allUIEventCount": 6
+}

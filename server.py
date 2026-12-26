@@ -808,6 +808,7 @@ def committed_learning_feedback(db,root,activation,reason,event_id):
 
 @app.post("/api/v1/tasks/{uid}/verification", dependencies=[Depends(authorize)])
 def verify(uid: str, turn: verification.Turn, db=Depends(task_database)):
+    if e3_evaluation.managed(db,uid):raise HTTPException(409,"已采用受授权的统一核验，请使用当前入口")
     root=db.info["workspace_root"];activation=d2_activation()
     if turn.action == "appeal":
         weekly.settle(db)
@@ -1127,13 +1128,18 @@ async def stop_inspection_schedule():
     if _inspection_periodic:_inspection_periodic.cancel()
     await asyncio.to_thread(inspection.shutdown)
 
-import e1_goals,e1_schedule,s10_grants,s10_agent_actions,e2_resources,cli_host,cli_http
+import e1_goals,e1_schedule,s10_grants,s10_agent_actions,e2_resources,cli_host,cli_http,e3_evaluation,e3_exam_service,cli_evaluation_provider,cli_evaluation_transport
 agent_grants=s10_grants.Service(home,active_workspace,database,d2_activation)
 analyses.agent_grants=agent_grants
 app.include_router(agent_grants.routes(authorize))
 app.include_router(s10_agent_actions.Service(agent_grants,domains,analyses).routes(authorize))
 cli_host_service=cli_host.Service(agent_grants,domains,analyses)
 app.include_router(cli_http.router(cli_host_service,authorize))
+cli_eval_adapter=cli_evaluation_provider.Service(home,active_workspace,database,agent_grants,providers=cli_host_service.providers)
+structured_cli=cli_evaluation_transport.StructuredCli(cli_host_service.providers)
+app.include_router(e3_evaluation.router(home,active_workspace,database,authorize,agent_grants,d2_activation,cli_adapter=cli_eval_adapter))
+e3_exams=e3_exam_service.Service(home,active_workspace,database,agent_grants,cli=structured_cli)
+app.include_router(e3_exams.routes(authorize))
 app.include_router(e1_goals.router(active_workspace,database,authorize))
 app.include_router(e1_schedule.Service().routes(authorize,active_workspace,database))
 app.include_router(e2_resources.router(home,active_workspace,database,authorize))

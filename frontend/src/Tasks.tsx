@@ -1,6 +1,9 @@
 import { useText } from './Display'
 import { Papers } from './Papers'
 import { Verification } from './Verification'
+import {E3VerificationPanel} from './E3VerificationPanel'
+import {E3Papers} from './E3Papers'
+import type {E3DiagnosisAction} from './E3ExamClient'
 import { useEffect, useRef, useState } from 'react'
 
 const criterion = { dimension: '理解', standard: '' }
@@ -8,7 +11,7 @@ const blank = { core:false, body_id:"", source:'外部成果', evidence:'', scop
 type Task = typeof blank & {id?:string}
 type RequestedTask={plotId:string;knowledgeId:string;noteId:string;taskId?:string;name:string;workspaceId?:string}
 
-export function Tasks({workspacePath, token, logs, bodies,requested,onDismiss}:{workspacePath:string, bodies:{id:string,name:string}[], token:string, logs:{id?:string,body:string}[],requested?:RequestedTask,onDismiss?:()=>void}) {
+export function Tasks({workspacePath, token, logs, bodies,requested,onDismiss,modernEvaluation=false,workspaceId,profileInstanceId,onOpenDiagnosis,onChanged}:{workspacePath:string, bodies:{id:string,name:string}[], token:string, logs:{id?:string,body:string}[],requested?:RequestedTask,onDismiss?:()=>void,modernEvaluation?:boolean,workspaceId?:string,profileInstanceId?:string,onOpenDiagnosis?:(target:E3DiagnosisAction)=>void,onChanged?:()=>void}) {
   const t = useText()
   const tasksUrl='/api/v1/tasks?path='+encodeURIComponent(workspacePath)
   const dialog = useRef<HTMLDialogElement>(null)
@@ -85,14 +88,14 @@ export function Tasks({workspacePath, token, logs, bodies,requested,onDismiss}:{
     finally { saving(false) }
   }
   return <>
-    {!requested&&<><Papers token={token}/><button onClick={()=>void open()}>{t('提交成果')}</button></>}
+    {!requested&&<>{modernEvaluation?<E3Papers access={{path:workspacePath,token,workspaceId,profileInstanceId}} onOpenDiagnosis={onOpenDiagnosis} onChanged={onChanged}/>:<Papers token={token}/>}<button onClick={()=>void open()}>{t('提交成果')}</button></>}
     <dialog className="notes" ref={dialog} aria-label={requested?'知识核验':undefined} data-testid={requested?'v2r-g3-verification-dialog':undefined} onClose={onDismiss} onCancel={e=>{if(busy)e.preventDefault()}}>
       <button disabled={busy} onClick={()=>dialog.current?.close()}>{t('返回工作区')}</button>
       {!requested&&<button disabled={busy} onClick={()=>edit(blank)}>{t('新建任务')}</button>}
       {!requested&&history && draft !== blank && <button onClick={()=>view(null)}>{t('继续编辑草稿')}</button>}
       {!requested&&tasks.map(t=><button disabled={busy} key={t.id} onClick={()=>view(t)}>{t.scope}</button>)}
       {targetLoading?<p role="status">正在读取实际核验任务…</p>:targetRefused?<p role="alert">{error}</p>:<>
-      {task.id ? <Verification key={task.id} id={task.id} criteria={task.criteria} token={token} workspacePath={workspacePath} scopedProfile={!!requested}/> : <h3>{t('待确认核验范围')}</h3>}
+      {task.id ? modernEvaluation?<E3VerificationPanel key={task.id} path={workspacePath} token={token} workspaceId={workspaceId??requested?.workspaceId} profileInstanceId={profileInstanceId} taskId={task.id} onChanged={onChanged}/>:<Verification key={task.id} id={task.id} criteria={task.criteria} token={token} workspacePath={workspacePath} scopedProfile={!!requested}/> : <h3>{t('待确认核验范围')}</h3>}
       <p>{t('仅阅读不点亮。确认后无法修改，每项标准均需独立通过。')}</p>
       {error && <p role="alert">{t(error)}</p>}
       <form onSubmit={e=>{e.preventDefault(); freeze()}}>

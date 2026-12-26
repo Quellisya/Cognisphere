@@ -1,0 +1,32 @@
+{
+  "status": "failed",
+  "indexSHA256": "e8afc07fa2c9aa979d408ff3c42135254320f8175558fef28421d892f005e41b",
+  "failure": "TimeoutError('Locator.click: Timeout 9000ms exceeded.\\nCall log:\\n  - waiting for get_by_test_id(\"e3-papers-dialog\").get_by_test_id(\"e3-exam-desk\").get_by_role(\"button\", name=\"确认到期交卷\", exact=True)\\n')",
+  "timeline": [
+    {
+      "step": "G2_begin_actual_E3-1366",
+      "elapsed_ms": 81691.08,
+      "segment": "E3-1366"
+    }
+  ],
+  "external_attempts": [],
+  "page_errors": [],
+  "loopback_responses": 39,
+  "recordings": [
+    {
+      "name": "E3-1366-01",
+      "frameCount": 7,
+      "durationMs": 11140.76,
+      "archive": "E3-1366-01-raw-screencast.zip",
+      "errors": []
+    }
+  ],
+  "segments": [
+    {
+      "name": "E3-1366",
+      "startMs": 81691.063
+    }
+  ],
+  "trustedUIEventCount": 3,
+  "allUIEventCount": 3
+}

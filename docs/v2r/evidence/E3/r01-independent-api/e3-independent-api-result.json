@@ -1,0 +1,3879 @@
+{
+  "status": "passed",
+  "indexSHA256": "e8afc07fa2c9aa979d408ff3c42135254320f8175558fef28421d892f005e41b",
+  "retainedSyntheticRoot": "C:\\Users\\JACK\\AppData\\Local\\Temp\\e3-independent-tyn64mim",
+  "scope": "owned native HTTP and owned CLI child only; no paid or actual user provider",
+  "expiryDraft": {
+    "paper": {
+      "id": "ec8046ca1b804f39a3f8a1f0562df705",
+      "mode": "模拟卷",
+      "scope": "E3 synthetic CSAPP",
+      "kind": "单选",
+      "difficulty": "中等",
+      "minutes": 1,
+      "points": 2,
+      "count": 50,
+      "questions": [
+        "E3 synthetic question 1: choose A-D. A. alpha B. beta C. gamma D. delta",
+        "E3 synthetic question 2: choose A-D. A. alpha B. beta C. gamma D. delta",
+        "E3 synthetic question 3: choose A-D. A. alpha B. beta C. gamma D. delta",
+        "E3 synthetic question 4: choose A-D. A. alpha B. beta C. gamma D. delta",
+        "E3 synthetic question 5: choose A-D. A. alpha B. beta C. gamma D. delta",
+        "E3 synthetic question 6: choose A-D. A. alpha B. beta C. gamma D. delta",
+        "E3 synthetic question 7: choose A-D. A. alpha B. beta C. gamma D. delta",
+        "E3 synthetic question 8: choose A-D. A. alpha B. beta C. gamma D. delta",
+        "E3 synthetic question 9: choose A-D. A. alpha B. beta C. gamma D. delta",
+        "E3 synthetic question 10: choose A-D. A. alpha B. beta C. gamma D. delta",
+        "E3 synthetic question 11: choose A-D. A. alpha B. beta C. gamma D. delta",
+        "E3 synthetic question 12: choose A-D. A. alpha B. beta C. gamma D. delta",
+        "E3 synthetic question 13: choose A-D. A. alpha B. beta C. gamma D. delta",
+        "E3 synthetic question 14: choose A-D. A. alpha B. beta C. gamma D. delta",
+        "E3 synthetic question 15: choose A-D. A. alpha B. beta C. gamma D. delta",
+        "E3 synthetic question 16: choose A-D. A. alpha B. beta C. gamma D. delta",
+        "E3 synthetic question 17: choose A-D. A. alpha B. beta C. gamma D. delta",
+        "E3 synthetic question 18: choose A-D. A. alpha B. beta C. gamma D. delta",
+        "E3 synthetic question 19: choose A-D. A. alpha B. beta C. gamma D. delta",
+        "E3 synthetic question 20: choose A-D. A. alpha B. beta C. gamma D. delta",
+        "E3 synthetic question 21: choose A-D. A. alpha B. beta C. gamma D. delta",
+        "E3 synthetic question 22: choose A-D. A. alpha B. beta C. gamma D. delta",
+        "E3 synthetic question 23: choose A-D. A. alpha B. beta C. gamma D. delta",
+        "E3 synthetic question 24: choose A-D. A. alpha B. beta C. gamma D. delta",
+        "E3 synthetic question 25: choose A-D. A. alpha B. beta C. gamma D. delta",
+        "E3 synthetic question 26: choose A-D. A. alpha B. beta C. gamma D. delta",
+        "E3 synthetic question 27: choose A-D. A. alpha B. beta C. gamma D. delta",
+        "E3 synthetic question 28: choose A-D. A. alpha B. beta C. gamma D. delta",
+        "E3 synthetic question 29: choose A-D. A. alpha B. beta C. gamma D. delta",
+        "E3 synthetic question 30: choose A-D. A. alpha B. beta C. gamma D. delta",
+        "E3 synthetic question 31: choose A-D. A. alpha B. beta C. gamma D. delta",
+        "E3 synthetic question 32: choose A-D. A. alpha B. beta C. gamma D. delta",
+        "E3 synthetic question 33: choose A-D. A. alpha B. beta C. gamma D. delta",
+        "E3 synthetic question 34: choose A-D. A. alpha B. beta C. gamma D. delta",
+        "E3 synthetic question 35: choose A-D. A. alpha B. beta C. gamma D. delta",
+        "E3 synthetic question 36: choose A-D. A. alpha B. beta C. gamma D. delta",
+        "E3 synthetic question 37: choose A-D. A. alpha B. beta C. gamma D. delta",
+        "E3 synthetic question 38: choose A-D. A. alpha B. beta C. gamma D. delta",
+        "E3 synthetic question 39: choose A-D. A. alpha B. beta C. gamma D. delta",
+        "E3 synthetic question 40: choose A-D. A. alpha B. beta C. gamma D. delta",
+        "E3 synthetic question 41: choose A-D. A. alpha B. beta C. gamma D. delta",
+        "E3 synthetic question 42: choose A-D. A. alpha B. beta C. gamma D. delta",
+        "E3 synthetic question 43: choose A-D. A. alpha B. beta C. gamma D. delta",
+        "E3 synthetic question 44: choose A-D. A. alpha B. beta C. gamma D. delta",
+        "E3 synthetic question 45: choose A-D. A. alpha B. beta C. gamma D. delta",
+        "E3 synthetic question 46: choose A-D. A. alpha B. beta C. gamma D. delta",
+        "E3 synthetic question 47: choose A-D. A. alpha B. beta C. gamma D. delta",
+        "E3 synthetic question 48: choose A-D. A. alpha B. beta C. gamma D. delta",
+        "E3 synthetic question 49: choose A-D. A. alpha B. beta C. gamma D. delta",
+        "E3 synthetic question 50: choose A-D. A. alpha B. beta C. gamma D. delta"
+      ],
+      "modules": [
+        "E3 cache",
+        "E3 cache",
+        "E3 cache",
+        "E3 cache",
+        "E3 cache",
+        "E3 cache",
+        "E3 cache",
+        "E3 cache",
+        "E3 cache",
+        "E3 cache",
+        "E3 cache",
+        "E3 cache",
+        "E3 cache",
+        "E3 cache",
+        "E3 cache",
+        "E3 cache",
+        "E3 cache",
+        "E3 cache",
+        "E3 cache",
+        "E3 cache",
+        "E3 cache",
+        "E3 cache",
+        "E3 cache",
+        "E3 cache",
+        "E3 cache",
+        "E3 cache",
+        "E3 cache",
+        "E3 cache",
+        "E3 cache",
+        "E3 cache",
+        "E3 cache",
+        "E3 cache",
+        "E3 cache",
+        "E3 cache",
+        "E3 cache",
+        "E3 cache",
+        "E3 cache",
+        "E3 cache",
+        "E3 cache",
+        "E3 cache",
+        "E3 cache",
+        "E3 cache",
+        "E3 cache",
+        "E3 cache",
+        "E3 cache",
+        "E3 cache",
+        "E3 cache",
+        "E3 cache",
+        "E3 cache",
+        "E3 cache"
+      ],
+      "total": 100,
+      "managedE3": true,
+      "rubrics": [
+        {
+          "kind": "单选",
+          "maxPoints": 2,
+          "questionDigest": "58524d320f3ccd44fddf764d305f6ac4417bb10ef4d9098037ed9cc17a8b3446",
+          "criterion": "根据原题完成可核对的回答；仅对此题证据给分，关键错误不得满分。"
+        },
+        {
+          "kind": "单选",
+          "maxPoints": 2,
+          "questionDigest": "1317a4589266878edfe59598ae7c4e8640cd7a41a83bbbd007fb11e9d68030a6",
+          "criterion": "根据原题完成可核对的回答；仅对此题证据给分，关键错误不得满分。"
+        },
+        {
+          "kind": "单选",
+          "maxPoints": 2,
+          "questionDigest": "b3672a98be2819e5374808ad577d873817ff116b6ffd82e2860f23c2434ecf08",
+          "criterion": "根据原题完成可核对的回答；仅对此题证据给分，关键错误不得满分。"
+        },
+        {
+          "kind": "单选",
+          "maxPoints": 2,
+          "questionDigest": "4b565bcc228f92c7b3e085abaa2df3658cacc87f8d8e6b42f418f0ad4f6b4093",
+          "criterion": "根据原题完成可核对的回答；仅对此题证据给分，关键错误不得满分。"
+        },
+        {
+          "kind": "单选",
+          "maxPoints": 2,
+          "questionDigest": "6cae116ede88751f536051161576da3ead73c98c88d4e6032b9ea229dbd1a8a5",
+          "criterion": "根据原题完成可核对的回答；仅对此题证据给分，关键错误不得满分。"
+        },
+        {
+          "kind": "单选",
+          "maxPoints": 2,
+          "questionDigest": "f2e8a8f573cebff4891bdb2fa23e96c8cde4d99859c46c4b4ffd2652deaea5a2",
+          "criterion": "根据原题完成可核对的回答；仅对此题证据给分，关键错误不得满分。"
+        },
+        {
+          "kind": "单选",
+          "maxPoints": 2,
+          "questionDigest": "499944976be13bcfcad581cc30bea242c9b7cbd5d57b2f052fee584ad61a8e6c",
+          "criterion": "根据原题完成可核对的回答；仅对此题证据给分，关键错误不得满分。"
+        },
+        {
+          "kind": "单选",
+          "maxPoints": 2,
+          "questionDigest": "64152b6e95512de1821df774c4c5a50a3dce3d88c857065424a04727e38ab06c",
+          "criterion": "根据原题完成可核对的回答；仅对此题证据给分，关键错误不得满分。"
+        },
+        {
+          "kind": "单选",
+          "maxPoints": 2,
+          "questionDigest": "ca3c0ea1aafe689a44d4496727307d9288be0a7ea49d02892a87d1740b6675b2",
+          "criterion": "根据原题完成可核对的回答；仅对此题证据给分，关键错误不得满分。"
+        },
+        {
+          "kind": "单选",
+          "maxPoints": 2,
+          "questionDigest": "a64414b93ac842f3682d528c0dff3d592603e09aa04483f35c7e2c1d416f1387",
+          "criterion": "根据原题完成可核对的回答；仅对此题证据给分，关键错误不得满分。"
+        },
+        {
+          "kind": "单选",
+          "maxPoints": 2,
+          "questionDigest": "6e1a920ab4a792978b6c96711370d38febbebed3a775343c8212060c8e320219",
+          "criterion": "根据原题完成可核对的回答；仅对此题证据给分，关键错误不得满分。"
+        },
+        {
+          "kind": "单选",
+          "maxPoints": 2,
+          "questionDigest": "c1a67f731aff27f2b02156c84c47b95609dd7a938efd1b64c02f88dead3148c9",
+          "criterion": "根据原题完成可核对的回答；仅对此题证据给分，关键错误不得满分。"
+        },
+        {
+          "kind": "单选",
+          "maxPoints": 2,
+          "questionDigest": "9ae6c204b5b59bc31698610d1e5188e9bd20ab3e71cfc25279594fd4f815e2f3",
+          "criterion": "根据原题完成可核对的回答；仅对此题证据给分，关键错误不得满分。"
+        },
+        {
+          "kind": "单选",
+          "maxPoints": 2,
+          "questionDigest": "89769701d511f84a4f78c383f313ffe56b3c2bdd8e938ebe25a3cd3633a94378",
+          "criterion": "根据原题完成可核对的回答；仅对此题证据给分，关键错误不得满分。"
+        },
+        {
+          "kind": "单选",
+          "maxPoints": 2,
+          "questionDigest": "4968bf0fd20c334f72914b8e97161fc50fedf114f7e46d2fcb2a0889bb9300c4",
+          "criterion": "根据原题完成可核对的回答；仅对此题证据给分，关键错误不得满分。"
+        },
+        {
+          "kind": "单选",
+          "maxPoints": 2,
+          "questionDigest": "27cf66bd45b593f3d440f4fe1d3f8f1575df74b9de4f73a1fa86013e1a6df40a",
+          "criterion": "根据原题完成可核对的回答；仅对此题证据给分，关键错误不得满分。"
+        },
+        {
+          "kind": "单选",
+          "maxPoints": 2,
+          "questionDigest": "86c4350d7fc2402ed7ea4a97f13d324f3546260d987aaa613babb18ed101d026",
+          "criterion": "根据原题完成可核对的回答；仅对此题证据给分，关键错误不得满分。"
+        },
+        {
+          "kind": "单选",
+          "maxPoints": 2,
+          "questionDigest": "2e8344eeeca94a05def2fb4afcb70d78c203da0a10cb02a40ff1b422de4f03e1",
+          "criterion": "根据原题完成可核对的回答；仅对此题证据给分，关键错误不得满分。"
+        },
+        {
+          "kind": "单选",
+          "maxPoints": 2,
+          "questionDigest": "e1a427c3224cffb558b1e49feb6dc092ae397a4161660095e38d2686b1b5c1f6",
+          "criterion": "根据原题完成可核对的回答；仅对此题证据给分，关键错误不得满分。"
+        },
+        {
+          "kind": "单选",
+          "maxPoints": 2,
+          "questionDigest": "c50a20c95255a19165ea06beaa7648ea6c6921d4f7919d90ebb231801fc0da8c",
+          "criterion": "根据原题完成可核对的回答；仅对此题证据给分，关键错误不得满分。"
+        },
+        {
+          "kind": "单选",
+          "maxPoints": 2,
+          "questionDigest": "25ac90ceb011d1383c49e25478a6e6072886014a70c59b9837ad295d72aa4b59",
+          "criterion": "根据原题完成可核对的回答；仅对此题证据给分，关键错误不得满分。"
+        },
+        {
+          "kind": "单选",
+          "maxPoints": 2,
+          "questionDigest": "61bb40f5887b8ef75c9383557443a64122311f3bce1d9d08087b7462875ecb7e",
+          "criterion": "根据原题完成可核对的回答；仅对此题证据给分，关键错误不得满分。"
+        },
+        {
+          "kind": "单选",
+          "maxPoints": 2,
+          "questionDigest": "e91c6a2a6355bbc78e93c591cfd0381026be8bbf34cbecdf185842aac2183bac",
+          "criterion": "根据原题完成可核对的回答；仅对此题证据给分，关键错误不得满分。"
+        },
+        {
+          "kind": "单选",
+          "maxPoints": 2,
+          "questionDigest": "955032b6d776930281fe69622644387896e701639f262bed7cd9e4d775c2e0f2",
+          "criterion": "根据原题完成可核对的回答；仅对此题证据给分，关键错误不得满分。"
+        },
+        {
+          "kind": "单选",
+          "maxPoints": 2,
+          "questionDigest": "d20d03a8aef2c898503ca4aec9d39cb5eb5e9810178ff836f1cd705a007a2dba",
+          "criterion": "根据原题完成可核对的回答；仅对此题证据给分，关键错误不得满分。"
+        },
+        {
+          "kind": "单选",
+          "maxPoints": 2,
+          "questionDigest": "6ab1c74316d61545a884a132cef0b989002375e24f5645bd61da3c2b734a6a66",
+          "criterion": "根据原题完成可核对的回答；仅对此题证据给分，关键错误不得满分。"
+        },
+        {
+          "kind": "单选",
+          "maxPoints": 2,
+          "questionDigest": "a0fd1fb9077919f3712b259f853acd183a118ea652ae74a76206abf8c3b673df",
+          "criterion": "根据原题完成可核对的回答；仅对此题证据给分，关键错误不得满分。"
+        },
+        {
+          "kind": "单选",
+          "maxPoints": 2,
+          "questionDigest": "418902c86a29f898db6e4611872a0770f409cd983eaef3a5465b26e70a4a6b64",
+          "criterion": "根据原题完成可核对的回答；仅对此题证据给分，关键错误不得满分。"
+        },
+        {
+          "kind": "单选",
+          "maxPoints": 2,
+          "questionDigest": "a5146262582791fd0efbdbb7d77e83c37e8eb37c1318d82977ec548802fec191",
+          "criterion": "根据原题完成可核对的回答；仅对此题证据给分，关键错误不得满分。"
+        },
+        {
+          "kind": "单选",
+          "maxPoints": 2,
+          "questionDigest": "b2cac9345d1bc73bc31f5bc60b1aacb94877e391212f4c01bda8c5e5cb8c0a58",
+          "criterion": "根据原题完成可核对的回答；仅对此题证据给分，关键错误不得满分。"
+        },
+        {
+          "kind": "单选",
+          "maxPoints": 2,
+          "questionDigest": "10bbbf75002183193ba78ed1fd60b2debca36014588c1694681e8260c8862260",
+          "criterion": "根据原题完成可核对的回答；仅对此题证据给分，关键错误不得满分。"
+        },
+        {
+          "kind": "单选",
+          "maxPoints": 2,
+          "questionDigest": "ea7488275c76b933c1e9f70df3fc4f7af2442e9f49d83aaf24c3061228a0462b",
+          "criterion": "根据原题完成可核对的回答；仅对此题证据给分，关键错误不得满分。"
+        },
+        {
+          "kind": "单选",
+          "maxPoints": 2,
+          "questionDigest": "baa1e2507a272abe9023a5f9bd7fc18fbac349dbc8a4d2c905e989953efa783d",
+          "criterion": "根据原题完成可核对的回答；仅对此题证据给分，关键错误不得满分。"
+        },
+        {
+          "kind": "单选",
+          "maxPoints": 2,
+          "questionDigest": "56b43ebe80a8751758050501ff8b5ee1534816128c9dd435ea694db2cf932897",
+          "criterion": "根据原题完成可核对的回答；仅对此题证据给分，关键错误不得满分。"
+        },
+        {
+          "kind": "单选",
+          "maxPoints": 2,
+          "questionDigest": "91681879ba805e8dc5bb61398ad7ecdb3d7502728f165fd0dc158e2d76c98565",
+          "criterion": "根据原题完成可核对的回答；仅对此题证据给分，关键错误不得满分。"
+        },
+        {
+          "kind": "单选",
+          "maxPoints": 2,
+          "questionDigest": "6188015cdee5e25f6700181fc87a27a60f438fb694bb498cf306f0ba7ee2cfe1",
+          "criterion": "根据原题完成可核对的回答；仅对此题证据给分，关键错误不得满分。"
+        },
+        {
+          "kind": "单选",
+          "maxPoints": 2,
+          "questionDigest": "e91893dec35633d6df1ded8393f9b459ad1a0e3148a05e2c6731fe5dac53aa5b",
+          "criterion": "根据原题完成可核对的回答；仅对此题证据给分，关键错误不得满分。"
+        },
+        {
+          "kind": "单选",
+          "maxPoints": 2,
+          "questionDigest": "fea4ac26c19742bdaca136f259708e6ff5af4b72dc8653e13ec9b1d6b9ec8007",
+          "criterion": "根据原题完成可核对的回答；仅对此题证据给分，关键错误不得满分。"
+        },
+        {
+          "kind": "单选",
+          "maxPoints": 2,
+          "questionDigest": "7d469ddaf1f7bd88305182c983a57b82f40af9d5a8f917ed9bea27fd27feddae",
+          "criterion": "根据原题完成可核对的回答；仅对此题证据给分，关键错误不得满分。"
+        },
+        {
+          "kind": "单选",
+          "maxPoints": 2,
+          "questionDigest": "beb1f365930d2233f67c7e23e64c39008dbeb53fb4ddc85897f094fe2166bdce",
+          "criterion": "根据原题完成可核对的回答；仅对此题证据给分，关键错误不得满分。"
+        },
+        {
+          "kind": "单选",
+          "maxPoints": 2,
+          "questionDigest": "f1221167c73c82d3e535eb455f08def40b981ba144f9952072df079181865a7c",
+          "criterion": "根据原题完成可核对的回答；仅对此题证据给分，关键错误不得满分。"
+        },
+        {
+          "kind": "单选",
+          "maxPoints": 2,
+          "questionDigest": "cb3b61b01453c5720138f86ce388403b0eecb9cb61ae42dc312b909eb969eabe",
+          "criterion": "根据原题完成可核对的回答；仅对此题证据给分，关键错误不得满分。"
+        },
+        {
+          "kind": "单选",
+          "maxPoints": 2,
+          "questionDigest": "a5ed653544e22c9c2a5ec0caf1f6d26006603239bfe8c7ec41eb87da1be5c447",
+          "criterion": "根据原题完成可核对的回答；仅对此题证据给分，关键错误不得满分。"
+        },
+        {
+          "kind": "单选",
+          "maxPoints": 2,
+          "questionDigest": "f31e0d8e540d9e2a4870ea2f87ef6cdc58a9218ca489912d9e9fc1a562f3d36b",
+          "criterion": "根据原题完成可核对的回答；仅对此题证据给分，关键错误不得满分。"
+        },
+        {
+          "kind": "单选",
+          "maxPoints": 2,
+          "questionDigest": "fc7aed2c8c003716a1449c713e772b0578debc39df3bfefffdc1b5fd7a19dd8c",
+          "criterion": "根据原题完成可核对的回答；仅对此题证据给分，关键错误不得满分。"
+        },
+        {
+          "kind": "单选",
+          "maxPoints": 2,
+          "questionDigest": "93d9fc2b6fd1246b91f1cf69bce634f881e9fcdf9ac047283b262972da61a359",
+          "criterion": "根据原题完成可核对的回答；仅对此题证据给分，关键错误不得满分。"
+        },
+        {
+          "kind": "单选",
+          "maxPoints": 2,
+          "questionDigest": "e1ca201b95c10703d8056bde388118e97d119759a8db899d825ccea70443d19c",
+          "criterion": "根据原题完成可核对的回答；仅对此题证据给分，关键错误不得满分。"
+        },
+        {
+          "kind": "单选",
+          "maxPoints": 2,
+          "questionDigest": "fb4a2ce3aca9250abb9b2ea5f2af7be8b8f4bca267042d3f4ac4e2b72f324c57",
+          "criterion": "根据原题完成可核对的回答；仅对此题证据给分，关键错误不得满分。"
+        },
+        {
+          "kind": "单选",
+          "maxPoints": 2,
+          "questionDigest": "7d8dc7b8fe8048149ed42064e1fa7891e3888797a694a41ca051c86b8d005345",
+          "criterion": "根据原题完成可核对的回答；仅对此题证据给分，关键错误不得满分。"
+        },
+        {
+          "kind": "单选",
+          "maxPoints": 2,
+          "questionDigest": "35a266c8d99eb1fd7fc5797aa343cfa722b024079c7a1dc086855d5ac0fdbedc",
+          "criterion": "根据原题完成可核对的回答；仅对此题证据给分，关键错误不得满分。"
+        }
+      ],
+      "objectiveRefs": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "scopeTarget": {
+        "galaxyIds": [
+          "6ee1f7c7-79e9-541a-bc27-dcda204cc129"
+        ],
+        "noteIds": []
+      },
+      "goalId": "39559df1-2f2f-5dcd-8676-1d2101a94784",
+      "generationReceipt": {
+        "id": "a26c289e989949578b2fe080fae18ffc",
+        "provider": {
+          "mode": "local",
+          "model": "E3-owned-synthetic"
+        },
+        "requestBinding": "5434c7c17231fc2be50cea1585a8da11b14cdeded86d7103bdd361003a375c39",
+        "outputTokens": 23,
+        "outputEstimated": false,
+        "inputChars": 1830,
+        "calls": 1,
+        "feeCents": 0,
+        "elapsedMs": 0
+      }
+    },
+    "answers": [
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "B",
+      "B",
+      "B",
+      "B",
+      "B",
+      "B",
+      "B",
+      "B",
+      "B",
+      "B",
+      "B"
+    ],
+    "marked": [
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "id": "ec8046ca1b804f39a3f8a1f0562df705",
+    "deadline": 1798283333.1001093,
+    "submitted": false,
+    "revision": 1,
+    "expired": false,
+    "workspaceId": "312e9f38-c98a-4fdc-9d98-aa511bf9fdab",
+    "profileInstanceId": null,
+    "assessmentType": "simulation",
+    "gradeRevision": 1,
+    "scopeTarget": {
+      "galaxyIds": [
+        "6ee1f7c7-79e9-541a-bc27-dcda204cc129"
+      ],
+      "noteIds": [],
+      "eligible": true,
+      "reason": ""
+    }
+  },
+  "objective": {
+    "paper": {
+      "id": "a5bd00d41fbd417e8461018550fe46a5",
+      "mode": "模拟卷",
+      "scope": "E3 synthetic CSAPP",
+      "kind": "单选",
+      "difficulty": "中等",
+      "minutes": 30,
+      "points": 2,
+      "count": 50,
+      "questions": [
+        "E3 synthetic question 1: choose A-D. A. alpha B. beta C. gamma D. delta",
+        "E3 synthetic question 2: choose A-D. A. alpha B. beta C. gamma D. delta",
+        "E3 synthetic question 3: choose A-D. A. alpha B. beta C. gamma D. delta",
+        "E3 synthetic question 4: choose A-D. A. alpha B. beta C. gamma D. delta",
+        "E3 synthetic question 5: choose A-D. A. alpha B. beta C. gamma D. delta",
+        "E3 synthetic question 6: choose A-D. A. alpha B. beta C. gamma D. delta",
+        "E3 synthetic question 7: choose A-D. A. alpha B. beta C. gamma D. delta",
+        "E3 synthetic question 8: choose A-D. A. alpha B. beta C. gamma D. delta",
+        "E3 synthetic question 9: choose A-D. A. alpha B. beta C. gamma D. delta",
+        "E3 synthetic question 10: choose A-D. A. alpha B. beta C. gamma D. delta",
+        "E3 synthetic question 11: choose A-D. A. alpha B. beta C. gamma D. delta",
+        "E3 synthetic question 12: choose A-D. A. alpha B. beta C. gamma D. delta",
+        "E3 synthetic question 13: choose A-D. A. alpha B. beta C. gamma D. delta",
+        "E3 synthetic question 14: choose A-D. A. alpha B. beta C. gamma D. delta",
+        "E3 synthetic question 15: choose A-D. A. alpha B. beta C. gamma D. delta",
+        "E3 synthetic question 16: choose A-D. A. alpha B. beta C. gamma D. delta",
+        "E3 synthetic question 17: choose A-D. A. alpha B. beta C. gamma D. delta",
+        "E3 synthetic question 18: choose A-D. A. alpha B. beta C. gamma D. delta",
+        "E3 synthetic question 19: choose A-D. A. alpha B. beta C. gamma D. delta",
+        "E3 synthetic question 20: choose A-D. A. alpha B. beta C. gamma D. delta",
+        "E3 synthetic question 21: choose A-D. A. alpha B. beta C. gamma D. delta",
+        "E3 synthetic question 22: choose A-D. A. alpha B. beta C. gamma D. delta",
+        "E3 synthetic question 23: choose A-D. A. alpha B. beta C. gamma D. delta",
+        "E3 synthetic question 24: choose A-D. A. alpha B. beta C. gamma D. delta",
+        "E3 synthetic question 25: choose A-D. A. alpha B. beta C. gamma D. delta",
+        "E3 synthetic question 26: choose A-D. A. alpha B. beta C. gamma D. delta",
+        "E3 synthetic question 27: choose A-D. A. alpha B. beta C. gamma D. delta",
+        "E3 synthetic question 28: choose A-D. A. alpha B. beta C. gamma D. delta",
+        "E3 synthetic question 29: choose A-D. A. alpha B. beta C. gamma D. delta",
+        "E3 synthetic question 30: choose A-D. A. alpha B. beta C. gamma D. delta",
+        "E3 synthetic question 31: choose A-D. A. alpha B. beta C. gamma D. delta",
+        "E3 synthetic question 32: choose A-D. A. alpha B. beta C. gamma D. delta",
+        "E3 synthetic question 33: choose A-D. A. alpha B. beta C. gamma D. delta",
+        "E3 synthetic question 34: choose A-D. A. alpha B. beta C. gamma D. delta",
+        "E3 synthetic question 35: choose A-D. A. alpha B. beta C. gamma D. delta",
+        "E3 synthetic question 36: choose A-D. A. alpha B. beta C. gamma D. delta",
+        "E3 synthetic question 37: choose A-D. A. alpha B. beta C. gamma D. delta",
+        "E3 synthetic question 38: choose A-D. A. alpha B. beta C. gamma D. delta",
+        "E3 synthetic question 39: choose A-D. A. alpha B. beta C. gamma D. delta",
+        "E3 synthetic question 40: choose A-D. A. alpha B. beta C. gamma D. delta",
+        "E3 synthetic question 41: choose A-D. A. alpha B. beta C. gamma D. delta",
+        "E3 synthetic question 42: choose A-D. A. alpha B. beta C. gamma D. delta",
+        "E3 synthetic question 43: choose A-D. A. alpha B. beta C. gamma D. delta",
+        "E3 synthetic question 44: choose A-D. A. alpha B. beta C. gamma D. delta",
+        "E3 synthetic question 45: choose A-D. A. alpha B. beta C. gamma D. delta",
+        "E3 synthetic question 46: choose A-D. A. alpha B. beta C. gamma D. delta",
+        "E3 synthetic question 47: choose A-D. A. alpha B. beta C. gamma D. delta",
+        "E3 synthetic question 48: choose A-D. A. alpha B. beta C. gamma D. delta",
+        "E3 synthetic question 49: choose A-D. A. alpha B. beta C. gamma D. delta",
+        "E3 synthetic question 50: choose A-D. A. alpha B. beta C. gamma D. delta"
+      ],
+      "modules": [
+        "E3 cache",
+        "E3 cache",
+        "E3 cache",
+        "E3 cache",
+        "E3 cache",
+        "E3 cache",
+        "E3 cache",
+        "E3 cache",
+        "E3 cache",
+        "E3 cache",
+        "E3 cache",
+        "E3 cache",
+        "E3 cache",
+        "E3 cache",
+        "E3 cache",
+        "E3 cache",
+        "E3 cache",
+        "E3 cache",
+        "E3 cache",
+        "E3 cache",
+        "E3 cache",
+        "E3 cache",
+        "E3 cache",
+        "E3 cache",
+        "E3 cache",
+        "E3 cache",
+        "E3 cache",
+        "E3 cache",
+        "E3 cache",
+        "E3 cache",
+        "E3 cache",
+        "E3 cache",
+        "E3 cache",
+        "E3 cache",
+        "E3 cache",
+        "E3 cache",
+        "E3 cache",
+        "E3 cache",
+        "E3 cache",
+        "E3 cache",
+        "E3 cache",
+        "E3 cache",
+        "E3 cache",
+        "E3 cache",
+        "E3 cache",
+        "E3 cache",
+        "E3 cache",
+        "E3 cache",
+        "E3 cache",
+        "E3 cache"
+      ],
+      "total": 100,
+      "managedE3": true,
+      "rubrics": [
+        {
+          "kind": "单选",
+          "maxPoints": 2,
+          "questionDigest": "58524d320f3ccd44fddf764d305f6ac4417bb10ef4d9098037ed9cc17a8b3446",
+          "criterion": "根据原题完成可核对的回答；仅对此题证据给分，关键错误不得满分。"
+        },
+        {
+          "kind": "单选",
+          "maxPoints": 2,
+          "questionDigest": "1317a4589266878edfe59598ae7c4e8640cd7a41a83bbbd007fb11e9d68030a6",
+          "criterion": "根据原题完成可核对的回答；仅对此题证据给分，关键错误不得满分。"
+        },
+        {
+          "kind": "单选",
+          "maxPoints": 2,
+          "questionDigest": "b3672a98be2819e5374808ad577d873817ff116b6ffd82e2860f23c2434ecf08",
+          "criterion": "根据原题完成可核对的回答；仅对此题证据给分，关键错误不得满分。"
+        },
+        {
+          "kind": "单选",
+          "maxPoints": 2,
+          "questionDigest": "4b565bcc228f92c7b3e085abaa2df3658cacc87f8d8e6b42f418f0ad4f6b4093",
+          "criterion": "根据原题完成可核对的回答；仅对此题证据给分，关键错误不得满分。"
+        },
+        {
+          "kind": "单选",
+          "maxPoints": 2,
+          "questionDigest": "6cae116ede88751f536051161576da3ead73c98c88d4e6032b9ea229dbd1a8a5",
+          "criterion": "根据原题完成可核对的回答；仅对此题证据给分，关键错误不得满分。"
+        },
+        {
+          "kind": "单选",
+          "maxPoints": 2,
+          "questionDigest": "f2e8a8f573cebff4891bdb2fa23e96c8cde4d99859c46c4b4ffd2652deaea5a2",
+          "criterion": "根据原题完成可核对的回答；仅对此题证据给分，关键错误不得满分。"
+        },
+        {
+          "kind": "单选",
+          "maxPoints": 2,
+          "questionDigest": "499944976be13bcfcad581cc30bea242c9b7cbd5d57b2f052fee584ad61a8e6c",
+          "criterion": "根据原题完成可核对的回答；仅对此题证据给分，关键错误不得满分。"
+        },
+        {
+          "kind": "单选",
+          "maxPoints": 2,
+          "questionDigest": "64152b6e95512de1821df774c4c5a50a3dce3d88c857065424a04727e38ab06c",
+          "criterion": "根据原题完成可核对的回答；仅对此题证据给分，关键错误不得满分。"
+        },
+        {
+          "kind": "单选",
+          "maxPoints": 2,
+          "questionDigest": "ca3c0ea1aafe689a44d4496727307d9288be0a7ea49d02892a87d1740b6675b2",
+          "criterion": "根据原题完成可核对的回答；仅对此题证据给分，关键错误不得满分。"
+        },
+        {
+          "kind": "单选",
+          "maxPoints": 2,
+          "questionDigest": "a64414b93ac842f3682d528c0dff3d592603e09aa04483f35c7e2c1d416f1387",
+          "criterion": "根据原题完成可核对的回答；仅对此题证据给分，关键错误不得满分。"
+        },
+        {
+          "kind": "单选",
+          "maxPoints": 2,
+          "questionDigest": "6e1a920ab4a792978b6c96711370d38febbebed3a775343c8212060c8e320219",
+          "criterion": "根据原题完成可核对的回答；仅对此题证据给分，关键错误不得满分。"
+        },
+        {
+          "kind": "单选",
+          "maxPoints": 2,
+          "questionDigest": "c1a67f731aff27f2b02156c84c47b95609dd7a938efd1b64c02f88dead3148c9",
+          "criterion": "根据原题完成可核对的回答；仅对此题证据给分，关键错误不得满分。"
+        },
+        {
+          "kind": "单选",
+          "maxPoints": 2,
+          "questionDigest": "9ae6c204b5b59bc31698610d1e5188e9bd20ab3e71cfc25279594fd4f815e2f3",
+          "criterion": "根据原题完成可核对的回答；仅对此题证据给分，关键错误不得满分。"
+        },
+        {
+          "kind": "单选",
+          "maxPoints": 2,
+          "questionDigest": "89769701d511f84a4f78c383f313ffe56b3c2bdd8e938ebe25a3cd3633a94378",
+          "criterion": "根据原题完成可核对的回答；仅对此题证据给分，关键错误不得满分。"
+        },
+        {
+          "kind": "单选",
+          "maxPoints": 2,
+          "questionDigest": "4968bf0fd20c334f72914b8e97161fc50fedf114f7e46d2fcb2a0889bb9300c4",
+          "criterion": "根据原题完成可核对的回答；仅对此题证据给分，关键错误不得满分。"
+        },
+        {
+          "kind": "单选",
+          "maxPoints": 2,
+          "questionDigest": "27cf66bd45b593f3d440f4fe1d3f8f1575df74b9de4f73a1fa86013e1a6df40a",
+          "criterion": "根据原题完成可核对的回答；仅对此题证据给分，关键错误不得满分。"
+        },
+        {
+          "kind": "单选",
+          "maxPoints": 2,
+          "questionDigest": "86c4350d7fc2402ed7ea4a97f13d324f3546260d987aaa613babb18ed101d026",
+          "criterion": "根据原题完成可核对的回答；仅对此题证据给分，关键错误不得满分。"
+        },
+        {
+          "kind": "单选",
+          "maxPoints": 2,
+          "questionDigest": "2e8344eeeca94a05def2fb4afcb70d78c203da0a10cb02a40ff1b422de4f03e1",
+          "criterion": "根据原题完成可核对的回答；仅对此题证据给分，关键错误不得满分。"
+        },
+        {
+          "kind": "单选",
+          "maxPoints": 2,
+          "questionDigest": "e1a427c3224cffb558b1e49feb6dc092ae397a4161660095e38d2686b1b5c1f6",
+          "criterion": "根据原题完成可核对的回答；仅对此题证据给分，关键错误不得满分。"
+        },
+        {
+          "kind": "单选",
+          "maxPoints": 2,
+          "questionDigest": "c50a20c95255a19165ea06beaa7648ea6c6921d4f7919d90ebb231801fc0da8c",
+          "criterion": "根据原题完成可核对的回答；仅对此题证据给分，关键错误不得满分。"
+        },
+        {
+          "kind": "单选",
+          "maxPoints": 2,
+          "questionDigest": "25ac90ceb011d1383c49e25478a6e6072886014a70c59b9837ad295d72aa4b59",
+          "criterion": "根据原题完成可核对的回答；仅对此题证据给分，关键错误不得满分。"
+        },
+        {
+          "kind": "单选",
+          "maxPoints": 2,
+          "questionDigest": "61bb40f5887b8ef75c9383557443a64122311f3bce1d9d08087b7462875ecb7e",
+          "criterion": "根据原题完成可核对的回答；仅对此题证据给分，关键错误不得满分。"
+        },
+        {
+          "kind": "单选",
+          "maxPoints": 2,
+          "questionDigest": "e91c6a2a6355bbc78e93c591cfd0381026be8bbf34cbecdf185842aac2183bac",
+          "criterion": "根据原题完成可核对的回答；仅对此题证据给分，关键错误不得满分。"
+        },
+        {
+          "kind": "单选",
+          "maxPoints": 2,
+          "questionDigest": "955032b6d776930281fe69622644387896e701639f262bed7cd9e4d775c2e0f2",
+          "criterion": "根据原题完成可核对的回答；仅对此题证据给分，关键错误不得满分。"
+        },
+        {
+          "kind": "单选",
+          "maxPoints": 2,
+          "questionDigest": "d20d03a8aef2c898503ca4aec9d39cb5eb5e9810178ff836f1cd705a007a2dba",
+          "criterion": "根据原题完成可核对的回答；仅对此题证据给分，关键错误不得满分。"
+        },
+        {
+          "kind": "单选",
+          "maxPoints": 2,
+          "questionDigest": "6ab1c74316d61545a884a132cef0b989002375e24f5645bd61da3c2b734a6a66",
+          "criterion": "根据原题完成可核对的回答；仅对此题证据给分，关键错误不得满分。"
+        },
+        {
+          "kind": "单选",
+          "maxPoints": 2,
+          "questionDigest": "a0fd1fb9077919f3712b259f853acd183a118ea652ae74a76206abf8c3b673df",
+          "criterion": "根据原题完成可核对的回答；仅对此题证据给分，关键错误不得满分。"
+        },
+        {
+          "kind": "单选",
+          "maxPoints": 2,
+          "questionDigest": "418902c86a29f898db6e4611872a0770f409cd983eaef3a5465b26e70a4a6b64",
+          "criterion": "根据原题完成可核对的回答；仅对此题证据给分，关键错误不得满分。"
+        },
+        {
+          "kind": "单选",
+          "maxPoints": 2,
+          "questionDigest": "a5146262582791fd0efbdbb7d77e83c37e8eb37c1318d82977ec548802fec191",
+          "criterion": "根据原题完成可核对的回答；仅对此题证据给分，关键错误不得满分。"
+        },
+        {
+          "kind": "单选",
+          "maxPoints": 2,
+          "questionDigest": "b2cac9345d1bc73bc31f5bc60b1aacb94877e391212f4c01bda8c5e5cb8c0a58",
+          "criterion": "根据原题完成可核对的回答；仅对此题证据给分，关键错误不得满分。"
+        },
+        {
+          "kind": "单选",
+          "maxPoints": 2,
+          "questionDigest": "10bbbf75002183193ba78ed1fd60b2debca36014588c1694681e8260c8862260",
+          "criterion": "根据原题完成可核对的回答；仅对此题证据给分，关键错误不得满分。"
+        },
+        {
+          "kind": "单选",
+          "maxPoints": 2,
+          "questionDigest": "ea7488275c76b933c1e9f70df3fc4f7af2442e9f49d83aaf24c3061228a0462b",
+          "criterion": "根据原题完成可核对的回答；仅对此题证据给分，关键错误不得满分。"
+        },
+        {
+          "kind": "单选",
+          "maxPoints": 2,
+          "questionDigest": "baa1e2507a272abe9023a5f9bd7fc18fbac349dbc8a4d2c905e989953efa783d",
+          "criterion": "根据原题完成可核对的回答；仅对此题证据给分，关键错误不得满分。"
+        },
+        {
+          "kind": "单选",
+          "maxPoints": 2,
+          "questionDigest": "56b43ebe80a8751758050501ff8b5ee1534816128c9dd435ea694db2cf932897",
+          "criterion": "根据原题完成可核对的回答；仅对此题证据给分，关键错误不得满分。"
+        },
+        {
+          "kind": "单选",
+          "maxPoints": 2,
+          "questionDigest": "91681879ba805e8dc5bb61398ad7ecdb3d7502728f165fd0dc158e2d76c98565",
+          "criterion": "根据原题完成可核对的回答；仅对此题证据给分，关键错误不得满分。"
+        },
+        {
+          "kind": "单选",
+          "maxPoints": 2,
+          "questionDigest": "6188015cdee5e25f6700181fc87a27a60f438fb694bb498cf306f0ba7ee2cfe1",
+          "criterion": "根据原题完成可核对的回答；仅对此题证据给分，关键错误不得满分。"
+        },
+        {
+          "kind": "单选",
+          "maxPoints": 2,
+          "questionDigest": "e91893dec35633d6df1ded8393f9b459ad1a0e3148a05e2c6731fe5dac53aa5b",
+          "criterion": "根据原题完成可核对的回答；仅对此题证据给分，关键错误不得满分。"
+        },
+        {
+          "kind": "单选",
+          "maxPoints": 2,
+          "questionDigest": "fea4ac26c19742bdaca136f259708e6ff5af4b72dc8653e13ec9b1d6b9ec8007",
+          "criterion": "根据原题完成可核对的回答；仅对此题证据给分，关键错误不得满分。"
+        },
+        {
+          "kind": "单选",
+          "maxPoints": 2,
+          "questionDigest": "7d469ddaf1f7bd88305182c983a57b82f40af9d5a8f917ed9bea27fd27feddae",
+          "criterion": "根据原题完成可核对的回答；仅对此题证据给分，关键错误不得满分。"
+        },
+        {
+          "kind": "单选",
+          "maxPoints": 2,
+          "questionDigest": "beb1f365930d2233f67c7e23e64c39008dbeb53fb4ddc85897f094fe2166bdce",
+          "criterion": "根据原题完成可核对的回答；仅对此题证据给分，关键错误不得满分。"
+        },
+        {
+          "kind": "单选",
+          "maxPoints": 2,
+          "questionDigest": "f1221167c73c82d3e535eb455f08def40b981ba144f9952072df079181865a7c",
+          "criterion": "根据原题完成可核对的回答；仅对此题证据给分，关键错误不得满分。"
+        },
+        {
+          "kind": "单选",
+          "maxPoints": 2,
+          "questionDigest": "cb3b61b01453c5720138f86ce388403b0eecb9cb61ae42dc312b909eb969eabe",
+          "criterion": "根据原题完成可核对的回答；仅对此题证据给分，关键错误不得满分。"
+        },
+        {
+          "kind": "单选",
+          "maxPoints": 2,
+          "questionDigest": "a5ed653544e22c9c2a5ec0caf1f6d26006603239bfe8c7ec41eb87da1be5c447",
+          "criterion": "根据原题完成可核对的回答；仅对此题证据给分，关键错误不得满分。"
+        },
+        {
+          "kind": "单选",
+          "maxPoints": 2,
+          "questionDigest": "f31e0d8e540d9e2a4870ea2f87ef6cdc58a9218ca489912d9e9fc1a562f3d36b",
+          "criterion": "根据原题完成可核对的回答；仅对此题证据给分，关键错误不得满分。"
+        },
+        {
+          "kind": "单选",
+          "maxPoints": 2,
+          "questionDigest": "fc7aed2c8c003716a1449c713e772b0578debc39df3bfefffdc1b5fd7a19dd8c",
+          "criterion": "根据原题完成可核对的回答；仅对此题证据给分，关键错误不得满分。"
+        },
+        {
+          "kind": "单选",
+          "maxPoints": 2,
+          "questionDigest": "93d9fc2b6fd1246b91f1cf69bce634f881e9fcdf9ac047283b262972da61a359",
+          "criterion": "根据原题完成可核对的回答；仅对此题证据给分，关键错误不得满分。"
+        },
+        {
+          "kind": "单选",
+          "maxPoints": 2,
+          "questionDigest": "e1ca201b95c10703d8056bde388118e97d119759a8db899d825ccea70443d19c",
+          "criterion": "根据原题完成可核对的回答；仅对此题证据给分，关键错误不得满分。"
+        },
+        {
+          "kind": "单选",
+          "maxPoints": 2,
+          "questionDigest": "fb4a2ce3aca9250abb9b2ea5f2af7be8b8f4bca267042d3f4ac4e2b72f324c57",
+          "criterion": "根据原题完成可核对的回答；仅对此题证据给分，关键错误不得满分。"
+        },
+        {
+          "kind": "单选",
+          "maxPoints": 2,
+          "questionDigest": "7d8dc7b8fe8048149ed42064e1fa7891e3888797a694a41ca051c86b8d005345",
+          "criterion": "根据原题完成可核对的回答；仅对此题证据给分，关键错误不得满分。"
+        },
+        {
+          "kind": "单选",
+          "maxPoints": 2,
+          "questionDigest": "35a266c8d99eb1fd7fc5797aa343cfa722b024079c7a1dc086855d5ac0fdbedc",
+          "criterion": "根据原题完成可核对的回答；仅对此题证据给分，关键错误不得满分。"
+        }
+      ],
+      "objectiveRefs": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "scopeTarget": {
+        "galaxyIds": [
+          "6ee1f7c7-79e9-541a-bc27-dcda204cc129"
+        ],
+        "noteIds": []
+      },
+      "goalId": "39559df1-2f2f-5dcd-8676-1d2101a94784",
+      "generationReceipt": {
+        "id": "656dd860cd9d429baad93121b50d3e2f",
+        "provider": {
+          "mode": "local",
+          "model": "E3-owned-synthetic"
+        },
+        "requestBinding": "01ffc180cd8eeb2aea51c897f04438127b588caa844fae1537f4f5475bab0ce7",
+        "outputTokens": 23,
+        "outputEstimated": false,
+        "inputChars": 1831,
+        "calls": 1,
+        "feeCents": 0,
+        "elapsedMs": 14
+      }
+    },
+    "answers": [
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "B",
+      "B",
+      "B",
+      "B",
+      "B",
+      "B",
+      "B",
+      "B",
+      "B",
+      "B",
+      "B"
+    ],
+    "marked": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "submitted_at": 1798283273.3437483,
+    "id": "a5bd00d41fbd417e8461018550fe46a5",
+    "deadline": 1798285073.3010316,
+    "submitted": true,
+    "revision": 1,
+    "expired": false,
+    "grades": [
+      {
+        "score": 2,
+        "basis": "标准选项 A，忽略首尾空格和大小写，完全匹配得满分",
+        "cause": "",
+        "advice": "尝试变式题"
+      },
+      {
+        "score": 2,
+        "basis": "标准选项 A，忽略首尾空格和大小写，完全匹配得满分",
+        "cause": "",
+        "advice": "尝试变式题"
+      },
+      {
+        "score": 2,
+        "basis": "标准选项 A，忽略首尾空格和大小写，完全匹配得满分",
+        "cause": "",
+        "advice": "尝试变式题"
+      },
+      {
+        "score": 2,
+        "basis": "标准选项 A，忽略首尾空格和大小写，完全匹配得满分",
+        "cause": "",
+        "advice": "尝试变式题"
+      },
+      {
+        "score": 2,
+        "basis": "标准选项 A，忽略首尾空格和大小写，完全匹配得满分",
+        "cause": "",
+        "advice": "尝试变式题"
+      },
+      {
+        "score": 2,
+        "basis": "标准选项 A，忽略首尾空格和大小写，完全匹配得满分",
+        "cause": "",
+        "advice": "尝试变式题"
+      },
+      {
+        "score": 2,
+        "basis": "标准选项 A，忽略首尾空格和大小写，完全匹配得满分",
+        "cause": "",
+        "advice": "尝试变式题"
+      },
+      {
+        "score": 2,
+        "basis": "标准选项 A，忽略首尾空格和大小写，完全匹配得满分",
+        "cause": "",
+        "advice": "尝试变式题"
+      },
+      {
+        "score": 2,
+        "basis": "标准选项 A，忽略首尾空格和大小写，完全匹配得满分",
+        "cause": "",
+        "advice": "尝试变式题"
+      },
+      {
+        "score": 2,
+        "basis": "标准选项 A，忽略首尾空格和大小写，完全匹配得满分",
+        "cause": "",
+        "advice": "尝试变式题"
+      },
+      {
+        "score": 2,
+        "basis": "标准选项 A，忽略首尾空格和大小写，完全匹配得满分",
+        "cause": "",
+        "advice": "尝试变式题"
+      },
+      {
+        "score": 2,
+        "basis": "标准选项 A，忽略首尾空格和大小写，完全匹配得满分",
+        "cause": "",
+        "advice": "尝试变式题"
+      },
+      {
+        "score": 2,
+        "basis": "标准选项 A，忽略首尾空格和大小写，完全匹配得满分",
+        "cause": "",
+        "advice": "尝试变式题"
+      },
+      {
+        "score": 2,
+        "basis": "标准选项 A，忽略首尾空格和大小写，完全匹配得满分",
+        "cause": "",
+        "advice": "尝试变式题"
+      },
+      {
+        "score": 2,
+        "basis": "标准选项 A，忽略首尾空格和大小写，完全匹配得满分",
+        "cause": "",
+        "advice": "尝试变式题"
+      },
+      {
+        "score": 2,
+        "basis": "标准选项 A，忽略首尾空格和大小写，完全匹配得满分",
+        "cause": "",
+        "advice": "尝试变式题"
+      },
+      {
+        "score": 2,
+        "basis": "标准选项 A，忽略首尾空格和大小写，完全匹配得满分",
+        "cause": "",
+        "advice": "尝试变式题"
+      },
+      {
+        "score": 2,
+        "basis": "标准选项 A，忽略首尾空格和大小写，完全匹配得满分",
+        "cause": "",
+        "advice": "尝试变式题"
+      },
+      {
+        "score": 2,
+        "basis": "标准选项 A，忽略首尾空格和大小写，完全匹配得满分",
+        "cause": "",
+        "advice": "尝试变式题"
+      },
+      {
+        "score": 2,
+        "basis": "标准选项 A，忽略首尾空格和大小写，完全匹配得满分",
+        "cause": "",
+        "advice": "尝试变式题"
+      },
+      {
+        "score": 2,
+        "basis": "标准选项 A，忽略首尾空格和大小写，完全匹配得满分",
+        "cause": "",
+        "advice": "尝试变式题"
+      },
+      {
+        "score": 2,
+        "basis": "标准选项 A，忽略首尾空格和大小写，完全匹配得满分",
+        "cause": "",
+        "advice": "尝试变式题"
+      },
+      {
+        "score": 2,
+        "basis": "标准选项 A，忽略首尾空格和大小写，完全匹配得满分",
+        "cause": "",
+        "advice": "尝试变式题"
+      },
+      {
+        "score": 2,
+        "basis": "标准选项 A，忽略首尾空格和大小写，完全匹配得满分",
+        "cause": "",
+        "advice": "尝试变式题"
+      },
+      {
+        "score": 2,
+        "basis": "标准选项 A，忽略首尾空格和大小写，完全匹配得满分",
+        "cause": "",
+        "advice": "尝试变式题"
+      },
+      {
+        "score": 2,
+        "basis": "标准选项 A，忽略首尾空格和大小写，完全匹配得满分",
+        "cause": "",
+        "advice": "尝试变式题"
+      },
+      {
+        "score": 2,
+        "basis": "标准选项 A，忽略首尾空格和大小写，完全匹配得满分",
+        "cause": "",
+        "advice": "尝试变式题"
+      },
+      {
+        "score": 2,
+        "basis": "标准选项 A，忽略首尾空格和大小写，完全匹配得满分",
+        "cause": "",
+        "advice": "尝试变式题"
+      },
+      {
+        "score": 2,
+        "basis": "标准选项 A，忽略首尾空格和大小写，完全匹配得满分",
+        "cause": "",
+        "advice": "尝试变式题"
+      },
+      {
+        "score": 2,
+        "basis": "标准选项 A，忽略首尾空格和大小写，完全匹配得满分",
+        "cause": "",
+        "advice": "尝试变式题"
+      },
+      {
+        "score": 2,
+        "basis": "标准选项 A，忽略首尾空格和大小写，完全匹配得满分",
+        "cause": "",
+        "advice": "尝试变式题"
+      },
+      {
+        "score": 2,
+        "basis": "标准选项 A，忽略首尾空格和大小写，完全匹配得满分",
+        "cause": "",
+        "advice": "尝试变式题"
+      },
+      {
+        "score": 2,
+        "basis": "标准选项 A，忽略首尾空格和大小写，完全匹配得满分",
+        "cause": "",
+        "advice": "尝试变式题"
+      },
+      {
+        "score": 2,
+        "basis": "标准选项 A，忽略首尾空格和大小写，完全匹配得满分",
+        "cause": "",
+        "advice": "尝试变式题"
+      },
+      {
+        "score": 2,
+        "basis": "标准选项 A，忽略首尾空格和大小写，完全匹配得满分",
+        "cause": "",
+        "advice": "尝试变式题"
+      },
+      {
+        "score": 2,
+        "basis": "标准选项 A，忽略首尾空格和大小写，完全匹配得满分",
+        "cause": "",
+        "advice": "尝试变式题"
+      },
+      {
+        "score": 2,
+        "basis": "标准选项 A，忽略首尾空格和大小写，完全匹配得满分",
+        "cause": "",
+        "advice": "尝试变式题"
+      },
+      {
+        "score": 2,
+        "basis": "标准选项 A，忽略首尾空格和大小写，完全匹配得满分",
+        "cause": "",
+        "advice": "尝试变式题"
+      },
+      {
+        "score": 2,
+        "basis": "标准选项 A，忽略首尾空格和大小写，完全匹配得满分",
+        "cause": "",
+        "advice": "尝试变式题"
+      },
+      {
+        "score": 0,
+        "basis": "标准选项 A，忽略首尾空格和大小写，完全匹配得满分",
+        "cause": "选项判断有误",
+        "advice": "复盘各选项并独立重做"
+      },
+      {
+        "score": 0,
+        "basis": "标准选项 A，忽略首尾空格和大小写，完全匹配得满分",
+        "cause": "选项判断有误",
+        "advice": "复盘各选项并独立重做"
+      },
+      {
+        "score": 0,
+        "basis": "标准选项 A，忽略首尾空格和大小写，完全匹配得满分",
+        "cause": "选项判断有误",
+        "advice": "复盘各选项并独立重做"
+      },
+      {
+        "score": 0,
+        "basis": "标准选项 A，忽略首尾空格和大小写，完全匹配得满分",
+        "cause": "选项判断有误",
+        "advice": "复盘各选项并独立重做"
+      },
+      {
+        "score": 0,
+        "basis": "标准选项 A，忽略首尾空格和大小写，完全匹配得满分",
+        "cause": "选项判断有误",
+        "advice": "复盘各选项并独立重做"
+      },
+      {
+        "score": 0,
+        "basis": "标准选项 A，忽略首尾空格和大小写，完全匹配得满分",
+        "cause": "选项判断有误",
+        "advice": "复盘各选项并独立重做"
+      },
+      {
+        "score": 0,
+        "basis": "标准选项 A，忽略首尾空格和大小写，完全匹配得满分",
+        "cause": "选项判断有误",
+        "advice": "复盘各选项并独立重做"
+      },
+      {
+        "score": 0,
+        "basis": "标准选项 A，忽略首尾空格和大小写，完全匹配得满分",
+        "cause": "选项判断有误",
+        "advice": "复盘各选项并独立重做"
+      },
+      {
+        "score": 0,
+        "basis": "标准选项 A，忽略首尾空格和大小写，完全匹配得满分",
+        "cause": "选项判断有误",
+        "advice": "复盘各选项并独立重做"
+      },
+      {
+        "score": 0,
+        "basis": "标准选项 A，忽略首尾空格和大小写，完全匹配得满分",
+        "cause": "选项判断有误",
+        "advice": "复盘各选项并独立重做"
+      },
+      {
+        "score": 0,
+        "basis": "标准选项 A，忽略首尾空格和大小写，完全匹配得满分",
+        "cause": "选项判断有误",
+        "advice": "复盘各选项并独立重做"
+      }
+    ],
+    "workspaceId": "312e9f38-c98a-4fdc-9d98-aa511bf9fdab",
+    "profileInstanceId": null,
+    "assessmentType": "simulation",
+    "gradeRevision": 1,
+    "scopeTarget": {
+      "galaxyIds": [
+        "6ee1f7c7-79e9-541a-bc27-dcda204cc129"
+      ],
+      "noteIds": [],
+      "eligible": true,
+      "reason": ""
+    }
+  },
+  "separateMetrics": {
+    "mock": {
+      "conditionMode": "all",
+      "conditions": [
+        {
+          "criterionIndex": null,
+          "id": "83351d28-9046-5406-ad10-a5d692d96770",
+          "kind": "mock-score",
+          "knowledgeId": null,
+          "label": "simulation >=80",
+          "operator": "at-least",
+          "personalScope": null,
+          "scale": 100,
+          "taskId": null,
+          "threshold": 80
+        }
+      ],
+      "dayBudgetMinutes": 40,
+      "deadline": "2027-01-25",
+      "history": [
+        {
+          "at": "2026-12-26T11:07:52.622110+00:00",
+          "id": "b6354d91-f03b-5721-a029-01cab1c062e7",
+          "operation": "create",
+          "reason": null,
+          "removedConditionIds": []
+        },
+        {
+          "id": "95ec4a96-f5cf-5df3-8a81-5f8b9a017973",
+          "operation": "bind-exam",
+          "at": "2026-12-26T11:07:53.417990+00:00",
+          "reason": null,
+          "evidenceId": "e56e6183-b64f-5626-bd55-02c4b2cf08fc"
+        }
+      ],
+      "id": "39559df1-2f2f-5dcd-8676-1d2101a94784",
+      "outcome": "Synthetic agreement: each metric differs",
+      "restDays": [],
+      "revision": 2,
+      "scope": "E3 CSAPP examination",
+      "stageRecords": [
+        {
+          "done": false,
+          "id": "c8073e51-8319-5aaf-ab8a-83e45a48ca7e",
+          "knowledgeId": "a59e8cba-3ea9-53ed-b4c0-e6960f4d2f1e",
+          "nodeId": "a59e8cba-3ea9-53ed-b4c0-e6960f4d2f1e",
+          "skipped": "",
+          "taskId": null,
+          "title": "CSAPP cache practice"
+        }
+      ],
+      "state": "active",
+      "types": [
+        "考试"
+      ],
+      "evidence": [
+        {
+          "id": "e56e6183-b64f-5626-bd55-02c4b2cf08fc",
+          "conditionId": "83351d28-9046-5406-ad10-a5d692d96770",
+          "state": "active",
+          "version": 1,
+          "recordedAt": "2026-12-26T11:07:53.417990+00:00",
+          "kind": "exam-attempt",
+          "examId": "a5bd00d41fbd417e8461018550fe46a5"
+        }
+      ],
+      "assessment": {
+        "status": "not-met",
+        "conditions": [
+          {
+            "id": "83351d28-9046-5406-ad10-a5d692d96770",
+            "kind": "mock-score",
+            "status": "not-met",
+            "observations": [
+              {
+                "examId": "a5bd00d41fbd417e8461018550fe46a5",
+                "revision": 1,
+                "score": 78,
+                "maxScore": 100,
+                "provenance": "actual-submitted-mock",
+                "evidenceId": "e56e6183-b64f-5626-bd55-02c4b2cf08fc",
+                "evidenceVersion": 1,
+                "status": "not-met"
+              }
+            ],
+            "reason": "已绑定实际提交并完成评分的模拟卷；不等于正式成绩。",
+            "fingerprint": "e548c58125fea5ca76bc3da436ccf2bffad8d6d0a2c9aeb58ddc5f80bb8b7139"
+          }
+        ],
+        "metrics": {
+          "mock": [
+            {
+              "examId": "a5bd00d41fbd417e8461018550fe46a5",
+              "revision": 1,
+              "score": 78,
+              "maxScore": 100,
+              "provenance": "actual-submitted-mock",
+              "evidenceId": "e56e6183-b64f-5626-bd55-02c4b2cf08fc",
+              "evidenceVersion": 1,
+              "status": "not-met",
+              "conditionId": "83351d28-9046-5406-ad10-a5d692d96770"
+            }
+          ],
+          "official": [],
+          "independent": []
+        },
+        "fingerprint": "38ec460aee48695adbdcd5e2d614b6a81cf4aace4bef43df6752f9edecf320e5"
+      },
+      "currentStatus": "not-met",
+      "effectiveActive": true
+    },
+    "formal": {
+      "conditionMode": "all",
+      "conditions": [
+        {
+          "criterionIndex": null,
+          "id": "f78ac55b-d0b9-5904-895e-242d7a74acef",
+          "kind": "official-score",
+          "knowledgeId": null,
+          "label": "formal >=80",
+          "operator": "at-least",
+          "personalScope": null,
+          "scale": 100,
+          "taskId": null,
+          "threshold": 80
+        }
+      ],
+      "dayBudgetMinutes": 40,
+      "deadline": "2027-01-25",
+      "history": [
+        {
+          "at": "2026-12-26T11:07:52.662413+00:00",
+          "id": "b41056b9-134a-5c20-b5a0-b30ec97af812",
+          "operation": "create",
+          "reason": null,
+          "removedConditionIds": []
+        },
+        {
+          "id": "93b6af8f-7ca4-510f-b238-479e84912f4f",
+          "operation": "record-official",
+          "at": "2026-12-26T11:07:53.452131+00:00",
+          "reason": null,
+          "evidenceId": "c561073d-9d5c-5170-bafe-5c6d3b08936a"
+        }
+      ],
+      "id": "ccaa336c-cb70-569f-9157-e00ea33d7eb1",
+      "outcome": "Synthetic agreement: each metric differs",
+      "restDays": [],
+      "revision": 2,
+      "scope": "E3 actual external exam",
+      "stageRecords": [
+        {
+          "done": false,
+          "id": "b16d2c88-1703-5725-8f17-91d315f41bb4",
+          "knowledgeId": "a59e8cba-3ea9-53ed-b4c0-e6960f4d2f1e",
+          "nodeId": "a59e8cba-3ea9-53ed-b4c0-e6960f4d2f1e",
+          "skipped": "",
+          "taskId": null,
+          "title": "CSAPP cache practice"
+        }
+      ],
+      "state": "active",
+      "types": [
+        "考试"
+      ],
+      "evidence": [
+        {
+          "id": "c561073d-9d5c-5170-bafe-5c6d3b08936a",
+          "conditionId": "f78ac55b-d0b9-5904-895e-242d7a74acef",
+          "state": "active",
+          "version": 1,
+          "recordedAt": "2026-12-26T11:07:53.452131+00:00",
+          "kind": "official-record",
+          "result": {
+            "score": 85,
+            "maxScore": 100
+          },
+          "source": "Synthetic school assessment evidence",
+          "proofStatus": "user-attested-external",
+          "attested": true
+        }
+      ],
+      "assessment": {
+        "status": "met",
+        "conditions": [
+          {
+            "id": "f78ac55b-d0b9-5904-895e-242d7a74acef",
+            "kind": "official-score",
+            "status": "met",
+            "observations": [
+              {
+                "evidenceId": "c561073d-9d5c-5170-bafe-5c6d3b08936a",
+                "evidenceVersion": 1,
+                "provenance": "user-attested-external",
+                "sourceProvided": true,
+                "score": 85,
+                "maxScore": 100,
+                "status": "met"
+              }
+            ],
+            "reason": "用户明确确认的外部成绩凭据，未联网核验；非模拟分数。",
+            "fingerprint": "5d651fea60d099ea9b0a9e8b7baabaffb0d49acc57e670e5d2c64e0b69744a07"
+          }
+        ],
+        "metrics": {
+          "mock": [],
+          "official": [
+            {
+              "evidenceId": "c561073d-9d5c-5170-bafe-5c6d3b08936a",
+              "evidenceVersion": 1,
+              "provenance": "user-attested-external",
+              "sourceProvided": true,
+              "score": 85,
+              "maxScore": 100,
+              "status": "met",
+              "conditionId": "f78ac55b-d0b9-5904-895e-242d7a74acef"
+            }
+          ],
+          "independent": []
+        },
+        "fingerprint": "a54d011ffac19c23274e174438be43050afbb003d94096a213e01d03f0466bc5"
+      },
+      "currentStatus": "met",
+      "effectiveActive": true
+    }
+  },
+  "pdf": {
+    "paper": {
+      "id": "3a79338f51464083aad5c27957957009",
+      "mode": "模拟卷",
+      "scope": "E3 synthetic CSAPP",
+      "kind": "简答",
+      "difficulty": "中等",
+      "minutes": 30,
+      "points": 10,
+      "count": 3,
+      "questions": [
+        "E3 derivation: state the cache mapping formula.",
+        "E3 implementation: write pseudocode for indexing.",
+        "E3 independent evidence: explain observed cache behavior."
+      ],
+      "modules": [
+        "E3 math",
+        "E3 code",
+        "E3 evidence"
+      ],
+      "total": 30,
+      "managedE3": true,
+      "rubrics": [
+        {
+          "kind": "简答",
+          "maxPoints": 10,
+          "questionDigest": "e2a4b44414fe176106d16315b0163131d69c6d4f6377326c65360e1c9ce39a36",
+          "criterion": "根据原题完成可核对的回答；仅对此题证据给分，关键错误不得满分。"
+        },
+        {
+          "kind": "简答",
+          "maxPoints": 10,
+          "questionDigest": "ea1906554af7e244b77da3ecb560e63b4644f3782e20348df9fb19a1def1bcb1",
+          "criterion": "根据原题完成可核对的回答；仅对此题证据给分，关键错误不得满分。"
+        },
+        {
+          "kind": "简答",
+          "maxPoints": 10,
+          "questionDigest": "43dc8762ebab67a3bdb68ee4d314cd8bdd8406cc9a11aff092af0581f5e8c78b",
+          "criterion": "根据原题完成可核对的回答；仅对此题证据给分，关键错误不得满分。"
+        }
+      ],
+      "objectiveRefs": [
+        null,
+        null,
+        null
+      ],
+      "scopeTarget": {
+        "galaxyIds": [
+          "6ee1f7c7-79e9-541a-bc27-dcda204cc129"
+        ],
+        "noteIds": []
+      },
+      "goalId": "39559df1-2f2f-5dcd-8676-1d2101a94784",
+      "generationReceipt": {
+        "id": "718d5ea99e324949af47faa2275fe8ba",
+        "provider": {
+          "mode": "local",
+          "model": "E3-owned-synthetic"
+        },
+        "requestBinding": "d4293c614c529c74cc5b6b106d89cf87727bf3244790d7c5b24fe5b79eade204",
+        "outputTokens": 23,
+        "outputEstimated": false,
+        "inputChars": 1831,
+        "calls": 1,
+        "feeCents": 0,
+        "elapsedMs": 0
+      }
+    },
+    "answers": [
+      "s=(addr >> b) & mask\nx^2",
+      "def cache_index(addr):\n    return addr & 31",
+      ""
+    ],
+    "marked": [
+      true,
+      false,
+      true
+    ],
+    "pdfAnswers": [
+      {
+        "index": 2,
+        "filename": "e3-owned.pdf",
+        "digest": "86cf60407e870533dfee6c71a01cfdaf15f8af13a0ff541b1679addc7769f757",
+        "status": "extracted",
+        "textLength": 42
+      }
+    ],
+    "id": "3a79338f51464083aad5c27957957009",
+    "deadline": 1798285073.6178777,
+    "submitted": false,
+    "revision": 2,
+    "expired": false,
+    "workspaceId": "312e9f38-c98a-4fdc-9d98-aa511bf9fdab",
+    "profileInstanceId": null,
+    "assessmentType": "simulation",
+    "gradeRevision": 2,
+    "scopeTarget": {
+      "galaxyIds": [
+        "6ee1f7c7-79e9-541a-bc27-dcda204cc129"
+      ],
+      "noteIds": [],
+      "eligible": true,
+      "reason": ""
+    }
+  },
+  "nativeTask": {
+    "ask": {
+      "workspaceId": "312e9f38-c98a-4fdc-9d98-aa511bf9fdab",
+      "profileInstanceId": null,
+      "taskId": "792c8b3f-769e-4ac8-a9eb-3005b43eaf69",
+      "state": {
+        "revision": 1,
+        "history": [],
+        "current": {
+          "index": 0,
+          "question": "E3 synthetic independently explain the actual technique.",
+          "questionReceipt": {
+            "id": "bf9b6731-9ae3-485d-8d1a-50146b534ff0",
+            "attemptId": "8d33014c-5dde-4135-be94-e63fb6e9a14b",
+            "resultDigest": "13a50b073722d205dc3d05a4db9ad4caaab964ce1e44c28d5c1a49f240f1c88b",
+            "usedEvidence": [
+              {
+                "kind": "criterion",
+                "sourceId": "792c8b3f-769e-4ac8-a9eb-3005b43eaf69:criterion:0",
+                "sourceVersion": "9e8111f3934d03fff6bb9e94e6d8b1494b8f8a2887a3bc8bf8d840bba817d644",
+                "offset": 0,
+                "length": 36
+              }
+            ]
+          }
+        },
+        "count": 1,
+        "limit": 2
+      },
+      "attemptId": "8d33014c-5dde-4135-be94-e63fb6e9a14b",
+      "receiptId": "bf9b6731-9ae3-485d-8d1a-50146b534ff0",
+      "usage": {
+        "provider": {
+          "mode": "local",
+          "runnerId": "internal-native-evaluation-v1",
+          "model": "E3-owned-synthetic"
+        },
+        "attemptId": "8d33014c-5dde-4135-be94-e63fb6e9a14b",
+        "requestBinding": "ceb8af23073c076cbf7288dadc23e1763cf76d9249fed548ad555d371221192e",
+        "calls": 1,
+        "inputChars": 2872,
+        "outputTokens": 23,
+        "outputEstimated": false,
+        "elapsedMs": 14,
+        "billing": "free",
+        "feeCents": 0,
+        "receiptId": "bf9b6731-9ae3-485d-8d1a-50146b534ff0"
+      },
+      "authorization": null,
+      "replayed": false
+    },
+    "replayed": {
+      "workspaceId": "312e9f38-c98a-4fdc-9d98-aa511bf9fdab",
+      "profileInstanceId": null,
+      "taskId": "792c8b3f-769e-4ac8-a9eb-3005b43eaf69",
+      "state": {
+        "revision": 1,
+        "history": [],
+        "current": {
+          "index": 0,
+          "question": "E3 synthetic independently explain the actual technique.",
+          "questionReceipt": {
+            "id": "bf9b6731-9ae3-485d-8d1a-50146b534ff0",
+            "attemptId": "8d33014c-5dde-4135-be94-e63fb6e9a14b",
+            "resultDigest": "13a50b073722d205dc3d05a4db9ad4caaab964ce1e44c28d5c1a49f240f1c88b",
+            "usedEvidence": [
+              {
+                "kind": "criterion",
+                "sourceId": "792c8b3f-769e-4ac8-a9eb-3005b43eaf69:criterion:0",
+                "sourceVersion": "9e8111f3934d03fff6bb9e94e6d8b1494b8f8a2887a3bc8bf8d840bba817d644",
+                "offset": 0,
+                "length": 36
+              }
+            ]
+          }
+        },
+        "count": 1,
+        "limit": 2
+      },
+      "attemptId": "8d33014c-5dde-4135-be94-e63fb6e9a14b",
+      "receiptId": "bf9b6731-9ae3-485d-8d1a-50146b534ff0",
+      "usage": {
+        "attemptId": "8d33014c-5dde-4135-be94-e63fb6e9a14b",
+        "billing": "free",
+        "calls": 1,
+        "elapsedMs": 14,
+        "feeCents": 0,
+        "inputChars": 2872,
+        "outputEstimated": false,
+        "outputTokens": 23,
+        "provider": {
+          "mode": "local",
+          "model": "E3-owned-synthetic",
+          "runnerId": "internal-native-evaluation-v1"
+        },
+        "receiptId": "bf9b6731-9ae3-485d-8d1a-50146b534ff0",
+        "requestBinding": "ceb8af23073c076cbf7288dadc23e1763cf76d9249fed548ad555d371221192e"
+      },
+      "authorization": null,
+      "replayed": true
+    },
+    "answer": {
+      "workspaceId": "312e9f38-c98a-4fdc-9d98-aa511bf9fdab",
+      "profileInstanceId": null,
+      "taskId": "792c8b3f-769e-4ac8-a9eb-3005b43eaf69",
+      "state": {
+        "revision": 2,
+        "history": [
+          {
+            "index": 0,
+            "question": "E3 synthetic independently explain the actual technique.",
+            "questionReceipt": {
+              "id": "bf9b6731-9ae3-485d-8d1a-50146b534ff0",
+              "attemptId": "8d33014c-5dde-4135-be94-e63fb6e9a14b",
+              "resultDigest": "13a50b073722d205dc3d05a4db9ad4caaab964ce1e44c28d5c1a49f240f1c88b",
+              "usedEvidence": [
+                {
+                  "kind": "criterion",
+                  "sourceId": "792c8b3f-769e-4ac8-a9eb-3005b43eaf69:criterion:0",
+                  "sourceVersion": "9e8111f3934d03fff6bb9e94e6d8b1494b8f8a2887a3bc8bf8d840bba817d644",
+                  "offset": 0,
+                  "length": 36
+                }
+              ]
+            },
+            "mode": "独立",
+            "answer": "E3 independent answer marker",
+            "score": 4,
+            "reason": "Synthetic independently evaluated answer; criterion and source binding verified.",
+            "confidence": "high",
+            "critical_error": false,
+            "sufficient": true,
+            "passed": true,
+            "at": "2026-12-26T11:07:55.033608+00:00",
+            "evaluationReceipt": {
+              "id": "ca59ac77-5ba2-4c81-a7f9-80f19c74e1a6",
+              "attemptId": "137e5040-d610-4147-a041-8620cb692305",
+              "resultDigest": "d2fc664ea4966241b0d74b9b7e6e5a6e250617343152878b451401f7d06d15c2",
+              "usedEvidence": [
+                {
+                  "kind": "criterion",
+                  "sourceId": "792c8b3f-769e-4ac8-a9eb-3005b43eaf69:criterion:0",
+                  "sourceVersion": "9e8111f3934d03fff6bb9e94e6d8b1494b8f8a2887a3bc8bf8d840bba817d644",
+                  "offset": 0,
+                  "length": 36
+                },
+                {
+                  "kind": "question",
+                  "sourceId": "137e5040-d610-4147-a041-8620cb692305:question",
+                  "sourceVersion": "6fc00e8be102009c9b3181ecee629efab3e8cda5c61a92414d296447bb13de3c",
+                  "offset": 0,
+                  "length": 56
+                },
+                {
+                  "kind": "answer",
+                  "sourceId": "137e5040-d610-4147-a041-8620cb692305:answer",
+                  "sourceVersion": "fb7cddd5573940e1f5edff3ca4e4199c5d41b0aacd406dc5150ae5b0e5ea6ad7",
+                  "offset": 0,
+                  "length": 28
+                }
+              ]
+            }
+          }
+        ],
+        "current": null,
+        "count": 1,
+        "limit": 2,
+        "credited": 0
+      },
+      "attemptId": "137e5040-d610-4147-a041-8620cb692305",
+      "receiptId": "ca59ac77-5ba2-4c81-a7f9-80f19c74e1a6",
+      "usage": {
+        "provider": {
+          "mode": "local",
+          "runnerId": "internal-native-evaluation-v1",
+          "model": "E3-owned-synthetic"
+        },
+        "attemptId": "137e5040-d610-4147-a041-8620cb692305",
+        "requestBinding": "7c511b22f9d1fab8fff1d4826fdb03e96186fc32205f73880710ad2d39a18133",
+        "calls": 1,
+        "inputChars": 3790,
+        "outputTokens": 23,
+        "outputEstimated": false,
+        "elapsedMs": 0,
+        "billing": "free",
+        "feeCents": 0,
+        "receiptId": "ca59ac77-5ba2-4c81-a7f9-80f19c74e1a6"
+      },
+      "authorization": null,
+      "replayed": false
+    },
+    "state": {
+      "revision": 2,
+      "history": [
+        {
+          "index": 0,
+          "question": "E3 synthetic independently explain the actual technique.",
+          "questionReceipt": {
+            "id": "bf9b6731-9ae3-485d-8d1a-50146b534ff0",
+            "attemptId": "8d33014c-5dde-4135-be94-e63fb6e9a14b",
+            "resultDigest": "13a50b073722d205dc3d05a4db9ad4caaab964ce1e44c28d5c1a49f240f1c88b",
+            "usedEvidence": [
+              {
+                "kind": "criterion",
+                "sourceId": "792c8b3f-769e-4ac8-a9eb-3005b43eaf69:criterion:0",
+                "sourceVersion": "9e8111f3934d03fff6bb9e94e6d8b1494b8f8a2887a3bc8bf8d840bba817d644",
+                "offset": 0,
+                "length": 36
+              }
+            ]
+          },
+          "mode": "独立",
+          "answer": "E3 independent answer marker",
+          "score": 4,
+          "reason": "Synthetic independently evaluated answer; criterion and source binding verified.",
+          "confidence": "high",
+          "critical_error": false,
+          "sufficient": true,
+          "passed": true,
+          "at": "2026-12-26T11:07:55.033608+00:00",
+          "evaluationReceipt": {
+            "id": "ca59ac77-5ba2-4c81-a7f9-80f19c74e1a6",
+            "attemptId": "137e5040-d610-4147-a041-8620cb692305",
+            "resultDigest": "d2fc664ea4966241b0d74b9b7e6e5a6e250617343152878b451401f7d06d15c2",
+            "usedEvidence": [
+              {
+                "kind": "criterion",
+                "sourceId": "792c8b3f-769e-4ac8-a9eb-3005b43eaf69:criterion:0",
+                "sourceVersion": "9e8111f3934d03fff6bb9e94e6d8b1494b8f8a2887a3bc8bf8d840bba817d644",
+                "offset": 0,
+                "length": 36
+              },
+              {
+                "kind": "question",
+                "sourceId": "137e5040-d610-4147-a041-8620cb692305:question",
+                "sourceVersion": "6fc00e8be102009c9b3181ecee629efab3e8cda5c61a92414d296447bb13de3c",
+                "offset": 0,
+                "length": 56
+              },
+              {
+                "kind": "answer",
+                "sourceId": "137e5040-d610-4147-a041-8620cb692305:answer",
+                "sourceVersion": "fb7cddd5573940e1f5edff3ca4e4199c5d41b0aacd406dc5150ae5b0e5ea6ad7",
+                "offset": 0,
+                "length": 28
+              }
+            ]
+          }
+        }
+      ],
+      "current": null,
+      "count": 1,
+      "limit": 2
+    }
+  },
+  "nativeCalls": [
+    {
+      "phase": "probe",
+      "tool": "cognisphere_connection_probe",
+      "wireSHA256": "3a266e284599f8df31441bcd2e3c389c7a4796f2b3de6af30cc712eec13de6d2",
+      "chars": 571,
+      "containsAuthorization": false
+    },
+    {
+      "phase": "paper",
+      "tool": "submit_evaluation_result",
+      "wireSHA256": "5e3cef6dbe289120ba7f8fbedd74d20747f91956bc3eaf70266d29b49dbabcf1",
+      "chars": 1830,
+      "containsAuthorization": false
+    },
+    {
+      "phase": "paper",
+      "tool": "submit_evaluation_result",
+      "wireSHA256": "8c4460418a1d33de585a0426f71d32529973e6210db9417b8d086e70fc232a39",
+      "chars": 1831,
+      "containsAuthorization": false
+    },
+    {
+      "phase": "paper",
+      "tool": "submit_evaluation_result",
+      "wireSHA256": "bf09773afdd166aa8bb2e6abdd250709b3178c76ce55870d338320320ad45feb",
+      "chars": 1831,
+      "containsAuthorization": false
+    },
+    {
+      "phase": "paper",
+      "tool": "submit_evaluation_result",
+      "wireSHA256": "adc7810e925b0cfa6f71f258355ae088ce2dacd438d86a39c278b4bae4f05ff2",
+      "chars": 1831,
+      "containsAuthorization": false
+    },
+    {
+      "phase": "question",
+      "tool": "submit_evaluation_result",
+      "wireSHA256": "9a69e25ca5ed36ab9364643de8f489778b9275207026ed61e9e415f14fe3b679",
+      "chars": 2872,
+      "containsAuthorization": false
+    },
+    {
+      "phase": "grade",
+      "tool": "submit_evaluation_result",
+      "wireSHA256": "d3e403d41f23e970b06d9ab48272e0c2f62a47530959cd43caac2111c8efbc8b",
+      "chars": 3790,
+      "containsAuthorization": false
+    },
+    {
+      "phase": "probe",
+      "tool": "cognisphere_connection_probe",
+      "wireSHA256": "3a266e284599f8df31441bcd2e3c389c7a4796f2b3de6af30cc712eec13de6d2",
+      "chars": 571,
+      "containsAuthorization": false
+    },
+    {
+      "phase": "grade",
+      "tool": "submit_evaluation_result",
+      "wireSHA256": "fda1dc576de24e884921b0d61a78fe995b720935beff7d9c45a36c2c3ccf128c",
+      "chars": 3627,
+      "containsAuthorization": false
+    },
+    {
+      "phase": "grade",
+      "tool": "submit_evaluation_result",
+      "wireSHA256": "fda1dc576de24e884921b0d61a78fe995b720935beff7d9c45a36c2c3ccf128c",
+      "chars": 3627,
+      "containsAuthorization": false
+    },
+    {
+      "phase": "appeal",
+      "tool": "submit_evaluation_result",
+      "wireSHA256": "ad56bddb0ade5e0eadf7a1083d903b2506be47f39b43c434a01648ec7f44d5e7",
+      "chars": 2867,
+      "containsAuthorization": false
+    }
+  ],
+  "nativeExam": {
+    "final": {
+      "paper": {
+        "id": "3a79338f51464083aad5c27957957009",
+        "mode": "模拟卷",
+        "scope": "E3 synthetic CSAPP",
+        "kind": "简答",
+        "difficulty": "中等",
+        "minutes": 30,
+        "points": 10,
+        "count": 3,
+        "questions": [
+          "E3 derivation: state the cache mapping formula.",
+          "E3 implementation: write pseudocode for indexing.",
+          "E3 independent evidence: explain observed cache behavior."
+        ],
+        "modules": [
+          "E3 math",
+          "E3 code",
+          "E3 evidence"
+        ],
+        "total": 30,
+        "managedE3": true,
+        "rubrics": [
+          {
+            "kind": "简答",
+            "maxPoints": 10,
+            "questionDigest": "e2a4b44414fe176106d16315b0163131d69c6d4f6377326c65360e1c9ce39a36",
+            "criterion": "根据原题完成可核对的回答；仅对此题证据给分，关键错误不得满分。"
+          },
+          {
+            "kind": "简答",
+            "maxPoints": 10,
+            "questionDigest": "ea1906554af7e244b77da3ecb560e63b4644f3782e20348df9fb19a1def1bcb1",
+            "criterion": "根据原题完成可核对的回答；仅对此题证据给分，关键错误不得满分。"
+          },
+          {
+            "kind": "简答",
+            "maxPoints": 10,
+            "questionDigest": "43dc8762ebab67a3bdb68ee4d314cd8bdd8406cc9a11aff092af0581f5e8c78b",
+            "criterion": "根据原题完成可核对的回答；仅对此题证据给分，关键错误不得满分。"
+          }
+        ],
+        "objectiveRefs": [
+          null,
+          null,
+          null
+        ],
+        "scopeTarget": {
+          "galaxyIds": [
+            "6ee1f7c7-79e9-541a-bc27-dcda204cc129"
+          ],
+          "noteIds": []
+        },
+        "goalId": "39559df1-2f2f-5dcd-8676-1d2101a94784",
+        "generationReceipt": {
+          "id": "718d5ea99e324949af47faa2275fe8ba",
+          "provider": {
+            "mode": "local",
+            "model": "E3-owned-synthetic"
+          },
+          "requestBinding": "d4293c614c529c74cc5b6b106d89cf87727bf3244790d7c5b24fe5b79eade204",
+          "outputTokens": 23,
+          "outputEstimated": false,
+          "inputChars": 1831,
+          "calls": 1,
+          "feeCents": 0,
+          "elapsedMs": 0
+        }
+      },
+      "answers": [
+        "s=(addr >> b) & mask\nx^2",
+        "def cache_index(addr):\n    return addr & 31",
+        ""
+      ],
+      "marked": [
+        true,
+        false,
+        true
+      ],
+      "pdfAnswers": [
+        {
+          "index": 2,
+          "filename": "e3-owned.pdf",
+          "digest": "86cf60407e870533dfee6c71a01cfdaf15f8af13a0ff541b1679addc7769f757",
+          "status": "extracted",
+          "textLength": 42
+        }
+      ],
+      "submitted_at": 1798283277.2661207,
+      "grades": [
+        {
+          "score": 6,
+          "basis": "Synthetic actual submitted source",
+          "cause": "Synthetic missing detail",
+          "advice": "Retest independently",
+          "confidence": "high",
+          "sufficient": true,
+          "criticalError": false
+        },
+        {
+          "score": 8,
+          "basis": "Synthetic actual submitted source",
+          "cause": "Synthetic missing detail",
+          "advice": "Retest independently",
+          "confidence": "high",
+          "sufficient": true,
+          "criticalError": false
+        },
+        {
+          "score": 8,
+          "basis": "Synthetic actual submitted source",
+          "cause": "Synthetic missing detail",
+          "advice": "Retest independently",
+          "confidence": "high",
+          "sufficient": true,
+          "criticalError": false
+        }
+      ],
+      "gradeVersions": [
+        [
+          {
+            "score": 8,
+            "basis": "Synthetic actual submitted source",
+            "cause": "Synthetic missing detail",
+            "advice": "Retest independently",
+            "confidence": "high",
+            "sufficient": true,
+            "criticalError": false,
+            "version": 1,
+            "receipt": {
+              "id": "b5babcfca17c4d6fb7c6d8be7fb3c6a9",
+              "provider": {
+                "mode": "local",
+                "model": "E3-owned-synthetic"
+              },
+              "requestBinding": "bdf308dd4a07a032242a693abd468c69df8285a0cca2382a295028509149719c",
+              "outputTokens": 23,
+              "outputEstimated": false,
+              "inputChars": 3627,
+              "calls": 1,
+              "feeCents": 0,
+              "elapsedMs": 31
+            },
+            "evidenceDigest": "170ea7b7e98f3f8fff54e442d094662a3fe3a2250334dc900cb6d7bedac19d76",
+            "state": "accepted",
+            "at": 1798283277.827243,
+            "kind": "initial"
+          },
+          {
+            "score": 6,
+            "basis": "Synthetic actual submitted source",
+            "cause": "Synthetic missing detail",
+            "advice": "Retest independently",
+            "confidence": "high",
+            "sufficient": true,
+            "criticalError": false,
+            "version": 2,
+            "state": "accepted",
+            "kind": "appeal",
+            "at": 1798283278.1664536,
+            "receipt": {
+              "id": "36503cce19714b0f928ef28ed9b094eb",
+              "provider": {
+                "mode": "local",
+                "model": "E3-owned-synthetic"
+              },
+              "requestBinding": "f25494ad532c3b9d2f8312524b8b607a2e50576b29fe46d51a03b5f086ce3b8d",
+              "outputTokens": 23,
+              "outputEstimated": false,
+              "inputChars": 2867,
+              "calls": 1,
+              "feeCents": 0,
+              "elapsedMs": 15
+            },
+            "evidenceDigest": "43e33f077d98e05c29116336140eeb192bf1499fffd41a9fcc58b45ca2730c53",
+            "objection": "E3 concrete appeal",
+            "reason": "Synthetic actual submitted source"
+          }
+        ],
+        [
+          {
+            "score": 8,
+            "basis": "Synthetic actual submitted source",
+            "cause": "Synthetic missing detail",
+            "advice": "Retest independently",
+            "confidence": "high",
+            "sufficient": true,
+            "criticalError": false,
+            "version": 1,
+            "receipt": {
+              "id": "b5babcfca17c4d6fb7c6d8be7fb3c6a9",
+              "provider": {
+                "mode": "local",
+                "model": "E3-owned-synthetic"
+              },
+              "requestBinding": "bdf308dd4a07a032242a693abd468c69df8285a0cca2382a295028509149719c",
+              "outputTokens": 23,
+              "outputEstimated": false,
+              "inputChars": 3627,
+              "calls": 1,
+              "feeCents": 0,
+              "elapsedMs": 31
+            },
+            "evidenceDigest": "08638bd4159fe8b0f21b48eb9e541b3d8e0be19b9ea8dc70f195fa73338dad9c",
+            "state": "accepted",
+            "at": 1798283277.827243,
+            "kind": "initial"
+          }
+        ],
+        [
+          {
+            "score": 8,
+            "basis": "Synthetic actual submitted source",
+            "cause": "Synthetic missing detail",
+            "advice": "Retest independently",
+            "confidence": "high",
+            "sufficient": true,
+            "criticalError": false,
+            "version": 1,
+            "receipt": {
+              "id": "b5babcfca17c4d6fb7c6d8be7fb3c6a9",
+              "provider": {
+                "mode": "local",
+                "model": "E3-owned-synthetic"
+              },
+              "requestBinding": "bdf308dd4a07a032242a693abd468c69df8285a0cca2382a295028509149719c",
+              "outputTokens": 23,
+              "outputEstimated": false,
+              "inputChars": 3627,
+              "calls": 1,
+              "feeCents": 0,
+              "elapsedMs": 31
+            },
+            "evidenceDigest": "61e7a4807c657e0f32f1fffdbd5467e3a98d834c33c9991afba3a436e40db9a4",
+            "state": "accepted",
+            "at": 1798283277.827243,
+            "kind": "initial"
+          }
+        ]
+      ],
+      "pendingAssessments": [],
+      "correctionHistoryPreserved": true,
+      "causes": [
+        "遗漏推导",
+        "遗漏计算",
+        "证据不完整"
+      ],
+      "id": "3a79338f51464083aad5c27957957009",
+      "deadline": 1798285073.6178777,
+      "submitted": true,
+      "revision": 6,
+      "expired": false,
+      "workspaceId": "312e9f38-c98a-4fdc-9d98-aa511bf9fdab",
+      "profileInstanceId": null,
+      "assessmentType": "simulation",
+      "gradeRevision": 6,
+      "scopeTarget": {
+        "galaxyIds": [
+          "6ee1f7c7-79e9-541a-bc27-dcda204cc129"
+        ],
+        "noteIds": [],
+        "eligible": true,
+        "reason": ""
+      },
+      "diagnosisAction": {
+        "goalId": "39559df1-2f2f-5dcd-8676-1d2101a94784",
+        "knowledgeIds": [],
+        "unitIds": [],
+        "reason": "仅依据当前扣分题的已绑定标准；复习计划须在E1工作台明确确认"
+      }
+    },
+    "appeal": {
+      "previewId": "5d0f2778ee934e9398a6b21fd702420b",
+      "index": 0,
+      "revision": 4,
+      "before": {
+        "score": 8,
+        "basis": "Synthetic actual submitted source",
+        "cause": "Synthetic missing detail",
+        "advice": "Retest independently",
+        "confidence": "high",
+        "sufficient": true,
+        "criticalError": false
+      },
+      "proposed": {
+        "score": 6,
+        "basis": "Synthetic actual submitted source",
+        "cause": "Synthetic missing detail",
+        "advice": "Retest independently",
+        "confidence": "high",
+        "sufficient": true,
+        "criticalError": false
+      },
+      "reason": "Synthetic actual submitted source",
+      "receipt": {
+        "id": "36503cce19714b0f928ef28ed9b094eb",
+        "provider": {
+          "mode": "local",
+          "model": "E3-owned-synthetic"
+        },
+        "requestBinding": "f25494ad532c3b9d2f8312524b8b607a2e50576b29fe46d51a03b5f086ce3b8d",
+        "outputTokens": 23,
+        "outputEstimated": false,
+        "inputChars": 2867,
+        "calls": 1,
+        "feeCents": 0,
+        "elapsedMs": 15
+      },
+      "workspaceId": "312e9f38-c98a-4fdc-9d98-aa511bf9fdab",
+      "profileInstanceId": null
+    },
+    "invalidStatus": 502
+  },
+  "coldResume": true,
+  "cliExam": {
+    "graded": {
+      "paper": {
+        "id": "005a2db87ebb4631851c2169b38c6458",
+        "mode": "模拟卷",
+        "scope": "E3 synthetic CSAPP",
+        "kind": "简答",
+        "difficulty": "中等",
+        "minutes": 30,
+        "points": 15,
+        "count": 3,
+        "questions": [
+          "E3 derivation: state the cache mapping formula.",
+          "E3 implementation: write pseudocode for indexing.",
+          "E3 independent evidence: explain observed cache behavior."
+        ],
+        "modules": [
+          "E3 math",
+          "E3 code",
+          "E3 evidence"
+        ],
+        "total": 45,
+        "managedE3": true,
+        "rubrics": [
+          {
+            "kind": "简答",
+            "maxPoints": 15,
+            "questionDigest": "e2a4b44414fe176106d16315b0163131d69c6d4f6377326c65360e1c9ce39a36",
+            "criterion": "根据原题完成可核对的回答；仅对此题证据给分，关键错误不得满分。"
+          },
+          {
+            "kind": "简答",
+            "maxPoints": 15,
+            "questionDigest": "ea1906554af7e244b77da3ecb560e63b4644f3782e20348df9fb19a1def1bcb1",
+            "criterion": "根据原题完成可核对的回答；仅对此题证据给分，关键错误不得满分。"
+          },
+          {
+            "kind": "简答",
+            "maxPoints": 15,
+            "questionDigest": "43dc8762ebab67a3bdb68ee4d314cd8bdd8406cc9a11aff092af0581f5e8c78b",
+            "criterion": "根据原题完成可核对的回答；仅对此题证据给分，关键错误不得满分。"
+          }
+        ],
+        "objectiveRefs": [
+          null,
+          null,
+          null
+        ],
+        "scopeTarget": {
+          "galaxyIds": [
+            "6ee1f7c7-79e9-541a-bc27-dcda204cc129"
+          ],
+          "noteIds": []
+        },
+        "goalId": "39559df1-2f2f-5dcd-8676-1d2101a94784",
+        "generationReceipt": {
+          "id": "c50506a696314e1f800db51d7ed3a6df",
+          "provider": {
+            "mode": "local",
+            "model": "E3-owned-synthetic"
+          },
+          "requestBinding": "c08976dd60b79de41d73cbe5ef2d1effc09f09426f96a32bc16b1109061fc11d",
+          "outputTokens": 23,
+          "outputEstimated": false,
+          "inputChars": 1831,
+          "calls": 1,
+          "feeCents": 0,
+          "elapsedMs": 0
+        }
+      },
+      "answers": [
+        "E3 independent typed solution one",
+        "E3 independent typed solution two",
+        "E3 independent typed solution three"
+      ],
+      "marked": [
+        false,
+        false,
+        false
+      ],
+      "submitted_at": 1798283280.5095434,
+      "grades": [
+        {
+          "score": 11,
+          "basis": "Actual frozen rubric and submitted answer",
+          "cause": "synthetic",
+          "advice": "Test fixture",
+          "confidence": "high",
+          "sufficient": true,
+          "criticalError": false
+        },
+        {
+          "score": 11,
+          "basis": "Actual frozen rubric and submitted answer",
+          "cause": "synthetic",
+          "advice": "Test fixture",
+          "confidence": "high",
+          "sufficient": true,
+          "criticalError": false
+        },
+        {
+          "score": 11,
+          "basis": "Actual frozen rubric and submitted answer",
+          "cause": "synthetic",
+          "advice": "Test fixture",
+          "confidence": "high",
+          "sufficient": true,
+          "criticalError": false
+        }
+      ],
+      "gradeVersions": [
+        [
+          {
+            "score": 11,
+            "basis": "Actual frozen rubric and submitted answer",
+            "cause": "synthetic",
+            "advice": "Test fixture",
+            "confidence": "high",
+            "sufficient": true,
+            "criticalError": false,
+            "version": 1,
+            "receipt": {
+              "id": "a04ca684700c44a6abb9ebbdbfe5303a",
+              "provider": {
+                "mode": "cli",
+                "provider": "codex",
+                "model": "fixture-model",
+                "version": "owned-fixture-version"
+              },
+              "requestBinding": "ae896825942fe1c8eb74380f438e2a63bbe39eba8e401c82ebfdc1071806df7d",
+              "outputTokens": 17,
+              "outputEstimated": false,
+              "inputChars": 2283,
+              "calls": 1,
+              "feeCents": null,
+              "billing": "unknown",
+              "elapsedMs": 328
+            },
+            "evidenceDigest": "4f93e5d9b0869b635fdce95ff0f97856f0b18963fac6a5ddbad4265b8d901083",
+            "state": "accepted",
+            "at": 1798283280.9344542,
+            "kind": "initial"
+          }
+        ],
+        [
+          {
+            "score": 11,
+            "basis": "Actual frozen rubric and submitted answer",
+            "cause": "synthetic",
+            "advice": "Test fixture",
+            "confidence": "high",
+            "sufficient": true,
+            "criticalError": false,
+            "version": 1,
+            "receipt": {
+              "id": "a04ca684700c44a6abb9ebbdbfe5303a",
+              "provider": {
+                "mode": "cli",
+                "provider": "codex",
+                "model": "fixture-model",
+                "version": "owned-fixture-version"
+              },
+              "requestBinding": "ae896825942fe1c8eb74380f438e2a63bbe39eba8e401c82ebfdc1071806df7d",
+              "outputTokens": 17,
+              "outputEstimated": false,
+              "inputChars": 2283,
+              "calls": 1,
+              "feeCents": null,
+              "billing": "unknown",
+              "elapsedMs": 328
+            },
+            "evidenceDigest": "2d43a9f646f09caa2f701b91c3399765f639ba41e0269a5de3469915124d8524",
+            "state": "accepted",
+            "at": 1798283280.9344542,
+            "kind": "initial"
+          }
+        ],
+        [
+          {
+            "score": 11,
+            "basis": "Actual frozen rubric and submitted answer",
+            "cause": "synthetic",
+            "advice": "Test fixture",
+            "confidence": "high",
+            "sufficient": true,
+            "criticalError": false,
+            "version": 1,
+            "receipt": {
+              "id": "a04ca684700c44a6abb9ebbdbfe5303a",
+              "provider": {
+                "mode": "cli",
+                "provider": "codex",
+                "model": "fixture-model",
+                "version": "owned-fixture-version"
+              },
+              "requestBinding": "ae896825942fe1c8eb74380f438e2a63bbe39eba8e401c82ebfdc1071806df7d",
+              "outputTokens": 17,
+              "outputEstimated": false,
+              "inputChars": 2283,
+              "calls": 1,
+              "feeCents": null,
+              "billing": "unknown",
+              "elapsedMs": 328
+            },
+            "evidenceDigest": "937e8ca36a453960dc6d0aec1791636922711a0062ae1128e04891cc2021b07b",
+            "state": "accepted",
+            "at": 1798283280.9344542,
+            "kind": "initial"
+          }
+        ]
+      ],
+      "pendingAssessments": [],
+      "id": "005a2db87ebb4631851c2169b38c6458",
+      "deadline": 1798285074.2123067,
+      "submitted": true,
+      "revision": 2,
+      "expired": false,
+      "workspaceId": "312e9f38-c98a-4fdc-9d98-aa511bf9fdab",
+      "profileInstanceId": null,
+      "assessmentType": "simulation",
+      "gradeRevision": 2,
+      "scopeTarget": {
+        "galaxyIds": [
+          "6ee1f7c7-79e9-541a-bc27-dcda204cc129"
+        ],
+        "noteIds": [],
+        "eligible": true,
+        "reason": ""
+      }
+    },
+    "appeal": {
+      "previewId": "377e1f2009a249a99fa6f475a1109a6a",
+      "index": 0,
+      "revision": 2,
+      "before": {
+        "score": 11,
+        "basis": "Actual frozen rubric and submitted answer",
+        "cause": "synthetic",
+        "advice": "Test fixture",
+        "confidence": "high",
+        "sufficient": true,
+        "criticalError": false
+      },
+      "proposed": {
+        "score": 7,
+        "basis": "Actual frozen rubric and submitted answer",
+        "cause": "synthetic",
+        "advice": "Test fixture",
+        "confidence": "high",
+        "sufficient": true,
+        "criticalError": false
+      },
+      "reason": "Actual frozen rubric and submitted answer",
+      "receipt": {
+        "id": "775f413c3f4f430aa9a324947cedf425",
+        "provider": {
+          "mode": "cli",
+          "provider": "codex",
+          "model": "fixture-model",
+          "version": "owned-fixture-version"
+        },
+        "requestBinding": "7a8fb64196de8ea5ac756dacbc4c61a920a91b038d992ccccc00945151086280",
+        "outputTokens": 17,
+        "outputEstimated": false,
+        "inputChars": 1638,
+        "calls": 1,
+        "feeCents": null,
+        "billing": "unknown",
+        "elapsedMs": 344
+      },
+      "workspaceId": "312e9f38-c98a-4fdc-9d98-aa511bf9fdab",
+      "profileInstanceId": null
+    },
+    "corrected": {
+      "paper": {
+        "id": "005a2db87ebb4631851c2169b38c6458",
+        "mode": "模拟卷",
+        "scope": "E3 synthetic CSAPP",
+        "kind": "简答",
+        "difficulty": "中等",
+        "minutes": 30,
+        "points": 15,
+        "count": 3,
+        "questions": [
+          "E3 derivation: state the cache mapping formula.",
+          "E3 implementation: write pseudocode for indexing.",
+          "E3 independent evidence: explain observed cache behavior."
+        ],
+        "modules": [
+          "E3 math",
+          "E3 code",
+          "E3 evidence"
+        ],
+        "total": 45,
+        "managedE3": true,
+        "rubrics": [
+          {
+            "kind": "简答",
+            "maxPoints": 15,
+            "questionDigest": "e2a4b44414fe176106d16315b0163131d69c6d4f6377326c65360e1c9ce39a36",
+            "criterion": "根据原题完成可核对的回答；仅对此题证据给分，关键错误不得满分。"
+          },
+          {
+            "kind": "简答",
+            "maxPoints": 15,
+            "questionDigest": "ea1906554af7e244b77da3ecb560e63b4644f3782e20348df9fb19a1def1bcb1",
+            "criterion": "根据原题完成可核对的回答；仅对此题证据给分，关键错误不得满分。"
+          },
+          {
+            "kind": "简答",
+            "maxPoints": 15,
+            "questionDigest": "43dc8762ebab67a3bdb68ee4d314cd8bdd8406cc9a11aff092af0581f5e8c78b",
+            "criterion": "根据原题完成可核对的回答；仅对此题证据给分，关键错误不得满分。"
+          }
+        ],
+        "objectiveRefs": [
+          null,
+          null,
+          null
+        ],
+        "scopeTarget": {
+          "galaxyIds": [
+            "6ee1f7c7-79e9-541a-bc27-dcda204cc129"
+          ],
+          "noteIds": []
+        },
+        "goalId": "39559df1-2f2f-5dcd-8676-1d2101a94784",
+        "generationReceipt": {
+          "id": "c50506a696314e1f800db51d7ed3a6df",
+          "provider": {
+            "mode": "local",
+            "model": "E3-owned-synthetic"
+          },
+          "requestBinding": "c08976dd60b79de41d73cbe5ef2d1effc09f09426f96a32bc16b1109061fc11d",
+          "outputTokens": 23,
+          "outputEstimated": false,
+          "inputChars": 1831,
+          "calls": 1,
+          "feeCents": 0,
+          "elapsedMs": 0
+        }
+      },
+      "answers": [
+        "E3 independent typed solution one",
+        "E3 independent typed solution two",
+        "E3 independent typed solution three"
+      ],
+      "marked": [
+        false,
+        false,
+        false
+      ],
+      "submitted_at": 1798283280.5095434,
+      "grades": [
+        {
+          "score": 7,
+          "basis": "Actual frozen rubric and submitted answer",
+          "cause": "synthetic",
+          "advice": "Test fixture",
+          "confidence": "high",
+          "sufficient": true,
+          "criticalError": false
+        },
+        {
+          "score": 11,
+          "basis": "Actual frozen rubric and submitted answer",
+          "cause": "synthetic",
+          "advice": "Test fixture",
+          "confidence": "high",
+          "sufficient": true,
+          "criticalError": false
+        },
+        {
+          "score": 11,
+          "basis": "Actual frozen rubric and submitted answer",
+          "cause": "synthetic",
+          "advice": "Test fixture",
+          "confidence": "high",
+          "sufficient": true,
+          "criticalError": false
+        }
+      ],
+      "gradeVersions": [
+        [
+          {
+            "score": 11,
+            "basis": "Actual frozen rubric and submitted answer",
+            "cause": "synthetic",
+            "advice": "Test fixture",
+            "confidence": "high",
+            "sufficient": true,
+            "criticalError": false,
+            "version": 1,
+            "receipt": {
+              "id": "a04ca684700c44a6abb9ebbdbfe5303a",
+              "provider": {
+                "mode": "cli",
+                "provider": "codex",
+                "model": "fixture-model",
+                "version": "owned-fixture-version"
+              },
+              "requestBinding": "ae896825942fe1c8eb74380f438e2a63bbe39eba8e401c82ebfdc1071806df7d",
+              "outputTokens": 17,
+              "outputEstimated": false,
+              "inputChars": 2283,
+              "calls": 1,
+              "feeCents": null,
+              "billing": "unknown",
+              "elapsedMs": 328
+            },
+            "evidenceDigest": "4f93e5d9b0869b635fdce95ff0f97856f0b18963fac6a5ddbad4265b8d901083",
+            "state": "accepted",
+            "at": 1798283280.9344542,
+            "kind": "initial"
+          },
+          {
+            "score": 7,
+            "basis": "Actual frozen rubric and submitted answer",
+            "cause": "synthetic",
+            "advice": "Test fixture",
+            "confidence": "high",
+            "sufficient": true,
+            "criticalError": false,
+            "version": 2,
+            "state": "accepted",
+            "kind": "appeal",
+            "at": 1798283281.4959612,
+            "receipt": {
+              "id": "775f413c3f4f430aa9a324947cedf425",
+              "provider": {
+                "mode": "cli",
+                "provider": "codex",
+                "model": "fixture-model",
+                "version": "owned-fixture-version"
+              },
+              "requestBinding": "7a8fb64196de8ea5ac756dacbc4c61a920a91b038d992ccccc00945151086280",
+              "outputTokens": 17,
+              "outputEstimated": false,
+              "inputChars": 1638,
+              "calls": 1,
+              "feeCents": null,
+              "billing": "unknown",
+              "elapsedMs": 344
+            },
+            "evidenceDigest": "12bc645cac160051daf77d3fd675054fe01d869c7eda51e55a11427f451911d0",
+            "objection": "E3 independently reconsider rubric",
+            "reason": "Actual frozen rubric and submitted answer"
+          }
+        ],
+        [
+          {
+            "score": 11,
+            "basis": "Actual frozen rubric and submitted answer",
+            "cause": "synthetic",
+            "advice": "Test fixture",
+            "confidence": "high",
+            "sufficient": true,
+            "criticalError": false,
+            "version": 1,
+            "receipt": {
+              "id": "a04ca684700c44a6abb9ebbdbfe5303a",
+              "provider": {
+                "mode": "cli",
+                "provider": "codex",
+                "model": "fixture-model",
+                "version": "owned-fixture-version"
+              },
+              "requestBinding": "ae896825942fe1c8eb74380f438e2a63bbe39eba8e401c82ebfdc1071806df7d",
+              "outputTokens": 17,
+              "outputEstimated": false,
+              "inputChars": 2283,
+              "calls": 1,
+              "feeCents": null,
+              "billing": "unknown",
+              "elapsedMs": 328
+            },
+            "evidenceDigest": "2d43a9f646f09caa2f701b91c3399765f639ba41e0269a5de3469915124d8524",
+            "state": "accepted",
+            "at": 1798283280.9344542,
+            "kind": "initial"
+          }
+        ],
+        [
+          {
+            "score": 11,
+            "basis": "Actual frozen rubric and submitted answer",
+            "cause": "synthetic",
+            "advice": "Test fixture",
+            "confidence": "high",
+            "sufficient": true,
+            "criticalError": false,
+            "version": 1,
+            "receipt": {
+              "id": "a04ca684700c44a6abb9ebbdbfe5303a",
+              "provider": {
+                "mode": "cli",
+                "provider": "codex",
+                "model": "fixture-model",
+                "version": "owned-fixture-version"
+              },
+              "requestBinding": "ae896825942fe1c8eb74380f438e2a63bbe39eba8e401c82ebfdc1071806df7d",
+              "outputTokens": 17,
+              "outputEstimated": false,
+              "inputChars": 2283,
+              "calls": 1,
+              "feeCents": null,
+              "billing": "unknown",
+              "elapsedMs": 328
+            },
+            "evidenceDigest": "937e8ca36a453960dc6d0aec1791636922711a0062ae1128e04891cc2021b07b",
+            "state": "accepted",
+            "at": 1798283280.9344542,
+            "kind": "initial"
+          }
+        ]
+      ],
+      "pendingAssessments": [],
+      "correctionHistoryPreserved": true,
+      "id": "005a2db87ebb4631851c2169b38c6458",
+      "deadline": 1798285074.2123067,
+      "submitted": true,
+      "revision": 3,
+      "expired": false,
+      "workspaceId": "312e9f38-c98a-4fdc-9d98-aa511bf9fdab",
+      "profileInstanceId": null,
+      "assessmentType": "simulation",
+      "gradeRevision": 3,
+      "scopeTarget": {
+        "galaxyIds": [
+          "6ee1f7c7-79e9-541a-bc27-dcda204cc129"
+        ],
+        "noteIds": [],
+        "eligible": true,
+        "reason": ""
+      }
+    }
+  },
+  "cliIndependentTask": {
+    "question": {
+      "workspaceId": "312e9f38-c98a-4fdc-9d98-aa511bf9fdab",
+      "profileInstanceId": null,
+      "taskId": "792c8b3f-769e-4ac8-a9eb-3005b43eaf69",
+      "state": {
+        "revision": 3,
+        "history": [
+          {
+            "index": 0,
+            "question": "E3 synthetic independently explain the actual technique.",
+            "questionReceipt": {
+              "id": "bf9b6731-9ae3-485d-8d1a-50146b534ff0",
+              "attemptId": "8d33014c-5dde-4135-be94-e63fb6e9a14b",
+              "resultDigest": "13a50b073722d205dc3d05a4db9ad4caaab964ce1e44c28d5c1a49f240f1c88b",
+              "usedEvidence": [
+                {
+                  "kind": "criterion",
+                  "sourceId": "792c8b3f-769e-4ac8-a9eb-3005b43eaf69:criterion:0",
+                  "sourceVersion": "9e8111f3934d03fff6bb9e94e6d8b1494b8f8a2887a3bc8bf8d840bba817d644",
+                  "offset": 0,
+                  "length": 36
+                }
+              ]
+            },
+            "mode": "独立",
+            "answer": "E3 independent answer marker",
+            "score": 4,
+            "reason": "Synthetic independently evaluated answer; criterion and source binding verified.",
+            "confidence": "high",
+            "critical_error": false,
+            "sufficient": true,
+            "passed": true,
+            "at": "2026-12-26T11:07:55.033608+00:00",
+            "evaluationReceipt": {
+              "id": "ca59ac77-5ba2-4c81-a7f9-80f19c74e1a6",
+              "attemptId": "137e5040-d610-4147-a041-8620cb692305",
+              "resultDigest": "d2fc664ea4966241b0d74b9b7e6e5a6e250617343152878b451401f7d06d15c2",
+              "usedEvidence": [
+                {
+                  "kind": "criterion",
+                  "sourceId": "792c8b3f-769e-4ac8-a9eb-3005b43eaf69:criterion:0",
+                  "sourceVersion": "9e8111f3934d03fff6bb9e94e6d8b1494b8f8a2887a3bc8bf8d840bba817d644",
+                  "offset": 0,
+                  "length": 36
+                },
+                {
+                  "kind": "question",
+                  "sourceId": "137e5040-d610-4147-a041-8620cb692305:question",
+                  "sourceVersion": "6fc00e8be102009c9b3181ecee629efab3e8cda5c61a92414d296447bb13de3c",
+                  "offset": 0,
+                  "length": 56
+                },
+                {
+                  "kind": "answer",
+                  "sourceId": "137e5040-d610-4147-a041-8620cb692305:answer",
+                  "sourceVersion": "fb7cddd5573940e1f5edff3ca4e4199c5d41b0aacd406dc5150ae5b0e5ea6ad7",
+                  "offset": 0,
+                  "length": 28
+                }
+              ]
+            }
+          }
+        ],
+        "current": {
+          "index": 1,
+          "question": "One actual fixture question?",
+          "questionReceipt": {
+            "id": "3df58a44-48c4-4afa-ab1f-82004406345c",
+            "attemptId": "b514873b-45e8-4e2b-9347-1e8eb6b8d193",
+            "resultDigest": "f65b7cae32fd83b755221ba7e5906056a2054b3228d5e398216c2a3b5d81564c",
+            "usedEvidence": [
+              {
+                "kind": "criterion",
+                "sourceId": "792c8b3f-769e-4ac8-a9eb-3005b43eaf69:criterion:1",
+                "sourceVersion": "36ebcf860c58664fe606abaeed25cd195b54c4cc1cdecba405b0997da2e56161",
+                "offset": 0,
+                "length": 36
+              }
+            ]
+          }
+        },
+        "count": 2,
+        "limit": 2
+      },
+      "attemptId": "b514873b-45e8-4e2b-9347-1e8eb6b8d193",
+      "receiptId": "3df58a44-48c4-4afa-ab1f-82004406345c",
+      "usage": {
+        "provider": {
+          "mode": "cli",
+          "runnerId": "codex-cli-evaluation-v1",
+          "model": "fixture-model"
+        },
+        "attemptId": "b514873b-45e8-4e2b-9347-1e8eb6b8d193",
+        "requestBinding": "cacf8acaeb96591ed3a0c5945f6d107757522cd27a0dabb8f4f16d9462115eb2",
+        "calls": 1,
+        "inputChars": 1232,
+        "outputTokens": 17,
+        "outputEstimated": false,
+        "elapsedMs": 328,
+        "billing": "unknown",
+        "feeCents": null,
+        "receiptId": "3df58a44-48c4-4afa-ab1f-82004406345c"
+      },
+      "authorization": {
+        "grantId": "31a9933c-49d5-4b4a-a591-6f68a0765b0e",
+        "grantVersion": 2,
+        "scopeId": "98cd5dcd-380a-4d92-afc3-c7e57af6a71a"
+      },
+      "replayed": false
+    },
+    "grade": {
+      "workspaceId": "312e9f38-c98a-4fdc-9d98-aa511bf9fdab",
+      "profileInstanceId": null,
+      "taskId": "792c8b3f-769e-4ac8-a9eb-3005b43eaf69",
+      "state": {
+        "revision": 4,
+        "history": [
+          {
+            "index": 0,
+            "question": "E3 synthetic independently explain the actual technique.",
+            "questionReceipt": {
+              "id": "bf9b6731-9ae3-485d-8d1a-50146b534ff0",
+              "attemptId": "8d33014c-5dde-4135-be94-e63fb6e9a14b",
+              "resultDigest": "13a50b073722d205dc3d05a4db9ad4caaab964ce1e44c28d5c1a49f240f1c88b",
+              "usedEvidence": [
+                {
+                  "kind": "criterion",
+                  "sourceId": "792c8b3f-769e-4ac8-a9eb-3005b43eaf69:criterion:0",
+                  "sourceVersion": "9e8111f3934d03fff6bb9e94e6d8b1494b8f8a2887a3bc8bf8d840bba817d644",
+                  "offset": 0,
+                  "length": 36
+                }
+              ]
+            },
+            "mode": "独立",
+            "answer": "E3 independent answer marker",
+            "score": 4,
+            "reason": "Synthetic independently evaluated answer; criterion and source binding verified.",
+            "confidence": "high",
+            "critical_error": false,
+            "sufficient": true,
+            "passed": true,
+            "at": "2026-12-26T11:07:55.033608+00:00",
+            "evaluationReceipt": {
+              "id": "ca59ac77-5ba2-4c81-a7f9-80f19c74e1a6",
+              "attemptId": "137e5040-d610-4147-a041-8620cb692305",
+              "resultDigest": "d2fc664ea4966241b0d74b9b7e6e5a6e250617343152878b451401f7d06d15c2",
+              "usedEvidence": [
+                {
+                  "kind": "criterion",
+                  "sourceId": "792c8b3f-769e-4ac8-a9eb-3005b43eaf69:criterion:0",
+                  "sourceVersion": "9e8111f3934d03fff6bb9e94e6d8b1494b8f8a2887a3bc8bf8d840bba817d644",
+                  "offset": 0,
+                  "length": 36
+                },
+                {
+                  "kind": "question",
+                  "sourceId": "137e5040-d610-4147-a041-8620cb692305:question",
+                  "sourceVersion": "6fc00e8be102009c9b3181ecee629efab3e8cda5c61a92414d296447bb13de3c",
+                  "offset": 0,
+                  "length": 56
+                },
+                {
+                  "kind": "answer",
+                  "sourceId": "137e5040-d610-4147-a041-8620cb692305:answer",
+                  "sourceVersion": "fb7cddd5573940e1f5edff3ca4e4199c5d41b0aacd406dc5150ae5b0e5ea6ad7",
+                  "offset": 0,
+                  "length": 28
+                }
+              ]
+            }
+          },
+          {
+            "index": 1,
+            "question": "One actual fixture question?",
+            "questionReceipt": {
+              "id": "3df58a44-48c4-4afa-ab1f-82004406345c",
+              "attemptId": "b514873b-45e8-4e2b-9347-1e8eb6b8d193",
+              "resultDigest": "f65b7cae32fd83b755221ba7e5906056a2054b3228d5e398216c2a3b5d81564c",
+              "usedEvidence": [
+                {
+                  "kind": "criterion",
+                  "sourceId": "792c8b3f-769e-4ac8-a9eb-3005b43eaf69:criterion:1",
+                  "sourceVersion": "36ebcf860c58664fe606abaeed25cd195b54c4cc1cdecba405b0997da2e56161",
+                  "offset": 0,
+                  "length": 36
+                }
+              ]
+            },
+            "mode": "独立",
+            "answer": "Synthetic second independent application result",
+            "score": 3,
+            "reason": "Synthetic structured fixture assessment",
+            "confidence": "high",
+            "critical_error": false,
+            "sufficient": true,
+            "passed": true,
+            "at": "2026-12-26T11:08:02.651933+00:00",
+            "evaluationReceipt": {
+              "id": "4e6bf79f-a9b4-41f6-b06e-e29bbd57652a",
+              "attemptId": "005843ba-9754-4dc9-b626-fe728e1ea54d",
+              "resultDigest": "f09e47195580e28e1f5471c28c579f046aeac621de2f47a1c415e10419ae0357",
+              "usedEvidence": [
+                {
+                  "kind": "criterion",
+                  "sourceId": "792c8b3f-769e-4ac8-a9eb-3005b43eaf69:criterion:1",
+                  "sourceVersion": "36ebcf860c58664fe606abaeed25cd195b54c4cc1cdecba405b0997da2e56161",
+                  "offset": 0,
+                  "length": 36
+                },
+                {
+                  "kind": "question",
+                  "sourceId": "005843ba-9754-4dc9-b626-fe728e1ea54d:question",
+                  "sourceVersion": "2c7b003af5a4a3c4d9fd9eae2578269105a48280f693ac86ff6999ecf058ce2a",
+                  "offset": 0,
+                  "length": 28
+                },
+                {
+                  "kind": "answer",
+                  "sourceId": "005843ba-9754-4dc9-b626-fe728e1ea54d:answer",
+                  "sourceVersion": "713f8bbf3680303f193e8faec588ed48cc76982b9290ddb088b74f7c7af42bb7",
+                  "offset": 0,
+                  "length": 47
+                }
+              ]
+            }
+          }
+        ],
+        "current": null,
+        "count": 0,
+        "limit": 2,
+        "credited": 0
+      },
+      "attemptId": "005843ba-9754-4dc9-b626-fe728e1ea54d",
+      "receiptId": "4e6bf79f-a9b4-41f6-b06e-e29bbd57652a",
+      "usage": {
+        "provider": {
+          "mode": "cli",
+          "runnerId": "codex-cli-evaluation-v1",
+          "model": "fixture-model"
+        },
+        "attemptId": "005843ba-9754-4dc9-b626-fe728e1ea54d",
+        "requestBinding": "48bb260ae67a59c9d2302005e6a539cb65360cf06250cf5b77a901de2f8cef7f",
+        "calls": 1,
+        "inputChars": 1768,
+        "outputTokens": 17,
+        "outputEstimated": false,
+        "elapsedMs": 328,
+        "billing": "unknown",
+        "feeCents": null,
+        "receiptId": "4e6bf79f-a9b4-41f6-b06e-e29bbd57652a"
+      },
+      "authorization": {
+        "grantId": "a3f33e26-9a06-4f27-80b8-e0b04beb1937",
+        "grantVersion": 2,
+        "scopeId": "adbe55fb-da36-4382-98c8-49a988819841"
+      },
+      "replayed": false
+    },
+    "history": {
+      "conditionMode": "all",
+      "conditions": [
+        {
+          "criterionIndex": 1,
+          "id": "e31bdb4d-35e1-5559-ba88-68ab7714c806",
+          "kind": "independent-criterion",
+          "knowledgeId": "20bb5a23-782a-571e-82b1-93643318958a",
+          "label": "personal practice criterion",
+          "operator": "verified",
+          "personalScope": null,
+          "scale": null,
+          "taskId": "792c8b3f-769e-4ac8-a9eb-3005b43eaf69",
+          "threshold": null
+        }
+      ],
+      "dayBudgetMinutes": 40,
+      "deadline": "2027-01-25",
+      "history": [
+        {
+          "at": "2026-12-26T11:07:52.693755+00:00",
+          "id": "415266bc-27f9-537c-9df9-720af18fdb8e",
+          "operation": "create",
+          "reason": null,
+          "removedConditionIds": []
+        },
+        {
+          "id": "84f5d480-e12b-504c-b8b0-b409c8cead61",
+          "operation": "record-completion",
+          "at": "2026-12-26T11:08:02.748330+00:00",
+          "reason": null,
+          "assessmentFingerprint": "f57797b04b815a5b163e67a4e548b37ce102c3379de7c61dbd15873bfcbfed3d",
+          "conditions": [
+            {
+              "id": "e31bdb4d-35e1-5559-ba88-68ab7714c806",
+              "kind": "independent-criterion",
+              "status": "met",
+              "observations": [
+                {
+                  "taskId": "792c8b3f-769e-4ac8-a9eb-3005b43eaf69",
+                  "criterionIndex": 1,
+                  "dimension": "应用",
+                  "qualified": true,
+                  "score": null,
+                  "status": "met",
+                  "historyIndex": 1,
+                  "assessmentVersion": 1,
+                  "at": "2026-12-26T11:08:02.651933+00:00",
+                  "assessmentScore": 3,
+                  "assessmentScale": 4,
+                  "confidence": "high",
+                  "sufficient": true,
+                  "criticalError": false,
+                  "knowledgeId": "20bb5a23-782a-571e-82b1-93643318958a",
+                  "source": "学习日志",
+                  "provenance": "independent-frozen-criterion"
+                }
+              ],
+              "reason": "按冻结标准及当前独立证据判定，不计算虚构掌握分。",
+              "fingerprint": "96a22ffbd51ed2c83765d0dce76a0c51eede39f527e2e1e1fa220b04c0782e65"
+            }
+          ],
+          "metrics": {
+            "mock": [],
+            "official": [],
+            "independent": [
+              {
+                "taskId": "792c8b3f-769e-4ac8-a9eb-3005b43eaf69",
+                "criterionIndex": 1,
+                "dimension": "应用",
+                "qualified": true,
+                "score": null,
+                "status": "met",
+                "historyIndex": 1,
+                "assessmentVersion": 1,
+                "at": "2026-12-26T11:08:02.651933+00:00",
+                "assessmentScore": 3,
+                "assessmentScale": 4,
+                "confidence": "high",
+                "sufficient": true,
+                "criticalError": false,
+                "knowledgeId": "20bb5a23-782a-571e-82b1-93643318958a",
+                "source": "学习日志",
+                "provenance": "independent-frozen-criterion",
+                "conditionId": "e31bdb4d-35e1-5559-ba88-68ab7714c806"
+              }
+            ]
+          }
+        }
+      ],
+      "id": "b08f112d-e203-5e9d-9638-7cd19aa52d09",
+      "outcome": "Synthetic agreement: each metric differs",
+      "restDays": [],
+      "revision": 2,
+      "scope": "E3 independent practice",
+      "stageRecords": [
+        {
+          "done": false,
+          "id": "336f88ff-7622-5ada-af78-25a5ac195970",
+          "knowledgeId": "20bb5a23-782a-571e-82b1-93643318958a",
+          "nodeId": "20bb5a23-782a-571e-82b1-93643318958a",
+          "skipped": "",
+          "taskId": null,
+          "title": "TensorFlow independent practice"
+        }
+      ],
+      "state": "completed",
+      "types": [
+        "实践"
+      ],
+      "evidence": [],
+      "assessment": {
+        "status": "met",
+        "conditions": [
+          {
+            "id": "e31bdb4d-35e1-5559-ba88-68ab7714c806",
+            "kind": "independent-criterion",
+            "status": "met",
+            "observations": [
+              {
+                "taskId": "792c8b3f-769e-4ac8-a9eb-3005b43eaf69",
+                "criterionIndex": 1,
+                "dimension": "应用",
+                "qualified": true,
+                "score": null,
+                "status": "met",
+                "historyIndex": 1,
+                "assessmentVersion": 1,
+                "at": "2026-12-26T11:08:02.651933+00:00",
+                "assessmentScore": 3,
+                "assessmentScale": 4,
+                "confidence": "high",
+                "sufficient": true,
+                "criticalError": false,
+                "knowledgeId": "20bb5a23-782a-571e-82b1-93643318958a",
+                "source": "学习日志",
+                "provenance": "independent-frozen-criterion"
+              }
+            ],
+            "reason": "按冻结标准及当前独立证据判定，不计算虚构掌握分。",
+            "fingerprint": "96a22ffbd51ed2c83765d0dce76a0c51eede39f527e2e1e1fa220b04c0782e65"
+          }
+        ],
+        "metrics": {
+          "mock": [],
+          "official": [],
+          "independent": [
+            {
+              "taskId": "792c8b3f-769e-4ac8-a9eb-3005b43eaf69",
+              "criterionIndex": 1,
+              "dimension": "应用",
+              "qualified": true,
+              "score": null,
+              "status": "met",
+              "historyIndex": 1,
+              "assessmentVersion": 1,
+              "at": "2026-12-26T11:08:02.651933+00:00",
+              "assessmentScore": 3,
+              "assessmentScale": 4,
+              "confidence": "high",
+              "sufficient": true,
+              "criticalError": false,
+              "knowledgeId": "20bb5a23-782a-571e-82b1-93643318958a",
+              "source": "学习日志",
+              "provenance": "independent-frozen-criterion",
+              "conditionId": "e31bdb4d-35e1-5559-ba88-68ab7714c806"
+            }
+          ]
+        },
+        "fingerprint": "f57797b04b815a5b163e67a4e548b37ce102c3379de7c61dbd15873bfcbfed3d"
+      },
+      "currentStatus": "met",
+      "effectiveActive": false
+    },
+    "corrected": {
+      "workspaceId": "312e9f38-c98a-4fdc-9d98-aa511bf9fdab",
+      "profileInstanceId": null,
+      "taskId": "792c8b3f-769e-4ac8-a9eb-3005b43eaf69",
+      "state": {
+        "revision": 5,
+        "history": [
+          {
+            "index": 0,
+            "question": "E3 synthetic independently explain the actual technique.",
+            "questionReceipt": {
+              "id": "bf9b6731-9ae3-485d-8d1a-50146b534ff0",
+              "attemptId": "8d33014c-5dde-4135-be94-e63fb6e9a14b",
+              "resultDigest": "13a50b073722d205dc3d05a4db9ad4caaab964ce1e44c28d5c1a49f240f1c88b",
+              "usedEvidence": [
+                {
+                  "kind": "criterion",
+                  "sourceId": "792c8b3f-769e-4ac8-a9eb-3005b43eaf69:criterion:0",
+                  "sourceVersion": "9e8111f3934d03fff6bb9e94e6d8b1494b8f8a2887a3bc8bf8d840bba817d644",
+                  "offset": 0,
+                  "length": 36
+                }
+              ]
+            },
+            "mode": "独立",
+            "answer": "E3 independent answer marker",
+            "score": 4,
+            "reason": "Synthetic independently evaluated answer; criterion and source binding verified.",
+            "confidence": "high",
+            "critical_error": false,
+            "sufficient": true,
+            "passed": true,
+            "at": "2026-12-26T11:07:55.033608+00:00",
+            "evaluationReceipt": {
+              "id": "ca59ac77-5ba2-4c81-a7f9-80f19c74e1a6",
+              "attemptId": "137e5040-d610-4147-a041-8620cb692305",
+              "resultDigest": "d2fc664ea4966241b0d74b9b7e6e5a6e250617343152878b451401f7d06d15c2",
+              "usedEvidence": [
+                {
+                  "kind": "criterion",
+                  "sourceId": "792c8b3f-769e-4ac8-a9eb-3005b43eaf69:criterion:0",
+                  "sourceVersion": "9e8111f3934d03fff6bb9e94e6d8b1494b8f8a2887a3bc8bf8d840bba817d644",
+                  "offset": 0,
+                  "length": 36
+                },
+                {
+                  "kind": "question",
+                  "sourceId": "137e5040-d610-4147-a041-8620cb692305:question",
+                  "sourceVersion": "6fc00e8be102009c9b3181ecee629efab3e8cda5c61a92414d296447bb13de3c",
+                  "offset": 0,
+                  "length": 56
+                },
+                {
+                  "kind": "answer",
+                  "sourceId": "137e5040-d610-4147-a041-8620cb692305:answer",
+                  "sourceVersion": "fb7cddd5573940e1f5edff3ca4e4199c5d41b0aacd406dc5150ae5b0e5ea6ad7",
+                  "offset": 0,
+                  "length": 28
+                }
+              ]
+            }
+          },
+          {
+            "index": 1,
+            "question": "One actual fixture question?",
+            "questionReceipt": {
+              "id": "3df58a44-48c4-4afa-ab1f-82004406345c",
+              "attemptId": "b514873b-45e8-4e2b-9347-1e8eb6b8d193",
+              "resultDigest": "f65b7cae32fd83b755221ba7e5906056a2054b3228d5e398216c2a3b5d81564c",
+              "usedEvidence": [
+                {
+                  "kind": "criterion",
+                  "sourceId": "792c8b3f-769e-4ac8-a9eb-3005b43eaf69:criterion:1",
+                  "sourceVersion": "36ebcf860c58664fe606abaeed25cd195b54c4cc1cdecba405b0997da2e56161",
+                  "offset": 0,
+                  "length": 36
+                }
+              ]
+            },
+            "mode": "独立",
+            "answer": "Synthetic second independent application result",
+            "score": 0,
+            "reason": "Synthetic revised independent evidence",
+            "confidence": "high",
+            "critical_error": false,
+            "sufficient": true,
+            "passed": false,
+            "at": "2026-12-26T11:08:03.197026+00:00",
+            "evaluationReceipt": {
+              "id": "56beb342-07c5-42b2-83d6-35fffa83f5a8",
+              "attemptId": "4efd7fac-ed5f-4914-a8cb-c1a284a90ef2",
+              "resultDigest": "e132dc6c3743825e9eb1d8f90d80d9b77f8a4475f0f2a9e5b4c17917fc6beba2",
+              "usedEvidence": [
+                {
+                  "kind": "criterion",
+                  "sourceId": "792c8b3f-769e-4ac8-a9eb-3005b43eaf69:criterion:1",
+                  "sourceVersion": "36ebcf860c58664fe606abaeed25cd195b54c4cc1cdecba405b0997da2e56161",
+                  "offset": 0,
+                  "length": 36
+                },
+                {
+                  "kind": "question",
+                  "sourceId": "4efd7fac-ed5f-4914-a8cb-c1a284a90ef2:question",
+                  "sourceVersion": "2c7b003af5a4a3c4d9fd9eae2578269105a48280f693ac86ff6999ecf058ce2a",
+                  "offset": 0,
+                  "length": 28
+                },
+                {
+                  "kind": "answer",
+                  "sourceId": "4efd7fac-ed5f-4914-a8cb-c1a284a90ef2:answer",
+                  "sourceVersion": "558c67959234efb4aa7ce478e2c3ad6bb43011828ffb5fc19d9f1624efada57b",
+                  "offset": 0,
+                  "length": 172
+                },
+                {
+                  "kind": "assessment",
+                  "sourceId": "4efd7fac-ed5f-4914-a8cb-c1a284a90ef2:prior",
+                  "sourceVersion": "9a25215e4d44c80991c28f4475b0e5131713b17d4acb993ffa78e53703c7398a",
+                  "offset": 0,
+                  "length": 970
+                }
+              ]
+            },
+            "versions": [
+              {
+                "index": 1,
+                "question": "One actual fixture question?",
+                "questionReceipt": {
+                  "id": "3df58a44-48c4-4afa-ab1f-82004406345c",
+                  "attemptId": "b514873b-45e8-4e2b-9347-1e8eb6b8d193",
+                  "resultDigest": "f65b7cae32fd83b755221ba7e5906056a2054b3228d5e398216c2a3b5d81564c",
+                  "usedEvidence": [
+                    {
+                      "kind": "criterion",
+                      "sourceId": "792c8b3f-769e-4ac8-a9eb-3005b43eaf69:criterion:1",
+                      "sourceVersion": "36ebcf860c58664fe606abaeed25cd195b54c4cc1cdecba405b0997da2e56161",
+                      "offset": 0,
+                      "length": 36
+                    }
+                  ]
+                },
+                "mode": "独立",
+                "answer": "Synthetic second independent application result",
+                "score": 3,
+                "reason": "Synthetic structured fixture assessment",
+                "confidence": "high",
+                "critical_error": false,
+                "sufficient": true,
+                "passed": true,
+                "at": "2026-12-26T11:08:02.651933+00:00",
+                "evaluationReceipt": {
+                  "id": "4e6bf79f-a9b4-41f6-b06e-e29bbd57652a",
+                  "attemptId": "005843ba-9754-4dc9-b626-fe728e1ea54d",
+                  "resultDigest": "f09e47195580e28e1f5471c28c579f046aeac621de2f47a1c415e10419ae0357",
+                  "usedEvidence": [
+                    {
+                      "kind": "criterion",
+                      "sourceId": "792c8b3f-769e-4ac8-a9eb-3005b43eaf69:criterion:1",
+                      "sourceVersion": "36ebcf860c58664fe606abaeed25cd195b54c4cc1cdecba405b0997da2e56161",
+                      "offset": 0,
+                      "length": 36
+                    },
+                    {
+                      "kind": "question",
+                      "sourceId": "005843ba-9754-4dc9-b626-fe728e1ea54d:question",
+                      "sourceVersion": "2c7b003af5a4a3c4d9fd9eae2578269105a48280f693ac86ff6999ecf058ce2a",
+                      "offset": 0,
+                      "length": 28
+                    },
+                    {
+                      "kind": "answer",
+                      "sourceId": "005843ba-9754-4dc9-b626-fe728e1ea54d:answer",
+                      "sourceVersion": "713f8bbf3680303f193e8faec588ed48cc76982b9290ddb088b74f7c7af42bb7",
+                      "offset": 0,
+                      "length": 47
+                    }
+                  ]
+                }
+              }
+            ],
+            "objection": "E3 actual independent correction",
+            "supplement": "Synthetic concrete contradictory evidence"
+          }
+        ],
+        "current": null,
+        "count": 0,
+        "limit": 2
+      },
+      "attemptId": "4efd7fac-ed5f-4914-a8cb-c1a284a90ef2",
+      "receiptId": "56beb342-07c5-42b2-83d6-35fffa83f5a8",
+      "usage": {
+        "provider": {
+          "mode": "cli",
+          "runnerId": "codex-cli-evaluation-v1",
+          "model": "fixture-model"
+        },
+        "attemptId": "4efd7fac-ed5f-4914-a8cb-c1a284a90ef2",
+        "requestBinding": "f54762e4b9a1bf1a14c1732abcf8cd4789c4727f99e28cf5794c97985648bf8b",
+        "calls": 1,
+        "inputChars": 3157,
+        "outputTokens": 17,
+        "outputEstimated": false,
+        "elapsedMs": 281,
+        "billing": "unknown",
+        "feeCents": null,
+        "receiptId": "56beb342-07c5-42b2-83d6-35fffa83f5a8"
+      },
+      "authorization": {
+        "grantId": "c25e1b82-1f34-4360-9e98-2ea216bd3206",
+        "grantVersion": 2,
+        "scopeId": "40133ce9-0eb2-4ed2-9ca9-cd70383de666"
+      },
+      "replayed": false
+    },
+    "current": {
+      "conditionMode": "all",
+      "conditions": [
+        {
+          "criterionIndex": 1,
+          "id": "e31bdb4d-35e1-5559-ba88-68ab7714c806",
+          "kind": "independent-criterion",
+          "knowledgeId": "20bb5a23-782a-571e-82b1-93643318958a",
+          "label": "personal practice criterion",
+          "operator": "verified",
+          "personalScope": null,
+          "scale": null,
+          "taskId": "792c8b3f-769e-4ac8-a9eb-3005b43eaf69",
+          "threshold": null
+        }
+      ],
+      "dayBudgetMinutes": 40,
+      "deadline": "2027-01-25",
+      "history": [
+        {
+          "at": "2026-12-26T11:07:52.693755+00:00",
+          "id": "415266bc-27f9-537c-9df9-720af18fdb8e",
+          "operation": "create",
+          "reason": null,
+          "removedConditionIds": []
+        },
+        {
+          "assessmentFingerprint": "f57797b04b815a5b163e67a4e548b37ce102c3379de7c61dbd15873bfcbfed3d",
+          "at": "2026-12-26T11:08:02.748330+00:00",
+          "conditions": [
+            {
+              "fingerprint": "96a22ffbd51ed2c83765d0dce76a0c51eede39f527e2e1e1fa220b04c0782e65",
+              "id": "e31bdb4d-35e1-5559-ba88-68ab7714c806",
+              "kind": "independent-criterion",
+              "observations": [
+                {
+                  "assessmentScale": 4,
+                  "assessmentScore": 3,
+                  "assessmentVersion": 1,
+                  "at": "2026-12-26T11:08:02.651933+00:00",
+                  "confidence": "high",
+                  "criterionIndex": 1,
+                  "criticalError": false,
+                  "dimension": "应用",
+                  "historyIndex": 1,
+                  "knowledgeId": "20bb5a23-782a-571e-82b1-93643318958a",
+                  "provenance": "independent-frozen-criterion",
+                  "qualified": true,
+                  "score": null,
+                  "source": "学习日志",
+                  "status": "met",
+                  "sufficient": true,
+                  "taskId": "792c8b3f-769e-4ac8-a9eb-3005b43eaf69"
+                }
+              ],
+              "reason": "按冻结标准及当前独立证据判定，不计算虚构掌握分。",
+              "status": "met"
+            }
+          ],
+          "id": "84f5d480-e12b-504c-b8b0-b409c8cead61",
+          "metrics": {
+            "independent": [
+              {
+                "assessmentScale": 4,
+                "assessmentScore": 3,
+                "assessmentVersion": 1,
+                "at": "2026-12-26T11:08:02.651933+00:00",
+                "conditionId": "e31bdb4d-35e1-5559-ba88-68ab7714c806",
+                "confidence": "high",
+                "criterionIndex": 1,
+                "criticalError": false,
+                "dimension": "应用",
+                "historyIndex": 1,
+                "knowledgeId": "20bb5a23-782a-571e-82b1-93643318958a",
+                "provenance": "independent-frozen-criterion",
+                "qualified": true,
+                "score": null,
+                "source": "学习日志",
+                "status": "met",
+                "sufficient": true,
+                "taskId": "792c8b3f-769e-4ac8-a9eb-3005b43eaf69"
+              }
+            ],
+            "mock": [],
+            "official": []
+          },
+          "operation": "record-completion",
+          "reason": null
+        }
+      ],
+      "id": "b08f112d-e203-5e9d-9638-7cd19aa52d09",
+      "outcome": "Synthetic agreement: each metric differs",
+      "restDays": [],
+      "revision": 2,
+      "scope": "E3 independent practice",
+      "stageRecords": [
+        {
+          "done": false,
+          "id": "336f88ff-7622-5ada-af78-25a5ac195970",
+          "knowledgeId": "20bb5a23-782a-571e-82b1-93643318958a",
+          "nodeId": "20bb5a23-782a-571e-82b1-93643318958a",
+          "skipped": "",
+          "taskId": null,
+          "title": "TensorFlow independent practice"
+        }
+      ],
+      "state": "completed",
+      "types": [
+        "实践"
+      ],
+      "evidence": [],
+      "assessment": {
+        "status": "not-met",
+        "conditions": [
+          {
+            "id": "e31bdb4d-35e1-5559-ba88-68ab7714c806",
+            "kind": "independent-criterion",
+            "status": "not-met",
+            "observations": [
+              {
+                "taskId": "792c8b3f-769e-4ac8-a9eb-3005b43eaf69",
+                "criterionIndex": 1,
+                "dimension": "应用",
+                "qualified": false,
+                "score": null,
+                "status": "not-met",
+                "historyIndex": 1,
+                "assessmentVersion": 2,
+                "at": "2026-12-26T11:08:03.197026+00:00",
+                "assessmentScore": 0,
+                "assessmentScale": 4,
+                "confidence": "high",
+                "sufficient": true,
+                "criticalError": false,
+                "knowledgeId": "20bb5a23-782a-571e-82b1-93643318958a",
+                "source": "学习日志",
+                "provenance": "independent-frozen-criterion"
+              }
+            ],
+            "reason": "按冻结标准及当前独立证据判定，不计算虚构掌握分。",
+            "fingerprint": "55dbaf1f1942ded6028c461904548086c188f98a1e95429614f265e95d76fe10"
+          }
+        ],
+        "metrics": {
+          "mock": [],
+          "official": [],
+          "independent": [
+            {
+              "taskId": "792c8b3f-769e-4ac8-a9eb-3005b43eaf69",
+              "criterionIndex": 1,
+              "dimension": "应用",
+              "qualified": false,
+              "score": null,
+              "status": "not-met",
+              "historyIndex": 1,
+              "assessmentVersion": 2,
+              "at": "2026-12-26T11:08:03.197026+00:00",
+              "assessmentScore": 0,
+              "assessmentScale": 4,
+              "confidence": "high",
+              "sufficient": true,
+              "criticalError": false,
+              "knowledgeId": "20bb5a23-782a-571e-82b1-93643318958a",
+              "source": "学习日志",
+              "provenance": "independent-frozen-criterion",
+              "conditionId": "e31bdb4d-35e1-5559-ba88-68ab7714c806"
+            }
+          ]
+        },
+        "fingerprint": "75e2db0ddd826e7e5a9172bfc3f0c56b010df5b60b7e736d452e75331b8e5314"
+      },
+      "currentStatus": "needs-evidence",
+      "effectiveActive": false
+    }
+  },
+  "sameProductionHashes": true
+}

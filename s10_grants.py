@@ -112,9 +112,10 @@ class Service:
             return self.view(r,self.signature(identity,profile,policy_revision))
     def create_cli(self,data,identity,profile,ctx,*,transport,model,goal):
         """Trusted host entry only: no public transport selector on native grant route."""
-        if transport not in ("codex-cli","claude-cli") or goal not in ("expand","draft") or not data.scopeId or data.purpose!="task" or data.maxCalls!=1 or not data.allowPaid or data.maxFeeCents is not None or data.conversationId is not None:
+        if transport not in ("codex-cli","claude-cli") or goal not in ("expand","draft","evaluation") or not data.scopeId or data.purpose!="task" or data.maxCalls!=1 or not data.allowPaid or data.maxFeeCents is not None or data.conversationId is not None:
             raise HTTPException(422,"External usage requires an explicit single-task grant")
-        if set(data.capabilities)-{"skill-preview","domain-draft","knowledge-expand"} or len(set(data.capabilities))!=len(data.capabilities):
+        allowed={"learning-eval"} if goal=="evaluation" else {"skill-preview","domain-draft","knowledge-expand"}
+        if set(data.capabilities)-allowed or (goal=="evaluation" and set(data.capabilities)!=allowed) or len(set(data.capabilities))!=len(data.capabilities):
             raise HTTPException(403,"Unsupported CLI capability")
         with self.lock:
             self.validate_scope(data.scopeId,identity,profile,ctx,transport=transport)

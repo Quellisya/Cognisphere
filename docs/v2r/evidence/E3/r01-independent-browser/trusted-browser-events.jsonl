@@ -1,0 +1,3 @@
+{"kind": "click", "trusted": true, "relativeMs": 1198.9000000059605, "tag": "button", "role": null, "testId": null, "aria": null, "x": 1263, "y": 493, "button": "计划与回响", "segment": "E3-1366", "elapsedMs": 83031.506}
+{"kind": "click", "trusted": true, "relativeMs": 1579.2000000029802, "tag": "button", "role": null, "testId": null, "aria": null, "x": 1303, "y": 99, "button": "配置试卷", "segment": "E3-1366", "elapsedMs": 83410.674}
+{"kind": "click", "trusted": true, "relativeMs": 1758, "tag": "button", "role": null, "testId": null, "aria": null, "x": 858, "y": 383, "button": "继续考试", "segment": "E3-1366", "elapsedMs": 83589.6}

@@ -1,0 +1,4 @@
+{"elapsed": 0.0, "mode": "CPU-only narrow sequential continuation", "priorThermalPath": "docs/v2r/evidence/E3/r01-independent-browser-diagnosis/thermal.jsonl", "priorWindows": {"1": 9.758311585158285, "2": 7.8986616819456295}, "currentCpuPercent": 11.74746936600959, "devices": [{"index": 0, "celsius": 54, "load": 0}]}
+{"elapsed": 0.062, "mode": "CPU-only narrow sequential continuation", "active": true, "devices": [{"index": 0, "celsius": 54, "load": 0}], "cpuPercent": 30.909090909090907}
+{"elapsed": 1.125, "mode": "CPU-only narrow sequential continuation", "active": true, "devices": [{"index": 0, "celsius": 54, "load": 0}], "cpuPercent": 13.97608370702541}
+{"elapsed": 2.171, "mode": "CPU-only narrow sequential continuation", "active": true, "devices": [{"index": 0, "celsius": 54, "load": 0}], "cpuPercent": 9.78635423845624}

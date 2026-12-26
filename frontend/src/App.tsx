@@ -15,6 +15,8 @@ import type { C3NoteReview } from './Notes'
 import type {C6GuideForm} from './C6GuideVisual'
 import {V2RGuideLauncher} from './V2RGuideLauncher'
 import type {E1AssessmentTarget} from './E1GoalPanel'
+import type {AssessmentRouteTarget} from './E1AssessmentRoute'
+import type {E3DiagnosisAction} from './E3ExamClient'
 import type {VerificationTarget} from './G3HomeOverview'
 import {readKnowledgeMaps,type G3KnowledgeMapTarget} from './G3KnowledgeMapClient'
 import type {GlobalGraphState} from './V2RNavigationDesk'
@@ -59,8 +61,8 @@ type ApprovalPanel={kind:'approval';target:ApprovalTarget;returnTo?:GraphPanel|N
 type DomainTarget={proposalId?:string;initialMode?:'planet'|'domain'|'material'|'public';initialBodyId?:string;initialTitle?:string}
 type KnowledgeMapPanel={kind:'knowledge-map';target?:G3KnowledgeMapTarget;returnTo?:{kind:'guide'}}
 type GuidePanel={kind:'guide';returnTo?:KnowledgeMapPanel}
-type AssessmentTarget=E1AssessmentTarget & {plotId?:string;criterionIndex?:number}
-type AssessmentPanel={kind:'assessment';target:AssessmentTarget;returnTo?:{kind:'today'}|{kind:'guide'}|AssessmentPanel}
+type AssessmentTarget=AssessmentRouteTarget
+type AssessmentPanel={kind:'assessment';target:AssessmentTarget;returnTo?:{kind:'today'}|{kind:'guide'}|AssessmentPanel|NotesPanel}
 type DomainPanel={kind:'domain';target:DomainTarget;returnTo?:KnowledgeMapPanel|AnalysisPanel|MemoryPanel|{kind:'guide'|'manage'}}
 type Panel = MemoryPanel | AnalysisPanel | DomainPanel | NotesPanel | SuggestionsPanel | RelationInspectPanel | ReclassificationPanel | {kind:'evidence';noteId:string;source?:C3EvidenceSource;returnTo:ApprovalPanel|DomainPanel|AnalysisPanel|MemoryPanel|SuggestionsPanel|RelationInspectPanel} | GraphPanel | ApprovalPanel | {kind:'verification';target:VerificationTarget} | AssessmentPanel | KnowledgeMapPanel | GuidePanel | {kind:'manage'|'today'}
 type Viewer =
@@ -278,10 +280,16 @@ export function App({session}:{session?:Session}) {
     if(returnTo)remember(assessmentOrigin)
     openPanel({kind:'assessment',target,returnTo})
   }
+  function openExamDiagnosis(action:E3DiagnosisAction){
+    if(!action.goalId&&!action.knowledgeIds.length&&!action.unitIds.length)return
+    const returnTo=panel?.kind==='today'?{kind:'today' as const}:panel?.kind==='notes'?panel:panel?.kind==='assessment'?panel:undefined
+    if(returnTo)remember(assessmentOrigin)
+    openPanel({kind:'assessment',target:{diagnosis:action},returnTo})
+  }
   function openResourceAssessment(target:AssessmentTarget){
-    if(panel?.kind!=='assessment'||(!target.knowledgeId&&!target.taskId))return
-    const sameKnowledge=target.knowledgeId===panel.target.knowledgeId
-    if(sameKnowledge&&target.taskId===panel.target.taskId&&target.criterionIndex===panel.target.criterionIndex){returnFocus(drawerHeading.current);return}
+    if(panel?.kind!=='assessment'||(!target.knowledgeId&&!target.taskId&&!target.reviewUnitId))return
+    const sameKnowledge=!!target.knowledgeId&&target.knowledgeId===panel.target.knowledgeId
+    if(sameKnowledge&&target.taskId===panel.target.taskId&&target.criterionIndex===panel.target.criterionIndex&&target.reviewUnitId===panel.target.reviewUnitId){returnFocus(drawerHeading.current);return}
     const next:AssessmentTarget={...target,...(sameKnowledge&&panel.target.goalId?{goalId:panel.target.goalId}:{}),...(sameKnowledge&&panel.target.plotId?{plotId:panel.target.plotId}:{})}
     openPanel({kind:'assessment',target:next,returnTo:panel})
   }
@@ -631,7 +639,7 @@ export function App({session}:{session?:Session}) {
               {panel?.kind==='evidence'&&<Suspense fallback={<p role="status">正在载入原文阅读器…</p>}><C3EvidenceReader
                 key={instanceScope+':'+panel.noteId+':'+(panel.source?.version??'current')} path={workspace.path} noteId={panel.noteId} source={panel.source} workspaceId={workspaceId}/>
               </Suspense>}
-              {panel?.kind==='notes' && <Notes key={instanceScope+":"+panel.id} workspacePath={workspace.path} workspaceId={workspaceId} workspaceInstanceScope={instanceScope} token={token} bodies={bodies}
+              {panel?.kind==='notes' && <Notes key={instanceScope+":"+panel.id} workspacePath={workspace.path} workspaceId={workspaceId} profileInstanceId={profileInstanceId} workspaceInstanceScope={instanceScope} token={token} bodies={bodies} onOpenExamDiagnosis={openExamDiagnosis} onAssessmentChanged={()=>reloadDashboard(n=>n+1)}
                 locate={locateBody} requested={panel.target} onSaved={()=>reloadNotes(value=>value+1)} onReviewRelation={reviewNoteRelation} onOpenRelationInspect={openRelationInspect} onOpenReclassification={openReclassification}
                 onOpenMap={()=>openViewer({kind:'personal',focusId:panel.target?.bodyId})}/>}
               {relationInspect&&<section hidden={panel?.kind!=='relation-inspect'} data-testid="v2r-d3-relation-drawer">
@@ -653,9 +661,9 @@ export function App({session}:{session?:Session}) {
                   onChanged={()=>reloadDashboard(n=>n+1)}/>
               </section>}
               {knowledgeMap&&<section hidden={panel?.kind!=='knowledge-map'} data-testid="v2r-g3-map-drawer"><G3KnowledgeMapPanel key={'map:'+instanceScope} path={workspace.path} token={token} workspaceIdentity={instanceScope} bodies={bodies} visible={panel?.kind==='knowledge-map'} target={knowledgeMap.target} refreshRevision={dashboardRevision+approvalPolicyRevision+notesRevision} onScopeChanged={mapScopeChanged} onGraphsChanged={()=>reloadMap(n=>n+1)} onOpenDomain={proposalId=>openDomain({proposalId})} onOpenGraph={openGlobalGraph} onOpenAISettings={mapAISettings} onDismiss={closePanel}/></section>}
-              {panel?.kind==='verification'&&<G3VerificationRoute key={instanceScope+':'+panel.target.plotId+':'+(panel.target.taskId??'new')} path={workspace.path} token={token} workspaceId={workspaceId} target={panel.target} onDismiss={closePanel}/>}
-              {keepTodayMounted() && <section hidden={panel?.kind!=='today'}><E1Planner key={instanceScope} token={token} path={workspace.path} workspaceId={workspaceId} refreshRevision={dashboardRevision} onChanged={()=>reloadDashboard(n=>n+1)} onOpenLearningRoute={openLearningRoute} onOpenAssessment={openAssessment}/></section>}
-              {panel?.kind==='assessment'&&<E1AssessmentRoute key={instanceScope+JSON.stringify(panel.target)} path={workspace.path} token={token} workspaceId={workspaceId} profileInstanceId={profileInstanceId} bodies={bodies} target={panel.target} onDismiss={closePanel} onOpenResourceAssessment={openResourceAssessment}/>}
+              {panel?.kind==='verification'&&<G3VerificationRoute key={instanceScope+':'+panel.target.plotId+':'+(panel.target.taskId??'new')} path={workspace.path} token={token} workspaceId={workspaceId} profileInstanceId={profileInstanceId} target={panel.target} onDismiss={closePanel} onChanged={()=>reloadDashboard(n=>n+1)}/>}
+              {keepTodayMounted() && <section hidden={panel?.kind!=='today'}><E1Planner key={instanceScope} token={token} path={workspace.path} workspaceId={workspaceId} profileInstanceId={profileInstanceId} refreshRevision={dashboardRevision} onChanged={()=>reloadDashboard(n=>n+1)} onOpenLearningRoute={openLearningRoute} onOpenAssessment={openAssessment} onOpenExamDiagnosis={openExamDiagnosis}/></section>}
+              {panel?.kind==='assessment'&&<E1AssessmentRoute key={instanceScope+JSON.stringify(panel.target)} path={workspace.path} token={token} workspaceId={workspaceId} profileInstanceId={profileInstanceId} bodies={bodies} target={panel.target} onDismiss={closePanel} onOpenResourceAssessment={openResourceAssessment} onOpenLearningRoute={openLearningRoute} onAssessmentChanged={()=>reloadDashboard(n=>n+1)}/>}
               {openGraph && <div hidden={panel?.kind!=='graph'}><PlanetGraph key={openGraph.id} path={workspace.path} root={openGraph.id} revision={notesRevision}
                 onClose={closePanel} closeLabel={t('关闭知识关系图')} onTarget={id=>show({kind:'graph',id})}
                 onOpenApproval={relationId=>openApproval({relationId,initialBodyId:openGraph.id})}/></div>}

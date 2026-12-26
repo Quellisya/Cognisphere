@@ -102,7 +102,11 @@ VERSIONS = ("2025-03-26", "2025-06-18", "2025-11-25")
 
 
 @contextmanager
-def bridge(names, call):
+def bridge(names, call, *, input_schemas=None, output_schemas=None):
+    inputs = SCHEMAS if input_schemas is None else input_schemas
+    outputs = OUTPUTS if output_schemas is None else output_schemas
+    if not set(names) <= inputs.keys() or not set(names) <= outputs.keys():
+        raise ValueError("Tool schema unavailable")
     token = secrets.token_urlsafe(32)
     tools = {name.replace(".", "_"): name for name in names}
     seen = {}
@@ -149,8 +153,8 @@ def bridge(names, call):
                                   capabilities=dict(tools={}), serverInfo=dict(name="sky", version="1"))
                 elif method == "tools/list":
                     result = dict(tools=[dict(name=wire, description=name,
-                                       inputSchema=SCHEMAS[name].model_json_schema(),
-                                       outputSchema=OUTPUTS[name].model_json_schema())
+                                       inputSchema=inputs[name].model_json_schema(),
+                                       outputSchema=outputs[name].model_json_schema())
                                          for wire, name in tools.items()])
                 elif method == "ping":
                     result = {}

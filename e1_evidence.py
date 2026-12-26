@@ -54,6 +54,54 @@ def _fold(states, mode='any'):
     return 'not-met' if all(s == 'not-met' for s in states) else 'pending'
 
 
+def _managed_exam_grade(db, uid, snapshot, index, grade):
+    """Only the latest real E3-grade receipt for the actual answer can count.
+
+    PDF attachment/extraction alone is not a score. A real locally extracted PDF
+    can support a nonzero assessed mock grade even when the typed answer is blank.
+    """
+    from hashlib import sha256
+    paper=snapshot['paper']
+    versions=snapshot.get('gradeVersions')
+    if not isinstance(versions,list) or index>=len(versions) or not versions[index]:return False
+    history=versions[index];latest=history[-1]
+    if not isinstance(latest,dict) or latest.get('state')!='accepted' or latest.get('sufficient') is not True or latest.get('confidence')!='high':return False
+    fields=('score','basis','cause','advice','confidence','sufficient','criticalError')
+    if any(latest.get(k)!=grade.get(k) for k in fields):return False
+    receipt=latest.get('receipt');digest=latest.get('evidenceDigest')
+    if not isinstance(receipt,dict) or not _nonempty(receipt.get('id')) or not _nonempty(receipt.get('requestBinding')) or not _nonempty(digest):return False
+    pdfs=snapshot.get('pdfAnswers',[])
+    pdf=next((p for p in pdfs if isinstance(p,dict) and p.get('index')==index),None)
+    extracted=''
+    if pdf:
+        if not surface.has(db,'e3_exam_pdf'):return False
+        artifact=db.execute(text('SELECT body,extracted,status FROM e3_exam_pdf WHERE exam_id=:id AND question_index=:i AND digest=:d'),dict(id=uid,i=index,d=pdf.get('digest'))).mappings().first()
+        if not artifact or not isinstance(artifact['body'],(bytes,bytearray)) or sha256(artifact['body']).hexdigest()!=pdf.get('digest') or artifact['status']!=pdf.get('status'):return False
+        if artifact['status']=='extracted':
+            extracted=artifact['extracted']
+            if not _nonempty(extracted) or len(extracted)!=pdf.get('textLength'):return False
+    if not snapshot['answers'][index].strip() and not extracted.strip() and grade['score']!=0:return False
+    try:
+        source=dict(index=index,question=paper['questions'][index],answer=snapshot['answers'][index],rubric=paper['rubrics'][index],
+                    pdfDigest=pdf['digest'] if pdf else None,pdfText=extracted,pdfStatus=pdf['status'] if pdf else None)
+        if latest.get('kind')=='appeal':
+            if len(history)<2:return False
+            source.update(priorGrade={k:history[-2][k] for k in fields},objection=latest['objection'])
+        if c3.digest(source)!=digest:return False
+    except (IndexError,KeyError,TypeError):return False
+    if not surface.has(db,'e3_exam_receipts'):return False
+    # Confirm an accepted transport result record rather than fabricated rich
+    # JSON in a grade. Receipts are emitted only by the E3 write boundary.
+    results=db.execute(text("SELECT phase,result FROM e3_exam_receipts WHERE exam_id=:id AND state='done' AND phase IN ('grade','appeal')"),dict(id=uid))
+    for phase,raw in results:
+        record=_json(raw)
+        if not record:continue
+        if phase=='grade':
+            stamped=record.get('gradeVersions',[])
+            if isinstance(stamped,list) and index<len(stamped) and any(isinstance(v,dict) and v.get('receipt')==receipt and v.get('evidenceDigest')==digest and all(v.get(k)==grade.get(k) for k in fields) for v in stamped[index]):return True
+        elif record.get('receipt')==receipt and record.get('index')==index and all((record.get('proposed') or {}).get(k)==grade.get(k) for k in fields):return True
+    return False
+
 def _record_version(item):
     versions = item.get('versions', [])
     return len(versions) + 1 if isinstance(versions, list) else 1
@@ -207,8 +255,11 @@ class _Evidence:
             score = sum(points for a,k in zip(answers, keys) if a.strip().upper()==k)
         else:
             grades = snapshot.get('grades')
-            if not isinstance(grades,list) or len(grades)!=len(answers) or any(not isinstance(g,dict) or not _bounded_score(g.get('score'),points) or (not a.strip() and g['score']!=0) for a,g in zip(answers,grades)):
+            if not isinstance(grades,list) or len(grades)!=len(answers) or any(not isinstance(g,dict) or not _bounded_score(g.get('score'),points) for g in grades):
                 return None
+            if paper.get('managedE3'):
+                if any(not _managed_exam_grade(self.db,uid,snapshot,i,g) for i,g in enumerate(grades)):return None
+            elif any(not a.strip() and g['score']!=0 for a,g in zip(answers,grades)):return None
             score = sum(g['score'] for g in grades)
         result = dict(examId=uid, revision=row['revision'], score=score, maxScore=maximum, provenance='actual-submitted-mock')
         # The existing exam implementation does not set a pass flag; never infer one.

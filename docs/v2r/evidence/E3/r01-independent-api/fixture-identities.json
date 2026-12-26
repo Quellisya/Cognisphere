@@ -1,0 +1,444 @@
+{
+  "plots": {
+    "cache": {
+      "id": "plot:a59e8cba-3ea9-53ed-b4c0-e6960f4d2f1e",
+      "knowledgeId": "a59e8cba-3ea9-53ed-b4c0-e6960f4d2f1e",
+      "sourceNoteId": "5efc8403-a70e-4955-a74a-ee27a42fefe7",
+      "noteRefs": [
+        "5efc8403-a70e-4955-a74a-ee27a42fefe7"
+      ],
+      "planetId": "176fadff-027c-56f1-b8cb-155cfb5dd7a0",
+      "x": -60,
+      "z": -64,
+      "scale": 1,
+      "name": "CSAPP cache practice",
+      "recipe": {
+        "version": 1,
+        "artRevision": 2,
+        "seed": 169706325,
+        "archetype": "arcade",
+        "style": "slate",
+        "components": {
+          "window": 1,
+          "roof": 2,
+          "equipment": 1
+        }
+      },
+      "regionId": "region:176fadff-027c-56f1-b8cb-155cfb5dd7a0:0:0",
+      "cityId": "city:176fadff-027c-56f1-b8cb-155cfb5dd7a0:0:0",
+      "districtId": "district:176fadff-027c-56f1-b8cb-155cfb5dd7a0:0:0",
+      "noteId": "5efc8403-a70e-4955-a74a-ee27a42fefe7",
+      "noteIds": [
+        "5efc8403-a70e-4955-a74a-ee27a42fefe7"
+      ],
+      "sourceMissing": false,
+      "evidenceTaskIds": [],
+      "status": "pending",
+      "stage": 0
+    },
+    "practice": {
+      "id": "plot:20bb5a23-782a-571e-82b1-93643318958a",
+      "knowledgeId": "20bb5a23-782a-571e-82b1-93643318958a",
+      "sourceNoteId": "2b359e71-36cb-456f-8169-7b299876686d",
+      "noteRefs": [
+        "2b359e71-36cb-456f-8169-7b299876686d"
+      ],
+      "planetId": "176fadff-027c-56f1-b8cb-155cfb5dd7a0",
+      "x": -36,
+      "z": -64,
+      "scale": 1,
+      "name": "TensorFlow independent practice",
+      "recipe": {
+        "version": 1,
+        "artRevision": 2,
+        "seed": 2567195577,
+        "archetype": "arcade",
+        "style": "jade",
+        "components": {
+          "window": 2,
+          "roof": 2,
+          "equipment": 1
+        }
+      },
+      "regionId": "region:176fadff-027c-56f1-b8cb-155cfb5dd7a0:0:0",
+      "cityId": "city:176fadff-027c-56f1-b8cb-155cfb5dd7a0:0:0",
+      "districtId": "district:176fadff-027c-56f1-b8cb-155cfb5dd7a0:0:0",
+      "noteId": "2b359e71-36cb-456f-8169-7b299876686d",
+      "noteIds": [
+        "2b359e71-36cb-456f-8169-7b299876686d"
+      ],
+      "sourceMissing": false,
+      "evidenceTaskIds": [],
+      "status": "pending",
+      "stage": 0
+    },
+    "other": {
+      "id": "plot:890b2769-520a-5fc9-8ad5-7176f7058f50",
+      "knowledgeId": "890b2769-520a-5fc9-8ad5-7176f7058f50",
+      "sourceNoteId": "cb68df2b-2f9a-4b46-8bd4-f2f1ff36b00e",
+      "noteRefs": [
+        "cb68df2b-2f9a-4b46-8bd4-f2f1ff36b00e"
+      ],
+      "planetId": "b324a0a6-cac1-5993-8823-a2caa7ba03b7",
+      "x": -60,
+      "z": -64,
+      "scale": 1,
+      "name": "E3 unrelated private notes",
+      "recipe": {
+        "version": 1,
+        "artRevision": 2,
+        "seed": 3376742863,
+        "archetype": "arcade",
+        "style": "jade",
+        "components": {
+          "window": 0,
+          "roof": 2,
+          "equipment": 1
+        }
+      },
+      "regionId": "region:b324a0a6-cac1-5993-8823-a2caa7ba03b7:0:0",
+      "cityId": "city:b324a0a6-cac1-5993-8823-a2caa7ba03b7:0:0",
+      "districtId": "district:b324a0a6-cac1-5993-8823-a2caa7ba03b7:0:0",
+      "noteId": "cb68df2b-2f9a-4b46-8bd4-f2f1ff36b00e",
+      "noteIds": [
+        "cb68df2b-2f9a-4b46-8bd4-f2f1ff36b00e"
+      ],
+      "sourceMissing": false,
+      "evidenceTaskIds": [],
+      "status": "pending",
+      "stage": 0
+    }
+  },
+  "notes": {
+    "cache": {
+      "id": "5efc8403-a70e-4955-a74a-ee27a42fefe7",
+      "body": "# CSAPP cache practice\n\nE3 fixture cache locality, array access and independent cache index calculation.",
+      "source": "D4 independent synthetic CSAPP cache practice",
+      "expected_version": "dd0287be5ebabbed01b2891e3f3b4b1d663d74d1b79be58364e679705eb82323"
+    },
+    "practice": {
+      "id": "2b359e71-36cb-456f-8169-7b299876686d",
+      "body": "# TensorFlow independent practice\n\nE3 fixture team background is not personal verified contribution.",
+      "source": "D4 independent synthetic TensorFlow independent practice",
+      "expected_version": "a46e994cdfe0c6bc278ab572a106714d9a3f5db21f300e7dedea7b0e71209c3d"
+    },
+    "other": {
+      "id": "cb68df2b-2f9a-4b46-8bd4-f2f1ff36b00e",
+      "body": "# E3 unrelated private notes\n\nE3_UNAUTHORIZED_OTHER_SCOPE_RAW_MARKER",
+      "source": "D4 independent synthetic E3 unrelated private notes",
+      "expected_version": "e1a874e40dbf7062289f97369f1c970a66dbcea628f4d2da9198c433338d4baa"
+    }
+  },
+  "examGoal": {
+    "id": "39559df1-2f2f-5dcd-8676-1d2101a94784",
+    "revision": 1,
+    "state": "active",
+    "types": [
+      "考试"
+    ],
+    "scope": "E3 CSAPP examination",
+    "deadline": "2027-01-25",
+    "outcome": "Synthetic agreement: each metric differs",
+    "dayBudgetMinutes": 40,
+    "restDays": [],
+    "conditionMode": "all",
+    "conditions": [
+      {
+        "id": "83351d28-9046-5406-ad10-a5d692d96770",
+        "kind": "mock-score",
+        "label": "simulation >=80",
+        "operator": "at-least",
+        "threshold": 80,
+        "scale": 100,
+        "knowledgeId": null,
+        "taskId": null,
+        "criterionIndex": null,
+        "personalScope": null
+      }
+    ],
+    "stageRecords": [
+      {
+        "id": "c8073e51-8319-5aaf-ab8a-83e45a48ca7e",
+        "title": "CSAPP cache practice",
+        "knowledgeId": "a59e8cba-3ea9-53ed-b4c0-e6960f4d2f1e",
+        "taskId": null,
+        "nodeId": "a59e8cba-3ea9-53ed-b4c0-e6960f4d2f1e",
+        "done": false,
+        "skipped": ""
+      }
+    ],
+    "history": [
+      {
+        "id": "b6354d91-f03b-5721-a029-01cab1c062e7",
+        "operation": "create",
+        "at": "2026-12-26T11:07:52.622110+00:00",
+        "removedConditionIds": [],
+        "reason": null
+      }
+    ],
+    "evidence": [],
+    "assessment": {
+      "status": "pending",
+      "conditions": [
+        {
+          "id": "83351d28-9046-5406-ad10-a5d692d96770",
+          "kind": "mock-score",
+          "status": "pending",
+          "observations": [],
+          "reason": "需要绑定已提交且完成评分的真实模拟卷。",
+          "fingerprint": "32fd0ed22e810694644b61f7b16d970ef0dc7019a43f6b166727d3d19789dfe0"
+        }
+      ],
+      "metrics": {
+        "mock": [],
+        "official": [],
+        "independent": []
+      },
+      "fingerprint": "63a05e74bd9e078573b4972be377f6880e1de64431f7af75523dc40c070d7833"
+    },
+    "currentStatus": "pending",
+    "effectiveActive": true
+  },
+  "formalGoal": {
+    "id": "ccaa336c-cb70-569f-9157-e00ea33d7eb1",
+    "revision": 1,
+    "state": "active",
+    "types": [
+      "考试"
+    ],
+    "scope": "E3 actual external exam",
+    "deadline": "2027-01-25",
+    "outcome": "Synthetic agreement: each metric differs",
+    "dayBudgetMinutes": 40,
+    "restDays": [],
+    "conditionMode": "all",
+    "conditions": [
+      {
+        "id": "f78ac55b-d0b9-5904-895e-242d7a74acef",
+        "kind": "official-score",
+        "label": "formal >=80",
+        "operator": "at-least",
+        "threshold": 80,
+        "scale": 100,
+        "knowledgeId": null,
+        "taskId": null,
+        "criterionIndex": null,
+        "personalScope": null
+      }
+    ],
+    "stageRecords": [
+      {
+        "id": "b16d2c88-1703-5725-8f17-91d315f41bb4",
+        "title": "CSAPP cache practice",
+        "knowledgeId": "a59e8cba-3ea9-53ed-b4c0-e6960f4d2f1e",
+        "taskId": null,
+        "nodeId": "a59e8cba-3ea9-53ed-b4c0-e6960f4d2f1e",
+        "done": false,
+        "skipped": ""
+      }
+    ],
+    "history": [
+      {
+        "id": "b41056b9-134a-5c20-b5a0-b30ec97af812",
+        "operation": "create",
+        "at": "2026-12-26T11:07:52.662413+00:00",
+        "removedConditionIds": [],
+        "reason": null
+      }
+    ],
+    "evidence": [],
+    "assessment": {
+      "status": "pending",
+      "conditions": [
+        {
+          "id": "f78ac55b-d0b9-5904-895e-242d7a74acef",
+          "kind": "official-score",
+          "status": "pending",
+          "observations": [],
+          "reason": "需要用户明确提交并确认外部成绩凭据。",
+          "fingerprint": "54b55d4088d834b133ff94e6de1bfb53a048e7c12515f793c66181f2fe2f8199"
+        }
+      ],
+      "metrics": {
+        "mock": [],
+        "official": [],
+        "independent": []
+      },
+      "fingerprint": "38df3472086100fd0e030512edd64d5ba25828908478072cb4680620cb6e70d9"
+    },
+    "currentStatus": "pending",
+    "effectiveActive": true
+  },
+  "personalGoal": {
+    "id": "b08f112d-e203-5e9d-9638-7cd19aa52d09",
+    "revision": 1,
+    "state": "active",
+    "types": [
+      "实践"
+    ],
+    "scope": "E3 independent practice",
+    "deadline": "2027-01-25",
+    "outcome": "Synthetic agreement: each metric differs",
+    "dayBudgetMinutes": 40,
+    "restDays": [],
+    "conditionMode": "all",
+    "conditions": [
+      {
+        "id": "e31bdb4d-35e1-5559-ba88-68ab7714c806",
+        "kind": "independent-criterion",
+        "label": "personal practice criterion",
+        "operator": "verified",
+        "threshold": null,
+        "scale": null,
+        "knowledgeId": "20bb5a23-782a-571e-82b1-93643318958a",
+        "taskId": "792c8b3f-769e-4ac8-a9eb-3005b43eaf69",
+        "criterionIndex": 1,
+        "personalScope": null
+      }
+    ],
+    "stageRecords": [
+      {
+        "id": "336f88ff-7622-5ada-af78-25a5ac195970",
+        "title": "TensorFlow independent practice",
+        "knowledgeId": "20bb5a23-782a-571e-82b1-93643318958a",
+        "taskId": null,
+        "nodeId": "20bb5a23-782a-571e-82b1-93643318958a",
+        "done": false,
+        "skipped": ""
+      }
+    ],
+    "history": [
+      {
+        "id": "415266bc-27f9-537c-9df9-720af18fdb8e",
+        "operation": "create",
+        "at": "2026-12-26T11:07:52.693755+00:00",
+        "removedConditionIds": [],
+        "reason": null
+      }
+    ],
+    "evidence": [],
+    "assessment": {
+      "status": "pending",
+      "conditions": [
+        {
+          "id": "e31bdb4d-35e1-5559-ba88-68ab7714c806",
+          "kind": "independent-criterion",
+          "status": "pending",
+          "observations": [
+            {
+              "taskId": "792c8b3f-769e-4ac8-a9eb-3005b43eaf69",
+              "criterionIndex": 1,
+              "dimension": "应用",
+              "qualified": false,
+              "score": null,
+              "status": "pending",
+              "knowledgeId": "20bb5a23-782a-571e-82b1-93643318958a",
+              "source": "学习日志",
+              "provenance": "independent-frozen-criterion"
+            }
+          ],
+          "reason": "按冻结标准及当前独立证据判定，不计算虚构掌握分。",
+          "fingerprint": "269bb4d26dc715ea023c54faaefbee78c6ea3b34428b012847dfdb459642a438"
+        }
+      ],
+      "metrics": {
+        "mock": [],
+        "official": [],
+        "independent": [
+          {
+            "taskId": "792c8b3f-769e-4ac8-a9eb-3005b43eaf69",
+            "criterionIndex": 1,
+            "dimension": "应用",
+            "qualified": false,
+            "score": null,
+            "status": "pending",
+            "knowledgeId": "20bb5a23-782a-571e-82b1-93643318958a",
+            "source": "学习日志",
+            "provenance": "independent-frozen-criterion",
+            "conditionId": "e31bdb4d-35e1-5559-ba88-68ab7714c806"
+          }
+        ]
+      },
+      "fingerprint": "11ddc22781bc415bb036fa88c615da0e515a1d571b5d5883563bbc65a08be7a4"
+    },
+    "currentStatus": "pending",
+    "effectiveActive": true
+  },
+  "priorTask": {
+    "id": "74f2e363-8991-45d6-9169-f3c849c86bec",
+    "core": false,
+    "body_id": "a59e8cba-3ea9-53ed-b4c0-e6960f4d2f1e",
+    "source": "学习日志",
+    "evidence": "D4 synthetic explicitly verified",
+    "scope": "D4合成学习",
+    "difficulty": "普通知识学习",
+    "output": "合成回答",
+    "criteria": [
+      {
+        "dimension": "理解",
+        "standard": "明确说明"
+      },
+      {
+        "dimension": "应用",
+        "standard": "独立应用"
+      }
+    ]
+  },
+  "priorReceipt": {
+    "revision": 4,
+    "history": [
+      {
+        "index": 0,
+        "question": "解释合成实例并给出独立例证",
+        "mode": "独立",
+        "answer": "合成独立回答0",
+        "score": 4,
+        "reason": "隔离合成证据",
+        "confidence": "high",
+        "critical_error": false,
+        "sufficient": true,
+        "passed": true,
+        "at": "2026-12-26T11:07:51.986322+00:00"
+      },
+      {
+        "index": 1,
+        "question": "解释合成实例并给出独立例证",
+        "mode": "独立",
+        "answer": "合成独立回答1",
+        "score": 4,
+        "reason": "隔离合成证据",
+        "confidence": "high",
+        "critical_error": false,
+        "sufficient": true,
+        "passed": true,
+        "at": "2026-12-26T11:07:52.047024+00:00"
+      }
+    ],
+    "current": null,
+    "count": 0,
+    "limit": 2,
+    "credited": 0
+  },
+  "freshTask": {
+    "id": "792c8b3f-769e-4ac8-a9eb-3005b43eaf69",
+    "core": false,
+    "body_id": "20bb5a23-782a-571e-82b1-93643318958a",
+    "source": "学习日志",
+    "evidence": "Synthetic independent E3 observation; team background not proof.",
+    "scope": "E3 actual practice",
+    "difficulty": "普通知识学习",
+    "output": "Synthetic answer",
+    "criteria": [
+      {
+        "dimension": "理解",
+        "standard": "明确说明"
+      },
+      {
+        "dimension": "应用",
+        "standard": "独立应用"
+      }
+    ]
+  },
+  "galaxy": "6ee1f7c7-79e9-541a-bc27-dcda204cc129",
+  "outsiderGalaxy": "79f6231a-7123-57f9-8010-09978a68bb0a"
+}
