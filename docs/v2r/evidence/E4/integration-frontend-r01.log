@@ -1,0 +1,9 @@
+
+ RUN  v4.1.12 C:/Users/JACK/AppData/Local/Temp/cog-v2r-b1/frontend
+
+
+ Test Files  9 passed (9)
+      Tests  43 passed (43)
+   Start at  19:35:14
+   Duration  21.70s (transform 889ms, setup 0ms, import 3.16s, tests 8.49s, environment 8.20s)
+

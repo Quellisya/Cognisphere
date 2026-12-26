@@ -97,7 +97,8 @@ export type EvaluationReceipt={id:string;attemptId?:string;resultDigest?:string;
 export type EvaluationGrade={score?:number;reason?:string;confidence?:string|number;critical_error?:boolean;sufficient?:boolean;passed?:boolean;at?:string|number;objection?:string;supplement?:string;evaluationReceipt?:EvaluationReceipt}
 export type EvaluationHistory=EvaluationQuestion&EvaluationGrade&{mode:string;answer?:string;passed:boolean;versions?:EvaluationGrade[]}
 export type EvaluationState={revision:number;count:number;limit?:number;credited?:number;current:EvaluationQuestion|null;history:EvaluationHistory[]}
-export type EvaluationRecord={workspaceId:string;profileInstanceId:string|null;taskId:string;state:EvaluationState;criteria:EvaluationCriterion[];provider:AssessmentProvider;scopeTarget:AssessmentScopeTarget;managed:boolean;cliProviders:E3CliReadiness[]}
+export type EvaluationProjectOutcome={projectId:string;itemId:string;status:"pending"|"verified"|"needs-evidence"|"not-met";formalEligible:boolean;currentEvidenceRoots:string[];reason?:string|null;nextAction?:string;requiresArtifact:boolean;artifactAvailable:boolean;receiptId?:string|null;historyCount?:number;score?:number|null;assessmentVersion?:number|null}
+export type EvaluationRecord={workspaceId:string;profileInstanceId:string|null;taskId:string;state:EvaluationState;criteria:EvaluationCriterion[];provider:AssessmentProvider;scopeTarget:AssessmentScopeTarget;managed:boolean;cliProviders:E3CliReadiness[];projectOutcome?:EvaluationProjectOutcome|null}
 export type EvaluationAction='ask'|'answer'|'skip'|'end'|'appeal'
 export type EvaluationTurnInput={revision:number;action:EvaluationAction;requestKey:string;scopeId?:string;grantId?:string;grantVersion?:number;cli?:E3CliTurn;answer?:string;mode?:'独立'|'提示后'|'开卷'|'自评';target?:number;objection?:string;includeArtifact?:boolean;timeoutSeconds?:number}
 function question(v:unknown,n?:number){return rec(v)&&integer(v.index)&&(n===undefined||v.index<n)&&typeof v.question==='string'}
@@ -111,10 +112,17 @@ export function evalState(v:unknown,n?:number):EvaluationState{
  return v as EvaluationState
 }
 const taskPath=(id:string)=>'/api/v2/learning/evaluation/tasks/'+encodeURIComponent(id)
+export function projectOutcome(v:unknown):EvaluationProjectOutcome|null{
+ if(v===undefined||v===null)return null
+ if(!rec(v)||!identifier(v.projectId)||!identifier(v.itemId)||!['pending','verified','needs-evidence','not-met'].includes(String(v.status))||
+  typeof v.formalEligible!=='boolean'||!ids(v.currentEvidenceRoots)||typeof v.requiresArtifact!=='boolean'||typeof v.artifactAvailable!=='boolean'||
+  v.reason!=null&&typeof v.reason!=='string'||v.nextAction!==undefined&&typeof v.nextAction!=='string'||v.receiptId!=null&&!identifier(v.receiptId))throw invalidE3()
+ return v as EvaluationProjectOutcome
+}
 export async function loadEvaluation(a:AssessmentAccess,taskId:string):Promise<EvaluationRecord>{
  const v=e3Scope(await e3Request(a,taskPath(taskId)),a)
  if(v.taskId!==taskId||!Array.isArray(v.criteria)||!v.criteria.length||!v.criteria.every(c=>rec(c)&&typeof c.dimension==='string'&&typeof c.standard==='string')||typeof v.managed!=='boolean')throw invalidE3()
- return {...v,state:evalState(v.state,v.criteria.length),provider:assessmentProvider(v.provider),scopeTarget:scopeTarget(v.scopeTarget),cliProviders:cliReadiness(v.cliProviders)} as EvaluationRecord
+ return {...v,state:evalState(v.state,v.criteria.length),provider:assessmentProvider(v.provider),scopeTarget:scopeTarget(v.scopeTarget),cliProviders:cliReadiness(v.cliProviders),projectOutcome:projectOutcome(v.projectOutcome)} as EvaluationRecord
 }
 export async function evaluationTurn(a:AssessmentAccess,taskId:string,input:EvaluationTurnInput,criteriaCount:number){
  const v=e3Scope(await e3Request(a,taskPath(taskId)+'/turn','POST',{...input,...(a.profileInstanceId!==undefined?{expectedProfileInstanceId:a.profileInstanceId}:{})}),a)

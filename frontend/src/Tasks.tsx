@@ -4,6 +4,8 @@ import { Verification } from './Verification'
 import {E3VerificationPanel} from './E3VerificationPanel'
 import {E3Papers} from './E3Papers'
 import type {E3DiagnosisAction} from './E3ExamClient'
+import {E4ProjectPanel} from './E4ProjectPanel'
+import type {VerificationTarget as ProjectVerificationTarget,CandidateTarget} from './E4ProjectPresentation'
 import { useEffect, useRef, useState } from 'react'
 
 const criterion = { dimension: '理解', standard: '' }
@@ -11,7 +13,7 @@ const blank = { core:false, body_id:"", source:'外部成果', evidence:'', scop
 type Task = typeof blank & {id?:string}
 type RequestedTask={plotId:string;knowledgeId:string;noteId:string;taskId?:string;name:string;workspaceId?:string}
 
-export function Tasks({workspacePath, token, logs, bodies,requested,onDismiss,modernEvaluation=false,workspaceId,profileInstanceId,onOpenDiagnosis,onChanged}:{workspacePath:string, bodies:{id:string,name:string}[], token:string, logs:{id?:string,body:string}[],requested?:RequestedTask,onDismiss?:()=>void,modernEvaluation?:boolean,workspaceId?:string,profileInstanceId?:string,onOpenDiagnosis?:(target:E3DiagnosisAction)=>void,onChanged?:()=>void}) {
+export function Tasks({workspacePath, token, logs, bodies,requested,onDismiss,modernEvaluation=false,workspaceId,profileInstanceId,onOpenDiagnosis,onChanged,onOpenProjectVerification,onOpenProjectCandidate}:{workspacePath:string, bodies:{id:string,name:string}[], token:string, logs:{id?:string,body:string}[],requested?:RequestedTask,onDismiss?:()=>void,modernEvaluation?:boolean,workspaceId?:string,profileInstanceId?:string,onOpenDiagnosis?:(target:E3DiagnosisAction)=>void,onChanged?:()=>void,onOpenProjectVerification?:(target:ProjectVerificationTarget)=>void,onOpenProjectCandidate?:(target:CandidateTarget)=>void}) {
   const t = useText()
   const tasksUrl='/api/v1/tasks?path='+encodeURIComponent(workspacePath)
   const dialog = useRef<HTMLDialogElement>(null)
@@ -19,6 +21,7 @@ export function Tasks({workspacePath, token, logs, bodies,requested,onDismiss,mo
   const draftKey = `task-draft:v1:${workspacePath}${requested?':knowledge:'+requested.knowledgeId:''}`
   const initialDraft=()=>requested?{...blank,body_id:requested.knowledgeId,scope:requested.name}:blank
   const [draft, setDraft] = useState<Task>(() => {
+    if(modernEvaluation&&!requested)return blank
     try {
       const saved = JSON.parse(sessionStorage.getItem(draftKey) ?? "null")
       if (!saved?.id && Array.isArray(saved?.criteria) && saved.criteria.length &&
@@ -87,8 +90,12 @@ export function Tasks({workspacePath, token, logs, bodies,requested,onDismiss,mo
     } catch { report('无法冻结，请检查内容是否完整') }
     finally { saving(false) }
   }
+  if(modernEvaluation&&!requested)return <>
+    <E3Papers access={{path:workspacePath,token,workspaceId,profileInstanceId}} onOpenDiagnosis={onOpenDiagnosis} onChanged={onChanged}/>
+    <E4ProjectPanel access={{path:workspacePath,token,workspaceId,profileInstanceId}} onOpenVerification={onOpenProjectVerification} onOpenCandidate={onOpenProjectCandidate} onChanged={onChanged}/>
+  </>
   return <>
-    {!requested&&<>{modernEvaluation?<E3Papers access={{path:workspacePath,token,workspaceId,profileInstanceId}} onOpenDiagnosis={onOpenDiagnosis} onChanged={onChanged}/>:<Papers token={token}/>}<button onClick={()=>void open()}>{t('提交成果')}</button></>}
+    {!requested&&<><Papers token={token}/><button onClick={()=>void open()}>{t('提交成果')}</button></>}
     <dialog className="notes" ref={dialog} aria-label={requested?'知识核验':undefined} data-testid={requested?'v2r-g3-verification-dialog':undefined} onClose={onDismiss} onCancel={e=>{if(busy)e.preventDefault()}}>
       <button disabled={busy} onClick={()=>dialog.current?.close()}>{t('返回工作区')}</button>
       {!requested&&<button disabled={busy} onClick={()=>edit(blank)}>{t('新建任务')}</button>}

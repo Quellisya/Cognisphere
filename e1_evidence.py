@@ -186,7 +186,12 @@ class _Evidence:
         for uid, snapshot, state in rows:
             task = _json(snapshot)
             if task is not None:
-                self.tasks[uid] = (task, _json(state) or {})
+                actual=_json(state) or {}
+                if task.get("e4Project"):
+                    import e4_projects
+                    actual=e4_projects.eligible_history(self.db,uid,task,actual)
+                    if actual is None:continue
+                self.tasks[uid] = (task, actual)
         return self.tasks
 
     def _matches(self, task, knowledge_id, source):
@@ -316,6 +321,9 @@ class _Evidence:
             criteria=task.get('criteria')
             if not isinstance(criteria,list) or not criteria:
                 continue
+            if personal and task.get("e4Project"):
+                import e4_projects
+                if not e4_projects.personal_task_allowed(self.db,uid):continue
             if personal and (task.get('source')!='外部成果' or index is None or index>=len(criteria)
                              or not isinstance(criteria[index],dict) or criteria[index].get('dimension') not in ('应用','迁移')
                              or not _nonempty(task.get('evidence')) or not _nonempty(task.get('output'))):

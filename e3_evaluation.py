@@ -23,6 +23,7 @@ import e1_schedule
 import echoes
 import evaluation_protocol as proto
 import evaluation_provider as native
+import e4_projects
 import cli_evaluation_provider as cli
 import guide_api
 import guide_scopes
@@ -102,8 +103,8 @@ def _schema(db):
 
 def managed(db,uid):
     """Old local V1 writes cannot bypass explicit scoped E3 authority once adopted."""
-    return surface.has(db,ATTEMPTS) and db.scalar(text(
-        f"SELECT 1 FROM {ATTEMPTS} WHERE task=:task LIMIT 1"),dict(task=uid)) is not None
+    return e4_projects.managed(db,uid) or (surface.has(db,ATTEMPTS) and db.scalar(text(
+        f"SELECT 1 FROM {ATTEMPTS} WHERE task=:task LIMIT 1"),dict(task=uid)) is not None)
 
 
 def _get(db,uid,key):
@@ -130,7 +131,7 @@ def _task_state(db,uid):
     return json.loads(row), verification.load(db,uid,readonly=True)
 
 
-def _scope_target(db,ctx,task):
+def _scope_target(db,ctx,task,uid=None):
     body = task.get("body_id")
     galaxies = set()
     sources = []
@@ -161,6 +162,9 @@ def _scope_target(db,ctx,task):
             galaxies.update(x for x in library.ancestors(canonical,ctx["sky"]) if ctx["sky"][x]["kind"]=="星系")
         else:
             eligible = False
+    if uid is not None:
+        extra,ok=e4_projects.extra_target_galaxies(db,ctx,uid)
+        galaxies.update(extra);eligible=eligible and ok
     policy = library.policy_for(ctx["policy"],galaxies)
     eligible = bool(eligible and policy["read"] and policy["send"] and
                     all(surface.active_body(g,ctx["sky"]) for g in galaxies))
@@ -280,7 +284,8 @@ class Service:
         with self.locked(path) as (root,identity,manifest,profile,_activation,db):
             task,state=_task_state(db,uid);ctx=library.context(self.home,root,db)
             return self.envelope(manifest,uid,state=state,criteria=task["criteria"],managed=managed(db,uid),
-                scopeTarget=_scope_target(db,ctx,task),
+                scopeTarget=_scope_target(db,ctx,task,uid),
+                projectOutcome=e4_projects.project_outcome(db,uid),
                 cliProviders=self.cli_providers(),
                 provider=dict(mode=profile["mode"],model=guide_api.active_model(profile),
                               nativeTools=profile["nativeTools"]))
@@ -310,6 +315,7 @@ class Service:
                     need(owner!=PROCESS or prev["attemptId"] not in ACTIVE,409,"该任务已有核验正在运行")
                     _store(db,uid,key,prev,status="interrupted",finishedAt=_now())
             attempt=str(uuid4())
+            e4_projects.guard_evaluation(db,uid,task,include_artifact=turn.includeArtifact,action=turn.action)
             phase,index,_records,options=_sources(uid,attempt,task,state,turn)
             request=None
             if turn.cli:
@@ -318,7 +324,7 @@ class Service:
                 need(phase and all(v is None for v in (turn.scopeId,turn.grantId,turn.grantVersion)),422,
                      "CLI 与原生核验授权必须分离")
             if phase:
-                ctx=library.context(self.home,root,db);target=_scope_target(db,ctx,task)
+                ctx=library.context(self.home,root,db);target=_scope_target(db,ctx,task,uid)
                 need(target["eligible"],403,target["reason"] or "当前资料禁止外发")
                 if turn.cli:
                     config=turn.cli
@@ -382,7 +388,7 @@ class Service:
             need(current==identity and epoch==activation and old==record and old["status"]=="active"
                  and c3.digest([task,state])==record["snapshot"] and not signal.is_set(),409,
                  "核验任务已经取消或授权期间发生变化")
-            ctx=library.context(self.home,root,db);target=_scope_target(db,ctx,task)
+            ctx=library.context(self.home,root,db);target=_scope_target(db,ctx,task,uid)
             need(target["eligible"] and not target["noteIds"] and set(target["galaxyIds"])==set(plan.galaxyIds),
                  403,"核验所属领域或原文权限已变化")
             need(request.attemptId==plan.attemptId==record["attemptId"] and request.taskId==uid and
@@ -418,11 +424,12 @@ class Service:
             record=_get(db,uid,turn.requestKey);task,state=_task_state(db,uid)
             need(record and record["attemptId"]==initial["attemptId"] and record["binding"]==request.binding()
                 and record["status"]=="active" and c3.digest([task,state])==initial["snapshot"],409,"实际任务或核验回合已变化")
-            target=_scope_target(db,ctx,task)
+            target=_scope_target(db,ctx,task,uid)
             profile=guide_api.load_profile(self.home,guide_api.profile_id(root))
             allowed_notes,allowed_galaxies=guide_scopes.allowed(request.scopeId,guide_api.profile_id(root),profile,ctx)
             need(target["eligible"] and set(target["galaxyIds"])<=allowed_galaxies and set(target["noteIds"])<=allowed_notes,
                  403,"任务对象已超出授权")
+            e4_projects.guard_evaluation(db,uid,task,include_artifact=turn.includeArtifact,action=turn.action)
             _,_,sources,options=_sources(uid,initial["attemptId"],task,state,turn)
             need(options["criterionDigest"]==request.criterionDigest and options["evidence"]==request.evidence,409,"原核验来源已经变化")
             live=proto.LiveAttempt(workspaceId=request.workspaceId,profileInstanceId=request.profileInstanceId,
@@ -455,7 +462,8 @@ class Service:
             # forgetting or resource consultation ever calls this path.
             weekly.settle(db)
         state=verification.advance(db,uid,prepared,evaluated=actual,receipt=receipt)
-        _effect(db,uid,task,state,turn)
+        project_managed=e4_projects.managed(db,uid)
+        if not project_managed:_effect(db,uid,task,state,turn)
         need(not signal.is_set(),409,"核验已取消，不写入")
         final=_store(db,uid,turn.requestKey,live,status="accepted",receiptId=receipt_id,
                      resultDigest=decision.resultDigest if decision else c3.digest([turn.action,turn.revision]),
@@ -463,6 +471,9 @@ class Service:
                      authorization=(dict(live["authorization"],grantVersion=self.grants.lookup(
                          live["authorization"]["grantId"],live["profile"])["version"]) if live.get("authorization") else None),
                      finishedAt=_now())
+        if project_managed:
+            e4_projects.apply_result(db,uid,task,state,turn.action,turn.objection)
+            need(not signal.is_set(),409,"Project evaluation cancelled before commit")
         return final,state
 
     def execute(self,path_uid,turn,signal=None):

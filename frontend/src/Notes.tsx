@@ -27,11 +27,12 @@ type Target = { noteId?:string, bodyId?:string, query?:string, create?:boolean, 
 type GrowthView = {bodies:Body[],choose:(body:Body)=>void,notes:Note[],projected:(id:string|undefined,target:string)=>boolean}
 export type C3NoteReview = ({kind:'create';node:string;target:string;relationKind:C3RelationKind;nodeTitle:string;targetTitle:string}|{kind:'remove';relationId:string}|{kind:'history'})&{noteId?:string;bodyId?:string}
 import type {E3DiagnosisAction} from './E3ExamClient'
+import type {VerificationTarget as ProjectVerificationTarget,CandidateTarget} from './E4ProjectPresentation'
 type NotesProps = {
   workspacePath:string, locate:(body:Body)=>void, token:string, bodies:Body[],
   renderGrowth?:(view:GrowthView)=>void, choose?:(body:Body)=>void,
   related?:React.RefObject<(id:string)=>string[]>, sky?:HTMLDivElement|null,
-  requested?:Target, onSaved?:()=>void, onOpenMap?:()=>void,workspaceId?:string,profileInstanceId?:string,workspaceInstanceScope?:string,onOpenExamDiagnosis?:(target:E3DiagnosisAction)=>void,onAssessmentChanged?:()=>void,onReviewRelation?:(event:C3NoteReview)=>void,onOpenRelationInspect?:(target:D3NoteTarget)=>void,onOpenReclassification?:(target?:D4ReclassificationTarget)=>void
+  requested?:Target, onSaved?:()=>void, onOpenMap?:()=>void,workspaceId?:string,profileInstanceId?:string,workspaceInstanceScope?:string,onOpenExamDiagnosis?:(target:E3DiagnosisAction)=>void,onAssessmentChanged?:()=>void,onOpenProjectVerification?:(target:ProjectVerificationTarget)=>void,onOpenProjectCandidate?:(target:CandidateTarget)=>void,onReviewRelation?:(event:C3NoteReview)=>void,onOpenRelationInspect?:(target:D3NoteTarget)=>void,onOpenReclassification?:(target?:D4ReclassificationTarget)=>void
 }
 const blank = { source: '', body: '' }
 
@@ -61,7 +62,7 @@ function NoteEvidence({query}:{query:string}) {
 }
 
 export function Notes({workspacePath, locate, token, bodies, sky, renderGrowth, choose:chooseBody, related:lookup,
-  requested,onSaved,onOpenMap,workspaceId,profileInstanceId,workspaceInstanceScope,onOpenExamDiagnosis,onAssessmentChanged,onReviewRelation,onOpenRelationInspect,onOpenReclassification}:NotesProps) {
+  requested,onSaved,onOpenMap,workspaceId,profileInstanceId,workspaceInstanceScope,onOpenExamDiagnosis,onAssessmentChanged,onOpenProjectVerification,onOpenProjectCandidate,onReviewRelation,onOpenRelationInspect,onOpenReclassification}:NotesProps) {
   const scoped=(action:string)=>'/api/v1/'+action+(action.includes('?')?'&':'?')+'path='+encodeURIComponent(workspacePath)
   const tr=useText()
   const modern=!renderGrowth&&!chooseBody&&!sky
@@ -490,7 +491,7 @@ export function Notes({workspacePath, locate, token, bodies, sky, renderGrowth, 
         <Controls showInteractive={false}/>
       </ReactFlow>
     </div>}
-    {modern?<LibraryDisclosure label="学习核验与试卷"><Tasks workspacePath={workspacePath} bodies={bodies} token={token} logs={notes.filter(note=>!isAI(note))} modernEvaluation workspaceId={workspaceId} profileInstanceId={profileInstanceId} onOpenDiagnosis={onOpenExamDiagnosis} onChanged={onAssessmentChanged}/></LibraryDisclosure>:<Tasks workspacePath={workspacePath} bodies={bodies} token={token} logs={notes}/>}
+    {modern?<LibraryDisclosure label="学习核验与试卷"><Tasks workspacePath={workspacePath} bodies={bodies} token={token} logs={notes.filter(note=>!isAI(note))} modernEvaluation workspaceId={workspaceId} profileInstanceId={profileInstanceId} onOpenDiagnosis={onOpenExamDiagnosis} onChanged={onAssessmentChanged} onOpenProjectVerification={onOpenProjectVerification} onOpenProjectCandidate={onOpenProjectCandidate}/></LibraryDisclosure>:<Tasks workspacePath={workspacePath} bodies={bodies} token={token} logs={notes}/>}
     {modern&&onOpenMap&&<button type="button" className="v2r-note-secondary" onClick={onOpenMap}>查看三维星图</button>}
     {!!structure.history.length && <details>
       <summary>{tr("变更历史")}</summary>

@@ -1,0 +1,3902 @@
+{
+  "status": "passed",
+  "indexSHA256": "ed7f7c26ddbf36ba530894d254e301f6e9897d01bb6c44ebb4b9fd4322a5aa91",
+  "manifestSHA256": "cdb60b34bd89222722fbfa6ae9779954cf2dcf2d1ac808654c53062a759e2654",
+  "retainedSyntheticRoot": "C:\\Users\\JACK\\AppData\\Local\\Temp\\e4-independent-qt86srqw",
+  "scope": "actual product with owned native HTTP and owned CLI child; no user model/account/network",
+  "projectId": "8504d94b-c19e-5eba-830b-ae3d7541cbf0",
+  "projectInitial": {
+    "createdAt": "2026-12-26T11:41:19.471973+00:00",
+    "id": "8504d94b-c19e-5eba-830b-ae3d7541cbf0",
+    "items": [],
+    "revision": 20,
+    "title": "E4 actual isolated TensorFlow implementation",
+    "versions": [
+      {
+        "artifactVersionIds": [
+          "f075421f330e4fc08310fcf3d4492740",
+          "7de4dc180f7e49438d5b4ed9ba7c70dc",
+          "97d06c9e673442acbb65be133e30ab7c"
+        ],
+        "classification": "historical",
+        "createdAt": "2026-12-26T11:41:19.786217+00:00",
+        "deltaDescription": "Historical baseline only.",
+        "digest": "39fbc302b7d60987a1f3f397450a153759da2f2a917abd378ea30865ac739f8b",
+        "id": "60fd850e-be63-4a39-9b55-a40a8eed2ec6",
+        "label": "historical-v1",
+        "personalContribution": "Synthetic personal code for split; independently demonstrate it.",
+        "previousVersionId": null,
+        "purpose": "outcome",
+        "sourceDigest": "f4ca0f0138fbf1fca6f43cd9ecf6ed1f4b9fe57ab779ff1dbf1c236beb9c4307",
+        "team": true,
+        "versionId": "60fd850e-be63-4a39-9b55-a40a8eed2ec6"
+      },
+      {
+        "artifactVersionIds": [
+          "f075421f330e4fc08310fcf3d4492740",
+          "eb75f7c47d2d4ae682c4ba4b0b2909e9",
+          "7165b895b5254c5aaced364ba51223ba",
+          "f56e3db95e2f4548a628500fc09e8401",
+          "08e47bbbd46b40a8971d451bab268fe2",
+          "dcd4d9a7c57d4680a71ecbbd70f1d796",
+          "1db9bcfb54ab4cdeba2ab3045ff12eb2",
+          "7de4dc180f7e49438d5b4ed9ba7c70dc",
+          "1abdce5e9d324bd2ad5d73993ec6437e",
+          "38efad6631884fa3a9a3ca30d91b4241"
+        ],
+        "classification": "new",
+        "createdAt": "2026-12-26T11:41:20.875986+00:00",
+        "deltaDescription": "Retained code; separately new disjoint validation experiment.",
+        "digest": "352397039a81cab433acb04db576906d871608c9e004e37a28dd524e3bb962c5",
+        "id": "8c5b0403-1749-4fb6-abb7-9ac2185b2f64",
+        "label": "new-v2",
+        "personalContribution": "I personally added the validation split; team report is background only.",
+        "previousVersionId": "60fd850e-be63-4a39-9b55-a40a8eed2ec6",
+        "purpose": "outcome",
+        "sourceDigest": "feee46c28e941e3efe2b40487f0dff2bb0f31ad8a23699fdc3baf47129fe66e8",
+        "team": true,
+        "versionId": "8c5b0403-1749-4fb6-abb7-9ac2185b2f64"
+      }
+    ],
+    "artifacts": [
+      {
+        "artifactId": "12c878f4adf841a6be7efb99979ee50a",
+        "createdAt": 1798285279.5272694,
+        "digest": "f03a23dac1daf22c25c3ffa5d0840d208c5cd63e0fc6b58df83e4ed48e7d56cb",
+        "examId": null,
+        "filename": "own.py",
+        "kind": "code",
+        "mediaType": null,
+        "previousVersionId": null,
+        "readRanges": [
+          {
+            "characters": 89,
+            "digest": "f03a23dac1daf22c25c3ffa5d0840d208c5cd63e0fc6b58df83e4ed48e7d56cb",
+            "kind": "code-span",
+            "label": "own.py",
+            "part": "text"
+          }
+        ],
+        "readStatus": "readable",
+        "reason": "",
+        "repositoryPath": null,
+        "repositoryRevision": null,
+        "revision": 1,
+        "role": "evidence",
+        "sourceExamRevision": null,
+        "sourceKey": null,
+        "title": "Historical implementation source",
+        "url": null,
+        "versionId": "f075421f330e4fc08310fcf3d4492740",
+        "withdrawn": false,
+        "sourceCurrent": true,
+        "sourceState": "current"
+      },
+      {
+        "artifactId": "e9d8890f1aa8481a8f504776055f6580",
+        "createdAt": 1798285279.5938237,
+        "digest": "33a039da85014692c243a2a1661fba28daddc8a7e10f6dcd9bebb540cadb93fb",
+        "examId": null,
+        "filename": null,
+        "kind": "text",
+        "mediaType": null,
+        "previousVersionId": null,
+        "readRanges": [
+          {
+            "characters": 47,
+            "digest": "33a039da85014692c243a2a1661fba28daddc8a7e10f6dcd9bebb540cadb93fb",
+            "kind": "text-span",
+            "label": "Text",
+            "part": "text"
+          }
+        ],
+        "readStatus": "readable",
+        "reason": "",
+        "repositoryPath": null,
+        "repositoryRevision": null,
+        "revision": 1,
+        "role": "background",
+        "sourceExamRevision": null,
+        "sourceKey": null,
+        "title": "Team background",
+        "url": null,
+        "versionId": "7de4dc180f7e49438d5b4ed9ba7c70dc",
+        "withdrawn": false,
+        "sourceCurrent": true,
+        "sourceState": "current"
+      },
+      {
+        "artifactId": "fd1c2a5ad59542868e6e110a8fde5efa",
+        "createdAt": 1798285279.700838,
+        "digest": "d5ec49ed8755348d56e1a34408d5ed93bed8029ede7ab0f638b9392f5df759d2",
+        "examId": null,
+        "filename": null,
+        "kind": "text",
+        "mediaType": null,
+        "previousVersionId": null,
+        "readRanges": [
+          {
+            "characters": 63,
+            "digest": "d5ec49ed8755348d56e1a34408d5ed93bed8029ede7ab0f638b9392f5df759d2",
+            "kind": "text-span",
+            "label": "Text",
+            "part": "text"
+          }
+        ],
+        "readStatus": "readable",
+        "reason": "",
+        "repositoryPath": null,
+        "repositoryRevision": null,
+        "revision": 1,
+        "role": "certificate",
+        "sourceExamRevision": null,
+        "sourceKey": null,
+        "title": "Auxiliary certificate",
+        "url": null,
+        "versionId": "97d06c9e673442acbb65be133e30ab7c",
+        "withdrawn": false,
+        "sourceCurrent": true,
+        "sourceState": "current"
+      },
+      {
+        "artifactId": "997ff606011a46729c81d407909f3eb3",
+        "createdAt": 1798285279.955058,
+        "digest": "f03a23dac1daf22c25c3ffa5d0840d208c5cd63e0fc6b58df83e4ed48e7d56cb",
+        "examId": null,
+        "filename": "copy.py",
+        "kind": "code",
+        "mediaType": null,
+        "previousVersionId": null,
+        "readRanges": [
+          {
+            "characters": 89,
+            "digest": "f03a23dac1daf22c25c3ffa5d0840d208c5cd63e0fc6b58df83e4ed48e7d56cb",
+            "kind": "code-span",
+            "label": "copy.py",
+            "part": "text"
+          }
+        ],
+        "readStatus": "readable",
+        "reason": "",
+        "repositoryPath": null,
+        "repositoryRevision": null,
+        "revision": 1,
+        "role": "evidence",
+        "sourceExamRevision": null,
+        "sourceKey": null,
+        "title": "Repeated source bytes",
+        "url": null,
+        "versionId": "eb75f7c47d2d4ae682c4ba4b0b2909e9",
+        "withdrawn": false,
+        "sourceCurrent": true,
+        "sourceState": "current"
+      },
+      {
+        "artifactId": "8d730b81dafa436590eab28450d64bc5",
+        "createdAt": 1798285280.0311613,
+        "digest": "19ac48108cc25b091d070bf3958a9f565745981bae11f8ec60b841934651d163",
+        "examId": null,
+        "filename": null,
+        "kind": "text",
+        "mediaType": null,
+        "previousVersionId": null,
+        "readRanges": [
+          {
+            "characters": 79,
+            "digest": "19ac48108cc25b091d070bf3958a9f565745981bae11f8ec60b841934651d163",
+            "kind": "text-span",
+            "label": "Text",
+            "part": "text"
+          }
+        ],
+        "readStatus": "readable",
+        "reason": "",
+        "repositoryPath": null,
+        "repositoryRevision": null,
+        "revision": 1,
+        "role": "evidence",
+        "sourceExamRevision": null,
+        "sourceKey": null,
+        "title": "New independent experiment",
+        "url": null,
+        "versionId": "7165b895b5254c5aaced364ba51223ba",
+        "withdrawn": false,
+        "sourceCurrent": true,
+        "sourceState": "current"
+      },
+      {
+        "artifactId": "020801f45b604280967d22f9a4ec0569",
+        "createdAt": 1798285280.097157,
+        "digest": "073b6995fcae7fd523a201cb6eb407a878a7c904b0ef3fdb6c8d03b10812dde5",
+        "examId": null,
+        "filename": null,
+        "kind": "text",
+        "mediaType": null,
+        "previousVersionId": null,
+        "readRanges": [
+          {
+            "characters": 70,
+            "digest": "073b6995fcae7fd523a201cb6eb407a878a7c904b0ef3fdb6c8d03b10812dde5",
+            "kind": "text-span",
+            "label": "Text",
+            "part": "text"
+          }
+        ],
+        "readStatus": "readable",
+        "reason": "",
+        "repositoryPath": null,
+        "repositoryRevision": null,
+        "revision": 1,
+        "role": "evidence",
+        "sourceExamRevision": null,
+        "sourceKey": null,
+        "title": "Derivative report",
+        "url": null,
+        "versionId": "f56e3db95e2f4548a628500fc09e8401",
+        "withdrawn": false,
+        "sourceCurrent": true,
+        "sourceState": "current"
+      },
+      {
+        "artifactId": "57e89f732e41435cb46aca3e4fc2f6f6",
+        "createdAt": 1798285280.399913,
+        "digest": "86cf60407e870533dfee6c71a01cfdaf15f8af13a0ff541b1679addc7769f757",
+        "examId": null,
+        "filename": "owned.pdf",
+        "kind": "document",
+        "mediaType": "application/pdf",
+        "previousVersionId": null,
+        "readRanges": [
+          {
+            "characters": 42,
+            "digest": "406f53b8aff16ca5e0fc396f2e582c4ed85e49836d258a3d5de10e7c2f8a72bc",
+            "kind": "pdf-page-span",
+            "label": "Page 1",
+            "part": "page:1"
+          }
+        ],
+        "readStatus": "readable",
+        "reason": "",
+        "repositoryPath": null,
+        "repositoryRevision": null,
+        "revision": 1,
+        "role": "evidence",
+        "sourceExamRevision": null,
+        "sourceKey": null,
+        "title": "Local PDF report",
+        "url": null,
+        "versionId": "08e47bbbd46b40a8971d451bab268fe2",
+        "withdrawn": false,
+        "sourceCurrent": true,
+        "sourceState": "current"
+      },
+      {
+        "artifactId": "446140e615b34a18b33be64a64faa9ac",
+        "createdAt": 1798285280.4692118,
+        "digest": "4ff6ab670a58c14270e034e2090d9a432caa263a14e0a25785386b0c12f880b5",
+        "examId": null,
+        "filename": "pixel.png",
+        "kind": "image",
+        "mediaType": "image/png",
+        "previousVersionId": null,
+        "readRanges": [],
+        "readStatus": "needs-vision",
+        "reason": "Image bytes retained; no approved pixel-reading assessment capability",
+        "repositoryPath": null,
+        "repositoryRevision": null,
+        "revision": 1,
+        "role": "evidence",
+        "sourceExamRevision": null,
+        "sourceKey": null,
+        "title": "Image without readable proof",
+        "url": null,
+        "versionId": "dcd4d9a7c57d4680a71ecbbd70f1d796",
+        "withdrawn": false,
+        "sourceCurrent": true,
+        "sourceState": "current"
+      },
+      {
+        "artifactId": "2ac8423f4b95402e9cd4cd63c4830da2",
+        "createdAt": 1798285280.57725,
+        "digest": "4d05212ab5f2621501700fb6f19d12f6db670f4e4336e11a4321a1c32fa5222a",
+        "examId": null,
+        "filename": null,
+        "kind": "link",
+        "mediaType": null,
+        "previousVersionId": null,
+        "readRanges": [],
+        "readStatus": "reference-only",
+        "reason": "External source retained as a reference; no network read or remote revision verification",
+        "repositoryPath": null,
+        "repositoryRevision": null,
+        "revision": 1,
+        "role": "material",
+        "sourceExamRevision": null,
+        "sourceKey": "c9be5e4b2cbc1707f6da3600988b0737481a7afac1619956a3983eff11492d90",
+        "title": "Private resource pointer",
+        "url": "https://example.invalid/private",
+        "versionId": "1db9bcfb54ab4cdeba2ab3045ff12eb2",
+        "withdrawn": false,
+        "sourceCurrent": true,
+        "sourceState": "current"
+      },
+      {
+        "artifactId": "5552348ed5a04a5a8c4a5fe827507297",
+        "createdAt": 1798285280.7236311,
+        "digest": "af04e58112c63cd858b6005c223df96625fa4a090422fd089fc539d34fb42b30",
+        "examId": null,
+        "filename": null,
+        "kind": "repository",
+        "mediaType": null,
+        "previousVersionId": null,
+        "readRanges": [],
+        "readStatus": "reference-only",
+        "reason": "External source retained as a reference; no network read or remote revision verification",
+        "repositoryPath": "src/train.py",
+        "repositoryRevision": "synthetic-v1",
+        "revision": 1,
+        "role": "background",
+        "sourceExamRevision": null,
+        "sourceKey": "2f5c9197d9c45dab2fe6a6edca1276a63e153552f23a85227cf87881c43bf806",
+        "title": "Unreachable remote repository",
+        "url": "https://example.invalid/repo",
+        "versionId": "1abdce5e9d324bd2ad5d73993ec6437e",
+        "withdrawn": false,
+        "sourceCurrent": true,
+        "sourceState": "current"
+      },
+      {
+        "artifactId": "65ef9e47dd2746068b87e67235a0dff1",
+        "createdAt": 1798285280.8017204,
+        "digest": "cd9902f2b3de57a755b7090fb75fc85e9fff3c43c34b8f3e670e3784fb2cad33",
+        "examId": "c71d170e056945f4aeb5cb29091fa2df",
+        "filename": null,
+        "kind": "exam",
+        "mediaType": "application/json",
+        "previousVersionId": null,
+        "readRanges": [
+          {
+            "characters": 175,
+            "digest": "5149e35e88e1e22f3b283334d138751ec4cef1debf493f4a94f7fbd1423cd183",
+            "kind": "exam-item",
+            "label": "Exam item 1",
+            "part": "item:1"
+          },
+          {
+            "characters": 184,
+            "digest": "5f27b0c92ff0a3a4331292eaeab25ef17b361132757d550e544f240ca481d00e",
+            "kind": "exam-item",
+            "label": "Exam item 2",
+            "part": "item:2"
+          }
+        ],
+        "readStatus": "readable",
+        "reason": "Actual submitted exam context; not a second score",
+        "repositoryPath": null,
+        "repositoryRevision": null,
+        "revision": 1,
+        "role": "background",
+        "sourceExamRevision": 1,
+        "sourceKey": null,
+        "title": "Actual synthetic exam reference",
+        "url": null,
+        "versionId": "38efad6631884fa3a9a3ca30d91b4241",
+        "withdrawn": false,
+        "sourceCurrent": true,
+        "sourceState": "current"
+      }
+    ],
+    "claims": [
+      {
+        "anchorDigest": "86a0d48a13456730895f4344d916660a0afc91c92b2150e66d00acd68aea6677",
+        "artifactDigest": "f03a23dac1daf22c25c3ffa5d0840d208c5cd63e0fc6b58df83e4ed48e7d56cb",
+        "artifactId": "12c878f4adf841a6be7efb99979ee50a",
+        "artifactVersionId": "f075421f330e4fc08310fcf3d4492740",
+        "claimId": "ef385b47ad99452f83c351a817317f61",
+        "conclusionKey": "e4-validation-disjoint",
+        "conditions": "synthetic bounded dataset: distinct indices",
+        "createdAt": 1798285281.05895,
+        "locator": {
+          "length": 50,
+          "offset": 0,
+          "part": "text"
+        },
+        "method": "original",
+        "normalizedAnchorDigest": "86a0d48a13456730895f4344d916660a0afc91c92b2150e66d00acd68aea6677",
+        "originClaimIds": [],
+        "projectId": "8504d94b-c19e-5eba-830b-ae3d7541cbf0",
+        "sourceKey": null,
+        "stance": "support",
+        "statement": "Independent synthetic validation: disjoint train and validation sets.",
+        "rootIds": [
+          "ef385b47ad99452f83c351a817317f61"
+        ],
+        "valid": true,
+        "independent": true,
+        "state": "valid-original",
+        "currentState": "valid-original"
+      },
+      {
+        "anchorDigest": "86a0d48a13456730895f4344d916660a0afc91c92b2150e66d00acd68aea6677",
+        "artifactDigest": "f03a23dac1daf22c25c3ffa5d0840d208c5cd63e0fc6b58df83e4ed48e7d56cb",
+        "artifactId": "997ff606011a46729c81d407909f3eb3",
+        "artifactVersionId": "eb75f7c47d2d4ae682c4ba4b0b2909e9",
+        "claimId": "35593783125d42a193d15d5ff3955fd4",
+        "conclusionKey": "e4-validation-disjoint",
+        "conditions": "synthetic bounded dataset: distinct indices",
+        "createdAt": 1798285281.1413898,
+        "locator": {
+          "length": 50,
+          "offset": 0,
+          "part": "text"
+        },
+        "method": "original",
+        "normalizedAnchorDigest": "86a0d48a13456730895f4344d916660a0afc91c92b2150e66d00acd68aea6677",
+        "originClaimIds": [],
+        "projectId": "8504d94b-c19e-5eba-830b-ae3d7541cbf0",
+        "sourceKey": null,
+        "stance": "support",
+        "statement": "Independent synthetic validation: disjoint train and validation sets.",
+        "rootIds": [
+          "ef385b47ad99452f83c351a817317f61"
+        ],
+        "valid": true,
+        "independent": false,
+        "state": "deduplicated",
+        "currentState": "deduplicated"
+      },
+      {
+        "anchorDigest": "073b6995fcae7fd523a201cb6eb407a878a7c904b0ef3fdb6c8d03b10812dde5",
+        "artifactDigest": "073b6995fcae7fd523a201cb6eb407a878a7c904b0ef3fdb6c8d03b10812dde5",
+        "artifactId": "020801f45b604280967d22f9a4ec0569",
+        "artifactVersionId": "f56e3db95e2f4548a628500fc09e8401",
+        "claimId": "c978c0c3ea4546188d3bd369a867e7e1",
+        "conclusionKey": "e4-validation-disjoint",
+        "conditions": "synthetic bounded dataset: distinct indices",
+        "createdAt": 1798285281.223851,
+        "locator": {
+          "length": 70,
+          "offset": 0,
+          "part": "text"
+        },
+        "method": "derivative",
+        "normalizedAnchorDigest": "fb5003402833f272431dbb71304723493c78673d575167665fe7f60a03fa8a97",
+        "originClaimIds": [
+          "ef385b47ad99452f83c351a817317f61"
+        ],
+        "projectId": "8504d94b-c19e-5eba-830b-ae3d7541cbf0",
+        "sourceKey": null,
+        "stance": "support",
+        "statement": "Independent synthetic validation: disjoint train and validation sets.",
+        "rootIds": [
+          "ef385b47ad99452f83c351a817317f61"
+        ],
+        "valid": true,
+        "independent": false,
+        "state": "valid-derivative",
+        "currentState": "valid-derivative"
+      },
+      {
+        "anchorDigest": "19ac48108cc25b091d070bf3958a9f565745981bae11f8ec60b841934651d163",
+        "artifactDigest": "19ac48108cc25b091d070bf3958a9f565745981bae11f8ec60b841934651d163",
+        "artifactId": "8d730b81dafa436590eab28450d64bc5",
+        "artifactVersionId": "7165b895b5254c5aaced364ba51223ba",
+        "claimId": "9a546e31034744a4bafa62405ce2b794",
+        "conclusionKey": "e4-validation-disjoint",
+        "conditions": "synthetic bounded dataset: distinct indices",
+        "createdAt": 1798285281.422873,
+        "locator": {
+          "length": 79,
+          "offset": 0,
+          "part": "text"
+        },
+        "method": "original",
+        "normalizedAnchorDigest": "722302e272db540d8a280a6e991932cb350aa3c87eb2b875453c197e2f4e4032",
+        "originClaimIds": [],
+        "projectId": "8504d94b-c19e-5eba-830b-ae3d7541cbf0",
+        "sourceKey": null,
+        "stance": "support",
+        "statement": "Independent synthetic validation: disjoint train and validation sets.",
+        "rootIds": [
+          "9a546e31034744a4bafa62405ce2b794"
+        ],
+        "valid": true,
+        "independent": true,
+        "state": "valid-original",
+        "currentState": "valid-original"
+      },
+      {
+        "anchorDigest": "406f53b8aff16ca5e0fc396f2e582c4ed85e49836d258a3d5de10e7c2f8a72bc",
+        "artifactDigest": "86cf60407e870533dfee6c71a01cfdaf15f8af13a0ff541b1679addc7769f757",
+        "artifactId": "57e89f732e41435cb46aca3e4fc2f6f6",
+        "artifactVersionId": "08e47bbbd46b40a8971d451bab268fe2",
+        "claimId": "80a88ea2c2ca4149909ded118adc44f6",
+        "conclusionKey": "e4-other-conclusion",
+        "conditions": "synthetic bounded dataset: distinct indices",
+        "createdAt": 1798285281.5067937,
+        "locator": {
+          "length": 42,
+          "offset": 0,
+          "part": "page:1"
+        },
+        "method": "original",
+        "normalizedAnchorDigest": "4cb33b7040f4af432dcff491c26e705a1700d1856ecfa70019cfa8d6e5a900f1",
+        "originClaimIds": [],
+        "projectId": "8504d94b-c19e-5eba-830b-ae3d7541cbf0",
+        "sourceKey": null,
+        "stance": "support",
+        "statement": "A PDF assertion with different conclusion",
+        "rootIds": [
+          "80a88ea2c2ca4149909ded118adc44f6"
+        ],
+        "valid": true,
+        "independent": true,
+        "state": "valid-original",
+        "currentState": "valid-original"
+      },
+      {
+        "anchorDigest": "33a039da85014692c243a2a1661fba28daddc8a7e10f6dcd9bebb540cadb93fb",
+        "artifactDigest": "33a039da85014692c243a2a1661fba28daddc8a7e10f6dcd9bebb540cadb93fb",
+        "artifactId": "e9d8890f1aa8481a8f504776055f6580",
+        "artifactVersionId": "7de4dc180f7e49438d5b4ed9ba7c70dc",
+        "claimId": "4ed2fc5205c04c979cc64b25d248cedc",
+        "conclusionKey": "e4-team-only",
+        "conditions": "synthetic bounded dataset: distinct indices",
+        "createdAt": 1798285281.681348,
+        "locator": {
+          "length": 47,
+          "offset": 0,
+          "part": "text"
+        },
+        "method": "context",
+        "normalizedAnchorDigest": "35fd1ac19736df7bb62ae16fdc362a55c4175f68641b65eb93d1213ce699a1f2",
+        "originClaimIds": [],
+        "projectId": "8504d94b-c19e-5eba-830b-ae3d7541cbf0",
+        "sourceKey": null,
+        "stance": "support",
+        "statement": "Background does not prove individual",
+        "rootIds": [],
+        "valid": false,
+        "independent": false,
+        "state": "context-only",
+        "currentState": "context-only"
+      }
+    ]
+  },
+  "examContext": {
+    "paper": {
+      "id": "c71d170e056945f4aeb5cb29091fa2df",
+      "mode": "模拟卷",
+      "scope": "E4 context exam",
+      "kind": "单选",
+      "difficulty": "中等",
+      "minutes": 20,
+      "points": 5,
+      "count": 2,
+      "questions": [
+        "E4 synthetic practice question A. yes B. no C. maybe D. unknown",
+        "E4 synthetic second question A. yes B. no C. maybe D. unknown"
+      ],
+      "modules": [
+        "synthetic",
+        "synthetic"
+      ],
+      "total": 10,
+      "managedE3": true,
+      "rubrics": [
+        {
+          "kind": "单选",
+          "maxPoints": 5,
+          "questionDigest": "bc18f529d7e830318d1e0059b9b7bb1e4364f9008f7c2763979dfbce91c66d20",
+          "criterion": "根据原题完成可核对的回答；仅对此题证据给分，关键错误不得满分。"
+        },
+        {
+          "kind": "单选",
+          "maxPoints": 5,
+          "questionDigest": "b7313339d5ebd76cde5d2c6b2b9e392390f0e6f7f436992e76ca35638ed8e969",
+          "criterion": "根据原题完成可核对的回答；仅对此题证据给分，关键错误不得满分。"
+        }
+      ],
+      "objectiveRefs": [
+        null,
+        null
+      ],
+      "scopeTarget": {
+        "galaxyIds": [
+          "27918acb-edb9-5a28-adcb-64c26aa4ebf3"
+        ],
+        "noteIds": []
+      },
+      "goalId": "",
+      "generationReceipt": {
+        "id": "db045b1f58f740c39da9217d48f546a4",
+        "provider": {
+          "mode": "local",
+          "model": "E4-owned-synthetic"
+        },
+        "requestBinding": "40e914bf0eb554f0494e43ac36e5ff33e9cc06770febd0ad156469d74f94264e",
+        "outputTokens": 23,
+        "outputEstimated": false,
+        "inputChars": 1827,
+        "calls": 1,
+        "feeCents": 0,
+        "elapsedMs": 0
+      }
+    },
+    "answers": [
+      "A",
+      "B"
+    ],
+    "marked": [
+      false,
+      false
+    ],
+    "submitted_at": 1798285279.2933962,
+    "id": "c71d170e056945f4aeb5cb29091fa2df",
+    "deadline": 1798286479.256534,
+    "submitted": true,
+    "revision": 1,
+    "expired": false,
+    "grades": [
+      {
+        "score": 5,
+        "basis": "标准选项 A，忽略首尾空格和大小写，完全匹配得满分",
+        "cause": "",
+        "advice": "尝试变式题"
+      },
+      {
+        "score": 0,
+        "basis": "标准选项 A，忽略首尾空格和大小写，完全匹配得满分",
+        "cause": "选项判断有误",
+        "advice": "复盘各选项并独立重做"
+      }
+    ],
+    "workspaceId": "19755c30-5ced-4c53-ac28-d8b324405e9b",
+    "profileInstanceId": null,
+    "assessmentType": "simulation",
+    "gradeRevision": 1,
+    "scopeTarget": {
+      "galaxyIds": [
+        "27918acb-edb9-5a28-adcb-64c26aa4ebf3"
+      ],
+      "noteIds": [],
+      "eligible": true,
+      "reason": ""
+    }
+  },
+  "initialItems": {
+    "Explain disjoint train validation split": {
+      "candidateTitle": null,
+      "canonicalEntity": "d4021c69-163b-45b2-bf65-d61532ce8898",
+      "claimIds": [
+        "ef385b47ad99452f83c351a817317f61",
+        "35593783125d42a193d15d5ff3955fd4",
+        "c978c0c3ea4546188d3bd369a867e7e1",
+        "9a546e31034744a4bafa62405ce2b794"
+      ],
+      "classification": "new",
+      "conclusionKey": "e4-validation-disjoint",
+      "conditions": "synthetic bounded dataset: distinct indices",
+      "createdAt": "2026-12-26T11:41:22.001138+00:00",
+      "criterion": {
+        "dimension": "理解",
+        "standard": "Explain disjoint train validation split；须独立解释，不能仅复述资料或团队署名。"
+      },
+      "frozenRootRanges": [
+        {
+          "length": 52,
+          "offset": 94,
+          "rootIds": [
+            "ef385b47ad99452f83c351a817317f61"
+          ]
+        },
+        {
+          "length": 81,
+          "offset": 398,
+          "rootIds": [
+            "9a546e31034744a4bafa62405ce2b794"
+          ]
+        }
+      ],
+      "frozenRoots": [
+        "9a546e31034744a4bafa62405ce2b794",
+        "ef385b47ad99452f83c351a817317f61"
+      ],
+      "id": "e403987f-bd6b-4011-a0db-1c99a2174236",
+      "itemId": "e403987f-bd6b-4011-a0db-1c99a2174236",
+      "itemKey": "76925f649ff35920aa662c7a0c24bc6c09cf3b8fe33c41b84bc37423f4103747",
+      "kind": "understanding",
+      "knowledgeId": "925fa3fe-bcbe-581c-b02c-1ccec279bab4",
+      "knowledgeTitle": "TensorFlow validation split",
+      "personalScope": "",
+      "planetId": "f428cb96-cc46-52e0-abee-2b018028e017",
+      "practiceMode": null,
+      "relatedKnowledgeId": null,
+      "relationId": null,
+      "sourceBinding": "30144cd966f53ceb47e6368e36211cc0b0ac4e423b1151b6b05a619ab3fac060",
+      "taskId": "b7b70eb9-b1b3-4c2b-8fc7-f44df65c4c20",
+      "versionId": "8c5b0403-1749-4fb6-abb7-9ac2185b2f64",
+      "versionIds": [
+        "8c5b0403-1749-4fb6-abb7-9ac2185b2f64"
+      ],
+      "verification": {
+        "status": "pending",
+        "historyCount": 0,
+        "receiptId": null,
+        "currentEvidenceRoots": [
+          "9a546e31034744a4bafa62405ce2b794",
+          "ef385b47ad99452f83c351a817317f61"
+        ],
+        "reason": "尚无独立核验回执",
+        "nextAction": "start-assessment",
+        "formalEligible": false,
+        "score": null,
+        "assessmentVersion": null,
+        "criterionIndex": 0,
+        "taskRevision": 0
+      }
+    },
+    "Implement independent disjoint index test": {
+      "candidateTitle": null,
+      "canonicalEntity": "d4021c69-163b-45b2-bf65-d61532ce8898",
+      "claimIds": [
+        "9a546e31034744a4bafa62405ce2b794"
+      ],
+      "classification": "new",
+      "conclusionKey": "e4-validation-disjoint",
+      "conditions": "synthetic bounded dataset: distinct indices",
+      "createdAt": "2026-12-26T11:41:22.098974+00:00",
+      "criterion": {
+        "dimension": "应用",
+        "standard": "Implement independent disjoint index test；核验本人实际产物与独立实现，团队其他模块或仅解释不能证明个人实践。"
+      },
+      "frozenRootRanges": [
+        {
+          "length": 81,
+          "offset": 94,
+          "rootIds": [
+            "9a546e31034744a4bafa62405ce2b794"
+          ]
+        }
+      ],
+      "frozenRoots": [
+        "9a546e31034744a4bafa62405ce2b794"
+      ],
+      "id": "a7a39aa1-636f-40cd-a7a9-0ed35adfd036",
+      "itemId": "a7a39aa1-636f-40cd-a7a9-0ed35adfd036",
+      "itemKey": "8638c7d796557ed3fe2619e5c6c2d6389a008ae6d1730c234b89cd23f80932dd",
+      "kind": "practice",
+      "knowledgeId": "925fa3fe-bcbe-581c-b02c-1ccec279bab4",
+      "knowledgeTitle": "TensorFlow validation split",
+      "personalScope": "I personally added the validation split; team report is background only.",
+      "planetId": "f428cb96-cc46-52e0-abee-2b018028e017",
+      "practiceMode": "personal-work",
+      "relatedKnowledgeId": null,
+      "relationId": null,
+      "sourceBinding": "36509e9ea4f00242d2b45a3eab1320c46c5745e518c68b758f42e11c9ca8ff5e",
+      "taskId": "f16827dc-d301-43d7-b9e9-d35e9a733ac9",
+      "versionId": "8c5b0403-1749-4fb6-abb7-9ac2185b2f64",
+      "versionIds": [
+        "8c5b0403-1749-4fb6-abb7-9ac2185b2f64"
+      ],
+      "verification": {
+        "status": "pending",
+        "historyCount": 0,
+        "receiptId": null,
+        "currentEvidenceRoots": [
+          "9a546e31034744a4bafa62405ce2b794"
+        ],
+        "reason": "尚无独立核验回执",
+        "nextAction": "start-assessment",
+        "formalEligible": false,
+        "score": null,
+        "assessmentVersion": null,
+        "criterionIndex": 0,
+        "taskRevision": 0
+      }
+    },
+    "Explain unknown batch normalization": {
+      "candidateTitle": "E4 unknown batch normalization",
+      "canonicalEntity": "candidate:f428cb96-cc46-52e0-abee-2b018028e017:e4unknownbatchnormalization",
+      "claimIds": [
+        "80a88ea2c2ca4149909ded118adc44f6"
+      ],
+      "classification": "new",
+      "conclusionKey": "e4-other-conclusion",
+      "conditions": "synthetic bounded dataset: distinct indices",
+      "createdAt": "2026-12-26T11:41:22.098974+00:00",
+      "criterion": {
+        "dimension": "理解",
+        "standard": "Explain unknown batch normalization；须独立解释，不能仅复述资料或团队署名。"
+      },
+      "frozenRootRanges": [
+        {
+          "length": 44,
+          "offset": 94,
+          "rootIds": [
+            "80a88ea2c2ca4149909ded118adc44f6"
+          ]
+        }
+      ],
+      "frozenRoots": [
+        "80a88ea2c2ca4149909ded118adc44f6"
+      ],
+      "id": "2679ee5b-42a1-481c-9096-47906caef9fe",
+      "itemId": "2679ee5b-42a1-481c-9096-47906caef9fe",
+      "itemKey": "7d33649f1fe75a7168e3bc1b254b315f7475c1e9c920ecc6d1021a45950e29f2",
+      "kind": "understanding",
+      "knowledgeId": null,
+      "knowledgeTitle": "E4 unknown batch normalization",
+      "personalScope": "",
+      "planetId": "f428cb96-cc46-52e0-abee-2b018028e017",
+      "practiceMode": null,
+      "relatedKnowledgeId": null,
+      "relationId": null,
+      "sourceBinding": "001f6c90f75681eff438fdbe0deefb0dd1b619b3a3e3f2e33b8977bc5a5ec8c2",
+      "taskId": "9bd1cb99-238b-4cdf-9d54-a691c76b2ab5",
+      "versionId": "8c5b0403-1749-4fb6-abb7-9ac2185b2f64",
+      "versionIds": [
+        "8c5b0403-1749-4fb6-abb7-9ac2185b2f64"
+      ],
+      "verification": {
+        "status": "pending",
+        "historyCount": 0,
+        "receiptId": null,
+        "currentEvidenceRoots": [
+          "80a88ea2c2ca4149909ded118adc44f6"
+        ],
+        "reason": "尚无独立核验回执",
+        "nextAction": "start-assessment",
+        "formalEligible": false,
+        "score": null,
+        "assessmentVersion": null,
+        "criterionIndex": 0,
+        "taskRevision": 0
+      }
+    },
+    "Explain unknown augmentation": {
+      "candidateTitle": "E4 unknown augmentation",
+      "canonicalEntity": "candidate:f428cb96-cc46-52e0-abee-2b018028e017:e4unknownaugmentation",
+      "claimIds": [
+        "80a88ea2c2ca4149909ded118adc44f6"
+      ],
+      "classification": "new",
+      "conclusionKey": "e4-other-conclusion",
+      "conditions": "synthetic bounded dataset: distinct indices",
+      "createdAt": "2026-12-26T11:41:22.098974+00:00",
+      "criterion": {
+        "dimension": "理解",
+        "standard": "Explain unknown augmentation；须独立解释，不能仅复述资料或团队署名。"
+      },
+      "frozenRootRanges": [
+        {
+          "length": 44,
+          "offset": 94,
+          "rootIds": [
+            "80a88ea2c2ca4149909ded118adc44f6"
+          ]
+        }
+      ],
+      "frozenRoots": [
+        "80a88ea2c2ca4149909ded118adc44f6"
+      ],
+      "id": "d1bb1fd1-52c4-439b-aa7f-a2581a65e348",
+      "itemId": "d1bb1fd1-52c4-439b-aa7f-a2581a65e348",
+      "itemKey": "2e5b6cf158c86f1f989566ca92cf7e7718166f9f810d4b9a5fc3a92e779c5653",
+      "kind": "understanding",
+      "knowledgeId": null,
+      "knowledgeTitle": "E4 unknown augmentation",
+      "personalScope": "",
+      "planetId": "f428cb96-cc46-52e0-abee-2b018028e017",
+      "practiceMode": null,
+      "relatedKnowledgeId": null,
+      "relationId": null,
+      "sourceBinding": "001f6c90f75681eff438fdbe0deefb0dd1b619b3a3e3f2e33b8977bc5a5ec8c2",
+      "taskId": "2acc5cea-561d-4d46-9ba0-1d403281b328",
+      "versionId": "8c5b0403-1749-4fb6-abb7-9ac2185b2f64",
+      "versionIds": [
+        "8c5b0403-1749-4fb6-abb7-9ac2185b2f64"
+      ],
+      "verification": {
+        "status": "pending",
+        "historyCount": 0,
+        "receiptId": null,
+        "currentEvidenceRoots": [
+          "80a88ea2c2ca4149909ded118adc44f6"
+        ],
+        "reason": "尚无独立核验回执",
+        "nextAction": "start-assessment",
+        "formalEligible": false,
+        "score": null,
+        "assessmentVersion": null,
+        "criterionIndex": 0,
+        "taskRevision": 0
+      }
+    },
+    "Explain cross-domain comparison": {
+      "candidateTitle": null,
+      "canonicalEntity": "d4021c69-163b-45b2-bf65-d61532ce8898",
+      "claimIds": [
+        "9a546e31034744a4bafa62405ce2b794"
+      ],
+      "classification": "new",
+      "conclusionKey": "e4-validation-disjoint",
+      "conditions": "synthetic bounded dataset: distinct indices",
+      "createdAt": "2026-12-26T11:41:22.098974+00:00",
+      "criterion": {
+        "dimension": "理解",
+        "standard": "Explain cross-domain comparison；分别核验关系方向、共同机制、差异和适用边界，不以共同主题或引用代替独立验证。"
+      },
+      "frozenRootRanges": [
+        {
+          "length": 81,
+          "offset": 94,
+          "rootIds": [
+            "9a546e31034744a4bafa62405ce2b794"
+          ]
+        }
+      ],
+      "frozenRoots": [
+        "9a546e31034744a4bafa62405ce2b794"
+      ],
+      "id": "00bc163b-dca5-43bd-9a92-bd9169bdd4b6",
+      "itemId": "00bc163b-dca5-43bd-9a92-bd9169bdd4b6",
+      "itemKey": "7b0c7be7377809416953860efc2889fd162226dcf8f9f12347e0578ebd54da56",
+      "kind": "relation",
+      "knowledgeId": "925fa3fe-bcbe-581c-b02c-1ccec279bab4",
+      "knowledgeTitle": "TensorFlow validation split",
+      "personalScope": "",
+      "planetId": "f428cb96-cc46-52e0-abee-2b018028e017",
+      "practiceMode": null,
+      "relatedKnowledgeId": "988ebe98-65e0-5e74-afcf-12b53afbdeb8",
+      "relationId": null,
+      "sourceBinding": "36509e9ea4f00242d2b45a3eab1320c46c5745e518c68b758f42e11c9ca8ff5e",
+      "taskId": "99ecb8ef-8533-4886-b9fe-9e99d51e0500",
+      "versionId": "8c5b0403-1749-4fb6-abb7-9ac2185b2f64",
+      "versionIds": [
+        "8c5b0403-1749-4fb6-abb7-9ac2185b2f64"
+      ],
+      "verification": {
+        "status": "pending",
+        "historyCount": 0,
+        "receiptId": null,
+        "currentEvidenceRoots": [
+          "9a546e31034744a4bafa62405ce2b794"
+        ],
+        "reason": "尚无独立核验回执",
+        "nextAction": "start-assessment",
+        "formalEligible": false,
+        "score": null,
+        "assessmentVersion": null,
+        "criterionIndex": 0,
+        "taskRevision": 0
+      }
+    }
+  },
+  "historicalProof": {
+    "actual": {
+      "workspaceId": "19755c30-5ced-4c53-ac28-d8b324405e9b",
+      "profileInstanceId": null,
+      "taskId": "7628cbe7-3c8d-4488-b21a-d2798cbef50e",
+      "state": {
+        "revision": 2,
+        "history": [
+          {
+            "index": 0,
+            "question": "Explain the independent data-set disjointness claim.",
+            "questionReceipt": {
+              "id": "13a7cf4d-df8f-4574-927a-8c7673abe8b7",
+              "attemptId": "b48fc0b6-f45d-43ec-9425-e2dca177032a",
+              "resultDigest": "da4fe96d72bee3240965cfc8f4c354e3aa746d7643f793dca23545ca05e3766b",
+              "usedEvidence": [
+                {
+                  "kind": "criterion",
+                  "sourceId": "7628cbe7-3c8d-4488-b21a-d2798cbef50e:criterion:0",
+                  "sourceVersion": "9f250ffe179e05e812d10b7daff5b4c5c9ed3a8d5390df3d6ae1f4d1a6195a63",
+                  "offset": 0,
+                  "length": 91
+                },
+                {
+                  "kind": "artifact",
+                  "sourceId": "7628cbe7-3c8d-4488-b21a-d2798cbef50e:artifact",
+                  "sourceVersion": "2e97ec1d21af57e51f7286b1fa1c3db2c80aadf25aabefc3151677fcdc760aa8",
+                  "offset": 0,
+                  "length": 305
+                }
+              ]
+            },
+            "mode": "独立",
+            "answer": "E4 owned independent answer",
+            "score": 4,
+            "reason": "Synthetic independently evaluated answer; criterion and source binding verified.",
+            "confidence": "high",
+            "critical_error": false,
+            "sufficient": true,
+            "passed": true,
+            "at": "2026-12-26T11:41:23.033026+00:00",
+            "evaluationReceipt": {
+              "id": "b3d91850-f344-4e84-ba5c-44eb162817f1",
+              "attemptId": "847f3a4e-cd96-415d-a3dd-ab41c547e957",
+              "resultDigest": "543e730537cf2013715201278b5f9cfe65d0699b3063b922c00c9e5987d56c86",
+              "usedEvidence": [
+                {
+                  "kind": "criterion",
+                  "sourceId": "7628cbe7-3c8d-4488-b21a-d2798cbef50e:criterion:0",
+                  "sourceVersion": "9f250ffe179e05e812d10b7daff5b4c5c9ed3a8d5390df3d6ae1f4d1a6195a63",
+                  "offset": 0,
+                  "length": 91
+                },
+                {
+                  "kind": "question",
+                  "sourceId": "847f3a4e-cd96-415d-a3dd-ab41c547e957:question",
+                  "sourceVersion": "cc7f840add5851c0246af1a4039a7483995e9a8a37a82cc9c1d31cad9f97712a",
+                  "offset": 0,
+                  "length": 52
+                },
+                {
+                  "kind": "answer",
+                  "sourceId": "847f3a4e-cd96-415d-a3dd-ab41c547e957:answer",
+                  "sourceVersion": "9843c073b8b25d5a8fdfcaa5d2bbd355eceb83aad6696cdb1fd94c1d2a0cf903",
+                  "offset": 0,
+                  "length": 27
+                },
+                {
+                  "kind": "artifact",
+                  "sourceId": "7628cbe7-3c8d-4488-b21a-d2798cbef50e:artifact",
+                  "sourceVersion": "2e97ec1d21af57e51f7286b1fa1c3db2c80aadf25aabefc3151677fcdc760aa8",
+                  "offset": 0,
+                  "length": 305
+                }
+              ]
+            }
+          }
+        ],
+        "current": null,
+        "count": 1,
+        "limit": 2
+      },
+      "attemptId": "847f3a4e-cd96-415d-a3dd-ab41c547e957",
+      "receiptId": "b3d91850-f344-4e84-ba5c-44eb162817f1",
+      "usage": {
+        "provider": {
+          "mode": "local",
+          "runnerId": "internal-native-evaluation-v1",
+          "model": "E4-owned-synthetic"
+        },
+        "attemptId": "847f3a4e-cd96-415d-a3dd-ab41c547e957",
+        "requestBinding": "1c30cc7a2d81c0ef1294175031bcc0072fad25122062ac81c5e603f5df00f588",
+        "calls": 1,
+        "inputChars": 4431,
+        "outputTokens": 23,
+        "outputEstimated": false,
+        "elapsedMs": 14,
+        "billing": "free",
+        "feeCents": 0,
+        "receiptId": "b3d91850-f344-4e84-ba5c-44eb162817f1"
+      },
+      "authorization": null,
+      "replayed": false
+    },
+    "item": {
+      "candidateTitle": null,
+      "canonicalEntity": "b9b216a6-c010-4b3a-80c6-386c42513dde",
+      "claimIds": [
+        "ef385b47ad99452f83c351a817317f61"
+      ],
+      "classification": "historical",
+      "conclusionKey": "e4-validation-disjoint",
+      "conditions": "synthetic bounded dataset: distinct indices",
+      "createdAt": "2026-12-26T11:41:22.451352+00:00",
+      "criterion": {
+        "dimension": "理解",
+        "standard": "Explain historical implementation scope；须独立解释，不能仅复述资料或团队署名。"
+      },
+      "frozenRootRanges": [
+        {
+          "length": 52,
+          "offset": 94,
+          "rootIds": [
+            "ef385b47ad99452f83c351a817317f61"
+          ]
+        }
+      ],
+      "frozenRoots": [
+        "ef385b47ad99452f83c351a817317f61"
+      ],
+      "id": "190211f0-1ae4-400b-bbee-4686ce06ff0f",
+      "itemId": "190211f0-1ae4-400b-bbee-4686ce06ff0f",
+      "itemKey": "c796da2a033cbc3f9d064feb204c2c12b677795eec6acc2fc447c1b81e5811c0",
+      "kind": "understanding",
+      "knowledgeId": "6682617b-e0e7-5214-aea2-7056a242f897",
+      "knowledgeTitle": "TensorFlow data preprocessing",
+      "personalScope": "",
+      "planetId": "f428cb96-cc46-52e0-abee-2b018028e017",
+      "practiceMode": null,
+      "relatedKnowledgeId": null,
+      "relationId": null,
+      "sourceBinding": "c855dd66b0434fdfdbe21dbc5c915b9c06c9c7b53da1e058d590cc7a1a45475c",
+      "taskId": "7628cbe7-3c8d-4488-b21a-d2798cbef50e",
+      "versionId": "60fd850e-be63-4a39-9b55-a40a8eed2ec6",
+      "versionIds": [
+        "60fd850e-be63-4a39-9b55-a40a8eed2ec6"
+      ],
+      "verification": {
+        "status": "verified",
+        "historyCount": 1,
+        "receiptId": "b3d91850-f344-4e84-ba5c-44eb162817f1",
+        "currentEvidenceRoots": [
+          "ef385b47ad99452f83c351a817317f61"
+        ],
+        "reason": "独立核验通过",
+        "nextAction": "none",
+        "formalEligible": true,
+        "score": 4,
+        "assessmentVersion": 1,
+        "criterionIndex": 0,
+        "taskRevision": 2
+      }
+    }
+  },
+  "crossDomainDenied": true,
+  "nativeProof": {
+    "actual": {
+      "workspaceId": "19755c30-5ced-4c53-ac28-d8b324405e9b",
+      "profileInstanceId": null,
+      "taskId": "b7b70eb9-b1b3-4c2b-8fc7-f44df65c4c20",
+      "state": {
+        "revision": 2,
+        "history": [
+          {
+            "index": 0,
+            "question": "Explain the independent data-set disjointness claim.",
+            "questionReceipt": {
+              "id": "ee5cf396-c69e-4bb4-9ef2-71e2d9291eeb",
+              "attemptId": "28c86cbd-8f23-4ca2-a703-b7a3fdcac49e",
+              "resultDigest": "d5c664178564647b149e9860c879fd1d4ec40f60e4ab7de0c975abd8577e69a6",
+              "usedEvidence": [
+                {
+                  "kind": "criterion",
+                  "sourceId": "b7b70eb9-b1b3-4c2b-8fc7-f44df65c4c20:criterion:0",
+                  "sourceVersion": "58af1b8bd14d14445302f68c279a985fa9f72e01604f4aca7dc870158b2259ad",
+                  "offset": 0,
+                  "length": 91
+                },
+                {
+                  "kind": "artifact",
+                  "sourceId": "b7b70eb9-b1b3-4c2b-8fc7-f44df65c4c20:artifact",
+                  "sourceVersion": "5a7640479f43a1b3813f162007a5188a8ef612860b80c25b87556dfbada8202e",
+                  "offset": 0,
+                  "length": 638
+                }
+              ]
+            },
+            "mode": "独立",
+            "answer": "E4 owned independent answer",
+            "score": 4,
+            "reason": "Synthetic independently evaluated answer; criterion and source binding verified.",
+            "confidence": "high",
+            "critical_error": false,
+            "sufficient": true,
+            "passed": true,
+            "at": "2026-12-26T11:41:23.749116+00:00",
+            "evaluationReceipt": {
+              "id": "a64e737d-053a-412f-8b8e-a059ef3ff6b5",
+              "attemptId": "2ae79732-88c9-470d-9265-6978309e0782",
+              "resultDigest": "6084a6caef0d21b6a9fcb75c5c388259155c49985eae42b6270ff4e52eca1f68",
+              "usedEvidence": [
+                {
+                  "kind": "criterion",
+                  "sourceId": "b7b70eb9-b1b3-4c2b-8fc7-f44df65c4c20:criterion:0",
+                  "sourceVersion": "58af1b8bd14d14445302f68c279a985fa9f72e01604f4aca7dc870158b2259ad",
+                  "offset": 0,
+                  "length": 91
+                },
+                {
+                  "kind": "question",
+                  "sourceId": "2ae79732-88c9-470d-9265-6978309e0782:question",
+                  "sourceVersion": "cc7f840add5851c0246af1a4039a7483995e9a8a37a82cc9c1d31cad9f97712a",
+                  "offset": 0,
+                  "length": 52
+                },
+                {
+                  "kind": "answer",
+                  "sourceId": "2ae79732-88c9-470d-9265-6978309e0782:answer",
+                  "sourceVersion": "9843c073b8b25d5a8fdfcaa5d2bbd355eceb83aad6696cdb1fd94c1d2a0cf903",
+                  "offset": 0,
+                  "length": 27
+                },
+                {
+                  "kind": "artifact",
+                  "sourceId": "b7b70eb9-b1b3-4c2b-8fc7-f44df65c4c20:artifact",
+                  "sourceVersion": "5a7640479f43a1b3813f162007a5188a8ef612860b80c25b87556dfbada8202e",
+                  "offset": 0,
+                  "length": 638
+                }
+              ]
+            }
+          }
+        ],
+        "current": null,
+        "count": 1,
+        "limit": 2,
+        "credited": 0
+      },
+      "attemptId": "2ae79732-88c9-470d-9265-6978309e0782",
+      "receiptId": "a64e737d-053a-412f-8b8e-a059ef3ff6b5",
+      "usage": {
+        "provider": {
+          "mode": "local",
+          "runnerId": "internal-native-evaluation-v1",
+          "model": "E4-owned-synthetic"
+        },
+        "attemptId": "2ae79732-88c9-470d-9265-6978309e0782",
+        "requestBinding": "d0d568d7ff3681c361b97a4c2c301ec87b2fd37d616550c385e08dea11140348",
+        "calls": 1,
+        "inputChars": 4824,
+        "outputTokens": 23,
+        "outputEstimated": false,
+        "elapsedMs": 15,
+        "billing": "free",
+        "feeCents": 0,
+        "receiptId": "a64e737d-053a-412f-8b8e-a059ef3ff6b5"
+      },
+      "authorization": null,
+      "replayed": false
+    },
+    "item": {
+      "candidateTitle": null,
+      "canonicalEntity": "d4021c69-163b-45b2-bf65-d61532ce8898",
+      "claimIds": [
+        "ef385b47ad99452f83c351a817317f61",
+        "35593783125d42a193d15d5ff3955fd4",
+        "c978c0c3ea4546188d3bd369a867e7e1",
+        "9a546e31034744a4bafa62405ce2b794"
+      ],
+      "classification": "new",
+      "conclusionKey": "e4-validation-disjoint",
+      "conditions": "synthetic bounded dataset: distinct indices",
+      "createdAt": "2026-12-26T11:41:22.001138+00:00",
+      "criterion": {
+        "dimension": "理解",
+        "standard": "Explain disjoint train validation split；须独立解释，不能仅复述资料或团队署名。"
+      },
+      "frozenRootRanges": [
+        {
+          "length": 52,
+          "offset": 94,
+          "rootIds": [
+            "ef385b47ad99452f83c351a817317f61"
+          ]
+        },
+        {
+          "length": 81,
+          "offset": 398,
+          "rootIds": [
+            "9a546e31034744a4bafa62405ce2b794"
+          ]
+        }
+      ],
+      "frozenRoots": [
+        "9a546e31034744a4bafa62405ce2b794",
+        "ef385b47ad99452f83c351a817317f61"
+      ],
+      "id": "e403987f-bd6b-4011-a0db-1c99a2174236",
+      "itemId": "e403987f-bd6b-4011-a0db-1c99a2174236",
+      "itemKey": "76925f649ff35920aa662c7a0c24bc6c09cf3b8fe33c41b84bc37423f4103747",
+      "kind": "understanding",
+      "knowledgeId": "925fa3fe-bcbe-581c-b02c-1ccec279bab4",
+      "knowledgeTitle": "TensorFlow validation split",
+      "personalScope": "",
+      "planetId": "f428cb96-cc46-52e0-abee-2b018028e017",
+      "practiceMode": null,
+      "relatedKnowledgeId": null,
+      "relationId": null,
+      "sourceBinding": "30144cd966f53ceb47e6368e36211cc0b0ac4e423b1151b6b05a619ab3fac060",
+      "taskId": "b7b70eb9-b1b3-4c2b-8fc7-f44df65c4c20",
+      "versionId": "8c5b0403-1749-4fb6-abb7-9ac2185b2f64",
+      "versionIds": [
+        "8c5b0403-1749-4fb6-abb7-9ac2185b2f64"
+      ],
+      "verification": {
+        "status": "verified",
+        "historyCount": 1,
+        "receiptId": "a64e737d-053a-412f-8b8e-a059ef3ff6b5",
+        "currentEvidenceRoots": [
+          "9a546e31034744a4bafa62405ce2b794",
+          "ef385b47ad99452f83c351a817317f61"
+        ],
+        "reason": "独立核验通过",
+        "nextAction": "none",
+        "formalEligible": true,
+        "score": 4,
+        "assessmentVersion": 1,
+        "criterionIndex": 0,
+        "taskRevision": 2
+      }
+    }
+  },
+  "partialEvidence": {
+    "before": {
+      "candidateTitle": null,
+      "canonicalEntity": "d4021c69-163b-45b2-bf65-d61532ce8898",
+      "claimIds": [
+        "ef385b47ad99452f83c351a817317f61",
+        "35593783125d42a193d15d5ff3955fd4",
+        "c978c0c3ea4546188d3bd369a867e7e1",
+        "9a546e31034744a4bafa62405ce2b794"
+      ],
+      "classification": "new",
+      "conclusionKey": "e4-validation-disjoint",
+      "conditions": "synthetic bounded dataset: distinct indices",
+      "createdAt": "2026-12-26T11:41:22.001138+00:00",
+      "criterion": {
+        "dimension": "理解",
+        "standard": "Explain disjoint train validation split；须独立解释，不能仅复述资料或团队署名。"
+      },
+      "frozenRootRanges": [
+        {
+          "length": 52,
+          "offset": 94,
+          "rootIds": [
+            "ef385b47ad99452f83c351a817317f61"
+          ]
+        },
+        {
+          "length": 81,
+          "offset": 398,
+          "rootIds": [
+            "9a546e31034744a4bafa62405ce2b794"
+          ]
+        }
+      ],
+      "frozenRoots": [
+        "9a546e31034744a4bafa62405ce2b794",
+        "ef385b47ad99452f83c351a817317f61"
+      ],
+      "id": "e403987f-bd6b-4011-a0db-1c99a2174236",
+      "itemId": "e403987f-bd6b-4011-a0db-1c99a2174236",
+      "itemKey": "76925f649ff35920aa662c7a0c24bc6c09cf3b8fe33c41b84bc37423f4103747",
+      "kind": "understanding",
+      "knowledgeId": "925fa3fe-bcbe-581c-b02c-1ccec279bab4",
+      "knowledgeTitle": "TensorFlow validation split",
+      "personalScope": "",
+      "planetId": "f428cb96-cc46-52e0-abee-2b018028e017",
+      "practiceMode": null,
+      "relatedKnowledgeId": null,
+      "relationId": null,
+      "sourceBinding": "30144cd966f53ceb47e6368e36211cc0b0ac4e423b1151b6b05a619ab3fac060",
+      "taskId": "b7b70eb9-b1b3-4c2b-8fc7-f44df65c4c20",
+      "versionId": "8c5b0403-1749-4fb6-abb7-9ac2185b2f64",
+      "versionIds": [
+        "8c5b0403-1749-4fb6-abb7-9ac2185b2f64"
+      ],
+      "verification": {
+        "status": "verified",
+        "historyCount": 1,
+        "receiptId": "a64e737d-053a-412f-8b8e-a059ef3ff6b5",
+        "currentEvidenceRoots": [
+          "9a546e31034744a4bafa62405ce2b794",
+          "ef385b47ad99452f83c351a817317f61"
+        ],
+        "reason": "独立核验通过",
+        "nextAction": "none",
+        "formalEligible": true,
+        "score": 4,
+        "assessmentVersion": 1,
+        "criterionIndex": 0,
+        "taskRevision": 2
+      }
+    },
+    "partial": {
+      "candidateTitle": null,
+      "canonicalEntity": "d4021c69-163b-45b2-bf65-d61532ce8898",
+      "claimIds": [
+        "ef385b47ad99452f83c351a817317f61",
+        "35593783125d42a193d15d5ff3955fd4",
+        "c978c0c3ea4546188d3bd369a867e7e1",
+        "9a546e31034744a4bafa62405ce2b794"
+      ],
+      "classification": "new",
+      "conclusionKey": "e4-validation-disjoint",
+      "conditions": "synthetic bounded dataset: distinct indices",
+      "createdAt": "2026-12-26T11:41:22.001138+00:00",
+      "criterion": {
+        "dimension": "理解",
+        "standard": "Explain disjoint train validation split；须独立解释，不能仅复述资料或团队署名。"
+      },
+      "frozenRootRanges": [
+        {
+          "length": 52,
+          "offset": 94,
+          "rootIds": [
+            "ef385b47ad99452f83c351a817317f61"
+          ]
+        },
+        {
+          "length": 81,
+          "offset": 398,
+          "rootIds": [
+            "9a546e31034744a4bafa62405ce2b794"
+          ]
+        }
+      ],
+      "frozenRoots": [
+        "9a546e31034744a4bafa62405ce2b794",
+        "ef385b47ad99452f83c351a817317f61"
+      ],
+      "id": "e403987f-bd6b-4011-a0db-1c99a2174236",
+      "itemId": "e403987f-bd6b-4011-a0db-1c99a2174236",
+      "itemKey": "76925f649ff35920aa662c7a0c24bc6c09cf3b8fe33c41b84bc37423f4103747",
+      "kind": "understanding",
+      "knowledgeId": "925fa3fe-bcbe-581c-b02c-1ccec279bab4",
+      "knowledgeTitle": "TensorFlow validation split",
+      "personalScope": "",
+      "planetId": "f428cb96-cc46-52e0-abee-2b018028e017",
+      "practiceMode": null,
+      "relatedKnowledgeId": null,
+      "relationId": null,
+      "sourceBinding": "30144cd966f53ceb47e6368e36211cc0b0ac4e423b1151b6b05a619ab3fac060",
+      "taskId": "b7b70eb9-b1b3-4c2b-8fc7-f44df65c4c20",
+      "versionId": "8c5b0403-1749-4fb6-abb7-9ac2185b2f64",
+      "versionIds": [
+        "8c5b0403-1749-4fb6-abb7-9ac2185b2f64"
+      ],
+      "verification": {
+        "status": "verified",
+        "historyCount": 1,
+        "receiptId": "a64e737d-053a-412f-8b8e-a059ef3ff6b5",
+        "currentEvidenceRoots": [
+          "9a546e31034744a4bafa62405ce2b794"
+        ],
+        "reason": "独立核验通过",
+        "nextAction": "none",
+        "formalEligible": true,
+        "score": 4,
+        "assessmentVersion": 1,
+        "criterionIndex": 0,
+        "taskRevision": 2
+      }
+    },
+    "last": {
+      "candidateTitle": null,
+      "canonicalEntity": "d4021c69-163b-45b2-bf65-d61532ce8898",
+      "claimIds": [
+        "ef385b47ad99452f83c351a817317f61",
+        "35593783125d42a193d15d5ff3955fd4",
+        "c978c0c3ea4546188d3bd369a867e7e1",
+        "9a546e31034744a4bafa62405ce2b794"
+      ],
+      "classification": "new",
+      "conclusionKey": "e4-validation-disjoint",
+      "conditions": "synthetic bounded dataset: distinct indices",
+      "createdAt": "2026-12-26T11:41:22.001138+00:00",
+      "criterion": {
+        "dimension": "理解",
+        "standard": "Explain disjoint train validation split；须独立解释，不能仅复述资料或团队署名。"
+      },
+      "frozenRootRanges": [
+        {
+          "length": 52,
+          "offset": 94,
+          "rootIds": [
+            "ef385b47ad99452f83c351a817317f61"
+          ]
+        },
+        {
+          "length": 81,
+          "offset": 398,
+          "rootIds": [
+            "9a546e31034744a4bafa62405ce2b794"
+          ]
+        }
+      ],
+      "frozenRoots": [
+        "9a546e31034744a4bafa62405ce2b794",
+        "ef385b47ad99452f83c351a817317f61"
+      ],
+      "id": "e403987f-bd6b-4011-a0db-1c99a2174236",
+      "itemId": "e403987f-bd6b-4011-a0db-1c99a2174236",
+      "itemKey": "76925f649ff35920aa662c7a0c24bc6c09cf3b8fe33c41b84bc37423f4103747",
+      "kind": "understanding",
+      "knowledgeId": "925fa3fe-bcbe-581c-b02c-1ccec279bab4",
+      "knowledgeTitle": "TensorFlow validation split",
+      "personalScope": "",
+      "planetId": "f428cb96-cc46-52e0-abee-2b018028e017",
+      "practiceMode": null,
+      "relatedKnowledgeId": null,
+      "relationId": null,
+      "sourceBinding": "30144cd966f53ceb47e6368e36211cc0b0ac4e423b1151b6b05a619ab3fac060",
+      "taskId": "b7b70eb9-b1b3-4c2b-8fc7-f44df65c4c20",
+      "versionId": "8c5b0403-1749-4fb6-abb7-9ac2185b2f64",
+      "versionIds": [
+        "8c5b0403-1749-4fb6-abb7-9ac2185b2f64"
+      ],
+      "verification": {
+        "status": "needs-evidence",
+        "historyCount": 1,
+        "receiptId": "a64e737d-053a-412f-8b8e-a059ef3ff6b5",
+        "currentEvidenceRoots": [],
+        "reason": "来源失效、证据不足或待独立实践",
+        "nextAction": "supplement-evidence",
+        "formalEligible": false,
+        "score": 4,
+        "assessmentVersion": 1,
+        "criterionIndex": 0,
+        "taskRevision": 2
+      }
+    },
+    "restored": {
+      "candidateTitle": null,
+      "canonicalEntity": "d4021c69-163b-45b2-bf65-d61532ce8898",
+      "claimIds": [
+        "ef385b47ad99452f83c351a817317f61",
+        "35593783125d42a193d15d5ff3955fd4",
+        "c978c0c3ea4546188d3bd369a867e7e1",
+        "9a546e31034744a4bafa62405ce2b794"
+      ],
+      "classification": "new",
+      "conclusionKey": "e4-validation-disjoint",
+      "conditions": "synthetic bounded dataset: distinct indices",
+      "createdAt": "2026-12-26T11:41:22.001138+00:00",
+      "criterion": {
+        "dimension": "理解",
+        "standard": "Explain disjoint train validation split；须独立解释，不能仅复述资料或团队署名。"
+      },
+      "frozenRootRanges": [
+        {
+          "length": 52,
+          "offset": 94,
+          "rootIds": [
+            "ef385b47ad99452f83c351a817317f61"
+          ]
+        },
+        {
+          "length": 81,
+          "offset": 398,
+          "rootIds": [
+            "9a546e31034744a4bafa62405ce2b794"
+          ]
+        }
+      ],
+      "frozenRoots": [
+        "9a546e31034744a4bafa62405ce2b794",
+        "ef385b47ad99452f83c351a817317f61"
+      ],
+      "id": "e403987f-bd6b-4011-a0db-1c99a2174236",
+      "itemId": "e403987f-bd6b-4011-a0db-1c99a2174236",
+      "itemKey": "76925f649ff35920aa662c7a0c24bc6c09cf3b8fe33c41b84bc37423f4103747",
+      "kind": "understanding",
+      "knowledgeId": "925fa3fe-bcbe-581c-b02c-1ccec279bab4",
+      "knowledgeTitle": "TensorFlow validation split",
+      "personalScope": "",
+      "planetId": "f428cb96-cc46-52e0-abee-2b018028e017",
+      "practiceMode": null,
+      "relatedKnowledgeId": null,
+      "relationId": null,
+      "sourceBinding": "30144cd966f53ceb47e6368e36211cc0b0ac4e423b1151b6b05a619ab3fac060",
+      "taskId": "b7b70eb9-b1b3-4c2b-8fc7-f44df65c4c20",
+      "versionId": "8c5b0403-1749-4fb6-abb7-9ac2185b2f64",
+      "versionIds": [
+        "8c5b0403-1749-4fb6-abb7-9ac2185b2f64"
+      ],
+      "verification": {
+        "status": "verified",
+        "historyCount": 1,
+        "receiptId": "a64e737d-053a-412f-8b8e-a059ef3ff6b5",
+        "currentEvidenceRoots": [
+          "9a546e31034744a4bafa62405ce2b794"
+        ],
+        "reason": "独立核验通过",
+        "nextAction": "none",
+        "formalEligible": true,
+        "score": 4,
+        "assessmentVersion": 1,
+        "criterionIndex": 0,
+        "taskRevision": 2
+      }
+    },
+    "noDuplicateCredit": true
+  },
+  "selectiveAttach": {
+    "C4receipt": {
+      "changeId": "b655b553-98d3-47a1-9ce6-07e1adbd3447",
+      "proposalId": "1ed48cd8-3f8a-4494-999f-f6e0d2966939",
+      "version": 1,
+      "revision": {
+        "提交": "b655b553-98d3-47a1-9ce6-07e1adbd3447"
+      },
+      "focusId": "f428cb96-cc46-52e0-abee-2b018028e017",
+      "bodies": [
+        {
+          "id": "27918acb-edb9-5a28-adcb-64c26aa4ebf3",
+          "name": "E4 TensorFlow 星系",
+          "kind": "星系",
+          "parent": "",
+          "x": 50,
+          "y": 50,
+          "form": "自动",
+          "color": "#88ccff"
+        },
+        {
+          "id": "f428cb96-cc46-52e0-abee-2b018028e017",
+          "name": "E4 TensorFlow 行星",
+          "kind": "天体",
+          "parent": "27918acb-edb9-5a28-adcb-64c26aa4ebf3",
+          "x": 50,
+          "y": 50,
+          "form": "自动",
+          "color": "#88ccff",
+          "celestial": "行星",
+          "visualType": "temperate-coast",
+          "environmentRecipe": {
+            "version": 1,
+            "visualType": "temperate-coast",
+            "seed": 1371065158
+          }
+        },
+        {
+          "id": "2b4ba938-472b-58aa-8127-df5cf56cb38f",
+          "name": "E4 unrelated systems 星系",
+          "kind": "星系",
+          "parent": "",
+          "x": 50,
+          "y": 50,
+          "form": "自动",
+          "color": "#88ccff"
+        },
+        {
+          "id": "e15bd003-2072-583b-9c72-893ed8828d8b",
+          "name": "E4 unrelated systems 行星",
+          "kind": "天体",
+          "parent": "2b4ba938-472b-58aa-8127-df5cf56cb38f",
+          "x": 50,
+          "y": 50,
+          "form": "自动",
+          "color": "#88ccff",
+          "celestial": "行星",
+          "visualType": "rocky-highland",
+          "environmentRecipe": {
+            "version": 1,
+            "visualType": "rocky-highland",
+            "seed": 748872911
+          }
+        }
+      ],
+      "createdKnowledge": [
+        {
+          "itemId": "known",
+          "noteId": "2411de74-8f26-5687-a01f-69f01e92e2ee",
+          "knowledgeId": "5a7ad523-41d8-5e64-8f92-b381adf9e470",
+          "plotId": "plot:5a7ad523-41d8-5e64-8f92-b381adf9e470",
+          "planetId": "f428cb96-cc46-52e0-abee-2b018028e017"
+        }
+      ],
+      "reusedKnowledge": [],
+      "remainingCandidates": [
+        "omitted"
+      ],
+      "publicMetadataCount": 0,
+      "resources": 0,
+      "routes": 0,
+      "noteId": null,
+      "taskId": null
+    },
+    "target": {
+      "id": "plot:5a7ad523-41d8-5e64-8f92-b381adf9e470",
+      "knowledgeId": "5a7ad523-41d8-5e64-8f92-b381adf9e470",
+      "sourceNoteId": "2411de74-8f26-5687-a01f-69f01e92e2ee",
+      "noteRefs": [
+        "2411de74-8f26-5687-a01f-69f01e92e2ee"
+      ],
+      "planetId": "f428cb96-cc46-52e0-abee-2b018028e017",
+      "x": 12,
+      "z": -64,
+      "scale": 1,
+      "name": "E4 unknown batch normalization",
+      "recipe": {
+        "version": 1,
+        "artRevision": 2,
+        "seed": 579670560,
+        "archetype": "rotunda",
+        "style": "jade",
+        "components": {
+          "window": 0,
+          "roof": 2,
+          "equipment": 2
+        }
+      },
+      "regionId": "region:f428cb96-cc46-52e0-abee-2b018028e017:0:0",
+      "cityId": "city:f428cb96-cc46-52e0-abee-2b018028e017:0:0",
+      "districtId": "district:f428cb96-cc46-52e0-abee-2b018028e017:0:0",
+      "noteId": "2411de74-8f26-5687-a01f-69f01e92e2ee",
+      "noteIds": [
+        "2411de74-8f26-5687-a01f-69f01e92e2ee"
+      ],
+      "sourceMissing": false,
+      "evidenceTaskIds": [],
+      "status": "pending",
+      "stage": 0
+    },
+    "attached": {
+      "attachedAt": "2026-12-26T11:41:25.678000+00:00",
+      "candidateTitle": "E4 unknown batch normalization",
+      "canonicalEntity": "2411de74-8f26-5687-a01f-69f01e92e2ee",
+      "claimIds": [
+        "80a88ea2c2ca4149909ded118adc44f6"
+      ],
+      "classification": "new",
+      "conclusionKey": "e4-other-conclusion",
+      "conditions": "synthetic bounded dataset: distinct indices",
+      "createdAt": "2026-12-26T11:41:22.098974+00:00",
+      "criterion": {
+        "dimension": "理解",
+        "standard": "Explain unknown batch normalization；须独立解释，不能仅复述资料或团队署名。"
+      },
+      "frozenRootRanges": [
+        {
+          "length": 44,
+          "offset": 94,
+          "rootIds": [
+            "80a88ea2c2ca4149909ded118adc44f6"
+          ]
+        }
+      ],
+      "frozenRoots": [
+        "80a88ea2c2ca4149909ded118adc44f6"
+      ],
+      "id": "2679ee5b-42a1-481c-9096-47906caef9fe",
+      "itemId": "2679ee5b-42a1-481c-9096-47906caef9fe",
+      "itemKey": "1b8d8097436fb26441a6b32b7de3dc502cc9bd09f7d23c80cc9970b449e660ee",
+      "kind": "understanding",
+      "knowledgeId": "5a7ad523-41d8-5e64-8f92-b381adf9e470",
+      "knowledgeTitle": "E4 unknown batch normalization",
+      "personalScope": "",
+      "planetId": "f428cb96-cc46-52e0-abee-2b018028e017",
+      "practiceMode": null,
+      "relatedKnowledgeId": null,
+      "relationId": null,
+      "sourceBinding": "001f6c90f75681eff438fdbe0deefb0dd1b619b3a3e3f2e33b8977bc5a5ec8c2",
+      "taskId": "9bd1cb99-238b-4cdf-9d54-a691c76b2ab5",
+      "versionId": "8c5b0403-1749-4fb6-abb7-9ac2185b2f64",
+      "versionIds": [
+        "8c5b0403-1749-4fb6-abb7-9ac2185b2f64"
+      ],
+      "verification": {
+        "status": "pending",
+        "historyCount": 0,
+        "receiptId": null,
+        "currentEvidenceRoots": [
+          "80a88ea2c2ca4149909ded118adc44f6"
+        ],
+        "reason": "尚无独立核验回执",
+        "nextAction": "start-assessment",
+        "formalEligible": false,
+        "score": null,
+        "assessmentVersion": null,
+        "criterionIndex": 0,
+        "taskRevision": 0
+      }
+    }
+  },
+  "beforeColdRestart": {
+    "createdAt": "2026-12-26T11:41:19.471973+00:00",
+    "id": "8504d94b-c19e-5eba-830b-ae3d7541cbf0",
+    "items": [
+      {
+        "candidateTitle": null,
+        "canonicalEntity": "d4021c69-163b-45b2-bf65-d61532ce8898",
+        "claimIds": [
+          "ef385b47ad99452f83c351a817317f61",
+          "35593783125d42a193d15d5ff3955fd4",
+          "c978c0c3ea4546188d3bd369a867e7e1",
+          "9a546e31034744a4bafa62405ce2b794"
+        ],
+        "classification": "new",
+        "conclusionKey": "e4-validation-disjoint",
+        "conditions": "synthetic bounded dataset: distinct indices",
+        "createdAt": "2026-12-26T11:41:22.001138+00:00",
+        "criterion": {
+          "dimension": "理解",
+          "standard": "Explain disjoint train validation split；须独立解释，不能仅复述资料或团队署名。"
+        },
+        "frozenRootRanges": [
+          {
+            "length": 52,
+            "offset": 94,
+            "rootIds": [
+              "ef385b47ad99452f83c351a817317f61"
+            ]
+          },
+          {
+            "length": 81,
+            "offset": 398,
+            "rootIds": [
+              "9a546e31034744a4bafa62405ce2b794"
+            ]
+          }
+        ],
+        "frozenRoots": [
+          "9a546e31034744a4bafa62405ce2b794",
+          "ef385b47ad99452f83c351a817317f61"
+        ],
+        "id": "e403987f-bd6b-4011-a0db-1c99a2174236",
+        "itemId": "e403987f-bd6b-4011-a0db-1c99a2174236",
+        "itemKey": "76925f649ff35920aa662c7a0c24bc6c09cf3b8fe33c41b84bc37423f4103747",
+        "kind": "understanding",
+        "knowledgeId": "925fa3fe-bcbe-581c-b02c-1ccec279bab4",
+        "knowledgeTitle": "TensorFlow validation split",
+        "personalScope": "",
+        "planetId": "f428cb96-cc46-52e0-abee-2b018028e017",
+        "practiceMode": null,
+        "relatedKnowledgeId": null,
+        "relationId": null,
+        "sourceBinding": "30144cd966f53ceb47e6368e36211cc0b0ac4e423b1151b6b05a619ab3fac060",
+        "taskId": "b7b70eb9-b1b3-4c2b-8fc7-f44df65c4c20",
+        "versionId": "8c5b0403-1749-4fb6-abb7-9ac2185b2f64",
+        "versionIds": [
+          "8c5b0403-1749-4fb6-abb7-9ac2185b2f64"
+        ],
+        "verification": {
+          "status": "verified",
+          "historyCount": 1,
+          "receiptId": "a64e737d-053a-412f-8b8e-a059ef3ff6b5",
+          "currentEvidenceRoots": [
+            "9a546e31034744a4bafa62405ce2b794"
+          ],
+          "reason": "独立核验通过",
+          "nextAction": "none",
+          "formalEligible": true,
+          "score": 4,
+          "assessmentVersion": 1,
+          "criterionIndex": 0,
+          "taskRevision": 2
+        }
+      },
+      {
+        "candidateTitle": null,
+        "canonicalEntity": "d4021c69-163b-45b2-bf65-d61532ce8898",
+        "claimIds": [
+          "9a546e31034744a4bafa62405ce2b794"
+        ],
+        "classification": "new",
+        "conclusionKey": "e4-validation-disjoint",
+        "conditions": "synthetic bounded dataset: distinct indices",
+        "createdAt": "2026-12-26T11:41:22.098974+00:00",
+        "criterion": {
+          "dimension": "应用",
+          "standard": "Implement independent disjoint index test；核验本人实际产物与独立实现，团队其他模块或仅解释不能证明个人实践。"
+        },
+        "frozenRootRanges": [
+          {
+            "length": 81,
+            "offset": 94,
+            "rootIds": [
+              "9a546e31034744a4bafa62405ce2b794"
+            ]
+          }
+        ],
+        "frozenRoots": [
+          "9a546e31034744a4bafa62405ce2b794"
+        ],
+        "id": "a7a39aa1-636f-40cd-a7a9-0ed35adfd036",
+        "itemId": "a7a39aa1-636f-40cd-a7a9-0ed35adfd036",
+        "itemKey": "8638c7d796557ed3fe2619e5c6c2d6389a008ae6d1730c234b89cd23f80932dd",
+        "kind": "practice",
+        "knowledgeId": "925fa3fe-bcbe-581c-b02c-1ccec279bab4",
+        "knowledgeTitle": "TensorFlow validation split",
+        "personalScope": "I personally added the validation split; team report is background only.",
+        "planetId": "f428cb96-cc46-52e0-abee-2b018028e017",
+        "practiceMode": "personal-work",
+        "relatedKnowledgeId": null,
+        "relationId": null,
+        "sourceBinding": "36509e9ea4f00242d2b45a3eab1320c46c5745e518c68b758f42e11c9ca8ff5e",
+        "taskId": "f16827dc-d301-43d7-b9e9-d35e9a733ac9",
+        "versionId": "8c5b0403-1749-4fb6-abb7-9ac2185b2f64",
+        "versionIds": [
+          "8c5b0403-1749-4fb6-abb7-9ac2185b2f64"
+        ],
+        "verification": {
+          "status": "pending",
+          "historyCount": 0,
+          "receiptId": null,
+          "currentEvidenceRoots": [
+            "9a546e31034744a4bafa62405ce2b794"
+          ],
+          "reason": "尚无独立核验回执",
+          "nextAction": "start-assessment",
+          "formalEligible": false,
+          "score": null,
+          "assessmentVersion": null,
+          "criterionIndex": 0,
+          "taskRevision": 0
+        }
+      },
+      {
+        "attachedAt": "2026-12-26T11:41:25.678000+00:00",
+        "candidateTitle": "E4 unknown batch normalization",
+        "canonicalEntity": "2411de74-8f26-5687-a01f-69f01e92e2ee",
+        "claimIds": [
+          "80a88ea2c2ca4149909ded118adc44f6"
+        ],
+        "classification": "new",
+        "conclusionKey": "e4-other-conclusion",
+        "conditions": "synthetic bounded dataset: distinct indices",
+        "createdAt": "2026-12-26T11:41:22.098974+00:00",
+        "criterion": {
+          "dimension": "理解",
+          "standard": "Explain unknown batch normalization；须独立解释，不能仅复述资料或团队署名。"
+        },
+        "frozenRootRanges": [
+          {
+            "length": 44,
+            "offset": 94,
+            "rootIds": [
+              "80a88ea2c2ca4149909ded118adc44f6"
+            ]
+          }
+        ],
+        "frozenRoots": [
+          "80a88ea2c2ca4149909ded118adc44f6"
+        ],
+        "id": "2679ee5b-42a1-481c-9096-47906caef9fe",
+        "itemId": "2679ee5b-42a1-481c-9096-47906caef9fe",
+        "itemKey": "1b8d8097436fb26441a6b32b7de3dc502cc9bd09f7d23c80cc9970b449e660ee",
+        "kind": "understanding",
+        "knowledgeId": "5a7ad523-41d8-5e64-8f92-b381adf9e470",
+        "knowledgeTitle": "E4 unknown batch normalization",
+        "personalScope": "",
+        "planetId": "f428cb96-cc46-52e0-abee-2b018028e017",
+        "practiceMode": null,
+        "relatedKnowledgeId": null,
+        "relationId": null,
+        "sourceBinding": "001f6c90f75681eff438fdbe0deefb0dd1b619b3a3e3f2e33b8977bc5a5ec8c2",
+        "taskId": "9bd1cb99-238b-4cdf-9d54-a691c76b2ab5",
+        "versionId": "8c5b0403-1749-4fb6-abb7-9ac2185b2f64",
+        "versionIds": [
+          "8c5b0403-1749-4fb6-abb7-9ac2185b2f64"
+        ],
+        "verification": {
+          "status": "pending",
+          "historyCount": 0,
+          "receiptId": null,
+          "currentEvidenceRoots": [
+            "80a88ea2c2ca4149909ded118adc44f6"
+          ],
+          "reason": "尚无独立核验回执",
+          "nextAction": "start-assessment",
+          "formalEligible": false,
+          "score": null,
+          "assessmentVersion": null,
+          "criterionIndex": 0,
+          "taskRevision": 0
+        }
+      },
+      {
+        "candidateTitle": "E4 unknown augmentation",
+        "canonicalEntity": "candidate:f428cb96-cc46-52e0-abee-2b018028e017:e4unknownaugmentation",
+        "claimIds": [
+          "80a88ea2c2ca4149909ded118adc44f6"
+        ],
+        "classification": "new",
+        "conclusionKey": "e4-other-conclusion",
+        "conditions": "synthetic bounded dataset: distinct indices",
+        "createdAt": "2026-12-26T11:41:22.098974+00:00",
+        "criterion": {
+          "dimension": "理解",
+          "standard": "Explain unknown augmentation；须独立解释，不能仅复述资料或团队署名。"
+        },
+        "frozenRootRanges": [
+          {
+            "length": 44,
+            "offset": 94,
+            "rootIds": [
+              "80a88ea2c2ca4149909ded118adc44f6"
+            ]
+          }
+        ],
+        "frozenRoots": [
+          "80a88ea2c2ca4149909ded118adc44f6"
+        ],
+        "id": "d1bb1fd1-52c4-439b-aa7f-a2581a65e348",
+        "itemId": "d1bb1fd1-52c4-439b-aa7f-a2581a65e348",
+        "itemKey": "2e5b6cf158c86f1f989566ca92cf7e7718166f9f810d4b9a5fc3a92e779c5653",
+        "kind": "understanding",
+        "knowledgeId": null,
+        "knowledgeTitle": "E4 unknown augmentation",
+        "personalScope": "",
+        "planetId": "f428cb96-cc46-52e0-abee-2b018028e017",
+        "practiceMode": null,
+        "relatedKnowledgeId": null,
+        "relationId": null,
+        "sourceBinding": "001f6c90f75681eff438fdbe0deefb0dd1b619b3a3e3f2e33b8977bc5a5ec8c2",
+        "taskId": "2acc5cea-561d-4d46-9ba0-1d403281b328",
+        "versionId": "8c5b0403-1749-4fb6-abb7-9ac2185b2f64",
+        "versionIds": [
+          "8c5b0403-1749-4fb6-abb7-9ac2185b2f64"
+        ],
+        "verification": {
+          "status": "pending",
+          "historyCount": 0,
+          "receiptId": null,
+          "currentEvidenceRoots": [
+            "80a88ea2c2ca4149909ded118adc44f6"
+          ],
+          "reason": "尚无独立核验回执",
+          "nextAction": "start-assessment",
+          "formalEligible": false,
+          "score": null,
+          "assessmentVersion": null,
+          "criterionIndex": 0,
+          "taskRevision": 0
+        }
+      },
+      {
+        "candidateTitle": null,
+        "canonicalEntity": "d4021c69-163b-45b2-bf65-d61532ce8898",
+        "claimIds": [
+          "9a546e31034744a4bafa62405ce2b794"
+        ],
+        "classification": "new",
+        "conclusionKey": "e4-validation-disjoint",
+        "conditions": "synthetic bounded dataset: distinct indices",
+        "createdAt": "2026-12-26T11:41:22.098974+00:00",
+        "criterion": {
+          "dimension": "理解",
+          "standard": "Explain cross-domain comparison；分别核验关系方向、共同机制、差异和适用边界，不以共同主题或引用代替独立验证。"
+        },
+        "frozenRootRanges": [
+          {
+            "length": 81,
+            "offset": 94,
+            "rootIds": [
+              "9a546e31034744a4bafa62405ce2b794"
+            ]
+          }
+        ],
+        "frozenRoots": [
+          "9a546e31034744a4bafa62405ce2b794"
+        ],
+        "id": "00bc163b-dca5-43bd-9a92-bd9169bdd4b6",
+        "itemId": "00bc163b-dca5-43bd-9a92-bd9169bdd4b6",
+        "itemKey": "7b0c7be7377809416953860efc2889fd162226dcf8f9f12347e0578ebd54da56",
+        "kind": "relation",
+        "knowledgeId": "925fa3fe-bcbe-581c-b02c-1ccec279bab4",
+        "knowledgeTitle": "TensorFlow validation split",
+        "personalScope": "",
+        "planetId": "f428cb96-cc46-52e0-abee-2b018028e017",
+        "practiceMode": null,
+        "relatedKnowledgeId": "988ebe98-65e0-5e74-afcf-12b53afbdeb8",
+        "relationId": null,
+        "sourceBinding": "36509e9ea4f00242d2b45a3eab1320c46c5745e518c68b758f42e11c9ca8ff5e",
+        "taskId": "99ecb8ef-8533-4886-b9fe-9e99d51e0500",
+        "versionId": "8c5b0403-1749-4fb6-abb7-9ac2185b2f64",
+        "versionIds": [
+          "8c5b0403-1749-4fb6-abb7-9ac2185b2f64"
+        ],
+        "verification": {
+          "status": "pending",
+          "historyCount": 0,
+          "receiptId": null,
+          "currentEvidenceRoots": [
+            "9a546e31034744a4bafa62405ce2b794"
+          ],
+          "reason": "尚无独立核验回执",
+          "nextAction": "start-assessment",
+          "formalEligible": false,
+          "score": null,
+          "assessmentVersion": null,
+          "criterionIndex": 0,
+          "taskRevision": 0
+        }
+      },
+      {
+        "candidateTitle": null,
+        "canonicalEntity": "b9b216a6-c010-4b3a-80c6-386c42513dde",
+        "claimIds": [
+          "ef385b47ad99452f83c351a817317f61"
+        ],
+        "classification": "historical",
+        "conclusionKey": "e4-validation-disjoint",
+        "conditions": "synthetic bounded dataset: distinct indices",
+        "createdAt": "2026-12-26T11:41:22.451352+00:00",
+        "criterion": {
+          "dimension": "理解",
+          "standard": "Explain historical implementation scope；须独立解释，不能仅复述资料或团队署名。"
+        },
+        "frozenRootRanges": [
+          {
+            "length": 52,
+            "offset": 94,
+            "rootIds": [
+              "ef385b47ad99452f83c351a817317f61"
+            ]
+          }
+        ],
+        "frozenRoots": [
+          "ef385b47ad99452f83c351a817317f61"
+        ],
+        "id": "190211f0-1ae4-400b-bbee-4686ce06ff0f",
+        "itemId": "190211f0-1ae4-400b-bbee-4686ce06ff0f",
+        "itemKey": "c796da2a033cbc3f9d064feb204c2c12b677795eec6acc2fc447c1b81e5811c0",
+        "kind": "understanding",
+        "knowledgeId": "6682617b-e0e7-5214-aea2-7056a242f897",
+        "knowledgeTitle": "TensorFlow data preprocessing",
+        "personalScope": "",
+        "planetId": "f428cb96-cc46-52e0-abee-2b018028e017",
+        "practiceMode": null,
+        "relatedKnowledgeId": null,
+        "relationId": null,
+        "sourceBinding": "c855dd66b0434fdfdbe21dbc5c915b9c06c9c7b53da1e058d590cc7a1a45475c",
+        "taskId": "7628cbe7-3c8d-4488-b21a-d2798cbef50e",
+        "versionId": "60fd850e-be63-4a39-9b55-a40a8eed2ec6",
+        "versionIds": [
+          "60fd850e-be63-4a39-9b55-a40a8eed2ec6"
+        ],
+        "verification": {
+          "status": "needs-evidence",
+          "historyCount": 1,
+          "receiptId": "b3d91850-f344-4e84-ba5c-44eb162817f1",
+          "currentEvidenceRoots": [],
+          "reason": "来源失效、证据不足或待独立实践",
+          "nextAction": "supplement-evidence",
+          "formalEligible": false,
+          "score": 4,
+          "assessmentVersion": 1,
+          "criterionIndex": 0,
+          "taskRevision": 2
+        }
+      }
+    ],
+    "revision": 27,
+    "title": "E4 actual isolated TensorFlow implementation",
+    "versions": [
+      {
+        "artifactVersionIds": [
+          "f075421f330e4fc08310fcf3d4492740",
+          "7de4dc180f7e49438d5b4ed9ba7c70dc",
+          "97d06c9e673442acbb65be133e30ab7c"
+        ],
+        "classification": "historical",
+        "createdAt": "2026-12-26T11:41:19.786217+00:00",
+        "deltaDescription": "Historical baseline only.",
+        "digest": "39fbc302b7d60987a1f3f397450a153759da2f2a917abd378ea30865ac739f8b",
+        "id": "60fd850e-be63-4a39-9b55-a40a8eed2ec6",
+        "label": "historical-v1",
+        "personalContribution": "Synthetic personal code for split; independently demonstrate it.",
+        "previousVersionId": null,
+        "purpose": "outcome",
+        "sourceDigest": "f4ca0f0138fbf1fca6f43cd9ecf6ed1f4b9fe57ab779ff1dbf1c236beb9c4307",
+        "team": true,
+        "versionId": "60fd850e-be63-4a39-9b55-a40a8eed2ec6"
+      },
+      {
+        "artifactVersionIds": [
+          "f075421f330e4fc08310fcf3d4492740",
+          "eb75f7c47d2d4ae682c4ba4b0b2909e9",
+          "7165b895b5254c5aaced364ba51223ba",
+          "f56e3db95e2f4548a628500fc09e8401",
+          "08e47bbbd46b40a8971d451bab268fe2",
+          "dcd4d9a7c57d4680a71ecbbd70f1d796",
+          "1db9bcfb54ab4cdeba2ab3045ff12eb2",
+          "7de4dc180f7e49438d5b4ed9ba7c70dc",
+          "1abdce5e9d324bd2ad5d73993ec6437e",
+          "38efad6631884fa3a9a3ca30d91b4241"
+        ],
+        "classification": "new",
+        "createdAt": "2026-12-26T11:41:20.875986+00:00",
+        "deltaDescription": "Retained code; separately new disjoint validation experiment.",
+        "digest": "352397039a81cab433acb04db576906d871608c9e004e37a28dd524e3bb962c5",
+        "id": "8c5b0403-1749-4fb6-abb7-9ac2185b2f64",
+        "label": "new-v2",
+        "personalContribution": "I personally added the validation split; team report is background only.",
+        "previousVersionId": "60fd850e-be63-4a39-9b55-a40a8eed2ec6",
+        "purpose": "outcome",
+        "sourceDigest": "feee46c28e941e3efe2b40487f0dff2bb0f31ad8a23699fdc3baf47129fe66e8",
+        "team": true,
+        "versionId": "8c5b0403-1749-4fb6-abb7-9ac2185b2f64"
+      }
+    ],
+    "artifacts": [
+      {
+        "artifactId": "12c878f4adf841a6be7efb99979ee50a",
+        "createdAt": 1798285279.5272694,
+        "digest": "f03a23dac1daf22c25c3ffa5d0840d208c5cd63e0fc6b58df83e4ed48e7d56cb",
+        "examId": null,
+        "filename": "own.py",
+        "kind": "code",
+        "mediaType": null,
+        "previousVersionId": null,
+        "readRanges": [
+          {
+            "characters": 89,
+            "digest": "f03a23dac1daf22c25c3ffa5d0840d208c5cd63e0fc6b58df83e4ed48e7d56cb",
+            "kind": "code-span",
+            "label": "own.py",
+            "part": "text"
+          }
+        ],
+        "readStatus": "readable",
+        "reason": "",
+        "repositoryPath": null,
+        "repositoryRevision": null,
+        "revision": 1,
+        "role": "evidence",
+        "sourceExamRevision": null,
+        "sourceKey": null,
+        "title": "Historical implementation source",
+        "url": null,
+        "versionId": "f075421f330e4fc08310fcf3d4492740",
+        "withdrawn": true,
+        "sourceCurrent": false,
+        "sourceState": "withdrawn"
+      },
+      {
+        "artifactId": "e9d8890f1aa8481a8f504776055f6580",
+        "createdAt": 1798285279.5938237,
+        "digest": "33a039da85014692c243a2a1661fba28daddc8a7e10f6dcd9bebb540cadb93fb",
+        "examId": null,
+        "filename": null,
+        "kind": "text",
+        "mediaType": null,
+        "previousVersionId": null,
+        "readRanges": [
+          {
+            "characters": 47,
+            "digest": "33a039da85014692c243a2a1661fba28daddc8a7e10f6dcd9bebb540cadb93fb",
+            "kind": "text-span",
+            "label": "Text",
+            "part": "text"
+          }
+        ],
+        "readStatus": "readable",
+        "reason": "",
+        "repositoryPath": null,
+        "repositoryRevision": null,
+        "revision": 1,
+        "role": "background",
+        "sourceExamRevision": null,
+        "sourceKey": null,
+        "title": "Team background",
+        "url": null,
+        "versionId": "7de4dc180f7e49438d5b4ed9ba7c70dc",
+        "withdrawn": false,
+        "sourceCurrent": true,
+        "sourceState": "current"
+      },
+      {
+        "artifactId": "fd1c2a5ad59542868e6e110a8fde5efa",
+        "createdAt": 1798285279.700838,
+        "digest": "d5ec49ed8755348d56e1a34408d5ed93bed8029ede7ab0f638b9392f5df759d2",
+        "examId": null,
+        "filename": null,
+        "kind": "text",
+        "mediaType": null,
+        "previousVersionId": null,
+        "readRanges": [
+          {
+            "characters": 63,
+            "digest": "d5ec49ed8755348d56e1a34408d5ed93bed8029ede7ab0f638b9392f5df759d2",
+            "kind": "text-span",
+            "label": "Text",
+            "part": "text"
+          }
+        ],
+        "readStatus": "readable",
+        "reason": "",
+        "repositoryPath": null,
+        "repositoryRevision": null,
+        "revision": 1,
+        "role": "certificate",
+        "sourceExamRevision": null,
+        "sourceKey": null,
+        "title": "Auxiliary certificate",
+        "url": null,
+        "versionId": "97d06c9e673442acbb65be133e30ab7c",
+        "withdrawn": false,
+        "sourceCurrent": true,
+        "sourceState": "current"
+      },
+      {
+        "artifactId": "997ff606011a46729c81d407909f3eb3",
+        "createdAt": 1798285279.955058,
+        "digest": "f03a23dac1daf22c25c3ffa5d0840d208c5cd63e0fc6b58df83e4ed48e7d56cb",
+        "examId": null,
+        "filename": "copy.py",
+        "kind": "code",
+        "mediaType": null,
+        "previousVersionId": null,
+        "readRanges": [
+          {
+            "characters": 89,
+            "digest": "f03a23dac1daf22c25c3ffa5d0840d208c5cd63e0fc6b58df83e4ed48e7d56cb",
+            "kind": "code-span",
+            "label": "copy.py",
+            "part": "text"
+          }
+        ],
+        "readStatus": "readable",
+        "reason": "",
+        "repositoryPath": null,
+        "repositoryRevision": null,
+        "revision": 1,
+        "role": "evidence",
+        "sourceExamRevision": null,
+        "sourceKey": null,
+        "title": "Repeated source bytes",
+        "url": null,
+        "versionId": "eb75f7c47d2d4ae682c4ba4b0b2909e9",
+        "withdrawn": true,
+        "sourceCurrent": false,
+        "sourceState": "withdrawn"
+      },
+      {
+        "artifactId": "8d730b81dafa436590eab28450d64bc5",
+        "createdAt": 1798285280.0311613,
+        "digest": "19ac48108cc25b091d070bf3958a9f565745981bae11f8ec60b841934651d163",
+        "examId": null,
+        "filename": null,
+        "kind": "text",
+        "mediaType": null,
+        "previousVersionId": null,
+        "readRanges": [
+          {
+            "characters": 79,
+            "digest": "19ac48108cc25b091d070bf3958a9f565745981bae11f8ec60b841934651d163",
+            "kind": "text-span",
+            "label": "Text",
+            "part": "text"
+          }
+        ],
+        "readStatus": "readable",
+        "reason": "",
+        "repositoryPath": null,
+        "repositoryRevision": null,
+        "revision": 1,
+        "role": "evidence",
+        "sourceExamRevision": null,
+        "sourceKey": null,
+        "title": "New independent experiment",
+        "url": null,
+        "versionId": "7165b895b5254c5aaced364ba51223ba",
+        "withdrawn": false,
+        "sourceCurrent": true,
+        "sourceState": "current"
+      },
+      {
+        "artifactId": "020801f45b604280967d22f9a4ec0569",
+        "createdAt": 1798285280.097157,
+        "digest": "073b6995fcae7fd523a201cb6eb407a878a7c904b0ef3fdb6c8d03b10812dde5",
+        "examId": null,
+        "filename": null,
+        "kind": "text",
+        "mediaType": null,
+        "previousVersionId": null,
+        "readRanges": [
+          {
+            "characters": 70,
+            "digest": "073b6995fcae7fd523a201cb6eb407a878a7c904b0ef3fdb6c8d03b10812dde5",
+            "kind": "text-span",
+            "label": "Text",
+            "part": "text"
+          }
+        ],
+        "readStatus": "readable",
+        "reason": "",
+        "repositoryPath": null,
+        "repositoryRevision": null,
+        "revision": 1,
+        "role": "evidence",
+        "sourceExamRevision": null,
+        "sourceKey": null,
+        "title": "Derivative report",
+        "url": null,
+        "versionId": "f56e3db95e2f4548a628500fc09e8401",
+        "withdrawn": false,
+        "sourceCurrent": true,
+        "sourceState": "current"
+      },
+      {
+        "artifactId": "57e89f732e41435cb46aca3e4fc2f6f6",
+        "createdAt": 1798285280.399913,
+        "digest": "86cf60407e870533dfee6c71a01cfdaf15f8af13a0ff541b1679addc7769f757",
+        "examId": null,
+        "filename": "owned.pdf",
+        "kind": "document",
+        "mediaType": "application/pdf",
+        "previousVersionId": null,
+        "readRanges": [
+          {
+            "characters": 42,
+            "digest": "406f53b8aff16ca5e0fc396f2e582c4ed85e49836d258a3d5de10e7c2f8a72bc",
+            "kind": "pdf-page-span",
+            "label": "Page 1",
+            "part": "page:1"
+          }
+        ],
+        "readStatus": "readable",
+        "reason": "",
+        "repositoryPath": null,
+        "repositoryRevision": null,
+        "revision": 1,
+        "role": "evidence",
+        "sourceExamRevision": null,
+        "sourceKey": null,
+        "title": "Local PDF report",
+        "url": null,
+        "versionId": "08e47bbbd46b40a8971d451bab268fe2",
+        "withdrawn": false,
+        "sourceCurrent": true,
+        "sourceState": "current"
+      },
+      {
+        "artifactId": "446140e615b34a18b33be64a64faa9ac",
+        "createdAt": 1798285280.4692118,
+        "digest": "4ff6ab670a58c14270e034e2090d9a432caa263a14e0a25785386b0c12f880b5",
+        "examId": null,
+        "filename": "pixel.png",
+        "kind": "image",
+        "mediaType": "image/png",
+        "previousVersionId": null,
+        "readRanges": [],
+        "readStatus": "needs-vision",
+        "reason": "Image bytes retained; no approved pixel-reading assessment capability",
+        "repositoryPath": null,
+        "repositoryRevision": null,
+        "revision": 1,
+        "role": "evidence",
+        "sourceExamRevision": null,
+        "sourceKey": null,
+        "title": "Image without readable proof",
+        "url": null,
+        "versionId": "dcd4d9a7c57d4680a71ecbbd70f1d796",
+        "withdrawn": false,
+        "sourceCurrent": true,
+        "sourceState": "current"
+      },
+      {
+        "artifactId": "2ac8423f4b95402e9cd4cd63c4830da2",
+        "createdAt": 1798285280.57725,
+        "digest": "4d05212ab5f2621501700fb6f19d12f6db670f4e4336e11a4321a1c32fa5222a",
+        "examId": null,
+        "filename": null,
+        "kind": "link",
+        "mediaType": null,
+        "previousVersionId": null,
+        "readRanges": [],
+        "readStatus": "reference-only",
+        "reason": "External source retained as a reference; no network read or remote revision verification",
+        "repositoryPath": null,
+        "repositoryRevision": null,
+        "revision": 1,
+        "role": "material",
+        "sourceExamRevision": null,
+        "sourceKey": "c9be5e4b2cbc1707f6da3600988b0737481a7afac1619956a3983eff11492d90",
+        "title": "Private resource pointer",
+        "url": "https://example.invalid/private",
+        "versionId": "1db9bcfb54ab4cdeba2ab3045ff12eb2",
+        "withdrawn": false,
+        "sourceCurrent": true,
+        "sourceState": "current"
+      },
+      {
+        "artifactId": "5552348ed5a04a5a8c4a5fe827507297",
+        "createdAt": 1798285280.7236311,
+        "digest": "af04e58112c63cd858b6005c223df96625fa4a090422fd089fc539d34fb42b30",
+        "examId": null,
+        "filename": null,
+        "kind": "repository",
+        "mediaType": null,
+        "previousVersionId": null,
+        "readRanges": [],
+        "readStatus": "reference-only",
+        "reason": "External source retained as a reference; no network read or remote revision verification",
+        "repositoryPath": "src/train.py",
+        "repositoryRevision": "synthetic-v1",
+        "revision": 1,
+        "role": "background",
+        "sourceExamRevision": null,
+        "sourceKey": "2f5c9197d9c45dab2fe6a6edca1276a63e153552f23a85227cf87881c43bf806",
+        "title": "Unreachable remote repository",
+        "url": "https://example.invalid/repo",
+        "versionId": "1abdce5e9d324bd2ad5d73993ec6437e",
+        "withdrawn": false,
+        "sourceCurrent": true,
+        "sourceState": "current"
+      },
+      {
+        "artifactId": "65ef9e47dd2746068b87e67235a0dff1",
+        "createdAt": 1798285280.8017204,
+        "digest": "cd9902f2b3de57a755b7090fb75fc85e9fff3c43c34b8f3e670e3784fb2cad33",
+        "examId": "c71d170e056945f4aeb5cb29091fa2df",
+        "filename": null,
+        "kind": "exam",
+        "mediaType": "application/json",
+        "previousVersionId": null,
+        "readRanges": [
+          {
+            "characters": 175,
+            "digest": "5149e35e88e1e22f3b283334d138751ec4cef1debf493f4a94f7fbd1423cd183",
+            "kind": "exam-item",
+            "label": "Exam item 1",
+            "part": "item:1"
+          },
+          {
+            "characters": 184,
+            "digest": "5f27b0c92ff0a3a4331292eaeab25ef17b361132757d550e544f240ca481d00e",
+            "kind": "exam-item",
+            "label": "Exam item 2",
+            "part": "item:2"
+          }
+        ],
+        "readStatus": "readable",
+        "reason": "Actual submitted exam context; not a second score",
+        "repositoryPath": null,
+        "repositoryRevision": null,
+        "revision": 1,
+        "role": "background",
+        "sourceExamRevision": 1,
+        "sourceKey": null,
+        "title": "Actual synthetic exam reference",
+        "url": null,
+        "versionId": "38efad6631884fa3a9a3ca30d91b4241",
+        "withdrawn": false,
+        "sourceCurrent": true,
+        "sourceState": "current"
+      }
+    ],
+    "claims": [
+      {
+        "anchorDigest": "86a0d48a13456730895f4344d916660a0afc91c92b2150e66d00acd68aea6677",
+        "artifactDigest": "f03a23dac1daf22c25c3ffa5d0840d208c5cd63e0fc6b58df83e4ed48e7d56cb",
+        "artifactId": "12c878f4adf841a6be7efb99979ee50a",
+        "artifactVersionId": "f075421f330e4fc08310fcf3d4492740",
+        "claimId": "ef385b47ad99452f83c351a817317f61",
+        "conclusionKey": "e4-validation-disjoint",
+        "conditions": "synthetic bounded dataset: distinct indices",
+        "createdAt": 1798285281.05895,
+        "locator": {
+          "length": 50,
+          "offset": 0,
+          "part": "text"
+        },
+        "method": "original",
+        "normalizedAnchorDigest": "86a0d48a13456730895f4344d916660a0afc91c92b2150e66d00acd68aea6677",
+        "originClaimIds": [],
+        "projectId": "8504d94b-c19e-5eba-830b-ae3d7541cbf0",
+        "sourceKey": null,
+        "stance": "support",
+        "statement": "Independent synthetic validation: disjoint train and validation sets.",
+        "rootIds": [
+          "ef385b47ad99452f83c351a817317f61"
+        ],
+        "valid": false,
+        "independent": false,
+        "state": "origin-withdrawn-or-stale",
+        "currentState": "origin-withdrawn-or-stale"
+      },
+      {
+        "anchorDigest": "86a0d48a13456730895f4344d916660a0afc91c92b2150e66d00acd68aea6677",
+        "artifactDigest": "f03a23dac1daf22c25c3ffa5d0840d208c5cd63e0fc6b58df83e4ed48e7d56cb",
+        "artifactId": "997ff606011a46729c81d407909f3eb3",
+        "artifactVersionId": "eb75f7c47d2d4ae682c4ba4b0b2909e9",
+        "claimId": "35593783125d42a193d15d5ff3955fd4",
+        "conclusionKey": "e4-validation-disjoint",
+        "conditions": "synthetic bounded dataset: distinct indices",
+        "createdAt": 1798285281.1413898,
+        "locator": {
+          "length": 50,
+          "offset": 0,
+          "part": "text"
+        },
+        "method": "original",
+        "normalizedAnchorDigest": "86a0d48a13456730895f4344d916660a0afc91c92b2150e66d00acd68aea6677",
+        "originClaimIds": [],
+        "projectId": "8504d94b-c19e-5eba-830b-ae3d7541cbf0",
+        "sourceKey": null,
+        "stance": "support",
+        "statement": "Independent synthetic validation: disjoint train and validation sets.",
+        "rootIds": [
+          "ef385b47ad99452f83c351a817317f61"
+        ],
+        "valid": false,
+        "independent": false,
+        "state": "origin-withdrawn-or-stale",
+        "currentState": "origin-withdrawn-or-stale"
+      },
+      {
+        "anchorDigest": "073b6995fcae7fd523a201cb6eb407a878a7c904b0ef3fdb6c8d03b10812dde5",
+        "artifactDigest": "073b6995fcae7fd523a201cb6eb407a878a7c904b0ef3fdb6c8d03b10812dde5",
+        "artifactId": "020801f45b604280967d22f9a4ec0569",
+        "artifactVersionId": "f56e3db95e2f4548a628500fc09e8401",
+        "claimId": "c978c0c3ea4546188d3bd369a867e7e1",
+        "conclusionKey": "e4-validation-disjoint",
+        "conditions": "synthetic bounded dataset: distinct indices",
+        "createdAt": 1798285281.223851,
+        "locator": {
+          "length": 70,
+          "offset": 0,
+          "part": "text"
+        },
+        "method": "derivative",
+        "normalizedAnchorDigest": "fb5003402833f272431dbb71304723493c78673d575167665fe7f60a03fa8a97",
+        "originClaimIds": [
+          "ef385b47ad99452f83c351a817317f61"
+        ],
+        "projectId": "8504d94b-c19e-5eba-830b-ae3d7541cbf0",
+        "sourceKey": null,
+        "stance": "support",
+        "statement": "Independent synthetic validation: disjoint train and validation sets.",
+        "rootIds": [
+          "ef385b47ad99452f83c351a817317f61"
+        ],
+        "valid": false,
+        "independent": false,
+        "state": "origin-withdrawn-or-stale",
+        "currentState": "origin-withdrawn-or-stale"
+      },
+      {
+        "anchorDigest": "19ac48108cc25b091d070bf3958a9f565745981bae11f8ec60b841934651d163",
+        "artifactDigest": "19ac48108cc25b091d070bf3958a9f565745981bae11f8ec60b841934651d163",
+        "artifactId": "8d730b81dafa436590eab28450d64bc5",
+        "artifactVersionId": "7165b895b5254c5aaced364ba51223ba",
+        "claimId": "9a546e31034744a4bafa62405ce2b794",
+        "conclusionKey": "e4-validation-disjoint",
+        "conditions": "synthetic bounded dataset: distinct indices",
+        "createdAt": 1798285281.422873,
+        "locator": {
+          "length": 79,
+          "offset": 0,
+          "part": "text"
+        },
+        "method": "original",
+        "normalizedAnchorDigest": "722302e272db540d8a280a6e991932cb350aa3c87eb2b875453c197e2f4e4032",
+        "originClaimIds": [],
+        "projectId": "8504d94b-c19e-5eba-830b-ae3d7541cbf0",
+        "sourceKey": null,
+        "stance": "support",
+        "statement": "Independent synthetic validation: disjoint train and validation sets.",
+        "rootIds": [
+          "9a546e31034744a4bafa62405ce2b794"
+        ],
+        "valid": true,
+        "independent": true,
+        "state": "valid-original",
+        "currentState": "valid-original"
+      },
+      {
+        "anchorDigest": "406f53b8aff16ca5e0fc396f2e582c4ed85e49836d258a3d5de10e7c2f8a72bc",
+        "artifactDigest": "86cf60407e870533dfee6c71a01cfdaf15f8af13a0ff541b1679addc7769f757",
+        "artifactId": "57e89f732e41435cb46aca3e4fc2f6f6",
+        "artifactVersionId": "08e47bbbd46b40a8971d451bab268fe2",
+        "claimId": "80a88ea2c2ca4149909ded118adc44f6",
+        "conclusionKey": "e4-other-conclusion",
+        "conditions": "synthetic bounded dataset: distinct indices",
+        "createdAt": 1798285281.5067937,
+        "locator": {
+          "length": 42,
+          "offset": 0,
+          "part": "page:1"
+        },
+        "method": "original",
+        "normalizedAnchorDigest": "4cb33b7040f4af432dcff491c26e705a1700d1856ecfa70019cfa8d6e5a900f1",
+        "originClaimIds": [],
+        "projectId": "8504d94b-c19e-5eba-830b-ae3d7541cbf0",
+        "sourceKey": null,
+        "stance": "support",
+        "statement": "A PDF assertion with different conclusion",
+        "rootIds": [
+          "80a88ea2c2ca4149909ded118adc44f6"
+        ],
+        "valid": true,
+        "independent": true,
+        "state": "valid-original",
+        "currentState": "valid-original"
+      },
+      {
+        "anchorDigest": "33a039da85014692c243a2a1661fba28daddc8a7e10f6dcd9bebb540cadb93fb",
+        "artifactDigest": "33a039da85014692c243a2a1661fba28daddc8a7e10f6dcd9bebb540cadb93fb",
+        "artifactId": "e9d8890f1aa8481a8f504776055f6580",
+        "artifactVersionId": "7de4dc180f7e49438d5b4ed9ba7c70dc",
+        "claimId": "4ed2fc5205c04c979cc64b25d248cedc",
+        "conclusionKey": "e4-team-only",
+        "conditions": "synthetic bounded dataset: distinct indices",
+        "createdAt": 1798285281.681348,
+        "locator": {
+          "length": 47,
+          "offset": 0,
+          "part": "text"
+        },
+        "method": "context",
+        "normalizedAnchorDigest": "35fd1ac19736df7bb62ae16fdc362a55c4175f68641b65eb93d1213ce699a1f2",
+        "originClaimIds": [],
+        "projectId": "8504d94b-c19e-5eba-830b-ae3d7541cbf0",
+        "sourceKey": null,
+        "stance": "support",
+        "statement": "Background does not prove individual",
+        "rootIds": [],
+        "valid": false,
+        "independent": false,
+        "state": "context-only",
+        "currentState": "context-only"
+      }
+    ]
+  },
+  "actualNativeCalls": [
+    {
+      "phase": "probe",
+      "tool": "cognisphere_connection_probe",
+      "wireSHA256": "45e9cc29d6e301ecf2b130c5c7a988ca58fecc03aa5f09510b3c1b82e3cdbc50",
+      "chars": 571,
+      "containsAuthorization": false
+    },
+    {
+      "phase": "paper",
+      "tool": "submit_evaluation_result",
+      "wireSHA256": "4502a2a91e5729a602ebbdcd9e8c87a91d54d7ce3df9b9ecc29b4d5932dff272",
+      "chars": 1827,
+      "containsAuthorization": false
+    },
+    {
+      "phase": "question",
+      "tool": "submit_evaluation_result",
+      "wireSHA256": "781fe8028a15c4161cd9b756a185a00c2cf71cabff1a8a2be53b928d53a9b194",
+      "chars": 3518,
+      "containsAuthorization": false
+    },
+    {
+      "phase": "grade",
+      "tool": "submit_evaluation_result",
+      "wireSHA256": "1d40f5cd4157ccd7c262444425a37b9f8f8d064138b2e38be696b126d8312c9f",
+      "chars": 4431,
+      "containsAuthorization": false
+    },
+    {
+      "phase": "question",
+      "tool": "submit_evaluation_result",
+      "wireSHA256": "02e920dce7caa9ef57d396d56c56d34f5ef9c2da1c25218ab271be4c9a81d021",
+      "chars": 3911,
+      "containsAuthorization": false
+    },
+    {
+      "phase": "grade",
+      "tool": "submit_evaluation_result",
+      "wireSHA256": "4e9f0305ebf41646b5e6ef9ff0e52103891bd65c5b8581034a8127eb6e63ad75",
+      "chars": 4824,
+      "containsAuthorization": false
+    }
+  ],
+  "cliProof": {
+    "grade": {
+      "workspaceId": "19755c30-5ced-4c53-ac28-d8b324405e9b",
+      "profileInstanceId": null,
+      "taskId": "f16827dc-d301-43d7-b9e9-d35e9a733ac9",
+      "state": {
+        "revision": 2,
+        "history": [
+          {
+            "index": 0,
+            "question": "One actual fixture question?",
+            "questionReceipt": {
+              "id": "903d0cb1-0b0d-420c-9235-5f22aa6372c3",
+              "attemptId": "35474421-e56f-4f04-9849-c8610a613c86",
+              "resultDigest": "a84760ac83367bf3b4b91a3a5bb326cea9fd26960af83cf246fdd350be0ec18e",
+              "usedEvidence": [
+                {
+                  "kind": "criterion",
+                  "sourceId": "f16827dc-d301-43d7-b9e9-d35e9a733ac9:criterion:0",
+                  "sourceVersion": "02565339041bbaf8058cd733d2fc1c5d1f9acd4eee0e6564af2ac7f96adef4e1",
+                  "offset": 0,
+                  "length": 107
+                },
+                {
+                  "kind": "artifact",
+                  "sourceId": "f16827dc-d301-43d7-b9e9-d35e9a733ac9:artifact",
+                  "sourceVersion": "614d4ad8ad3ba3bc7916e530281f0da2c054c7a4364391a8ba823cdf56c17c41",
+                  "offset": 0,
+                  "length": 445
+                }
+              ]
+            },
+            "mode": "独立",
+            "answer": "E4 independently demonstrate personal code",
+            "score": 3,
+            "reason": "Structured fixture assessment",
+            "confidence": "high",
+            "critical_error": false,
+            "sufficient": true,
+            "passed": true,
+            "at": "2026-12-26T11:41:29.683964+00:00",
+            "evaluationReceipt": {
+              "id": "12c3edbf-16d7-4120-bec9-dd75d6b62c09",
+              "attemptId": "6ea18bae-7183-4767-afd9-d55c91f936d6",
+              "resultDigest": "1054ebd87e056643b1612f1a41c2465a41236eebb9c6e7b7226f3465ef92ffb1",
+              "usedEvidence": [
+                {
+                  "kind": "criterion",
+                  "sourceId": "f16827dc-d301-43d7-b9e9-d35e9a733ac9:criterion:0",
+                  "sourceVersion": "02565339041bbaf8058cd733d2fc1c5d1f9acd4eee0e6564af2ac7f96adef4e1",
+                  "offset": 0,
+                  "length": 107
+                },
+                {
+                  "kind": "question",
+                  "sourceId": "6ea18bae-7183-4767-afd9-d55c91f936d6:question",
+                  "sourceVersion": "2c7b003af5a4a3c4d9fd9eae2578269105a48280f693ac86ff6999ecf058ce2a",
+                  "offset": 0,
+                  "length": 28
+                },
+                {
+                  "kind": "answer",
+                  "sourceId": "6ea18bae-7183-4767-afd9-d55c91f936d6:answer",
+                  "sourceVersion": "0ff0bf8998b732f9591adcc042b469f3d80b836d254067c602ef7a44517f0ad9",
+                  "offset": 0,
+                  "length": 42
+                },
+                {
+                  "kind": "artifact",
+                  "sourceId": "f16827dc-d301-43d7-b9e9-d35e9a733ac9:artifact",
+                  "sourceVersion": "614d4ad8ad3ba3bc7916e530281f0da2c054c7a4364391a8ba823cdf56c17c41",
+                  "offset": 0,
+                  "length": 445
+                }
+              ]
+            }
+          }
+        ],
+        "current": null,
+        "count": 1,
+        "limit": 2,
+        "credited": 0
+      },
+      "attemptId": "6ea18bae-7183-4767-afd9-d55c91f936d6",
+      "receiptId": "12c3edbf-16d7-4120-bec9-dd75d6b62c09",
+      "usage": {
+        "provider": {
+          "mode": "cli",
+          "runnerId": "codex-cli-evaluation-v1",
+          "model": "fixture-model"
+        },
+        "attemptId": "6ea18bae-7183-4767-afd9-d55c91f936d6",
+        "requestBinding": "a14a02983b637e220740701aad786ac05971400dd992791a978b50de95d14b81",
+        "calls": 1,
+        "inputChars": 2521,
+        "outputTokens": 17,
+        "outputEstimated": false,
+        "elapsedMs": 453,
+        "billing": "unknown",
+        "feeCents": null,
+        "receiptId": "12c3edbf-16d7-4120-bec9-dd75d6b62c09"
+      },
+      "authorization": {
+        "grantId": "e46ce2e7-e9fa-4846-8c86-da6f62d4c7f9",
+        "grantVersion": 2,
+        "scopeId": "66417294-f860-4587-b15f-e6bcc4a62b14"
+      },
+      "replayed": false
+    },
+    "item": {
+      "candidateTitle": null,
+      "canonicalEntity": "d4021c69-163b-45b2-bf65-d61532ce8898",
+      "claimIds": [
+        "9a546e31034744a4bafa62405ce2b794"
+      ],
+      "classification": "new",
+      "conclusionKey": "e4-validation-disjoint",
+      "conditions": "synthetic bounded dataset: distinct indices",
+      "createdAt": "2026-12-26T11:41:22.098974+00:00",
+      "criterion": {
+        "dimension": "应用",
+        "standard": "Implement independent disjoint index test；核验本人实际产物与独立实现，团队其他模块或仅解释不能证明个人实践。"
+      },
+      "frozenRootRanges": [
+        {
+          "length": 81,
+          "offset": 94,
+          "rootIds": [
+            "9a546e31034744a4bafa62405ce2b794"
+          ]
+        }
+      ],
+      "frozenRoots": [
+        "9a546e31034744a4bafa62405ce2b794"
+      ],
+      "id": "a7a39aa1-636f-40cd-a7a9-0ed35adfd036",
+      "itemId": "a7a39aa1-636f-40cd-a7a9-0ed35adfd036",
+      "itemKey": "8638c7d796557ed3fe2619e5c6c2d6389a008ae6d1730c234b89cd23f80932dd",
+      "kind": "practice",
+      "knowledgeId": "925fa3fe-bcbe-581c-b02c-1ccec279bab4",
+      "knowledgeTitle": "TensorFlow validation split",
+      "personalScope": "I personally added the validation split; team report is background only.",
+      "planetId": "f428cb96-cc46-52e0-abee-2b018028e017",
+      "practiceMode": "personal-work",
+      "relatedKnowledgeId": null,
+      "relationId": null,
+      "sourceBinding": "36509e9ea4f00242d2b45a3eab1320c46c5745e518c68b758f42e11c9ca8ff5e",
+      "taskId": "f16827dc-d301-43d7-b9e9-d35e9a733ac9",
+      "versionId": "8c5b0403-1749-4fb6-abb7-9ac2185b2f64",
+      "versionIds": [
+        "8c5b0403-1749-4fb6-abb7-9ac2185b2f64"
+      ],
+      "verification": {
+        "status": "verified",
+        "historyCount": 1,
+        "receiptId": "12c3edbf-16d7-4120-bec9-dd75d6b62c09",
+        "currentEvidenceRoots": [
+          "9a546e31034744a4bafa62405ce2b794"
+        ],
+        "reason": "独立核验通过",
+        "nextAction": "none",
+        "formalEligible": true,
+        "score": 3,
+        "assessmentVersion": 1,
+        "criterionIndex": 0,
+        "taskRevision": 2
+      }
+    }
+  },
+  "finalProject": {
+    "createdAt": "2026-12-26T11:41:19.471973+00:00",
+    "id": "8504d94b-c19e-5eba-830b-ae3d7541cbf0",
+    "items": [
+      {
+        "candidateTitle": null,
+        "canonicalEntity": "d4021c69-163b-45b2-bf65-d61532ce8898",
+        "claimIds": [
+          "ef385b47ad99452f83c351a817317f61",
+          "35593783125d42a193d15d5ff3955fd4",
+          "c978c0c3ea4546188d3bd369a867e7e1",
+          "9a546e31034744a4bafa62405ce2b794"
+        ],
+        "classification": "new",
+        "conclusionKey": "e4-validation-disjoint",
+        "conditions": "synthetic bounded dataset: distinct indices",
+        "createdAt": "2026-12-26T11:41:22.001138+00:00",
+        "criterion": {
+          "dimension": "理解",
+          "standard": "Explain disjoint train validation split；须独立解释，不能仅复述资料或团队署名。"
+        },
+        "frozenRootRanges": [
+          {
+            "length": 52,
+            "offset": 94,
+            "rootIds": [
+              "ef385b47ad99452f83c351a817317f61"
+            ]
+          },
+          {
+            "length": 81,
+            "offset": 398,
+            "rootIds": [
+              "9a546e31034744a4bafa62405ce2b794"
+            ]
+          }
+        ],
+        "frozenRoots": [
+          "9a546e31034744a4bafa62405ce2b794",
+          "ef385b47ad99452f83c351a817317f61"
+        ],
+        "id": "e403987f-bd6b-4011-a0db-1c99a2174236",
+        "itemId": "e403987f-bd6b-4011-a0db-1c99a2174236",
+        "itemKey": "76925f649ff35920aa662c7a0c24bc6c09cf3b8fe33c41b84bc37423f4103747",
+        "kind": "understanding",
+        "knowledgeId": "925fa3fe-bcbe-581c-b02c-1ccec279bab4",
+        "knowledgeTitle": "TensorFlow validation split",
+        "personalScope": "",
+        "planetId": "f428cb96-cc46-52e0-abee-2b018028e017",
+        "practiceMode": null,
+        "relatedKnowledgeId": null,
+        "relationId": null,
+        "sourceBinding": "30144cd966f53ceb47e6368e36211cc0b0ac4e423b1151b6b05a619ab3fac060",
+        "taskId": "b7b70eb9-b1b3-4c2b-8fc7-f44df65c4c20",
+        "versionId": "8c5b0403-1749-4fb6-abb7-9ac2185b2f64",
+        "versionIds": [
+          "8c5b0403-1749-4fb6-abb7-9ac2185b2f64"
+        ],
+        "verification": {
+          "status": "verified",
+          "historyCount": 1,
+          "receiptId": "a64e737d-053a-412f-8b8e-a059ef3ff6b5",
+          "currentEvidenceRoots": [
+            "9a546e31034744a4bafa62405ce2b794"
+          ],
+          "reason": "独立核验通过",
+          "nextAction": "none",
+          "formalEligible": true,
+          "score": 4,
+          "assessmentVersion": 1,
+          "criterionIndex": 0,
+          "taskRevision": 2
+        }
+      },
+      {
+        "candidateTitle": null,
+        "canonicalEntity": "d4021c69-163b-45b2-bf65-d61532ce8898",
+        "claimIds": [
+          "9a546e31034744a4bafa62405ce2b794"
+        ],
+        "classification": "new",
+        "conclusionKey": "e4-validation-disjoint",
+        "conditions": "synthetic bounded dataset: distinct indices",
+        "createdAt": "2026-12-26T11:41:22.098974+00:00",
+        "criterion": {
+          "dimension": "应用",
+          "standard": "Implement independent disjoint index test；核验本人实际产物与独立实现，团队其他模块或仅解释不能证明个人实践。"
+        },
+        "frozenRootRanges": [
+          {
+            "length": 81,
+            "offset": 94,
+            "rootIds": [
+              "9a546e31034744a4bafa62405ce2b794"
+            ]
+          }
+        ],
+        "frozenRoots": [
+          "9a546e31034744a4bafa62405ce2b794"
+        ],
+        "id": "a7a39aa1-636f-40cd-a7a9-0ed35adfd036",
+        "itemId": "a7a39aa1-636f-40cd-a7a9-0ed35adfd036",
+        "itemKey": "8638c7d796557ed3fe2619e5c6c2d6389a008ae6d1730c234b89cd23f80932dd",
+        "kind": "practice",
+        "knowledgeId": "925fa3fe-bcbe-581c-b02c-1ccec279bab4",
+        "knowledgeTitle": "TensorFlow validation split",
+        "personalScope": "I personally added the validation split; team report is background only.",
+        "planetId": "f428cb96-cc46-52e0-abee-2b018028e017",
+        "practiceMode": "personal-work",
+        "relatedKnowledgeId": null,
+        "relationId": null,
+        "sourceBinding": "36509e9ea4f00242d2b45a3eab1320c46c5745e518c68b758f42e11c9ca8ff5e",
+        "taskId": "f16827dc-d301-43d7-b9e9-d35e9a733ac9",
+        "versionId": "8c5b0403-1749-4fb6-abb7-9ac2185b2f64",
+        "versionIds": [
+          "8c5b0403-1749-4fb6-abb7-9ac2185b2f64"
+        ],
+        "verification": {
+          "status": "verified",
+          "historyCount": 1,
+          "receiptId": "12c3edbf-16d7-4120-bec9-dd75d6b62c09",
+          "currentEvidenceRoots": [
+            "9a546e31034744a4bafa62405ce2b794"
+          ],
+          "reason": "独立核验通过",
+          "nextAction": "none",
+          "formalEligible": true,
+          "score": 3,
+          "assessmentVersion": 1,
+          "criterionIndex": 0,
+          "taskRevision": 2
+        }
+      },
+      {
+        "attachedAt": "2026-12-26T11:41:25.678000+00:00",
+        "candidateTitle": "E4 unknown batch normalization",
+        "canonicalEntity": "2411de74-8f26-5687-a01f-69f01e92e2ee",
+        "claimIds": [
+          "80a88ea2c2ca4149909ded118adc44f6"
+        ],
+        "classification": "new",
+        "conclusionKey": "e4-other-conclusion",
+        "conditions": "synthetic bounded dataset: distinct indices",
+        "createdAt": "2026-12-26T11:41:22.098974+00:00",
+        "criterion": {
+          "dimension": "理解",
+          "standard": "Explain unknown batch normalization；须独立解释，不能仅复述资料或团队署名。"
+        },
+        "frozenRootRanges": [
+          {
+            "length": 44,
+            "offset": 94,
+            "rootIds": [
+              "80a88ea2c2ca4149909ded118adc44f6"
+            ]
+          }
+        ],
+        "frozenRoots": [
+          "80a88ea2c2ca4149909ded118adc44f6"
+        ],
+        "id": "2679ee5b-42a1-481c-9096-47906caef9fe",
+        "itemId": "2679ee5b-42a1-481c-9096-47906caef9fe",
+        "itemKey": "1b8d8097436fb26441a6b32b7de3dc502cc9bd09f7d23c80cc9970b449e660ee",
+        "kind": "understanding",
+        "knowledgeId": "5a7ad523-41d8-5e64-8f92-b381adf9e470",
+        "knowledgeTitle": "E4 unknown batch normalization",
+        "personalScope": "",
+        "planetId": "f428cb96-cc46-52e0-abee-2b018028e017",
+        "practiceMode": null,
+        "relatedKnowledgeId": null,
+        "relationId": null,
+        "sourceBinding": "001f6c90f75681eff438fdbe0deefb0dd1b619b3a3e3f2e33b8977bc5a5ec8c2",
+        "taskId": "9bd1cb99-238b-4cdf-9d54-a691c76b2ab5",
+        "versionId": "8c5b0403-1749-4fb6-abb7-9ac2185b2f64",
+        "versionIds": [
+          "8c5b0403-1749-4fb6-abb7-9ac2185b2f64"
+        ],
+        "verification": {
+          "status": "pending",
+          "historyCount": 0,
+          "receiptId": null,
+          "currentEvidenceRoots": [
+            "80a88ea2c2ca4149909ded118adc44f6"
+          ],
+          "reason": "尚无独立核验回执",
+          "nextAction": "start-assessment",
+          "formalEligible": false,
+          "score": null,
+          "assessmentVersion": null,
+          "criterionIndex": 0,
+          "taskRevision": 0
+        }
+      },
+      {
+        "candidateTitle": "E4 unknown augmentation",
+        "canonicalEntity": "candidate:f428cb96-cc46-52e0-abee-2b018028e017:e4unknownaugmentation",
+        "claimIds": [
+          "80a88ea2c2ca4149909ded118adc44f6"
+        ],
+        "classification": "new",
+        "conclusionKey": "e4-other-conclusion",
+        "conditions": "synthetic bounded dataset: distinct indices",
+        "createdAt": "2026-12-26T11:41:22.098974+00:00",
+        "criterion": {
+          "dimension": "理解",
+          "standard": "Explain unknown augmentation；须独立解释，不能仅复述资料或团队署名。"
+        },
+        "frozenRootRanges": [
+          {
+            "length": 44,
+            "offset": 94,
+            "rootIds": [
+              "80a88ea2c2ca4149909ded118adc44f6"
+            ]
+          }
+        ],
+        "frozenRoots": [
+          "80a88ea2c2ca4149909ded118adc44f6"
+        ],
+        "id": "d1bb1fd1-52c4-439b-aa7f-a2581a65e348",
+        "itemId": "d1bb1fd1-52c4-439b-aa7f-a2581a65e348",
+        "itemKey": "2e5b6cf158c86f1f989566ca92cf7e7718166f9f810d4b9a5fc3a92e779c5653",
+        "kind": "understanding",
+        "knowledgeId": null,
+        "knowledgeTitle": "E4 unknown augmentation",
+        "personalScope": "",
+        "planetId": "f428cb96-cc46-52e0-abee-2b018028e017",
+        "practiceMode": null,
+        "relatedKnowledgeId": null,
+        "relationId": null,
+        "sourceBinding": "001f6c90f75681eff438fdbe0deefb0dd1b619b3a3e3f2e33b8977bc5a5ec8c2",
+        "taskId": "2acc5cea-561d-4d46-9ba0-1d403281b328",
+        "versionId": "8c5b0403-1749-4fb6-abb7-9ac2185b2f64",
+        "versionIds": [
+          "8c5b0403-1749-4fb6-abb7-9ac2185b2f64"
+        ],
+        "verification": {
+          "status": "pending",
+          "historyCount": 0,
+          "receiptId": null,
+          "currentEvidenceRoots": [
+            "80a88ea2c2ca4149909ded118adc44f6"
+          ],
+          "reason": "尚无独立核验回执",
+          "nextAction": "start-assessment",
+          "formalEligible": false,
+          "score": null,
+          "assessmentVersion": null,
+          "criterionIndex": 0,
+          "taskRevision": 0
+        }
+      },
+      {
+        "candidateTitle": null,
+        "canonicalEntity": "d4021c69-163b-45b2-bf65-d61532ce8898",
+        "claimIds": [
+          "9a546e31034744a4bafa62405ce2b794"
+        ],
+        "classification": "new",
+        "conclusionKey": "e4-validation-disjoint",
+        "conditions": "synthetic bounded dataset: distinct indices",
+        "createdAt": "2026-12-26T11:41:22.098974+00:00",
+        "criterion": {
+          "dimension": "理解",
+          "standard": "Explain cross-domain comparison；分别核验关系方向、共同机制、差异和适用边界，不以共同主题或引用代替独立验证。"
+        },
+        "frozenRootRanges": [
+          {
+            "length": 81,
+            "offset": 94,
+            "rootIds": [
+              "9a546e31034744a4bafa62405ce2b794"
+            ]
+          }
+        ],
+        "frozenRoots": [
+          "9a546e31034744a4bafa62405ce2b794"
+        ],
+        "id": "00bc163b-dca5-43bd-9a92-bd9169bdd4b6",
+        "itemId": "00bc163b-dca5-43bd-9a92-bd9169bdd4b6",
+        "itemKey": "7b0c7be7377809416953860efc2889fd162226dcf8f9f12347e0578ebd54da56",
+        "kind": "relation",
+        "knowledgeId": "925fa3fe-bcbe-581c-b02c-1ccec279bab4",
+        "knowledgeTitle": "TensorFlow validation split",
+        "personalScope": "",
+        "planetId": "f428cb96-cc46-52e0-abee-2b018028e017",
+        "practiceMode": null,
+        "relatedKnowledgeId": "988ebe98-65e0-5e74-afcf-12b53afbdeb8",
+        "relationId": null,
+        "sourceBinding": "36509e9ea4f00242d2b45a3eab1320c46c5745e518c68b758f42e11c9ca8ff5e",
+        "taskId": "99ecb8ef-8533-4886-b9fe-9e99d51e0500",
+        "versionId": "8c5b0403-1749-4fb6-abb7-9ac2185b2f64",
+        "versionIds": [
+          "8c5b0403-1749-4fb6-abb7-9ac2185b2f64"
+        ],
+        "verification": {
+          "status": "pending",
+          "historyCount": 0,
+          "receiptId": null,
+          "currentEvidenceRoots": [
+            "9a546e31034744a4bafa62405ce2b794"
+          ],
+          "reason": "尚无独立核验回执",
+          "nextAction": "start-assessment",
+          "formalEligible": false,
+          "score": null,
+          "assessmentVersion": null,
+          "criterionIndex": 0,
+          "taskRevision": 0
+        }
+      },
+      {
+        "candidateTitle": null,
+        "canonicalEntity": "b9b216a6-c010-4b3a-80c6-386c42513dde",
+        "claimIds": [
+          "ef385b47ad99452f83c351a817317f61"
+        ],
+        "classification": "historical",
+        "conclusionKey": "e4-validation-disjoint",
+        "conditions": "synthetic bounded dataset: distinct indices",
+        "createdAt": "2026-12-26T11:41:22.451352+00:00",
+        "criterion": {
+          "dimension": "理解",
+          "standard": "Explain historical implementation scope；须独立解释，不能仅复述资料或团队署名。"
+        },
+        "frozenRootRanges": [
+          {
+            "length": 52,
+            "offset": 94,
+            "rootIds": [
+              "ef385b47ad99452f83c351a817317f61"
+            ]
+          }
+        ],
+        "frozenRoots": [
+          "ef385b47ad99452f83c351a817317f61"
+        ],
+        "id": "190211f0-1ae4-400b-bbee-4686ce06ff0f",
+        "itemId": "190211f0-1ae4-400b-bbee-4686ce06ff0f",
+        "itemKey": "c796da2a033cbc3f9d064feb204c2c12b677795eec6acc2fc447c1b81e5811c0",
+        "kind": "understanding",
+        "knowledgeId": "6682617b-e0e7-5214-aea2-7056a242f897",
+        "knowledgeTitle": "TensorFlow data preprocessing",
+        "personalScope": "",
+        "planetId": "f428cb96-cc46-52e0-abee-2b018028e017",
+        "practiceMode": null,
+        "relatedKnowledgeId": null,
+        "relationId": null,
+        "sourceBinding": "c855dd66b0434fdfdbe21dbc5c915b9c06c9c7b53da1e058d590cc7a1a45475c",
+        "taskId": "7628cbe7-3c8d-4488-b21a-d2798cbef50e",
+        "versionId": "60fd850e-be63-4a39-9b55-a40a8eed2ec6",
+        "versionIds": [
+          "60fd850e-be63-4a39-9b55-a40a8eed2ec6"
+        ],
+        "verification": {
+          "status": "needs-evidence",
+          "historyCount": 1,
+          "receiptId": "b3d91850-f344-4e84-ba5c-44eb162817f1",
+          "currentEvidenceRoots": [],
+          "reason": "来源失效、证据不足或待独立实践",
+          "nextAction": "supplement-evidence",
+          "formalEligible": false,
+          "score": 4,
+          "assessmentVersion": 1,
+          "criterionIndex": 0,
+          "taskRevision": 2
+        }
+      }
+    ],
+    "revision": 27,
+    "title": "E4 actual isolated TensorFlow implementation",
+    "versions": [
+      {
+        "artifactVersionIds": [
+          "f075421f330e4fc08310fcf3d4492740",
+          "7de4dc180f7e49438d5b4ed9ba7c70dc",
+          "97d06c9e673442acbb65be133e30ab7c"
+        ],
+        "classification": "historical",
+        "createdAt": "2026-12-26T11:41:19.786217+00:00",
+        "deltaDescription": "Historical baseline only.",
+        "digest": "39fbc302b7d60987a1f3f397450a153759da2f2a917abd378ea30865ac739f8b",
+        "id": "60fd850e-be63-4a39-9b55-a40a8eed2ec6",
+        "label": "historical-v1",
+        "personalContribution": "Synthetic personal code for split; independently demonstrate it.",
+        "previousVersionId": null,
+        "purpose": "outcome",
+        "sourceDigest": "f4ca0f0138fbf1fca6f43cd9ecf6ed1f4b9fe57ab779ff1dbf1c236beb9c4307",
+        "team": true,
+        "versionId": "60fd850e-be63-4a39-9b55-a40a8eed2ec6"
+      },
+      {
+        "artifactVersionIds": [
+          "f075421f330e4fc08310fcf3d4492740",
+          "eb75f7c47d2d4ae682c4ba4b0b2909e9",
+          "7165b895b5254c5aaced364ba51223ba",
+          "f56e3db95e2f4548a628500fc09e8401",
+          "08e47bbbd46b40a8971d451bab268fe2",
+          "dcd4d9a7c57d4680a71ecbbd70f1d796",
+          "1db9bcfb54ab4cdeba2ab3045ff12eb2",
+          "7de4dc180f7e49438d5b4ed9ba7c70dc",
+          "1abdce5e9d324bd2ad5d73993ec6437e",
+          "38efad6631884fa3a9a3ca30d91b4241"
+        ],
+        "classification": "new",
+        "createdAt": "2026-12-26T11:41:20.875986+00:00",
+        "deltaDescription": "Retained code; separately new disjoint validation experiment.",
+        "digest": "352397039a81cab433acb04db576906d871608c9e004e37a28dd524e3bb962c5",
+        "id": "8c5b0403-1749-4fb6-abb7-9ac2185b2f64",
+        "label": "new-v2",
+        "personalContribution": "I personally added the validation split; team report is background only.",
+        "previousVersionId": "60fd850e-be63-4a39-9b55-a40a8eed2ec6",
+        "purpose": "outcome",
+        "sourceDigest": "feee46c28e941e3efe2b40487f0dff2bb0f31ad8a23699fdc3baf47129fe66e8",
+        "team": true,
+        "versionId": "8c5b0403-1749-4fb6-abb7-9ac2185b2f64"
+      }
+    ],
+    "artifacts": [
+      {
+        "artifactId": "12c878f4adf841a6be7efb99979ee50a",
+        "createdAt": 1798285279.5272694,
+        "digest": "f03a23dac1daf22c25c3ffa5d0840d208c5cd63e0fc6b58df83e4ed48e7d56cb",
+        "examId": null,
+        "filename": "own.py",
+        "kind": "code",
+        "mediaType": null,
+        "previousVersionId": null,
+        "readRanges": [
+          {
+            "characters": 89,
+            "digest": "f03a23dac1daf22c25c3ffa5d0840d208c5cd63e0fc6b58df83e4ed48e7d56cb",
+            "kind": "code-span",
+            "label": "own.py",
+            "part": "text"
+          }
+        ],
+        "readStatus": "readable",
+        "reason": "",
+        "repositoryPath": null,
+        "repositoryRevision": null,
+        "revision": 1,
+        "role": "evidence",
+        "sourceExamRevision": null,
+        "sourceKey": null,
+        "title": "Historical implementation source",
+        "url": null,
+        "versionId": "f075421f330e4fc08310fcf3d4492740",
+        "withdrawn": true,
+        "sourceCurrent": false,
+        "sourceState": "withdrawn"
+      },
+      {
+        "artifactId": "e9d8890f1aa8481a8f504776055f6580",
+        "createdAt": 1798285279.5938237,
+        "digest": "33a039da85014692c243a2a1661fba28daddc8a7e10f6dcd9bebb540cadb93fb",
+        "examId": null,
+        "filename": null,
+        "kind": "text",
+        "mediaType": null,
+        "previousVersionId": null,
+        "readRanges": [
+          {
+            "characters": 47,
+            "digest": "33a039da85014692c243a2a1661fba28daddc8a7e10f6dcd9bebb540cadb93fb",
+            "kind": "text-span",
+            "label": "Text",
+            "part": "text"
+          }
+        ],
+        "readStatus": "readable",
+        "reason": "",
+        "repositoryPath": null,
+        "repositoryRevision": null,
+        "revision": 1,
+        "role": "background",
+        "sourceExamRevision": null,
+        "sourceKey": null,
+        "title": "Team background",
+        "url": null,
+        "versionId": "7de4dc180f7e49438d5b4ed9ba7c70dc",
+        "withdrawn": false,
+        "sourceCurrent": true,
+        "sourceState": "current"
+      },
+      {
+        "artifactId": "fd1c2a5ad59542868e6e110a8fde5efa",
+        "createdAt": 1798285279.700838,
+        "digest": "d5ec49ed8755348d56e1a34408d5ed93bed8029ede7ab0f638b9392f5df759d2",
+        "examId": null,
+        "filename": null,
+        "kind": "text",
+        "mediaType": null,
+        "previousVersionId": null,
+        "readRanges": [
+          {
+            "characters": 63,
+            "digest": "d5ec49ed8755348d56e1a34408d5ed93bed8029ede7ab0f638b9392f5df759d2",
+            "kind": "text-span",
+            "label": "Text",
+            "part": "text"
+          }
+        ],
+        "readStatus": "readable",
+        "reason": "",
+        "repositoryPath": null,
+        "repositoryRevision": null,
+        "revision": 1,
+        "role": "certificate",
+        "sourceExamRevision": null,
+        "sourceKey": null,
+        "title": "Auxiliary certificate",
+        "url": null,
+        "versionId": "97d06c9e673442acbb65be133e30ab7c",
+        "withdrawn": false,
+        "sourceCurrent": true,
+        "sourceState": "current"
+      },
+      {
+        "artifactId": "997ff606011a46729c81d407909f3eb3",
+        "createdAt": 1798285279.955058,
+        "digest": "f03a23dac1daf22c25c3ffa5d0840d208c5cd63e0fc6b58df83e4ed48e7d56cb",
+        "examId": null,
+        "filename": "copy.py",
+        "kind": "code",
+        "mediaType": null,
+        "previousVersionId": null,
+        "readRanges": [
+          {
+            "characters": 89,
+            "digest": "f03a23dac1daf22c25c3ffa5d0840d208c5cd63e0fc6b58df83e4ed48e7d56cb",
+            "kind": "code-span",
+            "label": "copy.py",
+            "part": "text"
+          }
+        ],
+        "readStatus": "readable",
+        "reason": "",
+        "repositoryPath": null,
+        "repositoryRevision": null,
+        "revision": 1,
+        "role": "evidence",
+        "sourceExamRevision": null,
+        "sourceKey": null,
+        "title": "Repeated source bytes",
+        "url": null,
+        "versionId": "eb75f7c47d2d4ae682c4ba4b0b2909e9",
+        "withdrawn": true,
+        "sourceCurrent": false,
+        "sourceState": "withdrawn"
+      },
+      {
+        "artifactId": "8d730b81dafa436590eab28450d64bc5",
+        "createdAt": 1798285280.0311613,
+        "digest": "19ac48108cc25b091d070bf3958a9f565745981bae11f8ec60b841934651d163",
+        "examId": null,
+        "filename": null,
+        "kind": "text",
+        "mediaType": null,
+        "previousVersionId": null,
+        "readRanges": [
+          {
+            "characters": 79,
+            "digest": "19ac48108cc25b091d070bf3958a9f565745981bae11f8ec60b841934651d163",
+            "kind": "text-span",
+            "label": "Text",
+            "part": "text"
+          }
+        ],
+        "readStatus": "readable",
+        "reason": "",
+        "repositoryPath": null,
+        "repositoryRevision": null,
+        "revision": 1,
+        "role": "evidence",
+        "sourceExamRevision": null,
+        "sourceKey": null,
+        "title": "New independent experiment",
+        "url": null,
+        "versionId": "7165b895b5254c5aaced364ba51223ba",
+        "withdrawn": false,
+        "sourceCurrent": true,
+        "sourceState": "current"
+      },
+      {
+        "artifactId": "020801f45b604280967d22f9a4ec0569",
+        "createdAt": 1798285280.097157,
+        "digest": "073b6995fcae7fd523a201cb6eb407a878a7c904b0ef3fdb6c8d03b10812dde5",
+        "examId": null,
+        "filename": null,
+        "kind": "text",
+        "mediaType": null,
+        "previousVersionId": null,
+        "readRanges": [
+          {
+            "characters": 70,
+            "digest": "073b6995fcae7fd523a201cb6eb407a878a7c904b0ef3fdb6c8d03b10812dde5",
+            "kind": "text-span",
+            "label": "Text",
+            "part": "text"
+          }
+        ],
+        "readStatus": "readable",
+        "reason": "",
+        "repositoryPath": null,
+        "repositoryRevision": null,
+        "revision": 1,
+        "role": "evidence",
+        "sourceExamRevision": null,
+        "sourceKey": null,
+        "title": "Derivative report",
+        "url": null,
+        "versionId": "f56e3db95e2f4548a628500fc09e8401",
+        "withdrawn": false,
+        "sourceCurrent": true,
+        "sourceState": "current"
+      },
+      {
+        "artifactId": "57e89f732e41435cb46aca3e4fc2f6f6",
+        "createdAt": 1798285280.399913,
+        "digest": "86cf60407e870533dfee6c71a01cfdaf15f8af13a0ff541b1679addc7769f757",
+        "examId": null,
+        "filename": "owned.pdf",
+        "kind": "document",
+        "mediaType": "application/pdf",
+        "previousVersionId": null,
+        "readRanges": [
+          {
+            "characters": 42,
+            "digest": "406f53b8aff16ca5e0fc396f2e582c4ed85e49836d258a3d5de10e7c2f8a72bc",
+            "kind": "pdf-page-span",
+            "label": "Page 1",
+            "part": "page:1"
+          }
+        ],
+        "readStatus": "readable",
+        "reason": "",
+        "repositoryPath": null,
+        "repositoryRevision": null,
+        "revision": 1,
+        "role": "evidence",
+        "sourceExamRevision": null,
+        "sourceKey": null,
+        "title": "Local PDF report",
+        "url": null,
+        "versionId": "08e47bbbd46b40a8971d451bab268fe2",
+        "withdrawn": false,
+        "sourceCurrent": true,
+        "sourceState": "current"
+      },
+      {
+        "artifactId": "446140e615b34a18b33be64a64faa9ac",
+        "createdAt": 1798285280.4692118,
+        "digest": "4ff6ab670a58c14270e034e2090d9a432caa263a14e0a25785386b0c12f880b5",
+        "examId": null,
+        "filename": "pixel.png",
+        "kind": "image",
+        "mediaType": "image/png",
+        "previousVersionId": null,
+        "readRanges": [],
+        "readStatus": "needs-vision",
+        "reason": "Image bytes retained; no approved pixel-reading assessment capability",
+        "repositoryPath": null,
+        "repositoryRevision": null,
+        "revision": 1,
+        "role": "evidence",
+        "sourceExamRevision": null,
+        "sourceKey": null,
+        "title": "Image without readable proof",
+        "url": null,
+        "versionId": "dcd4d9a7c57d4680a71ecbbd70f1d796",
+        "withdrawn": false,
+        "sourceCurrent": true,
+        "sourceState": "current"
+      },
+      {
+        "artifactId": "2ac8423f4b95402e9cd4cd63c4830da2",
+        "createdAt": 1798285280.57725,
+        "digest": "4d05212ab5f2621501700fb6f19d12f6db670f4e4336e11a4321a1c32fa5222a",
+        "examId": null,
+        "filename": null,
+        "kind": "link",
+        "mediaType": null,
+        "previousVersionId": null,
+        "readRanges": [],
+        "readStatus": "reference-only",
+        "reason": "External source retained as a reference; no network read or remote revision verification",
+        "repositoryPath": null,
+        "repositoryRevision": null,
+        "revision": 1,
+        "role": "material",
+        "sourceExamRevision": null,
+        "sourceKey": "c9be5e4b2cbc1707f6da3600988b0737481a7afac1619956a3983eff11492d90",
+        "title": "Private resource pointer",
+        "url": "https://example.invalid/private",
+        "versionId": "1db9bcfb54ab4cdeba2ab3045ff12eb2",
+        "withdrawn": false,
+        "sourceCurrent": true,
+        "sourceState": "current"
+      },
+      {
+        "artifactId": "5552348ed5a04a5a8c4a5fe827507297",
+        "createdAt": 1798285280.7236311,
+        "digest": "af04e58112c63cd858b6005c223df96625fa4a090422fd089fc539d34fb42b30",
+        "examId": null,
+        "filename": null,
+        "kind": "repository",
+        "mediaType": null,
+        "previousVersionId": null,
+        "readRanges": [],
+        "readStatus": "reference-only",
+        "reason": "External source retained as a reference; no network read or remote revision verification",
+        "repositoryPath": "src/train.py",
+        "repositoryRevision": "synthetic-v1",
+        "revision": 1,
+        "role": "background",
+        "sourceExamRevision": null,
+        "sourceKey": "2f5c9197d9c45dab2fe6a6edca1276a63e153552f23a85227cf87881c43bf806",
+        "title": "Unreachable remote repository",
+        "url": "https://example.invalid/repo",
+        "versionId": "1abdce5e9d324bd2ad5d73993ec6437e",
+        "withdrawn": false,
+        "sourceCurrent": true,
+        "sourceState": "current"
+      },
+      {
+        "artifactId": "65ef9e47dd2746068b87e67235a0dff1",
+        "createdAt": 1798285280.8017204,
+        "digest": "cd9902f2b3de57a755b7090fb75fc85e9fff3c43c34b8f3e670e3784fb2cad33",
+        "examId": "c71d170e056945f4aeb5cb29091fa2df",
+        "filename": null,
+        "kind": "exam",
+        "mediaType": "application/json",
+        "previousVersionId": null,
+        "readRanges": [
+          {
+            "characters": 175,
+            "digest": "5149e35e88e1e22f3b283334d138751ec4cef1debf493f4a94f7fbd1423cd183",
+            "kind": "exam-item",
+            "label": "Exam item 1",
+            "part": "item:1"
+          },
+          {
+            "characters": 184,
+            "digest": "5f27b0c92ff0a3a4331292eaeab25ef17b361132757d550e544f240ca481d00e",
+            "kind": "exam-item",
+            "label": "Exam item 2",
+            "part": "item:2"
+          }
+        ],
+        "readStatus": "readable",
+        "reason": "Actual submitted exam context; not a second score",
+        "repositoryPath": null,
+        "repositoryRevision": null,
+        "revision": 1,
+        "role": "background",
+        "sourceExamRevision": 1,
+        "sourceKey": null,
+        "title": "Actual synthetic exam reference",
+        "url": null,
+        "versionId": "38efad6631884fa3a9a3ca30d91b4241",
+        "withdrawn": false,
+        "sourceCurrent": true,
+        "sourceState": "current"
+      }
+    ],
+    "claims": [
+      {
+        "anchorDigest": "86a0d48a13456730895f4344d916660a0afc91c92b2150e66d00acd68aea6677",
+        "artifactDigest": "f03a23dac1daf22c25c3ffa5d0840d208c5cd63e0fc6b58df83e4ed48e7d56cb",
+        "artifactId": "12c878f4adf841a6be7efb99979ee50a",
+        "artifactVersionId": "f075421f330e4fc08310fcf3d4492740",
+        "claimId": "ef385b47ad99452f83c351a817317f61",
+        "conclusionKey": "e4-validation-disjoint",
+        "conditions": "synthetic bounded dataset: distinct indices",
+        "createdAt": 1798285281.05895,
+        "locator": {
+          "length": 50,
+          "offset": 0,
+          "part": "text"
+        },
+        "method": "original",
+        "normalizedAnchorDigest": "86a0d48a13456730895f4344d916660a0afc91c92b2150e66d00acd68aea6677",
+        "originClaimIds": [],
+        "projectId": "8504d94b-c19e-5eba-830b-ae3d7541cbf0",
+        "sourceKey": null,
+        "stance": "support",
+        "statement": "Independent synthetic validation: disjoint train and validation sets.",
+        "rootIds": [
+          "ef385b47ad99452f83c351a817317f61"
+        ],
+        "valid": false,
+        "independent": false,
+        "state": "origin-withdrawn-or-stale",
+        "currentState": "origin-withdrawn-or-stale"
+      },
+      {
+        "anchorDigest": "86a0d48a13456730895f4344d916660a0afc91c92b2150e66d00acd68aea6677",
+        "artifactDigest": "f03a23dac1daf22c25c3ffa5d0840d208c5cd63e0fc6b58df83e4ed48e7d56cb",
+        "artifactId": "997ff606011a46729c81d407909f3eb3",
+        "artifactVersionId": "eb75f7c47d2d4ae682c4ba4b0b2909e9",
+        "claimId": "35593783125d42a193d15d5ff3955fd4",
+        "conclusionKey": "e4-validation-disjoint",
+        "conditions": "synthetic bounded dataset: distinct indices",
+        "createdAt": 1798285281.1413898,
+        "locator": {
+          "length": 50,
+          "offset": 0,
+          "part": "text"
+        },
+        "method": "original",
+        "normalizedAnchorDigest": "86a0d48a13456730895f4344d916660a0afc91c92b2150e66d00acd68aea6677",
+        "originClaimIds": [],
+        "projectId": "8504d94b-c19e-5eba-830b-ae3d7541cbf0",
+        "sourceKey": null,
+        "stance": "support",
+        "statement": "Independent synthetic validation: disjoint train and validation sets.",
+        "rootIds": [
+          "ef385b47ad99452f83c351a817317f61"
+        ],
+        "valid": false,
+        "independent": false,
+        "state": "origin-withdrawn-or-stale",
+        "currentState": "origin-withdrawn-or-stale"
+      },
+      {
+        "anchorDigest": "073b6995fcae7fd523a201cb6eb407a878a7c904b0ef3fdb6c8d03b10812dde5",
+        "artifactDigest": "073b6995fcae7fd523a201cb6eb407a878a7c904b0ef3fdb6c8d03b10812dde5",
+        "artifactId": "020801f45b604280967d22f9a4ec0569",
+        "artifactVersionId": "f56e3db95e2f4548a628500fc09e8401",
+        "claimId": "c978c0c3ea4546188d3bd369a867e7e1",
+        "conclusionKey": "e4-validation-disjoint",
+        "conditions": "synthetic bounded dataset: distinct indices",
+        "createdAt": 1798285281.223851,
+        "locator": {
+          "length": 70,
+          "offset": 0,
+          "part": "text"
+        },
+        "method": "derivative",
+        "normalizedAnchorDigest": "fb5003402833f272431dbb71304723493c78673d575167665fe7f60a03fa8a97",
+        "originClaimIds": [
+          "ef385b47ad99452f83c351a817317f61"
+        ],
+        "projectId": "8504d94b-c19e-5eba-830b-ae3d7541cbf0",
+        "sourceKey": null,
+        "stance": "support",
+        "statement": "Independent synthetic validation: disjoint train and validation sets.",
+        "rootIds": [
+          "ef385b47ad99452f83c351a817317f61"
+        ],
+        "valid": false,
+        "independent": false,
+        "state": "origin-withdrawn-or-stale",
+        "currentState": "origin-withdrawn-or-stale"
+      },
+      {
+        "anchorDigest": "19ac48108cc25b091d070bf3958a9f565745981bae11f8ec60b841934651d163",
+        "artifactDigest": "19ac48108cc25b091d070bf3958a9f565745981bae11f8ec60b841934651d163",
+        "artifactId": "8d730b81dafa436590eab28450d64bc5",
+        "artifactVersionId": "7165b895b5254c5aaced364ba51223ba",
+        "claimId": "9a546e31034744a4bafa62405ce2b794",
+        "conclusionKey": "e4-validation-disjoint",
+        "conditions": "synthetic bounded dataset: distinct indices",
+        "createdAt": 1798285281.422873,
+        "locator": {
+          "length": 79,
+          "offset": 0,
+          "part": "text"
+        },
+        "method": "original",
+        "normalizedAnchorDigest": "722302e272db540d8a280a6e991932cb350aa3c87eb2b875453c197e2f4e4032",
+        "originClaimIds": [],
+        "projectId": "8504d94b-c19e-5eba-830b-ae3d7541cbf0",
+        "sourceKey": null,
+        "stance": "support",
+        "statement": "Independent synthetic validation: disjoint train and validation sets.",
+        "rootIds": [
+          "9a546e31034744a4bafa62405ce2b794"
+        ],
+        "valid": true,
+        "independent": true,
+        "state": "valid-original",
+        "currentState": "valid-original"
+      },
+      {
+        "anchorDigest": "406f53b8aff16ca5e0fc396f2e582c4ed85e49836d258a3d5de10e7c2f8a72bc",
+        "artifactDigest": "86cf60407e870533dfee6c71a01cfdaf15f8af13a0ff541b1679addc7769f757",
+        "artifactId": "57e89f732e41435cb46aca3e4fc2f6f6",
+        "artifactVersionId": "08e47bbbd46b40a8971d451bab268fe2",
+        "claimId": "80a88ea2c2ca4149909ded118adc44f6",
+        "conclusionKey": "e4-other-conclusion",
+        "conditions": "synthetic bounded dataset: distinct indices",
+        "createdAt": 1798285281.5067937,
+        "locator": {
+          "length": 42,
+          "offset": 0,
+          "part": "page:1"
+        },
+        "method": "original",
+        "normalizedAnchorDigest": "4cb33b7040f4af432dcff491c26e705a1700d1856ecfa70019cfa8d6e5a900f1",
+        "originClaimIds": [],
+        "projectId": "8504d94b-c19e-5eba-830b-ae3d7541cbf0",
+        "sourceKey": null,
+        "stance": "support",
+        "statement": "A PDF assertion with different conclusion",
+        "rootIds": [
+          "80a88ea2c2ca4149909ded118adc44f6"
+        ],
+        "valid": true,
+        "independent": true,
+        "state": "valid-original",
+        "currentState": "valid-original"
+      },
+      {
+        "anchorDigest": "33a039da85014692c243a2a1661fba28daddc8a7e10f6dcd9bebb540cadb93fb",
+        "artifactDigest": "33a039da85014692c243a2a1661fba28daddc8a7e10f6dcd9bebb540cadb93fb",
+        "artifactId": "e9d8890f1aa8481a8f504776055f6580",
+        "artifactVersionId": "7de4dc180f7e49438d5b4ed9ba7c70dc",
+        "claimId": "4ed2fc5205c04c979cc64b25d248cedc",
+        "conclusionKey": "e4-team-only",
+        "conditions": "synthetic bounded dataset: distinct indices",
+        "createdAt": 1798285281.681348,
+        "locator": {
+          "length": 47,
+          "offset": 0,
+          "part": "text"
+        },
+        "method": "context",
+        "normalizedAnchorDigest": "35fd1ac19736df7bb62ae16fdc362a55c4175f68641b65eb93d1213ce699a1f2",
+        "originClaimIds": [],
+        "projectId": "8504d94b-c19e-5eba-830b-ae3d7541cbf0",
+        "sourceKey": null,
+        "stance": "support",
+        "statement": "Background does not prove individual",
+        "rootIds": [],
+        "valid": false,
+        "independent": false,
+        "state": "context-only",
+        "currentState": "context-only"
+      }
+    ]
+  },
+  "coldRestart": true,
+  "sameProductionHashes": true
+}

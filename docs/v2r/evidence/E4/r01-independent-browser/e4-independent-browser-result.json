@@ -1,0 +1,62 @@
+{
+  "status": "passed",
+  "indexSHA256": "ed7f7c26ddbf36ba530894d254e301f6e9897d01bb6c44ebb4b9fd4322a5aa91",
+  "manifestSHA256": "cdb60b34bd89222722fbfa6ae9779954cf2dcf2d1ac808654c53062a759e2654",
+  "1366": {
+    "projectId": "8504d94b-c19e-5eba-830b-ae3d7541cbf0",
+    "actualItemId": "e403987f-bd6b-4011-a0db-1c99a2174236",
+    "width": 1366,
+    "claimSourcePreviewNoWrite": true,
+    "zeroWebGLDraws": true
+  },
+  "390": {
+    "projectId": "8504d94b-c19e-5eba-830b-ae3d7541cbf0",
+    "actualItemId": "e403987f-bd6b-4011-a0db-1c99a2174236",
+    "width": 390,
+    "claimSourcePreviewNoWrite": true,
+    "zeroWebGLDraws": true
+  },
+  "timeline": [
+    {
+      "step": "G2_begin_actual_E4-1366",
+      "elapsed_ms": 78035.52,
+      "segment": "E4-1366"
+    },
+    {
+      "step": "G2_begin_actual_E4-390",
+      "elapsed_ms": 81753.14,
+      "segment": "E4-390"
+    }
+  ],
+  "external_attempts": [],
+  "page_errors": [],
+  "loopback_responses": 66,
+  "recordings": [
+    {
+      "name": "E4-1366-01",
+      "frameCount": 9,
+      "durationMs": 3532.205,
+      "archive": "E4-1366-01-raw-screencast.zip",
+      "errors": []
+    },
+    {
+      "name": "E4-390-02",
+      "frameCount": 6,
+      "durationMs": 2035.716,
+      "archive": "E4-390-02-raw-screencast.zip",
+      "errors": []
+    }
+  ],
+  "segments": [
+    {
+      "name": "E4-1366",
+      "startMs": 78035.502
+    },
+    {
+      "name": "E4-390",
+      "startMs": 81753.125
+    }
+  ],
+  "trustedUIEventCount": 17,
+  "allUIEventCount": 17
+}

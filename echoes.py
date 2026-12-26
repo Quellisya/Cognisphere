@@ -29,10 +29,14 @@ def units(db, *, readonly=False):
     if not readonly:
         verification.load(db, "")
     result = {}
-    for snapshot, state in db.execute(text("""SELECT snapshot, state FROM cognitive_tasks
+    for task_id,snapshot,state in db.execute(text("""SELECT id,snapshot,state FROM cognitive_tasks
             JOIN verification ON id = task ORDER BY id""")):
-        task = json.loads(snapshot)
-        for item in json.loads(state)["history"]:
+        task=json.loads(snapshot);actual=json.loads(state)
+        if task.get("e4Project"):
+            import e4_projects
+            actual=e4_projects.eligible_history(db,task_id,task,actual)
+            if actual is None:continue
+        for item in actual["history"]:
             if not item["passed"]:
                 continue
             criterion = task["criteria"][item["index"]]

@@ -71,6 +71,10 @@ def _task_records(db, context, active_ids, archived_ids, start, end):
     for task_id, raw, value in _load_rows(db, "cognitive_tasks", query):
         task = json.loads(raw)
         state = json.loads(value) if value else {"history": [], "current": None}
+        if task.get("e4Project"):
+            import e4_projects
+            state=e4_projects.eligible_history(db,task_id,task,state)
+            if state is None:continue
         body_id = surface.resolve(task.get("body_id") or "", context["aliases"])
         criteria = task.get("criteria", [])
         qualified = set()

@@ -305,6 +305,10 @@ def independent_tasks(db, context):
     for uid, snapshot, verification in db.execute(text("""SELECT t.id,t.snapshot,v.state
         FROM cognitive_tasks t JOIN verification v ON t.id=v.task ORDER BY t.id""")):
         task=json.loads(snapshot); state=json.loads(verification)
+        if task.get("e4Project"):
+            import e4_projects
+            state=e4_projects.eligible_history(db,uid,task,state)
+            if state is None:continue
         body_id=task.get("body_id")
         if not body_id:
             continue

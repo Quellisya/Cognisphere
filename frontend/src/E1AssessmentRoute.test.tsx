@@ -6,10 +6,10 @@ const task={id:'task-real',body_id:'knowledge-current',scope:'真实任务',sour
 const due={id:'due-target',scope:'目标复习',dimension:'理解',standard:'实际应复习标准',question:'实际复习问题',minutes:2,cycle:'actual-cycle',dates:['2026-12-21'],prediction:null}
 const other={...due,id:'due-other',scope:'无关复习'}
 afterEach(()=>{cleanup();vi.unstubAllGlobals();localStorage.clear()})
-function fixture(navPlot=plot){const writes:string[]=[],gets:string[]=[]
+function fixture(navPlot=plot,nextAction='open-verification'){const writes:string[]=[],gets:string[]=[]
  vi.stubGlobal('fetch',async(input:RequestInfo|URL,init?:RequestInit)=>{const url=new URL(String(input),'http://localhost');if(init?.method==='POST'){writes.push(url.pathname);return Response.json({})}gets.push(url.pathname)
   if(url.pathname==='/api/v2/surface/navigation')return Response.json({workspaceId:'w',revision:1,planets:[],plots:[navPlot],links:[],references:[],routes:[]})
-  if(url.pathname==='/api/v2/learning-overview')return Response.json({workspaceId:'w',target:{plotId:plot.id,noteId:plot.noteId,knowledgeId:plot.knowledgeId,state:'pending',qualifiedTaskCount:0,remainingIndependentTasks:1,nextAction:'open-verification',verificationTasks:[{id:task.id,scope:task.scope,criterionCount:1,qualifiedCriteria:0,remainingCriteria:1}]}})
+  if(url.pathname==='/api/v2/learning-overview')return Response.json({workspaceId:'w',target:{plotId:plot.id,noteId:plot.noteId,knowledgeId:plot.knowledgeId,name:plot.name,state:'pending',qualifiedTaskCount:0,remainingIndependentTasks:1,nextAction,verificationTasks:nextAction==='create-verification'?[]:[{id:task.id,scope:task.scope,criterionCount:1,qualifiedCriteria:0,remainingCriteria:1}]}})
   if(url.pathname==='/api/v1/tasks')return Response.json([task])
   if(url.pathname==='/api/v2/learning/evaluation/tasks/task-real')return Response.json({workspaceId:'w',profileInstanceId:'p',taskId:task.id,criteria:task.criteria,state:{credited:0,count:0,limit:3,revision:0,current:null,history:[]},provider:{mode:'local',model:'isolated',nativeTools:'supported'},scopeTarget:{galaxyIds:['g1'],noteIds:[],eligible:true,reason:null},managed:false,cliProviders:[]})
   if(url.pathname==='/api/v2/guide/settings')return Response.json({mode:'local',configured:true,endpoint:'http://127.0.0.1:9999/v1',model:'isolated'})
@@ -38,4 +38,11 @@ test('exam diagnosis lists only currently real links and routes the chosen stabl
  fireEvent.click(knowledge);expect(open).toHaveBeenCalledWith({knowledgeId:plot.knowledgeId,plotId:plot.id})
  fireEvent.click(screen.getByRole('button',{name:/目标复习/}));expect(open).toHaveBeenLastCalledWith({reviewUnitId:due.id})
  expect(writes).toEqual([])
+})
+test('new actual assessment offers one direct E4 submission after the stable plot checks, without redundant old submit or writes',async()=>{
+ const {writes,gets}=fixture(plot,'create-verification')
+ render(<E1AssessmentRoute path="fixture" token="t" workspaceId="w" bodies={[]} target={{knowledgeId:plot.knowledgeId,plotId:plot.id}} onDismiss={()=>{}}/>)
+ expect(await screen.findByRole('button',{name:'提交成果'})).toBeTruthy()
+ expect(screen.queryByRole('button',{name:'提交证明并开始实际核验'})).toBeNull()
+ expect(gets).not.toContain('/api/v2/learning/projects');expect(writes).toEqual([])
 })

@@ -1,0 +1,70 @@
+{
+  "status": "passed",
+  "scope": "JR98 real synthetic equivalent-task narrow follow-up; not another real account",
+  "item": {
+    "candidateTitle": null,
+    "canonicalEntity": "d4021c69-163b-45b2-bf65-d61532ce8898",
+    "claimIds": [],
+    "classification": "new",
+    "conclusionKey": "e4-validation-disjoint",
+    "conditions": "synthetic bounded dataset: distinct indices",
+    "createdAt": "2026-12-26T11:43:46.015402+00:00",
+    "criterion": {
+      "dimension": "应用",
+      "standard": "Complete a separate equivalent independent disjoint-index implementation；要求独立完成等价实际操作、实现或测试；仅解释概念不得判实践通过。"
+    },
+    "frozenRootRanges": [],
+    "frozenRoots": [],
+    "id": "8aff95c6-5370-44f4-9feb-2577b3ad7c36",
+    "itemId": "8aff95c6-5370-44f4-9feb-2577b3ad7c36",
+    "itemKey": "dd6bfb95faa4fdbdf47e2828121b510d16fc79bc73f66c6ae187a7fc19781d82",
+    "kind": "practice",
+    "knowledgeId": "925fa3fe-bcbe-581c-b02c-1ccec279bab4",
+    "knowledgeTitle": "TensorFlow validation split",
+    "personalScope": "I personally added the validation split; team report is background only.",
+    "planetId": "f428cb96-cc46-52e0-abee-2b018028e017",
+    "practiceMode": "equivalent-task",
+    "relatedKnowledgeId": null,
+    "relationId": null,
+    "sourceBinding": "c5dd43a1954d272728d3af13b9832b55286fb349405dd29781c4728c5574baad",
+    "taskId": "0f7b8bd2-0388-489e-bbd3-5cec44c8f30f",
+    "versionId": "8c5b0403-1749-4fb6-abb7-9ac2185b2f64",
+    "versionIds": [
+      "8c5b0403-1749-4fb6-abb7-9ac2185b2f64"
+    ],
+    "verification": {
+      "status": "verified",
+      "historyCount": 1,
+      "receiptId": "eb093644-7bff-462b-a243-c724457b1113",
+      "currentEvidenceRoots": [],
+      "reason": "独立核验通过",
+      "nextAction": "none",
+      "formalEligible": true,
+      "score": 3,
+      "assessmentVersion": 1,
+      "criterionIndex": 0,
+      "taskRevision": 2
+    }
+  },
+  "originalPracticeProofUnchanged": true,
+  "projectVersionDeclarationUnchanged": true,
+  "noDuplicateContribution": true,
+  "actualReceipt": "eb093644-7bff-462b-a243-c724457b1113",
+  "usage": {
+    "provider": {
+      "mode": "cli",
+      "runnerId": "codex-cli-evaluation-v1",
+      "model": "fixture-model"
+    },
+    "attemptId": "f0d7f596-9845-4f1a-b035-710a5e5f2b19",
+    "requestBinding": "d53a4741eec9e30316bf771a4c3af24ba0f4e3896bdcbc2b992db518f2c9febb",
+    "calls": 1,
+    "inputChars": 1915,
+    "outputTokens": 17,
+    "outputEstimated": false,
+    "elapsedMs": 313,
+    "billing": "unknown",
+    "feeCents": null,
+    "receiptId": "eb093644-7bff-462b-a243-c724457b1113"
+  }
+}

@@ -478,3 +478,55 @@ test_cli_evaluation.py text eol=crlf
 verification.py text eol=lf
 qa/e3_independent_cli_child.py -text -whitespace
 qa/e3_independent_forgetting.py -text -whitespace
+docs/v2r/evidence/E4/INDEPENDENT-QA-CONTRACT.md -text -whitespace
+docs/v2r/evidence/E4/PROVENANCE-COMPONENT-EVIDENCE.md text eol=lf
+docs/v2r/evidence/E4/actual-e4-project-1366.png -text
+docs/v2r/evidence/E4/actual-e4-project-390.png -text
+docs/v2r/evidence/E4/integration-backend-r01.log -text -whitespace
+docs/v2r/evidence/E4/integration-build-r01.log -text -whitespace
+docs/v2r/evidence/E4/integration-frontend-r01.log -text -whitespace
+docs/v2r/evidence/E4/integration-typecheck-r01.log -text -whitespace
+docs/v2r/evidence/E4/r01-candidate.json text eol=lf
+docs/v2r/evidence/E4/r01-final-candidate.json text eol=lf
+docs/v2r/evidence/E4/r01-independent-api/e4-independent-api-result.json text eol=crlf
+docs/v2r/evidence/E4/r01-independent-api/fixture-identities.json text eol=crlf
+docs/v2r/evidence/E4/r01-independent-api/thermal.jsonl -text -whitespace
+docs/v2r/evidence/E4/r01-independent-browser/E4-1366/E4-actual-existing-evaluation.png -text
+docs/v2r/evidence/E4/r01-independent-browser/E4-1366/E4-actual-project-1366.png -text
+docs/v2r/evidence/E4/r01-independent-browser/E4-390/E4-actual-project-390.png -text
+docs/v2r/evidence/E4/r01-independent-browser/SHA256SUMS.txt -text -whitespace
+docs/v2r/evidence/E4/r01-independent-browser/backend-logs/server-1.log -text -whitespace
+docs/v2r/evidence/E4/r01-independent-browser/backend-logs/server-2.log -text -whitespace
+docs/v2r/evidence/E4/r01-independent-browser/backend-logs/server-3.log -text -whitespace
+docs/v2r/evidence/E4/r01-independent-browser/browser.log -text -whitespace
+docs/v2r/evidence/E4/r01-independent-browser/e4-independent-browser-result.json text eol=crlf
+docs/v2r/evidence/E4/r01-independent-browser/thermal.jsonl -text -whitespace
+docs/v2r/evidence/E4/r01-independent-browser/trusted-browser-events.jsonl -text -whitespace
+docs/v2r/evidence/E4/r01-independent-browser/videos/E4-1366-01-raw-screencast.zip -text
+docs/v2r/evidence/E4/r01-independent-browser/videos/E4-390-02-raw-screencast.zip -text
+docs/v2r/evidence/E4/r01-independent-equivalent/e4-jr98-equivalent-practice.json text eol=crlf
+docs/v2r/evidence/E4/r01-independent-equivalent/thermal.jsonl -text -whitespace
+docs/v2r/evidence/E4/report.md text eol=lf
+docs/v2r/evidence/E4/review.md text eol=lf
+docs/v2r/evidence/E4/shared-route-unit.log -text -whitespace
+e4_projects.py text eol=crlf
+e4_provenance.py text eol=lf
+echoes.py text eol=crlf
+frontend/src/E4ArtifactSection.tsx text eol=lf
+frontend/src/E4ClaimSection.tsx text eol=lf
+frontend/src/E4ItemSection.tsx text eol=lf
+frontend/src/E4Project.test.tsx -text -whitespace
+frontend/src/E4ProjectClient.ts text eol=lf
+frontend/src/E4ProjectPanel.tsx text eol=lf
+frontend/src/E4ProjectPresentation.ts text eol=lf
+frontend/src/e4-project.css text eol=lf
+qa/e4_artifact_authority_unit.py -text -whitespace
+qa/e4_independent_api.py -text -whitespace
+qa/e4_independent_browser.py -text -whitespace
+qa/e4_independent_cli_child.py -text -whitespace
+qa/e4_independent_equivalent.py -text -whitespace
+qa/e4_independent_fixture.py -text -whitespace
+qa/e4_independent_provider.py -text -whitespace
+qa/e4_projects_unit.py text eol=crlf
+qa/e4_provenance_unit.py text eol=lf
+surface_layout.py text eol=crlf

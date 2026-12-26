@@ -1,10 +1,12 @@
 import {useEffect,useState} from 'react'
 import {Tasks} from './Tasks'
+import {E4ProjectPanel} from './E4ProjectPanel'
+import type {VerificationTarget as ProjectVerificationTarget,CandidateTarget} from './E4ProjectPresentation'
 import type {VerificationTarget} from './G3HomeOverview'
 
 /** The guide CTA carries stable IDs, never a generated task or claim. Re-read the
  * exact server target before displaying the real existing verification form. */
-export function G3VerificationRoute({path,token,workspaceId,profileInstanceId,target,onDismiss,onChanged}:{path:string;token:string;workspaceId?:string;profileInstanceId?:string;target:VerificationTarget;onDismiss:()=>void;onChanged?:()=>void}){
+export function G3VerificationRoute({path,token,workspaceId,profileInstanceId,target,onDismiss,onChanged,onOpenProjectVerification,onOpenProjectCandidate}:{path:string;token:string;workspaceId?:string;profileInstanceId?:string;target:VerificationTarget;onDismiss:()=>void;onChanged?:()=>void;onOpenProjectVerification?:(target:ProjectVerificationTarget)=>void;onOpenProjectCandidate?:(target:CandidateTarget)=>void}){
  const [ready,setReady]=useState<(VerificationTarget & {name:string})|null>()
  useEffect(()=>{
   const ctrl=new AbortController()
@@ -19,6 +21,6 @@ export function G3VerificationRoute({path,token,workspaceId,profileInstanceId,ta
   return()=>ctrl.abort()
  },[path,workspaceId,target.plotId,target.knowledgeId,target.noteId,target.taskId])
  return <section data-testid="v2r-g3-verification-route" aria-label="知识核验">
-  {ready===undefined?<p role="status">正在核对实际知识与核验任务…</p>:ready===null?<p role="alert">该地块或核验任务已发生变化，请返回建设指导并重新选择。</p>:<><p>核验当前知识：<strong>{ready.name}</strong>。仅当你确认并提交时才创建或核验任务。</p><Tasks key={ready.knowledgeId+':'+(ready.taskId??'new')} workspacePath={path} token={token} logs={[]} bodies={[{id:ready.knowledgeId,name:ready.name}]} requested={{...ready,workspaceId}} onDismiss={onDismiss} modernEvaluation workspaceId={workspaceId} profileInstanceId={profileInstanceId} onChanged={onChanged}/></>}
+  {ready===undefined?<p role="status">正在核对实际知识与核验任务…</p>:ready===null?<p role="alert">该地块或核验任务已发生变化，请返回建设指导并重新选择。</p>:<><p>核验当前知识：<strong>{ready.name}</strong>。仅当你确认并提交时才创建或核验任务。</p>{ready.taskId?<Tasks key={ready.knowledgeId+':'+ready.taskId} workspacePath={path} token={token} logs={[]} bodies={[{id:ready.knowledgeId,name:ready.name}]} requested={{...ready,workspaceId}} onDismiss={onDismiss} modernEvaluation workspaceId={workspaceId} profileInstanceId={profileInstanceId} onChanged={onChanged}/>:<E4ProjectPanel key={ready.knowledgeId} access={{path,token,workspaceId,profileInstanceId}} initialKnowledgeId={ready.knowledgeId} onChanged={onChanged} onOpenVerification={onOpenProjectVerification} onOpenCandidate={onOpenProjectCandidate}/>}</>}
  </section>
 }

@@ -1,0 +1,373 @@
+{
+  "notes": {
+    "preprocessing": {
+      "id": "b9b216a6-c010-4b3a-80c6-386c42513dde",
+      "body": "# TensorFlow data preprocessing\n\nSynthetic personal implementation code and array transformations.",
+      "source": "D4 independent synthetic TensorFlow data preprocessing",
+      "expected_version": "c027d2ca4e04bf57b2b43086cd7d928642b28854dbebcebeb382d14e735e33af"
+    },
+    "loss": {
+      "id": "7b9a3102-4497-43a8-a12e-93db51df6be2",
+      "body": "# TensorFlow loss selection\n\nSynthetic user independently explained loss criterion.",
+      "source": "D4 independent synthetic TensorFlow loss selection",
+      "expected_version": "0ff017946861539f8c144369153be84bc527bda86ceaf6e590c11e5d24914779"
+    },
+    "validation": {
+      "id": "d4021c69-163b-45b2-bf65-d61532ce8898",
+      "body": "# TensorFlow validation split\n\nSynthetic validation data leakage check remains incomplete.",
+      "source": "D4 independent synthetic TensorFlow validation split",
+      "expected_version": "4cb2dc4f7d0e259d2fffe275ef2fb36f023634a3cb47e95f801c2940848043ba"
+    },
+    "other": {
+      "id": "bc2615e9-5e6f-4017-9666-bbb3d97c7886",
+      "body": "# Separate CSAPP unrelated private note\n\nE4_UNRELATED_PRIVATE_NOTE_DO_NOT_SEND",
+      "source": "D4 independent synthetic Separate CSAPP unrelated private note",
+      "expected_version": "61a93485cd07ff8c434cf9d3f17cd36914594b07a3373149adde8ac37605c599"
+    }
+  },
+  "plots": {
+    "preprocessing": {
+      "id": "plot:6682617b-e0e7-5214-aea2-7056a242f897",
+      "knowledgeId": "6682617b-e0e7-5214-aea2-7056a242f897",
+      "sourceNoteId": "b9b216a6-c010-4b3a-80c6-386c42513dde",
+      "noteRefs": [
+        "b9b216a6-c010-4b3a-80c6-386c42513dde"
+      ],
+      "planetId": "f428cb96-cc46-52e0-abee-2b018028e017",
+      "x": -60,
+      "z": -64,
+      "scale": 1,
+      "name": "TensorFlow data preprocessing",
+      "recipe": {
+        "version": 1,
+        "artRevision": 2,
+        "seed": 78586679,
+        "archetype": "rotunda",
+        "style": "jade",
+        "components": {
+          "window": 2,
+          "roof": 2,
+          "equipment": 2
+        }
+      },
+      "regionId": "region:f428cb96-cc46-52e0-abee-2b018028e017:0:0",
+      "cityId": "city:f428cb96-cc46-52e0-abee-2b018028e017:0:0",
+      "districtId": "district:f428cb96-cc46-52e0-abee-2b018028e017:0:0",
+      "noteId": "b9b216a6-c010-4b3a-80c6-386c42513dde",
+      "noteIds": [
+        "b9b216a6-c010-4b3a-80c6-386c42513dde"
+      ],
+      "sourceMissing": false,
+      "evidenceTaskIds": [],
+      "status": "pending",
+      "stage": 0
+    },
+    "loss": {
+      "id": "plot:c81d3614-abc3-5ac0-a1dd-af3e04a08cac",
+      "knowledgeId": "c81d3614-abc3-5ac0-a1dd-af3e04a08cac",
+      "sourceNoteId": "7b9a3102-4497-43a8-a12e-93db51df6be2",
+      "noteRefs": [
+        "7b9a3102-4497-43a8-a12e-93db51df6be2"
+      ],
+      "planetId": "f428cb96-cc46-52e0-abee-2b018028e017",
+      "x": -36,
+      "z": -64,
+      "scale": 1,
+      "name": "TensorFlow loss selection",
+      "recipe": {
+        "version": 1,
+        "artRevision": 2,
+        "seed": 71092325,
+        "archetype": "terrace",
+        "style": "copper",
+        "components": {
+          "window": 1,
+          "roof": 2,
+          "equipment": 0
+        }
+      },
+      "regionId": "region:f428cb96-cc46-52e0-abee-2b018028e017:0:0",
+      "cityId": "city:f428cb96-cc46-52e0-abee-2b018028e017:0:0",
+      "districtId": "district:f428cb96-cc46-52e0-abee-2b018028e017:0:0",
+      "noteId": "7b9a3102-4497-43a8-a12e-93db51df6be2",
+      "noteIds": [
+        "7b9a3102-4497-43a8-a12e-93db51df6be2"
+      ],
+      "sourceMissing": false,
+      "evidenceTaskIds": [],
+      "status": "pending",
+      "stage": 0
+    },
+    "validation": {
+      "id": "plot:925fa3fe-bcbe-581c-b02c-1ccec279bab4",
+      "knowledgeId": "925fa3fe-bcbe-581c-b02c-1ccec279bab4",
+      "sourceNoteId": "d4021c69-163b-45b2-bf65-d61532ce8898",
+      "noteRefs": [
+        "d4021c69-163b-45b2-bf65-d61532ce8898"
+      ],
+      "planetId": "f428cb96-cc46-52e0-abee-2b018028e017",
+      "x": -12,
+      "z": -64,
+      "scale": 1,
+      "name": "TensorFlow validation split",
+      "recipe": {
+        "version": 1,
+        "artRevision": 2,
+        "seed": 1716589228,
+        "archetype": "arcade",
+        "style": "copper",
+        "components": {
+          "window": 0,
+          "roof": 1,
+          "equipment": 2
+        }
+      },
+      "regionId": "region:f428cb96-cc46-52e0-abee-2b018028e017:0:0",
+      "cityId": "city:f428cb96-cc46-52e0-abee-2b018028e017:0:0",
+      "districtId": "district:f428cb96-cc46-52e0-abee-2b018028e017:0:0",
+      "noteId": "d4021c69-163b-45b2-bf65-d61532ce8898",
+      "noteIds": [
+        "d4021c69-163b-45b2-bf65-d61532ce8898"
+      ],
+      "sourceMissing": false,
+      "evidenceTaskIds": [],
+      "status": "pending",
+      "stage": 0
+    },
+    "other": {
+      "id": "plot:988ebe98-65e0-5e74-afcf-12b53afbdeb8",
+      "knowledgeId": "988ebe98-65e0-5e74-afcf-12b53afbdeb8",
+      "sourceNoteId": "bc2615e9-5e6f-4017-9666-bbb3d97c7886",
+      "noteRefs": [
+        "bc2615e9-5e6f-4017-9666-bbb3d97c7886"
+      ],
+      "planetId": "e15bd003-2072-583b-9c72-893ed8828d8b",
+      "x": -60,
+      "z": -64,
+      "scale": 1,
+      "name": "Separate CSAPP unrelated private note",
+      "recipe": {
+        "version": 1,
+        "artRevision": 2,
+        "seed": 1016872300,
+        "archetype": "arcade",
+        "style": "slate",
+        "components": {
+          "window": 2,
+          "roof": 1,
+          "equipment": 0
+        }
+      },
+      "regionId": "region:e15bd003-2072-583b-9c72-893ed8828d8b:0:0",
+      "cityId": "city:e15bd003-2072-583b-9c72-893ed8828d8b:0:0",
+      "districtId": "district:e15bd003-2072-583b-9c72-893ed8828d8b:0:0",
+      "noteId": "bc2615e9-5e6f-4017-9666-bbb3d97c7886",
+      "noteIds": [
+        "bc2615e9-5e6f-4017-9666-bbb3d97c7886"
+      ],
+      "sourceMissing": false,
+      "evidenceTaskIds": [],
+      "status": "pending",
+      "stage": 0
+    }
+  },
+  "planet": "f428cb96-cc46-52e0-abee-2b018028e017",
+  "otherPlanet": "e15bd003-2072-583b-9c72-893ed8828d8b",
+  "galaxy": "27918acb-edb9-5a28-adcb-64c26aa4ebf3",
+  "otherGalaxy": "2b4ba938-472b-58aa-8127-df5cf56cb38f",
+  "priorTask": {
+    "id": "49d1e988-e2cd-4792-9d3b-80fffaec6e46",
+    "core": false,
+    "body_id": "c81d3614-abc3-5ac0-a1dd-af3e04a08cac",
+    "source": "学习日志",
+    "evidence": "D4 synthetic explicitly verified",
+    "scope": "D4合成学习",
+    "difficulty": "普通知识学习",
+    "output": "合成回答",
+    "criteria": [
+      {
+        "dimension": "理解",
+        "standard": "明确说明"
+      },
+      {
+        "dimension": "应用",
+        "standard": "独立应用"
+      }
+    ]
+  },
+  "priorVerification": {
+    "revision": 4,
+    "history": [
+      {
+        "index": 0,
+        "question": "解释合成实例并给出独立例证",
+        "mode": "独立",
+        "answer": "合成独立回答0",
+        "score": 4,
+        "reason": "隔离合成证据",
+        "confidence": "high",
+        "critical_error": false,
+        "sufficient": true,
+        "passed": true,
+        "at": "2026-12-26T11:41:18.116883+00:00"
+      },
+      {
+        "index": 1,
+        "question": "解释合成实例并给出独立例证",
+        "mode": "独立",
+        "answer": "合成独立回答1",
+        "score": 4,
+        "reason": "隔离合成证据",
+        "confidence": "high",
+        "critical_error": false,
+        "sufficient": true,
+        "passed": true,
+        "at": "2026-12-26T11:41:18.163672+00:00"
+      }
+    ],
+    "current": null,
+    "count": 0,
+    "limit": 2,
+    "credited": 0
+  },
+  "personalGoal": {
+    "id": "ce800e2c-8a0c-570e-a432-301697bd9e73",
+    "revision": 1,
+    "state": "active",
+    "types": [
+      "实践"
+    ],
+    "scope": "E4 synthetic implementation",
+    "deadline": "2027-02-14",
+    "outcome": "Independent synthetic demonstration, not team artifact credit",
+    "dayBudgetMinutes": 40,
+    "restDays": [],
+    "conditionMode": "all",
+    "conditions": [
+      {
+        "id": "aabc06e3-ff04-5564-ad12-7b20952741e7",
+        "kind": "independent-criterion",
+        "label": "Synthetic criterion",
+        "operator": "verified",
+        "threshold": null,
+        "scale": null,
+        "knowledgeId": "925fa3fe-bcbe-581c-b02c-1ccec279bab4",
+        "taskId": null,
+        "criterionIndex": null,
+        "personalScope": null
+      }
+    ],
+    "stageRecords": [
+      {
+        "id": "3d979634-55ca-5424-87b5-d086661bfc9e",
+        "title": "TensorFlow validation split",
+        "knowledgeId": "925fa3fe-bcbe-581c-b02c-1ccec279bab4",
+        "taskId": null,
+        "nodeId": "925fa3fe-bcbe-581c-b02c-1ccec279bab4",
+        "done": false,
+        "skipped": ""
+      }
+    ],
+    "history": [
+      {
+        "id": "d7baa03b-e051-5b53-b2d1-7b477337cb84",
+        "operation": "create",
+        "at": "2026-12-26T11:41:18.773079+00:00",
+        "removedConditionIds": [],
+        "reason": null
+      }
+    ],
+    "evidence": [],
+    "assessment": {
+      "status": "pending",
+      "conditions": [
+        {
+          "id": "aabc06e3-ff04-5564-ad12-7b20952741e7",
+          "kind": "independent-criterion",
+          "status": "pending",
+          "observations": [],
+          "reason": "尚无匹配的实际知识或冻结任务核验证据。",
+          "fingerprint": "250f6f41e3a706e0308db380a666c8c6707a7f7ed2eab5aa5a6bdcef85f43da1"
+        }
+      ],
+      "metrics": {
+        "mock": [],
+        "official": [],
+        "independent": []
+      },
+      "fingerprint": "2774fc71e4945c9109adf23bd26e9620fd69057dce2a015b56b5a190ac25e4e9"
+    },
+    "currentStatus": "pending",
+    "effectiveActive": true
+  },
+  "otherGoal": {
+    "id": "d01ddde2-b935-5c11-876b-6c41d4b721e0",
+    "revision": 1,
+    "state": "active",
+    "types": [
+      "实践"
+    ],
+    "scope": "E4 unrelated scope",
+    "deadline": "2027-02-14",
+    "outcome": "Independent synthetic demonstration, not team artifact credit",
+    "dayBudgetMinutes": 40,
+    "restDays": [],
+    "conditionMode": "all",
+    "conditions": [
+      {
+        "id": "3e22f593-5155-58fe-badd-b09593e4971a",
+        "kind": "independent-criterion",
+        "label": "Synthetic criterion",
+        "operator": "verified",
+        "threshold": null,
+        "scale": null,
+        "knowledgeId": "988ebe98-65e0-5e74-afcf-12b53afbdeb8",
+        "taskId": null,
+        "criterionIndex": null,
+        "personalScope": null
+      }
+    ],
+    "stageRecords": [
+      {
+        "id": "30093d54-57ef-539f-afe5-c45e6b098ba7",
+        "title": "Separate CSAPP unrelated private note",
+        "knowledgeId": "988ebe98-65e0-5e74-afcf-12b53afbdeb8",
+        "taskId": null,
+        "nodeId": "988ebe98-65e0-5e74-afcf-12b53afbdeb8",
+        "done": false,
+        "skipped": ""
+      }
+    ],
+    "history": [
+      {
+        "id": "7e3378fd-3378-5c60-a071-f7b3aad4c201",
+        "operation": "create",
+        "at": "2026-12-26T11:41:18.869122+00:00",
+        "removedConditionIds": [],
+        "reason": null
+      }
+    ],
+    "evidence": [],
+    "assessment": {
+      "status": "pending",
+      "conditions": [
+        {
+          "id": "3e22f593-5155-58fe-badd-b09593e4971a",
+          "kind": "independent-criterion",
+          "status": "pending",
+          "observations": [],
+          "reason": "尚无匹配的实际知识或冻结任务核验证据。",
+          "fingerprint": "3b267ac197c327997713f32d803a796b65ef675ca0499a041e457d6c26e9bf05"
+        }
+      ],
+      "metrics": {
+        "mock": [],
+        "official": [],
+        "independent": []
+      },
+      "fingerprint": "6d0981fecdfd6a0252a48f9dd5f6cf1f9d1b8374273d40a3baf69c813c02a435"
+    },
+    "currentStatus": "pending",
+    "effectiveActive": true
+  }
+}
