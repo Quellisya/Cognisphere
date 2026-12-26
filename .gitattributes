@@ -73,3 +73,20 @@ qa/d1_domain_api.py text eol=lf
 qa/d1_feedback_fixture.py text eol=lf
 server.py text eol=lf
 surface_layout.py text eol=lf
+
+# D1 R07: exact tested checkout policy for newly changed paths and shared atlas.
+.dockerignore text eol=crlf
+.gitignore text eol=crlf
+Dockerfile text eol=crlf
+frontend/src/D1Waterfront.test.ts text eol=crlf
+frontend/src/D1Waterfront.ts text eol=crlf
+frontend/src/V2RD1Environment.test.ts text eol=crlf
+frontend/src/V2RHydrology.ts text eol=crlf
+frontend/src/V2RHydrologyClient.test.ts text eol=crlf
+frontend/src/V2RHydrologyClient.ts text eol=crlf
+hydrology_atlas.json text eol=lf
+hydrology_guard.py text eol=lf
+qa/d1_browser_hydrology.py text eol=crlf
+qa/d1_browser_hydrology_history.py text eol=crlf
+qa/d1_hydrology_api.py text eol=lf
+qa/d1_restore_raw_evidence.py text eol=lf

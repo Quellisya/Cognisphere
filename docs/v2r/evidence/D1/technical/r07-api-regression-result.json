@@ -1,0 +1,80 @@
+{
+  "scope": "actual isolated local CPU/API regression; no paid provider calls",
+  "runs": [
+    {
+      "script": "qa/b1_workspace_api.py",
+      "exitCode": 0,
+      "wallSeconds": 4.406
+    },
+    {
+      "script": "qa/b3_layout_api.py",
+      "exitCode": 0,
+      "wallSeconds": 13.812
+    },
+    {
+      "script": "qa/b4_navigation_api.py",
+      "exitCode": 0,
+      "wallSeconds": 5.735
+    },
+    {
+      "script": "qa/c1_model_api.py",
+      "exitCode": 0,
+      "wallSeconds": 7.437
+    },
+    {
+      "script": "qa/c2_library_api.py",
+      "exitCode": 0,
+      "wallSeconds": 6.266
+    },
+    {
+      "script": "qa/c3_approval_api.py",
+      "exitCode": 0,
+      "wallSeconds": 7.672
+    },
+    {
+      "script": "qa/c4_domain_api.py",
+      "exitCode": 0,
+      "wallSeconds": 5.187
+    },
+    {
+      "script": "qa/c5_core_api.py",
+      "exitCode": 0,
+      "wallSeconds": 6.813
+    },
+    {
+      "script": "qa/c6_core_api.py",
+      "exitCode": 0,
+      "wallSeconds": 7.265
+    },
+    {
+      "script": "qa/c6_draft_privacy_api.py",
+      "exitCode": 0,
+      "wallSeconds": 6.719
+    },
+    {
+      "script": "approval_test.py",
+      "exitCode": 0,
+      "wallSeconds": 3.781
+    },
+    {
+      "script": "sharing_test.py",
+      "exitCode": 0,
+      "wallSeconds": 0.141
+    },
+    {
+      "script": "backup_e2e.py",
+      "exitCode": 0,
+      "wallSeconds": 2.172
+    },
+    {
+      "script": "qa/d1_domain_api.py",
+      "exitCode": 0,
+      "wallSeconds": 5.656
+    },
+    {
+      "script": "docs/v2r/check.py",
+      "exitCode": 0,
+      "wallSeconds": 0.141
+    }
+  ]
+}

@@ -505,8 +505,9 @@ export function App({session}:{session?:Session}) {
       </div>}>
         <Suspense fallback={<div><p role="status">{t('正在加载三维场景…')}</p>
           <button onClick={closeViewer}>{t('返回工作台')}</button></div>}>
-          <UniverseScene bodies={viewer.kind==='personal'?bodies:viewer.bodies} focusId={viewer.focusId} onClose={closeViewer}
+          <UniverseScene key={viewer.kind==='personal'?instanceScope:viewer.kind} bodies={viewer.kind==='personal'?bodies:viewer.bodies} focusId={viewer.focusId} onClose={closeViewer}
             workspacePath={viewer.kind==='personal'?workspace?.path:undefined} token={viewer.kind==='personal'?token:undefined}
+            workspaceId={viewer.kind==='personal'?workspaceId:undefined} workspaceInstanceScope={viewer.kind==='personal'?instanceScope:undefined}
             initialPlotId={viewer.kind==='personal'?viewer.plotId:undefined} onOpenReaderGuide={viewer.kind==='personal'?()=>openGuide('reading'):undefined} guideName={persona?.name} guideOverlayActive={viewerGuide&&!!panel}/>
         </Suspense>
       </LoadBoundary>

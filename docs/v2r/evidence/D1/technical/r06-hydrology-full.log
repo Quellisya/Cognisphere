@@ -1,0 +1,14 @@
+Actual full npm test -- --maxWorkers=2 exit 0.
+
+> test
+> vitest run --environment jsdom --maxWorkers=2
+
+
+ RUN  v4.1.12 in the frozen candidate checkout
+
+
+ Test Files  69 passed (69)
+      Tests  227 passed (227)
+   Start at  11:27:19
+   Duration  99.72s (transform 2.70s, setup 0ms, import 21.77s, tests 67.95s, environment 92.99s)
+

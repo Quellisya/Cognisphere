@@ -1,0 +1,52 @@
+{
+  "status": "failed",
+  "boundary": "Actual hydrology browser evidence, real water and route travel; no personal or paid model data. Does not imply final creator signature.",
+  "indexSHA256": "613e9642377395f0e0560c98679836fd0d0f31fda49594d46b38c44e9f48fd04",
+  "cases": {},
+  "failure": "",
+  "timeline": [
+    {
+      "step": "G2_begin_actual_temperate-coast",
+      "elapsed_ms": 80468.78,
+      "segment": "temperate-coast"
+    },
+    {
+      "step": "actual_personal_orbit",
+      "elapsed_ms": 83557.16,
+      "segment": "temperate-coast",
+      "planet": "8cf3cc48-cff5-43cb-a2f4-08feebd6957c",
+      "camera": {
+        "position": [
+          1.748657618920032e-06,
+          11.499999999994252,
+          1.1366274522980204e-05
+        ],
+        "target": [
+          0,
+          0,
+          0
+        ]
+      }
+    }
+  ],
+  "external_attempts": [],
+  "page_errors": [],
+  "loopback_responses": 43,
+  "recordings": [
+    {
+      "name": "temperate-coast-01",
+      "frameCount": 2801,
+      "durationMs": 93257.167,
+      "archive": "temperate-coast-01-raw-screencast.zip",
+      "errors": []
+    }
+  ],
+  "segments": [
+    {
+      "name": "temperate-coast",
+      "startMs": 80468.763
+    }
+  ],
+  "trustedUIEventCount": 175,
+  "allUIEventCount": 179
+}

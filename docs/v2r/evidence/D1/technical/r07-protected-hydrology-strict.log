@@ -1,0 +1,17 @@
+Actual strict tsc --noEmit and Vite build exit 0. Complete runtime hashes in candidate-build-r07.json.
+> build
+> tsc --noEmit && vite build
+鉁?203 modules transformed.
+dist/index.html                                           0.40 kB 鈹?gzip:   0.31 kB
+dist/assets/V2RUniverseScene-DSw1d6AC.css                 4.99 kB 鈹?gzip:   1.52 kB
+dist/assets/V2RFlightScene-rLH7avNU.css                   8.77 kB 鈹?gzip:   2.46 kB
+dist/assets/Chat-BcIt-_hd.css                            14.27 kB 鈹?gzip:   3.71 kB
+dist/assets/index-BOKVHDdF.css                           99.04 kB 鈹?gzip:  24.40 kB
+dist/assets/V2RUniverseScene-BwPzafa6.js                 71.21 kB 鈹?gzip:  26.81 kB
+dist/assets/Chat-B91NF3D3.js                            120.37 kB 鈹?gzip:  39.00 kB
+dist/assets/V2RFlightScene-CGpcyjsa.js                  127.06 kB 鈹?gzip:  48.13 kB
+dist/assets/index-CBV_8TVn.js                           662.13 kB 鈹?gzip: 208.31 kB
+(!) Some chunks are larger than 500 kB after minification. Consider:
+[MODULE_LEVEL_DIRECTIVE] The semantics of the module level directive "use client" in "node_modules/@xyflow/react/dist/index.js" may not be preserved when bundling.
+[MODULE_LEVEL_DIRECTIVE] The semantics of the module level directive "use no memo" in "node_modules/react-compiler-runtime/dist/index.js" may not be preserved when bundling.
+鉁?built in 441ms

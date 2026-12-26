@@ -1,10 +1,12 @@
 import {useEffect, useMemo, useRef, useState, useId, type KeyboardEvent, type PointerEvent} from 'react'
 import * as T from 'three'
 import {stableValue,type SceneBody} from './V2RSceneModel'
-import {createFlightState, stepFlight, flightPose, type FlightState, type FlightInput, type HeightSampler} from './V2RFlightModel'
-import {makeFlightTerrain, PLANET_RADIUS} from './V2RFlightTerrain'
+import {createFlightState, stepFlight, flightPose, MIN_GROUND_CLEARANCE, type FlightState, type FlightInput, type HeightSampler} from './V2RFlightModel'
+import {makeFlightTerrain, PLANET_RADIUS, terrainHydrologyStations} from './V2RFlightTerrain'
 import {persistedFlightEnvironment} from './V2RFlightEntry'
 import type {C4Recipe} from './C4DomainClient'
+import type {WaterSample} from './D1Waterfront'
+import type {HydrologyProtection} from './V2RHydrology'
 import {makeKnowledgeLandscape, plotCoordinate, type LandscapePlot, type LandscapeTarget} from './V2RKnowledgeLandscape'
 import {copyFlight, locateFeature, locateOverview, lookAtFeature} from './V2RFeatureFlight'
 import {makeNavigationLayers,isFormal,type NavigationEndpoint} from './V2RNavigationLayers'
@@ -19,10 +21,19 @@ import {C6GuideBadge} from './C6GuideVisual'
 import './v2r-flight-scene.css'
 
 type Direction = [number,number,number]
+type ChartPoint=[number,number]
+type WaterfrontBounds=NonNullable<ReturnType<ReturnType<typeof makeKnowledgeLandscape>['waterfrontBounds']>>
+type ViewBounds={x:number;z:number;halfWidth:number;halfDepth:number;maxHeight:number}
+type ProtectionAppearance=ReturnType<typeof makeFlightTerrain>['hydrologyProtectionStatus']
+const EMPTY_PROTECTION:HydrologyProtection=Object.freeze([])
+type HydrologyTrace={water:boolean;bed:number;groundHeight:number;waterSurface:number;waterDepth:number;hydrologyId?:string;groundClearance:number;bedClearance:number;waterSurfaceClearance?:number;surfaceMeshHeight:number}
+type WaterfrontTrace={id:string;lod:number;waterId:string;west:ChartPoint;east:ChartPoint;midpoint:ChartPoint;deck:number;span:number;surface:number;waterPoints:number;routePointCount:number;routeStart:ChartPoint;routeEnd:ChartPoint}
+const chartPoint=(p:unknown):p is ChartPoint=>Array.isArray(p)&&p.length===2&&p.every(Number.isFinite)
+const sceneLabel=(key:string,family:string)=>key==='spring'?'水源与泉眼':key==='lagoon-source'?'源头湖泊':key==='river'?'河道与河岸':family==='rocky-highland'?'汇入湖泊':family==='wetland-archipelago'?'湿地泻湖':'河口与海岸'
 export type FlightLink = {id?:string;node:string;target:string;kind:string;status?:string;state?:string}
 type Plot=LandscapePlot & {noteId?:string;sourceNoteId?:string;sourceMissing?:boolean;noteIds?:string[]}
 type Props = {planet:SceneBody; onReturn:()=>void; startDirection?:Direction;
-  workspacePath?:string; token?:string; plots?:readonly Plot[]; links?:readonly FlightLink[];
+  workspacePath?:string; token?:string; hydrologyProtection?:HydrologyProtection;hydrologyProtectionRevision?:string;plots?:readonly Plot[]; links?:readonly FlightLink[];
   plotRevision?:string|number; initialPlotId?:string; onAdjustPlot?:(plotId:string)=>void;
   navigation?:NavigationSnapshot;candidateEdges?:readonly BoundCandidateEdge[];initialCandidateVisible?:boolean;onRefreshCandidates?:()=>void;restoreNavigation?:FlightNavigationFrame;initialNavigationKind?:FlightNavigationRequest['kind'];initialRelationsVisible?:boolean;
   onNavigate?:(request:FlightNavigationRequest,frame:FlightNavigationFrame)=>void;
@@ -60,10 +71,10 @@ type Trace = {
   cloudAltitudeBand:[number,number]; insideCloudBand:boolean; worldGenerationId:string;
   terrainFamily:string; environmentRecipe?:C4Recipe;
   insideCloud:boolean; cloudDensity:number; cloudInsideCount:number; cloudInstanceIds:number[];
-  meshGroundHeight:number; meshClearance:number;
-  drawCalls:number; triangles:number; terrainDraws:number; cloudDraws:number;
+  meshGroundHeight:number; meshClearance:number; hydrology:HydrologyTrace;hydrologyProtection:{revision?:string;protectedCount:number;status:ProtectionAppearance['status'];blocked:string[]};
+  drawCalls:number; triangles:number; terrainDraws:number; cloudDraws:number;waterTerrainDraws:number;submergedBedDraws:number;
   biomeDraws:number; drawnBiomes:string[]; townDraws:number; drawnTownComponents:string[];
-  drawnSettlements:{id:string;lod:number;chartAnchor:[number,number]}[];
+  drawnSettlements:{id:string;lod:number;chartAnchor:[number,number]}[];waterfrontDraws:number;drawnWaterfrontComponents:string[];drawnWaterfronts:WaterfrontTrace[];
   renderedAssetIds:string[]; drawingBuffer:[number,number]; paused:boolean;
   selectedPlotId:string; relatedPlotIds:string[]; renderedPlotIds:string[]; landscapeDraws:number;
   drawnRelationIds:string[]; relationshipDraws:number; landscapeRevision?:string|number;
@@ -75,7 +86,7 @@ type Runtime = {
   pause(value:boolean):void; wake():void; release():void; steer(x:number,y:number):void
   snapshot():FlightState; restore(pose:FlightState):void; suspend(value:boolean):void
   setLandscape(plots:readonly LandscapePlot[]):void; highlight(id:string):void
-  focusPlot(id:string,locate:boolean):boolean; focusGroup(kind:FocusGroupKind,id:string):boolean
+  focusPlot(id:string,locate:boolean):boolean; focusGroup(kind:FocusGroupKind,id:string):boolean;focusScenery(id:string):boolean;waterfrontBounds():WaterfrontBounds|undefined
   pick(x:number,y:number):PlotPick|undefined
   syncNavigation():void;setLayers(visibility:LayerState):void
 }
@@ -173,22 +184,31 @@ export function oneHopPlots(id:string,plots:readonly Plot[],links:readonly Fligh
 }
 
 /** Rebuild only the world projection at the existing physical camera position, not the flight state. */
-export function refreshLandscapeAtPose(rows:readonly LandscapePlot[],pose:FlightState,heightAt:HeightSampler,recipe?:C4Recipe,landAt?:(normal:readonly [number,number,number])=>boolean,townGroundHeight?:HeightSampler){
+export function refreshLandscapeAtPose(rows:readonly LandscapePlot[],pose:FlightState,heightAt:HeightSampler,recipe?:C4Recipe,landAt?:(normal:readonly [number,number,number])=>boolean,townGroundHeight?:HeightSampler,waterAt?:(normal:readonly [number,number,number])=>WaterSample,protection?:HydrologyProtection){
   return makeKnowledgeLandscape(pose.planetId,rows,heightAt,recipe?.visualType,landAt,townGroundHeight,
-    new T.Vector3(...flightPose(pose).position))
+    new T.Vector3(...flightPose(pose).position),waterAt,protection)
 }
 
-export function V2RFlightScene({planet,onReturn,startDirection,workspacePath,token,plots=EMPTY_PLOTS,links=EMPTY_LINKS,
+export function V2RFlightScene({planet,onReturn,startDirection,workspacePath,token,hydrologyProtection,hydrologyProtectionRevision,plots=EMPTY_PLOTS,links=EMPTY_LINKS,
   plotRevision,initialPlotId,onAdjustPlot,navigation,candidateEdges=EMPTY_CANDIDATES,initialCandidateVisible,onRefreshCandidates,restoreNavigation,initialNavigationKind,initialRelationsVisible,onNavigate,onBackNavigation,hasNavigationBack,onOpenReaderGuide,guideName,guideOverlayActive=false}:Props){
   // The actual saved recipe determines both visuals and metric geometry. A
   // rename or an edited preview color cannot reinitialize the live world.
   const recipe=useMemo(()=>persistedFlightEnvironment(planet),
     [planet.environmentRecipe?.version,planet.environmentRecipe?.visualType,planet.environmentRecipe?.seed])
   const terrainFamily=recipe?.visualType??'legacy-a8'
+  // Only an explicitly read-only demo may use the known empty protection set.
+  // The real adapter gates this too; direct personal entry cannot bypass it.
+  const protectionReady=!recipe||(workspacePath===undefined&&token===undefined)||
+    (hydrologyProtection!==undefined&&typeof hydrologyProtectionRevision==='string'&&/^[a-f0-9]{64}$/i.test(hydrologyProtectionRevision))
+  const protectionFootprints=recipe?(hydrologyProtection??EMPTY_PROTECTION):EMPTY_PROTECTION
+  const sceneryStations=useMemo(()=>protectionReady?terrainHydrologyStations(planet.id,recipe,protectionFootprints):[],[planet.id,recipe,protectionReady,protectionFootprints])
+  const geometryScope=JSON.stringify([planet.id,workspacePath??'',token??'',recipe?.version,recipe?.visualType,recipe?.seed])
   const restored=restoreNavigation?.planetId===planet.id&&restoreNavigation.pose.planetId===planet.id?restoreNavigation:undefined
   const [status,setStatus]=useState<'starting'|'webgl2'|'unavailable'|'lost'>('starting')
   const [paused,setPaused]=useState(restored?.paused??false)
   const [readout,setReadout]=useState<Trace>()
+  const [protectionAppearance,setProtectionAppearance]=useState<ProtectionAppearance>()
+  const geometryResume=useRef<{scope:string;pose:FlightState}|undefined>(undefined)
   const host=useRef<HTMLDivElement>(null),canvas=useRef<HTMLCanvasElement>(null),rootElement=useRef<HTMLElement>(null)
   const active=useRef(new Map<string,Motion>())
   const runtime=useRef<Runtime|null>(null)
@@ -201,6 +221,9 @@ export function V2RFlightScene({planet,onReturn,startDirection,workspacePath,tok
   const [history,setHistory]=useState<FlightVisit[]>(()=>restored?.localHistory.map(v=>({...v,pose:copyFlight(v.pose)}))??[])
   const [landError,setLandError]=useState(false)
   const [overviewNotice,setOverviewNotice]=useState<OverviewNotice|undefined>(restored?.overviewNotice)
+  const [sceneryOpen,setSceneryOpen]=useState(false),[sceneryChoice,setSceneryChoice]=useState('')
+  const [waterfront,setWaterfront]=useState<WaterfrontBounds>(),[sceneryStatus,setSceneryStatus]=useState<'blocked'|'located'>()
+  const sceneChoice=sceneryChoice==='waterfront'&&waterfront?'waterfront':sceneryStations.find(s=>s.id===sceneryChoice)?.id??sceneryStations[0]?.id??''
   const [activeView,setActiveView]=useState<FlightView>(restored?.activeView??'surface')
   const reading=activeView!=='surface',readingRef=useRef(reading)
   const guideOverlayRef=useRef(guideOverlayActive);guideOverlayRef.current=guideOverlayActive
@@ -268,6 +291,7 @@ export function V2RFlightScene({planet,onReturn,startDirection,workspacePath,tok
     }
   },[actualPlots,plotRevision])
   useEffect(()=>{runtime.current?.highlight(selectedRef.current)},[links])
+  useEffect(()=>{if(sceneryOpen&&status==='webgl2')setWaterfront(runtime.current?.waterfrontBounds())},[sceneryOpen,status,plotRevision,planet.id,actualPlots])
   useEffect(()=>{
     const controller=new AbortController()
     setLibrary(undefined);setNoteFailed(false)
@@ -354,7 +378,7 @@ export function V2RFlightScene({planet,onReturn,startDirection,workspacePath,tok
     if(!rt)return
     const visit:FlightVisit={pose:rt.snapshot(),selectedId:selectedRef.current,source:sourceRef.current,overviewNotice}
     if(!rt.focusPlot(id,source==='locate'))return
-    setHistory(h=>[...h,visit]);setOverviewNotice(undefined)
+    setHistory(h=>[...h,visit]);setOverviewNotice(undefined);setSceneryStatus(undefined)
     selectedRef.current=id;sourceRef.current=source;setSelectedId(id);setSelectionSource(source);setRequestedNoteId(undefined);setReaderTrail([])
     rt.highlight(id)
   }
@@ -364,7 +388,16 @@ export function V2RFlightScene({planet,onReturn,startDirection,workspacePath,tok
     const visit:FlightVisit={pose:rt.snapshot(),selectedId:selectedRef.current,source:sourceRef.current,overviewNotice}
     setOverviewNotice(undefined)
     if(!rt.focusGroup(kind,id))return
-    setHistory(h=>[...h,visit])
+    setHistory(h=>[...h,visit]);setSceneryStatus(undefined)
+    selectedRef.current='';sourceRef.current='';setSelectedId('');setSelectionSource('');setRequestedNoteId(undefined);setReaderTrail([])
+    rt.highlight('')
+  }
+  function locateScenery(){
+    const rt=runtime.current
+    if(!rt||!sceneChoice)return
+    const visit:FlightVisit={pose:rt.snapshot(),selectedId:selectedRef.current,source:sourceRef.current,overviewNotice}
+    if(!rt.focusScenery(sceneChoice)){setSceneryStatus('blocked');return}
+    setSceneryStatus('located');setHistory(h=>[...h,visit]);setOverviewNotice(undefined)
     selectedRef.current='';sourceRef.current='';setSelectedId('');setSelectionSource('');setRequestedNoteId(undefined);setReaderTrail([])
     rt.highlight('')
   }
@@ -372,7 +405,7 @@ export function V2RFlightScene({planet,onReturn,startDirection,workspacePath,tok
     const last=history.at(-1)
     if(!last||!runtime.current)return
     const id=actualPlots.some(p=>p.id===last.selectedId)?last.selectedId:''
-    runtime.current.restore(last.pose);setOverviewNotice(last.overviewNotice)
+    runtime.current.restore(last.pose);setOverviewNotice(last.overviewNotice);setSceneryStatus(undefined)
     selectedRef.current=id;sourceRef.current=id?last.source:'';setSelectedId(id);setSelectionSource(sourceRef.current);setRequestedNoteId(undefined);setReaderTrail([])
     runtime.current.highlight(id);setHistory(history.slice(0,-1))
   }
@@ -423,16 +456,19 @@ export function V2RFlightScene({planet,onReturn,startDirection,workspacePath,tok
   useEffect(()=>{
     const element=canvas.current!,wrapper=host.current!
     if(!element||!wrapper)return
+    if(!protectionReady){setStatus('unavailable');setReadout(undefined);setProtectionAppearance(undefined);return}
+    const resume=geometryResume.current?.scope===geometryScope?geometryResume.current.pose:undefined
     let renderer:T.WebGLRenderer
     try{renderer=new T.WebGLRenderer({canvas:element,alpha:false,antialias:true,powerPreference:'low-power'})}
     catch{setStatus('unavailable');return}
     if(typeof WebGL2RenderingContext==='undefined'||!(renderer.getContext() instanceof WebGL2RenderingContext)){
       renderer.dispose();renderer.forceContextLoss();setStatus('unavailable');return
     }
-    setStatus('starting');setReadout(undefined);setPaused(restored?.paused??false);pausedRef.current=restored?.paused??false
+    setStatus('starting');setReadout(undefined)
+    if(!resume){setPaused(restored?.paused??false);pausedRef.current=restored?.paused??false}
     active.current.clear()
     let terrain:ReturnType<typeof makeFlightTerrain>
-    try{terrain=makeFlightTerrain(planet.id,recipe)}
+    try{terrain=makeFlightTerrain(planet.id,recipe,protectionFootprints);setProtectionAppearance(terrain.hydrologyProtectionStatus)}
     catch{renderer.dispose();renderer.forceContextLoss();setStatus('unavailable');return}
     const heightAt=(normal:readonly [number,number,number])=>terrain.collisionHeight(normal)
     const band=terrain.root.userData.cloudAltitudeBandMeters
@@ -450,18 +486,27 @@ export function V2RFlightScene({planet,onReturn,startDirection,workspacePath,tok
     const sun=new T.DirectionalLight(0xffecd4,2.7)
     sun.position.set(90000,110000,60000)
     scene.add(terrain.root,new T.HemisphereLight(0xdcecff,0x53637b,1.75),sun,stars)
-    let state:FlightState=restored?copyFlight(restored.pose):createFlightState(planet.id,{normal:initialDirection.current})
+    let state:FlightState=resume?copyFlight(resume):restored?copyFlight(restored.pose):createFlightState(planet.id,{normal:initialDirection.current})
+    // Keep the actual camera on a scoped protection refresh. A newly raised
+    // historical foundation may only lift the camera to safe ground clearance;
+    // it may not move the stored parcel, change travel, or create a new visit.
+    const requiredGround=heightAt(state.normal)+MIN_GROUND_CLEARANCE
+    if(state.altitude<requiredGround)state={...state,altitude:requiredGround}
     let disposed=false,contextLost=false,dirty=true,rendered=false,frame=0,lastTime=0,lastTrace=-Infinity,drawnFrames=0
-    let terrainDraws=0,cloudDraws=0,biomeDraws=0,landscapeDraws=0,townDraws=0,relationshipDraws=0
+    let terrainDraws=0,cloudDraws=0,biomeDraws=0,landscapeDraws=0,townDraws=0,relationshipDraws=0,waterTerrainDraws=0,submergedBedDraws=0,waterfrontDraws=0
     const drawnAssets=new Set<string>(),drawnPlots=new Set<string>(),drawnRelations=new Set<string>()
     const drawnBiomes=new Set<string>(),drawnTownComponents=new Set<string>()
     const drawnSettlements=new Map<string,Trace['drawnSettlements'][number]>()
+    const drawnWaterfronts=new Map<string,WaterfrontTrace>(),drawnWaterfrontComponents=new Set<string>()
     const assetIds=(terrain.root.userData.assetIds ?? []) as string[]
     const biomeRoot=terrain.root.getObjectByName('peripheral-biome-belt')
     terrain.root.traverse(n=>{
       if(!(n instanceof T.Mesh))return
       if(n.name==='continuous-radial-terrain'){
-        n.onAfterRender=()=>{terrainDraws++;if(assetIds[0])drawnAssets.add(assetIds[0])}
+        const hasHydrologyGeometry=['landWeight','waterDepth','hydroDepth'].every(a=>!!n.geometry.getAttribute(a))
+        n.onAfterRender=()=>{terrainDraws++;if(hasHydrologyGeometry)waterTerrainDraws++;if(assetIds[0])drawnAssets.add(assetIds[0])}
+      }else if(n.name==='freshwater-submerged-bed'){
+        n.onAfterRender=()=>{submergedBedDraws++}
       }else if(n.name==='curved-cloud-banks'){
         n.onAfterRender=()=>{cloudDraws++;if(assetIds[1])drawnAssets.add(assetIds[1])}
       }else if(biomeRoot&&n.parent===biomeRoot){
@@ -524,7 +569,7 @@ export function V2RFlightScene({planet,onReturn,startDirection,workspacePath,tok
         if(!(mesh instanceof T.Mesh)||traceMeshes.has(mesh))return
         traceMeshes.add(mesh)
         let parent:T.Object3D|null=mesh
-        let plotId:string|undefined,a7Public=false,settlement:Trace['drawnSettlements'][number]|undefined
+        let plotId:string|undefined,a7Public=false,settlement:Trace['drawnSettlements'][number]|undefined,waterfrontDraw:WaterfrontTrace|undefined
         while(parent&&parent!==landscape!.root){
           if(parent.userData.plotId)plotId=parent.userData.plotId
           if(parent.name==='original-public-environment')a7Public=true
@@ -533,6 +578,12 @@ export function V2RFlightScene({planet,onReturn,startDirection,workspacePath,tok
             if(Number.isInteger(lod)&&Array.isArray(chartAnchor)&&chartAnchor.length===2&&chartAnchor.every(Number.isFinite))
               settlement={id:parent.name,lod,chartAnchor:[chartAnchor[0],chartAnchor[1]]}
           }
+          if(parent.name.startsWith('public-waterfront:')&&parent.userData.decorativeOnly){
+            const {lod,bridge}=parent.userData
+            if(Number.isInteger(lod)&&bridge&&typeof bridge.waterId==='string'&&chartPoint(bridge.west)&&chartPoint(bridge.east)&&Array.isArray(bridge.route)&&bridge.route.length>1&&bridge.route.every(chartPoint)&&[bridge.deck,bridge.span,bridge.surface,bridge.waterPoints].every(Number.isFinite)){
+              waterfrontDraw={id:parent.name,lod,waterId:bridge.waterId,west:[bridge.west[0],bridge.west[1]],east:[bridge.east[0],bridge.east[1]],midpoint:[(bridge.west[0]+bridge.east[0])/2,(bridge.west[1]+bridge.east[1])/2],deck:bridge.deck,span:bridge.span,surface:bridge.surface,waterPoints:bridge.waterPoints,routePointCount:bridge.route.length,routeStart:[bridge.route[0][0],bridge.route[0][1]],routeEnd:[bridge.route.at(-1)[0],bridge.route.at(-1)[1]]}
+            }
+          }
           parent=parent.parent
         }
         mesh.onAfterRender=()=>{
@@ -540,6 +591,7 @@ export function V2RFlightScene({planet,onReturn,startDirection,workspacePath,tok
           if(plotId){drawnPlots.add(plotId);if(mesh.name!=='plot-boundary')drawnAssets.add('G0-art-revision-1-2')}
           if(a7Public)drawnAssets.add('A7-tidal-walk-far-public')
           if(settlement){townDraws++;drawnTownComponents.add(mesh.name);drawnSettlements.set(settlement.id,settlement)}
+          if(waterfrontDraw){waterfrontDraws++;drawnWaterfrontComponents.add(mesh.name);drawnWaterfronts.set(waterfrontDraw.id,waterfrontDraw)}
         }
       })
     }
@@ -595,7 +647,7 @@ export function V2RFlightScene({planet,onReturn,startDirection,workspacePath,tok
       try{
         setLandError(false)
         if(rows.length||(recipe&&revisionRef.current!==undefined)){
-          landscape=refreshLandscapeAtPose(rows,state,heightAt,recipe,normal=>!terrain.sampler(normal).water,terrain.meshGroundHeight)
+          landscape=refreshLandscapeAtPose(rows,state,heightAt,recipe,normal=>!terrain.sampler(normal).water,terrain.meshGroundHeight,normal=>terrain.sampler(normal),protectionFootprints)
           const current=landscape
           targetIndex=new Map(current.targets().map(t=>[t.plotId,t]))
           scene.add(current.root)
@@ -616,42 +668,58 @@ export function V2RFlightScene({planet,onReturn,startDirection,workspacePath,tok
       dirty=true;lastTime=0;wake()
       return true
     }
+    function candidateScenicView(bounds:ViewBounds):FlightState|undefined{
+      const {x,z,halfWidth,halfDepth,maxHeight}=bounds
+      if(![x,z,halfWidth,halfDepth,maxHeight].every(Number.isFinite)||halfWidth<0||halfDepth<0||maxHeight<0)return
+      const rect=element.getBoundingClientRect(),aspect=rect.width>0&&rect.height>0?rect.width/rect.height:camera.aspect
+      const center=plotCoordinate(x,z,terrain.meshGroundHeight),lift=maxHeight*.35
+      const target:Direction=[center.position[0]+center.normal[0]*lift,center.position[1]+center.normal[1]*lift,center.position[2]+center.normal[2]*lift]
+      const corners:Direction[]=[]
+      for(const u of [-1,0,1])for(const v of [-1,0,1]){
+        const p=plotCoordinate(x+u*halfWidth,z+v*halfDepth,terrain.meshGroundHeight)
+        corners.push(p.position,[p.position[0]+p.normal[0]*maxHeight,p.position[1]+p.normal[1]*maxHeight,p.position[2]+p.normal[2]*maxHeight])
+      }
+      const targetVector=new T.Vector3(...target)
+      return locateOverview(state,target,corners,heightAt,aspect,view=>{
+        const eye=new T.Vector3(...flightPose(view).position)
+        for(let i=0;i<=8;i++)if(terrain.cloudAt(eye.clone().lerp(targetVector,i/8)).inside)return 1
+        return 0
+      },cloudAltitudeBand[0]-28)
+    }
+    function focusScenery(id:string){
+      if(!recipe)return false
+      let framed:FlightState|undefined
+      if(id==='waterfront'){
+        const bounds=landscape?.waterfrontBounds()
+        if(bounds)framed=candidateScenicView(bounds)
+      }else{
+        // The same actual seed-resolved wet station and sampler as the sphere,
+        // not a title-based landmark or synthetic pose.
+        const station=terrain.hydrologyStations().find(s=>s.id===id)
+        if(!station)return false
+        const sample=terrain.sampler(station.direction)
+        if(!sample.water||!sample.hydrologyId||sample.hydrologyId!==station.hydrologyId)return false
+        // This is a local camera window, not the catchment's formal boundary.
+        framed=candidateScenicView({x:station.x,z:station.z,halfWidth:140,halfDepth:120,maxHeight:4})
+      }
+      if(!framed)return false
+      releaseAll();state=framed;dirty=true;lastTime=0;wake();return true
+    }
     function focusGroup(kind:FocusGroupKind,id:string){
-      // Real city/district/public overview. The cloud floor is a conservative
-      // global bound of the same convex instances rendered by this terrain.
-      // All sampled bounds and the eye must be below it, so the sightline
-      // cannot cut through overhead clouds. Do not hide any cloud instance.
+      // Actual public group bounds, under the conservative physical cloud floor.
       if(recipe&&kind!=='regionId'){
-        const rect=element.getBoundingClientRect(),aspect=rect.width>0&&rect.height>0?rect.width/rect.height:camera.aspect
-        const ceiling=cloudAltitudeBand[0]-28
         function frame(bounds:ReturnType<NonNullable<typeof landscape>['settlementBounds']>){
           if(!bounds)return false
-          const {x,z,halfWidth,halfDepth,maxHeight}=bounds
-          if(![x,z,halfWidth,halfDepth,maxHeight].every(Number.isFinite)||halfWidth<0||halfDepth<0||maxHeight<0)return false
-          const center=plotCoordinate(x,z,terrain.meshGroundHeight),lift=maxHeight*.35
-          const target:Direction=[center.position[0]+center.normal[0]*lift,center.position[1]+center.normal[1]*lift,center.position[2]+center.normal[2]*lift]
-          const corners:Direction[]=[]
-          for(const u of [-1,0,1])for(const v of [-1,0,1]){
-            const p=plotCoordinate(x+u*halfWidth,z+v*halfDepth,terrain.meshGroundHeight)
-            corners.push(p.position,[p.position[0]+p.normal[0]*maxHeight,p.position[1]+p.normal[1]*maxHeight,p.position[2]+p.normal[2]*maxHeight])
-          }
-          const targetVector=new T.Vector3(...target)
-          const framed=locateOverview(state,target,corners,heightAt,aspect,view=>{
-            const eye=new T.Vector3(...flightPose(view).position)
-            for(let i=0;i<=8;i++)if(terrain.cloudAt(eye.clone().lerp(targetVector,i/8)).inside)return 1
-            return 0
-          },ceiling)
+          const framed=candidateScenicView(bounds)
           if(!framed)return false
           releaseAll();state=framed;dirty=true;lastTime=0;wake()
-          setOverviewNotice({mode:bounds.isPartial?'partial':'full',width:Math.round(halfWidth*2),depth:Math.round(halfDepth*2),included:bounds.includedAnchors,total:bounds.anchorCount})
+          setOverviewNotice({mode:bounds.isPartial?'partial':'full',width:Math.round(bounds.halfWidth*2),depth:Math.round(bounds.halfDepth*2),included:bounds.includedAnchors,total:bounds.anchorCount})
           return true
         }
         const full=landscape?.settlementBounds(kind,id)
         if(frame(full))return true
         const local=kind==='public'?undefined:landscape?.settlementBounds(kind,id,true)
         if(local?.isPartial&&frame(local))return true
-        // A typed city's failed view must not fall through to the old broad
-        // region jump that can climb kilometres. Preserve the previous pose.
         setOverviewNotice({mode:'blocked'});return false
       }
       if(kind==='public')return false
@@ -713,7 +781,7 @@ export function V2RFlightScene({planet,onReturn,startDirection,workspacePath,tok
     runtime.current={wake:()=>{dirty=true;wake()},pause,release:releaseAll,
       snapshot:()=>copyFlight(state),restore:(pose)=>{releaseAll();state=copyFlight(pose);lastTime=0;dirty=true;wake()},
       suspend:(value)=>{if(frame)cancelAnimationFrame(frame);frame=0;releaseAll();lastTime=0;if(!value)resize()},
-      setLandscape,highlight,focusPlot,focusGroup,pick,syncNavigation,setLayers:setLayerVisibility,steer:(x,y)=>{
+      setLandscape,highlight,focusPlot,focusGroup,focusScenery,waterfrontBounds:()=>landscape?.waterfrontBounds(),pick,syncNavigation,setLayers:setLayerVisibility,steer:(x,y)=>{
       if(pausedRef.current||readingRef.current)return
       drag.x=clamp(drag.x+x/210,-.5,.5)
       drag.y=clamp(drag.y-y/210,-.5,.5)
@@ -752,30 +820,32 @@ export function V2RFlightScene({planet,onReturn,startDirection,workspacePath,tok
             traceLandscape();lastLandscapeInspection=camera.position.clone()
           }
         }
-        terrainDraws=0;cloudDraws=0;biomeDraws=0;landscapeDraws=0;townDraws=0;relationshipDraws=0
-        drawnAssets.clear();drawnPlots.clear();drawnRelations.clear();drawnBiomes.clear();drawnTownComponents.clear();drawnSettlements.clear()
+        terrainDraws=0;cloudDraws=0;biomeDraws=0;landscapeDraws=0;townDraws=0;relationshipDraws=0;waterTerrainDraws=0;submergedBedDraws=0;waterfrontDraws=0
+        drawnAssets.clear();drawnPlots.clear();drawnRelations.clear();drawnBiomes.clear();drawnTownComponents.clear();drawnSettlements.clear();drawnWaterfrontComponents.clear();drawnWaterfronts.clear()
         navigationLayers.clearDrawn();renderer.render(scene,camera);drawnFrames++
         if(!rendered||time-lastTrace>=85||!motion){
           lastTrace=time
           camera.getWorldDirection(actualForward)
           actualUp.set(0,1,0).applyQuaternion(camera.quaternion)
           renderer.getDrawingBufferSize(buffer)
-          const meshGroundHeight=terrain.meshGroundHeight(state.normal)
+          const meshGroundHeight=terrain.meshGroundHeight(state.normal),water=terrain.sampler(state.normal)
           const nativeNavigation=navigationLayers.drawn()
           const trace:Trace={
             planetId:planet.id,frame:drawnFrames,position:camera.position.toArray(),quaternion:camera.quaternion.toArray(),
             forward:actualForward.toArray(),up:actualUp.toArray(),target:pose.target,cameraFov:camera.fov,
             normal:[...state.normal],heading:[...state.heading],pitch:state.pitch,elapsed:state.elapsed,travelMeters:state.travelMeters,
-            altitude,terrainHeight,analyticTerrainHeight:terrain.sampler(state.normal).groundHeight,
+            altitude,terrainHeight,analyticTerrainHeight:water.groundHeight,
             clearance:altitude-terrainHeight,radius:PLANET_RADIUS,
             cloudAltitudeBand,insideCloudBand:altitude>=cloudAltitudeBand[0]&&altitude<=cloudAltitudeBand[1],
             insideCloud:cloud.inside,cloudDensity:cloud.density,cloudInsideCount:cloud.instances,
             cloudInstanceIds:[...cloud.instanceIds],meshGroundHeight,meshClearance:altitude-meshGroundHeight,
+            hydrology:{water:water.water,bed:water.height,groundHeight:water.groundHeight,waterSurface:water.waterSurface,waterDepth:water.waterDepth,hydrologyId:water.hydrologyId,groundClearance:altitude-terrainHeight,bedClearance:altitude-water.height,waterSurfaceClearance:water.water?altitude-water.waterSurface:undefined,surfaceMeshHeight:meshGroundHeight},
+            hydrologyProtection:{revision:recipe?hydrologyProtectionRevision:undefined,protectedCount:protectionFootprints.length,status:terrain.hydrologyProtectionStatus.status,blocked:[...terrain.hydrologyProtectionStatus.blocked]},
             worldGenerationId:'sphere-a8-v2r:'+planet.id,terrainFamily,environmentRecipe:recipe,
             speed:rendered&&dt>0?camera.position.distanceTo(oldPosition)/dt:0,
             drawCalls:renderer.info.render.calls,triangles:renderer.info.render.triangles,
-            terrainDraws,cloudDraws,renderedAssetIds:[...drawnAssets],
-            biomeDraws,drawnBiomes:[...drawnBiomes],townDraws,drawnTownComponents:[...drawnTownComponents],drawnSettlements:[...drawnSettlements.values()],
+            terrainDraws,cloudDraws,waterTerrainDraws,submergedBedDraws,renderedAssetIds:[...drawnAssets],
+            biomeDraws,drawnBiomes:[...drawnBiomes],townDraws,drawnTownComponents:[...drawnTownComponents],drawnSettlements:[...drawnSettlements.values()],waterfrontDraws,drawnWaterfrontComponents:[...drawnWaterfrontComponents],drawnWaterfronts:[...drawnWaterfronts.values()],
             selectedPlotId:selectedRef.current,relatedPlotIds:[...highlightedIds],
             renderedPlotIds:[...drawnPlots],landscapeDraws,drawnRelationIds:[...new Set([...drawnRelations,...nativeNavigation.relations])],relationshipDraws:relationshipDraws+nativeNavigation.relations.length,landscapeRevision:revisionRef.current,
             navigationLayers:{...layerRef.current},drawnNavigation:nativeNavigation,learningRouteId:learningRef.current,activeView:viewRef.current,
@@ -813,6 +883,7 @@ export function V2RFlightScene({planet,onReturn,startDirection,workspacePath,tok
     document.addEventListener('visibilitychange',visibility)
     element.focus({preventScroll:true});resize()
     return ()=>{
+      geometryResume.current={scope:geometryScope,pose:copyFlight(state)}
       disposed=true;cancelAnimationFrame(frame);runtime.current=null;active.current.clear();pressed.current=null
       observer?.disconnect();window.removeEventListener('resize',resize);window.removeEventListener('blur',releaseAll)
       document.removeEventListener('visibilitychange',visibility);element.removeEventListener('webglcontextlost',context)
@@ -821,7 +892,7 @@ export function V2RFlightScene({planet,onReturn,startDirection,workspacePath,tok
       // On removal only; Strict Effects may immediately reuse the same canvas.
       queueMicrotask(()=>{if(!element.isConnected)renderer.forceContextLoss()})
     }
-  },[planet.id,recipe,terrainFamily])
+  },[planet.id,recipe,terrainFamily,geometryScope,protectionReady,protectionFootprints,hydrologyProtectionRevision])
 
   function pointerDown(e:PointerEvent<HTMLCanvasElement>){
     if(e.button!==0||readingRef.current)return
@@ -877,6 +948,7 @@ export function V2RFlightScene({planet,onReturn,startDirection,workspacePath,tok
     </div>
     <aside className="v2rf-sidebar" data-testid="v2r-flight-side" aria-label="飞行详情与导航" tabIndex={0}>
     <div className="v2rf-flight-tools" hidden={reading}>
+    {protectionAppearance?.status==='blocked'&&<p role="status" data-flight-hydrology-protection="blocked">历史地块保护优先，部分水道暂无法安全连通。{protectionAppearance.blocked.length>0&&<> 受限水系：{protectionAppearance.blocked.join('、')}</>}</p>}
     {status==='starting'&&<p role="status">正在加载当前星球的球面与大气…</p>}
     {(status==='unavailable'||status==='lost')&&<p role="alert">当前设备无法显示实时飞行。可返回轨道或工作台继续学习。</p>}
     <p className="v2rf-help">点击飞行画面后使用键盘：W/S 前后 · A/D 左右平移 · Q/E 下降/上升 · 方向键转向/改变俯仰。拖动画面转向；触屏可长按相应按钮。Esc 返回轨道。</p>
@@ -890,6 +962,17 @@ export function V2RFlightScene({planet,onReturn,startDirection,workspacePath,tok
           <Hold key={m} motion={m} disabled={motionDisabled} press={press} release={release}/>)}</div>
       </fieldset>
     </div>
+    {workspacePath&&sceneryStations.length>0&&<details data-v2r-hydrology onToggle={e=>setSceneryOpen(e.currentTarget.open)}>
+      <summary>自然景观</summary>
+      <div className="v2rf-row">
+        <label>景观<select aria-label="自然景观位置" value={sceneChoice} onChange={e=>{setSceneryChoice(e.target.value);setSceneryStatus(undefined)}}>
+          {sceneryStations.map((s,i)=><option key={s.id} value={s.id} data-hydrology-station={s.id} data-station-index={i} data-chart-x={s.x} data-chart-z={s.z} data-hydrology-id={s.hydrologyId} data-water-surface={s.waterSurface} data-water-depth={s.waterDepth}>{sceneLabel(s.labelKey,terrainFamily)}</option>)}
+          {waterfront&&<option value="waterfront" data-hydrology-station="waterfront" data-chart-x={waterfront.x} data-chart-z={waterfront.z} data-hydrology-id={waterfront.waterId} data-bridge-span={waterfront.span} data-bridge-west={JSON.stringify(waterfront.west)} data-bridge-east={JSON.stringify(waterfront.east)}>河岸与桥梁</option>}
+        </select></label>
+        <button type="button" data-flight-scenery-locate="true" disabled={!usable||!sceneChoice} onClick={locateScenery}>定位景观</button>
+      </div>
+      {sceneryStatus&&<small role="status">{sceneryStatus==='located'?'已定位实际自然景观，可继续自由飞行。':'暂无可阅读的云下景观，已保留原位置。'}</small>}
+    </details>}
     {workspacePath&&<section className="v2rf-settlement" data-v2r-settlement-index aria-label="真实知识聚落">
       <h3>知识聚落索引</h3>
       <p>{actualPlots.length} 个已放置知识地块，{regions.length} 个地区，{new Set(actualPlots.map(p=>p.cityId)).size} 个城市。仅显示当前星球的真实记录。</p>

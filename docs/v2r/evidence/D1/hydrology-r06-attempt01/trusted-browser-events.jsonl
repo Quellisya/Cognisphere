@@ -1,0 +1,9 @@
+{"kind": "click", "trusted": true, "relativeMs": 1029.4000000003725, "tag": "button", "role": "tab", "testId": null, "aria": null, "x": 645, "y": 53, "button": "知识库", "segment": "temperate-coast", "elapsedMs": 83608.063}
+{"kind": "click", "trusted": true, "relativeMs": 1208.300000000745, "tag": "span", "role": null, "testId": null, "aria": null, "x": 358, "y": 381, "button": "计算机系统 · 合成\n星系\n›", "segment": "temperate-coast", "elapsedMs": 83785.93}
+{"kind": "click", "trusted": true, "relativeMs": 1278.199999999255, "tag": "button", "role": null, "testId": null, "aria": null, "x": 113, "y": 584, "button": "查看三维场景 ↗", "segment": "temperate-coast", "elapsedMs": 83855.953}
+{"kind": "click", "trusted": true, "relativeMs": 2138.800000000745, "tag": "button", "role": null, "testId": null, "aria": null, "x": 1174, "y": 689, "button": "CSAPP 温带滨海 · 行星", "segment": "temperate-coast", "elapsedMs": 84717.226}
+{"kind": "click", "trusted": true, "relativeMs": 2610.800000000745, "tag": "canvas", "role": null, "testId": "v2r-space-canvas", "aria": "实时个人宇宙视图", "x": 498, "y": 494, "segment": "temperate-coast", "elapsedMs": 85188.893}
+{"kind": "click", "trusted": true, "relativeMs": 2888.5, "tag": "canvas", "role": null, "testId": "v2r-space-canvas", "aria": "实时个人宇宙视图", "x": 498, "y": 494, "segment": "temperate-coast", "elapsedMs": 85465.988}
+{"kind": "click", "trusted": true, "relativeMs": 3088.5999999996275, "tag": "button", "role": null, "testId": null, "aria": null, "x": 1169, "y": 107, "button": "自由飞行", "segment": "temperate-coast", "elapsedMs": 85666.122}
+{"kind": "keydown", "trusted": true, "relativeMs": 3640.300000000745, "tag": "canvas", "role": null, "testId": null, "aria": "实时球面飞行画面", "segment": "temperate-coast", "elapsedMs": 86218.691}
+{"kind": "click", "trusted": true, "relativeMs": 10282.900000000373, "tag": "summary", "role": null, "testId": null, "aria": null, "x": 1141, "y": 464, "segment": "temperate-coast", "elapsedMs": 92860.819}

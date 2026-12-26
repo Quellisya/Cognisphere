@@ -1,0 +1,124 @@
+{
+  "archives": [
+    {
+      "originalBytes": 179333092,
+      "originalPath": "docs/v2r/evidence/D1/hydrology-r06-attempt02/videos/temperate-coast-01-raw-screencast.zip",
+      "originalSHA256": "0800418ef6c71a4185357e075f40cdd18be120789a3283f06276bf4ff7811100",
+      "parts": [
+        {
+          "bytes": 41943040,
+          "path": "docs/v2r/evidence/D1/hydrology-r06-attempt02/videos/temperate-coast-01-raw-screencast.zip.part01",
+          "sha256": "350e977b3aec625e070210cf910e5cc3911c55b31a94b8bad17eabf2ec057bee"
+        },
+        {
+          "bytes": 41943040,
+          "path": "docs/v2r/evidence/D1/hydrology-r06-attempt02/videos/temperate-coast-01-raw-screencast.zip.part02",
+          "sha256": "f315616c1f33efb651070d8777511da542d68b39d179fd7d03e427137150b55a"
+        },
+        {
+          "bytes": 41943040,
+          "path": "docs/v2r/evidence/D1/hydrology-r06-attempt02/videos/temperate-coast-01-raw-screencast.zip.part03",
+          "sha256": "eb16aae2786176d9fe95ab9e8662bd426e7fcc10c8b849f7343e2ccb76405087"
+        },
+        {
+          "bytes": 41943040,
+          "path": "docs/v2r/evidence/D1/hydrology-r06-attempt02/videos/temperate-coast-01-raw-screencast.zip.part04",
+          "sha256": "26070a80c82623fed9ec56389536f1f31c8b0922b06aaa3f3488d3a6d162bd45"
+        },
+        {
+          "bytes": 11560932,
+          "path": "docs/v2r/evidence/D1/hydrology-r06-attempt02/videos/temperate-coast-01-raw-screencast.zip.part05",
+          "sha256": "57effa5ef0820aa90d391aee2a8dc4d6004e4a65d7903d7c851d619375b4d25e"
+        }
+      ]
+    },
+    {
+      "originalBytes": 164810494,
+      "originalPath": "docs/v2r/evidence/D1/hydrology-r07-attempt01/videos/rocky-highland-02-raw-screencast.zip",
+      "originalSHA256": "1f5c511f0b8fa1e10736696f8d38da7dcb195bfb30747636529585bd487603a1",
+      "parts": [
+        {
+          "bytes": 41943040,
+          "path": "docs/v2r/evidence/D1/hydrology-r07-attempt01/videos/rocky-highland-02-raw-screencast.zip.part01",
+          "sha256": "5515895ae18fcfd66c8c567a3c731e8960ffea0bb3fb971090c847dca23b1eb5"
+        },
+        {
+          "bytes": 41943040,
+          "path": "docs/v2r/evidence/D1/hydrology-r07-attempt01/videos/rocky-highland-02-raw-screencast.zip.part02",
+          "sha256": "5bd67b80f3a01c4b1b90117dd780987596c34ab047014143d0297e938552efd8"
+        },
+        {
+          "bytes": 41943040,
+          "path": "docs/v2r/evidence/D1/hydrology-r07-attempt01/videos/rocky-highland-02-raw-screencast.zip.part03",
+          "sha256": "66c2e20041fe15f8e128cf471e326bd862d844b89bf06664fa157a9206893f4e"
+        },
+        {
+          "bytes": 38981374,
+          "path": "docs/v2r/evidence/D1/hydrology-r07-attempt01/videos/rocky-highland-02-raw-screencast.zip.part04",
+          "sha256": "b518d1d0570f3845a4c3c1baa83dbef06f53debc01ee8e2e9b45a28799f0dbb2"
+        }
+      ]
+    },
+    {
+      "originalBytes": 168268305,
+      "originalPath": "docs/v2r/evidence/D1/hydrology-r07-attempt01/videos/temperate-coast-01-raw-screencast.zip",
+      "originalSHA256": "5916fa384aa2e6ffb57268d53e0d48da9413e24a7ed7b9353a1481bca99abbfe",
+      "parts": [
+        {
+          "bytes": 41943040,
+          "path": "docs/v2r/evidence/D1/hydrology-r07-attempt01/videos/temperate-coast-01-raw-screencast.zip.part01",
+          "sha256": "dfdb4bcd7716f875fe04eb67cce6e4e955f485f692e7af3d9058e7f66d14cf02"
+        },
+        {
+          "bytes": 41943040,
+          "path": "docs/v2r/evidence/D1/hydrology-r07-attempt01/videos/temperate-coast-01-raw-screencast.zip.part02",
+          "sha256": "d36d83d5c88609af030fa6b6091909b101cf8d4b634599916729430030a8c0e0"
+        },
+        {
+          "bytes": 41943040,
+          "path": "docs/v2r/evidence/D1/hydrology-r07-attempt01/videos/temperate-coast-01-raw-screencast.zip.part03",
+          "sha256": "743334aa2d1387593c3cf8415f209c697444521bd1374fce8cb9ee2556c2ed4b"
+        },
+        {
+          "bytes": 41943040,
+          "path": "docs/v2r/evidence/D1/hydrology-r07-attempt01/videos/temperate-coast-01-raw-screencast.zip.part04",
+          "sha256": "835a2e7d7c6206a9babcae8e86cb35c6f021cd0f3c64b49a9d28078002672479"
+        },
+        {
+          "bytes": 496145,
+          "path": "docs/v2r/evidence/D1/hydrology-r07-attempt01/videos/temperate-coast-01-raw-screencast.zip.part05",
+          "sha256": "2cf682ae6a77c98a659c693cb6eafdc516791fdd6347cc051106e3644e41e9a0"
+        }
+      ]
+    },
+    {
+      "originalBytes": 149350340,
+      "originalPath": "docs/v2r/evidence/D1/hydrology-r07-attempt01/videos/wetland-archipelago-03-raw-screencast.zip",
+      "originalSHA256": "ae3c3db58ffdaa946040cf1a79d39e968366cd7b9ebaab2a7500108806047bf7",
+      "parts": [
+        {
+          "bytes": 41943040,
+          "path": "docs/v2r/evidence/D1/hydrology-r07-attempt01/videos/wetland-archipelago-03-raw-screencast.zip.part01",
+          "sha256": "fc55c9b7896dcd8ac8118c4cefcc4593cda7fa5a6ee9a69d7ff597407b57597d"
+        },
+        {
+          "bytes": 41943040,
+          "path": "docs/v2r/evidence/D1/hydrology-r07-attempt01/videos/wetland-archipelago-03-raw-screencast.zip.part02",
+          "sha256": "1ac8c0a0c96fd8cb78cd841df37c3ef563ef738c1794942e4fa69c77a77dc9af"
+        },
+        {
+          "bytes": 41943040,
+          "path": "docs/v2r/evidence/D1/hydrology-r07-attempt01/videos/wetland-archipelago-03-raw-screencast.zip.part03",
+          "sha256": "f77f744d70b3f691d555492cc021c6435e5f3a4468dd08c593b26543c50b89ce"
+        },
+        {
+          "bytes": 23521220,
+          "path": "docs/v2r/evidence/D1/hydrology-r07-attempt01/videos/wetland-archipelago-03-raw-screencast.zip.part04",
+          "sha256": "5481cb6f8a336b43841d0b2d87526f3009553d801642665c2843b58a813cdc51"
+        }
+      ]
+    }
+  ],
+  "format": "ordered exact binary segments; concatenation reconstructs original CDP ZIP",
+  "maxPartBytes": 41943040
+}

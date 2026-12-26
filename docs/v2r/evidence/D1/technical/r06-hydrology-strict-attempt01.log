@@ -1,0 +1,7 @@
+Actual strict typecheck exit 2, no production build. Waterfront ChartPoint spread narrowed to explicit tuple indices.
+> build
+> tsc --noEmit && vite build
+src/V2RFlightScene.tsx(565,73): error TS2322: Type 'any[]' is not assignable to type 'ChartPoint'.
+  Target requires 2 element(s) but source may have fewer.
+src/V2RFlightScene.tsx(565,95): error TS2322: Type 'any[]' is not assignable to type 'ChartPoint'.
+  Target requires 2 element(s) but source may have fewer.

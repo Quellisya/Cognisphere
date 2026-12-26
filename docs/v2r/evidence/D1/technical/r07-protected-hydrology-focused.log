@@ -1,0 +1,10 @@
+Actual targeted CPU exit 0; 7 files.
+
+ RUN  v4.1.12 in the frozen candidate checkout
+
+
+ Test Files  7 passed (7)
+      Tests  40 passed (40)
+   Start at  11:41:55
+   Duration  24.65s (transform 900ms, setup 0ms, import 1.88s, tests 13.08s, environment 8.34s)
+

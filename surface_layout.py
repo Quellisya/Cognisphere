@@ -18,6 +18,7 @@ from pydantic import BaseModel, ConfigDict, Field
 from sqlalchemy import text
 
 import notes
+import hydrology_guard
 
 
 TABLE = "surface_knowledge_layout"
@@ -77,6 +78,12 @@ class Reference(BaseModel):
 
 class ReferenceConfirm(Reference):
     previewToken: str = Field(min_length=64,max_length=64)
+
+
+class HydrologyRead(BaseModel):
+    model_config = ConfigDict(extra="forbid",str_strip_whitespace=True)
+    path: str
+    planetId: str = Field(min_length=1,max_length=160)
 
 
 def digest(value):
@@ -234,7 +241,7 @@ def collision(layout, planet, x, z, ignore=None):
                abs(entry["x"]-x)<SPACING and abs(entry["z"]-z)<SPACING for entry in layout)
 
 
-def choose_position(layout,planet):
+def choose_position(layout,planet,body=None):
     # Consider only the established bank side of the spherical local chart.
     # A nearest-district expansion adds neighbours rather than moving incumbents.
     by_cell={}
@@ -254,7 +261,7 @@ def choose_position(layout,planet):
                     for col in range(6):
                         x=u*162-60+col*SPACING
                         z=-64-v*114-row*SPACING
-                        if -X_LIMIT<=x<=X_LIMIT and -Z_LIMIT<=z<=-40 and free(x,z):
+                        if -X_LIMIT<=x<=X_LIMIT and -Z_LIMIT<=z<=-40 and free(x,z) and not hydrology_guard.conflicts(body,x,z):
                             return x,z
     raise HTTPException(409,"当前地表布置区已满")
 
@@ -429,6 +436,43 @@ def writable_planet(context, planet):
         raise HTTPException(409,"行星已归档，恢复后才能编辑地块")
 
 
+def hydrology_protection(db,root,planet):
+    """Read only relevant anonymous coordinates of an active planet.
+
+    This endpoint is scoped to the explicit flight, not called by the default
+    workbench or knowledge scans. Existing imported rows plus historical
+    before/after positions are retained in the protection set. A move away
+    from an old river lot therefore cannot make a river move on reopening.
+    """
+    raw=db.scalar(text("SELECT data FROM sky WHERE id=1")) if has(db,"sky") else None
+    bodies={body["id"]:body for body in json.loads(raw or "[]")}
+    body=bodies.get(planet)
+    if not is_planet(body,bodies):
+        raise HTTPException(404,"行星不存在或不是可布置的行星")
+    if not active_body(planet,bodies):
+        raise HTTPException(409,"行星已归档，恢复后才能查看自然景观")
+    footprints=set()
+    if hydrology_guard.family(body):
+        queries=[]
+        if has(db,TABLE):
+            queries.append(f"SELECT json_extract(record,'$.x') AS x,json_extract(record,'$.z') AS z FROM {TABLE} WHERE planet_id=:planet")
+        if has(db,HISTORY):
+            for col in ("before","after"):
+                queries.append(f"SELECT json_extract({col},'$.x') AS x,json_extract({col},'$.z') AS z FROM {HISTORY} WHERE json_extract({col},'$.planetId')=:planet")
+        if queries:
+            for x,z in db.execute(text(" UNION ".join(queries)),dict(planet=planet)):
+                if type(x) is not int or type(z) is not int or not -X_LIMIT<=x<=X_LIMIT or not -Z_LIMIT<=z<=Z_LIMIT:
+                    raise HTTPException(409,"历史地块坐标异常，无法安全生成水域")
+                if hydrology_guard.conflicts(body,x,z):
+                    footprints.add((x,z))
+    positions=[dict(x=x,z=z) for x,z in sorted(footprints)]
+    workspace=db.scalar(text("SELECT id FROM workspaces"))
+    manifest=json.loads((root/"universe.json").read_text("utf8"))
+    revision=digest(dict(workspace=workspace,instance=manifest.get("profileInstanceId"),planet=planet,
+        atlasVersion=hydrology_guard.VERSION,recipe=body.get("environmentRecipe"),footprints=positions))
+    return dict(workspaceId=workspace,planetId=planet,revision=revision,footprints=positions)
+
+
 def plan_place(db,context,data):
     writable_planet(context,data.planetId)
     source=resolve(data.noteId,context["aliases"])
@@ -443,7 +487,7 @@ def plan_place(db,context,data):
     if uid in context["notes"] or uid in context["bodyIds"] or any(row["knowledgeId"]==uid for row in context["layout"]):
         raise HTTPException(409,"正式知识身份冲突")
     planet=context["planetId"]
-    x,z=choose_position(context["layout"],planet)
+    x,z=choose_position(context["layout"],planet,context["bodies"][planet])
     entry=dict(id="plot:"+uid,knowledgeId=uid,sourceNoteId=source,noteRefs=refs,
                planetId=planet,x=x,z=z,scale=1,name=data.name or label(context["notes"][source]),
                recipe=recipe(uid),**grouping(planet,x,z))
@@ -463,6 +507,8 @@ def plan_move(db,context,data):
         raise HTTPException(422,"位置没有变化")
     if collision(context["layout"],data.planetId,data.x,data.z,entry["id"]):
         raise HTTPException(409,"新位置与其他地块重叠")
+    if hydrology_guard.conflicts(context["bodies"][data.planetId],data.x,data.z):
+        raise HTTPException(409,"新位置位于新增河道及安全岸带，请选择其他地块位置")
     next_entry={**entry,"x":data.x,"z":data.z,**grouping(data.planetId,data.x,data.z)}
     evidence=independent_tasks(db,context)
     before,after=decorate(entry,context,evidence),decorate(next_entry,context,evidence)
@@ -534,6 +580,15 @@ def router(active_workspace,database,authorize,structure,record_link):
             root=active_workspace(path)
             with database(root).begin() as db:
                 return navigation(db,load_context(db,root))
+
+    # POST provides the existing same-origin + X-Session authentication in
+    # real browsers; the operation itself is strictly read-only.
+    @api.post("/hydrology-protection",dependencies=[Depends(authorize)])
+    def read_hydrology_protection(data:HydrologyRead):
+        with notes.lock:
+            root=active_workspace(data.path)
+            with database(root).begin() as db:
+                return hydrology_protection(db,root,data.planetId)
 
     @api.post("/place-preview",dependencies=[Depends(authorize)])
     def place_preview(data:Place):

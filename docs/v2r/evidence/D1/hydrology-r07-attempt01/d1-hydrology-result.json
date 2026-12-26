@@ -1,0 +1,4027 @@
+{
+  "status": "failed",
+  "boundary": "Actual hydrology browser evidence, real water and route travel; no personal or paid model data. Does not imply final creator signature.",
+  "indexSHA256": "8a388f4bac1d97431098740c17396a90ecc8351ff0f1887c02427d1eb2c7c2ec",
+  "cases": {
+    "temperate-coast": {
+      "stations": {
+        "spring": {
+          "actualChart": [
+            -604.6565275842065,
+            -882.2615951344148
+          ],
+          "target": [
+            -606.5410810472293,
+            -883.8757916213671
+          ],
+          "route": [
+            {
+              "chart": [
+                0.0054740586331418805,
+                0.035581381115422216
+              ],
+              "distance": 1072.0065479435855,
+              "frame": 985
+            },
+            {
+              "chart": [
+                -25.309280753919506,
+                -30.857093875971486
+              ],
+              "distance": 1032.2166944859264,
+              "frame": 1041
+            },
+            {
+              "chart": [
+                -51.5199389185028,
+                -62.84307823889622
+              ],
+              "distance": 991.0313742026832,
+              "frame": 1098
+            },
+            {
+              "chart": [
+                -77.55300810188783,
+                -94.61234321689193
+              ],
+              "distance": 950.1395541212615,
+              "frame": 1155
+            },
+            {
+              "chart": [
+                -103.64477556127399,
+                -126.45324023051245
+              ],
+              "distance": 909.1719394189721,
+              "frame": 1212
+            },
+            {
+              "chart": [
+                -125.93090898583208,
+                -160.5551058392476
+              ],
+              "distance": 868.4347712806077,
+              "frame": 1284
+            },
+            {
+              "chart": [
+                -148.6402417665964,
+                -195.30457219425853
+              ],
+              "distance": 826.9241215717699,
+              "frame": 1341
+            },
+            {
+              "chart": [
+                -170.64129458277753,
+                -228.9702667825014
+              ],
+              "distance": 786.7082498005374,
+              "frame": 1398
+            },
+            {
+              "chart": [
+                -192.7734299802813,
+                -262.8365690339964
+              ],
+              "distance": 746.2528961829129,
+              "frame": 1456
+            },
+            {
+              "chart": [
+                -213.7435158594766,
+                -294.9247433779652
+              ],
+              "distance": 707.9217926045424,
+              "frame": 1512
+            },
+            {
+              "chart": [
+                -233.61698610348003,
+                -325.3349120297713
+              ],
+              "distance": 671.5953355738618,
+              "frame": 1568
+            },
+            {
+              "chart": [
+                -252.39003141478904,
+                -354.0612424255512
+              ],
+              "distance": 637.2804896553203,
+              "frame": 1624
+            },
+            {
+              "chart": [
+                -270.6803149135633,
+                -382.0488741430284
+              ],
+              "distance": 603.8482502530784,
+              "frame": 1681
+            },
+            {
+              "chart": [
+                -287.9642830281004,
+                -408.4966678538873
+              ],
+              "distance": 572.2556138213567,
+              "frame": 1737
+            },
+            {
+              "chart": [
+                -304.9416589409459,
+                -434.4753326292578
+              ],
+              "distance": 541.2235988546347,
+              "frame": 1793
+            },
+            {
+              "chart": [
+                -321.452258552702,
+                -459.73975476868384
+              ],
+              "distance": 511.0450219583562,
+              "frame": 1849
+            },
+            {
+              "chart": [
+                -337.4320230538782,
+                -484.19191049653375
+              ],
+              "distance": 481.8369951810246,
+              "frame": 1905
+            },
+            {
+              "chart": [
+                -354.12433059617337,
+                -509.7344110897105
+              ],
+              "distance": 451.32691979806003,
+              "frame": 1964
+            },
+            {
+              "chart": [
+                -369.6636034940179,
+                -533.512556632682
+              ],
+              "distance": 422.92474011780007,
+              "frame": 2020
+            },
+            {
+              "chart": [
+                -385.06280983503194,
+                -557.0763859423761
+              ],
+              "distance": 394.77902194935,
+              "frame": 2078
+            },
+            {
+              "chart": [
+                -399.8935453153197,
+                -579.7703548651842
+              ],
+              "distance": 367.6728446441749,
+              "frame": 2134
+            },
+            {
+              "chart": [
+                -414.6695687140872,
+                -602.3806155305643
+              ],
+              "distance": 340.667303108765,
+              "frame": 2191
+            },
+            {
+              "chart": [
+                -429.74109063266064,
+                -625.4430602529995
+              ],
+              "distance": 313.1225211528331,
+              "frame": 2249
+            },
+            {
+              "chart": [
+                -444.27792676270343,
+                -647.6873406070184
+              ],
+              "distance": 286.55595549721386,
+              "frame": 2306
+            },
+            {
+              "chart": [
+                -457.9889531158272,
+                -668.6679767628577
+              ],
+              "distance": 261.4997864035879,
+              "frame": 2362
+            },
+            {
+              "chart": [
+                -471.6203954507794,
+                -689.5268436151349
+              ],
+              "distance": 236.59058517393547,
+              "frame": 2419
+            },
+            {
+              "chart": [
+                -485.39800147579433,
+                -710.609380942391
+              ],
+              "distance": 211.41640143949718,
+              "frame": 2477
+            },
+            {
+              "chart": [
+                -499.09533123934,
+                -731.5690896729561
+              ],
+              "distance": 186.3918469520103,
+              "frame": 2534
+            },
+            {
+              "chart": [
+                -512.3207453354712,
+                -751.806681002249
+              ],
+              "distance": 162.23354043280094,
+              "frame": 2592
+            },
+            {
+              "chart": [
+                -525.1517340352258,
+                -771.4407299587672
+              ],
+              "distance": 138.80154501342184,
+              "frame": 2649
+            },
+            {
+              "chart": [
+                -538.0421051070095,
+                -791.1656553067694
+              ],
+              "distance": 115.27046057134538,
+              "frame": 2705
+            },
+            {
+              "chart": [
+                -551.9779422988473,
+                -812.4903696925062
+              ],
+              "distance": 89.84995589334854,
+              "frame": 2762
+            },
+            {
+              "chart": [
+                -565.5006668751241,
+                -833.182946559259
+              ],
+              "distance": 65.22330975892613,
+              "frame": 2819
+            },
+            {
+              "chart": [
+                -581.1765967084234,
+                -852.8314646316238
+              ],
+              "distance": 40.08874285905748,
+              "frame": 2892
+            },
+            {
+              "chart": [
+                -596.4955441035614,
+                -872.0324948574172
+              ],
+              "distance": 15.52985803945362,
+              "frame": 2948
+            },
+            {
+              "chart": [
+                -604.6565275842065,
+                -882.2615951344148
+              ],
+              "distance": 2.481364957736,
+              "frame": 2978
+            }
+          ],
+          "water": {
+            "water": true,
+            "bed": 210.733052013679,
+            "waterDepth": 4.998534285797433,
+            "waterSurface": 215.73158629947645,
+            "groundHeight": 215.73158629947645,
+            "hydrologyId": "mountain-spring-to-tidebay"
+          },
+          "pose": {
+            "planetId": "a6905e79-95f9-4664-8ff5-d7336adf9d94",
+            "frame": 3408,
+            "position": [
+              -608.4843154898017,
+              36217.23835066993,
+              -887.8467664000246
+            ],
+            "quaternion": [
+              -0.39605144076508514,
+              0.3003466675235841,
+              0.1375861660691339,
+              0.8567410241617793
+            ],
+            "forward": [
+              -0.4056562244734162,
+              -0.7612741269160762,
+              -0.5058702711507559
+            ],
+            "up": [
+              -0.4736568864605398,
+              0.648426606348594,
+              -0.5959799410112331
+            ],
+            "target": [
+              -646.3286225825116,
+              36146.21789023414,
+              -935.0401994980941
+            ],
+            "cameraFov": 46,
+            "normal": [
+              -0.016793543756273573,
+              0.9995586763543434,
+              -0.0245036612133591
+            ],
+            "heading": [
+              -0.6233985847221869,
+              -0.029627903357164868,
+              -0.7813426853238169
+            ],
+            "pitch": -0.8356462110370514,
+            "elapsed": 20.667508000000407,
+            "travelMeters": 46848.492799795764,
+            "altitude": 233.22893135582854,
+            "terrainHeight": 215.8873065882508,
+            "analyticTerrainHeight": 215.73158629947645,
+            "clearance": 17.34162476757774,
+            "radius": 36000,
+            "cloudAltitudeBand": [
+              850,
+              2400
+            ],
+            "insideCloudBand": false,
+            "insideCloud": false,
+            "cloudDensity": 0,
+            "cloudInsideCount": 0,
+            "cloudInstanceIds": [],
+            "meshGroundHeight": 215.8873065882508,
+            "meshClearance": 17.34162476757774,
+            "hydrology": {
+              "water": true,
+              "bed": 210.733052013679,
+              "groundHeight": 215.73158629947645,
+              "waterSurface": 215.73158629947645,
+              "waterDepth": 4.998534285797433,
+              "hydrologyId": "mountain-spring-to-tidebay",
+              "groundClearance": 17.34162476757774,
+              "bedClearance": 22.49587934214952,
+              "waterSurfaceClearance": 17.49734505635209,
+              "surfaceMeshHeight": 215.8873065882508
+            },
+            "hydrologyProtection": {
+              "revision": "51c229bd3f93cebff01f160cea18009892fb0a1ff863041434ac38c7da18289d",
+              "protectedCount": 0,
+              "status": "unchanged",
+              "blocked": []
+            },
+            "worldGenerationId": "sphere-a8-v2r:a6905e79-95f9-4664-8ff5-d7336adf9d94",
+            "terrainFamily": "temperate-coast",
+            "environmentRecipe": {
+              "version": 1,
+              "visualType": "temperate-coast",
+              "seed": 3597322596
+            },
+            "speed": 14.586227921946476,
+            "drawCalls": 6,
+            "triangles": 193838,
+            "terrainDraws": 1,
+            "cloudDraws": 1,
+            "waterTerrainDraws": 1,
+            "submergedBedDraws": 1,
+            "renderedAssetIds": [
+              "A8-nested-sphere-terrain-v2r-adapted",
+              "A8-cloud-banks-v2r-adapted"
+            ],
+            "biomeDraws": 2,
+            "drawnBiomes": [
+              "grove-habitat-0",
+              "grove-habitat-1"
+            ],
+            "townDraws": 0,
+            "drawnTownComponents": [],
+            "drawnSettlements": [],
+            "waterfrontDraws": 0,
+            "drawnWaterfrontComponents": [],
+            "drawnWaterfronts": [],
+            "selectedPlotId": "",
+            "relatedPlotIds": [],
+            "renderedPlotIds": [],
+            "landscapeDraws": 0,
+            "drawnRelationIds": [],
+            "relationshipDraws": 0,
+            "landscapeRevision": "dca6b22f559f42363b179326aa0e7982dd1cee3e80ad49d5cb3a5963bb5fa0b1",
+            "navigationLayers": {
+              "relations": true,
+              "jump": false,
+              "learning": false,
+              "candidates": false
+            },
+            "drawnNavigation": {
+              "relations": [],
+              "jump": [],
+              "learning": [],
+              "candidates": []
+            },
+            "learningRouteId": "",
+            "activeView": "surface",
+            "drawingBuffer": [
+              906,
+              621
+            ],
+            "paused": false,
+            "input": {
+              "forward": 0,
+              "strafe": 0,
+              "lift": -1,
+              "yaw": 0,
+              "pitch": 0
+            }
+          },
+          "actualStation": {
+            "id": "spring",
+            "hydrologyStation": "spring",
+            "stationIndex": "0",
+            "chartX": "-606.5410810472293",
+            "chartZ": "-883.8757916213671",
+            "hydrologyId": "basin",
+            "waterSurface": "216",
+            "waterDepth": "8"
+          }
+        },
+        "river": {
+          "actualChart": [
+            459.55396301924395,
+            71.35893613576036
+          ],
+          "target": [
+            463.4589189527706,
+            76.12420837863296
+          ],
+          "route": [
+            {
+              "chart": [
+                -604.6565275842065,
+                -882.2615951344148
+              ],
+              "distance": 1435.0518999347153,
+              "frame": 3497
+            },
+            {
+              "chart": [
+                -579.7648760172814,
+                -861.9074569265986
+              ],
+              "distance": 1402.9323902123806,
+              "frame": 4434
+            },
+            {
+              "chart": [
+                -554.5740825239317,
+                -841.3084975440821
+              ],
+              "distance": 1370.4283863056612,
+              "frame": 4491
+            },
+            {
+              "chart": [
+                -529.2619338327744,
+                -820.6100910778763
+              ],
+              "distance": 1337.7694477663242,
+              "frame": 4547
+            },
+            {
+              "chart": [
+                -504.9121534986724,
+                -800.6984371223776
+              ],
+              "distance": 1306.3538898874795,
+              "frame": 4602
+            },
+            {
+              "chart": [
+                -478.46864192896174,
+                -779.0744434617957
+              ],
+              "distance": 1272.239075039867,
+              "frame": 4659
+            },
+            {
+              "chart": [
+                -452.3961595532805,
+                -757.7536283816247
+              ],
+              "distance": 1238.6051717417024,
+              "frame": 4716
+            },
+            {
+              "chart": [
+                -425.481542743715,
+                -735.743919114732
+              ],
+              "distance": 1203.8874535772618,
+              "frame": 4773
+            },
+            {
+              "chart": [
+                -397.8406491449633,
+                -713.1400384136076
+              ],
+              "distance": 1168.2358483071241,
+              "frame": 4830
+            },
+            {
+              "chart": [
+                -370.25547519228024,
+                -690.5814699723169
+              ],
+              "distance": 1132.659387556665,
+              "frame": 4888
+            },
+            {
+              "chart": [
+                -342.7813710635264,
+                -668.1134802854555
+              ],
+              "distance": 1097.229758288403,
+              "frame": 4945
+            },
+            {
+              "chart": [
+                -314.3763131887903,
+                -644.8839037052778
+              ],
+              "distance": 1060.6037648676913,
+              "frame": 5001
+            },
+            {
+              "chart": [
+                -286.09998884573037,
+                -621.7593382756135
+              ],
+              "distance": 1024.1484272071073,
+              "frame": 5057
+            },
+            {
+              "chart": [
+                -257.4306815153937,
+                -598.3131170160573
+              ],
+              "distance": 987.191735150114,
+              "frame": 5113
+            },
+            {
+              "chart": [
+                -227.6220467014435,
+                -573.9348452509273
+              ],
+              "distance": 948.7727200416971,
+              "frame": 5169
+            },
+            {
+              "chart": [
+                -198.27384484704453,
+                -549.9328384815843
+              ],
+              "distance": 910.9542670241345,
+              "frame": 5225
+            },
+            {
+              "chart": [
+                -168.56116582503734,
+                -525.632457187793
+              ],
+              "distance": 872.6743219071883,
+              "frame": 5281
+            },
+            {
+              "chart": [
+                -138.23099794837188,
+                -500.826762284434
+              ],
+              "distance": 833.6085284170016,
+              "frame": 5339
+            },
+            {
+              "chart": [
+                -107.08794837058838,
+                -475.3559289445205
+              ],
+              "distance": 793.5074477750431,
+              "frame": 5396
+            },
+            {
+              "chart": [
+                -73.38851876828257,
+                -447.79395624330493
+              ],
+              "distance": 750.1302650929904,
+              "frame": 5453
+            },
+            {
+              "chart": [
+                -38.96485160158001,
+                -419.6392562995664
+              ],
+              "distance": 705.840674747342,
+              "frame": 5509
+            },
+            {
+              "chart": [
+                -4.20654325422693,
+                -391.21045713507687
+              ],
+              "distance": 661.1449720992331,
+              "frame": 5565
+            },
+            {
+              "chart": [
+                31.7402153616108,
+                -361.8092021621257
+              ],
+              "distance": 614.952608823064,
+              "frame": 5622
+            },
+            {
+              "chart": [
+                64.81345468888061,
+                -328.3247068272986
+              ],
+              "distance": 567.8883087275412,
+              "frame": 5694
+            },
+            {
+              "chart": [
+                98.4387933722099,
+                -294.2807867704432
+              ],
+              "distance": 520.0380298691966,
+              "frame": 5751
+            },
+            {
+              "chart": [
+                132.37807487090512,
+                -259.918545307711
+              ],
+              "distance": 471.74066776467487,
+              "frame": 5808
+            },
+            {
+              "chart": [
+                167.14313942655585,
+                -224.71973957534445
+              ],
+              "distance": 422.26783232536644,
+              "frame": 5868
+            },
+            {
+              "chart": [
+                200.5225477619318,
+                -190.92341126351866
+              ],
+              "distance": 374.7665492697365,
+              "frame": 5924
+            },
+            {
+              "chart": [
+                233.59129437648448,
+                -157.44117405213424
+              ],
+              "distance": 327.7070531715406,
+              "frame": 5980
+            },
+            {
+              "chart": [
+                267.59330082235414,
+                -123.01353958896149
+              ],
+              "distance": 279.3191418990387,
+              "frame": 6037
+            },
+            {
+              "chart": [
+                300.97740776370983,
+                -89.21107769608892
+              ],
+              "distance": 231.81026357711386,
+              "frame": 6093
+            },
+            {
+              "chart": [
+                335.01943134544496,
+                -54.74198341714183
+              ],
+              "distance": 183.3648334113193,
+              "frame": 6149
+            },
+            {
+              "chart": [
+                370.37575445506826,
+                -18.94159766951554
+              ],
+              "distance": 133.0487992899241,
+              "frame": 6206
+            },
+            {
+              "chart": [
+                405.5653810078831,
+                16.690507332106822
+              ],
+              "distance": 82.97003408378214,
+              "frame": 6262
+            },
+            {
+              "chart": [
+                441.83300997383054,
+                53.414701539397946
+              ],
+              "distance": 31.359235323053753,
+              "frame": 6318
+            },
+            {
+              "chart": [
+                459.55396301924395,
+                71.35893613576036
+              ],
+              "distance": 6.160884708503888,
+              "frame": 6346
+            }
+          ],
+          "water": {
+            "water": true,
+            "bed": 62.60206478450237,
+            "waterDepth": 4.951000491146978,
+            "waterSurface": 67.55306527564935,
+            "groundHeight": 67.55306527564935,
+            "hydrologyId": "mountain-spring-to-tidebay"
+          },
+          "pose": {
+            "planetId": "a6905e79-95f9-4664-8ff5-d7336adf9d94",
+            "frame": 6987,
+            "position": [
+              460.6139571136485,
+              36081.029323536044,
+              71.52353062731896
+            ],
+            "quaternion": [
+              0.1399160721021708,
+              0.8636849252016385,
+              0.3313300504486893,
+              -0.3531178845889978
+            ],
+            "forward": [
+              0.5172483890208297,
+              -0.6711432744791036,
+              0.5310563145061199
+            ],
+            "up": [
+              0.4756839375665551,
+              0.7412877808743382,
+              0.47351580487622214
+            ],
+            "target": [
+              478.00182241326195,
+              36058.468114838084,
+              89.37556431005648
+            ],
+            "cameraFov": 46,
+            "normal": [
+              0.012765032807652826,
+              0.9999165590529039,
+              0.0019821375381198474
+            ],
+            "heading": [
+              0.7026081114966476,
+              -0.010379975141323328,
+              0.7115012985056176
+            ],
+            "pitch": -0.725396211037059,
+            "elapsed": 42.09450000000074,
+            "travelMeters": 48829.21046148263,
+            "altitude": 84.04021002622176,
+            "terrainHeight": 67.55372016321053,
+            "analyticTerrainHeight": 67.55306527564935,
+            "clearance": 16.48648986301123,
+            "radius": 36000,
+            "cloudAltitudeBand": [
+              850,
+              2400
+            ],
+            "insideCloudBand": false,
+            "insideCloud": false,
+            "cloudDensity": 0,
+            "cloudInsideCount": 0,
+            "cloudInstanceIds": [],
+            "meshGroundHeight": 67.55372016321053,
+            "meshClearance": 16.48648986301123,
+            "hydrology": {
+              "water": true,
+              "bed": 62.60206478450237,
+              "groundHeight": 67.55306527564935,
+              "waterSurface": 67.55306527564935,
+              "waterDepth": 4.951000491146978,
+              "hydrologyId": "mountain-spring-to-tidebay",
+              "groundClearance": 16.48648986301123,
+              "bedClearance": 21.43814524171939,
+              "waterSurfaceClearance": 16.487144750572412,
+              "surfaceMeshHeight": 67.55372016321053
+            },
+            "hydrologyProtection": {
+              "revision": "51c229bd3f93cebff01f160cea18009892fb0a1ff863041434ac38c7da18289d",
+              "protectedCount": 0,
+              "status": "unchanged",
+              "blocked": []
+            },
+            "worldGenerationId": "sphere-a8-v2r:a6905e79-95f9-4664-8ff5-d7336adf9d94",
+            "terrainFamily": "temperate-coast",
+            "environmentRecipe": {
+              "version": 1,
+              "visualType": "temperate-coast",
+              "seed": 3597322596
+            },
+            "speed": 0,
+            "drawCalls": 9,
+            "triangles": 197670,
+            "terrainDraws": 1,
+            "cloudDraws": 1,
+            "waterTerrainDraws": 1,
+            "submergedBedDraws": 1,
+            "renderedAssetIds": [
+              "A8-nested-sphere-terrain-v2r-adapted",
+              "A8-cloud-banks-v2r-adapted"
+            ],
+            "biomeDraws": 2,
+            "drawnBiomes": [
+              "grove-habitat-0",
+              "grove-habitat-1"
+            ],
+            "townDraws": 0,
+            "drawnTownComponents": [],
+            "drawnSettlements": [],
+            "waterfrontDraws": 3,
+            "drawnWaterfrontComponents": [
+              "public-town:gable",
+              "public-town:drum",
+              "public-town:box"
+            ],
+            "drawnWaterfronts": [
+              {
+                "id": "public-waterfront:temperate-coast",
+                "lod": 2,
+                "waterId": "mountain-spring-to-tidebay",
+                "west": [
+                  406,
+                  100
+                ],
+                "east": [
+                  529,
+                  100
+                ],
+                "midpoint": [
+                  467.5,
+                  100
+                ],
+                "deck": 67.06458315681408,
+                "span": 123,
+                "surface": 65.06458315681408,
+                "waterPoints": 36,
+                "routePointCount": 31,
+                "routeStart": [
+                  132.71428571428572,
+                  10.142857142857142
+                ],
+                "routeEnd": [
+                  406,
+                  100
+                ]
+              }
+            ],
+            "selectedPlotId": "",
+            "relatedPlotIds": [],
+            "renderedPlotIds": [],
+            "landscapeDraws": 3,
+            "drawnRelationIds": [],
+            "relationshipDraws": 0,
+            "landscapeRevision": "dca6b22f559f42363b179326aa0e7982dd1cee3e80ad49d5cb3a5963bb5fa0b1",
+            "navigationLayers": {
+              "relations": true,
+              "jump": false,
+              "learning": false,
+              "candidates": false
+            },
+            "drawnNavigation": {
+              "relations": [],
+              "jump": [],
+              "learning": [],
+              "candidates": []
+            },
+            "learningRouteId": "",
+            "activeView": "surface",
+            "drawingBuffer": [
+              906,
+              621
+            ],
+            "paused": false,
+            "input": {
+              "forward": 0,
+              "strafe": 0,
+              "lift": 0,
+              "yaw": 0,
+              "pitch": 0
+            }
+          },
+          "actualStation": {
+            "id": "river",
+            "hydrologyStation": "river",
+            "stationIndex": "1",
+            "chartX": "463.4589189527706",
+            "chartZ": "76.12420837863296",
+            "hydrologyId": "mountain-spring-to-tidebay",
+            "waterSurface": "67.0000000000042",
+            "waterDepth": "5"
+          }
+        },
+        "receiving-water": {
+          "actualChart": [
+            447.4751842602579,
+            1150.207589433225
+          ],
+          "target": [
+            448.4589189527706,
+            1156.124208378633
+          ],
+          "route": [
+            {
+              "chart": [
+                459.55396301924395,
+                71.35893613576036
+              ],
+              "distance": 1084.822011146064,
+              "frame": 7055
+            },
+            {
+              "chart": [
+                460.2169211427679,
+                103.50448124527843
+              ],
+              "distance": 1052.6853948667656,
+              "frame": 7700
+            },
+            {
+              "chart": [
+                460.8806661638468,
+                135.70002026910225
+              ],
+              "distance": 1020.4997910253442,
+              "frame": 7756
+            },
+            {
+              "chart": [
+                461.5357197741463,
+                167.48560167951663
+              ],
+              "distance": 988.7250868546282,
+              "frame": 7811
+            },
+            {
+              "chart": [
+                462.2165469711781,
+                200.53406574651092
+              ],
+              "distance": 955.6891717626461,
+              "frame": 7867
+            },
+            {
+              "chart": [
+                462.8980306558979,
+                233.6269199462527
+              ],
+              "distance": 922.6102834414268,
+              "frame": 7924
+            },
+            {
+              "chart": [
+                463.5983028795451,
+                267.64521289300654
+              ],
+              "distance": 888.6079711350951,
+              "frame": 7980
+            },
+            {
+              "chart": [
+                464.3026134954801,
+                301.87306073495125
+              ],
+              "distance": 854.398060570897,
+              "frame": 8036
+            },
+            {
+              "chart": [
+                465.03237306777834,
+                337.3518346086877
+              ],
+              "distance": 818.9400951413805,
+              "frame": 8093
+            },
+            {
+              "chart": [
+                465.7643483161496,
+                372.9528291797
+              ],
+              "distance": 783.3625514931192,
+              "frame": 8149
+            },
+            {
+              "chart": [
+                466.515257265913,
+                409.4898100613568
+              ],
+              "distance": 746.8527004060974,
+              "frame": 8206
+            },
+            {
+              "chart": [
+                467.27127781198755,
+                446.2909850026427
+              ],
+              "distance": 710.0824669390146,
+              "frame": 8262
+            },
+            {
+              "chart": [
+                468.04439077201954,
+                483.94025848565116
+              ],
+              "distance": 672.4692210057747,
+              "frame": 8319
+            },
+            {
+              "chart": [
+                468.80639949589244,
+                521.0647092825956
+              ],
+              "distance": 635.3853849094759,
+              "frame": 8375
+            },
+            {
+              "chart": [
+                469.5859453020801,
+                559.0599435726539
+              ],
+              "distance": 597.4379361495794,
+              "frame": 8433
+            },
+            {
+              "chart": [
+                470.35892332797937,
+                596.7514527707443
+              ],
+              "distance": 559.8012950217219,
+              "frame": 8489
+            },
+            {
+              "chart": [
+                471.1398271719916,
+                634.8460305618761
+              ],
+              "distance": 521.7713697258669,
+              "frame": 8545
+            },
+            {
+              "chart": [
+                471.93348417095757,
+                673.5798539906607
+              ],
+              "distance": 483.11500614645365,
+              "frame": 8601
+            },
+            {
+              "chart": [
+                472.737478678031,
+                712.835805135798
+              ],
+              "distance": 443.95276428007,
+              "frame": 8657
+            },
+            {
+              "chart": [
+                473.55389021310907,
+                752.7161970946948
+              ],
+              "distance": 404.18780430713053,
+              "frame": 8714
+            },
+            {
+              "chart": [
+                474.39608394775433,
+                793.8752156454547
+              ],
+              "distance": 363.176361103224,
+              "frame": 8772
+            },
+            {
+              "chart": [
+                475.2324051230078,
+                834.7665652625287
+              ],
+              "distance": 322.47101319474496,
+              "frame": 8829
+            },
+            {
+              "chart": [
+                471.70482568169336,
+                874.8728370964578
+              ],
+              "distance": 282.21039319584554,
+              "frame": 8901
+            },
+            {
+              "chart": [
+                468.10626779825617,
+                915.7807291553813
+              ],
+              "distance": 241.14519759222625,
+              "frame": 8959
+            },
+            {
+              "chart": [
+                464.56133792711444,
+                956.0736963220095
+              ],
+              "distance": 200.69752183557873,
+              "frame": 9015
+            },
+            {
+              "chart": [
+                460.9894266433969,
+                996.6680363441696
+              ],
+              "distance": 159.94775529174905,
+              "frame": 9071
+            },
+            {
+              "chart": [
+                457.43721048211773,
+                1037.0332617430802
+              ],
+              "distance": 119.42890474813059,
+              "frame": 9127
+            },
+            {
+              "chart": [
+                453.86967758254843,
+                1077.5672377303163
+              ],
+              "distance": 78.74308824519281,
+              "frame": 9183
+            },
+            {
+              "chart": [
+                450.30274225910983,
+                1118.0891164630327
+              ],
+              "distance": 38.079757108116716,
+              "frame": 9239
+            },
+            {
+              "chart": [
+                447.4751842602579,
+                1150.207589433225
+              ],
+              "distance": 5.997842419605182,
+              "frame": 9285
+            }
+          ],
+          "water": {
+            "water": true,
+            "bed": -4.99793372694606,
+            "waterDepth": 4.99793372694606,
+            "waterSurface": 0,
+            "groundHeight": 0,
+            "hydrologyId": "mountain-spring-to-tidebay"
+          },
+          "pose": {
+            "planetId": "a6905e79-95f9-4664-8ff5-d7336adf9d94",
+            "frame": 9871,
+            "position": [
+              447.5989094598305,
+              35995.845048401636,
+              1150.5256174905528
+            ],
+            "quaternion": [
+              -0.008910036212138239,
+              0.9299217691034606,
+              0.3650687340575277,
+              0.04348487111424604
+            ],
+            "forward": [
+              -0.07436950527084722,
+              -0.6797456295908902,
+              0.7296677707956231
+            ],
+            "up": [
+              -0.048321206971000084,
+              0.733290861336665,
+              0.6781958224856577
+            ],
+            "target": [
+              446.85521440712205,
+              35989.04759210573,
+              1157.822295198509
+            ],
+            "cameraFov": 46,
+            "normal": [
+              0.012427431532554606,
+              0.999412398781999,
+              0.03194395257814435
+            ],
+            "heading": [
+              -0.08781412928947409,
+              -0.030732156263345023,
+              0.9956627005510136
+            ],
+            "pitch": -0.7167820110370536,
+            "elapsed": 59.327476000000004,
+            "travelMeters": 50367.24708204088,
+            "altitude": 17.008686574627063,
+            "terrainHeight": 0,
+            "analyticTerrainHeight": 0,
+            "clearance": 17.008686574627063,
+            "radius": 36000,
+            "cloudAltitudeBand": [
+              850,
+              2400
+            ],
+            "insideCloudBand": false,
+            "insideCloud": false,
+            "cloudDensity": 0,
+            "cloudInsideCount": 0,
+            "cloudInstanceIds": [],
+            "meshGroundHeight": -0.008008880176930688,
+            "meshClearance": 17.016695454803994,
+            "hydrology": {
+              "water": true,
+              "bed": -4.99793372694606,
+              "groundHeight": 0,
+              "waterSurface": 0,
+              "waterDepth": 4.99793372694606,
+              "hydrologyId": "mountain-spring-to-tidebay",
+              "groundClearance": 17.008686574627063,
+              "bedClearance": 22.006620301573122,
+              "waterSurfaceClearance": 17.008686574627063,
+              "surfaceMeshHeight": -0.008008880176930688
+            },
+            "hydrologyProtection": {
+              "revision": "51c229bd3f93cebff01f160cea18009892fb0a1ff863041434ac38c7da18289d",
+              "protectedCount": 0,
+              "status": "unchanged",
+              "blocked": []
+            },
+            "worldGenerationId": "sphere-a8-v2r:a6905e79-95f9-4664-8ff5-d7336adf9d94",
+            "terrainFamily": "temperate-coast",
+            "environmentRecipe": {
+              "version": 1,
+              "visualType": "temperate-coast",
+              "seed": 3597322596
+            },
+            "speed": 14.286249426643444,
+            "drawCalls": 6,
+            "triangles": 193838,
+            "terrainDraws": 1,
+            "cloudDraws": 1,
+            "waterTerrainDraws": 1,
+            "submergedBedDraws": 1,
+            "renderedAssetIds": [
+              "A8-nested-sphere-terrain-v2r-adapted",
+              "A8-cloud-banks-v2r-adapted"
+            ],
+            "biomeDraws": 2,
+            "drawnBiomes": [
+              "grove-habitat-0",
+              "grove-habitat-1"
+            ],
+            "townDraws": 0,
+            "drawnTownComponents": [],
+            "drawnSettlements": [],
+            "waterfrontDraws": 0,
+            "drawnWaterfrontComponents": [],
+            "drawnWaterfronts": [],
+            "selectedPlotId": "",
+            "relatedPlotIds": [],
+            "renderedPlotIds": [],
+            "landscapeDraws": 0,
+            "drawnRelationIds": [],
+            "relationshipDraws": 0,
+            "landscapeRevision": "dca6b22f559f42363b179326aa0e7982dd1cee3e80ad49d5cb3a5963bb5fa0b1",
+            "navigationLayers": {
+              "relations": true,
+              "jump": false,
+              "learning": false,
+              "candidates": false
+            },
+            "drawnNavigation": {
+              "relations": [],
+              "jump": [],
+              "learning": [],
+              "candidates": []
+            },
+            "learningRouteId": "",
+            "activeView": "surface",
+            "drawingBuffer": [
+              906,
+              621
+            ],
+            "paused": false,
+            "input": {
+              "forward": 0,
+              "strafe": 0,
+              "lift": -1,
+              "yaw": 0,
+              "pitch": 0
+            }
+          },
+          "actualStation": {
+            "id": "receiving-water",
+            "hydrologyStation": "receiving-water",
+            "stationIndex": "2",
+            "chartX": "448.4589189527706",
+            "chartZ": "1156.124208378633",
+            "hydrologyId": "mountain-spring-to-tidebay",
+            "waterSurface": "0",
+            "waterDepth": "5"
+          }
+        }
+      },
+      "bridge": {
+        "receipt": {
+          "id": "public-waterfront:temperate-coast",
+          "lod": 1,
+          "waterId": "mountain-spring-to-tidebay",
+          "west": [
+            406,
+            100
+          ],
+          "east": [
+            529,
+            100
+          ],
+          "midpoint": [
+            467.5,
+            100
+          ],
+          "deck": 67.06458315681408,
+          "span": 123,
+          "surface": 65.06458315681408,
+          "waterPoints": 36,
+          "routePointCount": 31,
+          "routeStart": [
+            132.71428571428572,
+            10.142857142857142
+          ],
+          "routeEnd": [
+            406,
+            100
+          ]
+        },
+        "physical": [
+          {
+            "label": "west",
+            "chart": [
+              406.31903445697594,
+              100.22958804248522
+            ],
+            "sample": {
+              "water": false,
+              "bed": 66.67838143905156,
+              "waterDepth": 0,
+              "waterSurface": 0,
+              "groundHeight": 66.67838143905156,
+              "hydrologyId": "mountain-spring-to-tidebay"
+            }
+          },
+          {
+            "label": "middle",
+            "chart": [
+              465.87912612182726,
+              99.32780868287345
+            ],
+            "sample": {
+              "water": true,
+              "bed": 59.47456416894216,
+              "waterDepth": 4.999246962839202,
+              "waterSurface": 64.47381113178136,
+              "groundHeight": 64.47381113178136,
+              "hydrologyId": "mountain-spring-to-tidebay"
+            }
+          },
+          {
+            "label": "east",
+            "chart": [
+              527.5944210610401,
+              100.2742182177547
+            ],
+            "sample": {
+              "water": false,
+              "bed": 65.38281840033966,
+              "waterDepth": 0,
+              "waterSurface": 0,
+              "groundHeight": 65.38281840033966,
+              "hydrologyId": "mountain-spring-to-tidebay"
+            }
+          }
+        ]
+      },
+      "sceneryReturnError": 0.0,
+      "sameFormalData": true,
+      "changes": {
+        "tables": [],
+        "files": [],
+        "database": []
+      },
+      "sameWorld": true,
+      "console": []
+    },
+    "rocky-highland": {
+      "stations": {
+        "spring": {
+          "actualChart": [
+            -517.3345866034521,
+            -866.0427660344727
+          ],
+          "target": [
+            -520.5281621723204,
+            -868.6153127872193
+          ],
+          "route": [
+            {
+              "chart": [
+                0.0054740586331418805,
+                0.035581381115422216
+              ],
+              "distance": 1012.6744997220312,
+              "frame": 485
+            },
+            {
+              "chart": [
+                -21.855650904660518,
+                -36.98132847642448
+              ],
+              "distance": 969.6851846628584,
+              "frame": 695
+            },
+            {
+              "chart": [
+                -43.89321378791612,
+                -74.29699638704471
+              ],
+              "distance": 926.3489956761499,
+              "frame": 752
+            },
+            {
+              "chart": [
+                -65.5800304440049,
+                -111.01875428791062
+              ],
+              "distance": 883.7026355132597,
+              "frame": 808
+            },
+            {
+              "chart": [
+                -87.10174221279003,
+                -147.46094413283922
+              ],
+              "distance": 841.3810581111467,
+              "frame": 864
+            },
+            {
+              "chart": [
+                -109.16268744452161,
+                -184.81620487938122
+              ],
+              "distance": 797.9992316873385,
+              "frame": 921
+            },
+            {
+              "chart": [
+                -131.10448082144225,
+                -221.96970872019276
+              ],
+              "distance": 754.8518668295653,
+              "frame": 979
+            },
+            {
+              "chart": [
+                -153.1122152250476,
+                -259.23486891933163
+              ],
+              "distance": 711.5750160311876,
+              "frame": 1036
+            },
+            {
+              "chart": [
+                -173.8113505700637,
+                -294.2842102544622
+              ],
+              "distance": 670.8716440453621,
+              "frame": 1093
+            },
+            {
+              "chart": [
+                -192.2998319779528,
+                -325.5903051818453
+              ],
+              "distance": 634.5155597989692,
+              "frame": 1149
+            },
+            {
+              "chart": [
+                -208.45526325638215,
+                -352.9459032057229
+              ],
+              "distance": 602.7474049848133,
+              "frame": 1206
+            },
+            {
+              "chart": [
+                -222.52898308573444,
+                -376.77658998202486
+              ],
+              "distance": 575.0728997152656,
+              "frame": 1262
+            },
+            {
+              "chart": [
+                -235.33969073918593,
+                -398.46864903256335
+              ],
+              "distance": 549.8821234391979,
+              "frame": 1318
+            },
+            {
+              "chart": [
+                -247.3641490226424,
+                -418.8293711949589
+              ],
+              "distance": 526.2375616906054,
+              "frame": 1373
+            },
+            {
+              "chart": [
+                -258.75419942549803,
+                -438.11586596131565
+              ],
+              "distance": 503.8406308443016,
+              "frame": 1429
+            },
+            {
+              "chart": [
+                -269.0529316878083,
+                -455.55445832206186
+              ],
+              "distance": 483.5897652336373,
+              "frame": 1485
+            },
+            {
+              "chart": [
+                -283.5230538421903,
+                -480.0563635401001
+              ],
+              "distance": 455.136768910843,
+              "frame": 1622
+            },
+            {
+              "chart": [
+                -297.80709400888935,
+                -504.24318067382245
+              ],
+              "distance": 427.0500261851326,
+              "frame": 1678
+            },
+            {
+              "chart": [
+                -311.1377151002888,
+                -526.8155965303623
+              ],
+              "distance": 400.8383781005671,
+              "frame": 1735
+            },
+            {
+              "chart": [
+                -324.0939600732219,
+                -548.7540904371298
+              ],
+              "distance": 375.36328712009504,
+              "frame": 1791
+            },
+            {
+              "chart": [
+                -337.2200619177971,
+                -570.980198854693
+              ],
+              "distance": 349.5547463052823,
+              "frame": 1849
+            },
+            {
+              "chart": [
+                -349.82998125370096,
+                -592.3322680163269
+              ],
+              "distance": 324.7617431237871,
+              "frame": 1906
+            },
+            {
+              "chart": [
+                -362.4815120222781,
+                -613.7547968113788
+              ],
+              "distance": 299.8876893557345,
+              "frame": 1963
+            },
+            {
+              "chart": [
+                -374.8446958498908,
+                -634.6890747649838
+              ],
+              "distance": 275.5814892095513,
+              "frame": 2019
+            },
+            {
+              "chart": [
+                -387.91447380141204,
+                -656.8198113415543
+              ],
+              "distance": 249.88742420529505,
+              "frame": 2076
+            },
+            {
+              "chart": [
+                -401.5388919801645,
+                -679.8897067113035
+              ],
+              "distance": 223.10490987332315,
+              "frame": 2132
+            },
+            {
+              "chart": [
+                -414.91307988558407,
+                -702.5358932650412
+              ],
+              "distance": 196.81696876859405,
+              "frame": 2188
+            },
+            {
+              "chart": [
+                -429.3185288311528,
+                -726.9282890246072
+              ],
+              "distance": 168.50640912718197,
+              "frame": 2245
+            },
+            {
+              "chart": [
+                -444.43868927715135,
+                -752.5308883680133
+              ],
+              "distance": 138.79914076896523,
+              "frame": 2301
+            },
+            {
+              "chart": [
+                -461.2080632712397,
+                -780.9260608501712
+              ],
+              "distance": 105.8691599990908,
+              "frame": 2357
+            },
+            {
+              "chart": [
+                -480.99312464467624,
+                -814.4276233285526
+              ],
+              "distance": 67.07700709767194,
+              "frame": 2415
+            },
+            {
+              "chart": [
+                -501.43303304086845,
+                -849.0380223406389
+              ],
+              "distance": 27.347655434727738,
+              "frame": 2471
+            },
+            {
+              "chart": [
+                -517.3345866034521,
+                -866.0427660344727
+              ],
+              "distance": 4.100844023995533,
+              "frame": 2535
+            }
+          ],
+          "water": {
+            "water": true,
+            "bed": 397.60475676381355,
+            "waterDepth": 6.995478066113378,
+            "waterSurface": 404.60023482992693,
+            "groundHeight": 404.60023482992693,
+            "hydrologyId": "spring-through-rock-valley"
+          },
+          "pose": {
+            "planetId": "deafc292-198a-4706-86f0-37255afc9869",
+            "frame": 3082,
+            "position": [
+              -523.3272613084453,
+              36407.482536921736,
+              -876.0747892392835
+            ],
+            "quaternion": [
+              -0.3654453130122657,
+              0.3388301140512259,
+              0.1412899781310902,
+              0.8553835508642403
+            ],
+            "forward": [
+              -0.4763918916265215,
+              -0.7209384177911563,
+              -0.503287754018801
+            ],
+            "up": [
+              -0.4893620005654694,
+              0.6929737305541663,
+              -0.5294452201733462
+            ],
+            "target": [
+              -603.7005641951674,
+              36285.85115982594,
+              -960.9857623350297
+            ],
+            "cameraFov": 46,
+            "normal": [
+              -0.014368524565329794,
+              0.9996074079642707,
+              -0.024053595256585632
+            ],
+            "heading": [
+              -0.6828015432808786,
+              -0.027382903942538155,
+              -0.7300905622352095
+            ],
+            "pitch": -0.7777870110370483,
+            "elapsed": 21.641480000000584,
+            "travelMeters": 46747.44882259983,
+            "altitude": 421.78143824146537,
+            "terrainHeight": 404.99516801662685,
+            "analyticTerrainHeight": 404.60023482992693,
+            "clearance": 16.786270224838518,
+            "radius": 36000,
+            "cloudAltitudeBand": [
+              850,
+              2400
+            ],
+            "insideCloudBand": false,
+            "insideCloud": false,
+            "cloudDensity": 0,
+            "cloudInsideCount": 0,
+            "cloudInstanceIds": [],
+            "meshGroundHeight": 404.99516801662685,
+            "meshClearance": 16.786270224838518,
+            "hydrology": {
+              "water": true,
+              "bed": 397.60475676381355,
+              "groundHeight": 404.60023482992693,
+              "waterSurface": 404.60023482992693,
+              "waterDepth": 6.995478066113378,
+              "hydrologyId": "spring-through-rock-valley",
+              "groundClearance": 16.786270224838518,
+              "bedClearance": 24.17668147765181,
+              "waterSurfaceClearance": 17.181203411538434,
+              "surfaceMeshHeight": 404.99516801662685
+            },
+            "hydrologyProtection": {
+              "revision": "2aa6c5f254b6e2c1655875ca3634dfbd8a8c454b8104600cf00c4ed6aeaca611",
+              "protectedCount": 0,
+              "status": "unchanged",
+              "blocked": []
+            },
+            "worldGenerationId": "sphere-a8-v2r:deafc292-198a-4706-86f0-37255afc9869",
+            "terrainFamily": "rocky-highland",
+            "environmentRecipe": {
+              "version": 1,
+              "visualType": "rocky-highland",
+              "seed": 3990196352
+            },
+            "speed": 14.084969685883552,
+            "drawCalls": 6,
+            "triangles": 186357,
+            "terrainDraws": 1,
+            "cloudDraws": 1,
+            "waterTerrainDraws": 1,
+            "submergedBedDraws": 1,
+            "renderedAssetIds": [
+              "A8-nested-sphere-terrain-v2r-adapted",
+              "A8-cloud-banks-v2r-adapted"
+            ],
+            "biomeDraws": 2,
+            "drawnBiomes": [
+              "scree-habitat-0",
+              "scree-habitat-1"
+            ],
+            "townDraws": 0,
+            "drawnTownComponents": [],
+            "drawnSettlements": [],
+            "waterfrontDraws": 0,
+            "drawnWaterfrontComponents": [],
+            "drawnWaterfronts": [],
+            "selectedPlotId": "",
+            "relatedPlotIds": [],
+            "renderedPlotIds": [],
+            "landscapeDraws": 0,
+            "drawnRelationIds": [],
+            "relationshipDraws": 0,
+            "landscapeRevision": "4ddf628e082f12d7e41e29aab1f97a602c4595b6c6379e96c914b1d9199d07bd",
+            "navigationLayers": {
+              "relations": true,
+              "jump": false,
+              "learning": false,
+              "candidates": false
+            },
+            "drawnNavigation": {
+              "relations": [],
+              "jump": [],
+              "learning": [],
+              "candidates": []
+            },
+            "learningRouteId": "",
+            "activeView": "surface",
+            "drawingBuffer": [
+              906,
+              621
+            ],
+            "paused": false,
+            "input": {
+              "forward": 0,
+              "strafe": 0,
+              "lift": -1,
+              "yaw": 0,
+              "pitch": 0
+            }
+          },
+          "actualStation": {
+            "id": "spring",
+            "hydrologyStation": "spring",
+            "stationIndex": "0",
+            "chartX": "-520.5281621723204",
+            "chartZ": "-868.6153127872193",
+            "hydrologyId": "basin",
+            "waterSurface": "405",
+            "waterDepth": "10"
+          }
+        },
+        "river": {
+          "actualChart": [
+            448.4771535891592,
+            36.70083704207311
+          ],
+          "target": [
+            454.4718378276795,
+            41.38468721278066
+          ],
+          "route": [
+            {
+              "chart": [
+                -517.3345866034521,
+                -866.0427660344727
+              ],
+              "distance": 1329.5985519969615,
+              "frame": 3156
+            },
+            {
+              "chart": [
+                -495.0481925639439,
+                -846.1372195158921
+              ],
+              "distance": 1299.7243642550557,
+              "frame": 4112
+            },
+            {
+              "chart": [
+                -472.2422451964116,
+                -825.7674312682533
+              ],
+              "distance": 1269.153965546075,
+              "frame": 4169
+            },
+            {
+              "chart": [
+                -449.0169920791101,
+                -805.0229283208207
+              ],
+              "distance": 1238.0217758180252,
+              "frame": 4226
+            },
+            {
+              "chart": [
+                -426.4329688234093,
+                -784.8509705413529
+              ],
+              "distance": 1207.749411312379,
+              "frame": 4281
+            },
+            {
+              "chart": [
+                -402.28191664135915,
+                -763.2791380580195
+              ],
+              "distance": 1175.3769044422434,
+              "frame": 4339
+            },
+            {
+              "chart": [
+                -378.9719745018339,
+                -742.4583823353778
+              ],
+              "distance": 1144.1322239973108,
+              "frame": 4396
+            },
+            {
+              "chart": [
+                -355.59338663025784,
+                -721.57610742788
+              ],
+              "distance": 1112.7959570535816,
+              "frame": 4452
+            },
+            {
+              "chart": [
+                -334.13355435401166,
+                -702.4075279765053
+              ],
+              "distance": 1084.0319755220435,
+              "frame": 4508
+            },
+            {
+              "chart": [
+                -313.07145697782744,
+                -683.5940502268494
+              ],
+              "distance": 1055.8015339733379,
+              "frame": 4564
+            },
+            {
+              "chart": [
+                -295.1282681385393,
+                -667.5663711468706
+              ],
+              "distance": 1031.751870370893,
+              "frame": 4620
+            },
+            {
+              "chart": [
+                -278.40957979547517,
+                -652.6323638140976
+              ],
+              "distance": 1009.3437667184404,
+              "frame": 4676
+            },
+            {
+              "chart": [
+                -256.7528380927048,
+                -633.2872735656783
+              ],
+              "distance": 980.3177006964152,
+              "frame": 4813
+            },
+            {
+              "chart": [
+                -235.71026545089458,
+                -614.4906278302037
+              ],
+              "distance": 952.1154155714371,
+              "frame": 4870
+            },
+            {
+              "chart": [
+                -215.25034011969376,
+                -596.2142833728691
+              ],
+              "distance": 924.6946755153581,
+              "frame": 4928
+            },
+            {
+              "chart": [
+                -194.66419297904184,
+                -577.8250302623525
+              ],
+              "distance": 897.105490289263,
+              "frame": 4985
+            },
+            {
+              "chart": [
+                -173.6638229179865,
+                -559.065595768483
+              ],
+              "distance": 868.9619960807688,
+              "frame": 5041
+            },
+            {
+              "chart": [
+                -152.26267900199593,
+                -539.9479842263428
+              ],
+              "distance": 840.2823625395737,
+              "frame": 5097
+            },
+            {
+              "chart": [
+                -130.38005523830827,
+                -520.4000904922679
+              ],
+              "distance": 810.9586137923318,
+              "frame": 5154
+            },
+            {
+              "chart": [
+                -106.20321831138392,
+                -498.80255282877783
+              ],
+              "distance": 778.5619903901412,
+              "frame": 5212
+            },
+            {
+              "chart": [
+                -81.9291202287554,
+                -477.1179105963637
+              ],
+              "distance": 746.0368166107438,
+              "frame": 5268
+            },
+            {
+              "chart": [
+                -56.250680828433566,
+                -454.17849650007645
+              ],
+              "distance": 711.6321803530717,
+              "frame": 5326
+            },
+            {
+              "chart": [
+                -30.147751138364306,
+                -430.8596184550365
+              ],
+              "distance": 676.6615330025019,
+              "frame": 5383
+            },
+            {
+              "chart": [
+                -2.332486755781658,
+                -406.01075748443844
+              ],
+              "distance": 639.4004026382644,
+              "frame": 5440
+            },
+            {
+              "chart": [
+                25.728594585295088,
+                -380.94200220081126
+              ],
+              "distance": 601.8144242347827,
+              "frame": 5496
+            },
+            {
+              "chart": [
+                55.90361671081598,
+                -353.98440040037946
+              ],
+              "distance": 561.4030123933462,
+              "frame": 5552
+            },
+            {
+              "chart": [
+                87.61527933260538,
+                -325.6536362200381
+              ],
+              "distance": 518.9420636055861,
+              "frame": 5608
+            },
+            {
+              "chart": [
+                122.90978895396165,
+                -294.12156390585295
+              ],
+              "distance": 471.6967636024412,
+              "frame": 5666
+            },
+            {
+              "chart": [
+                160.2841802897916,
+                -260.73082040318997
+              ],
+              "distance": 421.68727487284366,
+              "frame": 5723
+            },
+            {
+              "chart": [
+                199.24028863087355,
+                -225.9263958598275
+              ],
+              "distance": 369.5921520255163,
+              "frame": 5780
+            },
+            {
+              "chart": [
+                238.6474094554695,
+                -190.71844784192598
+              ],
+              "distance": 316.9417125977813,
+              "frame": 5837
+            },
+            {
+              "chart": [
+                276.8663385732487,
+                -156.57152506385776
+              ],
+              "distance": 265.9518289922616,
+              "frame": 5894
+            },
+            {
+              "chart": [
+                308.5883337125982,
+                -120.846638893065
+              ],
+              "distance": 218.1765338961919,
+              "frame": 5965
+            },
+            {
+              "chart": [
+                340.93442399839756,
+                -84.41833884567991
+              ],
+              "distance": 169.46133985221329,
+              "frame": 6022
+            },
+            {
+              "chart": [
+                372.3565052130148,
+                -49.030114074330626
+              ],
+              "distance": 122.13829924395064,
+              "frame": 6078
+            },
+            {
+              "chart": [
+                411.86469925888537,
+                -4.534369040846703
+              ],
+              "distance": 62.64126422929394,
+              "frame": 6134
+            },
+            {
+              "chart": [
+                448.4771535891592,
+                36.70083704207311
+              ],
+              "distance": 7.6075417541543136,
+              "frame": 6178
+            }
+          ],
+          "water": {
+            "water": true,
+            "bed": 171.49125445138603,
+            "waterDepth": 6.772044294374183,
+            "waterSurface": 178.2632987457602,
+            "groundHeight": 178.2632987457602,
+            "hydrologyId": "spring-through-rock-valley"
+          },
+          "pose": {
+            "planetId": "deafc292-198a-4706-86f0-37255afc9869",
+            "frame": 6865,
+            "position": [
+              450.89237250888254,
+              36191.98868282873,
+              36.89848491618288
+            ],
+            "quaternion": [
+              0.12113213215128933,
+              0.8828281021112384,
+              0.30736665792280465,
+              -0.33386716861727644
+            ],
+            "forward": [
+              0.5150306804024755,
+              -0.6235879305123774,
+              0.5881169026336973
+            ],
+            "up": [
+              0.41911697227970446,
+              0.7817054883156963,
+              0.4618197625526783
+            ],
+            "target": [
+              491.0268734773868,
+              36143.39470318165,
+              82.72833408148011
+            ],
+            "cameraFov": 46,
+            "normal": [
+              0.012457374328216813,
+              0.9999218842312577,
+              0.0010194411499739812
+            ],
+            "heading": [
+              0.6638979229020001,
+              -0.009033436721549347,
+              0.7477686440252813
+            ],
+            "pitch": -0.6643198110370342,
+            "elapsed": 44.28384000000059,
+            "travelMeters": 48830.90502869875,
+            "altitude": 194.81606871043186,
+            "terrainHeight": 178.2632987457602,
+            "analyticTerrainHeight": 178.2632987457602,
+            "clearance": 16.552769964671654,
+            "radius": 36000,
+            "cloudAltitudeBand": [
+              850,
+              2400
+            ],
+            "insideCloudBand": false,
+            "insideCloud": false,
+            "cloudDensity": 0,
+            "cloudInsideCount": 0,
+            "cloudInstanceIds": [],
+            "meshGroundHeight": 178.20634695729677,
+            "meshClearance": 16.60972175313509,
+            "hydrology": {
+              "water": true,
+              "bed": 171.49125445138603,
+              "groundHeight": 178.2632987457602,
+              "waterSurface": 178.2632987457602,
+              "waterDepth": 6.772044294374183,
+              "hydrologyId": "spring-through-rock-valley",
+              "groundClearance": 16.552769964671654,
+              "bedClearance": 23.324814259045837,
+              "waterSurfaceClearance": 16.552769964671654,
+              "surfaceMeshHeight": 178.20634695729677
+            },
+            "hydrologyProtection": {
+              "revision": "2aa6c5f254b6e2c1655875ca3634dfbd8a8c454b8104600cf00c4ed6aeaca611",
+              "protectedCount": 0,
+              "status": "unchanged",
+              "blocked": []
+            },
+            "worldGenerationId": "sphere-a8-v2r:deafc292-198a-4706-86f0-37255afc9869",
+            "terrainFamily": "rocky-highland",
+            "environmentRecipe": {
+              "version": 1,
+              "visualType": "rocky-highland",
+              "seed": 3990196352
+            },
+            "speed": 0,
+            "drawCalls": 6,
+            "triangles": 186357,
+            "terrainDraws": 1,
+            "cloudDraws": 1,
+            "waterTerrainDraws": 1,
+            "submergedBedDraws": 1,
+            "renderedAssetIds": [
+              "A8-nested-sphere-terrain-v2r-adapted",
+              "A8-cloud-banks-v2r-adapted"
+            ],
+            "biomeDraws": 2,
+            "drawnBiomes": [
+              "scree-habitat-0",
+              "scree-habitat-1"
+            ],
+            "townDraws": 0,
+            "drawnTownComponents": [],
+            "drawnSettlements": [],
+            "waterfrontDraws": 0,
+            "drawnWaterfrontComponents": [],
+            "drawnWaterfronts": [],
+            "selectedPlotId": "",
+            "relatedPlotIds": [],
+            "renderedPlotIds": [],
+            "landscapeDraws": 0,
+            "drawnRelationIds": [],
+            "relationshipDraws": 0,
+            "landscapeRevision": "4ddf628e082f12d7e41e29aab1f97a602c4595b6c6379e96c914b1d9199d07bd",
+            "navigationLayers": {
+              "relations": true,
+              "jump": false,
+              "learning": false,
+              "candidates": false
+            },
+            "drawnNavigation": {
+              "relations": [],
+              "jump": [],
+              "learning": [],
+              "candidates": []
+            },
+            "learningRouteId": "",
+            "activeView": "surface",
+            "drawingBuffer": [
+              906,
+              621
+            ],
+            "paused": false,
+            "input": {
+              "forward": 0,
+              "strafe": 0,
+              "lift": 0,
+              "yaw": 0,
+              "pitch": 0
+            }
+          },
+          "actualStation": {
+            "id": "river",
+            "hydrologyStation": "river",
+            "stationIndex": "1",
+            "chartX": "454.4718378276795",
+            "chartZ": "41.38468721278066",
+            "hydrologyId": "spring-through-rock-valley",
+            "waterSurface": "177",
+            "waterDepth": "7"
+          }
+        },
+        "receiving-water": {
+          "actualChart": [
+            420.7221566346779,
+            623.5508140855238
+          ],
+          "target": [
+            419.4718378276795,
+            631.3846872127807
+          ],
+          "route": [
+            {
+              "chart": [
+                448.4771535891592,
+                36.70083704207311
+              ],
+              "distance": 595.3907876313503,
+              "frame": 6915
+            },
+            {
+              "chart": [
+                447.4387575842143,
+                66.91851561856355
+              ],
+              "distance": 565.158568434471,
+              "frame": 7547
+            },
+            {
+              "chart": [
+                446.37749438242747,
+                97.7952802549273
+              ],
+              "distance": 534.2673203296977,
+              "frame": 7603
+            },
+            {
+              "chart": [
+                445.25333358995107,
+                130.49500490480358
+              ],
+              "distance": 501.55274833892224,
+              "frame": 7660
+            },
+            {
+              "chart": [
+                444.08958085725385,
+                164.3387982867043
+              ],
+              "distance": 467.6942330568328,
+              "frame": 7716
+            },
+            {
+              "chart": [
+                442.8731178747001,
+                199.70724585411315
+              ],
+              "distance": 432.31126897850464,
+              "frame": 7773
+            },
+            {
+              "chart": [
+                441.60395183621364,
+                236.5990494689811
+              ],
+              "distance": 395.40552631351187,
+              "frame": 7830
+            },
+            {
+              "chart": [
+                440.28315256327176,
+                274.98198900707246
+              ],
+              "distance": 357.0097955369475,
+              "frame": 7887
+            },
+            {
+              "chart": [
+                438.89897610118743,
+                315.19605701055923
+              ],
+              "distance": 316.7848853254447,
+              "frame": 7944
+            },
+            {
+              "chart": [
+                437.4914850074905,
+                356.0763238944784
+              ],
+              "distance": 275.89744942185894,
+              "frame": 8001
+            },
+            {
+              "chart": [
+                436.06793201733393,
+                397.41167370946755
+              ],
+              "distance": 234.56086926461847,
+              "frame": 8057
+            },
+            {
+              "chart": [
+                434.55440967402825,
+                441.3468425941324
+              ],
+              "distance": 190.63542787425897,
+              "frame": 8115
+            },
+            {
+              "chart": [
+                433.03631442960744,
+                485.40172356445356
+              ],
+              "distance": 146.61180273440831,
+              "frame": 8172
+            },
+            {
+              "chart": [
+                431.50454054032906,
+                529.8403395964656
+              ],
+              "distance": 102.25478212481823,
+              "frame": 8228
+            },
+            {
+              "chart": [
+                429.84836350982596,
+                577.8731174861958
+              ],
+              "distance": 54.50835146870064,
+              "frame": 8287
+            },
+            {
+              "chart": [
+                420.7221566346779,
+                623.5508140855238
+              ],
+              "distance": 7.933023716912194,
+              "frame": 8367
+            }
+          ],
+          "water": {
+            "water": true,
+            "bed": 42.35157287482454,
+            "waterDepth": 6.994874068949372,
+            "waterSurface": 49.34644694377391,
+            "groundHeight": 49.34644694377391,
+            "hydrologyId": "spring-through-rock-valley"
+          },
+          "pose": {
+            "planetId": "deafc292-198a-4706-86f0-37255afc9869",
+            "frame": 8975,
+            "position": [
+              421.4631428874331,
+              36058.155609543785,
+              624.6490271789999
+            ],
+            "quaternion": [
+              -0.026160281640926902,
+              0.936778091345822,
+              0.3357319488298539,
+              0.09511312093425646
+            ],
+            "forward": [
+              -0.16063409110698176,
+              -0.6339890405200629,
+              0.756475105522108
+            ],
+            "up": [
+              -0.11287778431040829,
+              0.7731993963987515,
+              0.6240362963945121
+            ],
+            "target": [
+              417.2205789693242,
+              36041.41110027274,
+              644.6285593288613
+            ],
+            "cameraFov": 46,
+            "normal": [
+              0.011685876203917405,
+              0.9997817121276982,
+              0.01731959561754809
+            ],
+            "heading": [
+              -0.19597996253173405,
+              -0.014694835349610596,
+              0.9804977899516694
+            ],
+            "pitch": -0.6720940110370363,
+            "elapsed": 56.91335000000004,
+            "travelMeters": 49911.82391923481,
+            "altitude": 66.0283861425778,
+            "terrainHeight": 49.34644694377391,
+            "analyticTerrainHeight": 49.34644694377391,
+            "clearance": 16.68193919880389,
+            "radius": 36000,
+            "cloudAltitudeBand": [
+              850,
+              2400
+            ],
+            "insideCloudBand": false,
+            "insideCloud": false,
+            "cloudDensity": 0,
+            "cloudInsideCount": 0,
+            "cloudInstanceIds": [],
+            "meshGroundHeight": 49.25013601066894,
+            "meshClearance": 16.778250131908862,
+            "hydrology": {
+              "water": true,
+              "bed": 42.35157287482454,
+              "groundHeight": 49.34644694377391,
+              "waterSurface": 49.34644694377391,
+              "waterDepth": 6.994874068949372,
+              "hydrologyId": "spring-through-rock-valley",
+              "groundClearance": 16.68193919880389,
+              "bedClearance": 23.67681326775326,
+              "waterSurfaceClearance": 16.68193919880389,
+              "surfaceMeshHeight": 49.25013601066894
+            },
+            "hydrologyProtection": {
+              "revision": "2aa6c5f254b6e2c1655875ca3634dfbd8a8c454b8104600cf00c4ed6aeaca611",
+              "protectedCount": 0,
+              "status": "unchanged",
+              "blocked": []
+            },
+            "worldGenerationId": "sphere-a8-v2r:deafc292-198a-4706-86f0-37255afc9869",
+            "terrainFamily": "rocky-highland",
+            "environmentRecipe": {
+              "version": 1,
+              "visualType": "rocky-highland",
+              "seed": 3990196352
+            },
+            "speed": 0,
+            "drawCalls": 6,
+            "triangles": 186357,
+            "terrainDraws": 1,
+            "cloudDraws": 1,
+            "waterTerrainDraws": 1,
+            "submergedBedDraws": 1,
+            "renderedAssetIds": [
+              "A8-nested-sphere-terrain-v2r-adapted",
+              "A8-cloud-banks-v2r-adapted"
+            ],
+            "biomeDraws": 2,
+            "drawnBiomes": [
+              "scree-habitat-0",
+              "scree-habitat-1"
+            ],
+            "townDraws": 0,
+            "drawnTownComponents": [],
+            "drawnSettlements": [],
+            "waterfrontDraws": 0,
+            "drawnWaterfrontComponents": [],
+            "drawnWaterfronts": [],
+            "selectedPlotId": "",
+            "relatedPlotIds": [],
+            "renderedPlotIds": [],
+            "landscapeDraws": 0,
+            "drawnRelationIds": [],
+            "relationshipDraws": 0,
+            "landscapeRevision": "4ddf628e082f12d7e41e29aab1f97a602c4595b6c6379e96c914b1d9199d07bd",
+            "navigationLayers": {
+              "relations": true,
+              "jump": false,
+              "learning": false,
+              "candidates": false
+            },
+            "drawnNavigation": {
+              "relations": [],
+              "jump": [],
+              "learning": [],
+              "candidates": []
+            },
+            "learningRouteId": "",
+            "activeView": "surface",
+            "drawingBuffer": [
+              906,
+              621
+            ],
+            "paused": false,
+            "input": {
+              "forward": 0,
+              "strafe": 0,
+              "lift": 0,
+              "yaw": 0,
+              "pitch": 0
+            }
+          },
+          "actualStation": {
+            "id": "receiving-water",
+            "hydrologyStation": "receiving-water",
+            "stationIndex": "2",
+            "chartX": "419.4718378276795",
+            "chartZ": "631.3846872127807",
+            "hydrologyId": "highland-lake-outflow",
+            "waterSurface": "47.99999999999669",
+            "waterDepth": "5"
+          }
+        }
+      },
+      "bridge": {
+        "blocked": "actual waterfront plan/option unavailable for this seed"
+      },
+      "sceneryReturnError": 0.0,
+      "sameFormalData": true,
+      "changes": {
+        "tables": [],
+        "files": [],
+        "database": []
+      },
+      "sameWorld": true,
+      "console": []
+    },
+    "wetland-archipelago": {
+      "stations": {
+        "lagoon-source": {
+          "actualChart": [
+            443.8731535914874,
+            -656.8036271081238
+          ],
+          "target": [
+            446.4579710657507,
+            -661.9350992329199
+          ],
+          "route": [
+            {
+              "chart": [
+                0.0054740586331418805,
+                0.035581381115422216
+              ],
+              "distance": 798.4516354022325,
+              "frame": 992
+            },
+            {
+              "chart": [
+                24.47498405028643,
+                -33.12847989813042
+              ],
+              "distance": 757.2763074662645,
+              "frame": 1094
+            },
+            {
+              "chart": [
+                48.51854234046004,
+                -65.71523957063496
+              ],
+              "distance": 716.8220908914049,
+              "frame": 1151
+            },
+            {
+              "chart": [
+                72.8198324030236,
+                -98.65130878009558
+              ],
+              "distance": 675.9394109313708,
+              "frame": 1207
+            },
+            {
+              "chart": [
+                97.05056669210883,
+                -131.49175224558175
+              ],
+              "distance": 635.1816107179546,
+              "frame": 1263
+            },
+            {
+              "chart": [
+                121.49045451166619,
+                -164.61566609687884
+              ],
+              "distance": 594.0795446655965,
+              "frame": 1319
+            },
+            {
+              "chart": [
+                145.6820100072002,
+                -197.4030097615193
+              ],
+              "distance": 553.4042292026327,
+              "frame": 1375
+            },
+            {
+              "chart": [
+                170.46689033195037,
+                -230.9944995673716
+              ],
+              "distance": 511.74297951678193,
+              "frame": 1432
+            },
+            {
+              "chart": [
+                195.42657150638232,
+                -264.8229008228156
+              ],
+              "distance": 469.8030030670742,
+              "frame": 1488
+            },
+            {
+              "chart": [
+                222.528414278265,
+                -301.5546205409885
+              ],
+              "distance": 424.28591282915045,
+              "frame": 1545
+            },
+            {
+              "chart": [
+                252.70388982013245,
+                -342.45210196930435
+              ],
+              "distance": 373.6442553283498,
+              "frame": 1602
+            },
+            {
+              "chart": [
+                282.2193700758952,
+                -382.45507741872814
+              ],
+              "distance": 324.1656993705011,
+              "frame": 1658
+            },
+            {
+              "chart": [
+                306.7518514308123,
+                -424.0897249740398
+              ],
+              "distance": 275.8409359029194,
+              "frame": 1729
+            },
+            {
+              "chart": [
+                331.149726470406,
+                -465.4960439861169
+              ],
+              "distance": 227.78124088237902,
+              "frame": 1786
+            },
+            {
+              "chart": [
+                354.79413646223475,
+                -505.62374571250575
+              ],
+              "distance": 181.205678204643,
+              "frame": 1842
+            },
+            {
+              "chart": [
+                378.54054451785436,
+                -545.9246600843414
+              ],
+              "distance": 134.42915911488447,
+              "frame": 1899
+            },
+            {
+              "chart": [
+                402.92692955404954,
+                -587.3118163095046
+              ],
+              "distance": 86.39204783636941,
+              "frame": 1956
+            },
+            {
+              "chart": [
+                427.45066038090494,
+                -628.9321833703737
+              ],
+              "distance": 38.08504056582533,
+              "frame": 2014
+            },
+            {
+              "chart": [
+                443.8731535914874,
+                -656.8036271081238
+              ],
+              "distance": 5.745719062294698,
+              "frame": 2053
+            }
+          ],
+          "water": {
+            "water": true,
+            "bed": 14.066566850181369,
+            "waterDepth": 7.933433149818631,
+            "waterSurface": 22,
+            "groundHeight": 22,
+            "hydrologyId": "basin"
+          },
+          "pose": {
+            "planetId": "601b6ad4-256f-4180-b9c8-c857bff0eaad",
+            "frame": 2621,
+            "position": [
+              444.3142792983933,
+              36029.952547791465,
+              -657.456365310383
+            ],
+            "quaternion": [
+              -0.40157728721715397,
+              -0.23893483071653518,
+              -0.11015643212168696,
+              0.8772179829004831
+            ],
+            "forward": [
+              0.3307232181297596,
+              -0.7571820526652251,
+              -0.5632916581235442
+            ],
+            "up": [
+              0.38516400866027267,
+              0.6532024857070633,
+              -0.651901218819894
+            ],
+            "target": [
+              449.4324925964814,
+              36018.23453394006,
+              -666.1737661376176
+            ],
+            "cameraFov": 46,
+            "normal": [
+              0.012328813417412841,
+              0.9997575659764886,
+              -0.018243070807450957
+            ],
+            "heading": [
+              0.5075206014902978,
+              -0.021976293704281242,
+              -0.8613593219893481
+            ],
+            "pitch": -0.8370112110370507,
+            "elapsed": 15.955910000000053,
+            "travelMeters": 46762.64369379893,
+            "altitude": 38.68955230170832,
+            "terrainHeight": 22,
+            "analyticTerrainHeight": 22,
+            "clearance": 16.689552301708318,
+            "radius": 36000,
+            "cloudAltitudeBand": [
+              850,
+              2400
+            ],
+            "insideCloudBand": false,
+            "insideCloud": false,
+            "cloudDensity": 0,
+            "cloudInsideCount": 0,
+            "cloudInstanceIds": [],
+            "meshGroundHeight": 21.99867013016774,
+            "meshClearance": 16.69088217154058,
+            "hydrology": {
+              "water": true,
+              "bed": 14.066566850181369,
+              "groundHeight": 22,
+              "waterSurface": 22,
+              "waterDepth": 7.933433149818631,
+              "hydrologyId": "basin",
+              "groundClearance": 16.689552301708318,
+              "bedClearance": 24.62298545152695,
+              "waterSurfaceClearance": 16.689552301708318,
+              "surfaceMeshHeight": 21.99867013016774
+            },
+            "hydrologyProtection": {
+              "revision": "1fbcb7b4eff799c51c6b007267d44c61ef41626c56904914090f878a7564a8f0",
+              "protectedCount": 0,
+              "status": "unchanged",
+              "blocked": []
+            },
+            "worldGenerationId": "sphere-a8-v2r:601b6ad4-256f-4180-b9c8-c857bff0eaad",
+            "terrainFamily": "wetland-archipelago",
+            "environmentRecipe": {
+              "version": 1,
+              "visualType": "wetland-archipelago",
+              "seed": 1237982031
+            },
+            "speed": 0,
+            "drawCalls": 6,
+            "triangles": 168304,
+            "terrainDraws": 1,
+            "cloudDraws": 1,
+            "waterTerrainDraws": 1,
+            "submergedBedDraws": 1,
+            "renderedAssetIds": [
+              "A8-nested-sphere-terrain-v2r-adapted",
+              "A8-cloud-banks-v2r-adapted"
+            ],
+            "biomeDraws": 2,
+            "drawnBiomes": [
+              "reeds-habitat-0",
+              "reeds-habitat-1"
+            ],
+            "townDraws": 0,
+            "drawnTownComponents": [],
+            "drawnSettlements": [],
+            "waterfrontDraws": 0,
+            "drawnWaterfrontComponents": [],
+            "drawnWaterfronts": [],
+            "selectedPlotId": "",
+            "relatedPlotIds": [],
+            "renderedPlotIds": [],
+            "landscapeDraws": 0,
+            "drawnRelationIds": [],
+            "relationshipDraws": 0,
+            "landscapeRevision": "84808f5528ecc64a425648ebf78ad85830a4a835d36a9dc9043d1f4adad1faa5",
+            "navigationLayers": {
+              "relations": true,
+              "jump": false,
+              "learning": false,
+              "candidates": false
+            },
+            "drawnNavigation": {
+              "relations": [],
+              "jump": [],
+              "learning": [],
+              "candidates": []
+            },
+            "learningRouteId": "",
+            "activeView": "surface",
+            "drawingBuffer": [
+              906,
+              621
+            ],
+            "paused": false,
+            "input": {
+              "forward": 0,
+              "strafe": 0,
+              "lift": 0,
+              "yaw": 0,
+              "pitch": 0
+            }
+          },
+          "actualStation": {
+            "id": "lagoon-source",
+            "hydrologyStation": "lagoon-source",
+            "stationIndex": "0",
+            "chartX": "446.4579710657507",
+            "chartZ": "-661.9350992329199",
+            "hydrologyId": "basin",
+            "waterSurface": "22",
+            "waterDepth": "8"
+          }
+        },
+        "river": {
+          "actualChart": [
+            443.7442202874575,
+            -148.9483286375719
+          ],
+          "target": [
+            441.4579710657507,
+            -141.93509923291987
+          ],
+          "route": [
+            {
+              "chart": [
+                443.8731535914874,
+                -656.8036271081238
+              ],
+              "distance": 514.8741925004712,
+              "frame": 2702
+            },
+            {
+              "chart": [
+                443.8669359495607,
+                -625.6338597792264
+              ],
+              "distance": 483.7047591928827,
+              "frame": 3596
+            },
+            {
+              "chart": [
+                443.8605997368639,
+                -594.955281274018
+              ],
+              "distance": 453.02655326269894,
+              "frame": 3652
+            },
+            {
+              "chart": [
+                443.85370045769315,
+                -562.6735642431798
+              ],
+              "distance": 420.7452857234519,
+              "frame": 3711
+            },
+            {
+              "chart": [
+                443.84677444605376,
+                -531.3316090193239
+              ],
+              "distance": 389.4038369295079,
+              "frame": 3768
+            },
+            {
+              "chart": [
+                443.8397564056891,
+                -500.56029025524293
+              ],
+              "distance": 358.6331001695232,
+              "frame": 3824
+            },
+            {
+              "chart": [
+                443.83236520328865,
+                -469.13102710135064
+              ],
+              "distance": 327.20454300208564,
+              "frame": 3881
+            },
+            {
+              "chart": [
+                443.8246404734169,
+                -437.2624375137987
+              ],
+              "distance": 295.3368210368525,
+              "frame": 3938
+            },
+            {
+              "chart": [
+                443.81661911552027,
+                -405.13797556573905
+              ],
+              "distance": 263.2134444333951,
+              "frame": 3995
+            },
+            {
+              "chart": [
+                443.80848819151026,
+                -373.49684925001435
+              ],
+              "distance": 231.57367942349978,
+              "frame": 4052
+            },
+            {
+              "chart": [
+                443.8000647114116,
+                -341.61658193098253
+              ],
+              "distance": 199.6952176070868,
+              "frame": 4109
+            },
+            {
+              "chart": [
+                443.7914493376649,
+                -309.88198912482426
+              ],
+              "distance": 167.96309995117664,
+              "frame": 4165
+            },
+            {
+              "chart": [
+                443.78247009631303,
+                -277.67284906082
+              ],
+              "distance": 135.75765180675705,
+              "frame": 4222
+            },
+            {
+              "chart": [
+                443.77334837242233,
+                -245.78912977637572
+              ],
+              "distance": 103.87983746711058,
+              "frame": 4278
+            },
+            {
+              "chart": [
+                443.7638162343204,
+                -213.30490607204587
+              ],
+              "distance": 71.40704622231318,
+              "frame": 4335
+            },
+            {
+              "chart": [
+                443.7542152347545,
+                -181.3854765910791
+              ],
+              "distance": 39.517148315444615,
+              "frame": 4391
+            },
+            {
+              "chart": [
+                443.7442202874575,
+                -148.9483286375719
+              ],
+              "distance": 7.376470848992141,
+              "frame": 4448
+            }
+          ],
+          "water": {
+            "water": true,
+            "bed": 8.16739115536462,
+            "waterDepth": 3.986078283387215,
+            "waterSurface": 12.153469438751834,
+            "groundHeight": 12.153469438751834,
+            "hydrologyId": "island-lagoon-channel"
+          },
+          "pose": {
+            "planetId": "601b6ad4-256f-4180-b9c8-c857bff0eaad",
+            "frame": 4986,
+            "position": [
+              444.0904799980841,
+              36026.061035523606,
+              -149.06455506445124
+            ],
+            "quaternion": [
+              0.005717784263210143,
+              0.937589852100257,
+              0.347688458578913,
+              0.0023047673976263586
+            ],
+            "forward": [
+              -0.008297868240856583,
+              -0.6519519845864256,
+              0.7582148476365247
+            ],
+            "up": [
+              0.009119190955641466,
+              0.7581600854282777,
+              0.6520046972374518
+            ],
+            "target": [
+              443.9938714610295,
+              36018.47063692573,
+              -140.23698332228312
+            ],
+            "cameraFov": 46,
+            "normal": [
+              0.012325881043675276,
+              0.9999154739772051,
+              -0.004137336998443955
+            ],
+            "heading": [
+              -0.00029481778310687774,
+              0.004141285275615522,
+              0.9999913813822301
+            ],
+            "pitch": -0.7143628110370496,
+            "elapsed": 30.124932000001134,
+            "travelMeters": 47657.40115398647,
+            "altitude": 29.106432595210208,
+            "terrainHeight": 12.153469438751834,
+            "analyticTerrainHeight": 12.153469438751834,
+            "clearance": 16.952963156458374,
+            "radius": 36000,
+            "cloudAltitudeBand": [
+              850,
+              2400
+            ],
+            "insideCloudBand": false,
+            "insideCloud": false,
+            "cloudDensity": 0,
+            "cloudInsideCount": 0,
+            "cloudInstanceIds": [],
+            "meshGroundHeight": 12.151265552682162,
+            "meshClearance": 16.955167042528046,
+            "hydrology": {
+              "water": true,
+              "bed": 8.16739115536462,
+              "groundHeight": 12.153469438751834,
+              "waterSurface": 12.153469438751834,
+              "waterDepth": 3.986078283387215,
+              "hydrologyId": "island-lagoon-channel",
+              "groundClearance": 16.952963156458374,
+              "bedClearance": 20.93904143984559,
+              "waterSurfaceClearance": 16.952963156458374,
+              "surfaceMeshHeight": 12.151265552682162
+            },
+            "hydrologyProtection": {
+              "revision": "1fbcb7b4eff799c51c6b007267d44c61ef41626c56904914090f878a7564a8f0",
+              "protectedCount": 0,
+              "status": "unchanged",
+              "blocked": []
+            },
+            "worldGenerationId": "sphere-a8-v2r:601b6ad4-256f-4180-b9c8-c857bff0eaad",
+            "terrainFamily": "wetland-archipelago",
+            "environmentRecipe": {
+              "version": 1,
+              "visualType": "wetland-archipelago",
+              "seed": 1237982031
+            },
+            "speed": 14.237109913643765,
+            "drawCalls": 10,
+            "triangles": 173228,
+            "terrainDraws": 1,
+            "cloudDraws": 1,
+            "waterTerrainDraws": 1,
+            "submergedBedDraws": 1,
+            "renderedAssetIds": [
+              "A8-nested-sphere-terrain-v2r-adapted",
+              "A8-cloud-banks-v2r-adapted"
+            ],
+            "biomeDraws": 2,
+            "drawnBiomes": [
+              "reeds-habitat-0",
+              "reeds-habitat-1"
+            ],
+            "townDraws": 0,
+            "drawnTownComponents": [],
+            "drawnSettlements": [],
+            "waterfrontDraws": 4,
+            "drawnWaterfrontComponents": [
+              "public-town:gable",
+              "public-town:lane",
+              "public-town:drum",
+              "public-town:box"
+            ],
+            "drawnWaterfronts": [
+              {
+                "id": "public-waterfront:wetland-archipelago",
+                "lod": 2,
+                "waterId": "island-lagoon-channel",
+                "west": [
+                  366,
+                  -30
+                ],
+                "east": [
+                  501,
+                  -30
+                ],
+                "midpoint": [
+                  433.5,
+                  -30
+                ],
+                "deck": 12.204162327211815,
+                "span": 135,
+                "surface": 10.139033242670058,
+                "waterPoints": 40,
+                "routePointCount": 29,
+                "routeStart": [
+                  112.58333333333333,
+                  -1.333333333333333
+                ],
+                "routeEnd": [
+                  366,
+                  -30
+                ]
+              }
+            ],
+            "selectedPlotId": "",
+            "relatedPlotIds": [],
+            "renderedPlotIds": [],
+            "landscapeDraws": 4,
+            "drawnRelationIds": [],
+            "relationshipDraws": 0,
+            "landscapeRevision": "84808f5528ecc64a425648ebf78ad85830a4a835d36a9dc9043d1f4adad1faa5",
+            "navigationLayers": {
+              "relations": true,
+              "jump": false,
+              "learning": false,
+              "candidates": false
+            },
+            "drawnNavigation": {
+              "relations": [],
+              "jump": [],
+              "learning": [],
+              "candidates": []
+            },
+            "learningRouteId": "",
+            "activeView": "surface",
+            "drawingBuffer": [
+              906,
+              621
+            ],
+            "paused": false,
+            "input": {
+              "forward": 0,
+              "strafe": 0,
+              "lift": -1,
+              "yaw": 0,
+              "pitch": 0
+            }
+          },
+          "actualStation": {
+            "id": "river",
+            "hydrologyStation": "river",
+            "stationIndex": "1",
+            "chartX": "441.4579710657507",
+            "chartZ": "-141.93509923291987",
+            "hydrologyId": "island-lagoon-channel",
+            "waterSurface": "12.00000000000039",
+            "waterDepth": "4"
+          }
+        },
+        "receiving-water": {
+          "actualChart": [
+            541.0903519144022,
+            1035.361461848125
+          ],
+          "target": [
+            541.4579710657507,
+            1038.0649007670802
+          ],
+          "route": [
+            {
+              "chart": [
+                443.7442202874575,
+                -148.9483286375719
+              ],
+              "distance": 1191.0282884435717,
+              "frame": 5041
+            },
+            {
+              "chart": [
+                443.73488036934833,
+                -119.3180802840435
+              ],
+              "distance": 1161.5012558245658,
+              "frame": 5568
+            },
+            {
+              "chart": [
+                443.7249857132474,
+                -88.59911098678546
+              ],
+              "distance": 1130.8950136096753,
+              "frame": 5624
+            },
+            {
+              "chart": [
+                443.71483876675114,
+                -57.7691535952551
+              ],
+              "distance": 1100.1845275279113,
+              "frame": 5682
+            },
+            {
+              "chart": [
+                443.70432837579676,
+                -26.507931840083874
+              ],
+              "distance": 1069.0514910818824,
+              "frame": 5739
+            },
+            {
+              "chart": [
+                443.69374943149313,
+                4.307900927048893
+              ],
+              "distance": 1038.3695766681603,
+              "frame": 5795
+            },
+            {
+              "chart": [
+                443.68295664276656,
+                35.11557287396105
+              ],
+              "distance": 1007.7039782429532,
+              "frame": 5851
+            },
+            {
+              "chart": [
+                443.67186397304107,
+                66.15395507372958
+              ],
+              "distance": 976.8177972881585,
+              "frame": 5907
+            },
+            {
+              "chart": [
+                447.1957779394319,
+                97.77247965968566
+              ],
+              "distance": 945.0053958814146,
+              "frame": 5982
+            },
+            {
+              "chart": [
+                450.66660508668485,
+                128.91667216749866
+              ],
+              "distance": 913.6703856983117,
+              "frame": 6040
+            },
+            {
+              "chart": [
+                454.1709769612504,
+                160.36387250570272
+              ],
+              "distance": 882.0306765361839,
+              "frame": 6097
+            },
+            {
+              "chart": [
+                457.5990411757039,
+                191.1282615821581
+              ],
+              "distance": 851.0781344366419,
+              "frame": 6154
+            },
+            {
+              "chart": [
+                461.0722538608309,
+                222.29979380560914
+              ],
+              "distance": 819.7161540840888,
+              "frame": 6210
+            },
+            {
+              "chart": [
+                464.5777299635556,
+                253.76289441536235
+              ],
+              "distance": 788.0610437264754,
+              "frame": 6267
+            },
+            {
+              "chart": [
+                468.0299829039955,
+                284.75026835910063
+              ],
+              "distance": 756.8848028897478,
+              "frame": 6324
+            },
+            {
+              "chart": [
+                471.51485109462686,
+                316.0323827308363
+              ],
+              "distance": 725.412294583607,
+              "frame": 6380
+            },
+            {
+              "chart": [
+                474.9721267854885,
+                347.0687839669864
+              ],
+              "distance": 694.1872952758989,
+              "frame": 6437
+            },
+            {
+              "chart": [
+                478.58526269279673,
+                379.5064619937683
+              ],
+              "distance": 661.5528661699626,
+              "frame": 6496
+            },
+            {
+              "chart": [
+                482.06763426900795,
+                410.77220757941984
+              ],
+              "distance": 630.0978773424481,
+              "frame": 6543
+            },
+            {
+              "chart": [
+                485.55773727978664,
+                442.10936934240783
+              ],
+              "distance": 598.5714924493055,
+              "frame": 6590
+            },
+            {
+              "chart": [
+                489.1161470568676,
+                474.061911234107
+              ],
+              "distance": 566.4265519400622,
+              "frame": 6647
+            },
+            {
+              "chart": [
+                492.7421884144994,
+                506.6238902477607
+              ],
+              "distance": 533.6691626289825,
+              "frame": 6704
+            },
+            {
+              "chart": [
+                496.37318783307995,
+                539.2325610056674
+              ],
+              "distance": 500.86559162212615,
+              "frame": 6763
+            },
+            {
+              "chart": [
+                499.8796409158466,
+                570.7247866470622
+              ],
+              "distance": 469.18603965140085,
+              "frame": 6820
+            },
+            {
+              "chart": [
+                503.454030882802,
+                602.8292517900486
+              ],
+              "distance": 436.89171382607725,
+              "frame": 6875
+            },
+            {
+              "chart": [
+                507.0965652595628,
+                635.5479409576093
+              ],
+              "distance": 403.9809514608786,
+              "frame": 6932
+            },
+            {
+              "chart": [
+                510.67964480864737,
+                667.7347153385264
+              ],
+              "distance": 371.60698541165203,
+              "frame": 6987
+            },
+            {
+              "chart": [
+                514.2009256124347,
+                699.3684126581645
+              ],
+              "distance": 339.79149133572633,
+              "frame": 7041
+            },
+            {
+              "chart": [
+                517.7236487174669,
+                731.0171113202412
+              ],
+              "distance": 307.96373660144246,
+              "frame": 7098
+            },
+            {
+              "chart": [
+                521.3117425595461,
+                763.2552134112998
+              ],
+              "distance": 275.54715528853853,
+              "frame": 7156
+            },
+            {
+              "chart": [
+                524.8351209380095,
+                794.9139288168917
+              ],
+              "distance": 243.7185144930329,
+              "frame": 7213
+            },
+            {
+              "chart": [
+                528.4206383609076,
+                827.1330852510001
+              ],
+              "distance": 211.33433900094516,
+              "frame": 7265
+            },
+            {
+              "chart": [
+                532.0069797113598,
+                859.3617662180792
+              ],
+              "distance": 178.95287518008513,
+              "frame": 7320
+            },
+            {
+              "chart": [
+                535.5920310202323,
+                891.580974558158
+              ],
+              "distance": 146.60132976954395,
+              "frame": 7376
+            },
+            {
+              "chart": [
+                539.1789629211298,
+                923.8192060442777
+              ],
+              "distance": 114.268423638462,
+              "frame": 7434
+            },
+            {
+              "chart": [
+                542.7001434778792,
+                955.4685499103199
+              ],
+              "distance": 82.6056908884279,
+              "frame": 7490
+            },
+            {
+              "chart": [
+                542.0472845828197,
+                987.8805573919067
+              ],
+              "distance": 50.18780340300541,
+              "frame": 7563
+            },
+            {
+              "chart": [
+                541.4054856275875,
+                1019.7287887700437
+              ],
+              "distance": 18.336187114258088,
+              "frame": 7620
+            },
+            {
+              "chart": [
+                541.0903519144022,
+                1035.361461848125
+              ],
+              "distance": 2.7283192314977134,
+              "frame": 7649
+            }
+          ],
+          "water": {
+            "water": true,
+            "bed": -3.9999921607215425,
+            "waterDepth": 3.9999921607215425,
+            "waterSurface": 0,
+            "groundHeight": 0,
+            "hydrologyId": "island-lagoon-channel"
+          },
+          "pose": {
+            "planetId": "601b6ad4-256f-4180-b9c8-c857bff0eaad",
+            "frame": 8181,
+            "position": [
+              541.2478526618743,
+              35997.83773166945,
+              1035.662835183591
+            ],
+            "quaternion": [
+              0.003856016759116394,
+              0.9373514102952761,
+              0.3481563761451108,
+              0.012025078033619511
+            ],
+            "forward": [
+              -0.02522844134986554,
+              -0.6525970025609698,
+              0.7572850704955791
+            ],
+            "up": [
+              -0.0011443296875343432,
+              0.757544537768515,
+              0.6527824781706791
+            ],
+            "target": [
+              540.9955682483757,
+              35991.31176164385,
+              1043.2356858885466
+            ],
+            "cameraFov": 46,
+            "normal": [
+              0.015027649752653936,
+              0.9994735214632745,
+              0.028754993248356345
+            ],
+            "heading": [
+              -0.02029663731481001,
+              -0.02844739615987735,
+              0.9993892095502304
+            ],
+            "pitch": -0.6826570110370382,
+            "elapsed": 49.31170800000039,
+            "travelMeters": 49236.22995998621,
+            "altitude": 16.79980372765567,
+            "terrainHeight": 0,
+            "analyticTerrainHeight": 0,
+            "clearance": 16.79980372765567,
+            "radius": 36000,
+            "cloudAltitudeBand": [
+              850,
+              2400
+            ],
+            "insideCloudBand": false,
+            "insideCloud": false,
+            "cloudDensity": 0,
+            "cloudInsideCount": 0,
+            "cloudInstanceIds": [],
+            "meshGroundHeight": -0.007456834529875778,
+            "meshClearance": 16.807260562185547,
+            "hydrology": {
+              "water": true,
+              "bed": -3.9999921607215425,
+              "groundHeight": 0,
+              "waterSurface": 0,
+              "waterDepth": 3.9999921607215425,
+              "hydrologyId": "island-lagoon-channel",
+              "groundClearance": 16.79980372765567,
+              "bedClearance": 20.799795888377215,
+              "waterSurfaceClearance": 16.79980372765567,
+              "surfaceMeshHeight": -0.007456834529875778
+            },
+            "hydrologyProtection": {
+              "revision": "1fbcb7b4eff799c51c6b007267d44c61ef41626c56904914090f878a7564a8f0",
+              "protectedCount": 0,
+              "status": "unchanged",
+              "blocked": []
+            },
+            "worldGenerationId": "sphere-a8-v2r:601b6ad4-256f-4180-b9c8-c857bff0eaad",
+            "terrainFamily": "wetland-archipelago",
+            "environmentRecipe": {
+              "version": 1,
+              "visualType": "wetland-archipelago",
+              "seed": 1237982031
+            },
+            "speed": 14.097217077177435,
+            "drawCalls": 6,
+            "triangles": 168304,
+            "terrainDraws": 1,
+            "cloudDraws": 1,
+            "waterTerrainDraws": 1,
+            "submergedBedDraws": 1,
+            "renderedAssetIds": [
+              "A8-nested-sphere-terrain-v2r-adapted",
+              "A8-cloud-banks-v2r-adapted"
+            ],
+            "biomeDraws": 2,
+            "drawnBiomes": [
+              "reeds-habitat-0",
+              "reeds-habitat-1"
+            ],
+            "townDraws": 0,
+            "drawnTownComponents": [],
+            "drawnSettlements": [],
+            "waterfrontDraws": 0,
+            "drawnWaterfrontComponents": [],
+            "drawnWaterfronts": [],
+            "selectedPlotId": "",
+            "relatedPlotIds": [],
+            "renderedPlotIds": [],
+            "landscapeDraws": 0,
+            "drawnRelationIds": [],
+            "relationshipDraws": 0,
+            "landscapeRevision": "84808f5528ecc64a425648ebf78ad85830a4a835d36a9dc9043d1f4adad1faa5",
+            "navigationLayers": {
+              "relations": true,
+              "jump": false,
+              "learning": false,
+              "candidates": false
+            },
+            "drawnNavigation": {
+              "relations": [],
+              "jump": [],
+              "learning": [],
+              "candidates": []
+            },
+            "learningRouteId": "",
+            "activeView": "surface",
+            "drawingBuffer": [
+              906,
+              621
+            ],
+            "paused": false,
+            "input": {
+              "forward": 0,
+              "strafe": 0,
+              "lift": -1,
+              "yaw": 0,
+              "pitch": 0
+            }
+          },
+          "actualStation": {
+            "id": "receiving-water",
+            "hydrologyStation": "receiving-water",
+            "stationIndex": "2",
+            "chartX": "541.4579710657507",
+            "chartZ": "1038.0649007670802",
+            "hydrologyId": "basin",
+            "waterSurface": "0",
+            "waterDepth": "6"
+          }
+        }
+      },
+      "bridge": {
+        "receipt": {
+          "id": "public-waterfront:wetland-archipelago",
+          "lod": 1,
+          "waterId": "island-lagoon-channel",
+          "west": [
+            366,
+            -30
+          ],
+          "east": [
+            501,
+            -30
+          ],
+          "midpoint": [
+            433.5,
+            -30
+          ],
+          "deck": 12.204162327211815,
+          "span": 135,
+          "surface": 10.139033242670058,
+          "waterPoints": 40,
+          "routePointCount": 29,
+          "routeStart": [
+            112.58333333333333,
+            -1.333333333333333
+          ],
+          "routeEnd": [
+            366,
+            -30
+          ]
+        },
+        "physical": [
+          {
+            "label": "west",
+            "chart": [
+              367.17995935361455,
+              -28.898317189602963
+            ],
+            "sample": {
+              "water": false,
+              "bed": 10.760512439049535,
+              "waterDepth": 0,
+              "waterSurface": 0,
+              "groundHeight": 10.760512439049535,
+              "hydrologyId": "island-lagoon-channel"
+            }
+          },
+          {
+            "label": "middle",
+            "chart": [
+              430.1182845717982,
+              -30.240340610203425
+            ],
+            "sample": {
+              "water": true,
+              "bed": 6.108933622862571,
+              "waterDepth": 3.9609910084700015,
+              "waterSurface": 10.069924631332572,
+              "groundHeight": 10.069924631332572,
+              "hydrologyId": "island-lagoon-channel"
+            }
+          },
+          {
+            "label": "east",
+            "chart": [
+              501.4906653987317,
+              -30.055651904249903
+            ],
+            "sample": {
+              "water": false,
+              "bed": 11.456392794535303,
+              "waterDepth": 0,
+              "waterSurface": 0,
+              "groundHeight": 11.456392794535303,
+              "hydrologyId": "island-lagoon-channel"
+            }
+          }
+        ]
+      },
+      "sceneryReturnError": 0.0,
+      "sameFormalData": true,
+      "changes": {
+        "tables": [],
+        "files": [],
+        "database": []
+      },
+      "sameWorld": true,
+      "console": []
+    }
+  },
+  "sameProductionHashes": true,
+  "failure": "actual bridge option unavailable",
+  "timeline": [
+    {
+      "step": "G2_begin_actual_temperate-coast",
+      "elapsed_ms": 79639.54,
+      "segment": "temperate-coast"
+    },
+    {
+      "step": "actual_personal_orbit",
+      "elapsed_ms": 82643.74,
+      "segment": "temperate-coast",
+      "planet": "a6905e79-95f9-4664-8ff5-d7336adf9d94",
+      "camera": {
+        "position": [
+          1.748657618920032e-06,
+          11.499999999994252,
+          1.1366274522980204e-05
+        ],
+        "target": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "step": "G2_begin_actual_rocky-highland",
+      "elapsed_ms": 174327.98,
+      "segment": "rocky-highland"
+    },
+    {
+      "step": "actual_personal_orbit",
+      "elapsed_ms": 176555.15,
+      "segment": "rocky-highland",
+      "planet": "deafc292-198a-4706-86f0-37255afc9869",
+      "camera": {
+        "position": [
+          1.748657618920032e-06,
+          11.499999999994252,
+          1.1366274522980204e-05
+        ],
+        "target": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "step": "G2_begin_actual_wetland-archipelago",
+      "elapsed_ms": 260831.95,
+      "segment": "wetland-archipelago"
+    },
+    {
+      "step": "actual_personal_orbit",
+      "elapsed_ms": 262587.38,
+      "segment": "wetland-archipelago",
+      "planet": "601b6ad4-256f-4180-b9c8-c857bff0eaad",
+      "camera": {
+        "position": [
+          1.748657618920032e-06,
+          11.499999999994252,
+          1.1366274522980204e-05
+        ],
+        "target": [
+          0,
+          0,
+          0
+        ]
+      }
+    }
+  ],
+  "external_attempts": [],
+  "page_errors": [],
+  "loopback_responses": 135,
+  "recordings": [
+    {
+      "name": "temperate-coast-01",
+      "frameCount": 2626,
+      "durationMs": 94384.759,
+      "archive": "temperate-coast-01-raw-screencast.zip",
+      "errors": []
+    },
+    {
+      "name": "rocky-highland-02",
+      "frameCount": 2506,
+      "durationMs": 86241.083,
+      "archive": "rocky-highland-02-raw-screencast.zip",
+      "errors": []
+    },
+    {
+      "name": "wetland-archipelago-03",
+      "frameCount": 2392,
+      "durationMs": 79791.475,
+      "archive": "wetland-archipelago-03-raw-screencast.zip",
+      "errors": []
+    }
+  ],
+  "segments": [
+    {
+      "name": "temperate-coast",
+      "startMs": 79639.525
+    },
+    {
+      "name": "rocky-highland",
+      "startMs": 174327.959
+    },
+    {
+      "name": "wetland-archipelago",
+      "startMs": 260831.943
+    }
+  ],
+  "trustedUIEventCount": 469,
+  "allUIEventCount": 479
+}

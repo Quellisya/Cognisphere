@@ -12,6 +12,7 @@ def freeze():
     sources=[p for p in (base/'frontend/src').rglob('*') if p.is_file() and '.test.' not in p.name]
     sources+=list((base/'frontend/public').rglob('*'))+list(base.glob('*.py'))
     sources+=list((base/'frontend').glob('*.json'))+list((base/'frontend').glob('vite.config.*'))+[base/'frontend/index.html']
+    sources+=[base/'hydrology_atlas.json',base/'Dockerfile',base/'.dockerignore']
     return {'head':subprocess.check_output(['git','rev-parse','HEAD'],cwd=base,text=True).strip(),'productionInputs':hashes(sources,base),'dist':hashes(list(DIST.rglob('*')),DIST),'evidenceScripts':hashes(list((base/'qa').glob('d1_browser*.py')),base)}
 
 def same_candidate(l,r):

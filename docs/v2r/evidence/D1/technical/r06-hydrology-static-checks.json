@@ -1,0 +1,60 @@
+{
+  "candidate": "R06-real-hydrology",
+  "priorR05CheckpointCommit": "2c8ccff25eade8549523591a7dfaea1c11b18724",
+  "priorR05NotSigned": true,
+  "productionInputChanged": [
+    "frontend/src/D1Town.ts",
+    "frontend/src/D1Waterfront.ts",
+    "frontend/src/V2RD1SurfaceMaterial.ts",
+    "frontend/src/V2RFlightScene.tsx",
+    "frontend/src/V2RFlightTerrain.ts",
+    "frontend/src/V2RHydrology.ts",
+    "frontend/src/V2RKnowledgeLandscape.ts"
+  ],
+  "sameBackend": true,
+  "runtimeIndex": "613e9642377395f0e0560c98679836fd0d0f31fda49594d46b38c44e9f48fd04",
+  "runtimeFlight": {
+    "V2RFlightScene-Ck4_rsa0.js": "12f882f9f44187b90a3db5c5c3532b1911c862b995b657a593366488c5f8a48e"
+  },
+  "runtimeStaticTokens": {
+    "hydrologyStations": 2,
+    "data-hydrology-station": 2,
+    "data-flight-scenery-locate": 1,
+    "freshwater-submerged-bed": 2,
+    "waterTerrainDraws": 1,
+    "submergedBedDraws": 1,
+    "waterfrontDraws": 1,
+    "drawnWaterfronts": 1,
+    "public-waterfront:": 2,
+    "hydrologyId": 12,
+    "waterSurface": 13,
+    "waterDepth": 18,
+    "d1PatchValue": 3,
+    "cameraFov": 1
+  },
+  "strictBuild": {
+    "attempt01Exit": 2,
+    "reason": "ChartPoint typing in trace only",
+    "finalExit": 0,
+    "modules": 201
+  },
+  "targeted": {
+    "exit": 0,
+    "files": 4,
+    "passed": 30
+  },
+  "fullFrontend": {
+    "exit": 0,
+    "files": 69,
+    "passed": 227,
+    "durationSeconds": 99.72
+  },
+  "allRuntimeAndProductionHashesRechecked": true,
+  "actualTraceSemantics": {
+    "hydrology": "sample the real camera normal; terrain collision clearance and bed/surface values are distinct",
+    "waterTerrainDraws": "the actually submitted mixed sphere mesh includes landWeight/waterDepth/hydroDepth; not a claim every water pixel is visible",
+    "submergedBedDraws": "actual onAfterRender for freshwater-submerged-bed",
+    "waterfrontDraws": "actual rendered gated public-waterfront group, with associated real bridge geometry receipt; not a claim that every bridge face is visible"
+  },
+  "note": "CPU and static bundle checks do not prove visible natural ecosystem or live GLSL/quality; independent browser required before any D1 signoff."
+}

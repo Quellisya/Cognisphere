@@ -1,6 +1,8 @@
 import {afterEach, expect, test, vi} from 'vitest'
 import {cleanup, fireEvent, render, screen, within,waitFor} from '@testing-library/react'
 import {createFlightState, flightPose, stepFlight} from './V2RFlightModel'
+import {makeFlightTerrain,terrainHydrologyStations} from './V2RFlightTerrain'
+import {plotNormal} from './V2RKnowledgeLandscape'
 import * as T from 'three'
 import type {NavigationSnapshot} from './V2RNavigationClient'
 import {V2RFlightScene, flightInput, flightKey, cloudVisualDensity, oneHopPlots, refreshLandscapeAtPose, learningGeometryRows, learningStepAvailable, type FlightNavigationFrame} from './V2RFlightScene'
@@ -206,7 +208,7 @@ test('C2 actual focused flight reader uses scoped library original and explicit 
 test('public town is offered only after a successful empty typed surface read, never for a legacy body or an unread workspace',()=>{
   const basis={id:'p',kind:'\u5929\u4f53' as const,celestial:'\u884c\u661f' as const,name:'typed',parent:'galaxy',x:0,y:0,color:'#fff'}
   const planet={...basis,environmentRecipe:{version:1 as const,visualType:'temperate-coast' as const,seed:87}}
-  const props={onReturn:vi.fn(),workspacePath:'C:\\synthetic',token:'unused'}
+  const props={onReturn:vi.fn(),workspacePath:'C:\\synthetic',token:'unused',hydrologyProtection:[],hydrologyProtectionRevision:'a'.repeat(64)}
   const view=render(<V2RFlightScene {...props} planet={planet}/>)
   expect(view.container.querySelector('[data-flight-public-overview]')).toBeNull()
   view.rerender(<V2RFlightScene {...props} planet={planet} plots={[]} plotRevision={0}/>)
@@ -215,4 +217,64 @@ test('public town is offered only after a successful empty typed surface read, n
   expect((view.container.querySelector('[data-flight-public-overview]') as HTMLButtonElement).disabled).toBe(true)
   view.rerender(<V2RFlightScene {...props} planet={basis} plots={[]} plotRevision={0}/>)
   expect(view.container.querySelector('[data-flight-public-overview]')).toBeNull()
+})
+
+
+test('natural scenery stays folded and its options equal the actual seeded station coordinates, never guesses from a title',()=>{
+ const basis={id:'planet-1',kind:'\u5929\u4f53' as const,celestial:'\u884c\u661f' as const,name:'unrelated name',parent:'g',x:0,y:0,color:'#fff'}
+ const recipe={version:1 as const,visualType:'temperate-coast' as const,seed:87}
+ const props={onReturn:vi.fn(),workspacePath:'C:\\synthetic',token:'unused',plotRevision:0,plots:[]}
+ const view=render(<V2RFlightScene {...props} planet={{...basis,environmentRecipe:recipe}}/>)
+ expect(view.container.querySelector('[data-v2r-hydrology]')).toBeNull() // direct unprotected personal entry is rejected
+ const protection=[{x:470,z:80}]
+ view.rerender(<V2RFlightScene {...props} planet={{...basis,environmentRecipe:recipe}} hydrologyProtection={protection} hydrologyProtectionRevision={'b'.repeat(64)}/>)
+ const details=view.container.querySelector<HTMLDetailsElement>('[data-v2r-hydrology]')!
+ expect(details).toBeTruthy();expect(details.open).toBe(false)
+ const options=Array.from(details.querySelectorAll<HTMLOptionElement>('option[data-hydrology-station]'))
+ const expected=terrainHydrologyStations(basis.id,recipe,protection)
+ expect(expected).toHaveLength(3)
+ expect(options.map(o=>[o.value,Number(o.dataset.chartX),Number(o.dataset.chartZ),o.dataset.hydrologyId,Number(o.dataset.waterSurface),Number(o.dataset.waterDepth)])).toEqual(expected.map(q=>[q.id,q.x,q.z,q.hydrologyId,q.waterSurface,q.waterDepth]))
+ expect((details.querySelector('[data-flight-scenery-locate]') as HTMLButtonElement).disabled).toBe(true)
+ expect(details.querySelector('option[value="waterfront"]')).toBeNull() // no GPU/real layout receipt
+ view.rerender(<V2RFlightScene {...props} planet={basis}/>)
+ expect(view.container.querySelector('[data-v2r-hydrology]')).toBeNull()
+})
+
+test('the scene landscape factory passes the same real water surface and banks to an empty typed world waterfront, without knowledge targets',()=>{
+ const recipe={version:1 as const,visualType:'temperate-coast' as const,seed:87},planetId='planet-1'
+ const terrain=makeFlightTerrain(planetId,recipe)
+ const pose=createFlightState(planetId,{normal:[0,1,0],altitude:280})
+ const landscape=refreshLandscapeAtPose([],pose,n=>terrain.collisionHeight(n),recipe,n=>!terrain.sampler(n).water,terrain.meshGroundHeight,n=>terrain.sampler(n))
+ try{
+  const b=landscape.waterfrontBounds();if(!b)throw Error('actual waterfront plan is missing')
+  const wet=terrain.sampler(plotNormal(b.x,b.z)),west=terrain.sampler(plotNormal(...b.west)),east=terrain.sampler(plotNormal(...b.east))
+  expect(wet.water&&wet.waterDepth>0).toBe(true);expect(wet.hydrologyId).toBe(b.waterId)
+  expect(west.water).toBe(false);expect(east.water).toBe(false);expect(b.span).toBeGreaterThan(0)
+  expect(landscape.targets()).toEqual([])
+  const group=landscape.root.getObjectByName('public-waterfront:temperate-coast')
+  expect(group).toBeTruthy();expect(group?.userData.decorativeOnly).toBe(true)
+  expect(group?.children.some(c=>c instanceof T.InstancedMesh)).toBe(true)
+ }finally{landscape.dispose();terrain.dispose()}
+})
+
+
+test('one historical footprint is the same actual dry protected ground in terrain, water survey and anonymous public layout',()=>{
+ const recipe={version:1 as const,visualType:'temperate-coast' as const,seed:87},planetId='planet-1',protection=[{x:470,z:80}]
+ const terrain=makeFlightTerrain(planetId,recipe,protection)
+ const pose=createFlightState(planetId,{normal:[0,1,0],altitude:280})
+ const world=refreshLandscapeAtPose([],pose,n=>terrain.collisionHeight(n),recipe,n=>!terrain.sampler(n).water,terrain.meshGroundHeight,n=>terrain.sampler(n),protection)
+ try{
+  for(const dx of [-12,0,12])for(const dz of [-12,0,12]){
+   const p=plotNormal(470+dx,80+dz),q=terrain.sampler(p)
+   expect(q.water).toBe(false);expect(q.groundHeight).toBeGreaterThanOrEqual(q.height)
+  }
+  expect(terrain.hydrologyProtectionStatus.status).toBe('witnessed')
+  expect(world.targets()).toEqual([])
+  const bridge=world.waterfrontBounds()
+  if(bridge){
+   expect(terrain.sampler(plotNormal(...bridge.west)).water).toBe(false)
+   expect(terrain.sampler(plotNormal(...bridge.east)).water).toBe(false)
+   expect(Math.abs(bridge.z-80)>12||Math.abs(bridge.x-470)>12).toBe(true)
+  }
+ }finally{world.dispose();terrain.dispose()}
 })

@@ -1,0 +1,1586 @@
+{
+  "status": "passed",
+  "boundary": "R05 actual old API fixture, protected by R07 candidate; only isolated copied workspace and actual Chrome. No paid/private/outer data.",
+  "indexSHA256": "8a388f4bac1d97431098740c17396a90ecc8351ff0f1887c02427d1eb2c7c2ec",
+  "sourceCommit": "2c8ccff25eade8549523591a7dfaea1c11b18724",
+  "cases": {
+    "temperate-coast": {
+      "original": {
+        "id": "plot:3174a182-abd7-5ad3-8167-822c9f1ed1fe",
+        "knowledgeId": "3174a182-abd7-5ad3-8167-822c9f1ed1fe",
+        "sourceNoteId": "d83087e2-62ec-5702-88c3-2285f0622b0b",
+        "noteRefs": [
+          "d83087e2-62ec-5702-88c3-2285f0622b0b"
+        ],
+        "planetId": "cfbba27f-0ce1-5c8a-be6c-0bb701e5bb5d",
+        "x": 415,
+        "z": -280,
+        "scale": 1,
+        "name": "R05 合成水文旧址 temperate-coast",
+        "recipe": {
+          "version": 1,
+          "artRevision": 2,
+          "seed": 1107698849,
+          "archetype": "arcade",
+          "style": "slate",
+          "components": {
+            "window": 0,
+            "roof": 1,
+            "equipment": 1
+          }
+        },
+        "regionId": "region:cfbba27f-0ce1-5c8a-be6c-0bb701e5bb5d:0:0",
+        "cityId": "city:cfbba27f-0ce1-5c8a-be6c-0bb701e5bb5d:1:1",
+        "districtId": "district:cfbba27f-0ce1-5c8a-be6c-0bb701e5bb5d:3:2",
+        "noteId": "d83087e2-62ec-5702-88c3-2285f0622b0b",
+        "noteIds": [
+          "d83087e2-62ec-5702-88c3-2285f0622b0b"
+        ],
+        "sourceMissing": false,
+        "evidenceTaskIds": [],
+        "status": "pending",
+        "stage": 0
+      },
+      "after": {
+        "id": "plot:3174a182-abd7-5ad3-8167-822c9f1ed1fe",
+        "knowledgeId": "3174a182-abd7-5ad3-8167-822c9f1ed1fe",
+        "sourceNoteId": "d83087e2-62ec-5702-88c3-2285f0622b0b",
+        "noteRefs": [
+          "d83087e2-62ec-5702-88c3-2285f0622b0b"
+        ],
+        "planetId": "cfbba27f-0ce1-5c8a-be6c-0bb701e5bb5d",
+        "x": 415,
+        "z": -280,
+        "scale": 1,
+        "name": "R05 合成水文旧址 temperate-coast",
+        "recipe": {
+          "version": 1,
+          "artRevision": 2,
+          "seed": 1107698849,
+          "archetype": "arcade",
+          "style": "slate",
+          "components": {
+            "window": 0,
+            "roof": 1,
+            "equipment": 1
+          }
+        },
+        "regionId": "region:cfbba27f-0ce1-5c8a-be6c-0bb701e5bb5d:0:0",
+        "cityId": "city:cfbba27f-0ce1-5c8a-be6c-0bb701e5bb5d:1:1",
+        "districtId": "district:cfbba27f-0ce1-5c8a-be6c-0bb701e5bb5d:3:2",
+        "noteId": "d83087e2-62ec-5702-88c3-2285f0622b0b",
+        "noteIds": [
+          "d83087e2-62ec-5702-88c3-2285f0622b0b"
+        ],
+        "sourceMissing": false,
+        "evidenceTaskIds": [],
+        "status": "pending",
+        "stage": 0
+      },
+      "probes": {
+        "center": {
+          "chart": [
+            413.40115596747984,
+            -278.92111053464737
+          ],
+          "sample": {
+            "water": false,
+            "bed": 114.47947786821763,
+            "waterDepth": 0,
+            "waterSurface": 0,
+            "groundHeight": 114.47947786821763,
+            "hydrologyId": "eastern-tributary"
+          },
+          "protection": {
+            "revision": "c913718b2a7a78ef292b6db13f220d1c42202d83949c2bcd25cc6e1623b53174",
+            "protectedCount": 1,
+            "status": "witnessed",
+            "blocked": []
+          }
+        },
+        "nw": {
+          "chart": [
+            405.63760551539934,
+            -289.2640972379338
+          ],
+          "sample": {
+            "water": false,
+            "bed": 114.64942743275009,
+            "waterDepth": 0,
+            "waterSurface": 0,
+            "groundHeight": 114.64942743275009,
+            "hydrologyId": "eastern-tributary"
+          },
+          "protection": {
+            "revision": "c913718b2a7a78ef292b6db13f220d1c42202d83949c2bcd25cc6e1623b53174",
+            "protectedCount": 1,
+            "status": "witnessed",
+            "blocked": []
+          }
+        },
+        "se": {
+          "chart": [
+            425.87931158337153,
+            -269.6898338589093
+          ],
+          "sample": {
+            "water": false,
+            "bed": 114.45732250474249,
+            "waterDepth": 0,
+            "waterSurface": 0,
+            "groundHeight": 114.45732250474249,
+            "hydrologyId": "eastern-tributary"
+          },
+          "protection": {
+            "revision": "c913718b2a7a78ef292b6db13f220d1c42202d83949c2bcd25cc6e1623b53174",
+            "protectedCount": 1,
+            "status": "witnessed",
+            "blocked": []
+          }
+        }
+      },
+      "protection": {
+        "revision": "c913718b2a7a78ef292b6db13f220d1c42202d83949c2bcd25cc6e1623b53174",
+        "protectedCount": 1,
+        "status": "witnessed",
+        "blocked": []
+      },
+      "apiReceipt": {
+        "workspaceId": "a9baa563-04cb-4e7f-9289-5fe77acbcc65",
+        "planetId": "cfbba27f-0ce1-5c8a-be6c-0bb701e5bb5d",
+        "revision": "c913718b2a7a78ef292b6db13f220d1c42202d83949c2bcd25cc6e1623b53174",
+        "footprints": [
+          {
+            "x": 415,
+            "z": -280
+          }
+        ]
+      },
+      "wetMove": {
+        "status": 422,
+        "station": {
+          "id": "river",
+          "hydrologyStation": "river",
+          "stationIndex": "1",
+          "chartX": "458.31904365123114",
+          "chartZ": "88.26955883523007",
+          "hydrologyId": "mountain-spring-to-tidebay",
+          "waterSurface": "66.99999999999652",
+          "waterDepth": "5"
+        },
+        "body": {
+          "detail": [
+            {
+              "type": "less_than_equal",
+              "loc": [
+                "body",
+                "z"
+              ],
+              "msg": "Input should be less than or equal to -40",
+              "input": 88,
+              "ctx": {
+                "le": -40
+              }
+            }
+          ]
+        }
+      },
+      "changes": {
+        "tables": [],
+        "files": [],
+        "database": []
+      },
+      "console": [],
+      "sameFormalData": true
+    },
+    "rocky-highland": {
+      "original": {
+        "id": "plot:9683fa74-d6ce-50b8-8667-c322a4019c14",
+        "knowledgeId": "9683fa74-d6ce-50b8-8667-c322a4019c14",
+        "sourceNoteId": "9b7d5fc6-a974-5f89-9194-85ffc42978b1",
+        "noteRefs": [
+          "9b7d5fc6-a974-5f89-9194-85ffc42978b1"
+        ],
+        "planetId": "f238d81d-4d84-5afb-acd1-08ca81ef5caa",
+        "x": 445,
+        "z": -260,
+        "scale": 1,
+        "name": "R05 合成水文旧址 rocky-highland",
+        "recipe": {
+          "version": 1,
+          "artRevision": 2,
+          "seed": 4247920381,
+          "archetype": "rotunda",
+          "style": "slate",
+          "components": {
+            "window": 1,
+            "roof": 0,
+            "equipment": 1
+          }
+        },
+        "regionId": "region:f238d81d-4d84-5afb-acd1-08ca81ef5caa:0:0",
+        "cityId": "city:f238d81d-4d84-5afb-acd1-08ca81ef5caa:1:0",
+        "districtId": "district:f238d81d-4d84-5afb-acd1-08ca81ef5caa:3:1",
+        "noteId": "9b7d5fc6-a974-5f89-9194-85ffc42978b1",
+        "noteIds": [
+          "9b7d5fc6-a974-5f89-9194-85ffc42978b1"
+        ],
+        "sourceMissing": false,
+        "evidenceTaskIds": [],
+        "status": "pending",
+        "stage": 0
+      },
+      "after": {
+        "id": "plot:9683fa74-d6ce-50b8-8667-c322a4019c14",
+        "knowledgeId": "9683fa74-d6ce-50b8-8667-c322a4019c14",
+        "sourceNoteId": "9b7d5fc6-a974-5f89-9194-85ffc42978b1",
+        "noteRefs": [
+          "9b7d5fc6-a974-5f89-9194-85ffc42978b1"
+        ],
+        "planetId": "f238d81d-4d84-5afb-acd1-08ca81ef5caa",
+        "x": 445,
+        "z": -260,
+        "scale": 1,
+        "name": "R05 合成水文旧址 rocky-highland",
+        "recipe": {
+          "version": 1,
+          "artRevision": 2,
+          "seed": 4247920381,
+          "archetype": "rotunda",
+          "style": "slate",
+          "components": {
+            "window": 1,
+            "roof": 0,
+            "equipment": 1
+          }
+        },
+        "regionId": "region:f238d81d-4d84-5afb-acd1-08ca81ef5caa:0:0",
+        "cityId": "city:f238d81d-4d84-5afb-acd1-08ca81ef5caa:1:0",
+        "districtId": "district:f238d81d-4d84-5afb-acd1-08ca81ef5caa:3:1",
+        "noteId": "9b7d5fc6-a974-5f89-9194-85ffc42978b1",
+        "noteIds": [
+          "9b7d5fc6-a974-5f89-9194-85ffc42978b1"
+        ],
+        "sourceMissing": false,
+        "evidenceTaskIds": [],
+        "status": "pending",
+        "stage": 0
+      },
+      "probes": {
+        "center": {
+          "chart": [
+            442.87132391602233,
+            -258.75609362269915
+          ],
+          "sample": {
+            "water": false,
+            "bed": 365.32293605865334,
+            "waterDepth": 0,
+            "waterSurface": 0,
+            "groundHeight": 365.32293605865334,
+            "hydrologyId": "spring-through-rock-valley"
+          },
+          "protection": {
+            "revision": "af2bd8b7ef0a92415356b6fd1daa4c9698b51820b7a8d1237f448840ed97233e",
+            "protectedCount": 1,
+            "status": "witnessed",
+            "blocked": []
+          }
+        },
+        "nw": {
+          "chart": [
+            435.3421638100717,
+            -269.39579561785064
+          ],
+          "sample": {
+            "water": false,
+            "bed": 366.5628434842809,
+            "waterDepth": 0,
+            "waterSurface": 0,
+            "groundHeight": 366.5628434842809,
+            "hydrologyId": "spring-through-rock-valley"
+          },
+          "protection": {
+            "revision": "af2bd8b7ef0a92415356b6fd1daa4c9698b51820b7a8d1237f448840ed97233e",
+            "protectedCount": 1,
+            "status": "witnessed",
+            "blocked": []
+          }
+        },
+        "se": {
+          "chart": [
+            455.6155033723254,
+            -250.25099444506873
+          ],
+          "sample": {
+            "water": false,
+            "bed": 365.6360064996823,
+            "waterDepth": 0,
+            "waterSurface": 0,
+            "groundHeight": 365.6360064996823,
+            "hydrologyId": "ridge-tributary"
+          },
+          "protection": {
+            "revision": "af2bd8b7ef0a92415356b6fd1daa4c9698b51820b7a8d1237f448840ed97233e",
+            "protectedCount": 1,
+            "status": "witnessed",
+            "blocked": []
+          }
+        }
+      },
+      "protection": {
+        "revision": "af2bd8b7ef0a92415356b6fd1daa4c9698b51820b7a8d1237f448840ed97233e",
+        "protectedCount": 1,
+        "status": "witnessed",
+        "blocked": []
+      },
+      "apiReceipt": {
+        "workspaceId": "a9baa563-04cb-4e7f-9289-5fe77acbcc65",
+        "planetId": "f238d81d-4d84-5afb-acd1-08ca81ef5caa",
+        "revision": "af2bd8b7ef0a92415356b6fd1daa4c9698b51820b7a8d1237f448840ed97233e",
+        "footprints": [
+          {
+            "x": 445,
+            "z": -260
+          }
+        ]
+      },
+      "wetMove": {
+        "status": 422,
+        "station": {
+          "id": "river",
+          "hydrologyStation": "river",
+          "stationIndex": "1",
+          "chartX": "452.3004831947494",
+          "chartZ": "36.914147246833764",
+          "hydrologyId": "spring-through-rock-valley",
+          "waterSurface": "177.00000000000978",
+          "waterDepth": "7"
+        },
+        "body": {
+          "detail": [
+            {
+              "type": "less_than_equal",
+              "loc": [
+                "body",
+                "z"
+              ],
+              "msg": "Input should be less than or equal to -40",
+              "input": 37,
+              "ctx": {
+                "le": -40
+              }
+            }
+          ]
+        }
+      },
+      "changes": {
+        "tables": [],
+        "files": [],
+        "database": []
+      },
+      "console": [],
+      "sameFormalData": true
+    },
+    "wetland-archipelago": {
+      "original": {
+        "id": "plot:2a655384-ed90-5328-8943-fdb3cafb4ef3",
+        "knowledgeId": "2a655384-ed90-5328-8943-fdb3cafb4ef3",
+        "sourceNoteId": "8b519e0c-8870-54ba-9d26-62f6caa130b5",
+        "noteRefs": [
+          "8b519e0c-8870-54ba-9d26-62f6caa130b5"
+        ],
+        "planetId": "d0a531e8-f317-58f4-89bd-f65ea6ff6631",
+        "x": 430,
+        "z": -130,
+        "scale": 1,
+        "name": "R05 合成水文旧址 wetland-archipelago",
+        "recipe": {
+          "version": 1,
+          "artRevision": 2,
+          "seed": 1544072494,
+          "archetype": "rotunda",
+          "style": "slate",
+          "components": {
+            "window": 2,
+            "roof": 2,
+            "equipment": 2
+          }
+        },
+        "regionId": "region:d0a531e8-f317-58f4-89bd-f65ea6ff6631:0:0",
+        "cityId": "city:d0a531e8-f317-58f4-89bd-f65ea6ff6631:1:0",
+        "districtId": "district:d0a531e8-f317-58f4-89bd-f65ea6ff6631:3:0",
+        "noteId": "8b519e0c-8870-54ba-9d26-62f6caa130b5",
+        "noteIds": [
+          "8b519e0c-8870-54ba-9d26-62f6caa130b5"
+        ],
+        "sourceMissing": false,
+        "evidenceTaskIds": [],
+        "status": "pending",
+        "stage": 0
+      },
+      "after": {
+        "id": "plot:2a655384-ed90-5328-8943-fdb3cafb4ef3",
+        "knowledgeId": "2a655384-ed90-5328-8943-fdb3cafb4ef3",
+        "sourceNoteId": "8b519e0c-8870-54ba-9d26-62f6caa130b5",
+        "noteRefs": [
+          "8b519e0c-8870-54ba-9d26-62f6caa130b5"
+        ],
+        "planetId": "d0a531e8-f317-58f4-89bd-f65ea6ff6631",
+        "x": 430,
+        "z": -130,
+        "scale": 1,
+        "name": "R05 合成水文旧址 wetland-archipelago",
+        "recipe": {
+          "version": 1,
+          "artRevision": 2,
+          "seed": 1544072494,
+          "archetype": "rotunda",
+          "style": "slate",
+          "components": {
+            "window": 2,
+            "roof": 2,
+            "equipment": 2
+          }
+        },
+        "regionId": "region:d0a531e8-f317-58f4-89bd-f65ea6ff6631:0:0",
+        "cityId": "city:d0a531e8-f317-58f4-89bd-f65ea6ff6631:1:0",
+        "districtId": "district:d0a531e8-f317-58f4-89bd-f65ea6ff6631:3:0",
+        "noteId": "8b519e0c-8870-54ba-9d26-62f6caa130b5",
+        "noteIds": [
+          "8b519e0c-8870-54ba-9d26-62f6caa130b5"
+        ],
+        "sourceMissing": false,
+        "evidenceTaskIds": [],
+        "status": "pending",
+        "stage": 0
+      },
+      "probes": {
+        "center": {
+          "chart": [
+            428.4103872481662,
+            -129.5192817374499
+          ],
+          "sample": {
+            "water": false,
+            "bed": 20.79059525116718,
+            "waterDepth": 0,
+            "waterSurface": 0,
+            "groundHeight": 20.79059525116718,
+            "hydrologyId": "island-lagoon-channel"
+          },
+          "protection": {
+            "revision": "8b84291340a80c036503162152adce2540d4b9d56af2631d08de37ddd692d4a6",
+            "protectedCount": 1,
+            "status": "witnessed",
+            "blocked": []
+          }
+        },
+        "nw": {
+          "chart": [
+            420.33527347909336,
+            -140.1533778844696
+          ],
+          "sample": {
+            "water": false,
+            "bed": 20.963517476450704,
+            "waterDepth": 0,
+            "waterSurface": 0,
+            "groundHeight": 20.963517476450704,
+            "hydrologyId": "island-lagoon-channel"
+          },
+          "protection": {
+            "revision": "8b84291340a80c036503162152adce2540d4b9d56af2631d08de37ddd692d4a6",
+            "protectedCount": 1,
+            "status": "witnessed",
+            "blocked": []
+          }
+        },
+        "se": {
+          "chart": [
+            441.36435089541703,
+            -118.62800969492767
+          ],
+          "sample": {
+            "water": false,
+            "bed": 20.619033735222878,
+            "waterDepth": 0,
+            "waterSurface": 0,
+            "groundHeight": 20.619033735222878,
+            "hydrologyId": "island-lagoon-channel"
+          },
+          "protection": {
+            "revision": "8b84291340a80c036503162152adce2540d4b9d56af2631d08de37ddd692d4a6",
+            "protectedCount": 1,
+            "status": "witnessed",
+            "blocked": []
+          }
+        }
+      },
+      "protection": {
+        "revision": "8b84291340a80c036503162152adce2540d4b9d56af2631d08de37ddd692d4a6",
+        "protectedCount": 1,
+        "status": "witnessed",
+        "blocked": []
+      },
+      "apiReceipt": {
+        "workspaceId": "a9baa563-04cb-4e7f-9289-5fe77acbcc65",
+        "planetId": "d0a531e8-f317-58f4-89bd-f65ea6ff6631",
+        "revision": "8b84291340a80c036503162152adce2540d4b9d56af2631d08de37ddd692d4a6",
+        "footprints": [
+          {
+            "x": 430,
+            "z": -130
+          }
+        ]
+      },
+      "wetMove": {
+        "status": 409,
+        "station": {
+          "id": "river",
+          "hydrologyStation": "river",
+          "stationIndex": "1",
+          "chartX": "424.21180881147416",
+          "chartZ": "-187.51974050523756",
+          "hydrologyId": "island-lagoon-channel",
+          "waterSurface": "13.001578134283658",
+          "waterDepth": "1.282113990368142"
+        },
+        "body": {
+          "detail": "新位置位于新增河道及安全岸带，请选择其他地块位置"
+        }
+      },
+      "changes": {
+        "tables": [],
+        "files": [],
+        "database": []
+      },
+      "console": [],
+      "sameFormalData": true
+    }
+  },
+  "sameProductionHashes": true,
+  "timeline": [
+    {
+      "step": "G2_begin_actual_actual-open",
+      "elapsed_ms": 78265.78,
+      "segment": "actual-open"
+    },
+    {
+      "step": "G2_begin_actual_temperate-coast",
+      "elapsed_ms": 79935.31,
+      "segment": "temperate-coast"
+    },
+    {
+      "step": "actual_personal_orbit",
+      "elapsed_ms": 82018.83,
+      "segment": "temperate-coast",
+      "planet": "cfbba27f-0ce1-5c8a-be6c-0bb701e5bb5d",
+      "camera": {
+        "position": [
+          1.748657618920032e-06,
+          11.499999999994252,
+          1.1366274522980204e-05
+        ],
+        "target": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "step": "actual_canvas_geometry_pick",
+      "elapsed_ms": 89667.26,
+      "segment": "temperate-coast",
+      "tag": "protected-old-real-mesh",
+      "hit": {
+        "knowledgeId": "3174a182-abd7-5ad3-8167-822c9f1ed1fe",
+        "plotId": "plot:3174a182-abd7-5ad3-8167-822c9f1ed1fe",
+        "regionId": "region:cfbba27f-0ce1-5c8a-be6c-0bb701e5bb5d:0:0",
+        "cityId": "city:cfbba27f-0ce1-5c8a-be6c-0bb701e5bb5d:1:1",
+        "districtId": "district:cfbba27f-0ce1-5c8a-be6c-0bb701e5bb5d:3:2",
+        "state": "pending",
+        "normal": [
+          0.011527406234391718,
+          0.9999033098143784,
+          -0.007777527097902847
+        ],
+        "position": [
+          416.309203283949,
+          36111.241488816435,
+          -280.88331787832703
+        ],
+        "distance": 54.057663937721266,
+        "point": [
+          416.33278950744466,
+          36111.49111728885,
+          -280.89923343459884
+        ],
+        "mesh": "merged:box:soil",
+        "instanceId": 0,
+        "geometryWorldScale": [
+          1,
+          1,
+          1
+        ],
+        "geometryPalette": [
+          "38505a",
+          "6c6e59",
+          "bb9b75"
+        ],
+        "visualStyle": "slate"
+      },
+      "screenPoint": {
+        "plotId": "plot:3174a182-abd7-5ad3-8167-822c9f1ed1fe",
+        "knowledgeId": "3174a182-abd7-5ad3-8167-822c9f1ed1fe",
+        "state": "pending",
+        "x": 451.9999999999908,
+        "y": 309.65625
+      },
+      "attempts": [
+        {
+          "x": 472.9999999999908,
+          "y": 449.34375
+        }
+      ],
+      "actualPose": {
+        "planetId": "cfbba27f-0ce1-5c8a-be6c-0bb701e5bb5d",
+        "frame": 1021,
+        "position": [
+          381.7460663099578,
+          36145.86092828625,
+          -257.5603024207952
+        ],
+        "quaternion": [
+          -0.29822776046697835,
+          -0.44180256616405716,
+          -0.1585335472082045,
+          0.8311063769622324
+        ],
+        "forward": [
+          0.6398116507088754,
+          -0.6357990429818927,
+          -0.43174139083540897
+        ],
+        "up": [
+          0.5270320638457053,
+          0.7718546345928692,
+          -0.35563693106319083
+        ],
+        "target": [
+          419.8261979518101,
+          36108.0196179136,
+          -283.2565662822509
+        ],
+        "cameraFov": 46,
+        "normal": [
+          0.010560409376371727,
+          0.9999188527437765,
+          -0.007125003956051907
+        ],
+        "heading": [
+          0.8288607979981217,
+          -0.012739227871126212,
+          -0.5593098332902475
+        ],
+        "pitch": -0.6763037314373304,
+        "elapsed": 6.386199999999954,
+        "travelMeters": 45676.66924716829,
+        "altitude": 148.79430375980155,
+        "terrainHeight": 112.7943037597926,
+        "analyticTerrainHeight": 112.7943037597926,
+        "clearance": 36.00000000000895,
+        "radius": 36000,
+        "cloudAltitudeBand": [
+          850,
+          2400
+        ],
+        "insideCloudBand": false,
+        "insideCloud": false,
+        "cloudDensity": 0,
+        "cloudInsideCount": 0,
+        "cloudInstanceIds": [],
+        "meshGroundHeight": 112.48354927814944,
+        "meshClearance": 36.31075448165211,
+        "hydrology": {
+          "water": false,
+          "bed": 112.7943037597926,
+          "groundHeight": 112.7943037597926,
+          "waterSurface": 0,
+          "waterDepth": 0,
+          "hydrologyId": "mountain-spring-to-tidebay",
+          "groundClearance": 36.00000000000895,
+          "bedClearance": 36.00000000000895,
+          "surfaceMeshHeight": 112.48354927814944
+        },
+        "hydrologyProtection": {
+          "revision": "c913718b2a7a78ef292b6db13f220d1c42202d83949c2bcd25cc6e1623b53174",
+          "protectedCount": 1,
+          "status": "witnessed",
+          "blocked": []
+        },
+        "worldGenerationId": "sphere-a8-v2r:cfbba27f-0ce1-5c8a-be6c-0bb701e5bb5d",
+        "terrainFamily": "temperate-coast",
+        "environmentRecipe": {
+          "version": 1,
+          "visualType": "temperate-coast",
+          "seed": 2568054426
+        },
+        "speed": 0,
+        "drawCalls": 16,
+        "triangles": 220809,
+        "terrainDraws": 1,
+        "cloudDraws": 1,
+        "waterTerrainDraws": 1,
+        "submergedBedDraws": 1,
+        "renderedAssetIds": [
+          "A8-nested-sphere-terrain-v2r-adapted",
+          "G0-art-revision-1-2",
+          "A8-cloud-banks-v2r-adapted"
+        ],
+        "biomeDraws": 2,
+        "drawnBiomes": [
+          "grove-habitat-0",
+          "grove-habitat-1"
+        ],
+        "townDraws": 4,
+        "drawnTownComponents": [
+          "public-town:drum",
+          "public-town:gable",
+          "public-town:box",
+          "public-town:dome"
+        ],
+        "drawnSettlements": [
+          {
+            "id": "public-settlement:320:-320",
+            "lod": 2,
+            "chartAnchor": [
+              320,
+              -320
+            ]
+          }
+        ],
+        "waterfrontDraws": 0,
+        "drawnWaterfrontComponents": [],
+        "drawnWaterfronts": [],
+        "selectedPlotId": "plot:3174a182-abd7-5ad3-8167-822c9f1ed1fe",
+        "relatedPlotIds": [],
+        "renderedPlotIds": [
+          "plot:3174a182-abd7-5ad3-8167-822c9f1ed1fe"
+        ],
+        "landscapeDraws": 8,
+        "drawnRelationIds": [],
+        "relationshipDraws": 0,
+        "landscapeRevision": "0276fa5872d5fad96a592b6602f3f851bf5441c24ad938524d3d3b15f0cfc10c",
+        "navigationLayers": {
+          "relations": true,
+          "jump": false,
+          "learning": false,
+          "candidates": false
+        },
+        "drawnNavigation": {
+          "relations": [],
+          "jump": [],
+          "learning": [],
+          "candidates": []
+        },
+        "learningRouteId": "",
+        "activeView": "surface",
+        "drawingBuffer": [
+          906,
+          621
+        ],
+        "paused": false,
+        "input": {
+          "forward": 0,
+          "strafe": 0,
+          "lift": 0,
+          "yaw": 0,
+          "pitch": 0
+        }
+      }
+    },
+    {
+      "step": "focused_read_exact_return",
+      "elapsed_ms": 91385.49,
+      "segment": "temperate-coast",
+      "restoredEyeError": 0.0,
+      "pre": {
+        "position": [
+          381.7460663099578,
+          36145.86092828625,
+          -257.5603024207952
+        ],
+        "quaternion": [
+          -0.29822776046697835,
+          -0.44180256616405716,
+          -0.1585335472082045,
+          0.8311063769622324
+        ],
+        "forward": [
+          0.6398116507088754,
+          -0.6357990429818927,
+          -0.43174139083540897
+        ],
+        "up": [
+          0.5270320638457053,
+          0.7718546345928692,
+          -0.35563693106319083
+        ],
+        "target": [
+          419.8261979518101,
+          36108.0196179136,
+          -283.2565662822509
+        ],
+        "normal": [
+          0.010560409376371727,
+          0.9999188527437765,
+          -0.007125003956051907
+        ],
+        "heading": [
+          0.8288607979981217,
+          -0.012739227871126212,
+          -0.5593098332902475
+        ],
+        "pitch": -0.6763037314373304,
+        "selectedPlotId": "plot:3174a182-abd7-5ad3-8167-822c9f1ed1fe"
+      },
+      "restored": {
+        "position": [
+          381.7460663099578,
+          36145.86092828625,
+          -257.5603024207952
+        ],
+        "quaternion": [
+          -0.29822776046697835,
+          -0.44180256616405716,
+          -0.1585335472082045,
+          0.8311063769622324
+        ],
+        "forward": [
+          0.6398116507088754,
+          -0.6357990429818927,
+          -0.43174139083540897
+        ],
+        "up": [
+          0.5270320638457053,
+          0.7718546345928692,
+          -0.35563693106319083
+        ],
+        "target": [
+          419.8261979518101,
+          36108.0196179136,
+          -283.2565662822509
+        ],
+        "normal": [
+          0.010560409376371727,
+          0.9999188527437765,
+          -0.007125003956051907
+        ],
+        "heading": [
+          0.8288607979981217,
+          -0.012739227871126212,
+          -0.5593098332902475
+        ],
+        "pitch": -0.6763037314373304,
+        "selectedPlotId": "plot:3174a182-abd7-5ad3-8167-822c9f1ed1fe"
+      },
+      "drawsWhileReading": 0
+    },
+    {
+      "step": "G2_begin_actual_rocky-highland",
+      "elapsed_ms": 108363.47,
+      "segment": "rocky-highland"
+    },
+    {
+      "step": "actual_personal_orbit",
+      "elapsed_ms": 109867.91,
+      "segment": "rocky-highland",
+      "planet": "f238d81d-4d84-5afb-acd1-08ca81ef5caa",
+      "camera": {
+        "position": [
+          1.748657618920032e-06,
+          11.499999999994252,
+          1.1366274522980204e-05
+        ],
+        "target": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "step": "actual_canvas_geometry_pick",
+      "elapsed_ms": 117400.12,
+      "segment": "rocky-highland",
+      "tag": "protected-old-real-mesh",
+      "hit": {
+        "knowledgeId": "9683fa74-d6ce-50b8-8667-c322a4019c14",
+        "plotId": "plot:9683fa74-d6ce-50b8-8667-c322a4019c14",
+        "regionId": "region:f238d81d-4d84-5afb-acd1-08ca81ef5caa:0:0",
+        "cityId": "city:f238d81d-4d84-5afb-acd1-08ca81ef5caa:1:0",
+        "districtId": "district:f238d81d-4d84-5afb-acd1-08ca81ef5caa:3:1",
+        "state": "pending",
+        "normal": [
+          0.012360688864905997,
+          0.9998975229694406,
+          -0.0072219755165742906
+        ],
+        "position": [
+          449.5076380484955,
+          36362.17841520377,
+          -262.63367616316594
+        ],
+        "distance": 49.660560442070796,
+        "point": [
+          449.5392689505952,
+          36362.42791631249,
+          -262.65215962723835
+        ],
+        "mesh": "merged:box:soil",
+        "instanceId": 0,
+        "geometryWorldScale": [
+          0.9999999999999999,
+          0.9999999999999999,
+          1
+        ],
+        "geometryPalette": [
+          "38505a",
+          "6c6e59",
+          "bb9b75"
+        ],
+        "visualStyle": "slate"
+      },
+      "screenPoint": {
+        "plotId": "plot:9683fa74-d6ce-50b8-8667-c322a4019c14",
+        "knowledgeId": "9683fa74-d6ce-50b8-8667-c322a4019c14",
+        "state": "pending",
+        "x": 451.9999999999862,
+        "y": 309.65625
+      },
+      "attempts": [
+        {
+          "x": 472.9999999999862,
+          "y": 449.34375
+        }
+      ],
+      "actualPose": {
+        "planetId": "f238d81d-4d84-5afb-acd1-08ca81ef5caa",
+        "frame": 1030,
+        "position": [
+          413.1749324354828,
+          36388.738623680205,
+          -241.40238383908908
+        ],
+        "quaternion": [
+          -0.23901566906539043,
+          -0.4784571962979314,
+          -0.13716273960593087,
+          0.8337485257052886
+        ],
+        "forward": [
+          0.7322578760974653,
+          -0.5298109230642587,
+          -0.42790044250389303
+        ],
+        "up": [
+          0.4574359976408883,
+          0.8481157856100388,
+          -0.267304923750671
+        ],
+        "target": [
+          527.9592570050863,
+          36305.68866144882,
+          -308.47747429438976
+        ],
+        "cameraFov": 46,
+        "normal": [
+          0.011353490852815985,
+          0.9999135443048124,
+          -0.006633412488530002
+        ],
+        "heading": [
+          0.8633194005059429,
+          -0.013149293324088894,
+          -0.5044865794004204
+        ],
+        "pitch": -0.5452279398893598,
+        "elapsed": 6.3618999999999515,
+        "travelMeters": 45448.4332575883,
+        "altitude": 391.88490938923496,
+        "terrainHeight": 355.88490938923474,
+        "analyticTerrainHeight": 355.88490938923474,
+        "clearance": 36.00000000000023,
+        "radius": 36000,
+        "cloudAltitudeBand": [
+          850,
+          2400
+        ],
+        "insideCloudBand": false,
+        "insideCloud": false,
+        "cloudDensity": 0,
+        "cloudInsideCount": 0,
+        "cloudInstanceIds": [],
+        "meshGroundHeight": 345.09133170026325,
+        "meshClearance": 46.79357768897171,
+        "hydrology": {
+          "water": false,
+          "bed": 355.88490938923474,
+          "groundHeight": 355.88490938923474,
+          "waterSurface": 0,
+          "waterDepth": 0,
+          "hydrologyId": "spring-through-rock-valley",
+          "groundClearance": 36.00000000000023,
+          "bedClearance": 36.00000000000023,
+          "surfaceMeshHeight": 345.09133170026325
+        },
+        "hydrologyProtection": {
+          "revision": "af2bd8b7ef0a92415356b6fd1daa4c9698b51820b7a8d1237f448840ed97233e",
+          "protectedCount": 1,
+          "status": "witnessed",
+          "blocked": []
+        },
+        "worldGenerationId": "sphere-a8-v2r:f238d81d-4d84-5afb-acd1-08ca81ef5caa",
+        "terrainFamily": "rocky-highland",
+        "environmentRecipe": {
+          "version": 1,
+          "visualType": "rocky-highland",
+          "seed": 1503669535
+        },
+        "speed": 0,
+        "drawCalls": 13,
+        "triangles": 187434,
+        "terrainDraws": 1,
+        "cloudDraws": 1,
+        "waterTerrainDraws": 1,
+        "submergedBedDraws": 1,
+        "renderedAssetIds": [
+          "A8-nested-sphere-terrain-v2r-adapted",
+          "G0-art-revision-1-2",
+          "A8-cloud-banks-v2r-adapted"
+        ],
+        "biomeDraws": 2,
+        "drawnBiomes": [
+          "scree-habitat-0",
+          "scree-habitat-1"
+        ],
+        "townDraws": 1,
+        "drawnTownComponents": [
+          "public-town:box"
+        ],
+        "drawnSettlements": [
+          {
+            "id": "public-settlement:320:-320",
+            "lod": 2,
+            "chartAnchor": [
+              320,
+              -320
+            ]
+          }
+        ],
+        "waterfrontDraws": 0,
+        "drawnWaterfrontComponents": [],
+        "drawnWaterfronts": [],
+        "selectedPlotId": "plot:9683fa74-d6ce-50b8-8667-c322a4019c14",
+        "relatedPlotIds": [],
+        "renderedPlotIds": [
+          "plot:9683fa74-d6ce-50b8-8667-c322a4019c14"
+        ],
+        "landscapeDraws": 5,
+        "drawnRelationIds": [],
+        "relationshipDraws": 0,
+        "landscapeRevision": "0276fa5872d5fad96a592b6602f3f851bf5441c24ad938524d3d3b15f0cfc10c",
+        "navigationLayers": {
+          "relations": true,
+          "jump": false,
+          "learning": false,
+          "candidates": false
+        },
+        "drawnNavigation": {
+          "relations": [],
+          "jump": [],
+          "learning": [],
+          "candidates": []
+        },
+        "learningRouteId": "",
+        "activeView": "surface",
+        "drawingBuffer": [
+          906,
+          621
+        ],
+        "paused": false,
+        "input": {
+          "forward": 0,
+          "strafe": 0,
+          "lift": 0,
+          "yaw": 0,
+          "pitch": 0
+        }
+      }
+    },
+    {
+      "step": "focused_read_exact_return",
+      "elapsed_ms": 119089.3,
+      "segment": "rocky-highland",
+      "restoredEyeError": 0.0,
+      "pre": {
+        "position": [
+          413.1749324354828,
+          36388.738623680205,
+          -241.40238383908908
+        ],
+        "quaternion": [
+          -0.23901566906539043,
+          -0.4784571962979314,
+          -0.13716273960593087,
+          0.8337485257052886
+        ],
+        "forward": [
+          0.7322578760974653,
+          -0.5298109230642587,
+          -0.42790044250389303
+        ],
+        "up": [
+          0.4574359976408883,
+          0.8481157856100388,
+          -0.267304923750671
+        ],
+        "target": [
+          527.9592570050863,
+          36305.68866144882,
+          -308.47747429438976
+        ],
+        "normal": [
+          0.011353490852815985,
+          0.9999135443048124,
+          -0.006633412488530002
+        ],
+        "heading": [
+          0.8633194005059429,
+          -0.013149293324088894,
+          -0.5044865794004204
+        ],
+        "pitch": -0.5452279398893598,
+        "selectedPlotId": "plot:9683fa74-d6ce-50b8-8667-c322a4019c14"
+      },
+      "restored": {
+        "position": [
+          413.1749324354828,
+          36388.738623680205,
+          -241.40238383908908
+        ],
+        "quaternion": [
+          -0.23901566906539043,
+          -0.4784571962979314,
+          -0.13716273960593087,
+          0.8337485257052886
+        ],
+        "forward": [
+          0.7322578760974653,
+          -0.5298109230642587,
+          -0.42790044250389303
+        ],
+        "up": [
+          0.4574359976408883,
+          0.8481157856100388,
+          -0.267304923750671
+        ],
+        "target": [
+          527.9592570050863,
+          36305.68866144882,
+          -308.47747429438976
+        ],
+        "normal": [
+          0.011353490852815985,
+          0.9999135443048124,
+          -0.006633412488530002
+        ],
+        "heading": [
+          0.8633194005059429,
+          -0.013149293324088894,
+          -0.5044865794004204
+        ],
+        "pitch": -0.5452279398893598,
+        "selectedPlotId": "plot:9683fa74-d6ce-50b8-8667-c322a4019c14"
+      },
+      "drawsWhileReading": 0
+    },
+    {
+      "step": "G2_begin_actual_wetland-archipelago",
+      "elapsed_ms": 136124.99,
+      "segment": "wetland-archipelago"
+    },
+    {
+      "step": "actual_personal_orbit",
+      "elapsed_ms": 137673.89,
+      "segment": "wetland-archipelago",
+      "planet": "d0a531e8-f317-58f4-89bd-f65ea6ff6631",
+      "camera": {
+        "position": [
+          1.748657618920032e-06,
+          11.499999999994252,
+          1.1366274522980204e-05
+        ],
+        "target": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "step": "actual_canvas_geometry_pick",
+      "elapsed_ms": 145229.52,
+      "segment": "wetland-archipelago",
+      "tag": "protected-old-real-mesh",
+      "hit": {
+        "knowledgeId": "2a655384-ed90-5328-8943-fdb3cafb4ef3",
+        "plotId": "plot:2a655384-ed90-5328-8943-fdb3cafb4ef3",
+        "regionId": "region:d0a531e8-f317-58f4-89bd-f65ea6ff6631:0:0",
+        "cityId": "city:d0a531e8-f317-58f4-89bd-f65ea6ff6631:1:0",
+        "districtId": "district:d0a531e8-f317-58f4-89bd-f65ea6ff6631:3:0",
+        "state": "pending",
+        "normal": [
+          0.011944134468862796,
+          0.9999221460719551,
+          -0.003611017397563171
+        ],
+        "position": [
+          430.2394374852247,
+          36018.17635061979,
+          -130.0723880769284
+        ],
+        "distance": 54.9261738688003,
+        "point": [
+          430.2652546728786,
+          36018.42603351024,
+          -130.080195250516
+        ],
+        "mesh": "merged:box:soil",
+        "instanceId": 0,
+        "geometryWorldScale": [
+          1,
+          1,
+          1
+        ],
+        "geometryPalette": [
+          "38505a",
+          "6c6e59",
+          "bb9b75"
+        ],
+        "visualStyle": "slate"
+      },
+      "screenPoint": {
+        "plotId": "plot:2a655384-ed90-5328-8943-fdb3cafb4ef3",
+        "knowledgeId": "2a655384-ed90-5328-8943-fdb3cafb4ef3",
+        "state": "pending",
+        "x": 452.0000000000021,
+        "y": 309.65625
+      },
+      "attempts": [
+        {
+          "x": 473.0000000000021,
+          "y": 449.34375
+        }
+      ],
+      "actualPose": {
+        "planetId": "d0a531e8-f317-58f4-89bd-f65ea6ff6631",
+        "frame": 1024,
+        "position": [
+          390.40200741363117,
+          36054.23774962043,
+          -118.02502693742821
+        ],
+        "quaternion": [
+          -0.2791794485275533,
+          -0.5588551631592555,
+          -0.20723943719508686,
+          0.7528556022247275
+        ],
+        "forward": [
+          0.7257604972547494,
+          -0.6519972826733419,
+          -0.2194794842601862
+        ],
+        "up": [
+          0.6240844951035949,
+          0.7582213023818298,
+          -0.18872996472657172
+        ],
+        "target": [
+          406.81712148154304,
+          36039.49099803015,
+          -122.9891725244714
+        ],
+        "cameraFov": 46,
+        "normal": [
+          0.010827493663579515,
+          0.9999360232940602,
+          -0.003273331609575597
+        ],
+        "heading": [
+          0.9571272234061337,
+          -0.011311468422837777,
+          -0.2894469362369972
+        ],
+        "pitch": -0.6989039219776201,
+        "elapsed": 6.338599999999961,
+        "travelMeters": 45691.645281997364,
+        "altitude": 56.54452856694843,
+        "terrainHeight": 20.544528566942653,
+        "analyticTerrainHeight": 20.544528566942653,
+        "clearance": 36.00000000000578,
+        "radius": 36000,
+        "cloudAltitudeBand": [
+          850,
+          2400
+        ],
+        "insideCloudBand": false,
+        "insideCloud": false,
+        "cloudDensity": 0,
+        "cloudInsideCount": 0,
+        "cloudInstanceIds": [],
+        "meshGroundHeight": 20.208548841597803,
+        "meshClearance": 36.335979725350626,
+        "hydrology": {
+          "water": false,
+          "bed": 20.544528566942653,
+          "groundHeight": 20.544528566942653,
+          "waterSurface": 0,
+          "waterDepth": 0,
+          "hydrologyId": "island-lagoon-channel",
+          "groundClearance": 36.00000000000578,
+          "bedClearance": 36.00000000000578,
+          "surfaceMeshHeight": 20.208548841597803
+        },
+        "hydrologyProtection": {
+          "revision": "8b84291340a80c036503162152adce2540d4b9d56af2631d08de37ddd692d4a6",
+          "protectedCount": 1,
+          "status": "witnessed",
+          "blocked": []
+        },
+        "worldGenerationId": "sphere-a8-v2r:d0a531e8-f317-58f4-89bd-f65ea6ff6631",
+        "terrainFamily": "wetland-archipelago",
+        "environmentRecipe": {
+          "version": 1,
+          "visualType": "wetland-archipelago",
+          "seed": 1492864037
+        },
+        "speed": 0,
+        "drawCalls": 16,
+        "triangles": 184845,
+        "terrainDraws": 1,
+        "cloudDraws": 1,
+        "waterTerrainDraws": 1,
+        "submergedBedDraws": 1,
+        "renderedAssetIds": [
+          "A8-nested-sphere-terrain-v2r-adapted",
+          "G0-art-revision-1-2",
+          "A8-cloud-banks-v2r-adapted"
+        ],
+        "biomeDraws": 2,
+        "drawnBiomes": [
+          "reeds-habitat-0",
+          "reeds-habitat-1"
+        ],
+        "townDraws": 4,
+        "drawnTownComponents": [
+          "public-town:dome",
+          "public-town:gable",
+          "public-town:box",
+          "public-town:drum"
+        ],
+        "drawnSettlements": [
+          {
+            "id": "public-settlement:320:0",
+            "lod": 2,
+            "chartAnchor": [
+              320,
+              0
+            ]
+          }
+        ],
+        "waterfrontDraws": 0,
+        "drawnWaterfrontComponents": [],
+        "drawnWaterfronts": [],
+        "selectedPlotId": "plot:2a655384-ed90-5328-8943-fdb3cafb4ef3",
+        "relatedPlotIds": [],
+        "renderedPlotIds": [
+          "plot:2a655384-ed90-5328-8943-fdb3cafb4ef3"
+        ],
+        "landscapeDraws": 8,
+        "drawnRelationIds": [],
+        "relationshipDraws": 0,
+        "landscapeRevision": "0276fa5872d5fad96a592b6602f3f851bf5441c24ad938524d3d3b15f0cfc10c",
+        "navigationLayers": {
+          "relations": true,
+          "jump": false,
+          "learning": false,
+          "candidates": false
+        },
+        "drawnNavigation": {
+          "relations": [],
+          "jump": [],
+          "learning": [],
+          "candidates": []
+        },
+        "learningRouteId": "",
+        "activeView": "surface",
+        "drawingBuffer": [
+          906,
+          621
+        ],
+        "paused": false,
+        "input": {
+          "forward": 0,
+          "strafe": 0,
+          "lift": 0,
+          "yaw": 0,
+          "pitch": 0
+        }
+      }
+    },
+    {
+      "step": "focused_read_exact_return",
+      "elapsed_ms": 146911.5,
+      "segment": "wetland-archipelago",
+      "restoredEyeError": 0.0,
+      "pre": {
+        "position": [
+          390.40200741363117,
+          36054.23774962043,
+          -118.02502693742821
+        ],
+        "quaternion": [
+          -0.2791794485275533,
+          -0.5588551631592555,
+          -0.20723943719508686,
+          0.7528556022247275
+        ],
+        "forward": [
+          0.7257604972547494,
+          -0.6519972826733419,
+          -0.2194794842601862
+        ],
+        "up": [
+          0.6240844951035949,
+          0.7582213023818298,
+          -0.18872996472657172
+        ],
+        "target": [
+          406.81712148154304,
+          36039.49099803015,
+          -122.9891725244714
+        ],
+        "normal": [
+          0.010827493663579515,
+          0.9999360232940602,
+          -0.003273331609575597
+        ],
+        "heading": [
+          0.9571272234061337,
+          -0.011311468422837777,
+          -0.2894469362369972
+        ],
+        "pitch": -0.6989039219776201,
+        "selectedPlotId": "plot:2a655384-ed90-5328-8943-fdb3cafb4ef3"
+      },
+      "restored": {
+        "position": [
+          390.40200741363117,
+          36054.23774962043,
+          -118.02502693742821
+        ],
+        "quaternion": [
+          -0.2791794485275533,
+          -0.5588551631592555,
+          -0.20723943719508686,
+          0.7528556022247275
+        ],
+        "forward": [
+          0.7257604972547494,
+          -0.6519972826733419,
+          -0.2194794842601862
+        ],
+        "up": [
+          0.6240844951035949,
+          0.7582213023818298,
+          -0.18872996472657172
+        ],
+        "target": [
+          406.81712148154304,
+          36039.49099803015,
+          -122.9891725244714
+        ],
+        "normal": [
+          0.010827493663579515,
+          0.9999360232940602,
+          -0.003273331609575597
+        ],
+        "heading": [
+          0.9571272234061337,
+          -0.011311468422837777,
+          -0.2894469362369972
+        ],
+        "pitch": -0.6989039219776201,
+        "selectedPlotId": "plot:2a655384-ed90-5328-8943-fdb3cafb4ef3"
+      },
+      "drawsWhileReading": 0
+    }
+  ],
+  "external_attempts": [],
+  "page_errors": [],
+  "loopback_responses": 147,
+  "recordings": [
+    {
+      "name": "actual-open-01",
+      "frameCount": 2,
+      "durationMs": 1427.073,
+      "archive": "actual-open-01-raw-screencast.zip",
+      "errors": []
+    },
+    {
+      "name": "temperate-coast-02",
+      "frameCount": 744,
+      "durationMs": 28301.242,
+      "archive": "temperate-coast-02-raw-screencast.zip",
+      "errors": []
+    },
+    {
+      "name": "rocky-highland-03",
+      "frameCount": 735,
+      "durationMs": 27665.507,
+      "archive": "rocky-highland-03-raw-screencast.zip",
+      "errors": []
+    },
+    {
+      "name": "wetland-archipelago-04",
+      "frameCount": 741,
+      "durationMs": 27793.555,
+      "archive": "wetland-archipelago-04-raw-screencast.zip",
+      "errors": []
+    }
+  ],
+  "segments": [
+    {
+      "name": "actual-open",
+      "startMs": 78265.745
+    },
+    {
+      "name": "temperate-coast",
+      "startMs": 79935.303
+    },
+    {
+      "name": "rocky-highland",
+      "startMs": 108363.455
+    },
+    {
+      "name": "wetland-archipelago",
+      "startMs": 136124.975
+    }
+  ],
+  "trustedUIEventCount": 102,
+  "allUIEventCount": 102
+}

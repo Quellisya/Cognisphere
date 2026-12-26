@@ -1,0 +1,70 @@
+{
+  "candidate": "R07-protected-real-hydrology",
+  "R05Checkpoint": "2c8ccff25eade8549523591a7dfaea1c11b18724",
+  "D1Signed": false,
+  "productionDeltaFromR06": [
+    ".dockerignore",
+    "Dockerfile",
+    "d1_lifecycle.py",
+    "frontend/src/App.tsx",
+    "frontend/src/D1Waterfront.ts",
+    "frontend/src/V2RD1SurfaceMaterial.ts",
+    "frontend/src/V2RFlightScene.tsx",
+    "frontend/src/V2RFlightTerrain.ts",
+    "frontend/src/V2RHydrology.ts",
+    "frontend/src/V2RHydrologyClient.ts",
+    "frontend/src/V2RKnowledgeLandscape.ts",
+    "frontend/src/V2RUniverseScene.tsx",
+    "frontend/src/V2RWorkspaceFlight.tsx",
+    "hydrology_atlas.json",
+    "hydrology_guard.py",
+    "surface_layout.py"
+  ],
+  "runtimeIndex": "8a388f4bac1d97431098740c17396a90ecc8351ff0f1887c02427d1eb2c7c2ec",
+  "sharedAtlasSHA256": "cf3dd5bf9eb08934d672f5367cf3c44834d9f946d6f585b46b874077c861889d",
+  "runtimeFlightSHA256": "005813199d2b6234f5b7031b84750ef47e2c4e5a70ab4bc93b0a49c9c25ccdb3",
+  "runtimeUniverseSHA256": "ae6e01367806593834a9b21d53265e356a70157e72e9a5167a035fe128be0438",
+  "runtimeTokens": {
+    "flight": {
+      "hydrologyProtectionStatus": 5,
+      "protectedCount": 1,
+      "data-flight-hydrology-protection": 1,
+      "freshwater-submerged-bed": 2,
+      "waterfrontDraws": 1
+    },
+    "universe": {
+      "hydrology-protection": 1,
+      "data-flight-protection-gate": 1,
+      "workspaceInstanceScope": 4,
+      "X-Session": 1
+    }
+  },
+  "strictBuild": {
+    "exit": 0,
+    "modules": 203
+  },
+  "targeted": {
+    "exit": 0,
+    "files": 7,
+    "passed": 40
+  },
+  "fullFrontend": {
+    "exit": 0,
+    "files": 70,
+    "passed": 236,
+    "durationSeconds": 95.69
+  },
+  "testOnlySameInstanceStrengthening": {
+    "tscExit": 0,
+    "targetFilePassed": 4,
+    "testSHA256": "3a3c24315f08f9c0dedc170e0d0b405fe4760dc9cbb22ba408f27df7bf25a4d4"
+  },
+  "backendRegression": {
+    "passed": 15,
+    "total": 15,
+    "receiptSHA256": "7ece50e2a28872938c3c78c7d3ff164ad523a97de1398505957bfd6c93f9586a"
+  },
+  "dedicatedRealLegacyProtectionReceiptSHA256": "27f6007c7271f960c4937737bd52ae39cf3acf37904922979f2671aaf566171a",
+  "allProductionAndDistHashesRechecked": true,
+  "boundary": "No protected coordinate or business state fabricated, no paid provider; actual visual/legacy scope behavior needs independent browser. User latest accepts art as auxiliary; no extra optional polish or G3 sign."
+}

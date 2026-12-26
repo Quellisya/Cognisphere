@@ -2,3 +2,9 @@
 node-compile-cache/
 __pycache__/
 .venv/
+
+# Original raw D1 recordings above GitHub hard limit; retain local and reconstruct from committed exact parts.
+/docs/v2r/evidence/D1/hydrology-r06-attempt02/videos/temperate-coast-01-raw-screencast.zip
+/docs/v2r/evidence/D1/hydrology-r07-attempt01/videos/rocky-highland-02-raw-screencast.zip
+/docs/v2r/evidence/D1/hydrology-r07-attempt01/videos/temperate-coast-01-raw-screencast.zip
+/docs/v2r/evidence/D1/hydrology-r07-attempt01/videos/wetland-archipelago-03-raw-screencast.zip

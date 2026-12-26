@@ -3,6 +3,7 @@
 !requirements.txt
 !/*.py
 !release_notices.mjs
+!hydrology_atlas.json
 !LICENSE
 *_test.py
 *_browser.py

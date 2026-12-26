@@ -45,7 +45,7 @@ type FlightContext={initialPlotId?:string;initialNavigationKind?:NavigationReque
 type TravelVisit={scope:string;page:number;selected:string;history:Visit[];launch:FlightLaunch;frame:FlightNavigationFrame;context?:FlightContext;formalVisible:boolean;orbitScroll?:number;overlay:OrbitOverlay}
 type Transfer={source:TravelVisit;snapshot?:NavigationSnapshot;transition?:NavigationTransition;error?:string}
 type Arrival={planetId:string;plotId?:string;kind:NavigationRequest['kind']}
-type Props={bodies:readonly SceneBody[];focusId?:string;onSelect?:(id:string)=>void;onClose:()=>void;workspacePath?:string;token?:string;initialPlotId?:string;onOpenReaderGuide?:()=>void;guideName?:string;guideOverlayActive?:boolean}
+type Props={bodies:readonly SceneBody[];focusId?:string;onSelect?:(id:string)=>void;onClose:()=>void;workspacePath?:string;token?:string;workspaceId?:string;workspaceInstanceScope?:string;initialPlotId?:string;onOpenReaderGuide?:()=>void;guideName?:string;guideOverlayActive?:boolean}
 const textFor={core:'认知核心',galaxy:'星系','management-star':'管理恒星',planet:'行星',moon:'卫星'}
 const localShade=(s:string)=>/^#[0-9a-f]{6}$/i.test(s)?s:'#8dbbdc'
 function disposeObjects(objects:T.Object3D[]){
@@ -73,7 +73,7 @@ function wireShape(item:VisibleBody,body?:SceneBody){
   }
   return createOrbitPlanetPreview(body,item.role==='moon'?.44:.91,localShade(item.color))
 }
-export default function V2RUniverseScene({bodies:storedBodies,focusId,onSelect,onClose,workspacePath,token,initialPlotId,onOpenReaderGuide,guideName,guideOverlayActive=false}:Props){
+export default function V2RUniverseScene({bodies:storedBodies,focusId,onSelect,onClose,workspacePath,token,workspaceId,workspaceInstanceScope,initialPlotId,onOpenReaderGuide,guideName,guideOverlayActive=false}:Props){
   // Archive removes a branch from active exploration, never from the stored
   // roster or its explicitly opened historical references.
   const bodies=useMemo(()=>activeWorkbenchBodies(storedBodies),[storedBodies])
@@ -431,7 +431,7 @@ export default function V2RUniverseScene({bodies:storedBodies,focusId,onSelect,o
   if(flight)return <section className="v2r-flight-entry" data-flight-active="true" data-flight-planet-id={flight.planet.id}>
     <FlightBoundary back={returnFromFlight}>
       <WorkspaceFlight key={flight.planet.id} planet={flight.planet} startDirection={flight.direction} onReturn={returnFromFlight}
-        workspacePath={workspacePath} token={token} candidateTasks={candidateTasks} initialCandidateVisible={orbitOverlay.candidateVisible} onRefreshCandidates={()=>refreshCandidates(n=>n+1)}
+        workspacePath={workspacePath} token={token} workspaceId={workspaceId} workspaceInstanceScope={workspaceInstanceScope} candidateTasks={candidateTasks} initialCandidateVisible={orbitOverlay.candidateVisible} onRefreshCandidates={()=>refreshCandidates(n=>n+1)}
         initialPlotId={flightContext?.initialPlotId} initialNavigationKind={flightContext?.initialNavigationKind}
         restoreNavigation={flightContext?.restoreNavigation} initialRelationsVisible={formalVisible} hasNavigationBack={!!backVisit} onBackNavigation={backCross}
         onNavigate={workspacePath&&token?navigateBetween:undefined} onOpenReaderGuide={onOpenReaderGuide} guideName={guideName} guideOverlayActive={guideOverlayActive}/>

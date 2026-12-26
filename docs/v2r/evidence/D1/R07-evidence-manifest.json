@@ -1,0 +1,334 @@
+{
+  "boundary": "R07 ACTUAL history PASS, all watersheds PASS, actual hydro aggregate exit1 for one unavailable bridge. No creator signature. Evidence helper renamed g2-browser-result.json to d1-history-result.json or d1-hydrology-result.json at completion; actual filenames indexed, original result bytes preserved.",
+  "count": 82,
+  "files": {
+    "history-r07-attempt01/browser.log": {
+      "bytes": 18583,
+      "sha256": "a9b4cb7acb52e0eed0d7e81d0c36080dd8d949a059c7d884fd3260e991ba2202"
+    },
+    "history-r07-attempt01/candidate-inputs.json": {
+      "bytes": 36509,
+      "sha256": "e42396b6a5d4bd4f123a6452caa79c3bafe429155cae61a2d37e9c940d60e517"
+    },
+    "history-r07-attempt01/d1-history-result.json": {
+      "bytes": 46862,
+      "sha256": "44118108efb08537a9297cea9e2ba04063317b60f1f8206694d7eee2aba1180a"
+    },
+    "history-r07-attempt01/SHA256SUMS.txt": {
+      "bytes": 4510,
+      "sha256": "1679f7422f8c56658b2159df412e0e63166c12b777e04340d28b49335a7c7837"
+    },
+    "history-r07-attempt01/thermal.jsonl": {
+      "bytes": 8767,
+      "sha256": "707b6eed451bfc9671c78f1c84e89b0a46518b81033799ebed08b802eb8bb32a"
+    },
+    "history-r07-attempt01/trusted-browser-events.jsonl": {
+      "bytes": 23371,
+      "sha256": "7ff46887f51f1615b41f563610642d8a14d50091949d1b0b838c02e4d7efe142"
+    },
+    "history-r07-attempt01/actual-open/old-r05-workspace-open.png": {
+      "bytes": 625159,
+      "sha256": "18b1ee8247deb3a6eb2c1a1d1a94d73f8ac551522e45a06a4d37e3885bf1fd0f"
+    },
+    "history-r07-attempt01/backend-logs/server-1.log": {
+      "bytes": 203,
+      "sha256": "2e1ea6d2b9c39ec258253ea97496fff7f32994a07bbb3f0aab6d4bdd5be6faa5"
+    },
+    "history-r07-attempt01/rocky-highland/focused-reader-paused-draws.png": {
+      "bytes": 150075,
+      "sha256": "1dca64047502246d86f520366a59eb362633753a7226f7e91290428f138a7de1"
+    },
+    "history-r07-attempt01/rocky-highland/old-plot-exact-visible.png": {
+      "bytes": 416470,
+      "sha256": "7c805f56b82e7ac48a93012e759c555ccf37af08e431e6940a2e60298721c8ff"
+    },
+    "history-r07-attempt01/rocky-highland/old-reservation-center.png": {
+      "bytes": 707115,
+      "sha256": "d4e48be1233504cacf90844fa25fe59156388afa367f1e253b12e1cbc5abcd34"
+    },
+    "history-r07-attempt01/rocky-highland/old-reservation-nw.png": {
+      "bytes": 687170,
+      "sha256": "049a0894fbc0f40a33cbd086fed46dc9ff8bd692ee69137f21b6b3e1bc57511c"
+    },
+    "history-r07-attempt01/rocky-highland/old-reservation-se.png": {
+      "bytes": 710803,
+      "sha256": "a69d165038875f6e5fa3e7a0b991b66d802c45cf55243a4ff3853fe9a059606c"
+    },
+    "history-r07-attempt01/rocky-highland/protected-old-real-mesh-actual-mesh-pick.png": {
+      "bytes": 417414,
+      "sha256": "46ff9b8abead30de049b9d575cca1aae113a450a30ebc10cee4ba88b53b276e6"
+    },
+    "history-r07-attempt01/rocky-highland/protected-old-real-mesh-actual-mesh.png": {
+      "bytes": 338676,
+      "sha256": "b82f20f5e403f14376916714ac2770c076a8dfd58368bf048c67facf660935b3"
+    },
+    "history-r07-attempt01/rocky-highland/raw-history-flight.json": {
+      "bytes": 746803,
+      "sha256": "90ed1cdd0ccdbb86946998e3738ffe281cce2edf4984649bf6eabd61e8bc3a13"
+    },
+    "history-r07-attempt01/rocky-highland/returned-exact-building-focus.png": {
+      "bytes": 416470,
+      "sha256": "7c805f56b82e7ac48a93012e759c555ccf37af08e431e6940a2e60298721c8ff"
+    },
+    "history-r07-attempt01/rocky-highland/workbench-history-after.png": {
+      "bytes": 625159,
+      "sha256": "18b1ee8247deb3a6eb2c1a1d1a94d73f8ac551522e45a06a4d37e3885bf1fd0f"
+    },
+    "history-r07-attempt01/temperate-coast/focused-reader-paused-draws.png": {
+      "bytes": 151550,
+      "sha256": "e451c5b224cd2c444f418bcae8af0792ad870362f498db3c3141406affea8f56"
+    },
+    "history-r07-attempt01/temperate-coast/old-plot-exact-visible.png": {
+      "bytes": 388738,
+      "sha256": "c7df620befd025aab8561f75e4f9cbd2d29323af67cead8f080e38b04db3a3d7"
+    },
+    "history-r07-attempt01/temperate-coast/old-reservation-center.png": {
+      "bytes": 580355,
+      "sha256": "b5d00b0c59593ac73c5cea8611838fb09f96d772e56f66d456be1311c5981c4f"
+    },
+    "history-r07-attempt01/temperate-coast/old-reservation-nw.png": {
+      "bytes": 619871,
+      "sha256": "658f62a6d91db42365d7e9ab19572f7ca8a7c4c0b266e0fdd7ab3ac3774c265a"
+    },
+    "history-r07-attempt01/temperate-coast/old-reservation-se.png": {
+      "bytes": 606154,
+      "sha256": "ce3df2170ad597fc68d8988aa94074f6a863adb52ff5ef58bfc7806e2bb44c6f"
+    },
+    "history-r07-attempt01/temperate-coast/protected-old-real-mesh-actual-mesh-pick.png": {
+      "bytes": 390949,
+      "sha256": "9415342fa1c669b1bce4795bdebf5190fe92a336b47944606172940a602f8da1"
+    },
+    "history-r07-attempt01/temperate-coast/protected-old-real-mesh-actual-mesh.png": {
+      "bytes": 311364,
+      "sha256": "1cf837c5ad35f6a050939668eb5fde4154b39b886ab9a3e7c058e86059889892"
+    },
+    "history-r07-attempt01/temperate-coast/raw-history-flight.json": {
+      "bytes": 749690,
+      "sha256": "11f01ec1f406480392697c824721dda4d3886aed3fb3eed96e3a1687a09ff54e"
+    },
+    "history-r07-attempt01/temperate-coast/returned-exact-building-focus.png": {
+      "bytes": 388738,
+      "sha256": "c7df620befd025aab8561f75e4f9cbd2d29323af67cead8f080e38b04db3a3d7"
+    },
+    "history-r07-attempt01/temperate-coast/workbench-history-after.png": {
+      "bytes": 625159,
+      "sha256": "18b1ee8247deb3a6eb2c1a1d1a94d73f8ac551522e45a06a4d37e3885bf1fd0f"
+    },
+    "history-r07-attempt01/videos/actual-open-01-raw-screencast.zip": {
+      "bytes": 72888,
+      "sha256": "c5d58fe006011550915c39885ef0e5766706f92f10f67140f96b68a6fc1f6f34"
+    },
+    "history-r07-attempt01/videos/rocky-highland-03-raw-screencast.zip": {
+      "bytes": 47109898,
+      "sha256": "c34dcd90ee411f7671ddb451a87ca014631a62c58d1ce9a5bed78f8398007dac"
+    },
+    "history-r07-attempt01/videos/temperate-coast-02-raw-screencast.zip": {
+      "bytes": 45181900,
+      "sha256": "ae7efc4838f0aa278ff1cdd0a8f32b05978212381defd8da0c081828b06b3e79"
+    },
+    "history-r07-attempt01/videos/wetland-archipelago-04-raw-screencast.zip": {
+      "bytes": 45693461,
+      "sha256": "64398ca6fbadc592c7372929411da081e270d627a0c01235c0ad875ab1a4ad7d"
+    },
+    "history-r07-attempt01/wetland-archipelago/focused-reader-paused-draws.png": {
+      "bytes": 153665,
+      "sha256": "ef5a07b0ba51fdc58a1f08f2ccdf05e58e716eddf824876f129abaed294e2c65"
+    },
+    "history-r07-attempt01/wetland-archipelago/old-plot-exact-visible.png": {
+      "bytes": 388078,
+      "sha256": "b607a605b8e280c62ad6360d5d4201ea25c25fd013d3e2bc3f7d4569a932359d"
+    },
+    "history-r07-attempt01/wetland-archipelago/old-reservation-center.png": {
+      "bytes": 610914,
+      "sha256": "0d68523d94ff3aa231b64177fc4098651c56384e82b553cc1c405f17555d815c"
+    },
+    "history-r07-attempt01/wetland-archipelago/old-reservation-nw.png": {
+      "bytes": 595288,
+      "sha256": "dd4af11bacaa5e738eaa05c87d13e0e4dc18d033690404eab2fdfce4a1dad63e"
+    },
+    "history-r07-attempt01/wetland-archipelago/old-reservation-se.png": {
+      "bytes": 599127,
+      "sha256": "cf37c8acb0eaf6ef9298b005dcc72cb4a38ab37824aba64427ecfbe6179c9ce1"
+    },
+    "history-r07-attempt01/wetland-archipelago/protected-old-real-mesh-actual-mesh-pick.png": {
+      "bytes": 390084,
+      "sha256": "243316b0e6c07bb9ac88f69aacb47f0baa1a3909367edc9c055e1b9dc241e15c"
+    },
+    "history-r07-attempt01/wetland-archipelago/protected-old-real-mesh-actual-mesh.png": {
+      "bytes": 311626,
+      "sha256": "03f748a6908fe4c1c40c096c4a4d5d9d50c50662a14e74ea0e2f4800c7dd6123"
+    },
+    "history-r07-attempt01/wetland-archipelago/raw-history-flight.json": {
+      "bytes": 764824,
+      "sha256": "4ee4d64aaad4fc72d8be4dcc06248147b2b3b98c57dc8af3b2e82e337a4cecaf"
+    },
+    "history-r07-attempt01/wetland-archipelago/returned-exact-building-focus.png": {
+      "bytes": 388078,
+      "sha256": "b607a605b8e280c62ad6360d5d4201ea25c25fd013d3e2bc3f7d4569a932359d"
+    },
+    "history-r07-attempt01/wetland-archipelago/workbench-history-after.png": {
+      "bytes": 625159,
+      "sha256": "18b1ee8247deb3a6eb2c1a1d1a94d73f8ac551522e45a06a4d37e3885bf1fd0f"
+    },
+    "hydrology-r07-attempt01/browser.log": {
+      "bytes": 16953,
+      "sha256": "1dd43a2f8fb7834a456a2ca9cc879764fd481bbb2ba555c967bdbeb4fbc08d51"
+    },
+    "hydrology-r07-attempt01/candidate-inputs.json": {
+      "bytes": 36509,
+      "sha256": "e42396b6a5d4bd4f123a6452caa79c3bafe429155cae61a2d37e9c940d60e517"
+    },
+    "hydrology-r07-attempt01/d1-hydrology-result.json": {
+      "bytes": 120793,
+      "sha256": "cc09adfe1da090f6fdd46ad0ba6bf62ba98c74dcab60cfa711979470a9261ac7"
+    },
+    "hydrology-r07-attempt01/SHA256SUMS.txt": {
+      "bytes": 3851,
+      "sha256": "5fff965842fecf015cb8933fd93b4f00cf1fb06acb4ce8110ff552210970bf31"
+    },
+    "hydrology-r07-attempt01/thermal.jsonl": {
+      "bytes": 22945,
+      "sha256": "2d604b5974a1130e6fe602bc2148bde3145376eba590d5da3fc08a85ada74e37"
+    },
+    "hydrology-r07-attempt01/trusted-browser-events.jsonl": {
+      "bytes": 104346,
+      "sha256": "3fce37f3491387a370c31e2e52b21851c2c525b5fb4045852e988fd5708ca935"
+    },
+    "hydrology-r07-attempt01/rocky-highland/actual-source-locator.png": {
+      "bytes": 732922,
+      "sha256": "042b8e1e6185cca1a3223f69542955aded2a987e7b0f83d928cf6e9d17f27e26"
+    },
+    "hydrology-r07-attempt01/rocky-highland/raw-hydrology-flight.json": {
+      "bytes": 2679072,
+      "sha256": "708016f94d439366130a9039c07a56ec1eace0bf6aedf9655e0fa4f3a5507958"
+    },
+    "hydrology-r07-attempt01/rocky-highland/receiving-water-approach.png": {
+      "bytes": 581288,
+      "sha256": "7fbdc50cfdc1e6532b9a63a7ac05d0dbcdf1701a7403882d0b086dba2ed0f140"
+    },
+    "hydrology-r07-attempt01/rocky-highland/receiving-water-water-level.png": {
+      "bytes": 404848,
+      "sha256": "91da3d201658bb347f34552a06ea334d8de5d76158152a0111c285293bffeba5"
+    },
+    "hydrology-r07-attempt01/rocky-highland/river-approach.png": {
+      "bytes": 749438,
+      "sha256": "4d10fea8829e6468e6b5dea21d82ec8acd9471756197dda729b8e76138ce607c"
+    },
+    "hydrology-r07-attempt01/rocky-highland/river-water-level.png": {
+      "bytes": 300005,
+      "sha256": "22dc382272e34ec886a21a44516141c8af8d611afd63a258ebf263a2c01adc9d"
+    },
+    "hydrology-r07-attempt01/rocky-highland/spring-approach.png": {
+      "bytes": 709463,
+      "sha256": "953ef0115d8fa24a0b92bba3e02e7873a1973488d32d55a5d18b3ce8c0109b66"
+    },
+    "hydrology-r07-attempt01/rocky-highland/spring-water-level.png": {
+      "bytes": 360329,
+      "sha256": "9905282e7bcdb9a3ff3e7db07a3672029a315dbe1b61bcfd616a6be16e9d550e"
+    },
+    "hydrology-r07-attempt01/temperate-coast/actual-source-locator.png": {
+      "bytes": 694005,
+      "sha256": "efc21988e1623e0bce1aef2cc91d5d5c69c72e9035d6ea732b89fba735d59f1f"
+    },
+    "hydrology-r07-attempt01/temperate-coast/raw-hydrology-flight.json": {
+      "bytes": 3083476,
+      "sha256": "f76716640616137e551fcf12d5c22433cd3f766dcf768e8b75d1bd4e8047ad2c"
+    },
+    "hydrology-r07-attempt01/temperate-coast/receiving-water-approach.png": {
+      "bytes": 663897,
+      "sha256": "c4bea4ef058660ea916a363ff4456fdf77dd6b9717ddfde63d1d17c2a2eedf07"
+    },
+    "hydrology-r07-attempt01/temperate-coast/receiving-water-water-level.png": {
+      "bytes": 398898,
+      "sha256": "02e9957171b7458f8a6fa80fa64752bdad635547743ac9426af2636bf135ef4c"
+    },
+    "hydrology-r07-attempt01/temperate-coast/river-approach.png": {
+      "bytes": 612415,
+      "sha256": "4c2ddf399474cb6a0671beac00f6f539032dd205026e053206e866d056fcf7b9"
+    },
+    "hydrology-r07-attempt01/temperate-coast/river-water-level.png": {
+      "bytes": 396299,
+      "sha256": "a21e811aedb76ef86e3f3e79917cc3aeeaac5346a83c6a3cb22eb0f37f342a3f"
+    },
+    "hydrology-r07-attempt01/temperate-coast/spring-approach.png": {
+      "bytes": 572380,
+      "sha256": "432c2a189e86392c27e97c07ae70df935ae45962e975b36e0868f470940e6f05"
+    },
+    "hydrology-r07-attempt01/temperate-coast/spring-water-level.png": {
+      "bytes": 306669,
+      "sha256": "778a6e730e5ed0981867e3836eb5e9df7dae312d2bc7ebf5a743ed33c66a5f8c"
+    },
+    "hydrology-r07-attempt01/temperate-coast/waterfront-bridge-midwater.png": {
+      "bytes": 630517,
+      "sha256": "8cb36287d58250d53b5678d8846b397d9123f914f646f026ce324b4efa0da633"
+    },
+    "hydrology-r07-attempt01/temperate-coast/waterfront-full-actual.png": {
+      "bytes": 625350,
+      "sha256": "e4c08d6b29d143012b80947dce72134f9c325594d3b96e60c33605a911543cef"
+    },
+    "hydrology-r07-attempt01/videos/rocky-highland-02-raw-screencast.zip": {
+      "bytes": 164810494,
+      "sha256": "1f5c511f0b8fa1e10736696f8d38da7dcb195bfb30747636529585bd487603a1"
+    },
+    "hydrology-r07-attempt01/videos/temperate-coast-01-raw-screencast.zip": {
+      "bytes": 168268305,
+      "sha256": "5916fa384aa2e6ffb57268d53e0d48da9413e24a7ed7b9353a1481bca99abbfe"
+    },
+    "hydrology-r07-attempt01/videos/wetland-archipelago-03-raw-screencast.zip": {
+      "bytes": 149350340,
+      "sha256": "ae3c3db58ffdaa946040cf1a79d39e968366cd7b9ebaab2a7500108806047bf7"
+    },
+    "hydrology-r07-attempt01/wetland-archipelago/actual-source-locator.png": {
+      "bytes": 647331,
+      "sha256": "f6ff4b963690111b686f902a9a9effbaf6fe6517ab113b4d5ff753d78ac10cd2"
+    },
+    "hydrology-r07-attempt01/wetland-archipelago/lagoon-source-approach.png": {
+      "bytes": 586706,
+      "sha256": "be619998650c29972f8d520ad160d2af61d5441006ec37ea3d0f0378ed613e73"
+    },
+    "hydrology-r07-attempt01/wetland-archipelago/lagoon-source-water-level.png": {
+      "bytes": 292305,
+      "sha256": "5d9a858aaa822b72701ffdd52679cd7e96264d42ccb426ba491fe59ce0e7ea0f"
+    },
+    "hydrology-r07-attempt01/wetland-archipelago/raw-hydrology-flight.json": {
+      "bytes": 2661178,
+      "sha256": "fba6c20916b1a0f20d99d614020e37b23916a6eb04159b670ae78c6d930a2b6c"
+    },
+    "hydrology-r07-attempt01/wetland-archipelago/receiving-water-approach.png": {
+      "bytes": 573795,
+      "sha256": "2aff375eccee9ff81fa1e8d4f050c3fa24c97a8ef31b6783aab19fc944603e43"
+    },
+    "hydrology-r07-attempt01/wetland-archipelago/receiving-water-water-level.png": {
+      "bytes": 265820,
+      "sha256": "d61d515598c72e0408d94d5b1574761049f28c9023a8c50ecb093068537f8c81"
+    },
+    "hydrology-r07-attempt01/wetland-archipelago/river-approach.png": {
+      "bytes": 623197,
+      "sha256": "734f0253bb88468bd09e70c1b7d43914c5fd47336c2b3ebaadabdda45638e5f4"
+    },
+    "hydrology-r07-attempt01/wetland-archipelago/river-water-level.png": {
+      "bytes": 355399,
+      "sha256": "72531a97ad6eeeacb02fd95bdbe7ebba44a6e65daa7cd35d0ae2fada4f80fc11"
+    },
+    "hydrology-r07-attempt01/wetland-archipelago/waterfront-bridge-midwater.png": {
+      "bytes": 596978,
+      "sha256": "bd260147ae36b561d3f164164ef3568226c5d5c48791ef6055f226e5d5f21c47"
+    },
+    "hydrology-r07-attempt01/wetland-archipelago/waterfront-full-actual.png": {
+      "bytes": 632305,
+      "sha256": "27538fc6becc55e4e7d59bfd690b75297843eee22297f9d1b2f0e3d3891ae475"
+    },
+    "R07-BROWSER-REVIEW.md": {
+      "bytes": 4952,
+      "sha256": "e1ffbe7f26e81d7e229d1e4e2cdaa5662a8ded4eec1cd97c3bd5e85b6ebc7e49"
+    },
+    "technical/candidate-build-r07.json": {
+      "bytes": 36751,
+      "sha256": "70827aadaa5d3a6b5b44b9d99a1edf6553b740a419a9e15375365c69e8573ce1"
+    },
+    "R06-evidence-manifest.json": {
+      "bytes": 5478,
+      "sha256": "ed506459dbd52820c59039fdcefcce7ad7d0a4de5013e48cfd3bfe95f32f361f"
+    }
+  }
+}

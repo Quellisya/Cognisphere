@@ -1,0 +1,10 @@
+Actual targeted tests exit 0: 4 files.
+
+ RUN  v4.1.12 in the frozen candidate checkout
+
+
+ Test Files  4 passed (4)
+      Tests  30 passed (30)
+   Start at  11:26:18
+   Duration  10.43s (transform 416ms, setup 0ms, import 950ms, tests 3.75s, environment 4.83s)
+

@@ -17,7 +17,7 @@ import * as T from 'three'
 import {parcel,palette} from '../../docs/v2r/evidence/A9/neighborhood/district-kit.mjs'
 
 type Pt=[number,number]
-type Piece={x:number;y:number;z:number;w:number;h:number;d:number;shape:string;mat:string;level:number;rx:number;ry:number;rz:number;anchor?:Pt;facility?:string}
+export type Piece={x:number;y:number;z:number;w:number;h:number;d:number;shape:string;mat:string;level:number;rx:number;ry:number;rz:number;anchor?:Pt;facility?:string}
 type Plot={x:number;z:number}
 type Place=(o:T.Object3D,x:number,z:number)=>unknown
 // Original A4 harbour study: west cape / fork saddle / civic podium / east terrace.

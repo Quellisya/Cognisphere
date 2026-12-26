@@ -1,3 +1,4 @@
+import {waterfrontPlan,type WaterSample} from './D1Waterfront'
 import {townPlan,createTownRenderer} from './D1Town'
 import * as T from 'three'
 import {mergeGeometries} from 'three/examples/jsm/utils/BufferGeometryUtils.js'
@@ -55,7 +56,7 @@ function disposeModel(root:T.Object3D){
 /** All positions and recipes come from the trusted backend. No DB mutation, note
  * generation, reward, growth nor inferred achievement. Reference IDs are ignored
  * by canonical identity dedup. Asset is original public scenery, not a target. */
-export function makeKnowledgeLandscape(planetId:string,plots:readonly LandscapePlot[],heightAt?:Height,family?:string,landAt?:(n:readonly [number,number,number])=>boolean,townGroundHeight?:Height,initialCamera?:T.Vector3){
+export function makeKnowledgeLandscape(planetId:string,plots:readonly LandscapePlot[],heightAt?:Height,family?:string,landAt?:(n:readonly [number,number,number])=>boolean,townGroundHeight?:Height,initialCamera?:T.Vector3,waterAt?:(n:readonly [number,number,number])=>WaterSample,protection:readonly {x:number;z:number}[]=[]){
  const sample=terrainSampler(planetId),height=heightAt??((n)=>sample(n).groundHeight)
  const root=new T.Group();root.name='knowledge-landscape:'+planetId;root.userData.planetId=planetId
  root.userData.assetIds=['G0-art-revision-1-2','A7-tidal-walk-far-public']
@@ -78,8 +79,13 @@ export function makeKnowledgeLandscape(planetId:string,plots:readonly LandscapeP
  const legacyRoadMat=new T.MeshStandardMaterial({color:0x586272,roughness:.9})
  roads.userData.decorativeOnly=true;roads.userData.family=family
  // Every parcel (even one outside the current LOD) is a protected 24m square.
- const cells=new Map<string,LandscapePlot[]>()
- for(const r of rows.values()){const k=Math.floor(r.x/48)+':'+Math.floor(r.z/48);if(!cells.has(k))cells.set(k,[]);cells.get(k)!.push(r)}
+ const cells=new Map<string,{x:number;z:number}[]>()
+ const reserves=new Map<string,{x:number;z:number}>()
+ for(const r of [...rows.values(),...(family?protection:[])]){
+  if(!Number.isFinite(r.x)||!Number.isFinite(r.z)||Math.hypot(r.x,r.z)>=Math.PI*R*.95)continue
+  reserves.set(r.x+':'+r.z,{x:r.x,z:r.z})
+ }
+ for(const r of reserves.values()){const k=Math.floor(r.x/48)+':'+Math.floor(r.z/48);if(!cells.has(k))cells.set(k,[]);cells.get(k)!.push(r)}
  function reserved(x:number,z:number,r:number){
   for(let i=Math.floor((x-12-r)/48);i<=Math.floor((x+12+r)/48);i++)
    for(let j=Math.floor((z-12-r)/48);j<=Math.floor((z+12+r)/48);j++)
@@ -203,6 +209,21 @@ export function makeKnowledgeLandscape(planetId:string,plots:readonly LandscapeP
    for(const p of planFor(a))include(p.x,p.z,Math.hypot(p.w,p.d)/2,p.y+p.h/2)}
   return Number.isFinite(minX)?{x:(minX+maxX)/2,z:(minZ+maxZ)/2,halfWidth:(maxX-minX)/2,halfDepth:(maxZ-minZ)/2,maxHeight,anchorCount:associated.length,includedAnchors:selected.length,isPartial:selected.length<associated.length}:undefined
  }
+ let waterfront:ReturnType<typeof waterfrontPlan>,waterfrontReady=false
+ function getWaterfront(){
+  if(waterfrontReady)return waterfront;waterfrontReady=true
+  if(!family||!waterAt)return undefined
+  const base=anchors.find(a=>a.x===0&&a.z===0)
+  if(!base)return undefined
+  waterfront=waterfrontPlan(family,planFor(base),(x,z)=>{const n=plotNormal(x,z);return {...waterAt(n),height:physicalHeight(n)}},reserved)
+  return waterfront
+ }
+ function waterfrontBounds(){
+  const plan=getWaterfront()
+  if(!plan)return undefined
+  const b=plan.bridge,center=(b.west[0]+b.east[0])/2
+  return {x:center,z:b.west[1],halfWidth:b.span*.58,halfDepth:45,maxHeight:20,waterId:b.waterId,span:b.span,west:b.west,east:b.east}
+ }
  function streets(cam:T.Vector3,changed:boolean){
   if(!family){if(changed){roads.clear();for(const id of shown.keys()){
    const r=rows.get(id)!,group=new T.Group();place(group,r.x,r.z+10,height)
@@ -211,7 +232,10 @@ export function makeKnowledgeLandscape(planetId:string,plots:readonly LandscapeP
   const nearby=(cam.length()-R>13000?[]:anchors.map(a=>({...a,d:cam.distanceTo(a.pos)})))
    .sort((a,b)=>a.d-b.d||a.x-b.x||a.z-b.z).slice(0,8).filter(a=>a.d<12000)
    .map(a=>({...a,lod:a.d<320?2:a.d<1500?1:0})).sort((a,b)=>a.x-b.x||a.z-b.z)
-  const stamp=nearby.map(a=>[a.x,a.z,a.lod].join(':')).join('/')
+  const waterPlan=cam.length()-R<12000?getWaterfront():undefined
+  const waterDistance=waterPlan?cam.distanceTo(new T.Vector3(...plotCoordinate((waterPlan.bridge.west[0]+waterPlan.bridge.east[0])/2,waterPlan.bridge.west[1],physicalHeight).position)):Infinity
+  const waterLod=waterDistance<320?2:waterDistance<1500?1:waterDistance<10000?0:-1
+  const stamp=nearby.map(a=>[a.x,a.z,a.lod].join(':')).join('/')+':water:'+waterLod
   if(stamp===streetStamp)return false
   streetStamp=stamp;town.clear(roads)
   for(const a of nearby){const g=new T.Group();g.name='public-settlement:'+a.x+':'+a.z
@@ -221,6 +245,9 @@ export function makeKnowledgeLandscape(planetId:string,plots:readonly LandscapeP
    g.userData.publicFacilities=[...new Set(pieces.map(p=>p.facility).filter(Boolean))];g.userData.sourceAssets=['A9/district-kit:parcel','A4/city:bay-study-layout-reference']
    g.userData.roadWidths=[4.8,2.5,1.75]
    town.populate(g,pieces,a.lod,placeTown);roads.add(g)}
+  if(waterPlan&&waterLod>=0){const g=new T.Group();g.name='public-waterfront:'+family
+   g.userData={decorativeOnly:true,family,lod:waterLod,bridge:waterPlan.bridge}
+   town.populate(g,waterPlan.pieces,waterLod,placeTown);roads.add(g)}
   return true
  }
  function update(cameraPosition:T.Vector3,force=false){
@@ -252,7 +279,7 @@ export function makeKnowledgeLandscape(planetId:string,plots:readonly LandscapeP
    const x=0,z=35
    // keep all durable knowledge parcels clear
    if([...rows.values()].some(r=>Math.hypot(x-r.x,z-r.z)<12)){disposeModel(scene);return false}
-   if(family&&unstable(x,z,10)){disposeModel(scene);return false}
+   if(family&&(unstable(x,z,10)||reserved(x,z,10))){disposeModel(scene);return false}
    const authored=family?batchAuthoredAsset(scene):scene
    place(authored,x,z,family?physicalHeight:height);authored.userData.decorativeOnly=true;authored.userData.asset='A7/celestial/tidal-walk-far.glb';publicScenery.add(authored);farTidal=authored;if(lastCamera)tidalLod(lastCamera);return true
   }).catch(()=>false)
@@ -282,7 +309,7 @@ export function makeKnowledgeLandscape(planetId:string,plots:readonly LandscapeP
   return undefined
  }
  update(initialCamera??new T.Vector3(0,R+200,0),true)
- return {root,coordinates,pick,update,loadPublicAsset,settlementBounds,targets:()=>[...targets.values()],dispose(){
+ return {root,coordinates,pick,update,loadPublicAsset,settlementBounds,waterfrontBounds,targets:()=>[...targets.values()],dispose(){
   disposed=true;root.removeFromParent();for(const id of [...shown.keys()])removeRow(id);kit.dispose();town.clear(roads);town.dispose();legacyRoadGeo.dispose();legacyRoadMat.dispose();markerGeo.dispose();markerMaterial.dispose();accentMaterial.dispose();disposeModel(publicScenery)
  }}
 }

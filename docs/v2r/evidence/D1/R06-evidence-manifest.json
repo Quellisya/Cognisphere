@@ -1,0 +1,126 @@
+{
+  "boundary": "R06 ACTUAL PARTIAL/FAILED; do not infer whole gate PASS",
+  "count": 30,
+  "files": {
+    "hydrology-r06-attempt01/browser.log": {
+      "bytes": 3634,
+      "sha256": "e7ce60981e29319a0eb5e7a63ed9c3ed66b1d38ef10c3ef6f4b8395605209077"
+    },
+    "hydrology-r06-attempt01/candidate-inputs.json": {
+      "bytes": 35930,
+      "sha256": "c19ba5d27fbb063b9c0804d09bba8d4b6d61608800ca48f92db085b617a5cdd4"
+    },
+    "hydrology-r06-attempt01/d1-hydrology-result.json": {
+      "bytes": 1975,
+      "sha256": "ff290380814050fff1aacafd06de916e19c4edd797ecd785a92eab6f9c48b4f3"
+    },
+    "hydrology-r06-attempt01/SHA256SUMS.txt": {
+      "bytes": 770,
+      "sha256": "98bbd74361384d62757ceac81affca5a9889de54d3ee863aea48ab46ede2565f"
+    },
+    "hydrology-r06-attempt01/thermal.jsonl": {
+      "bytes": 2869,
+      "sha256": "eeb0a3137ac5887fb4b261b611cd230be3f104f55af0761159cd2da74d154a48"
+    },
+    "hydrology-r06-attempt01/trusted-browser-events.jsonl": {
+      "bytes": 2084,
+      "sha256": "f322b7466037d09f5da5f3edf35ba539d9deb05c1774ab0201b7ca79ae180dd9"
+    },
+    "hydrology-r06-attempt01/temperate-coast/failed-hydrology-flight.json": {
+      "bytes": 183180,
+      "sha256": "3533dccd6dd1ab870d520fdc116f79c0c61dbddad88057ab120a24aa39f8da4a"
+    },
+    "hydrology-r06-attempt01/temperate-coast/failed-hydrology-visual.png": {
+      "bytes": 619191,
+      "sha256": "d722b784e049d8e6b12f14490304f9d6e30f1acefa8fddd2917264286a369c5a"
+    },
+    "hydrology-r06-attempt01/videos/temperate-coast-01-raw-screencast.zip": {
+      "bytes": 9872341,
+      "sha256": "660579783bc8fc694e455d69f5316edd961ab784f0171e4863009e99fe055632"
+    },
+    "hydrology-r06-attempt02/browser.log": {
+      "bytes": 5363,
+      "sha256": "c91de7f3b172c35b7e86aee695fa3d5d8a5bb86e67b827cb4d0c6d0c931c6f67"
+    },
+    "hydrology-r06-attempt02/candidate-inputs.json": {
+      "bytes": 35930,
+      "sha256": "74a709e7d4eff69c0bd367fe7e7be9ae24aec93124370126240b42eb8443c3c3"
+    },
+    "hydrology-r06-attempt02/d1-hydrology-result.json": {
+      "bytes": 1319,
+      "sha256": "530b4db1a9b29f3d68efb6e97d54912eb5ec1d08143ffe86a53252b9223ff4f3"
+    },
+    "hydrology-r06-attempt02/SHA256SUMS.txt": {
+      "bytes": 1743,
+      "sha256": "dd066d720411238f07dcf1fd11de23724a8f5158b725741326df004c1fae5b9b"
+    },
+    "hydrology-r06-attempt02/thermal.jsonl": {
+      "bytes": 9394,
+      "sha256": "e53a642abb8e21468795b25567d6a8aac6f974e2b56b606dfb74f915f614f500"
+    },
+    "hydrology-r06-attempt02/trusted-browser-events.jsonl": {
+      "bytes": 38777,
+      "sha256": "1d373657a3283ec309a0ea7577b96f53109d9f516136e4018d35c43c0172e03a"
+    },
+    "hydrology-r06-attempt02/temperate-coast/actual-source-locator.png": {
+      "bytes": 695440,
+      "sha256": "db74b359ea3920199cba99c7fefc2dc87bb7a8935d2e4d8a02f1bcaffb18b7b1"
+    },
+    "hydrology-r06-attempt02/temperate-coast/failed-hydrology-visual.png": {
+      "bytes": 614176,
+      "sha256": "46db12282872c57ca69267e0e577720da23d98d00dabfb81530690928228f443"
+    },
+    "hydrology-r06-attempt02/temperate-coast/raw-hydrology-flight.json": {
+      "bytes": 2918338,
+      "sha256": "705dac0c763ad56d2f3851e81367eb4a44118c230fdfe121fee256f6ec63d14b"
+    },
+    "hydrology-r06-attempt02/temperate-coast/receiving-water-approach.png": {
+      "bytes": 664117,
+      "sha256": "8afbe77b9b844ba566f0189729d581272661d935e2b01028be655e9ff3307ad4"
+    },
+    "hydrology-r06-attempt02/temperate-coast/receiving-water-water-level.png": {
+      "bytes": 339772,
+      "sha256": "083fc6c30f26834cd665def78a4b87927fa6c12ca957c80ca5bd2743cc6f7532"
+    },
+    "hydrology-r06-attempt02/temperate-coast/river-approach.png": {
+      "bytes": 614254,
+      "sha256": "efb42f9bc63671b9b5ba184ffc3decec8202a9236428881a53bbff81e46cc70a"
+    },
+    "hydrology-r06-attempt02/temperate-coast/river-water-level.png": {
+      "bytes": 362740,
+      "sha256": "cd7699cfc94a1871b7c259de0060e89b54d40bae40cfbfa217581b78633d7e07"
+    },
+    "hydrology-r06-attempt02/temperate-coast/spring-approach.png": {
+      "bytes": 585887,
+      "sha256": "a2758a09058821efcf50018b83302ccc31eb32a236f305a0dadaae5759eda941"
+    },
+    "hydrology-r06-attempt02/temperate-coast/spring-water-level.png": {
+      "bytes": 283617,
+      "sha256": "74f2c4cc89a406b1f59d6fe8d0d24aac237c67ade9a0f315338c90fa3536e6a5"
+    },
+    "hydrology-r06-attempt02/temperate-coast/waterfront-bridge-midwater.png": {
+      "bytes": 642234,
+      "sha256": "3593db00cff1687a195f822a59b4abc5dc511a3845e0c7a7550a180b1ce5e624"
+    },
+    "hydrology-r06-attempt02/temperate-coast/waterfront-full-actual.png": {
+      "bytes": 624116,
+      "sha256": "5d5d85dd2974851110d05080ab09d39830ae40613745fd00afbbd180d1d27f18"
+    },
+    "hydrology-r06-attempt02/videos/temperate-coast-01-raw-screencast.zip": {
+      "bytes": 179333092,
+      "sha256": "0800418ef6c71a4185357e075f40cdd18be120789a3283f06276bf4ff7811100"
+    },
+    "R06-HYDROLOGY-PARTIAL.md": {
+      "bytes": 2833,
+      "sha256": "4b1b81a0fdd4916d6f12abd291da2460f59ffe3aa6705075e5d34f949f3f773c"
+    },
+    "technical/candidate-build-r06.json": {
+      "bytes": 36276,
+      "sha256": "474bf68bcb446e6ed18c8dac6fe1393c7f7b7c23cfe588bc24108c7ee7899972"
+    },
+    "R05-evidence-manifest.json": {
+      "bytes": 13071,
+      "sha256": "c4c2a0659612170239ff8b4979bd497ef987c0b01ce0dd1289f829bf96f835ed"
+    }
+  }
+}

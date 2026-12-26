@@ -215,8 +215,8 @@ def _plan(changes, root, db, data):
             blocking.append(plot["name"] + "：原文或目标权限不允许迁移")
             continue
         x, z = plot["x"], plot["z"]
-        if surface.collision(layout, target, x, z):
-            x, z = surface.choose_position(layout, target)
+        if surface.collision(layout, target, x, z) or surface.hydrology_guard.conflicts(sky[target], x, z):
+            x, z = surface.choose_position(layout, target, sky[target])
         after = dict(plot, planetId=target, x=x, z=z, **surface.grouping(target, x, z))
         layout = [after if row["id"] == plot["id"] else row for row in layout]
         pairs.append((plot, after, nid))

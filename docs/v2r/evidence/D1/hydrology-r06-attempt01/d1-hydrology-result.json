@@ -1,0 +1,52 @@
+{
+  "status": "failed",
+  "boundary": "Actual hydrology browser evidence, real water and route travel; no personal or paid model data. Does not imply final creator signature.",
+  "indexSHA256": "613e9642377395f0e0560c98679836fd0d0f31fda49594d46b38c44e9f48fd04",
+  "cases": {},
+  "failure": "[{'id': 'spring', 'hydrologyStation': 'spring', 'stationIndex': '0', 'chartX': '-589.7668943855292', 'chartZ': '-870.044983563897', 'hydrologyId': 'basin', 'waterSurface': '216', 'waterDepth': '8'}, {'id': 'river', 'hydrologyStation': 'river', 'stationIndex': '1', 'chartX': '480.2331056144708', 'chartZ': '89.95501643610305', 'hydrologyId': 'mountain-spring-to-tidebay', 'waterSurface': '66.9999999999964', 'waterDepth': '5'}, {'id': 'receiving-water', 'hydrologyStation': 'receiving-water', 'stationIndex': '2', 'chartX': '465.2331056144708', 'chartZ': '1169.955016436103', 'hydrologyId': 'mountain-spring-to-tidebay', 'waterSurface': '0', 'waterDepth': '5'}]",
+  "timeline": [
+    {
+      "step": "G2_begin_actual_temperate-coast",
+      "elapsed_ms": 82145.87,
+      "segment": "temperate-coast"
+    },
+    {
+      "step": "actual_personal_orbit",
+      "elapsed_ms": 85658.44,
+      "segment": "temperate-coast",
+      "planet": "6248ed7c-5800-4087-8710-ba3cf3fd6246",
+      "camera": {
+        "position": [
+          1.748657618920032e-06,
+          11.499999999994252,
+          1.1366274522980204e-05
+        ],
+        "target": [
+          0,
+          0,
+          0
+        ]
+      }
+    }
+  ],
+  "external_attempts": [],
+  "page_errors": [],
+  "loopback_responses": 28,
+  "recordings": [
+    {
+      "name": "temperate-coast-01",
+      "frameCount": 186,
+      "durationMs": 10554.946,
+      "archive": "temperate-coast-01-raw-screencast.zip",
+      "errors": []
+    }
+  ],
+  "segments": [
+    {
+      "name": "temperate-coast",
+      "startMs": 82145.831
+    }
+  ],
+  "trustedUIEventCount": 9,
+  "allUIEventCount": 9
+}
