@@ -433,7 +433,9 @@ def navigation(db,context,home=None):
                 scheduled.update([task.get("goal"),*task.get("shared",[])])
     routes=[]
     if has(db,"long_goals"):
+        import e1_goals
         for uid,raw in db.execute(text("SELECT id,snapshot FROM long_goals ORDER BY rowid DESC")):
+            if not e1_goals.route_goal_active(db,uid):continue
             goal=json.loads(raw)
             if goal.get("paused") is True or goal.get("status") in ("paused","archived","completed","done","暂停","已暂停","归档","已归档","已完成"):
                 continue

@@ -1,0 +1,18 @@
+
+> test
+> vitest run --environment jsdom --maxWorkers=1 src/E1AssessmentRoute.test.tsx src/G3ScopedReview.test.tsx src/V2RNavigationDesk.test.tsx
+
+
+ RUN  v4.1.12 C:/Users/JACK/AppData/Local/Temp/cog-v2r-b1/frontend
+
+
+ Test Files  3 passed (3)
+      Tests  11 passed (11)
+   Start at  16:35:22
+   Duration  7.99s (transform 261ms, setup 0ms, import 1.10s, tests 2.67s, environment 3.57s)
+
+npm notice
+npm notice New major version of npm available! 11.17.0 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice

@@ -6,6 +6,7 @@ its data has the original stable workspace ID. Legacy provider storage is
 never silently imported or removed. Ordinary guide responses have no tools.
 """
 import asyncio
+from contextlib import nullcontext
 import base64
 import hmac
 import secrets
@@ -222,6 +223,7 @@ class GuideChat(BaseModel):
     memories:list[Annotated[str,Field(max_length=2000)]]=Field(default_factory=list,max_length=50)
     grant:ai.Grant|None=None
     allowPaid:bool=False
+    grantId:str|None=Field(default=None,min_length=1,max_length=160)
     skillId:str|None=Field(default=None,max_length=160)
     skillVersion:int|None=Field(default=None,ge=1,strict=True)
     scopeId:str|None=Field(default=None,max_length=160)
@@ -410,7 +412,7 @@ class RedactedRoute(APIRoute):
         return redacted
 
 
-def router(home,active_workspace,database,authorize,usage,materials,changes=None,domains=None,journal=None):
+def router(home,active_workspace,database,authorize,usage,materials,changes=None,domains=None,journal=None,agent_grants=None):
     api=APIRouter(prefix="/api/v2/guide",route_class=RedactedRoute)
 
     def scoped(path):
@@ -527,10 +529,17 @@ def router(home,active_workspace,database,authorize,usage,materials,changes=None
 
     @api.post("/chat",dependencies=[Depends(authorize)])
     async def chat(data:GuideChat,request:Request):
-        with LOCK:
+        capability="domain-draft" if data.domainMode else "relation-draft" if data.proposalMode else "skill-preview" if data.skillId else "memory-read" if data.memoryGrant else "chat"
+        def grant_lock():return agent_grants.lock if data.grantId and agent_grants is not None else nullcontext()
+        with notes.lock,library_api.LOCK,LOCK,grant_lock():
             root,identity=scoped(data.path)
             profile=load_profile(home,identity)
-            check_call(profile,data.allowPaid)
+            output_cap=None
+            if data.grantId:
+                if agent_grants is None:raise HTTPException(409,"当前服务不支持会话授权")
+                revision=library_api.load_policy(home,root)["revision"]
+                output_cap=agent_grants.cap(data.grantId,identity,profile,revision,data.scopeId,capability,data.conversationId)
+            check_call(profile,data.allowPaid or bool(data.grantId))
             provider=(profile["address"],profile["key"])
         if data.memoryGrant and (journal is None or data.scopeId or data.skillId or data.materialGrant or data.memories):
             raise HTTPException(403,"长期记忆授权不得与其他任务或自动记忆混用")
@@ -549,18 +558,27 @@ def router(home,active_workspace,database,authorize,usage,materials,changes=None
         if profile["key"] and profile["key"] in data.prompt:raise HTTPException(422,"消息中不能包含服务密钥")
         config,record_revision,submitted_edit=journal.chat_context(root,data.conversationId,data.conversationVersion,data.draftEditId,data.prompt) if journal else (dict(name="向导",style=""),None,None)
         msg=message(profile,prompt=data.prompt,language=data.language,style=data.style,memories=data.memories,personaName=config['name'] if config['name']!='向导' else '',personaStyle=config['style'])
+        if output_cap is not None:msg=msg.model_copy(update={"maxOutputTokens":output_cap})
         def deliver(result):
-            if journal and data.conversationId:
-                current_config()
-                turn,draft_state=journal.record_chat(root,data.conversationId,record_revision,data.prompt,result,submitted_edit)
-                if turn:result["conversationTurnId"]=turn
-                if draft_state:result["draftState"]=draft_state
+            with notes.lock,library_api.LOCK,LOCK,grant_lock():
+                if data.grantId:
+                    current_config()
+                    revision=library_api.load_policy(home,root)["revision"]
+                    result["agentGrant"]=agent_grants.receipt(data.grantId,identity,profile,revision,data.scopeId,capability,data.conversationId)
+                if journal and data.conversationId:
+                    current_config()
+                    turn,draft_state=journal.record_chat(root,data.conversationId,record_revision,data.prompt,result,submitted_edit)
+                    if turn:result["conversationTurnId"]=turn
+                    if draft_state:result["draftState"]=draft_state
             return result
         def current_config():
             actual,now=scoped(data.path)
-            with LOCK:
+            with library_api.LOCK,LOCK,grant_lock():
                 if now!=identity or load_profile(home,identity)["revision"]!=profile["revision"]:
                     raise HTTPException(409,"服务配置或工作区已变化，请重新发送")
+                if data.grantId:
+                    revision=library_api.load_policy(home,root)["revision"]
+                    agent_grants.guard(data.grantId,identity,profile,revision,data.scopeId,capability,data.conversationId)
             return actual
 
         # Ordinary chat does not interpret plain text/JSON as tool commands.
@@ -582,19 +600,35 @@ def router(home,active_workspace,database,authorize,usage,materials,changes=None
             # Linearize scope admission with policy settings, profile changes,
             # and actual note/layout mutations. Once admitted an upstream
             # request may bill; cancellation/changes discard late results.
-            with notes.lock,library_api.LOCK,LOCK,database(root).begin() as db:
+            with notes.lock,library_api.LOCK,LOCK,grant_lock(),database(root).begin() as db:
                 current_config()
                 ctx=library_api.context(home,root,db)
+                if data.grantId:agent_grants.validate_scope(data.scopeId,identity,profile,ctx)
                 if skill is not None:
                     guide_skills.selected(db,data.skillId,data.skillVersion)
                 return callback(ctx,db) if with_db else callback(ctx)
+        def meter(ctx,cost):
+            if data.grantId:
+                return agent_grants.admit(data.grantId,identity,profile,ctx["policy"]["revision"],data.scopeId,capability,data.conversationId,
+                    cost,output_cap,lambda:usage(home,msg))
+            return usage(home,msg)
+        def scope_admit(ctx,token,payload_cost):
+            measured={}
+            def measure(evidence):
+                measured["cost"]=payload_cost(evidence)
+                return measured["cost"]
+            def charge():
+                if data.grantId:return meter(ctx,measured["cost"] if "cost" in measured else measure(""))
+                return usage(home,msg)
+            return guide_scopes.admit(data.scopeId,token,data.prompt,measure,identity,profile,ctx,charge)
         def admit(token,payload_cost):
-            return latest_gate(lambda ctx:guide_scopes.admit(data.scopeId,token,data.prompt,payload_cost,identity,profile,ctx,lambda:usage(home,msg)))
+            return latest_gate(lambda ctx:scope_admit(ctx,token,payload_cost))
         def late(admission):
             return latest_gate(lambda ctx:guide_scopes.verify_late(data.scopeId,admission,identity,profile,ctx))
         if skill is None:
             if data.memoryGrant:
-                recalled,binding=latest_gate(lambda _:journal.admit_memory(root,data.memoryGrant,data.prompt,data.conversationId,profile,lambda:usage(home,msg)))
+                recalled,binding=latest_gate(lambda ctx:journal.admit_memory(root,data.memoryGrant,data.prompt,data.conversationId,profile,lambda:usage(home,msg),
+                    (lambda texts:meter(ctx,ai.wire_chars(ai.complete_payload(msg.model_copy(update={"memories":texts}))))) if data.grantId else None))
                 explicit=msg.model_copy(update={"memories":recalled})
                 result=await await_call(request,lambda:ai.complete(explicit,provider=provider))
                 latest_gate(lambda _:journal.verify_memory_late(root,binding))
@@ -617,7 +651,7 @@ def router(home,active_workspace,database,authorize,usage,materials,changes=None
             kwargs=dict(provider=provider,skill=skill,tool=tool)
             def scoped_admit(cost):
                 return latest_gate(lambda ctx,db:native_gate(ctx,db,lambda _rev,live,_db:
-                    guide_scopes.admit(data.scopeId,None,data.prompt,cost,identity,profile,live,lambda:usage(home,msg))),True)
+                    scope_admit(live,None,cost)),True)
             first_admission=scoped_admit(lambda _:ai.wire_chars(ai.skill_first_payload(msg,skill,tool)))
             first=await await_call(request,lambda:ai.skill_first(msg,**kwargs))
             late(first_admission)
@@ -650,7 +684,7 @@ def router(home,active_workspace,database,authorize,usage,materials,changes=None
             kwargs=dict(provider=provider,skill=skill,tool=tool)
             def scoped_admit(cost):
                 return latest_gate(lambda ctx,db:check_native(ctx,db,lambda _rev,live,_db:(
-                    guide_scopes.admit(data.scopeId,None,data.prompt,cost,identity,profile,live,lambda:usage(home,msg)))),True)
+                    scope_admit(live,None,cost))),True)
             first_admission=scoped_admit(lambda _:ai.wire_chars(ai.skill_first_payload(msg,skill,tool)))
             first=await await_call(request,lambda:ai.skill_first(msg,**kwargs))
             late(first_admission)

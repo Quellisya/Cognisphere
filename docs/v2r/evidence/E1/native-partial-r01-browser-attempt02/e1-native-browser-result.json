@@ -1,0 +1,73 @@
+{
+  "status": "failed",
+  "indexSHA256": "9b9797ddecc9f3e9bf33a9e3f0bd54d2a3ca8c95bd151e0fe3b0bc6a328db425",
+  "retainedSyntheticRoot": "C:\\Users\\JACK\\AppData\\Local\\Temp\\e1-independent-hg8azogy",
+  "prior": "C:\\Users\\JACK\\AppData\\Local\\Temp\\cog-v2r-b1\\docs\\v2r\\evidence\\E1\\native-partial-r01-api-attempt01",
+  "fixtureProtocolErrors": [],
+  "actualFixtureCalls": [
+    {
+      "number": 1,
+      "tools": [
+        "cognisphere_connection_probe"
+      ],
+      "lastRole": "user",
+      "chars": 94,
+      "messagesDigest": "87020172ad3c0df76f96c7f6c3615d1685cc4666c63292e15ff02b3eb438f112",
+      "toolResultIds": [],
+      "model": "S10-owned-synthetic",
+      "authorizationPresent": false
+    },
+    {
+      "number": 2,
+      "tools": [
+        "choose_agent_action"
+      ],
+      "lastRole": "user",
+      "chars": 1181,
+      "messagesDigest": "24c24c73d414bac3ae0ece5489551d9deebf505ea8db5bac8f4e06e7303821de",
+      "toolResultIds": [],
+      "model": "S10-owned-synthetic",
+      "authorizationPresent": false
+    },
+    {
+      "number": 3,
+      "tools": [
+        "choose_agent_action"
+      ],
+      "lastRole": "user",
+      "chars": 1347,
+      "messagesDigest": "bec37d7b99c8ea8fd7f16ef0652f365a7f790cbeee6de90f631d5092f74544bc",
+      "toolResultIds": [],
+      "model": "S10-owned-synthetic",
+      "authorizationPresent": false
+    }
+  ],
+  "failure": "Locator.click: Timeout 9000ms exceeded.\nCall log:\n  - waiting for get_by_test_id(\"v2r-g3-map-panel\").get_by_test_id(\"v2r-g3-map-scope\")\n    - locator resolved to <button type=\"button\" data-testid=\"v2r-g3-map-scope\">核验现有父范围</button>\n  - attempting click action\n    2 × waiting for element to be visible, enabled and stable\n      - element is not enabled\n    - retrying click action\n    - waiting 20ms\n    - waiting for element to be visible, enabled and stable\n    - element is not stable\n  2 × retrying click action\n      - waiting 100ms\n      - waiting for element to be visible, enabled and stable\n      - element is not visible\n  16 × retrying click action\n       - waiting 500ms\n       - waiting for element to be visible, enabled and stable\n       - element is not visible\n  - retrying click action\n    - waiting 500ms\n",
+  "timeline": [
+    {
+      "step": "G2_begin_actual_e1-native-actual",
+      "elapsed_ms": 79489.08,
+      "segment": "e1-native-actual"
+    }
+  ],
+  "external_attempts": [],
+  "page_errors": [],
+  "loopback_responses": 69,
+  "recordings": [
+    {
+      "name": "e1-native-actual-01",
+      "frameCount": 23,
+      "durationMs": 13064.959,
+      "archive": "e1-native-actual-01-raw-screencast.zip",
+      "errors": []
+    }
+  ],
+  "segments": [
+    {
+      "name": "e1-native-actual",
+      "startMs": 79489.06
+    }
+  ],
+  "trustedUIEventCount": 41,
+  "allUIEventCount": 43
+}

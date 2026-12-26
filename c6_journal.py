@@ -409,7 +409,7 @@ CREATE TABLE IF NOT EXISTS submitted_draft_edits (conversation_id TEXT NOT NULL 
         token=uuid4().hex;self.grants[token]={**saved,'expires':monotonic()+300};self.grant_previews.pop(data.previewToken,None)
         if len(self.grants)>500:self.grants.pop(next(iter(self.grants)))
         return dict(grantToken=token)
-    def admit_memory(self,root,token,prompt,conversation_id,profile,charge):
+    def admit_memory(self,root,token,prompt,conversation_id,profile,charge,payload_charge=None):
         with LOCK:
             grant=self.grants.get(token)
             if not grant or grant['key']!=self.key(root) or grant['expires']<monotonic() or grant['config']!=list(guide_scopes.config_key(profile)):fail(403,'memory-grant','记忆外发授权已失效')
@@ -417,8 +417,11 @@ CREATE TABLE IF NOT EXISTS submitted_draft_edits (conversation_id TEXT NOT NULL 
             if data.purpose!=prompt or data.conversationId!=conversation_id:fail(403,'memory-grant','记忆授权用途或会话不匹配')
             items=self.grant_items(root,data)
             if c3.digest(items)!=grant['items']:fail(403,'memory-grant','记录已变化、清除或被排除')
-            charge();self.grants.pop(token,None)
-            return [i['text'] for i in items],grant
+            texts=[i['text'] for i in items]
+            if payload_charge is None:charge()
+            else:payload_charge(texts)
+            self.grants.pop(token,None)
+            return texts,grant
     def verify_memory_late(self,root,grant):
         with LOCK:
             data=MemoryGrant.model_validate(grant['request'])

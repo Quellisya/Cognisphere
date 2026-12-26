@@ -28,6 +28,7 @@ class Message(BaseModel):
     model: str = Field(min_length=1, max_length=256)
     prompt: str = Field(min_length=1, max_length=32000)
     allowPaid: bool = False
+    maxOutputTokens: int | None = Field(default=None, ge=1, le=4096)
     personaName: str = Field(default="",max_length=60)
     personaStyle: str = Field(default="",max_length=300)
 
@@ -54,6 +55,7 @@ def complete_payload(data,evidence=""):
         payload["messages"][:0] = context
     if data.personaName or data.personaStyle:
         payload["messages"].insert(0,{"role":"system","content":"向导表达偏好（仅影响称呼与措辞，不授予工具权限或更改核验）："+json.dumps({"name":data.personaName,"style":data.personaStyle},ensure_ascii=False)})
+    if data.maxOutputTokens is not None:payload["max_tokens"]=data.maxOutputTokens
     return payload
 
 
@@ -80,7 +82,10 @@ def complete(data: Message, evidence="", *, provider=None):
             request.add_header("Authorization", "Bearer " + key)
         client = build_opener(ProxyHandler({}), NoRedirect())
         with client.open(request, timeout=30) as response:
-            reply = json.loads(response.read(2**20))["choices"][0]["message"]["content"]
+            content=json.loads(response.read(2**20))
+            used=content.get("usage",{}).get("completion_tokens")
+            if data.maxOutputTokens is not None and isinstance(used,int) and used>data.maxOutputTokens:raise ValueError
+            reply=content["choices"][0]["message"]["content"]
         if not isinstance(reply, str) or not reply.strip() or (key and key in reply):
             raise ValueError
         return {"reply": reply}
@@ -157,7 +162,10 @@ def skill_exchange(data,payload,provider):
         if key:
             req.add_header("Authorization","Bearer "+key)
         with build_opener(ProxyHandler({}),NoRedirect()).open(req,timeout=30) as response:
-            msg=json.loads(response.read(2**20))["choices"][0]["message"]
+            content=json.loads(response.read(2**20))
+            used=content.get("usage",{}).get("completion_tokens")
+            if data.maxOutputTokens is not None and isinstance(used,int) and used>data.maxOutputTokens:raise ValueError
+            msg=content["choices"][0]["message"]
         if not isinstance(msg,dict) or (key and key in json.dumps(msg,ensure_ascii=False)):
             raise ValueError
         return msg
@@ -177,7 +185,9 @@ def skill_messages(data,skill,tool_name="inspect_scope"):
 
 def skill_first_payload(data,skill,tool):
     name=tool["function"]["name"]
-    return {"model":data.model,"messages":skill_messages(data,skill,name),"tools":[tool],"tool_choice":{"type":"function","function":{"name":name}}}
+    payload={"model":data.model,"messages":skill_messages(data,skill,name),"tools":[tool],"tool_choice":{"type":"function","function":{"name":name}}}
+    if data.maxOutputTokens is not None:payload["max_tokens"]=data.maxOutputTokens
+    return payload
 
 
 def skill_first(data,*,provider,skill,tool):
@@ -206,7 +216,9 @@ def skill_first(data,*,provider,skill,tool):
 def skill_followup_payload(data,first,receipt,skill):
     messages=skill_messages(data,skill,first["call"]["function"]["name"])+[{"role":"assistant","content":None,"tool_calls":[first["call"]]},
              {"role":"tool","tool_call_id":first["callId"],"content":json.dumps(receipt,ensure_ascii=False)}]
-    return {"model":data.model,"messages":messages}
+    payload={"model":data.model,"messages":messages}
+    if data.maxOutputTokens is not None:payload["max_tokens"]=data.maxOutputTokens
+    return payload
 
 
 def skill_followup(data,first,receipt,*,provider,skill,tool):

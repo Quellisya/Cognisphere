@@ -1,0 +1,33 @@
+{
+  "status": "pass",
+  "syntheticOnly": true,
+  "paidExternalCalls": 0,
+  "checks": [
+    {
+      "name": "multi-turn exact task budget, no repeated paid flag, no business writes",
+      "calls": 2,
+      "remaining": {
+        "calls": 0,
+        "inputChars": 49746,
+        "outputTokens": 0,
+        "feeCents": 0
+      }
+    },
+    {
+      "name": "CAS revoke, no request after revoke"
+    },
+    {
+      "name": "actual in-flight admitted cost retained, later revoked response discarded"
+    },
+    {
+      "name": "workspace activation ABA invalidates grant"
+    },
+    {
+      "name": "profile revision invalidates grant"
+    },
+    {
+      "name": "online no consent and unknown finite fee denied before any external request"
+    }
+  ],
+  "providerCalls": 3
+}

@@ -1,0 +1,1152 @@
+{
+  "actualNotes": {
+    "A": {
+      "id": "a9f2e43b-9f43-457c-9ca0-166aa9fae453",
+      "body": "# E1 Cache locality\n\nSynthetic original: reuse can lower repeated access cost in a cache; example conditions are local to this synthetic test.",
+      "source": "D4 independent synthetic E1 Cache locality",
+      "expected_version": "3cfcbbfcb55e1c12aaca3a2cd2f637379f0c9fe3510e494ed2b3bbbb99b9474a"
+    },
+    "B": {
+      "id": "db639940-431a-4434-ad6e-fd314ad83f56",
+      "body": "# E1 Matrix blocking\n\nSynthetic original: matrix tiling reuses independent entries in a bounded working set.",
+      "source": "D4 independent synthetic E1 Matrix blocking",
+      "expected_version": "da4909ec070b02ca85a340305dc173ac258b61b088b047bfb295e839a6d53282"
+    },
+    "C": {
+      "id": "f913febf-8c5e-4291-a195-9293cbb3894f",
+      "body": "# E1 VM paused-only\n\nSynthetic original: virtual page mapping separates translation and physical page storage.",
+      "source": "D4 independent synthetic E1 VM paused-only",
+      "expected_version": "53a407c01742061b88dffa42b875ba61f57c8e4349049a8f51c3b8846ebd69ab"
+    },
+    "D": {
+      "id": "8e528974-3b01-463e-9c32-c9a5b9a1c3a6",
+      "body": "# E1 Algorithm proof\n\nSynthetic pending knowledge: algorithm invariant needs a separately demonstrated proof.",
+      "source": "D4 independent synthetic E1 Algorithm proof",
+      "expected_version": "964df83b145110c316b15e42533ad58bff9f1d378f91cd7589bfcc9d25808059"
+    },
+    "E": {
+      "id": "4afb8239-7768-41cd-881b-a022ccda2013",
+      "body": "# E1 Unverified data topic\n\nSynthetic pending topic without a verification task.",
+      "source": "D4 independent synthetic E1 Unverified data topic",
+      "expected_version": "510b846c188f051dda3269ca7b79f4cc25a8a4631c0db1a19c2de285900cc952"
+    }
+  },
+  "actualPlots": {
+    "A": {
+      "id": "plot:1c8ac3ca-3306-519f-9ec4-9ddc80da01cc",
+      "knowledgeId": "1c8ac3ca-3306-519f-9ec4-9ddc80da01cc",
+      "sourceNoteId": "a9f2e43b-9f43-457c-9ca0-166aa9fae453",
+      "noteRefs": [
+        "a9f2e43b-9f43-457c-9ca0-166aa9fae453"
+      ],
+      "planetId": "de1051e3-35c5-5a42-9497-8ed89f287f02",
+      "x": -60,
+      "z": -64,
+      "scale": 1,
+      "name": "E1 Cache locality",
+      "recipe": {
+        "version": 1,
+        "artRevision": 2,
+        "seed": 1586204527,
+        "archetype": "arcade",
+        "style": "copper",
+        "components": {
+          "window": 2,
+          "roof": 2,
+          "equipment": 0
+        }
+      },
+      "regionId": "region:de1051e3-35c5-5a42-9497-8ed89f287f02:0:0",
+      "cityId": "city:de1051e3-35c5-5a42-9497-8ed89f287f02:0:0",
+      "districtId": "district:de1051e3-35c5-5a42-9497-8ed89f287f02:0:0",
+      "noteId": "a9f2e43b-9f43-457c-9ca0-166aa9fae453",
+      "noteIds": [
+        "a9f2e43b-9f43-457c-9ca0-166aa9fae453"
+      ],
+      "sourceMissing": false,
+      "evidenceTaskIds": [
+        "37be35b7-4515-4d32-85e3-cbd8d4d49a5e"
+      ],
+      "status": "unlocked",
+      "stage": 1
+    },
+    "B": {
+      "id": "plot:f805af2c-3600-5c56-9a4d-68099e870a94",
+      "knowledgeId": "f805af2c-3600-5c56-9a4d-68099e870a94",
+      "sourceNoteId": "db639940-431a-4434-ad6e-fd314ad83f56",
+      "noteRefs": [
+        "db639940-431a-4434-ad6e-fd314ad83f56"
+      ],
+      "planetId": "45047756-fec1-5a28-b359-19bcded674a4",
+      "x": -60,
+      "z": -64,
+      "scale": 1,
+      "name": "E1 Matrix blocking",
+      "recipe": {
+        "version": 1,
+        "artRevision": 2,
+        "seed": 3838920827,
+        "archetype": "arcade",
+        "style": "slate",
+        "components": {
+          "window": 1,
+          "roof": 2,
+          "equipment": 0
+        }
+      },
+      "regionId": "region:45047756-fec1-5a28-b359-19bcded674a4:0:0",
+      "cityId": "city:45047756-fec1-5a28-b359-19bcded674a4:0:0",
+      "districtId": "district:45047756-fec1-5a28-b359-19bcded674a4:0:0",
+      "noteId": "db639940-431a-4434-ad6e-fd314ad83f56",
+      "noteIds": [
+        "db639940-431a-4434-ad6e-fd314ad83f56"
+      ],
+      "sourceMissing": false,
+      "evidenceTaskIds": [
+        "6546c9eb-6c3d-4d1a-b0ae-4fe5582b3ab4"
+      ],
+      "status": "unlocked",
+      "stage": 1
+    },
+    "C": {
+      "id": "plot:e302f0e3-6dfa-54f0-a44f-b5e95b2f0567",
+      "knowledgeId": "e302f0e3-6dfa-54f0-a44f-b5e95b2f0567",
+      "sourceNoteId": "f913febf-8c5e-4291-a195-9293cbb3894f",
+      "noteRefs": [
+        "f913febf-8c5e-4291-a195-9293cbb3894f"
+      ],
+      "planetId": "de1051e3-35c5-5a42-9497-8ed89f287f02",
+      "x": -36,
+      "z": -64,
+      "scale": 1,
+      "name": "E1 VM paused-only",
+      "recipe": {
+        "version": 1,
+        "artRevision": 2,
+        "seed": 4194628944,
+        "archetype": "arcade",
+        "style": "jade",
+        "components": {
+          "window": 2,
+          "roof": 0,
+          "equipment": 0
+        }
+      },
+      "regionId": "region:de1051e3-35c5-5a42-9497-8ed89f287f02:0:0",
+      "cityId": "city:de1051e3-35c5-5a42-9497-8ed89f287f02:0:0",
+      "districtId": "district:de1051e3-35c5-5a42-9497-8ed89f287f02:0:0",
+      "noteId": "f913febf-8c5e-4291-a195-9293cbb3894f",
+      "noteIds": [
+        "f913febf-8c5e-4291-a195-9293cbb3894f"
+      ],
+      "sourceMissing": false,
+      "evidenceTaskIds": [
+        "3d158d8e-e574-4f5d-9824-fdfab106780f"
+      ],
+      "status": "unlocked",
+      "stage": 1
+    },
+    "D": {
+      "id": "plot:985a8ef6-99a8-5a53-807f-d347589950c2",
+      "knowledgeId": "985a8ef6-99a8-5a53-807f-d347589950c2",
+      "sourceNoteId": "8e528974-3b01-463e-9c32-c9a5b9a1c3a6",
+      "noteRefs": [
+        "8e528974-3b01-463e-9c32-c9a5b9a1c3a6"
+      ],
+      "planetId": "07276cc2-739c-569f-a97d-82c169426162",
+      "x": -60,
+      "z": -64,
+      "scale": 1,
+      "name": "E1 Algorithm proof",
+      "recipe": {
+        "version": 1,
+        "artRevision": 2,
+        "seed": 3289917484,
+        "archetype": "terrace",
+        "style": "copper",
+        "components": {
+          "window": 2,
+          "roof": 2,
+          "equipment": 2
+        }
+      },
+      "regionId": "region:07276cc2-739c-569f-a97d-82c169426162:0:0",
+      "cityId": "city:07276cc2-739c-569f-a97d-82c169426162:0:0",
+      "districtId": "district:07276cc2-739c-569f-a97d-82c169426162:0:0",
+      "noteId": "8e528974-3b01-463e-9c32-c9a5b9a1c3a6",
+      "noteIds": [
+        "8e528974-3b01-463e-9c32-c9a5b9a1c3a6"
+      ],
+      "sourceMissing": false,
+      "evidenceTaskIds": [],
+      "status": "pending",
+      "stage": 0
+    },
+    "E": {
+      "id": "plot:3f9aa387-bf00-5cf4-ab86-3f827f0a7981",
+      "knowledgeId": "3f9aa387-bf00-5cf4-ab86-3f827f0a7981",
+      "sourceNoteId": "4afb8239-7768-41cd-881b-a022ccda2013",
+      "noteRefs": [
+        "4afb8239-7768-41cd-881b-a022ccda2013"
+      ],
+      "planetId": "07276cc2-739c-569f-a97d-82c169426162",
+      "x": -36,
+      "z": -64,
+      "scale": 1,
+      "name": "E1 Unverified data topic",
+      "recipe": {
+        "version": 1,
+        "artRevision": 2,
+        "seed": 1373732329,
+        "archetype": "terrace",
+        "style": "copper",
+        "components": {
+          "window": 1,
+          "roof": 0,
+          "equipment": 2
+        }
+      },
+      "regionId": "region:07276cc2-739c-569f-a97d-82c169426162:0:0",
+      "cityId": "city:07276cc2-739c-569f-a97d-82c169426162:0:0",
+      "districtId": "district:07276cc2-739c-569f-a97d-82c169426162:0:0",
+      "noteId": "4afb8239-7768-41cd-881b-a022ccda2013",
+      "noteIds": [
+        "4afb8239-7768-41cd-881b-a022ccda2013"
+      ],
+      "sourceMissing": false,
+      "evidenceTaskIds": [],
+      "status": "pending",
+      "stage": 0
+    }
+  },
+  "planetIds": {
+    "A": "de1051e3-35c5-5a42-9497-8ed89f287f02",
+    "B": "45047756-fec1-5a28-b359-19bcded674a4",
+    "C": "de1051e3-35c5-5a42-9497-8ed89f287f02",
+    "D": "07276cc2-739c-569f-a97d-82c169426162",
+    "E": "07276cc2-739c-569f-a97d-82c169426162"
+  },
+  "formalRelation": {
+    "id": "5ffd3407-0445-5741-a21a-f2c5601bfe74",
+    "node": "a9f2e43b-9f43-457c-9ca0-166aa9fae453",
+    "target": "db639940-431a-4434-ad6e-fd314ad83f56",
+    "kind": "应用",
+    "nodeTitle": "E1 Cache locality",
+    "targetTitle": "E1 Matrix blocking",
+    "status": "confirmed",
+    "conflict": false,
+    "independentConflict": false,
+    "sourceConflict": false,
+    "independentCount": 1,
+    "evidence": [
+      {
+        "id": "ca980370-bbe9-553e-95ba-0a557ccd1d75",
+        "noteId": "a9f2e43b-9f43-457c-9ca0-166aa9fae453",
+        "sourceVersion": "3cfcbbfcb55e1c12aaca3a2cd2f637379f0c9fe3510e494ed2b3bbbb99b9474a",
+        "currentVersion": "3cfcbbfcb55e1c12aaca3a2cd2f637379f0c9fe3510e494ed2b3bbbb99b9474a",
+        "offset": 41,
+        "sourceOffset": 41,
+        "length": 47,
+        "claim": "限定条件的独立合成结论",
+        "conditions": "测试合成条件",
+        "method": "original",
+        "originIds": [],
+        "stance": "support",
+        "valid": true,
+        "independent": true,
+        "excerpt": "reuse can lower repeated access cost in a cache",
+        "withdrawn": false,
+        "conflict": false,
+        "noteTitle": "E1 Cache locality",
+        "source": "D4 independent synthetic E1 Cache locality",
+        "independentConflict": false,
+        "sourceConflict": false
+      }
+    ],
+    "claimStates": [
+      {
+        "claim": "限定条件的独立合成结论",
+        "conditions": "测试合成条件",
+        "supported": true,
+        "required": true,
+        "independentConflict": false,
+        "sourceConflict": false,
+        "conflict": false
+      }
+    ]
+  },
+  "due": {
+    "A": [
+      {
+        "id": "7bba4fb8-4ae7-5de5-a0df-fc5c712c1350",
+        "body_id": "1c8ac3ca-3306-519f-9ec4-9ddc80da01cc",
+        "scope": "D4合成学习",
+        "dimension": "理解",
+        "standard": "明确说明",
+        "question": "回忆卡 · 请用自己的话回答。解释合成实例并给出独立例证",
+        "core": false,
+        "passed": "2026-12-05T08:43:56.575077+00:00",
+        "stage": 0,
+        "due": "2026-12-06T08:43:56.575077+00:00",
+        "minutes": 2,
+        "cycle": "8d96054a-094e-57b4-8056-79ad3f6dab1f",
+        "target": "D4合成学习",
+        "prediction": null,
+        "priority": 0.6601745353438463,
+        "dates": [
+          "2026-12-06",
+          "2026-12-09",
+          "2026-12-16",
+          "2026-12-30",
+          "2027-01-29",
+          "2027-03-30",
+          "2027-07-28",
+          "2028-01-24"
+        ]
+      },
+      {
+        "id": "01f8c122-77a2-5241-9c28-30dda63c8159",
+        "body_id": "1c8ac3ca-3306-519f-9ec4-9ddc80da01cc",
+        "scope": "D4合成学习",
+        "dimension": "应用",
+        "standard": "独立应用",
+        "question": "回忆卡 · 请用自己的话回答。解释合成实例并给出独立例证",
+        "core": false,
+        "passed": "2026-12-05T08:43:56.609195+00:00",
+        "stage": 0,
+        "due": "2026-12-06T08:43:56.609195+00:00",
+        "minutes": 2,
+        "cycle": "d6b0fcd3-3c7e-50ab-b0e7-0fb519cdfaae",
+        "target": "D4合成学习",
+        "prediction": null,
+        "priority": 0.6601745343924047,
+        "dates": [
+          "2026-12-06",
+          "2026-12-09",
+          "2026-12-16",
+          "2026-12-30",
+          "2027-01-29",
+          "2027-03-30",
+          "2027-07-28",
+          "2028-01-24"
+        ]
+      }
+    ],
+    "C": [
+      {
+        "id": "e9cbc92b-73cb-5fe3-9a1e-c6a3a29e9012",
+        "body_id": "e302f0e3-6dfa-54f0-a44f-b5e95b2f0567",
+        "scope": "D4合成学习",
+        "dimension": "理解",
+        "standard": "明确说明",
+        "question": "回忆卡 · 请用自己的话回答。解释合成实例并给出独立例证",
+        "core": false,
+        "passed": "2026-12-05T08:43:57.199422+00:00",
+        "stage": 0,
+        "due": "2026-12-06T08:43:57.199422+00:00",
+        "minutes": 2,
+        "cycle": "b06b6f19-90db-5c7f-a61d-ef8f8e03b7a4",
+        "target": "D4合成学习",
+        "prediction": null,
+        "priority": 0.6601745179328582,
+        "dates": [
+          "2026-12-06",
+          "2026-12-09",
+          "2026-12-16",
+          "2026-12-30",
+          "2027-01-29",
+          "2027-03-30",
+          "2027-07-28",
+          "2028-01-24"
+        ]
+      },
+      {
+        "id": "4f072566-910b-5bed-8986-57ac650bd381",
+        "body_id": "e302f0e3-6dfa-54f0-a44f-b5e95b2f0567",
+        "scope": "D4合成学习",
+        "dimension": "应用",
+        "standard": "独立应用",
+        "question": "回忆卡 · 请用自己的话回答。解释合成实例并给出独立例证",
+        "core": false,
+        "passed": "2026-12-05T08:43:57.262839+00:00",
+        "stage": 0,
+        "due": "2026-12-06T08:43:57.262839+00:00",
+        "minutes": 2,
+        "cycle": "821b7371-b9da-5152-aec3-e8e4297f0bab",
+        "target": "D4合成学习",
+        "prediction": null,
+        "priority": 0.6601745161643594,
+        "dates": [
+          "2026-12-06",
+          "2026-12-09",
+          "2026-12-16",
+          "2026-12-30",
+          "2027-01-29",
+          "2027-03-30",
+          "2027-07-28",
+          "2028-01-24"
+        ]
+      }
+    ]
+  },
+  "oldVerifications": {
+    "A": {
+      "revision": 4,
+      "history": [
+        {
+          "index": 0,
+          "question": "解释合成实例并给出独立例证",
+          "mode": "独立",
+          "answer": "合成独立回答0",
+          "score": 4,
+          "reason": "隔离合成证据",
+          "confidence": "high",
+          "critical_error": false,
+          "sufficient": true,
+          "passed": true,
+          "at": "2026-12-05T08:43:56.575077+00:00"
+        },
+        {
+          "index": 1,
+          "question": "解释合成实例并给出独立例证",
+          "mode": "独立",
+          "answer": "合成独立回答1",
+          "score": 4,
+          "reason": "隔离合成证据",
+          "confidence": "high",
+          "critical_error": false,
+          "sufficient": true,
+          "passed": true,
+          "at": "2026-12-05T08:43:56.609195+00:00"
+        }
+      ],
+      "current": null,
+      "count": 0,
+      "limit": 2,
+      "credited": 0
+    },
+    "C": {
+      "revision": 4,
+      "history": [
+        {
+          "index": 0,
+          "question": "解释合成实例并给出独立例证",
+          "mode": "独立",
+          "answer": "合成独立回答0",
+          "score": 4,
+          "reason": "隔离合成证据",
+          "confidence": "high",
+          "critical_error": false,
+          "sufficient": true,
+          "passed": true,
+          "at": "2026-12-05T08:43:57.199422+00:00"
+        },
+        {
+          "index": 1,
+          "question": "解释合成实例并给出独立例证",
+          "mode": "独立",
+          "answer": "合成独立回答1",
+          "score": 4,
+          "reason": "隔离合成证据",
+          "confidence": "high",
+          "critical_error": false,
+          "sufficient": true,
+          "passed": true,
+          "at": "2026-12-05T08:43:57.262839+00:00"
+        }
+      ],
+      "current": null,
+      "count": 0,
+      "limit": 2,
+      "credited": 0
+    }
+  },
+  "freshVerification": {
+    "B": {
+      "revision": 4,
+      "history": [
+        {
+          "index": 0,
+          "question": "解释合成实例并给出独立例证",
+          "mode": "独立",
+          "answer": "合成独立回答0",
+          "score": 4,
+          "reason": "隔离合成证据",
+          "confidence": "high",
+          "critical_error": false,
+          "sufficient": true,
+          "passed": true,
+          "at": "2026-12-26T08:43:57.840474+00:00"
+        },
+        {
+          "index": 1,
+          "question": "解释合成实例并给出独立例证",
+          "mode": "独立",
+          "answer": "合成独立回答1",
+          "score": 4,
+          "reason": "隔离合成证据",
+          "confidence": "high",
+          "critical_error": false,
+          "sufficient": true,
+          "passed": true,
+          "at": "2026-12-26T08:43:57.904832+00:00"
+        }
+      ],
+      "current": null,
+      "count": 0,
+      "limit": 2,
+      "credited": 0
+    }
+  },
+  "verificationTasks": {
+    "A": {
+      "id": "37be35b7-4515-4d32-85e3-cbd8d4d49a5e",
+      "core": false,
+      "body_id": "1c8ac3ca-3306-519f-9ec4-9ddc80da01cc",
+      "source": "学习日志",
+      "evidence": "D4 synthetic explicitly verified",
+      "scope": "D4合成学习",
+      "difficulty": "普通知识学习",
+      "output": "合成回答",
+      "criteria": [
+        {
+          "dimension": "理解",
+          "standard": "明确说明"
+        },
+        {
+          "dimension": "应用",
+          "standard": "独立应用"
+        }
+      ]
+    },
+    "B": {
+      "id": "6546c9eb-6c3d-4d1a-b0ae-4fe5582b3ab4",
+      "core": false,
+      "body_id": "f805af2c-3600-5c56-9a4d-68099e870a94",
+      "source": "学习日志",
+      "evidence": "D4 synthetic explicitly verified",
+      "scope": "D4合成学习",
+      "difficulty": "普通知识学习",
+      "output": "合成回答",
+      "criteria": [
+        {
+          "dimension": "理解",
+          "standard": "明确说明"
+        },
+        {
+          "dimension": "应用",
+          "standard": "独立应用"
+        }
+      ]
+    },
+    "C": {
+      "id": "3d158d8e-e574-4f5d-9824-fdfab106780f",
+      "core": false,
+      "body_id": "e302f0e3-6dfa-54f0-a44f-b5e95b2f0567",
+      "source": "学习日志",
+      "evidence": "D4 synthetic explicitly verified",
+      "scope": "D4合成学习",
+      "difficulty": "普通知识学习",
+      "output": "合成回答",
+      "criteria": [
+        {
+          "dimension": "理解",
+          "standard": "明确说明"
+        },
+        {
+          "dimension": "应用",
+          "standard": "独立应用"
+        }
+      ]
+    }
+  },
+  "baseline": {
+    "notes": [
+      {
+        "id": "4afb8239-7768-41cd-881b-a022ccda2013",
+        "body": "# E1 Unverified data topic\n\nSynthetic pending topic without a verification task.",
+        "source": "D4 independent synthetic E1 Unverified data topic",
+        "expected_version": "510b846c188f051dda3269ca7b79f4cc25a8a4631c0db1a19c2de285900cc952"
+      },
+      {
+        "id": "8e528974-3b01-463e-9c32-c9a5b9a1c3a6",
+        "body": "# E1 Algorithm proof\n\nSynthetic pending knowledge: algorithm invariant needs a separately demonstrated proof.",
+        "source": "D4 independent synthetic E1 Algorithm proof",
+        "expected_version": "964df83b145110c316b15e42533ad58bff9f1d378f91cd7589bfcc9d25808059"
+      },
+      {
+        "id": "a9f2e43b-9f43-457c-9ca0-166aa9fae453",
+        "body": "# E1 Cache locality\n\nSynthetic original: reuse can lower repeated access cost in a cache; example conditions are local to this synthetic test.",
+        "source": "D4 independent synthetic E1 Cache locality",
+        "expected_version": "3cfcbbfcb55e1c12aaca3a2cd2f637379f0c9fe3510e494ed2b3bbbb99b9474a"
+      },
+      {
+        "id": "db639940-431a-4434-ad6e-fd314ad83f56",
+        "body": "# E1 Matrix blocking\n\nSynthetic original: matrix tiling reuses independent entries in a bounded working set.",
+        "source": "D4 independent synthetic E1 Matrix blocking",
+        "expected_version": "da4909ec070b02ca85a340305dc173ac258b61b088b047bfb295e839a6d53282"
+      },
+      {
+        "id": "f913febf-8c5e-4291-a195-9293cbb3894f",
+        "body": "# E1 VM paused-only\n\nSynthetic original: virtual page mapping separates translation and physical page storage.",
+        "source": "D4 independent synthetic E1 VM paused-only",
+        "expected_version": "53a407c01742061b88dffa42b875ba61f57c8e4349049a8f51c3b8846ebd69ab"
+      }
+    ],
+    "navigation": {
+      "workspaceId": "95e0afff-9b0c-4ef1-a562-00fc65b63de5",
+      "planets": [
+        {
+          "id": "de1051e3-35c5-5a42-9497-8ed89f287f02",
+          "name": "E1 Computer systems 行星",
+          "kind": "天体",
+          "parent": "bf07044a-aa7f-5b66-a99a-4ceceaef41df",
+          "x": 50,
+          "y": 50,
+          "form": "自动",
+          "color": "#88ccff",
+          "celestial": "行星",
+          "visualType": "temperate-coast",
+          "environmentRecipe": {
+            "version": 1,
+            "visualType": "temperate-coast",
+            "seed": 2098428347
+          }
+        },
+        {
+          "id": "45047756-fec1-5a28-b359-19bcded674a4",
+          "name": "E1 Mathematics 行星",
+          "kind": "天体",
+          "parent": "099c669f-0337-520c-b612-4e0bcdd1917d",
+          "x": 50,
+          "y": 50,
+          "form": "自动",
+          "color": "#88ccff",
+          "celestial": "行星",
+          "visualType": "wetland-archipelago",
+          "environmentRecipe": {
+            "version": 1,
+            "visualType": "wetland-archipelago",
+            "seed": 2732924089
+          }
+        },
+        {
+          "id": "07276cc2-739c-569f-a97d-82c169426162",
+          "name": "E1 Algorithms 行星",
+          "kind": "天体",
+          "parent": "18953a4a-b6e2-5560-9033-6f55c372403a",
+          "x": 50,
+          "y": 50,
+          "form": "自动",
+          "color": "#88ccff",
+          "celestial": "行星",
+          "visualType": "rocky-highland",
+          "environmentRecipe": {
+            "version": 1,
+            "visualType": "rocky-highland",
+            "seed": 3433208653
+          }
+        }
+      ],
+      "plots": [
+        {
+          "id": "plot:1c8ac3ca-3306-519f-9ec4-9ddc80da01cc",
+          "knowledgeId": "1c8ac3ca-3306-519f-9ec4-9ddc80da01cc",
+          "sourceNoteId": "a9f2e43b-9f43-457c-9ca0-166aa9fae453",
+          "noteRefs": [
+            "a9f2e43b-9f43-457c-9ca0-166aa9fae453"
+          ],
+          "planetId": "de1051e3-35c5-5a42-9497-8ed89f287f02",
+          "x": -60,
+          "z": -64,
+          "scale": 1,
+          "name": "E1 Cache locality",
+          "recipe": {
+            "version": 1,
+            "artRevision": 2,
+            "seed": 1586204527,
+            "archetype": "arcade",
+            "style": "copper",
+            "components": {
+              "window": 2,
+              "roof": 2,
+              "equipment": 0
+            }
+          },
+          "regionId": "region:de1051e3-35c5-5a42-9497-8ed89f287f02:0:0",
+          "cityId": "city:de1051e3-35c5-5a42-9497-8ed89f287f02:0:0",
+          "districtId": "district:de1051e3-35c5-5a42-9497-8ed89f287f02:0:0",
+          "noteId": "a9f2e43b-9f43-457c-9ca0-166aa9fae453",
+          "noteIds": [
+            "a9f2e43b-9f43-457c-9ca0-166aa9fae453"
+          ],
+          "sourceMissing": false,
+          "evidenceTaskIds": [
+            "37be35b7-4515-4d32-85e3-cbd8d4d49a5e"
+          ],
+          "status": "unlocked",
+          "stage": 1
+        },
+        {
+          "id": "plot:e302f0e3-6dfa-54f0-a44f-b5e95b2f0567",
+          "knowledgeId": "e302f0e3-6dfa-54f0-a44f-b5e95b2f0567",
+          "sourceNoteId": "f913febf-8c5e-4291-a195-9293cbb3894f",
+          "noteRefs": [
+            "f913febf-8c5e-4291-a195-9293cbb3894f"
+          ],
+          "planetId": "de1051e3-35c5-5a42-9497-8ed89f287f02",
+          "x": -36,
+          "z": -64,
+          "scale": 1,
+          "name": "E1 VM paused-only",
+          "recipe": {
+            "version": 1,
+            "artRevision": 2,
+            "seed": 4194628944,
+            "archetype": "arcade",
+            "style": "jade",
+            "components": {
+              "window": 2,
+              "roof": 0,
+              "equipment": 0
+            }
+          },
+          "regionId": "region:de1051e3-35c5-5a42-9497-8ed89f287f02:0:0",
+          "cityId": "city:de1051e3-35c5-5a42-9497-8ed89f287f02:0:0",
+          "districtId": "district:de1051e3-35c5-5a42-9497-8ed89f287f02:0:0",
+          "noteId": "f913febf-8c5e-4291-a195-9293cbb3894f",
+          "noteIds": [
+            "f913febf-8c5e-4291-a195-9293cbb3894f"
+          ],
+          "sourceMissing": false,
+          "evidenceTaskIds": [
+            "3d158d8e-e574-4f5d-9824-fdfab106780f"
+          ],
+          "status": "unlocked",
+          "stage": 1
+        },
+        {
+          "id": "plot:f805af2c-3600-5c56-9a4d-68099e870a94",
+          "knowledgeId": "f805af2c-3600-5c56-9a4d-68099e870a94",
+          "sourceNoteId": "db639940-431a-4434-ad6e-fd314ad83f56",
+          "noteRefs": [
+            "db639940-431a-4434-ad6e-fd314ad83f56"
+          ],
+          "planetId": "45047756-fec1-5a28-b359-19bcded674a4",
+          "x": -60,
+          "z": -64,
+          "scale": 1,
+          "name": "E1 Matrix blocking",
+          "recipe": {
+            "version": 1,
+            "artRevision": 2,
+            "seed": 3838920827,
+            "archetype": "arcade",
+            "style": "slate",
+            "components": {
+              "window": 1,
+              "roof": 2,
+              "equipment": 0
+            }
+          },
+          "regionId": "region:45047756-fec1-5a28-b359-19bcded674a4:0:0",
+          "cityId": "city:45047756-fec1-5a28-b359-19bcded674a4:0:0",
+          "districtId": "district:45047756-fec1-5a28-b359-19bcded674a4:0:0",
+          "noteId": "db639940-431a-4434-ad6e-fd314ad83f56",
+          "noteIds": [
+            "db639940-431a-4434-ad6e-fd314ad83f56"
+          ],
+          "sourceMissing": false,
+          "evidenceTaskIds": [
+            "6546c9eb-6c3d-4d1a-b0ae-4fe5582b3ab4"
+          ],
+          "status": "unlocked",
+          "stage": 1
+        },
+        {
+          "id": "plot:985a8ef6-99a8-5a53-807f-d347589950c2",
+          "knowledgeId": "985a8ef6-99a8-5a53-807f-d347589950c2",
+          "sourceNoteId": "8e528974-3b01-463e-9c32-c9a5b9a1c3a6",
+          "noteRefs": [
+            "8e528974-3b01-463e-9c32-c9a5b9a1c3a6"
+          ],
+          "planetId": "07276cc2-739c-569f-a97d-82c169426162",
+          "x": -60,
+          "z": -64,
+          "scale": 1,
+          "name": "E1 Algorithm proof",
+          "recipe": {
+            "version": 1,
+            "artRevision": 2,
+            "seed": 3289917484,
+            "archetype": "terrace",
+            "style": "copper",
+            "components": {
+              "window": 2,
+              "roof": 2,
+              "equipment": 2
+            }
+          },
+          "regionId": "region:07276cc2-739c-569f-a97d-82c169426162:0:0",
+          "cityId": "city:07276cc2-739c-569f-a97d-82c169426162:0:0",
+          "districtId": "district:07276cc2-739c-569f-a97d-82c169426162:0:0",
+          "noteId": "8e528974-3b01-463e-9c32-c9a5b9a1c3a6",
+          "noteIds": [
+            "8e528974-3b01-463e-9c32-c9a5b9a1c3a6"
+          ],
+          "sourceMissing": false,
+          "evidenceTaskIds": [],
+          "status": "pending",
+          "stage": 0
+        },
+        {
+          "id": "plot:3f9aa387-bf00-5cf4-ab86-3f827f0a7981",
+          "knowledgeId": "3f9aa387-bf00-5cf4-ab86-3f827f0a7981",
+          "sourceNoteId": "4afb8239-7768-41cd-881b-a022ccda2013",
+          "noteRefs": [
+            "4afb8239-7768-41cd-881b-a022ccda2013"
+          ],
+          "planetId": "07276cc2-739c-569f-a97d-82c169426162",
+          "x": -36,
+          "z": -64,
+          "scale": 1,
+          "name": "E1 Unverified data topic",
+          "recipe": {
+            "version": 1,
+            "artRevision": 2,
+            "seed": 1373732329,
+            "archetype": "terrace",
+            "style": "copper",
+            "components": {
+              "window": 1,
+              "roof": 0,
+              "equipment": 2
+            }
+          },
+          "regionId": "region:07276cc2-739c-569f-a97d-82c169426162:0:0",
+          "cityId": "city:07276cc2-739c-569f-a97d-82c169426162:0:0",
+          "districtId": "district:07276cc2-739c-569f-a97d-82c169426162:0:0",
+          "noteId": "4afb8239-7768-41cd-881b-a022ccda2013",
+          "noteIds": [
+            "4afb8239-7768-41cd-881b-a022ccda2013"
+          ],
+          "sourceMissing": false,
+          "evidenceTaskIds": [],
+          "status": "pending",
+          "stage": 0
+        }
+      ],
+      "links": [
+        {
+          "id": "5ffd3407-0445-5741-a21a-f2c5601bfe74",
+          "node": "1c8ac3ca-3306-519f-9ec4-9ddc80da01cc",
+          "target": "f805af2c-3600-5c56-9a4d-68099e870a94",
+          "kind": "应用",
+          "sourceNoteId": "a9f2e43b-9f43-457c-9ca0-166aa9fae453",
+          "targetNoteId": "db639940-431a-4434-ad6e-fd314ad83f56"
+        }
+      ],
+      "references": [
+        {
+          "noteId": "a9f2e43b-9f43-457c-9ca0-166aa9fae453",
+          "name": "E1 Cache locality",
+          "source": "D4 independent synthetic E1 Cache locality",
+          "missing": false,
+          "ownerKnowledgeId": "1c8ac3ca-3306-519f-9ec4-9ddc80da01cc",
+          "plotIds": [
+            "plot:1c8ac3ca-3306-519f-9ec4-9ddc80da01cc"
+          ]
+        },
+        {
+          "noteId": "f913febf-8c5e-4291-a195-9293cbb3894f",
+          "name": "E1 VM paused-only",
+          "source": "D4 independent synthetic E1 VM paused-only",
+          "missing": false,
+          "ownerKnowledgeId": "e302f0e3-6dfa-54f0-a44f-b5e95b2f0567",
+          "plotIds": [
+            "plot:e302f0e3-6dfa-54f0-a44f-b5e95b2f0567"
+          ]
+        },
+        {
+          "noteId": "db639940-431a-4434-ad6e-fd314ad83f56",
+          "name": "E1 Matrix blocking",
+          "source": "D4 independent synthetic E1 Matrix blocking",
+          "missing": false,
+          "ownerKnowledgeId": "f805af2c-3600-5c56-9a4d-68099e870a94",
+          "plotIds": [
+            "plot:f805af2c-3600-5c56-9a4d-68099e870a94"
+          ]
+        },
+        {
+          "noteId": "8e528974-3b01-463e-9c32-c9a5b9a1c3a6",
+          "name": "E1 Algorithm proof",
+          "source": "D4 independent synthetic E1 Algorithm proof",
+          "missing": false,
+          "ownerKnowledgeId": "985a8ef6-99a8-5a53-807f-d347589950c2",
+          "plotIds": [
+            "plot:985a8ef6-99a8-5a53-807f-d347589950c2"
+          ]
+        },
+        {
+          "noteId": "4afb8239-7768-41cd-881b-a022ccda2013",
+          "name": "E1 Unverified data topic",
+          "source": "D4 independent synthetic E1 Unverified data topic",
+          "missing": false,
+          "ownerKnowledgeId": "3f9aa387-bf00-5cf4-ab86-3f827f0a7981",
+          "plotIds": [
+            "plot:3f9aa387-bf00-5cf4-ab86-3f827f0a7981"
+          ]
+        }
+      ],
+      "routes": [],
+      "migrationPorts": [],
+      "pendingLinks": [],
+      "revision": "148ff982f456b6968778042cbf92a161e2de89973ce43a9d62fb60e89a2b198f"
+    },
+    "relations": {
+      "relations": [
+        {
+          "id": "5ffd3407-0445-5741-a21a-f2c5601bfe74",
+          "node": "a9f2e43b-9f43-457c-9ca0-166aa9fae453",
+          "target": "db639940-431a-4434-ad6e-fd314ad83f56",
+          "kind": "应用",
+          "nodeTitle": "E1 Cache locality",
+          "targetTitle": "E1 Matrix blocking",
+          "status": "confirmed",
+          "conflict": false,
+          "independentConflict": false,
+          "sourceConflict": false,
+          "independentCount": 1,
+          "evidence": [
+            {
+              "id": "ca980370-bbe9-553e-95ba-0a557ccd1d75",
+              "noteId": "a9f2e43b-9f43-457c-9ca0-166aa9fae453",
+              "sourceVersion": "3cfcbbfcb55e1c12aaca3a2cd2f637379f0c9fe3510e494ed2b3bbbb99b9474a",
+              "currentVersion": "3cfcbbfcb55e1c12aaca3a2cd2f637379f0c9fe3510e494ed2b3bbbb99b9474a",
+              "offset": 41,
+              "sourceOffset": 41,
+              "length": 47,
+              "claim": "限定条件的独立合成结论",
+              "conditions": "测试合成条件",
+              "method": "original",
+              "originIds": [],
+              "stance": "support",
+              "valid": true,
+              "independent": true,
+              "excerpt": "reuse can lower repeated access cost in a cache",
+              "withdrawn": false,
+              "conflict": false,
+              "noteTitle": "E1 Cache locality",
+              "source": "D4 independent synthetic E1 Cache locality",
+              "independentConflict": false,
+              "sourceConflict": false
+            }
+          ],
+          "claimStates": [
+            {
+              "claim": "限定条件的独立合成结论",
+              "conditions": "测试合成条件",
+              "supported": true,
+              "required": true,
+              "independentConflict": false,
+              "sourceConflict": false,
+              "conflict": false
+            }
+          ]
+        }
+      ]
+    },
+    "contributions": [
+      {
+        "id": "6546c9eb-6c3d-4d1a-b0ae-4fe5582b3ab4",
+        "kind": "M",
+        "body_id": "f805af2c-3600-5c56-9a4d-68099e870a94",
+        "name": "D4合成学习",
+        "detail": "普通知识学习",
+        "base": 0.5,
+        "quality": 1.0,
+        "growth": 0.0,
+        "dimensions": [],
+        "raw": 0.0,
+        "at": "2026-12-26T08:43:57.904832+00:00"
+      },
+      {
+        "id": "3d158d8e-e574-4f5d-9824-fdfab106780f",
+        "kind": "M",
+        "body_id": "e302f0e3-6dfa-54f0-a44f-b5e95b2f0567",
+        "name": "D4合成学习",
+        "detail": "普通知识学习",
+        "base": 0.5,
+        "quality": 1.0,
+        "growth": 0.0,
+        "dimensions": [],
+        "raw": 0.0,
+        "at": "2026-12-05T08:43:57.262839+00:00"
+      },
+      {
+        "id": "37be35b7-4515-4d32-85e3-cbd8d4d49a5e",
+        "kind": "M",
+        "body_id": "1c8ac3ca-3306-519f-9ec4-9ddc80da01cc",
+        "name": "D4合成学习",
+        "detail": "普通知识学习",
+        "base": 0.5,
+        "quality": 1.0,
+        "growth": 1.0,
+        "dimensions": [
+          "理解",
+          "应用"
+        ],
+        "raw": 0.5,
+        "at": "2026-12-05T08:43:56.609195+00:00"
+      }
+    ],
+    "tasks": [
+      {
+        "id": "6546c9eb-6c3d-4d1a-b0ae-4fe5582b3ab4",
+        "core": false,
+        "body_id": "f805af2c-3600-5c56-9a4d-68099e870a94",
+        "source": "学习日志",
+        "evidence": "D4 synthetic explicitly verified",
+        "scope": "D4合成学习",
+        "difficulty": "普通知识学习",
+        "output": "合成回答",
+        "criteria": [
+          {
+            "dimension": "理解",
+            "standard": "明确说明"
+          },
+          {
+            "dimension": "应用",
+            "standard": "独立应用"
+          }
+        ]
+      },
+      {
+        "id": "3d158d8e-e574-4f5d-9824-fdfab106780f",
+        "core": false,
+        "body_id": "e302f0e3-6dfa-54f0-a44f-b5e95b2f0567",
+        "source": "学习日志",
+        "evidence": "D4 synthetic explicitly verified",
+        "scope": "D4合成学习",
+        "difficulty": "普通知识学习",
+        "output": "合成回答",
+        "criteria": [
+          {
+            "dimension": "理解",
+            "standard": "明确说明"
+          },
+          {
+            "dimension": "应用",
+            "standard": "独立应用"
+          }
+        ]
+      },
+      {
+        "id": "37be35b7-4515-4d32-85e3-cbd8d4d49a5e",
+        "core": false,
+        "body_id": "1c8ac3ca-3306-519f-9ec4-9ddc80da01cc",
+        "source": "学习日志",
+        "evidence": "D4 synthetic explicitly verified",
+        "scope": "D4合成学习",
+        "difficulty": "普通知识学习",
+        "output": "合成回答",
+        "criteria": [
+          {
+            "dimension": "理解",
+            "standard": "明确说明"
+          },
+          {
+            "dimension": "应用",
+            "standard": "独立应用"
+          }
+        ]
+      }
+    ],
+    "goals": [],
+    "planner": {
+      "budget": 60,
+      "rest": [],
+      "startup": false,
+      "version": 0,
+      "tasks": []
+    }
+  },
+  "scenarioInputs": {
+    "today": "2026-12-26",
+    "restDate": "2026-12-27",
+    "restWeekdayPython": 6,
+    "workspaceDailyMinutes": 60,
+    "goals": [
+      {
+        "name": "Computer systems examination",
+        "knowledgeIds": [
+          "1c8ac3ca-3306-519f-9ec4-9ddc80da01cc",
+          "f805af2c-3600-5c56-9a4d-68099e870a94"
+        ],
+        "deadline": "2027-01-03",
+        "budgetMinutes": 40,
+        "condition": {
+          "metric": "simulation",
+          "minimum": 80,
+          "maximum": 100
+        }
+      },
+      {
+        "name": "Independent implementation project",
+        "knowledgeIds": [
+          "1c8ac3ca-3306-519f-9ec4-9ddc80da01cc",
+          "985a8ef6-99a8-5a53-807f-d347589950c2"
+        ],
+        "deadline": "2027-01-09",
+        "budgetMinutes": 30,
+        "condition": {
+          "metric": "formal",
+          "minimum": 80,
+          "maximum": 100
+        }
+      },
+      {
+        "name": "Parked VM topic",
+        "knowledgeIds": [
+          "e302f0e3-6dfa-54f0-a44f-b5e95b2f0567"
+        ],
+        "deadline": "2027-01-15",
+        "budgetMinutes": 20,
+        "condition": {
+          "metric": "knowledge",
+          "knowledgeId": "e302f0e3-6dfa-54f0-a44f-b5e95b2f0567"
+        }
+      },
+      {
+        "name": "Independent algorithm proof",
+        "knowledgeIds": [
+          "985a8ef6-99a8-5a53-807f-d347589950c2",
+          "3f9aa387-bf00-5cf4-ab86-3f827f0a7981"
+        ],
+        "deadline": "2027-01-06",
+        "budgetMinutes": 20,
+        "condition": {
+          "metric": "knowledge",
+          "knowledgeId": "985a8ef6-99a8-5a53-807f-d347589950c2"
+        }
+      }
+    ],
+    "mockCounterexample": {
+      "value": 78,
+      "maximum": 100,
+      "minimum": 80,
+      "mustNeverCountAsFormal": true
+    },
+    "sharedKnowledge": "A",
+    "pausedOnlyKnowledge": "C",
+    "lockedMinutes": 25,
+    "proposedExcessMinutes": 70
+  },
+  "explicitSyntheticClock": {
+    "offsetDays": -21,
+    "restored": 0,
+    "seeded": "2026-12-26T08:43:58.681240+00:00"
+  },
+  "actualLoopbackOnlyVerificationCalls": 12,
+  "paidModelCalls": 0
+}

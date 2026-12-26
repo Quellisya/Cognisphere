@@ -1,0 +1,27 @@
+{
+  "status": "passed",
+  "providerCalls": 0,
+  "externalCalls": 0,
+  "retainedSyntheticRoot": "C:\\Users\\JACK\\AppData\\Local\\Temp\\e1-weekday-actual-b5wp3mgx",
+  "legacySundayZero": [
+    0,
+    2
+  ],
+  "e1MondayZero": [
+    1,
+    6
+  ],
+  "exactRestDays": [
+    "Sunday",
+    "Tuesday"
+  ],
+  "allowedDays": [
+    "Monday",
+    "Wednesday"
+  ],
+  "readNoWrite": true,
+  "conflictConfirm409": true,
+  "legacyManagedPut409": true,
+  "stableTaskId": "cb784631-d396-55a3-8cb7-28f2435495a1",
+  "restartSamePlanAndReceipt": true
+}

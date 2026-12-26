@@ -1,0 +1,24 @@
+{"elapsed": 2.437, "window": 1, "devices": [{"index": 0, "celsius": 52, "load": 0}]}
+{"elapsed": 7.562, "window": 1, "devices": [{"index": 0, "celsius": 52, "load": 0}]}
+{"elapsed": 12.625, "window": 1, "devices": [{"index": 0, "celsius": 52, "load": 0}]}
+{"elapsed": 18.375, "window": 1, "devices": [{"index": 0, "celsius": 53, "load": 0}]}
+{"elapsed": 23.469, "window": 1, "devices": [{"index": 0, "celsius": 53, "load": 0}]}
+{"elapsed": 28.515, "window": 1, "devices": [{"index": 0, "celsius": 53, "load": 0}]}
+{"elapsed": 33.64, "window": 1, "devices": [{"index": 0, "celsius": 54, "load": 0}]}
+{"elapsed": 39.422, "window": 1, "devices": [{"index": 0, "celsius": 54, "load": 0}]}
+{"elapsed": 39.422, "window": 1, "cpuPercent": 7.901685560563044}
+{"elapsed": 39.484, "window": 2, "devices": [{"index": 0, "celsius": 54, "load": 0}]}
+{"elapsed": 45.328, "window": 2, "devices": [{"index": 0, "celsius": 54, "load": 0}]}
+{"elapsed": 51.109, "window": 2, "devices": [{"index": 0, "celsius": 55, "load": 0}]}
+{"elapsed": 56.89, "window": 2, "devices": [{"index": 0, "celsius": 56, "load": 0}]}
+{"elapsed": 62.515, "window": 2, "devices": [{"index": 0, "celsius": 56, "load": 0}]}
+{"elapsed": 67.578, "window": 2, "devices": [{"index": 0, "celsius": 56, "load": 0}]}
+{"elapsed": 73.359, "window": 2, "devices": [{"index": 0, "celsius": 55, "load": 0}]}
+{"elapsed": 79.14, "window": 2, "devices": [{"index": 0, "celsius": 56, "load": 0}]}
+{"elapsed": 79.14, "window": 2, "cpuPercent": 9.78863002396574}
+{"elapsed": 79.203, "active": true, "devices": [{"index": 0, "celsius": 56, "load": 0}]}
+{"elapsed": 80.265, "active": true, "devices": [{"index": 0, "celsius": 55, "load": 0}]}
+{"elapsed": 81.328, "active": true, "devices": [{"index": 0, "celsius": 55, "load": 0}]}
+{"elapsed": 82.406, "active": true, "devices": [{"index": 0, "celsius": 55, "load": 0}]}
+{"elapsed": 83.484, "active": true, "devices": [{"index": 0, "celsius": 55, "load": 0}]}
+{"elapsed": 84.609, "active": true, "devices": [{"index": 0, "celsius": 55, "load": 0}]}

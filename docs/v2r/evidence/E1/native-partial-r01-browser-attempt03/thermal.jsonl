@@ -1,0 +1,25 @@
+{"elapsed": 2.454, "window": 1, "devices": [{"index": 0, "celsius": 52, "load": 0}]}
+{"elapsed": 7.594, "window": 1, "devices": [{"index": 0, "celsius": 53, "load": 0}]}
+{"elapsed": 12.657, "window": 1, "devices": [{"index": 0, "celsius": 53, "load": 0}]}
+{"elapsed": 18.407, "window": 1, "devices": [{"index": 0, "celsius": 54, "load": 0}]}
+{"elapsed": 24.172, "window": 1, "devices": [{"index": 0, "celsius": 55, "load": 0}]}
+{"elapsed": 29.938, "window": 1, "devices": [{"index": 0, "celsius": 54, "load": 0}]}
+{"elapsed": 35.0, "window": 1, "devices": [{"index": 0, "celsius": 54, "load": 0}]}
+{"elapsed": 40.75, "window": 1, "devices": [{"index": 0, "celsius": 55, "load": 0}]}
+{"elapsed": 40.75, "window": 1, "cpuPercent": 8.63170006712053}
+{"elapsed": 40.797, "window": 2, "devices": [{"index": 0, "celsius": 55, "load": 0}]}
+{"elapsed": 45.844, "window": 2, "devices": [{"index": 0, "celsius": 55, "load": 0}]}
+{"elapsed": 51.579, "window": 2, "devices": [{"index": 0, "celsius": 56, "load": 0}]}
+{"elapsed": 56.735, "window": 2, "devices": [{"index": 0, "celsius": 56, "load": 0}]}
+{"elapsed": 62.469, "window": 2, "devices": [{"index": 0, "celsius": 56, "load": 0}]}
+{"elapsed": 67.547, "window": 2, "devices": [{"index": 0, "celsius": 56, "load": 0}]}
+{"elapsed": 73.329, "window": 2, "devices": [{"index": 0, "celsius": 55, "load": 0}]}
+{"elapsed": 78.454, "window": 2, "devices": [{"index": 0, "celsius": 55, "load": 0}]}
+{"elapsed": 78.454, "window": 2, "cpuPercent": 8.66855758679944}
+{"elapsed": 78.516, "active": true, "devices": [{"index": 0, "celsius": 55, "load": 0}]}
+{"elapsed": 79.641, "active": true, "devices": [{"index": 0, "celsius": 55, "load": 0}]}
+{"elapsed": 80.719, "active": true, "devices": [{"index": 0, "celsius": 55, "load": 0}]}
+{"elapsed": 81.844, "active": true, "devices": [{"index": 0, "celsius": 55, "load": 0}]}
+{"elapsed": 82.922, "active": true, "devices": [{"index": 0, "celsius": 55, "load": 0}]}
+{"elapsed": 83.985, "active": true, "devices": [{"index": 0, "celsius": 55, "load": 0}]}
+{"elapsed": 85.047, "active": true, "devices": [{"index": 0, "celsius": 55, "load": 0}]}

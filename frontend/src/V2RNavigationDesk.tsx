@@ -18,19 +18,20 @@ function GlobalGraphDesk({state,target,onChoose,onExpand,onPreview}:{state?:Glob
 }
 import {referenceLabels} from './V2RReferenceLabel'
 import './v2r-navigation-desk.css'
+import type {E1AssessmentTarget} from './E1GoalPanel'
 type Mode='tree'|'network'|'list'
 type Frame={area:'knowledge'|'learning',graph:'personal'|'global',mode:Mode,selected:string,query:string,route:string,stage?:number,globalTarget?:string,scroll:number,listScroll?:number[]}
 const modes:Record<Mode,string>={tree:'知识树',network:'关系网络',list:'列表'}
 type Props={path:string,token:string,workspaceId?:string,revision?:number,initialPlotId?:string,active:boolean,
-  openGlobalRequest?:{graphId:string;serial:number},globalGraphs?:GlobalGraphState,onExpandGraph?:(graphId?:string,focus?:string[])=>void,onPreviewGlobalImport?:(graphId:string,version:number,selected:string[])=>void,notes:readonly {id:string,title:string,source?:string}[],onRead:(noteId:string,plotId?:string)=>void,onLocate:(planetId:string,plotId:string)=>void,onChanged?:()=>void}
+  openGlobalRequest?:{graphId:string;serial:number},openLearningRequest?:{goalId:string;serial:number},onOpenAssessment?:(target:E1AssessmentTarget & {plotId?:string})=>void,globalGraphs?:GlobalGraphState,onExpandGraph?:(graphId?:string,focus?:string[])=>void,onPreviewGlobalImport?:(graphId:string,version:number,selected:string[])=>void,notes:readonly {id:string,title:string,source?:string}[],onRead:(noteId:string,plotId?:string)=>void,onLocate:(planetId:string,plotId:string)=>void,onChanged?:()=>void}
 const label=(p?:KnowledgePlot)=>p?.name??'目标已失效'
-export function NavigationDesk({path,token,workspaceId,revision,initialPlotId,active,notes,onRead,onLocate,onChanged,openGlobalRequest,globalGraphs,onExpandGraph,onPreviewGlobalImport}:Props){
+export function NavigationDesk({path,token,workspaceId,revision,initialPlotId,active,notes,onRead,onLocate,onChanged,openGlobalRequest,openLearningRequest,onOpenAssessment,globalGraphs,onExpandGraph,onPreviewGlobalImport}:Props){
   const [data,setData]=useState<NavigationSnapshot>(),[error,fail]=useState(''),[retry,reload]=useState(0)
   const [frame,setFrame]=useState<Frame>(()=>({area:'knowledge',graph:'personal',mode:'network',selected:initialPlotId??'',query:'',route:'',scroll:0}))
   const [history,setHistory]=useState<Frame[]>([])
   const [attach,setAttach]=useState(''),[attachQuery,setAttachQuery]=useState(''),[preview,setPreview]=useState<{body:ReferenceRequest,receipt:SurfacePreview}>()
   const [busy,working]=useState(false),[manage,setManage]=useState(false)
-  const body=useRef<HTMLElement>(null),learningEntry=useRef<Frame|undefined>(undefined),lastGlobalRequest=useRef<number|undefined>(undefined)
+  const body=useRef<HTMLElement>(null),learningEntry=useRef<Frame|undefined>(undefined),lastGlobalRequest=useRef<number|undefined>(undefined),lastLearningRequest=useRef<number|undefined>(undefined)
   useEffect(()=>{if(!active||busy||!openGlobalRequest||openGlobalRequest.serial===lastGlobalRequest.current)return;lastGlobalRequest.current=openGlobalRequest.serial;go({area:'knowledge',graph:'global',globalTarget:openGlobalRequest.graphId})},[active,busy,openGlobalRequest?.serial])
   useEffect(()=>{if(!active)return;const controller=new AbortController();fail('');setPreview(undefined)
     readNavigation(path,controller.signal).then(snapshot=>{
@@ -40,6 +41,12 @@ export function NavigationDesk({path,token,workspaceId,revision,initialPlotId,ac
     }).catch(e=>{if(!controller.signal.aborted){setData(undefined);fail(e instanceof Error?e.message:'读取导航失败。')}})
     return()=>controller.abort()
   },[path,workspaceId,revision,retry,active])
+  useEffect(()=>{if(!active||busy||!data||!openLearningRequest||openLearningRequest.serial===lastLearningRequest.current)return
+    lastLearningRequest.current=openLearningRequest.serial
+    if(frame.area!=='learning')learningEntry.current=frame
+    const route=data.routes.find(r=>r.id===openLearningRequest.goalId)
+    go({area:'learning',route:openLearningRequest.goalId,stage:route?.steps.find(s=>!s.done&&!s.missing)?.number??route?.steps[0]?.number})
+  },[active,busy,data,openLearningRequest?.serial])
   const selected=data?.plots.find(p=>p.id===frame.selected)
   const query=frame.query.trim().toLowerCase()
   const filtered=useMemo(()=>data?.plots.filter(p=>!query||p.name.toLowerCase().includes(query)||p.knowledgeId.toLowerCase().includes(query))??[],[data,query])
@@ -110,7 +117,8 @@ export function NavigationDesk({path,token,workspaceId,revision,initialPlotId,ac
         </div>
         <aside className="v2r-nav-inspector" aria-label="知识详情">
           {selected?<article aria-label="所选知识" data-testid="v2r-nav-selection"><small>当前知识</small><h3>{selected.name}</h3><p>{data.planets.find(p=>p.id===selected.planetId)?.name} · {selected.status==='unlocked'?'已解锁建设':'待建'}</p>
-            {selected.noteId&&!selected.sourceMissing&&<button className="v2r-nav-action" onClick={()=>onRead(selected.noteId,selected.id)}>打开原始笔记 · {selected.name}</button>}
+            {onOpenAssessment&&<button className="v2r-nav-action" onClick={()=>onOpenAssessment({knowledgeId:selected.knowledgeId,plotId:selected.id})}>查看学习成果与核验 · {selected.name}</button>}
+            {selected.noteId&&!selected.sourceMissing&&(onOpenAssessment?<details><summary>原始笔记佐证（可选）</summary><button onClick={()=>onRead(selected.noteId,selected.id)}>打开原始笔记 · {selected.name}</button></details>:<button className="v2r-nav-action" onClick={()=>onRead(selected.noteId,selected.id)}>打开原始笔记 · {selected.name}</button>)}
             <button onClick={()=>onLocate(selected.planetId,selected.id)}>星图定位 · {selected.name}</button>
             {!!outgoing.length&&<><h4>正式关系</h4><ul aria-label="正式有向关系">{outgoing.slice(0,12).map(e=>{const target=byKnowledge.get(e.target);return target?<li key={e.id}><button onClick={()=>choose(target)}>沿正式关系查看 · {target.name}</button> · {e.kind}</li>:null})}</ul></>}
             {!!incoming.length&&<details><summary>被引用的正式关系 · {incoming.length}</summary><ul>{incoming.slice(0,12).map(e=>{const other=byKnowledge.get(e.node);return other?<li key={e.id}><button onClick={()=>choose(other)}>{other.name}</button> · {e.kind}</li>:null})}</ul></details>}
@@ -134,7 +142,7 @@ export function NavigationDesk({path,token,workspaceId,revision,initialPlotId,ac
         <details><summary>按顺序查看全部阶段</summary><ol>{plan.steps.map(step=><li key={step.nodeId+':'+step.number} value={step.number} data-stage-list-number={step.number}>{step.name} · {step.done?'已完成':step.missing?'失效目标':'待学习'} {step.skipped?' · 上一阶段的先修已跳过':''}<button onClick={()=>{const plot=activeStagePlot(step);go({stage:step.number,...(plot?{selected:plot.id}:{})})}}>选中阶段 {step.number}</button></li>)}</ol></details>
       </div><aside className="v2r-nav-inspector" aria-label="阶段详情">
         {currentStep?<article><small>学习阶段 {currentStep.number}</small><h3>{currentStep.name}</h3><p>{currentStep.missing?'失效目标':currentStep.done?'已完成':'待学习'}{currentStep.skipped?' · 上一阶段的先修已跳过':''}</p>
-        {routePlot&&!currentStep.missing&&<><p>{data.planets.find(p=>p.id===routePlot.planetId)?.name}</p>{routePlot.noteId&&!routePlot.sourceMissing&&<button className="v2r-nav-action" onClick={()=>onRead(routePlot.noteId,routePlot.id)}>打开原始笔记 · {routePlot.name}</button>}<button onClick={()=>onLocate(routePlot.planetId,routePlot.id)}>星图定位 · {routePlot.name}</button><button onClick={()=>go({area:'knowledge',graph:'personal',selected:routePlot.id})}>查看知识关系</button></>}
+        {routePlot&&!currentStep.missing&&<><p>{data.planets.find(p=>p.id===routePlot.planetId)?.name}</p>{onOpenAssessment&&<button className="v2r-nav-action" onClick={()=>onOpenAssessment({goalId:plan.id,knowledgeId:routePlot.knowledgeId,plotId:routePlot.id})}>查看学习成果与核验 · {routePlot.name}</button>}{routePlot.noteId&&!routePlot.sourceMissing&&(onOpenAssessment?<details><summary>原始笔记佐证（可选）</summary><button onClick={()=>onRead(routePlot.noteId,routePlot.id)}>打开原始笔记 · {routePlot.name}</button></details>:<button className="v2r-nav-action" onClick={()=>onRead(routePlot.noteId,routePlot.id)}>打开原始笔记 · {routePlot.name}</button>)}<button onClick={()=>onLocate(routePlot.planetId,routePlot.id)}>星图定位 · {routePlot.name}</button><button onClick={()=>go({area:'knowledge',graph:'personal',selected:routePlot.id})}>查看知识关系</button></>}
         </article>:<div className="v2r-nav-empty"><h3>选择一个阶段</h3><p>点击路线中的编号节点查看真实学习目标。</p></div>}
         <button onClick={()=>{const original=learningEntry.current;go({...original,area:'knowledge',route:'',stage:undefined});learningEntry.current=undefined}}>退出学习聚焦</button>
       </aside></div>:<div className="v2r-graph-empty"><h3>暂无可展示的学习路线</h3><p>保存实际目标和阶段后，这里会按原编号展示学习顺序。不会自动构建新的知识关系。</p></div>}

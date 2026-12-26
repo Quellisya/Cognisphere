@@ -80,7 +80,7 @@ type Policy = {intent:string, frequency:string}
 const intents = ['仅收录','了解','短期','长期','核心']
 const normal = {intent:'长期',frequency:'活跃'}
 
-export function Echoes({token,bodies,workspacePath,scopedProfile=false}:{token:string,bodies:Body[],workspacePath?:string,scopedProfile?:boolean}) {
+export function Echoes({token,bodies,workspacePath,scopedProfile=false,targetReviewUnitId}:{token:string,bodies:Body[],workspacePath?:string,scopedProfile?:boolean,targetReviewUnitId?:string}) {
   const tr=useText()
   const [region, choose] = useState('')
   const [goalId, focus] = useState('')
@@ -151,6 +151,7 @@ export function Echoes({token,bodies,workspacePath,scopedProfile=false}:{token:s
   const slow = new Set<string>()
   const plan = (u:Unit)=>policies[groups.get(u.id)!] ?? normal
   const candidates = data.due.filter(u=>{
+    if(targetReviewUnitId&&u.id!==targetReviewUnitId)return false
     if (!allowed.has(u.id) || skipped.includes(u.id)) return false
     const {frequency,intent} = plan(u)
     if (frequency==='暂停' || intent==='仅收录') return false
@@ -218,6 +219,7 @@ export function Echoes({token,bodies,workspacePath,scopedProfile=false}:{token:s
       {t.scope} · {t.dimension} {tr("· 自评吻合")} {t.hits}/{t.total} · {['默认独立核验','部分可信','高度可信','减少抽查'][t.level]}
       {t.misses>=2 && ' · 连续偏差'}
     </p>)}
+    {targetReviewUnitId&&!selected.some(unit=>unit.id===targetReviewUnitId)&&<p role="status">该实际复习单元当前不可用、未到期或受所选预算限制；不会替换为其它复习项。</p>}
     {selected.map(unit=><article key={unit.id}>
       <strong>{unit.scope} · {unit.dimension}</strong>
       <p>{unit.standard}</p>

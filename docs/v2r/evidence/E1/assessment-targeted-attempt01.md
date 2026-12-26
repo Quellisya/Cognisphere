@@ -1,0 +1,1 @@
+Initial test-only failure preserved: 1 failed / 10 passed, three files. E1AssessmentRoute wrong stable plot rejection reached alert, but the Vitest setup does not install the jest-dom toHaveTextContent Chai matcher. Error: Invalid Chai property: toHaveTextContent. Correct only test matcher to actual alert.textContent; no production change.

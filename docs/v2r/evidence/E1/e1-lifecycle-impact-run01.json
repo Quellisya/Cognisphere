@@ -1,0 +1,68 @@
+{
+  "status": "passed",
+  "retainedSyntheticRoot": "C:\\Users\\JACK\\AppData\\Local\\Temp\\e1-impact-actual-_kxh4d27",
+  "providerCalls": 0,
+  "externalCalls": 0,
+  "legacyPlanId": "fb06dda5-8384-4a2f-90da-376c0dfd991e",
+  "conditionOnlyGoalId": "92681dc3-d664-5397-aecb-17c4638be569",
+  "taskOnlyGoalId": "f5d7a3c5-93dd-5912-bb7e-294a9e9c5984",
+  "unrelatedGoalId": "8571e366-9464-556e-81ac-00cf230cb0bb",
+  "beforeE1": {
+    "fb06dda5-8384-4a2f-90da-376c0dfd991e": {
+      "id": "fb06dda5-8384-4a2f-90da-376c0dfd991e",
+      "affectedStages": [
+        1
+      ]
+    }
+  },
+  "bothPreviewImpact": {
+    "92681dc3-d664-5397-aecb-17c4638be569": {
+      "id": "92681dc3-d664-5397-aecb-17c4638be569",
+      "affectedStages": [],
+      "affectedStageIds": [],
+      "affectedConditionIds": [
+        "914d5b67-c004-5062-a4c5-e4549fd02c2e"
+      ],
+      "affectedEvidenceIds": []
+    },
+    "f5d7a3c5-93dd-5912-bb7e-294a9e9c5984": {
+      "id": "f5d7a3c5-93dd-5912-bb7e-294a9e9c5984",
+      "affectedStages": [],
+      "affectedStageIds": [],
+      "affectedConditionIds": [
+        "d980543f-a415-510e-8cc7-ae95b4887406"
+      ],
+      "affectedEvidenceIds": [
+        "b576de83-6f56-556c-9afb-f8f1c5eadeed"
+      ]
+    },
+    "fb06dda5-8384-4a2f-90da-376c0dfd991e": {
+      "id": "fb06dda5-8384-4a2f-90da-376c0dfd991e",
+      "affectedStages": [
+        1
+      ]
+    }
+  },
+  "afterWithdraw": {
+    "92681dc3-d664-5397-aecb-17c4638be569": {
+      "id": "92681dc3-d664-5397-aecb-17c4638be569",
+      "affectedStages": [],
+      "affectedStageIds": [],
+      "affectedConditionIds": [
+        "914d5b67-c004-5062-a4c5-e4549fd02c2e"
+      ],
+      "affectedEvidenceIds": []
+    },
+    "fb06dda5-8384-4a2f-90da-376c0dfd991e": {
+      "id": "fb06dda5-8384-4a2f-90da-376c0dfd991e",
+      "affectedStages": [
+        1
+      ]
+    }
+  },
+  "staleLifeAndMove409": true,
+  "managedLegacyPut409": true,
+  "privacyProofNotReturned": true,
+  "archiveRestoreHistoryUnchanged": true,
+  "actualMoveStableIdentities": true
+}

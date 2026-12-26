@@ -1,0 +1,433 @@
+{
+  "status": "passed",
+  "indexSHA256": "9b9797ddecc9f3e9bf33a9e3f0bd54d2a3ca8c95bd151e0fe3b0bc6a328db425",
+  "retainedSyntheticRoot": "C:\\Users\\JACK\\AppData\\Local\\Temp\\e1-independent-hg8azogy",
+  "prior": "C:\\Users\\JACK\\AppData\\Local\\Temp\\cog-v2r-b1\\docs\\v2r\\evidence\\E1\\native-partial-r01-api-attempt01",
+  "S10": {
+    "conversationGrant": null,
+    "taskGrant": {
+      "id": "7f5fec57-0d47-4a6a-9d11-86751bab44eb",
+      "version": 4,
+      "state": "active",
+      "purpose": "task",
+      "scopeId": "1cba358e-a653-446c-a5fd-3b2f526256c3",
+      "conversationId": null,
+      "profileRevision": 3,
+      "model": "S10-owned-synthetic",
+      "mode": "local",
+      "expiresAt": 1798278774,
+      "capabilities": [
+        "chat",
+        "skill-preview",
+        "domain-draft",
+        "knowledge-expand"
+      ],
+      "allowPaid": false,
+      "feeUnknown": false,
+      "outputPerCall": 4000,
+      "remaining": {
+        "calls": 5,
+        "inputChars": 387812,
+        "outputTokens": 20000,
+        "feeCents": null
+      }
+    },
+    "CNNProposal": null,
+    "CNNReceipt": null,
+    "CNNPendingPlots": [],
+    "actualCSAPPGraph": {
+      "id": "9c1d9dd9-d74a-5e53-9eb9-0f99459a17c0",
+      "goal": "CSAPP unknown cache exploration",
+      "galaxyIds": [
+        "bf07044a-aa7f-5b66-a99a-4ceceaef41df"
+      ],
+      "version": 1,
+      "nodes": [
+        {
+          "source": "Synthetic protocol only",
+          "reason": "candidate exploration",
+          "uncertainty": "unverified",
+          "id": "0d2e90c3-348c-56ce-ac93-0eba47caae82",
+          "taskId": "cfd621cb-6aec-4d99-ba85-4e5c411b5cd7",
+          "version": 1,
+          "modelSuggested": true,
+          "title": "CSAPP cache candidate 1"
+        },
+        {
+          "source": "Synthetic protocol only",
+          "reason": "candidate exploration",
+          "uncertainty": "unverified",
+          "id": "dc25ed31-c416-5519-ad11-58bb6b5a4db2",
+          "taskId": "cfd621cb-6aec-4d99-ba85-4e5c411b5cd7",
+          "version": 1,
+          "modelSuggested": true,
+          "title": "CSAPP cache candidate 2"
+        },
+        {
+          "source": "Synthetic protocol only",
+          "reason": "candidate exploration",
+          "uncertainty": "unverified",
+          "id": "b3e0b098-855f-57ff-849e-4ed441b564b8",
+          "taskId": "cfd621cb-6aec-4d99-ba85-4e5c411b5cd7",
+          "version": 1,
+          "modelSuggested": true,
+          "title": "CSAPP cache candidate 3"
+        },
+        {
+          "source": "Synthetic protocol only",
+          "reason": "candidate exploration",
+          "uncertainty": "unverified",
+          "id": "4ddc5d3e-111d-575b-a815-7bf7d6b0be3d",
+          "taskId": "cfd621cb-6aec-4d99-ba85-4e5c411b5cd7",
+          "version": 1,
+          "modelSuggested": true,
+          "title": "CSAPP cache candidate 4"
+        },
+        {
+          "source": "Synthetic protocol only",
+          "reason": "candidate exploration",
+          "uncertainty": "unverified",
+          "id": "40f97911-f920-548c-9362-706e089870da",
+          "taskId": "cfd621cb-6aec-4d99-ba85-4e5c411b5cd7",
+          "version": 1,
+          "modelSuggested": true,
+          "title": "CSAPP cache candidate 5"
+        },
+        {
+          "source": "Synthetic protocol only",
+          "reason": "candidate exploration",
+          "uncertainty": "unverified",
+          "id": "785e549c-e167-5528-886c-6e922aa08aee",
+          "taskId": "cfd621cb-6aec-4d99-ba85-4e5c411b5cd7",
+          "version": 1,
+          "modelSuggested": true,
+          "title": "CSAPP cache candidate 6"
+        }
+      ],
+      "edges": [
+        {
+          "source": "Synthetic protocol only",
+          "reason": "candidate exploration",
+          "uncertainty": "unverified",
+          "id": "b75f79ca-31cb-5068-8e8d-77cda3a16f9b",
+          "taskId": "cfd621cb-6aec-4d99-ba85-4e5c411b5cd7",
+          "version": 1,
+          "modelSuggested": true,
+          "sourceId": "0d2e90c3-348c-56ce-ac93-0eba47caae82",
+          "targetId": "dc25ed31-c416-5519-ad11-58bb6b5a4db2",
+          "kind": "包含"
+        },
+        {
+          "source": "Synthetic protocol only",
+          "reason": "candidate exploration",
+          "uncertainty": "unverified",
+          "id": "c0dc5ed8-5435-510e-9f42-735ef7de08f2",
+          "taskId": "cfd621cb-6aec-4d99-ba85-4e5c411b5cd7",
+          "version": 1,
+          "modelSuggested": true,
+          "sourceId": "dc25ed31-c416-5519-ad11-58bb6b5a4db2",
+          "targetId": "b3e0b098-855f-57ff-849e-4ed441b564b8",
+          "kind": "先修"
+        },
+        {
+          "source": "Synthetic protocol only",
+          "reason": "candidate exploration",
+          "uncertainty": "unverified",
+          "id": "cb547e39-3f30-5b88-bf52-98936844bd37",
+          "taskId": "cfd621cb-6aec-4d99-ba85-4e5c411b5cd7",
+          "version": 1,
+          "modelSuggested": true,
+          "sourceId": "b3e0b098-855f-57ff-849e-4ed441b564b8",
+          "targetId": "4ddc5d3e-111d-575b-a815-7bf7d6b0be3d",
+          "kind": "应用"
+        },
+        {
+          "source": "Synthetic protocol only",
+          "reason": "candidate exploration",
+          "uncertainty": "unverified",
+          "id": "20bd995b-5c3c-58a6-8d05-84f45c34d627",
+          "taskId": "cfd621cb-6aec-4d99-ba85-4e5c411b5cd7",
+          "version": 1,
+          "modelSuggested": true,
+          "sourceId": "40f97911-f920-548c-9362-706e089870da",
+          "targetId": "4ddc5d3e-111d-575b-a815-7bf7d6b0be3d",
+          "kind": "类比"
+        },
+        {
+          "source": "Synthetic protocol only",
+          "reason": "candidate exploration",
+          "uncertainty": "unverified",
+          "id": "52e17c5c-ebdb-5c10-ade8-ae34be7b0ce0",
+          "taskId": "cfd621cb-6aec-4d99-ba85-4e5c411b5cd7",
+          "version": 1,
+          "modelSuggested": true,
+          "sourceId": "40f97911-f920-548c-9362-706e089870da",
+          "targetId": "785e549c-e167-5528-886c-6e922aa08aee",
+          "kind": "对比"
+        },
+        {
+          "source": "Synthetic protocol only",
+          "reason": "candidate exploration",
+          "uncertainty": "unverified",
+          "id": "25a82893-66b0-5af6-9fb8-c8e6e5352f26",
+          "taskId": "cfd621cb-6aec-4d99-ba85-4e5c411b5cd7",
+          "version": 1,
+          "modelSuggested": true,
+          "sourceId": "0d2e90c3-348c-56ce-ac93-0eba47caae82",
+          "targetId": "785e549c-e167-5528-886c-6e922aa08aee",
+          "kind": "相关"
+        }
+      ],
+      "history": [
+        {
+          "version": 1,
+          "taskId": "cfd621cb-6aec-4d99-ba85-4e5c411b5cd7",
+          "model": "S10-owned-synthetic",
+          "skillId": "builtin:analysis",
+          "skillVersion": 1,
+          "focus": [],
+          "at": 1798275175,
+          "changes": [
+            {
+              "source": "Synthetic protocol only",
+              "reason": "candidate exploration",
+              "uncertainty": "unverified",
+              "id": "0d2e90c3-348c-56ce-ac93-0eba47caae82",
+              "taskId": "cfd621cb-6aec-4d99-ba85-4e5c411b5cd7",
+              "version": 1,
+              "modelSuggested": true,
+              "title": "CSAPP cache candidate 1"
+            },
+            {
+              "source": "Synthetic protocol only",
+              "reason": "candidate exploration",
+              "uncertainty": "unverified",
+              "id": "dc25ed31-c416-5519-ad11-58bb6b5a4db2",
+              "taskId": "cfd621cb-6aec-4d99-ba85-4e5c411b5cd7",
+              "version": 1,
+              "modelSuggested": true,
+              "title": "CSAPP cache candidate 2"
+            },
+            {
+              "source": "Synthetic protocol only",
+              "reason": "candidate exploration",
+              "uncertainty": "unverified",
+              "id": "b3e0b098-855f-57ff-849e-4ed441b564b8",
+              "taskId": "cfd621cb-6aec-4d99-ba85-4e5c411b5cd7",
+              "version": 1,
+              "modelSuggested": true,
+              "title": "CSAPP cache candidate 3"
+            },
+            {
+              "source": "Synthetic protocol only",
+              "reason": "candidate exploration",
+              "uncertainty": "unverified",
+              "id": "4ddc5d3e-111d-575b-a815-7bf7d6b0be3d",
+              "taskId": "cfd621cb-6aec-4d99-ba85-4e5c411b5cd7",
+              "version": 1,
+              "modelSuggested": true,
+              "title": "CSAPP cache candidate 4"
+            },
+            {
+              "source": "Synthetic protocol only",
+              "reason": "candidate exploration",
+              "uncertainty": "unverified",
+              "id": "40f97911-f920-548c-9362-706e089870da",
+              "taskId": "cfd621cb-6aec-4d99-ba85-4e5c411b5cd7",
+              "version": 1,
+              "modelSuggested": true,
+              "title": "CSAPP cache candidate 5"
+            },
+            {
+              "source": "Synthetic protocol only",
+              "reason": "candidate exploration",
+              "uncertainty": "unverified",
+              "id": "785e549c-e167-5528-886c-6e922aa08aee",
+              "taskId": "cfd621cb-6aec-4d99-ba85-4e5c411b5cd7",
+              "version": 1,
+              "modelSuggested": true,
+              "title": "CSAPP cache candidate 6"
+            },
+            {
+              "source": "Synthetic protocol only",
+              "reason": "candidate exploration",
+              "uncertainty": "unverified",
+              "id": "b75f79ca-31cb-5068-8e8d-77cda3a16f9b",
+              "taskId": "cfd621cb-6aec-4d99-ba85-4e5c411b5cd7",
+              "version": 1,
+              "modelSuggested": true,
+              "sourceId": "0d2e90c3-348c-56ce-ac93-0eba47caae82",
+              "targetId": "dc25ed31-c416-5519-ad11-58bb6b5a4db2",
+              "kind": "包含"
+            },
+            {
+              "source": "Synthetic protocol only",
+              "reason": "candidate exploration",
+              "uncertainty": "unverified",
+              "id": "c0dc5ed8-5435-510e-9f42-735ef7de08f2",
+              "taskId": "cfd621cb-6aec-4d99-ba85-4e5c411b5cd7",
+              "version": 1,
+              "modelSuggested": true,
+              "sourceId": "dc25ed31-c416-5519-ad11-58bb6b5a4db2",
+              "targetId": "b3e0b098-855f-57ff-849e-4ed441b564b8",
+              "kind": "先修"
+            },
+            {
+              "source": "Synthetic protocol only",
+              "reason": "candidate exploration",
+              "uncertainty": "unverified",
+              "id": "cb547e39-3f30-5b88-bf52-98936844bd37",
+              "taskId": "cfd621cb-6aec-4d99-ba85-4e5c411b5cd7",
+              "version": 1,
+              "modelSuggested": true,
+              "sourceId": "b3e0b098-855f-57ff-849e-4ed441b564b8",
+              "targetId": "4ddc5d3e-111d-575b-a815-7bf7d6b0be3d",
+              "kind": "应用"
+            },
+            {
+              "source": "Synthetic protocol only",
+              "reason": "candidate exploration",
+              "uncertainty": "unverified",
+              "id": "20bd995b-5c3c-58a6-8d05-84f45c34d627",
+              "taskId": "cfd621cb-6aec-4d99-ba85-4e5c411b5cd7",
+              "version": 1,
+              "modelSuggested": true,
+              "sourceId": "40f97911-f920-548c-9362-706e089870da",
+              "targetId": "4ddc5d3e-111d-575b-a815-7bf7d6b0be3d",
+              "kind": "类比"
+            },
+            {
+              "source": "Synthetic protocol only",
+              "reason": "candidate exploration",
+              "uncertainty": "unverified",
+              "id": "52e17c5c-ebdb-5c10-ade8-ae34be7b0ce0",
+              "taskId": "cfd621cb-6aec-4d99-ba85-4e5c411b5cd7",
+              "version": 1,
+              "modelSuggested": true,
+              "sourceId": "40f97911-f920-548c-9362-706e089870da",
+              "targetId": "785e549c-e167-5528-886c-6e922aa08aee",
+              "kind": "对比"
+            },
+            {
+              "source": "Synthetic protocol only",
+              "reason": "candidate exploration",
+              "uncertainty": "unverified",
+              "id": "25a82893-66b0-5af6-9fb8-c8e6e5352f26",
+              "taskId": "cfd621cb-6aec-4d99-ba85-4e5c411b5cd7",
+              "version": 1,
+              "modelSuggested": true,
+              "sourceId": "0d2e90c3-348c-56ce-ac93-0eba47caae82",
+              "targetId": "785e549c-e167-5528-886c-6e922aa08aee",
+              "kind": "相关"
+            }
+          ]
+        }
+      ]
+    },
+    "paidExternalCalls": 0,
+    "supplierCalls": [
+      {
+        "number": 1,
+        "tools": [
+          "cognisphere_connection_probe"
+        ],
+        "lastRole": "user",
+        "chars": 94,
+        "messagesDigest": "87020172ad3c0df76f96c7f6c3615d1685cc4666c63292e15ff02b3eb438f112",
+        "toolResultIds": [],
+        "model": "S10-owned-synthetic",
+        "authorizationPresent": false
+      },
+      {
+        "number": 2,
+        "tools": [
+          "choose_agent_action"
+        ],
+        "lastRole": "user",
+        "chars": 1347,
+        "messagesDigest": "bec37d7b99c8ea8fd7f16ef0652f365a7f790cbeee6de90f631d5092f74544bc",
+        "toolResultIds": [],
+        "model": "S10-owned-synthetic",
+        "authorizationPresent": false
+      },
+      {
+        "number": 3,
+        "tools": [
+          "analyze_candidates"
+        ],
+        "lastRole": "user",
+        "chars": 664,
+        "messagesDigest": "2f3b4cfb7ccdf9b4bb97e4583e023fdac30e7caddcffcf0d373af938cb83fc82",
+        "toolResultIds": [],
+        "model": "S10-owned-synthetic",
+        "authorizationPresent": false
+      },
+      {
+        "number": 4,
+        "tools": [],
+        "lastRole": "tool",
+        "chars": 3416,
+        "messagesDigest": "f1b0ae127ea1e3f4e2e90e0201c98608d7a2a5d76b08df85d3d7c66e38d7ef78",
+        "toolResultIds": [
+          "s10-fixture-tool-3"
+        ],
+        "model": "S10-owned-synthetic",
+        "authorizationPresent": false
+      }
+    ]
+  },
+  "390": {
+    "top": 0,
+    "left": 0,
+    "right": 390,
+    "bottom": 844,
+    "width": 390,
+    "height": 844,
+    "iw": 390,
+    "ih": 844
+  },
+  "sameProductionHashes": true,
+  "timeline": [
+    {
+      "step": "G2_begin_actual_e1-native-actual",
+      "elapsed_ms": 80704.27,
+      "segment": "e1-native-actual"
+    },
+    {
+      "step": "G2_begin_actual_e1-native-390",
+      "elapsed_ms": 84651.46,
+      "segment": "e1-native-390"
+    }
+  ],
+  "external_attempts": [],
+  "page_errors": [],
+  "loopback_responses": 79,
+  "recordings": [
+    {
+      "name": "e1-native-actual-01",
+      "frameCount": 18,
+      "durationMs": 3751.264,
+      "archive": "e1-native-actual-01-raw-screencast.zip",
+      "errors": []
+    },
+    {
+      "name": "e1-native-390-02",
+      "frameCount": 2,
+      "durationMs": 988.722,
+      "archive": "e1-native-390-02-raw-screencast.zip",
+      "errors": []
+    }
+  ],
+  "segments": [
+    {
+      "name": "e1-native-actual",
+      "startMs": 80704.24
+    },
+    {
+      "name": "e1-native-390",
+      "startMs": 84651.444
+    }
+  ],
+  "trustedUIEventCount": 37,
+  "allUIEventCount": 39
+}

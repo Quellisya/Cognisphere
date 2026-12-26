@@ -244,3 +244,59 @@ qa/g3_rework_snapshot.py -text -whitespace
 server.py text eol=lf
 
 docs/v2r/G3_POST_ACCEPTANCE_REWORK_20261226.md text eol=crlf
+
+# E1/S10 R02: preserve frozen candidate and original raw test evidence.
+docs/v2r/evidence/E1/** -text -whitespace
+docs/v2r/evidence/S10/** -text -whitespace
+ai.py text eol=lf
+c5_analysis.py text eol=crlf
+c6_journal.py text eol=lf
+d1_lifecycle.py text eol=lf
+d4_reclassification.py text eol=lf
+e1_evidence.py text eol=crlf
+e1_goals.py -text -whitespace
+e1_schedule.py text eol=crlf
+evaluation_protocol.py text eol=crlf
+evaluation_provider.py -text -whitespace
+frontend/src/App.tsx text eol=crlf
+frontend/src/Chat.tsx text eol=crlf
+frontend/src/E1AssessmentRoute.test.tsx text eol=crlf
+frontend/src/E1AssessmentRoute.tsx text eol=crlf
+frontend/src/E1GoalPanel.tsx text eol=lf
+frontend/src/E1LearningClient.ts text eol=lf
+frontend/src/E1LearningPanels.test.tsx text eol=lf
+frontend/src/E1Planner.tsx text eol=lf
+frontend/src/Echoes.tsx text eol=crlf
+frontend/src/G3KnowledgeMapClient.ts text eol=lf
+frontend/src/G3KnowledgeMapPanel.tsx text eol=lf
+frontend/src/S10AgentClient.ts text eol=lf
+frontend/src/S10GrantChat.test.tsx text eol=lf
+frontend/src/S10GrantControls.tsx text eol=lf
+frontend/src/V2RNavigationDesk.tsx text eol=crlf
+frontend/src/V2RWorkbench.tsx text eol=crlf
+frontend/src/e1-learning.css text eol=lf
+frontend/src/s10-agent.css text eol=lf
+g3_learning_overview.py text eol=crlf
+guide_api.py text eol=lf
+qa/e1_actual_api.py -text -whitespace
+qa/e1_evidence_unit.py text eol=crlf
+qa/e1_fixture.py -text -whitespace
+qa/e1_goals_unit.py -text -whitespace
+qa/e1_lifecycle_impact_api.py -text -whitespace
+qa/e1_native_actual_browser.py text eol=crlf
+qa/e1_weekday_compat_api.py text eol=lf
+qa/evaluation_protocol_unit.py -text -whitespace
+qa/evaluation_provider_unit.py -text -whitespace
+qa/s10_actions_api.py text eol=crlf
+qa/s10_cli_fixture.py -text -whitespace
+qa/s10_grants_api.py text eol=crlf
+qa/s10_protocol_fixture.py -text -whitespace
+s10_agent_actions.py text eol=crlf
+s10_grants.py text eol=crlf
+server.py text eol=lf
+surface_layout.py text eol=lf
+test_e1_schedule.py text eol=crlf
+
+# Exact tested terminal blank lines are deliberately retained.
+qa/e1_native_actual_browser.py -whitespace
+s10_agent_actions.py -whitespace

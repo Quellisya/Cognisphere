@@ -7,8 +7,8 @@ export type KnowledgeMapNode=KnowledgeMapBasis&{title:string}
 export type KnowledgeMapEdge=KnowledgeMapBasis&{sourceId:string;targetId:string;kind:KnowledgeMapKind}
 export type KnowledgeMapRevision={version:number;taskId:string;model:string;skillId:string;skillVersion:number;focus:string[];at:number;changes:(KnowledgeMapNode|KnowledgeMapEdge)[]}
 export type KnowledgeMapGraph={id:string;goal:string;galaxyIds:string[];version:number;nodes:KnowledgeMapNode[];edges:KnowledgeMapEdge[];history:KnowledgeMapRevision[]}
-export type G3KnowledgeMapTarget={goal?:string;scopeId?:string;graphId?:string;version?:number;focus?:string[];selected?:string[]}
-export type G3ExpansionInput={scopeId:string;goal:string;version:number;focus:string[];maxInputChars:number;maxOutputTokens:number;timeoutSeconds:number;allowPaid:boolean;maxFeeCents?:number;skillId:string;skillVersion:number}
+export type G3KnowledgeMapTarget={goal?:string;scopeId?:string;graphId?:string;version?:number;focus?:string[];selected?:string[];grantId?:string;preparedExpansion?:G3ExpansionPreview;expansionInput?:G3ExpansionInput}
+export type G3ExpansionInput={scopeId:string;goal:string;version:number;focus:string[];maxInputChars:number;maxOutputTokens:number;timeoutSeconds:number;allowPaid:boolean;maxFeeCents?:number|null;skillId:string;skillVersion:number}
 export type G3ExpansionPreview=C5Preview&{graphId:string;version:number;feeUnknown?:boolean}
 export type G3ImportInput={scopeId:string;graphId:string;version:number;selected:string[];planetId:string}
 export class G3KnowledgeMapError extends Error{constructor(message:string,readonly status:number){super(message);this.name='G3KnowledgeMapError'}}
@@ -43,11 +43,11 @@ export async function readKnowledgeMaps(path:string,token:string,scopeId:string,
  if(!Array.isArray(result)||!ids(result.map(g=>g?.id)))throw fail()
  return result.map(checkedGraph)
 }
-export async function previewKnowledgeExpansion(access:C5Access,input:G3ExpansionInput){
- const result=await request<G3ExpansionPreview>(access,base+'/preview',input)
+export function validateKnowledgeExpansionPreview(result:G3ExpansionPreview,input:G3ExpansionInput){
  if(!nonempty(result.previewToken)||!nonempty(result.graphId)||result.version!==input.version||result.scopeId!==input.scopeId||result.skillId!==input.skillId||result.skillVersion!==input.skillVersion||result.mode!=='planning'||result.maxCalls!==2||result.maxConcurrent!==1||result.allowPaid!==input.allowPaid||result.maxInputChars!==input.maxInputChars||result.maxOutputTokens!==input.maxOutputTokens||result.timeoutSeconds!==input.timeoutSeconds||result.maxFeeCents!=null&&result.maxFeeCents!==input.maxFeeCents||input.maxFeeCents!==undefined&&result.maxFeeCents!==input.maxFeeCents||!nonempty(result.prompt)||!nonempty(result.model)||!nonempty(result.service)||!Number.isFinite(result.expiresAt)||!Array.isArray(result.branches)||result.branches.length!==1||!Array.isArray(result.branches[0]?.fragments)||result.branches[0].fragments.length!==0)throw fail('外发预览未匹配本次任务、版本、零原文范围或预算。')
  return result
 }
+export async function previewKnowledgeExpansion(access:C5Access,input:G3ExpansionInput){return validateKnowledgeExpansionPreview(await request<G3ExpansionPreview>(access,base+'/preview',input),input)}
 export async function mergeKnowledgeExpansion(access:C5Access,task:C5Task,expectedGraphId:string){
  if(task.status!=='ready')throw fail('仅真实完成的任务可以保存候选图。')
  const graph=checkedGraph(await request<KnowledgeMapGraph>(access,base+'/merge',{taskId:task.id,version:task.version}))

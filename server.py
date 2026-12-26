@@ -671,11 +671,22 @@ def planner_database(db=Depends(goal_database)):
 @app.get("/api/v1/planner")
 def read_plan(db=Depends(planner_database)):
     row = db.scalar(text("SELECT snapshot FROM planner WHERE id=1"))
+    if row and json.loads(row).get('e1'):
+        import e1_schedule
+        _,_,plan,gs,reviews,finished=e1_schedule.current(db,db.info["workspace_root"])
+        projected=e1_schedule.overlay(plan,reviews,finished,gs)
+        projected['tasks']=[x for x in projected['tasks'] if x.get('status') not in ('inactive','unavailable')]
+        # Legacy JavaScript getDay() is Sunday=0; canonical E1 weekdays are Monday=0.
+        projected['rest']=sorted((n+1)%7 for n in projected['rest'])
+        return Planner.model_validate(projected)
     return Planner.model_validate_json(row) if row else Planner()
 
 
 @app.put("/api/v1/planner", dependencies=[Depends(authorize)])
 def write_plan(plan: Planner, db=Depends(planner_database)):
+    import e1_schedule
+    db.exec_driver_sql("BEGIN IMMEDIATE")
+    if e1_schedule.managed(db):raise HTTPException(409,"计划已采用E1稳定身份，请通过学习计划预览确认修改")
     if read_plan(db).version != plan.version:
         raise HTTPException(409)
     if {gid for task in plan.tasks for gid in [task.goal, *task.shared]} - {goal["id"] for goal in goals(db)}:
@@ -696,6 +707,9 @@ def create_goal(goal: Goal, db=Depends(goal_database)):
 
 @app.put("/api/v1/goals/{uid}", dependencies=[Depends(authorize)])
 def update_goal(uid: str, goal: Goal, db=Depends(goal_database)):
+    import e1_goals
+    db.exec_driver_sql("BEGIN IMMEDIATE")
+    if e1_goals.is_managed(db,uid):raise HTTPException(409,"目标已采用E1生命周期，请通过目标预览确认修改")
     result = db.execute(text("UPDATE long_goals SET snapshot=:snapshot WHERE id=:id"),
                         dict(id=uid, snapshot=goal.model_dump_json()))
     if not result.rowcount:
@@ -780,8 +794,21 @@ def verification_state(uid: str, db=Depends(task_database)):
     return verification.load(db, uid)
 
 
+def committed_learning_feedback(db,root,activation,reason,event_id):
+    # The recorded learning result must survive even if automatic scheduling
+    # conflicts or a later workspace change prevents scheduling. Never run on GET.
+    db.commit()
+    try:
+        if d2_activation()!=activation or active_workspace(str(root))!=root:
+            return dict(status="scope-changed",reason=reason)
+        report=e1_schedule.replan_on_change(root,database,reason,event_id)
+        return report if report.get("status")!="not-authorized" else None
+    except Exception:
+        return dict(status="failed",reason=reason)
+
 @app.post("/api/v1/tasks/{uid}/verification", dependencies=[Depends(authorize)])
 def verify(uid: str, turn: verification.Turn, db=Depends(task_database)):
+    root=db.info["workspace_root"];activation=d2_activation()
     if turn.action == "appeal":
         weekly.settle(db)
     state = verification.advance(db, uid, turn)
@@ -791,6 +818,8 @@ def verify(uid: str, turn: verification.Turn, db=Depends(task_database)):
         task = json.loads(task)
         contributions.mastery(db, uid, task, state["history"], state["history"][target]["at"], turn.objection)
         if turn.action == "appeal":
+            report=committed_learning_feedback(db,root,activation,"assessment-corrected",uid+":"+str(state["revision"]))
+            if report is not None:state["planFeedback"]=report
             return state
         item = state["history"][-1]
         target = "body:" + task["body_id"] if task.get("body_id") else task["scope"]
@@ -798,6 +827,9 @@ def verify(uid: str, turn: verification.Turn, db=Depends(task_database)):
         state["credited"] = echoes.credit(
             db, [(unit, item["question"], item["answer"])],
             echoes.datetime.fromisoformat(item["at"]).timestamp(), "实践", uid)
+    if turn.action=="answer":
+        report=committed_learning_feedback(db,root,activation,"verification-recorded",uid+":"+str(state["revision"]))
+        if report is not None:state["planFeedback"]=report
     return state
 
 
@@ -954,7 +986,11 @@ def verify_route(uid: str, answer: verification.Explanation, db=Depends(analogy_
     return analogies(db)
 @app.post("/api/v1/echoes/{uid}", dependencies=[Depends(authorize)])
 def submit_review(uid: str, turn: echoes.Review, db=Depends(task_database)):
-    return echoes.review(db, uid, turn)
+    root=db.info["workspace_root"];activation=d2_activation()
+    result=echoes.review(db,uid,turn)
+    report=committed_learning_feedback(db,root,activation,"review-recorded",uid+":"+str(turn.cycle))
+    if report is not None:result["planFeedback"]=report
+    return result
 
 
 import public_sharing
@@ -1091,7 +1127,14 @@ async def stop_inspection_schedule():
     if _inspection_periodic:_inspection_periodic.cancel()
     await asyncio.to_thread(inspection.shutdown)
 
-app.include_router(guide_api.router(home,active_workspace,database,authorize,usage,materials,changes,domains,journal))
+import e1_goals,e1_schedule,s10_grants,s10_agent_actions
+agent_grants=s10_grants.Service(home,active_workspace,database,d2_activation)
+analyses.agent_grants=agent_grants
+app.include_router(agent_grants.routes(authorize))
+app.include_router(s10_agent_actions.Service(agent_grants,domains,analyses).routes(authorize))
+app.include_router(e1_goals.router(active_workspace,database,authorize))
+app.include_router(e1_schedule.Service().routes(authorize,active_workspace,database))
+app.include_router(guide_api.router(home,active_workspace,database,authorize,usage,materials,changes,domains,journal,agent_grants))
 app.include_router(library_api.router(home,active_workspace,database,authorize))
 app.include_router(public_sharing.c2_router(home,active_workspace,database,authorize))
 

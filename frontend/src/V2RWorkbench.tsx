@@ -1,3 +1,4 @@
+import type {E1AssessmentTarget} from './E1GoalPanel'
 import type {D3NoteTarget} from './D3NoteRelationsPanel'
 import type {D4ReclassificationTarget} from './D4ReclassificationClient'
 import type {D2MaintenanceTarget} from './D2MaintenanceClient'
@@ -39,6 +40,8 @@ export type V2RWorkbenchProps = {
   onExpandGraph?:(graphId?:string,focus?:string[])=>void
   onPreviewGlobalImport?:(graphId:string,version:number,selected:string[])=>void
   openGlobalRequest?:{graphId:string;serial:number}
+  openLearningRequest?:{goalId:string;serial:number}
+  onOpenAssessment?:(target:E1AssessmentTarget & {plotId?:string})=>void
   onOpenGraph?: (body: Body) => void
   onOpenGuide?: () => void
   onOpenReaderGuide?:()=>void
@@ -261,7 +264,7 @@ function Workbench(props: V2RWorkbenchProps) {
   const [panel, setPanel] = useState<{kind: 'note', id: string,plotId?:string,hit?:LibraryHit} | {kind: 'review'|'navigation'|'contributions'} | undefined>(()=>
     coldNote!==undefined?{kind:'note',id:coldNote??''}:undefined)
   const [navMounted,mountNav]=useState(false)
-  const lastGlobalRequest=useRef<number|undefined>(undefined)
+  const lastGlobalRequest=useRef<number|undefined>(undefined),lastLearningRequest=useRef<number|undefined>(undefined)
   const [navReturn,setNavReturn]=useState(false)
   const navNoteOrigin=useRef<{scroll:number,element:HTMLElement|null}|undefined>(undefined)
   const [cold,setCold]=useState(coldNote!==undefined)
@@ -284,6 +287,12 @@ function Workbench(props: V2RWorkbenchProps) {
     if(destination.section!=='knowledge')navigate({...destination,section:'knowledge'})
     if(origin)showPanel({kind:'navigation'},origin);else{mountNav(true);setNavReturn(false);setPanel({kind:'navigation'})}
   },[props.openGlobalRequest?.serial])
+  useEffect(()=>{
+    const request=props.openLearningRequest;if(!request||request.serial===lastLearningRequest.current)return
+    lastLearningRequest.current=request.serial;const origin=destinationHeading.current??(document.activeElement instanceof HTMLElement?document.activeElement:null)
+    if(destination.section!=='knowledge')navigate({...destination,section:'knowledge'})
+    if(origin)showPanel({kind:'navigation'},origin);else{mountNav(true);setNavReturn(false);setPanel({kind:'navigation'})}
+  },[props.openLearningRequest?.serial])
 
   useEffect(() => {
     const controller = new AbortController()
@@ -754,7 +763,7 @@ function Workbench(props: V2RWorkbenchProps) {
       {navMounted&&onOpenPlot&&<div hidden={panel?.kind!=='navigation'} onKeyDown={onEscape}>
         <button type="button" onClick={closePanel}>返回知识工作台</button>
         <NavigationDesk path={workspace.path} token={token} workspaceId={workspaceId} revision={notesRevision}
-          active={panel?.kind==='navigation'} globalGraphs={props.globalGraphs} onExpandGraph={props.onExpandGraph} onPreviewGlobalImport={props.onPreviewGlobalImport} openGlobalRequest={props.openGlobalRequest} notes={(notes??[]).map(n=>({id:n.id,title:n.title,source:n.source}))}
+          active={panel?.kind==='navigation'} globalGraphs={props.globalGraphs} onExpandGraph={props.onExpandGraph} onPreviewGlobalImport={props.onPreviewGlobalImport} openGlobalRequest={props.openGlobalRequest} openLearningRequest={props.openLearningRequest} onOpenAssessment={props.onOpenAssessment} notes={(notes??[]).map(n=>({id:n.id,title:n.title,source:n.source}))}
           onRead={(noteId,plotId)=>{navNoteOrigin.current={scroll:window.scrollY,element:document.activeElement instanceof HTMLElement?document.activeElement:null};setNavReturn(true);setReferenceHistory([]);setCold(false);setPanel({kind:'note',id:noteId,plotId})}}
           onLocate={onOpenPlot} onChanged={onSurfaceChanged}/>
       </div>}

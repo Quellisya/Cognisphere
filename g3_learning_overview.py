@@ -99,9 +99,14 @@ def _task_records(db, context, active_ids, archived_ids, start, end):
     return tasks, recent_answers, recent_passed
 
 
-def _plan(db, day):
+def _plan(db, root, day):
     raw = db.scalar(text("SELECT snapshot FROM planner WHERE id=1")) if surface.has(db, "planner") else None
-    rows = json.loads(raw or "{}").get("tasks", [])
+    plan=json.loads(raw or "{}")
+    rows=plan.get("tasks", [])
+    if plan.get("e1"):
+        import e1_schedule
+        _,_,current,gs,reviews,finished=e1_schedule.current(db,root)
+        rows=[t for t in e1_schedule.overlay(current,reviews,finished,gs)["tasks"] if t.get("status") not in ("inactive","unavailable")]
     today = [task for task in rows if task.get("day") == day]
     due = [task for task in rows if not task.get("done") and isinstance(task.get("day"), str) and task["day"] <= day]
     return dict(total=len(today), done=sum(bool(task.get("done")) for task in today), due=len(due),
@@ -212,7 +217,7 @@ def overview(db, root, plot_id=None, now=None):
                     independentPassedAnswers=passed, activeTaskCount=sum(not t["completed"] for t in active_tasks),
                     completedVerifiedTaskCount=sum(t["completed"] for t in active_tasks),
                     recentCompletedVerifiedTasks=sum(t["recentlyCompleted"] for t in active_tasks),
-                    dailyPlan=_plan(db, end.astimezone().date().isoformat()),
+                    dailyPlan=_plan(db, root, end.astimezone().date().isoformat()),
                     recentContributionEvents=_contribution_count(db, start, end),
                     **reviews)
     all_plots = [p for entries in groups.values() for p in entries]

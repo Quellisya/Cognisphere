@@ -1,0 +1,80 @@
+{
+  "status": "failed",
+  "indexSHA256": "9b9797ddecc9f3e9bf33a9e3f0bd54d2a3ca8c95bd151e0fe3b0bc6a328db425",
+  "retainedSyntheticRoot": "C:\\Users\\JACK\\AppData\\Local\\Temp\\e1-independent-hg8azogy",
+  "prior": "C:\\Users\\JACK\\AppData\\Local\\Temp\\cog-v2r-b1\\docs\\v2r\\evidence\\E1\\native-partial-r01-api-attempt01",
+  "E1": {
+    "actualGoalId": "c991a27b-dff2-51f2-b518-de02ec28e914",
+    "sameTaskBoardCalendar": "b761c7ea-818c-5e1a-878d-fcfc0d283480",
+    "sharedTaskId": "ca02567e-ce1c-5a40-9f86-e2f211b806fa",
+    "actualStageNumbers": [
+      1,
+      2
+    ],
+    "formalUnchanged": true,
+    "cancelNoWrite": true
+  },
+  "fixtureProtocolErrors": [],
+  "actualFixtureCalls": [
+    {
+      "number": 1,
+      "tools": [
+        "cognisphere_connection_probe"
+      ],
+      "lastRole": "user",
+      "chars": 94,
+      "messagesDigest": "87020172ad3c0df76f96c7f6c3615d1685cc4666c63292e15ff02b3eb438f112",
+      "toolResultIds": [],
+      "model": "S10-owned-synthetic",
+      "authorizationPresent": false
+    },
+    {
+      "number": 2,
+      "tools": [],
+      "lastRole": "user",
+      "chars": 61,
+      "messagesDigest": "a4d9580bf1d1212ce17124e003d64ccf38a15ec3f4cc4d40eeef700dc7d85de5",
+      "toolResultIds": [],
+      "model": "S10-owned-synthetic",
+      "authorizationPresent": false
+    },
+    {
+      "number": 3,
+      "tools": [],
+      "lastRole": "user",
+      "chars": 61,
+      "messagesDigest": "1780385a3cc2f43ae37dbee7c86b736107773a4e088d3ddcd6e6f6838db50c94",
+      "toolResultIds": [],
+      "model": "S10-owned-synthetic",
+      "authorizationPresent": false
+    }
+  ],
+  "failure": "Locator expected to be visible\nActual value: hidden \nCall log:\n  - Expect \"to_be_visible\" locator(\"[data-panel-kind=\\\"guide\\\"]\").locator(\"[data-testid=v2r-guide-access]\") with timeout 5000ms\n  - waiting for locator(\"[data-panel-kind=\\\"guide\\\"]\").locator(\"[data-testid=v2r-guide-access]\")\n    14 × locator resolved to <details class=\"cg-access\" data-testid=\"v2r-guide-access\">…</details>\n       - unexpected value \"hidden\"\n\nAria snapshot:\n- main:\n  - text: 知穹\n  - heading \"知识工作台\" [level=1]\n  - paragraph: E1 independent synthetic goals\n  - tablist \"工作台\":\n    - tab \"工作台\" [selected]\n    - tab \"知识库\"\n    - tab \"学习\"\n    - tab \"认知核心\"\n  - button \"管理\": 设置\n  - group: 更多 ⌄\n  - tabpanel \"工作台\":\n    - text: PERSONAL KNOWLEDGE UNIVERSE\n    - heading \"我的知识宇宙\" [level=2]\n    - paragraph: 从星图进入星系，或直接搜索笔记。\n    - search:\n      - text: 搜索知识、星系或天体\n      - searchbox \"搜索知识、星系或天体\"\n    - button \"捕获想法\"\n    - text: LEARNING JOURNAL\n    - heading \"近期学习成果\" [level=2]\n    - text: 最近 7 天\n    - paragraph: 2026-12-19 至 2026-12-26 · 已记录事件，非学习时长或知识掌握率\n    - strong: \"2\"\n    - text: 独立核验通过记录\n    - strong: \"0\"\n    - text: 独立正确复习记录\n    - strong: \"1\"\n    - text: 学习贡献事件\n    - list \"近期实际地块核验证据\":\n      - listitem: E1 Matrix blocking 已核验 · 2026-12-26\n    - text: 今日计划\n    - strong: 0/3\n    - text: 待办\n    - strong: \"3\"\n    - text: 待复习\n    - strong: \"4\"\n    - button \"今日复习\"\n    - button \"计划与回响\"\n    - region \"二维星图\":\n      - strong: 个人宇宙\n      - text: · 轻量星图\n      - button \"缩小星图\": −\n      - button \"还原星图缩放\": 100%\n      - button \"放大星图\": ＋\n      - group \"可交互的二维宇宙星图\":\n        - button \"认知核心\"\n        - button \"E1 Computer systems 星系 · 星系\": E1 Computer sy\n        - button \"E1 Mathematics 星系 · 星系\": E1 Mathematics\n        - button \"E1 Algorithms 星系 · 星系\": E1 Algorithms\n      - text: 显示当前范围内真实天体 · 正式航道来自已确认关系\n      - button \"查看三维宇宙\"\n      - button \"体验演示宇宙\"\n      - button \"新建星系\"\n      - button \"刷新概览\"\n    - region \"文明成长\":\n      - text: CIVILIZATION\n      - heading \"文明成长\" [level=2]\n      - paragraph: 全宇宙 · 仅统计实际知识地块\n      - text: 已收录知识（去重）\n      - strong: \"5\"\n      - text: 5 地块 · 3 实际街区\n      - list \"实际建设状态\":\n        - listitem:\n          - strong: \"2\"\n          - text: 待建地块\n        - listitem:\n          - strong: \"3\"\n          - text: 核验解锁 · 建设中\n        - listitem:\n          - strong: 尚未记录\n          - text: 已建与升级\n      - region \"成长的下一步\":\n        - heading \"下一步 · 解锁建设\" [level=3]\n        - strong: E1 Algorithms 行星 · E1 Algorithm proof\n        - combobox \"选择目标地块\":\n          - option \"E1 Algorithm proof · E1 Algorithms 行星\" [selected]\n          - option \"E1 Unverified data topic · E1 Algorithms 行星\"\n        - button \"阅读源笔记\"\n        - button \"在三维中定位\"\n      - heading \"提升建设度\" [level=3]\n      - strong: E1 Algorithm proof\n      - paragraph: 独立合格核验尚差 1 项；通过后解锁建设，不代表建成。\n      - button \"发起核验\"\n      - paragraph:\n        - strong: 距城镇升级\n        - text: · 无已批准的量化条件，暂不能计算差额。\n      - button \"核心与资源\"\n      - button \"查看知识地块\"\n    - term: 星系数量\n    - definition: \"3\"\n    - term: 行星数量\n    - definition: \"3\"\n    - term: 本地笔记数量\n    - definition: \"5\"\n    - text: KNOWLEDGE PROSPERITY\n    - heading \"知识繁荣度\" [level=2]\n    - paragraph: 核验覆盖率 · 当前真实知识状态，非正式繁荣分数\n    - strong: 3 / 5\n    - text: 60%\n    - progressbar \"核验覆盖率\"\n    - paragraph: 正式评分规则尚未接入。待复核状态从覆盖率分母单独排除（0 项）。\n    - heading \"各知识点状态\" [level=3]\n    - paragraph: 优先展示到期、待建设等知识，共 5 个实际知识点；没有正式繁荣分数。\n    - list:\n      - listitem:\n        - strong: E1 Cache locality\n        - text: 已核验 · 建设中\n        - paragraph: 繁荣度：未接入 · 合格核验任务 1 · 尚缺标准 0\n        - paragraph: 最近复习：尚未记录 · 逾期 · 2026-12-06\n        - button \"查看建设进度\"\n        - button \"阅读原文\"\n        - button \"打开复习集合\"\n      - listitem:\n        - strong: E1 VM paused-only\n        - text: 已核验 · 建设中\n        - paragraph: 繁荣度：未接入 · 合格核验任务 1 · 尚缺标准 0\n        - paragraph: 最近复习：尚未记录 · 逾期 · 2026-12-06\n        - button \"查看建设进度\"\n        - button \"阅读原文\"\n        - button \"打开复习集合\"\n      - listitem:\n        - strong: E1 Algorithm proof\n        - text: 待建\n        - paragraph: 繁荣度：未接入 · 合格核验任务 0 · 尚缺标准 —\n        - paragraph: 最近复习：尚未记录 · 无已记录复习计划\n        - button \"查看建设进度\"\n        - button \"阅读原文\"\n      - listitem:\n        - strong: E1 Unverified data topic\n        - text: 待建\n        - paragraph: 繁荣度：未接入 · 合格核验任务 0 · 尚缺标准 —\n        - paragraph: 最近复习：尚未记录 · 无已记录复习计划\n        - button \"查看建设进度\"\n        - button \"阅读原文\"\n      - listitem:\n        - strong: E1 Matrix blocking\n        - text: 已核验 · 建设中\n        - paragraph: 繁荣度：未接入 · 合格核验任务 1 · 尚缺标准 0\n        - paragraph: 最近复习：尚未记录 · 未到期 · 2026-12-27\n        - button \"查看建设进度\"\n        - button \"阅读原文\"\n    - button \"打开知识库 ↗\"\n    - text: REVIEW RADAR\n    - heading \"复习集合\" [level=2]\n    - button \"打开复习 ↗\"\n    - strong: \"4\"\n    - text: 逾期\n    - strong: \"4\"\n    - text: 当前到期\n    - strong: \"2\"\n    - text: 未到期\n    - list:\n      - listitem:\n        - strong: D4合成学习\n        - text: 理解 · 明确说明 逾期 2026-12-06\n      - listitem:\n        - strong: D4合成学习\n        - text: 应用 · 独立应用 逾期 2026-12-06\n      - listitem:\n        - strong: D4合成学习\n        - text: 理解 · 明确说明 逾期 2026-12-06\n      - listitem:\n        - strong: D4合成学习\n        - text: 应用 · 独立应用 逾期 2026-12-06\n- dialog \"AI 向导\":\n  - banner:\n    - heading \"AI 向导\" [level=2]\n    - button \"收起向导\"\n  - button \"工具与设置\"\n  - log \"消息历史\":\n    - group:\n      - article:\n        - paragraph: Say a synthetic greeting one\n        - text: 向导\n        - paragraph: S10 synthetic ordinary one\n        - text: 实际模型回复 · 来源可追溯\n        - button \"保存为 AI 笔记（待整理）\"\n        - button \"保存为建议\"\n      - article:\n        - paragraph: Say a synthetic greeting two\n        - text: 向导\n        - paragraph: S10 synthetic ordinary two\n        - text: 实际模型回复 · 来源可追溯\n        - button \"保存为 AI 笔记（待整理）\"\n        - button \"保存为建议\"\n  - group:\n    - textbox \"消息\":\n      - /placeholder: 我想学人工智能，从注意力机制开始\n    - button \"发送\" [disabled]",
+  "timeline": [
+    {
+      "step": "G2_begin_actual_e1-native-actual",
+      "elapsed_ms": 79001.89,
+      "segment": "e1-native-actual"
+    }
+  ],
+  "external_attempts": [],
+  "page_errors": [],
+  "loopback_responses": 90,
+  "recordings": [
+    {
+      "name": "e1-native-actual-01",
+      "frameCount": 26,
+      "durationMs": 10975.975,
+      "archive": "e1-native-actual-01-raw-screencast.zip",
+      "errors": []
+    }
+  ],
+  "segments": [
+    {
+      "name": "e1-native-actual",
+      "startMs": 79001.858
+    }
+  ],
+  "trustedUIEventCount": 34,
+  "allUIEventCount": 36
+}

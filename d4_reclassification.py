@@ -195,15 +195,19 @@ def _impact(db,ctx,links,proofs,affected,entities):
     tasks=[(uid,v) for uid,v in lifecycle.snapshot_rows(db,"cognitive_tasks") if
            surface.resolve(v.get("body_id",""),ctx["aliases"]) in entities]
     verified=set(db.scalars(text("SELECT task FROM verification"))) if surface.has(db,"verification") else set()
+    import e1_goals
+    e1_plans,e1_stamp=e1_goals.affected_goal_impact(db,ctx,entities,tasks)
+    plan_impact={uid:dict(id=uid,affectedStages=[i+1 for i,s in enumerate(v.get("stages",[])) if surface.resolve(s["node"],ctx["aliases"]) in entities]) for uid,v in plans}
+    plan_impact.update({plan["id"]:plan for plan in e1_plans})
     impact=dict(notes=[dict(noteId=n,version=ctx["records"][n][1]["expected_version"] if n in ctx["records"] else None,
                   missing=n not in ctx["records"],references=ctx["refs"].get(n,[])) for n in sorted(affected)],
         references=refs,relationships=relations,
-        plans=[dict(id=uid,affectedStages=[i+1 for i,s in enumerate(v.get("stages",[])) if surface.resolve(s["node"],ctx["aliases"]) in entities]) for uid,v in plans],
+        plans=[plan_impact[uid] for uid in sorted(plan_impact)],
         projects=[dict(id=uid,entityId=v.get("body_id"),source=v.get("source"),difficulty=v.get("difficulty")) for uid,v in tasks],
         evidence=[dict(taskId=uid,entityId=v.get("body_id"),hasVerification=uid in verified) for uid,v in tasks],
         relationshipEvidence=[dict(relationId=r["id"],sources=sorted({p["noteId"] for p in proofs[r["id"]]["proofs"].values()}))
                               for r in relations if r["id"] in proofs])
-    return impact,[plans,tasks,sorted(verified & {i for i,_ in tasks})]
+    return impact,[plans,tasks,sorted(verified & {i for i,_ in tasks}),e1_stamp]
 
 
 def _read_boundary(ctx,sky,layout,links,affected):

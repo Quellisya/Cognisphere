@@ -131,6 +131,11 @@ def _plan(changes, root, db, data):
     related_evidence = [dict(taskId=tid, entityId=value.get("body_id", ""),
                              hasVerification=tid in verified)
                         for tid, value in related_tasks]
+    import e1_goals
+    e1_plans,e1_stamp=e1_goals.affected_goal_impact(db,ctx,affected_entities|{planet_id},related_tasks)
+    plan_impact={gid:dict(id=gid,affectedStages=[i+1 for i,stage in enumerate(value.get("stages",[]))
+                 if stage["node"] in (affected_entities|{planet_id})]) for gid,value in related_plans}
+    plan_impact.update({plan["id"]:plan for plan in e1_plans})
     relation_evidence = [
         dict(relationId=e["id"], sources=sorted({p["noteId"] for p in proofs[e["id"]]["proofs"].values()}))
         for e in relevant_relationships if e["id"] in proofs
@@ -144,8 +149,7 @@ def _plan(changes, root, db, data):
                     references=ctx["refs"].get(nid, []), missing=nid not in records)
                for nid in sorted(affected_notes)],
         relationships=relevant_relationships,
-        plans=[dict(id=gid, affectedStages=[i+1 for i, stage in enumerate(value.get("stages", []))
-                    if stage["node"] in (affected_entities | {planet_id})]) for gid, value in related_plans],
+        plans=[plan_impact[gid] for gid in sorted(plan_impact)],
         projects=[dict(id=tid, entityId=value.get("body_id", ""),
                        source=value.get("source"), difficulty=value.get("difficulty"))
                   for tid, value in related_tasks],
@@ -231,7 +235,7 @@ def _plan(changes, root, db, data):
     # evidence, unrestricted source text, signing secrets or provider config.
     response["previewToken"] = surface.signed(
         [data.model_dump(include=set(Request.model_fields)), revisions, audit_head,
-         response, related_plans, related_tasks, sorted(verified & {i for i,_ in related_tasks})]
+         response, related_plans, related_tasks, sorted(verified & {i for i,_ in related_tasks}), e1_stamp]
     )
     return response, pairs, removed
 

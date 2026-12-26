@@ -4,13 +4,13 @@ import {createC5Scope,readC5Scope,readC5Profile,readC5Skills,startC5,readC5,type
 import {changeC6Task,readC6Task} from './C6MemoryClient'
 import type {GuideSettings} from './GuideClient'
 import type {SkillRegistry} from './V2RSkillEditor'
-import {readKnowledgeMaps,previewKnowledgeExpansion,mergeKnowledgeExpansion,grantKnowledgeImport,previewKnowledgeImport,type KnowledgeMapGraph,type G3KnowledgeMapTarget,type G3ExpansionInput,type G3ExpansionPreview} from './G3KnowledgeMapClient'
+import {readKnowledgeMaps,previewKnowledgeExpansion,validateKnowledgeExpansionPreview,mergeKnowledgeExpansion,grantKnowledgeImport,previewKnowledgeImport,type KnowledgeMapGraph,type G3KnowledgeMapTarget,type G3ExpansionInput,type G3ExpansionPreview} from './G3KnowledgeMapClient'
 import {G3KnowledgeMapView} from './G3KnowledgeMapView'
 import './g3-knowledge-map-panel.css'
 
 export type G3KnowledgeMapPanelProps={path:string;token:string;workspaceIdentity:string;bodies:Body[];visible?:boolean;target?:G3KnowledgeMapTarget;refreshRevision?:number;onScopeChanged?:(scopeId?:string)=>void;onGraphsChanged?:()=>void;onGraphs?:(data:{scope:C5Scope;graphs:KnowledgeMapGraph[]})=>void;onOpenDomain:(proposalId:string)=>void;onOpenGraph?:(graphId:string)=>void;onOpenAISettings?:()=>void;onDismiss?:()=>void}
-type Run={input:G3ExpansionInput;graphId:string;galaxyIds:string[];scopeId:string}
-type Preview={value:G3ExpansionPreview;input:G3ExpansionInput;resume?:string}
+type Run={input:G3ExpansionInput;graphId:string;galaxyIds:string[];scopeId:string;authorizedGrantId?:string}
+type Preview={value:G3ExpansionPreview;input:G3ExpansionInput;resume?:string;authorizedGrantId?:string}
 const int=(value:number,low:number,high:number)=>Number.isInteger(value)&&value>=low&&value<=high
 const key=(values:string[])=>JSON.stringify([...values].sort())
 const errorText=(e:unknown)=>e instanceof Error?e.message:'当前真实请求未完成，请重试。'
@@ -25,7 +25,7 @@ function Session({path,token,bodies,visible=true,target,refreshRevision=0,onScop
  const [goal,setGoal]=useState(''),[graphId,setGraphId]=useState(''),[focus,setFocus]=useState<string[]>([]),[selected,setSelected]=useState<string[]>([]),[planet,setPlanet]=useState('')
  const [chars,setChars]=useState(50000),[output,setOutput]=useState(8000),[timeout,setTimeoutSeconds]=useState(45),[fee,setFee]=useState(''),[allowPaid,setAllowPaid]=useState(false)
  const [preview,setPreview]=useState<Preview>(),[task,setTask]=useState<C5Task>(),[run,setRun]=useState<Run>(),[busy,setBusy]=useState(''),[error,setError]=useState(''),[notice,setNotice]=useState('')
- const [reload,bumpReload]=useState(0),[pendingTarget,setPendingTarget]=useState<G3KnowledgeMapTarget>(),seenTarget=useRef(''),request=useRef<AbortController|undefined>(undefined),poll=useRef<AbortController|undefined>(undefined)
+ const [reload,bumpReload]=useState(0),[pendingTarget,setPendingTarget]=useState<G3KnowledgeMapTarget>(),[pendingPrepared,setPendingPrepared]=useState<G3KnowledgeMapTarget>(),seenTarget=useRef(''),request=useRef<AbortController|undefined>(undefined),poll=useRef<AbortController|undefined>(undefined)
  const profileReady=!!profile?.configured&&profile.nativeTools==='supported'&&profile.mode!=='skip'
  const supportsAnalysis=(s:SkillRegistry['skills'][number])=>{const declared=(s as typeof s&{capabilities?:string[]}).capabilities;return Array.isArray(declared)?declared.includes('analyze_candidates'):s.id==='builtin:analysis'}
  const analysisSkills=skills?.skills.filter(supportsAnalysis)??[],chosenSkill=analysisSkills.find(s=>s.id===skill)
@@ -49,7 +49,7 @@ function Session({path,token,bodies,visible=true,target,refreshRevision=0,onScop
     if(c.signal.aborted)return
     setScope(current);setGraphs(rows);setFreshScope({id,revision:refreshRevision})
     const prior=graphs.find(g=>g.id===graphId),next=rows.find(g=>g.id===graphId)
-    if(prior?.version!==next?.version||!next){setFocus([]);setSelected([]);setPreview(undefined);setAllowPaid(false);if(!next)setGraphId('')}
+    if(graphId&&(prior?.version!==next?.version||!next)){setFocus([]);setSelected([]);setPreview(undefined);setAllowPaid(false);if(!next)setGraphId('')}
    }catch(e){if(!c.signal.aborted){setScope(undefined);setGraphs([]);setFreshScope(undefined);setGraphId('');setFocus([]);setSelected([]);setPreview(undefined);setAllowPaid(false);onScopeChanged?.(undefined);setScopeMode('existing');setError('原范围未通过当前权限校验，已隐藏其图与选点：'+errorText(e))}}
   })();return()=>c.abort()
  },[path,token,visible,scope?.id,scopeFresh,busy,refreshRevision])
@@ -57,10 +57,27 @@ function Session({path,token,bodies,visible=true,target,refreshRevision=0,onScop
   if(!visible||!target)return
   const stamp=JSON.stringify(target);if(stamp===seenTarget.current)return;seenTarget.current=stamp
   if(pendingTask||preview){setError('先处理现有拓展任务或取消未发送预览；未覆盖其目标。');return}
+  if(target.preparedExpansion&&target.expansionInput&&target.scopeId&&target.grantId){
+   setPendingPrepared(target);setNotice('已取得实际工具预览，正在核对原授权父范围；不会重复生成预览。')
+   if(scope?.id!==target.scopeId||!scopeFresh){setScopeInput(target.scopeId);setScopeMode('existing');void perform('正在核对工具已授权的父范围',async a=>useScope(a,await readC5Scope(a,target.scopeId!)))}
+   return
+  }
   if(target.scopeId&&target.scopeId!==scope?.id){setScopeInput(target.scopeId);setScopeMode('existing')}
   if(target.graphId)setPendingTarget(target)
   else if(target.goal!==undefined){setGraphId('');setFocus([]);setSelected([]);setGoal(target.goal)}
  },[visible,JSON.stringify(target)])
+ useEffect(()=>{
+  if(!pendingPrepared||!scope||!scopeFresh||busy||pendingPrepared.scopeId!==scope.id)return
+  const {preparedExpansion,expansionInput,grantId}=pendingPrepared
+  try{
+   if(!preparedExpansion||!expansionInput||!grantId||preparedExpansion.expiresAt*1000<=Date.now())throw Error('实际工具预览已过期，请回向导重新请求。')
+   validateKnowledgeExpansionPreview(preparedExpansion,expansionInput)
+   const actual=graphs.find(g=>g.id===preparedExpansion.graphId)
+   if(expansionInput.version>0&&(!actual||actual.version!==expansionInput.version||!expansionInput.focus.every(id=>actual.nodes.some(n=>n.id===id)))||expansionInput.version===0&&!!actual)throw Error('工具选择的图版本或焦点已变化，未发送后续模型请求。')
+   setGraphId(actual?.id??'');setGoal(expansionInput.goal);setFocus([...expansionInput.focus]);setSelected([]);setChars(expansionInput.maxInputChars);setOutput(expansionInput.maxOutputTokens);setTimeoutSeconds(expansionInput.timeoutSeconds);setFee(expansionInput.maxFeeCents==null?'':String(expansionInput.maxFeeCents));setSkill(expansionInput.skillId);setAllowPaid(false)
+   setPreview({value:preparedExpansion,input:expansionInput,authorizedGrantId:grantId});setNotice('真实工具预览已绑定原任务授权；确认后继续实际拓展，不重复请求工具预览。')
+  }catch(e){setError(errorText(e))}finally{setPendingPrepared(undefined)}
+ },[pendingPrepared,scope,scopeFresh,graphs,busy])
  useEffect(()=>{
   if(!pendingTarget||!scope||!scopeFresh||pendingTarget.scopeId&&scope.id!==pendingTarget.scopeId)return
   const real=graphs.find(g=>g.id===pendingTarget.graphId)
@@ -113,6 +130,7 @@ function Session({path,token,bodies,visible=true,target,refreshRevision=0,onScop
  const canGenerate=profileReady&&!!chosenSkill&&budgetValid&&goal.trim().length>=1&&goal.trim().length<=500&&(!graph||focus.length>0&&focus.length<=10)
  function prepare(resuming=false){
   if(!scope||!scopeFresh||!chosenSkill||!profileReady||!budgetValid)return
+  if(resuming&&run?.authorizedGrantId)return setError('此任务受原会话授权绑定。请回向导重新取得同一任务的有效授权与实际预览；不退回未纳入授权的旧调用路径。')
   if(resuming&&(!run||task?.status!=='paused'||scope.id===run.scopeId||key(scope.galaxyIds)!==key(run.galaxyIds)))return setError('恢复需要重新建立相同星系集合的有效父范围；目标、版本与焦点保持原样。')
   if(!resuming&&(!canGenerate||pendingTask))return
   const input:G3ExpansionInput={scopeId:scope.id,goal:resuming?run!.input.goal:goal.trim(),version:resuming?run!.input.version:graph?.version??0,focus:resuming?[...run!.input.focus]:[...focus],maxInputChars:chars,maxOutputTokens:output,timeoutSeconds:timeout,allowPaid:profile?.mode==='online'&&allowPaid,...(fee?{maxFeeCents:+fee}:{}),skillId:resuming?run!.input.skillId:chosenSkill.id,skillVersion:resuming?run!.input.skillVersion:chosenSkill.version}
@@ -128,7 +146,7 @@ function Session({path,token,bodies,visible=true,target,refreshRevision=0,onScop
    else value=await startC5(a,current.value)
    if(a.signal?.aborted)return
    if(value.scopeId!==scope.id||value.mode!=='planning'||value.skillId!==current.input.skillId||value.skillVersion!==current.input.skillVersion||current.resume&&value.id!==current.resume)throw Error('任务启动回执与当前范围或 Skill 不同，未保存候选。')
-   setRun({input:current.input,graphId:current.value.graphId,galaxyIds:[...scope.galaxyIds],scopeId:scope.id});setTask(value);setPreview(undefined)
+   setRun({input:current.input,graphId:current.value.graphId,galaxyIds:[...scope.galaxyIds],scopeId:scope.id,authorizedGrantId:current.authorizedGrantId});setTask(value);setPreview(undefined)
   })
  }
  function taskAction(action:'pause'|'cancel'){
@@ -171,7 +189,7 @@ function Session({path,token,bodies,visible=true,target,refreshRevision=0,onScop
     <small>一次最多 2 次调用，单分支；费用由真实服务和全局预算共同约束。</small>{profile?.mode==='online'&&<label className="g3-map-check"><input type="checkbox" checked={allowPaid} onChange={e=>setAllowPaid(e.target.checked)}/>明确允许本次在线付费调用</label>}
     {task?.status==='paused'?<button type="button" disabled={!budgetValid||!profileReady||!run||scope.id===run.scopeId||key(scope.galaxyIds)!==key(run.galaxyIds)} onClick={()=>prepare(true)}>为原拓展任务重新预览</button>:<button type="button" data-testid="v2r-g3-map-expand-preview" disabled={!canGenerate||frozen} onClick={()=>prepare()}>{graph?'预览继续拓展':'预览生成知识拓展图'}</button>}
    </fieldset>
-   {preview&&<section className="g3-map-preview" data-testid="v2r-g3-map-preview"><h4>发送前确认</h4><p>图版本 {preview.value.version} · {preview.value.model} · {preview.value.service}</p><pre>{preview.value.prompt}</pre><p>真实预算：{preview.value.maxCalls} 次 / {preview.value.maxInputChars} 字符 / {preview.value.maxOutputTokens} Token / {preview.value.timeoutSeconds} 秒。{preview.value.feeUnknown?'费用未知。':preview.input.maxFeeCents!==undefined?`费用硬上限 ${preview.input.maxFeeCents} 分。`:'受全局配置预算限制。'}</p><p>只发送以上目标与焦点、Skill/原生工具协议指令；当前没有生成或写入知识。</p><button type="button" data-testid="v2r-g3-map-start" disabled={!!busy} onClick={start}>{preview.resume?'明确确认恢复任务':'明确确认发送并开始拓展'}</button><button type="button" disabled={!!busy} onClick={()=>{setPreview(undefined);setAllowPaid(false)}}>取消未发送预览</button></section>}
+   {preview&&<section className="g3-map-preview" data-testid="v2r-g3-map-preview"><h4>发送前确认</h4><p>图版本 {preview.value.version} · {preview.value.model} · {preview.value.service}</p><pre>{preview.value.prompt}</pre><p>真实预算：{preview.value.maxCalls} 次 / {preview.value.maxInputChars} 字符 / {preview.value.maxOutputTokens} Token / {preview.value.timeoutSeconds} 秒。{preview.value.feeUnknown?'费用未知。':preview.input.maxFeeCents!=null?`费用硬上限 ${preview.input.maxFeeCents} 分。`:'受全局配置预算限制。'}</p><p>只发送以上目标与焦点、Skill/原生工具协议指令；当前没有生成或写入知识。</p><button type="button" data-testid="v2r-g3-map-start" disabled={!!busy} onClick={start}>{preview.resume?'明确确认恢复任务':'明确确认发送并开始拓展'}</button><button type="button" disabled={!!busy} onClick={()=>{setPreview(undefined);setAllowPaid(false)}}>取消未发送预览</button></section>}
    {task&&<section className="g3-map-task" data-g3-map-task={task.id}><h4>{titles[task.status]}</h4><p>任务 {task.id} · v{task.version}</p><p>实际已用 {task.usage?.calls??'尚未报告'} 次调用 / {task.usage?.inputChars??'尚未报告'} 字符 / {task.usage?.outputTokens??'尚未报告'} Token{task.usage?.feeUnknown?' · 费用未知':''}</p>{task.branches.map(b=><p key={b.id}>{b.label} · {b.status}{b.reason?' · '+b.reason:''}</p>)}
     {task.status==='running'&&<button type="button" disabled={!!busy} onClick={()=>taskAction('pause')}>暂停任务</button>}{['running','paused'].includes(task.status)&&<button type="button" disabled={!!busy} onClick={()=>taskAction('cancel')}>取消任务</button>}
     {task.status==='paused'&&<p>恢复前重新建立相同星系集合的父范围；只有明确重新确认才发起剩余调用。</p>}

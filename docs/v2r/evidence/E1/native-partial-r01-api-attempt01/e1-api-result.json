@@ -1,0 +1,991 @@
+{
+  "status": "passed",
+  "indexSHA256": "9b9797ddecc9f3e9bf33a9e3f0bd54d2a3ca8c95bd151e0fe3b0bc6a328db425",
+  "retainedSyntheticRoot": "C:\\Users\\JACK\\AppData\\Local\\Temp\\e1-independent-hg8azogy",
+  "realE1": {
+    "goals": {
+      "workspaceId": "95e0afff-9b0c-4ef1-a562-00fc65b63de5",
+      "goals": [
+        {
+          "conditionMode": "all",
+          "conditions": [
+            {
+              "criterionIndex": null,
+              "id": "0e8125cc-ef6f-5525-bd9e-831f3c25fe4b",
+              "kind": "independent-criterion",
+              "knowledgeId": "985a8ef6-99a8-5a53-807f-d347589950c2",
+              "label": "actual D",
+              "operator": "verified",
+              "personalScope": null,
+              "scale": null,
+              "taskId": null,
+              "threshold": null
+            }
+          ],
+          "dayBudgetMinutes": 20,
+          "deadline": "2027-01-06",
+          "history": [
+            {
+              "at": "2026-12-26T08:43:58.998978+00:00",
+              "id": "888b1c61-251f-51d2-8a78-0e045436167f",
+              "operation": "create",
+              "reason": null,
+              "removedConditionIds": []
+            }
+          ],
+          "id": "ae15f22f-3e54-5f19-a03b-945d69b0ade2",
+          "outcome": "independent synthetic agreed learning outcome",
+          "restDays": [],
+          "revision": 1,
+          "scope": "E1 algorithm proof",
+          "stageRecords": [
+            {
+              "done": false,
+              "id": "0d4c4a63-70ee-5554-8748-d8226537daa4",
+              "knowledgeId": "985a8ef6-99a8-5a53-807f-d347589950c2",
+              "nodeId": "985a8ef6-99a8-5a53-807f-d347589950c2",
+              "skipped": "",
+              "taskId": null,
+              "title": "E1 Algorithm proof"
+            },
+            {
+              "done": false,
+              "id": "4e7f80ed-3a64-5e7e-8f5a-062fe4054106",
+              "knowledgeId": "3f9aa387-bf00-5cf4-ab86-3f827f0a7981",
+              "nodeId": "3f9aa387-bf00-5cf4-ab86-3f827f0a7981",
+              "skipped": "",
+              "taskId": null,
+              "title": "E1 Unverified data topic"
+            }
+          ],
+          "state": "active",
+          "types": [
+            "知识",
+            "考试"
+          ],
+          "evidence": [],
+          "assessment": {
+            "status": "pending",
+            "conditions": [
+              {
+                "id": "0e8125cc-ef6f-5525-bd9e-831f3c25fe4b",
+                "kind": "independent-criterion",
+                "status": "pending",
+                "observations": [],
+                "reason": "尚无匹配的实际知识或冻结任务核验证据。",
+                "fingerprint": "730ade6b15421fad28c419536199e92a9c1829862a1e90dd14850b6b3a8e579d"
+              }
+            ],
+            "metrics": {
+              "mock": [],
+              "official": [],
+              "independent": []
+            },
+            "fingerprint": "a4c56b79edaad1912beb4eb22b71bf335f9537b361b9b08fbd109bf85b7e10a6"
+          },
+          "currentStatus": "pending",
+          "effectiveActive": true
+        },
+        {
+          "conditionMode": "all",
+          "conditions": [
+            {
+              "criterionIndex": null,
+              "id": "096b88e8-dd83-5fcb-97cd-0fb1116328ae",
+              "kind": "independent-criterion",
+              "knowledgeId": "e302f0e3-6dfa-54f0-a44f-b5e95b2f0567",
+              "label": "VM",
+              "operator": "verified",
+              "personalScope": null,
+              "scale": null,
+              "taskId": null,
+              "threshold": null
+            }
+          ],
+          "dayBudgetMinutes": 20,
+          "deadline": "2027-01-15",
+          "history": [
+            {
+              "at": "2026-12-26T08:43:58.962441+00:00",
+              "id": "07e78ff2-0340-5749-8565-b10eda127f92",
+              "operation": "create",
+              "reason": null,
+              "removedConditionIds": []
+            },
+            {
+              "at": "2026-12-26T08:43:59.044159+00:00",
+              "id": "516a5177-e606-5bf6-8f25-e2e40c76b0e4",
+              "operation": "pause",
+              "reason": "explicit synthetic parked"
+            }
+          ],
+          "id": "127c075d-e0ab-531a-8e3a-00e4d11ba306",
+          "outcome": "independent synthetic agreed learning outcome",
+          "restDays": [],
+          "revision": 2,
+          "scope": "E1 parked VM",
+          "stageRecords": [
+            {
+              "done": false,
+              "id": "f05670ec-5047-51e8-b22f-6c516d343277",
+              "knowledgeId": "e302f0e3-6dfa-54f0-a44f-b5e95b2f0567",
+              "nodeId": "e302f0e3-6dfa-54f0-a44f-b5e95b2f0567",
+              "skipped": "",
+              "taskId": null,
+              "title": "E1 VM paused-only"
+            }
+          ],
+          "state": "paused",
+          "types": [
+            "知识",
+            "考试"
+          ],
+          "evidence": [],
+          "assessment": {
+            "status": "met",
+            "conditions": [
+              {
+                "id": "096b88e8-dd83-5fcb-97cd-0fb1116328ae",
+                "kind": "independent-criterion",
+                "status": "met",
+                "observations": [
+                  {
+                    "taskId": "3d158d8e-e574-4f5d-9824-fdfab106780f",
+                    "criterionIndex": 0,
+                    "dimension": "理解",
+                    "qualified": true,
+                    "score": null,
+                    "status": "met",
+                    "historyIndex": 0,
+                    "assessmentVersion": 1,
+                    "at": "2026-12-05T08:43:57.199422+00:00",
+                    "assessmentScore": 4,
+                    "assessmentScale": 4,
+                    "confidence": "high",
+                    "sufficient": true,
+                    "criticalError": false,
+                    "knowledgeId": "e302f0e3-6dfa-54f0-a44f-b5e95b2f0567",
+                    "source": "学习日志",
+                    "provenance": "independent-frozen-criterion"
+                  },
+                  {
+                    "taskId": "3d158d8e-e574-4f5d-9824-fdfab106780f",
+                    "criterionIndex": 1,
+                    "dimension": "应用",
+                    "qualified": true,
+                    "score": null,
+                    "status": "met",
+                    "historyIndex": 1,
+                    "assessmentVersion": 1,
+                    "at": "2026-12-05T08:43:57.262839+00:00",
+                    "assessmentScore": 4,
+                    "assessmentScale": 4,
+                    "confidence": "high",
+                    "sufficient": true,
+                    "criticalError": false,
+                    "knowledgeId": "e302f0e3-6dfa-54f0-a44f-b5e95b2f0567",
+                    "source": "学习日志",
+                    "provenance": "independent-frozen-criterion"
+                  }
+                ],
+                "reason": "按冻结标准及当前独立证据判定，不计算虚构掌握分。",
+                "fingerprint": "d16a7a460ae163b2151f9208a5110b44b7c317ff2fa61a53979bc89269e16993"
+              }
+            ],
+            "metrics": {
+              "mock": [],
+              "official": [],
+              "independent": [
+                {
+                  "taskId": "3d158d8e-e574-4f5d-9824-fdfab106780f",
+                  "criterionIndex": 0,
+                  "dimension": "理解",
+                  "qualified": true,
+                  "score": null,
+                  "status": "met",
+                  "historyIndex": 0,
+                  "assessmentVersion": 1,
+                  "at": "2026-12-05T08:43:57.199422+00:00",
+                  "assessmentScore": 4,
+                  "assessmentScale": 4,
+                  "confidence": "high",
+                  "sufficient": true,
+                  "criticalError": false,
+                  "knowledgeId": "e302f0e3-6dfa-54f0-a44f-b5e95b2f0567",
+                  "source": "学习日志",
+                  "provenance": "independent-frozen-criterion",
+                  "conditionId": "096b88e8-dd83-5fcb-97cd-0fb1116328ae"
+                },
+                {
+                  "taskId": "3d158d8e-e574-4f5d-9824-fdfab106780f",
+                  "criterionIndex": 1,
+                  "dimension": "应用",
+                  "qualified": true,
+                  "score": null,
+                  "status": "met",
+                  "historyIndex": 1,
+                  "assessmentVersion": 1,
+                  "at": "2026-12-05T08:43:57.262839+00:00",
+                  "assessmentScore": 4,
+                  "assessmentScale": 4,
+                  "confidence": "high",
+                  "sufficient": true,
+                  "criticalError": false,
+                  "knowledgeId": "e302f0e3-6dfa-54f0-a44f-b5e95b2f0567",
+                  "source": "学习日志",
+                  "provenance": "independent-frozen-criterion",
+                  "conditionId": "096b88e8-dd83-5fcb-97cd-0fb1116328ae"
+                }
+              ]
+            },
+            "fingerprint": "967acefa0f6feac74e5f3067be5cd87e51a40df95eb67a041c473ba1d411d05f"
+          },
+          "currentStatus": "met",
+          "effectiveActive": false
+        },
+        {
+          "conditionMode": "all",
+          "conditions": [
+            {
+              "criterionIndex": null,
+              "id": "783f8596-755c-5670-a96f-f9b14f694a13",
+              "kind": "official-score",
+              "knowledgeId": null,
+              "label": "external proof80",
+              "operator": "at-least",
+              "personalScope": null,
+              "scale": 100,
+              "taskId": null,
+              "threshold": 80
+            }
+          ],
+          "dayBudgetMinutes": 30,
+          "deadline": "2027-01-09",
+          "history": [
+            {
+              "at": "2026-12-26T08:43:58.928649+00:00",
+              "id": "a7fe1d5d-fa30-5b73-a458-369fd0353a1c",
+              "operation": "create",
+              "reason": null,
+              "removedConditionIds": []
+            },
+            {
+              "at": "2026-12-26T08:44:00.124744+00:00",
+              "evidenceId": "fa7c0fb1-fa78-5e00-ac54-9e92662889ad",
+              "id": "a9ee89f7-9e4c-58b0-9cb8-70e6af8b9451",
+              "operation": "record-official",
+              "reason": null
+            },
+            {
+              "assessmentFingerprint": "93a16442c84e554896ce8eefb82bbe411753812e59582060663cd04389fe3204",
+              "at": "2026-12-26T08:44:00.169291+00:00",
+              "conditions": [
+                {
+                  "fingerprint": "5915a189b8bd776cedbccd164bb757c9a08525663f9211e7d06c7494ab9061a6",
+                  "id": "783f8596-755c-5670-a96f-f9b14f694a13",
+                  "kind": "official-score",
+                  "observations": [
+                    {
+                      "evidenceId": "fa7c0fb1-fa78-5e00-ac54-9e92662889ad",
+                      "evidenceVersion": 1,
+                      "maxScore": 100,
+                      "provenance": "user-attested-external",
+                      "score": 85,
+                      "sourceProvided": true,
+                      "status": "met"
+                    }
+                  ],
+                  "reason": "用户明确确认的外部成绩凭据，未联网核验；非模拟分数。",
+                  "status": "met"
+                }
+              ],
+              "id": "ba540ab8-db92-5f6e-abd5-aa913f76070e",
+              "metrics": {
+                "independent": [],
+                "mock": [],
+                "official": [
+                  {
+                    "conditionId": "783f8596-755c-5670-a96f-f9b14f694a13",
+                    "evidenceId": "fa7c0fb1-fa78-5e00-ac54-9e92662889ad",
+                    "evidenceVersion": 1,
+                    "maxScore": 100,
+                    "provenance": "user-attested-external",
+                    "score": 85,
+                    "sourceProvided": true,
+                    "status": "met"
+                  }
+                ]
+              },
+              "operation": "record-completion",
+              "reason": null
+            },
+            {
+              "at": "2026-12-26T08:44:00.222507+00:00",
+              "evidenceId": "fa7c0fb1-fa78-5e00-ac54-9e92662889ad",
+              "id": "070937de-c6e1-5f9c-bd4c-07d44f8067b1",
+              "operation": "withdraw-evidence",
+              "reason": "actual synthetic source correction"
+            },
+            {
+              "at": "2026-12-26T08:44:00.255197+00:00",
+              "id": "3e550f81-c757-51ca-8b6a-0bcf294189e3",
+              "operation": "reopen",
+              "reason": "explicit owner synthetic reopen"
+            }
+          ],
+          "id": "a9b2af9a-0f19-55c4-84a9-a3d113151dbe",
+          "outcome": "independent synthetic agreed learning outcome",
+          "restDays": [],
+          "revision": 5,
+          "scope": "E1 project goal",
+          "stageRecords": [
+            {
+              "done": false,
+              "id": "fdb541ee-252c-5d40-b6c8-561f4af8755f",
+              "knowledgeId": "1c8ac3ca-3306-519f-9ec4-9ddc80da01cc",
+              "nodeId": "1c8ac3ca-3306-519f-9ec4-9ddc80da01cc",
+              "skipped": "",
+              "taskId": null,
+              "title": "E1 Cache locality"
+            },
+            {
+              "done": false,
+              "id": "012f3de7-5817-5cc9-8766-e13abf9ecf83",
+              "knowledgeId": "985a8ef6-99a8-5a53-807f-d347589950c2",
+              "nodeId": "985a8ef6-99a8-5a53-807f-d347589950c2",
+              "skipped": "",
+              "taskId": null,
+              "title": "E1 Algorithm proof"
+            }
+          ],
+          "state": "active",
+          "types": [
+            "知识",
+            "考试"
+          ],
+          "evidence": [
+            {
+              "attested": true,
+              "conditionId": "783f8596-755c-5670-a96f-f9b14f694a13",
+              "id": "fa7c0fb1-fa78-5e00-ac54-9e92662889ad",
+              "kind": "official-record",
+              "proofStatus": "user-attested-external",
+              "recordedAt": "2026-12-26T08:44:00.124744+00:00",
+              "result": {
+                "maxScore": 100,
+                "score": 85
+              },
+              "source": "synthetic external evidence identity",
+              "state": "withdrawn",
+              "version": 2,
+              "withdrawReason": "actual synthetic source correction",
+              "withdrawnAt": "2026-12-26T08:44:00.222507+00:00"
+            }
+          ],
+          "assessment": {
+            "status": "pending",
+            "conditions": [
+              {
+                "id": "783f8596-755c-5670-a96f-f9b14f694a13",
+                "kind": "official-score",
+                "status": "pending",
+                "observations": [],
+                "reason": "需要用户明确提交并确认外部成绩凭据。",
+                "fingerprint": "e17dad8feaa88cb4e0b020b7b7237d722a498b000d16f483a4be264458542d9a"
+              }
+            ],
+            "metrics": {
+              "mock": [],
+              "official": [],
+              "independent": []
+            },
+            "fingerprint": "9fd8f4f3da26b86fb23c4fbee886355df0bb839e5be485e7f3552f0ebfe708e7"
+          },
+          "currentStatus": "pending",
+          "effectiveActive": true
+        },
+        {
+          "conditionMode": "all",
+          "conditions": [
+            {
+              "criterionIndex": null,
+              "id": "c06774d8-945f-58c9-9a46-eab0d4bfa85b",
+              "kind": "mock-score",
+              "knowledgeId": null,
+              "label": "mock at least80",
+              "operator": "at-least",
+              "personalScope": null,
+              "scale": 100,
+              "taskId": null,
+              "threshold": 80
+            },
+            {
+              "criterionIndex": null,
+              "id": "31130bc9-0451-5dfd-a436-c078fda79409",
+              "kind": "official-score",
+              "knowledgeId": null,
+              "label": "formal at least80",
+              "operator": "at-least",
+              "personalScope": null,
+              "scale": 100,
+              "taskId": null,
+              "threshold": 80
+            },
+            {
+              "criterionIndex": null,
+              "id": "741e690d-1ce9-541f-9956-6340862ecaaf",
+              "kind": "independent-criterion",
+              "knowledgeId": "1c8ac3ca-3306-519f-9ec4-9ddc80da01cc",
+              "label": "actual cache independent",
+              "operator": "verified",
+              "personalScope": null,
+              "scale": null,
+              "taskId": null,
+              "threshold": null
+            }
+          ],
+          "dayBudgetMinutes": 40,
+          "deadline": "2027-01-03",
+          "history": [
+            {
+              "at": "2026-12-26T08:43:58.864884+00:00",
+              "id": "c537a752-53b7-55a3-a26b-6ede7d175725",
+              "operation": "create",
+              "reason": null,
+              "removedConditionIds": []
+            },
+            {
+              "at": "2026-12-26T08:43:59.676527+00:00",
+              "evidenceId": "9e170378-e5b0-5ebc-8e9a-a063c3622858",
+              "id": "fbe47c31-7ab8-51ba-bf01-ff90a7dd8b81",
+              "operation": "bind-exam",
+              "reason": null
+            }
+          ],
+          "id": "c991a27b-dff2-51f2-b518-de02ec28e914",
+          "outcome": "independent synthetic agreed learning outcome",
+          "restDays": [],
+          "revision": 2,
+          "scope": "E1 shared cache exam",
+          "stageRecords": [
+            {
+              "done": false,
+              "id": "a9c1c4a1-067c-548e-9b0c-4ce36afa01e7",
+              "knowledgeId": "1c8ac3ca-3306-519f-9ec4-9ddc80da01cc",
+              "nodeId": "1c8ac3ca-3306-519f-9ec4-9ddc80da01cc",
+              "skipped": "",
+              "taskId": null,
+              "title": "E1 Cache locality"
+            },
+            {
+              "done": false,
+              "id": "e4116898-1b4c-502b-8f97-7e242f17b890",
+              "knowledgeId": "f805af2c-3600-5c56-9a4d-68099e870a94",
+              "nodeId": "f805af2c-3600-5c56-9a4d-68099e870a94",
+              "skipped": "",
+              "taskId": null,
+              "title": "E1 Matrix blocking"
+            }
+          ],
+          "state": "active",
+          "types": [
+            "知识",
+            "考试"
+          ],
+          "evidence": [
+            {
+              "conditionId": "c06774d8-945f-58c9-9a46-eab0d4bfa85b",
+              "examId": "8c4724dd9b124ff1a06ba8a5df2fec2c",
+              "id": "9e170378-e5b0-5ebc-8e9a-a063c3622858",
+              "kind": "exam-attempt",
+              "recordedAt": "2026-12-26T08:43:59.676527+00:00",
+              "state": "active",
+              "version": 1
+            }
+          ],
+          "assessment": {
+            "status": "not-met",
+            "conditions": [
+              {
+                "id": "c06774d8-945f-58c9-9a46-eab0d4bfa85b",
+                "kind": "mock-score",
+                "status": "not-met",
+                "observations": [
+                  {
+                    "examId": "8c4724dd9b124ff1a06ba8a5df2fec2c",
+                    "revision": 1,
+                    "score": 78,
+                    "maxScore": 100,
+                    "provenance": "actual-submitted-mock",
+                    "evidenceId": "9e170378-e5b0-5ebc-8e9a-a063c3622858",
+                    "evidenceVersion": 1,
+                    "status": "not-met"
+                  }
+                ],
+                "reason": "已绑定实际提交并完成评分的模拟卷；不等于正式成绩。",
+                "fingerprint": "98726472713372419f51d6e9f7779239c2cfee1fad38080444a73870985edad6"
+              },
+              {
+                "id": "31130bc9-0451-5dfd-a436-c078fda79409",
+                "kind": "official-score",
+                "status": "pending",
+                "observations": [],
+                "reason": "需要用户明确提交并确认外部成绩凭据。",
+                "fingerprint": "b0ffa77ca5084d41fc92a5852448538185419df472cdd9daa0df426a85153611"
+              },
+              {
+                "id": "741e690d-1ce9-541f-9956-6340862ecaaf",
+                "kind": "independent-criterion",
+                "status": "met",
+                "observations": [
+                  {
+                    "taskId": "37be35b7-4515-4d32-85e3-cbd8d4d49a5e",
+                    "criterionIndex": 0,
+                    "dimension": "理解",
+                    "qualified": true,
+                    "score": null,
+                    "status": "met",
+                    "historyIndex": 0,
+                    "assessmentVersion": 1,
+                    "at": "2026-12-05T08:43:56.575077+00:00",
+                    "assessmentScore": 4,
+                    "assessmentScale": 4,
+                    "confidence": "high",
+                    "sufficient": true,
+                    "criticalError": false,
+                    "knowledgeId": "1c8ac3ca-3306-519f-9ec4-9ddc80da01cc",
+                    "source": "学习日志",
+                    "provenance": "independent-frozen-criterion"
+                  },
+                  {
+                    "taskId": "37be35b7-4515-4d32-85e3-cbd8d4d49a5e",
+                    "criterionIndex": 1,
+                    "dimension": "应用",
+                    "qualified": true,
+                    "score": null,
+                    "status": "met",
+                    "historyIndex": 1,
+                    "assessmentVersion": 1,
+                    "at": "2026-12-05T08:43:56.609195+00:00",
+                    "assessmentScore": 4,
+                    "assessmentScale": 4,
+                    "confidence": "high",
+                    "sufficient": true,
+                    "criticalError": false,
+                    "knowledgeId": "1c8ac3ca-3306-519f-9ec4-9ddc80da01cc",
+                    "source": "学习日志",
+                    "provenance": "independent-frozen-criterion"
+                  }
+                ],
+                "reason": "按冻结标准及当前独立证据判定，不计算虚构掌握分。",
+                "fingerprint": "fbb7761abd1314b6d697a54d55a3278b94e7be7f7c7364518f9ebd53b8294731"
+              }
+            ],
+            "metrics": {
+              "mock": [
+                {
+                  "examId": "8c4724dd9b124ff1a06ba8a5df2fec2c",
+                  "revision": 1,
+                  "score": 78,
+                  "maxScore": 100,
+                  "provenance": "actual-submitted-mock",
+                  "evidenceId": "9e170378-e5b0-5ebc-8e9a-a063c3622858",
+                  "evidenceVersion": 1,
+                  "status": "not-met",
+                  "conditionId": "c06774d8-945f-58c9-9a46-eab0d4bfa85b"
+                }
+              ],
+              "official": [],
+              "independent": [
+                {
+                  "taskId": "37be35b7-4515-4d32-85e3-cbd8d4d49a5e",
+                  "criterionIndex": 0,
+                  "dimension": "理解",
+                  "qualified": true,
+                  "score": null,
+                  "status": "met",
+                  "historyIndex": 0,
+                  "assessmentVersion": 1,
+                  "at": "2026-12-05T08:43:56.575077+00:00",
+                  "assessmentScore": 4,
+                  "assessmentScale": 4,
+                  "confidence": "high",
+                  "sufficient": true,
+                  "criticalError": false,
+                  "knowledgeId": "1c8ac3ca-3306-519f-9ec4-9ddc80da01cc",
+                  "source": "学习日志",
+                  "provenance": "independent-frozen-criterion",
+                  "conditionId": "741e690d-1ce9-541f-9956-6340862ecaaf"
+                },
+                {
+                  "taskId": "37be35b7-4515-4d32-85e3-cbd8d4d49a5e",
+                  "criterionIndex": 1,
+                  "dimension": "应用",
+                  "qualified": true,
+                  "score": null,
+                  "status": "met",
+                  "historyIndex": 1,
+                  "assessmentVersion": 1,
+                  "at": "2026-12-05T08:43:56.609195+00:00",
+                  "assessmentScore": 4,
+                  "assessmentScale": 4,
+                  "confidence": "high",
+                  "sufficient": true,
+                  "criticalError": false,
+                  "knowledgeId": "1c8ac3ca-3306-519f-9ec4-9ddc80da01cc",
+                  "source": "学习日志",
+                  "provenance": "independent-frozen-criterion",
+                  "conditionId": "741e690d-1ce9-541f-9956-6340862ecaaf"
+                }
+              ]
+            },
+            "fingerprint": "06ab107bbe19313eef61e0268312f680972460f500a749c5a958a7a428be7569"
+          },
+          "currentStatus": "not-met",
+          "effectiveActive": true
+        }
+      ]
+    },
+    "plan": {
+      "version": 5,
+      "budget": 60,
+      "rest": [
+        6
+      ],
+      "startup": false,
+      "autoReplan": true,
+      "tasks": [
+        {
+          "day": "2026-12-26",
+          "done": false,
+          "goal": "ae15f22f-3e54-5f19-a03b-945d69b0ade2",
+          "id": "b761c7ea-818c-5e1a-878d-fcfc0d283480",
+          "kind": "manual",
+          "locked": true,
+          "minutes": 15,
+          "shared": [],
+          "stageId": null,
+          "title": "locked independent proof"
+        },
+        {
+          "day": "2026-12-26",
+          "done": false,
+          "goal": "c991a27b-dff2-51f2-b518-de02ec28e914",
+          "id": "ca02567e-ce1c-5a40-9f86-e2f211b806fa",
+          "kind": "review",
+          "knowledgeId": "1c8ac3ca-3306-519f-9ec4-9ddc80da01cc",
+          "locked": false,
+          "minutes": 2,
+          "reviewCycle": "8d96054a-094e-57b4-8056-79ad3f6dab1f",
+          "reviewUnitId": "7bba4fb8-4ae7-5de5-a0df-fc5c712c1350",
+          "shared": [
+            "a9b2af9a-0f19-55c4-84a9-a3d113151dbe"
+          ],
+          "title": "D4合成学习 · 理解"
+        },
+        {
+          "day": "2026-12-26",
+          "done": false,
+          "goal": "c991a27b-dff2-51f2-b518-de02ec28e914",
+          "id": "46dac1e9-eda5-55a4-984e-49f51ff76cf9",
+          "kind": "review",
+          "knowledgeId": "1c8ac3ca-3306-519f-9ec4-9ddc80da01cc",
+          "locked": false,
+          "minutes": 2,
+          "reviewCycle": "d6b0fcd3-3c7e-50ab-b0e7-0fb519cdfaae",
+          "reviewUnitId": "01f8c122-77a2-5241-9c28-30dda63c8159",
+          "shared": [
+            "a9b2af9a-0f19-55c4-84a9-a3d113151dbe"
+          ],
+          "title": "D4合成学习 · 应用"
+        },
+        {
+          "day": "2026-12-28",
+          "done": false,
+          "goal": "c991a27b-dff2-51f2-b518-de02ec28e914",
+          "id": "3283ee39-05c7-5c07-b914-a97e6bb2e0b2",
+          "kind": "review",
+          "knowledgeId": "f805af2c-3600-5c56-9a4d-68099e870a94",
+          "locked": false,
+          "minutes": 2,
+          "reviewCycle": "5390dfa8-33ba-5a2c-82fb-11e078843d81",
+          "reviewUnitId": "99d4ccb7-b577-5fab-a1cd-91ca056189e9",
+          "shared": [],
+          "title": "D4合成学习 · 应用"
+        },
+        {
+          "day": "2026-12-28",
+          "done": false,
+          "goal": "c991a27b-dff2-51f2-b518-de02ec28e914",
+          "id": "d3079dba-61e1-5e7a-9c57-6fb77cebea15",
+          "kind": "review",
+          "knowledgeId": "f805af2c-3600-5c56-9a4d-68099e870a94",
+          "locked": false,
+          "minutes": 2,
+          "reviewCycle": "af925cf5-5449-5671-9082-1089b88644a0",
+          "reviewUnitId": "1cc476be-1ff8-5bf6-a06e-3c6e113a4d34",
+          "shared": [],
+          "title": "D4合成学习 · 理解"
+        }
+      ],
+      "latestFeedback": {
+        "at": "2026-12-26T16:44:00.294891+08:00",
+        "beforeVersion": 4,
+        "changes": [
+          {
+            "after": {
+              "day": "2026-12-26",
+              "done": false,
+              "goal": "c991a27b-dff2-51f2-b518-de02ec28e914",
+              "id": "46dac1e9-eda5-55a4-984e-49f51ff76cf9",
+              "kind": "review",
+              "knowledgeId": "1c8ac3ca-3306-519f-9ec4-9ddc80da01cc",
+              "locked": false,
+              "minutes": 2,
+              "reviewCycle": "d6b0fcd3-3c7e-50ab-b0e7-0fb519cdfaae",
+              "reviewUnitId": "01f8c122-77a2-5241-9c28-30dda63c8159",
+              "shared": [
+                "a9b2af9a-0f19-55c4-84a9-a3d113151dbe"
+              ],
+              "title": "D4合成学习 · 应用"
+            },
+            "before": {
+              "day": "2026-12-26",
+              "done": false,
+              "goal": "c991a27b-dff2-51f2-b518-de02ec28e914",
+              "id": "46dac1e9-eda5-55a4-984e-49f51ff76cf9",
+              "kind": "review",
+              "knowledgeId": "1c8ac3ca-3306-519f-9ec4-9ddc80da01cc",
+              "locked": false,
+              "minutes": 2,
+              "reviewCycle": "d6b0fcd3-3c7e-50ab-b0e7-0fb519cdfaae",
+              "reviewUnitId": "01f8c122-77a2-5241-9c28-30dda63c8159",
+              "shared": [],
+              "title": "D4合成学习 · 应用"
+            },
+            "id": "46dac1e9-eda5-55a4-984e-49f51ff76cf9",
+            "kind": "changed"
+          },
+          {
+            "after": {
+              "day": "2026-12-26",
+              "done": false,
+              "goal": "c991a27b-dff2-51f2-b518-de02ec28e914",
+              "id": "ca02567e-ce1c-5a40-9f86-e2f211b806fa",
+              "kind": "review",
+              "knowledgeId": "1c8ac3ca-3306-519f-9ec4-9ddc80da01cc",
+              "locked": false,
+              "minutes": 2,
+              "reviewCycle": "8d96054a-094e-57b4-8056-79ad3f6dab1f",
+              "reviewUnitId": "7bba4fb8-4ae7-5de5-a0df-fc5c712c1350",
+              "shared": [
+                "a9b2af9a-0f19-55c4-84a9-a3d113151dbe"
+              ],
+              "title": "D4合成学习 · 理解"
+            },
+            "before": {
+              "day": "2026-12-26",
+              "done": false,
+              "goal": "c991a27b-dff2-51f2-b518-de02ec28e914",
+              "id": "ca02567e-ce1c-5a40-9f86-e2f211b806fa",
+              "kind": "review",
+              "knowledgeId": "1c8ac3ca-3306-519f-9ec4-9ddc80da01cc",
+              "locked": false,
+              "minutes": 2,
+              "reviewCycle": "8d96054a-094e-57b4-8056-79ad3f6dab1f",
+              "reviewUnitId": "7bba4fb8-4ae7-5de5-a0df-fc5c712c1350",
+              "shared": [],
+              "title": "D4合成学习 · 理解"
+            },
+            "id": "ca02567e-ce1c-5a40-9f86-e2f211b806fa",
+            "kind": "changed"
+          }
+        ],
+        "conflicts": [],
+        "id": "aaf5b4c3-4751-570b-9d69-67949f9c52b9",
+        "reason": "goal-changed",
+        "status": "adjusted",
+        "version": 5
+      }
+    },
+    "mock": {
+      "id": "8c4724dd9b124ff1a06ba8a5df2fec2c",
+      "score": 78,
+      "max": 100,
+      "actualSubmitted": true,
+      "realSyntheticCalls": 1
+    },
+    "mockMetrics": {
+      "mock": [
+        {
+          "examId": "8c4724dd9b124ff1a06ba8a5df2fec2c",
+          "revision": 1,
+          "score": 78,
+          "maxScore": 100,
+          "provenance": "actual-submitted-mock",
+          "evidenceId": "9e170378-e5b0-5ebc-8e9a-a063c3622858",
+          "evidenceVersion": 1,
+          "status": "not-met",
+          "conditionId": "c06774d8-945f-58c9-9a46-eab0d4bfa85b"
+        }
+      ],
+      "official": [],
+      "independent": [
+        {
+          "taskId": "37be35b7-4515-4d32-85e3-cbd8d4d49a5e",
+          "criterionIndex": 0,
+          "dimension": "理解",
+          "qualified": true,
+          "score": null,
+          "status": "met",
+          "historyIndex": 0,
+          "assessmentVersion": 1,
+          "at": "2026-12-05T08:43:56.575077+00:00",
+          "assessmentScore": 4,
+          "assessmentScale": 4,
+          "confidence": "high",
+          "sufficient": true,
+          "criticalError": false,
+          "knowledgeId": "1c8ac3ca-3306-519f-9ec4-9ddc80da01cc",
+          "source": "学习日志",
+          "provenance": "independent-frozen-criterion",
+          "conditionId": "741e690d-1ce9-541f-9956-6340862ecaaf"
+        },
+        {
+          "taskId": "37be35b7-4515-4d32-85e3-cbd8d4d49a5e",
+          "criterionIndex": 1,
+          "dimension": "应用",
+          "qualified": true,
+          "score": null,
+          "status": "met",
+          "historyIndex": 1,
+          "assessmentVersion": 1,
+          "at": "2026-12-05T08:43:56.609195+00:00",
+          "assessmentScore": 4,
+          "assessmentScale": 4,
+          "confidence": "high",
+          "sufficient": true,
+          "criticalError": false,
+          "knowledgeId": "1c8ac3ca-3306-519f-9ec4-9ddc80da01cc",
+          "source": "学习日志",
+          "provenance": "independent-frozen-criterion",
+          "conditionId": "741e690d-1ce9-541f-9956-6340862ecaaf"
+        }
+      ]
+    },
+    "actualSharedReviewCycles": [
+      {
+        "day": "2026-12-26",
+        "done": false,
+        "goal": "c991a27b-dff2-51f2-b518-de02ec28e914",
+        "id": "ca02567e-ce1c-5a40-9f86-e2f211b806fa",
+        "kind": "review",
+        "knowledgeId": "1c8ac3ca-3306-519f-9ec4-9ddc80da01cc",
+        "locked": false,
+        "minutes": 2,
+        "reviewCycle": "8d96054a-094e-57b4-8056-79ad3f6dab1f",
+        "reviewUnitId": "7bba4fb8-4ae7-5de5-a0df-fc5c712c1350",
+        "shared": [
+          "a9b2af9a-0f19-55c4-84a9-a3d113151dbe"
+        ],
+        "title": "D4合成学习 · 理解"
+      },
+      {
+        "day": "2026-12-26",
+        "done": false,
+        "goal": "c991a27b-dff2-51f2-b518-de02ec28e914",
+        "id": "46dac1e9-eda5-55a4-984e-49f51ff76cf9",
+        "kind": "review",
+        "knowledgeId": "1c8ac3ca-3306-519f-9ec4-9ddc80da01cc",
+        "locked": false,
+        "minutes": 2,
+        "reviewCycle": "d6b0fcd3-3c7e-50ab-b0e7-0fb519cdfaae",
+        "reviewUnitId": "01f8c122-77a2-5241-9c28-30dda63c8159",
+        "shared": [
+          "a9b2af9a-0f19-55c4-84a9-a3d113151dbe"
+        ],
+        "title": "D4合成学习 · 应用"
+      }
+    ],
+    "locked": {
+      "title": "locked independent proof",
+      "goal": "ae15f22f-3e54-5f19-a03b-945d69b0ade2",
+      "shared": [],
+      "day": "2026-12-26",
+      "minutes": 15,
+      "done": false,
+      "locked": true,
+      "stageId": null,
+      "id": "b761c7ea-818c-5e1a-878d-fcfc0d283480",
+      "kind": "manual"
+    },
+    "restConflict": [
+      {
+        "code": "calendar-constraint",
+        "message": "任务与目标有效状态、预算、休息日或截止日冲突；可调整时间、范围或目标。",
+        "taskId": "66cf5ee9-37d4-5bb5-87ae-7bf4a7339b71",
+        "goalId": "ae15f22f-3e54-5f19-a03b-945d69b0ade2",
+        "day": "2026-12-27"
+      }
+    ],
+    "budgetConflict": [
+      {
+        "code": "workspace-budget",
+        "message": "共享工作区当天分钟超限；请增加时间或调整计划。",
+        "day": "2026-12-26"
+      },
+      {
+        "code": "goal-budget",
+        "message": "目标当天分钟超限或预算未设置。",
+        "goalId": "ae15f22f-3e54-5f19-a03b-945d69b0ade2",
+        "day": "2026-12-26"
+      }
+    ],
+    "historicalCompletion": {
+      "id": "ba540ab8-db92-5f6e-abd5-aa913f76070e",
+      "operation": "record-completion",
+      "at": "2026-12-26T08:44:00.169291+00:00",
+      "reason": null,
+      "assessmentFingerprint": "93a16442c84e554896ce8eefb82bbe411753812e59582060663cd04389fe3204",
+      "conditions": [
+        {
+          "id": "783f8596-755c-5670-a96f-f9b14f694a13",
+          "kind": "official-score",
+          "status": "met",
+          "observations": [
+            {
+              "evidenceId": "fa7c0fb1-fa78-5e00-ac54-9e92662889ad",
+              "evidenceVersion": 1,
+              "provenance": "user-attested-external",
+              "sourceProvided": true,
+              "score": 85,
+              "maxScore": 100,
+              "status": "met"
+            }
+          ],
+          "reason": "用户明确确认的外部成绩凭据，未联网核验；非模拟分数。",
+          "fingerprint": "5915a189b8bd776cedbccd164bb757c9a08525663f9211e7d06c7494ab9061a6"
+        }
+      ],
+      "metrics": {
+        "mock": [],
+        "official": [
+          {
+            "evidenceId": "fa7c0fb1-fa78-5e00-ac54-9e92662889ad",
+            "evidenceVersion": 1,
+            "provenance": "user-attested-external",
+            "sourceProvided": true,
+            "score": 85,
+            "maxScore": 100,
+            "status": "met",
+            "conditionId": "783f8596-755c-5670-a96f-f9b14f694a13"
+          }
+        ],
+        "independent": []
+      }
+    },
+    "originalFormalUnchanged": true,
+    "legacyForbidden": 409
+  },
+  "sameProductionHashes": true
+}

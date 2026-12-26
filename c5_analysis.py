@@ -100,11 +100,19 @@ def learning_context(db,ctx,allowed,gids,branches):
         if raw:planner=json.loads(raw)
     minutes=planner.get('budget',60) if planner else None
     rest=bool(planner and date.today().weekday() in planner.get('rest',[]))
-    scheduled=sum(x.get('minutes',0) for x in (planner or {}).get('tasks',[]) if x.get('day')==today and not x.get('done'))
+    plan_rows=(planner or {}).get('tasks',[])
+    if planner and planner.get('e1'):
+        import e1_goals,e1_schedule
+        records,finished=e1_schedule.review_records(db)
+        plan_rows=[x for x in plan_rows if e1_goals.route_goal_active(db,x.get('goal')) and
+            (x.get('kind')!='review' or x.get('reviewCycle') not in finished and records.get(x.get('reviewUnitId'),{}).get('cycle')==x.get('reviewCycle'))]
+    scheduled=sum(x.get('minutes',0) for x in plan_rows if x.get('day')==today and not x.get('done'))
     due_minutes=sum(u['minutes'] for u in due);left=max(0,(0 if rest else minutes)-scheduled) if minutes is not None else None
     goals=[]
     if db.dialect.has_table(db,'long_goals'):
-        for raw in db.scalars(text('SELECT snapshot FROM long_goals')):
+        import e1_goals
+        for uid,raw in db.execute(text('SELECT id,snapshot FROM long_goals')):
+            if not e1_goals.route_goal_active(db,uid):continue
             goal=json.loads(raw)
             if goal.get('deadline','')>=today and any(x.get('node') in targets and not x.get('done') and not x.get('skipped') for x in goal.get('stages',[])):goals.append(goal)
     repeats={n:0 for n in participants}
@@ -157,7 +165,7 @@ def parse_call(msg, schema=Output):
 class Service:
     def __init__(self,domains,usage):
         self.domains=domains;self.home=domains.home;self.active=domains.active;self.db=domains.db;self.usage=usage
-        self.plans={};self.tasks={};self.ignored={}
+        self.plans={};self.tasks={};self.ignored={};self.agent_grants=None
     def root_key(self,root):return guide_api.profile_id(root)
     def file(self,key):return c3.local_state_path(self.home/'analysis-checkpoints'/(key+'.json'))
     def task_map(self,key):
@@ -194,6 +202,10 @@ class Service:
         if p['_identity']!=key or p['_configuration']!=list(guide_scopes.config_key(profile)) or p['_policy']!=ctx['policy']['revision']:fail(409,'authority-changed','工作区、模型或读取权限已变化')
         scope,chain=guide_scopes.get_scope(p['scopeId'],key,profile,ctx)
         if scope['parentId']:fail(403,'child-readonly','子任务不得发起协调或批准')
+        if p.get('_s10GrantId'):
+            if self.agent_grants is None:fail(409,'agent-grant','任务预算授权服务不可用')
+            self.agent_grants.validate_scope(p['scopeId'],key,profile,ctx)
+            self.agent_grants.guard(p['_s10GrantId'],key,profile,ctx['policy']['revision'],p['scopeId'],p['_s10Capability'],p.get('_s10ConversationId'))
         skill=guide_skills.selected(db,p['skillId'],p['skillVersion'])
         if 'analyze_candidates' not in skill['capabilities']:fail(403,'skill-capability','Skill 未声明分析候选能力')
         ids=guide_scopes.eligible_chain(chain,ctx);gids=set(scope['galaxyIds'])
@@ -336,8 +348,12 @@ class Service:
             self.maps.before_send(root, ctx, p['_map'], self.task_map(key).values())
         chain=guide_scopes.get_scope(p['scopeId'],key,profile,ctx)[1];remaining=guide_scopes.public_scope(scope,chain,ctx)
         if p['maxCalls']>remaining['remainingCalls'] or p['maxInputChars']>remaining['remainingInputChars']:fail(429,'budget','父任务预算变化，请重新预览')
+        if p.get('_s10GrantId'):
+            grant=self.agent_grants.receipt(p['_s10GrantId'],key,profile,ctx['policy']['revision'],p['scopeId'],p['_s10Capability'],p.get('_s10ConversationId'))
+            if grant['remaining']['calls']<p['maxCalls'] or grant['remaining']['inputChars']<p['maxInputChars'] or grant['remaining']['outputTokens']<p['maxOutputTokens']:
+                fail(429,'agent-budget','任务预算已变，需重新预览')
         tasks=self.task_map(key)
-        if any(t['status']=='running' and t['scopeId']==p['scopeId'] for t in tasks.values()):fail(409,'running','此父任务已有运行中的协调任务')
+        if any(t['status']=='running'  and t['scopeId']==p['scopeId'] for t in tasks.values()):fail(409,'running','此父任务已有运行中的协调任务')
         if prior is None and len(tasks)>=100:fail(409,'task-limit','任务历史已达上限')
         uid=prior['id'] if prior else str(uuid4());branches=[]
         for b in p['_branches']:
@@ -390,12 +406,20 @@ class Service:
                     self.maps.before_send(root, ctx, t['_map'])
                 u=t['usage'];remaining=t['maxOutputTokens']-u['outputTokens']-t['_reserved'];cap=min(remaining,max(64,t['maxOutputTokens']//t['maxCalls']))
                 if t.get('_budgetViolation') or cap<1 or u['calls']>=t['maxCalls']:fail(429,'budget','协调调用或 Token 预算不足')
+                if t.get('_s10GrantId'):
+                    cap=min(cap,self.agent_grants.cap(t['_s10GrantId'],key,profile,ctx['policy']['revision'],t['scopeId'],t['_s10Capability'],t.get('_s10ConversationId')))
+                    if cap<1:fail(429,'agent-budget','任务输出预算已耗尽')
                 payload={**payload,'max_tokens':cap};cost=ai.wire_chars(payload)
                 if u['inputChars']+cost>t['maxInputChars']:fail(429,'budget','协调输入字符预算不足')
                 meter=ai.Message(mode=profile['mode'],endpoint=profile['endpoint'],model=b['model'],prompt='C5 scoped candidate',allowPaid=profile['mode']=='online')
                 fee=budget.amount(profile['mode'].upper()+'_FEE','0' if profile['mode']=='local' else '')
                 if t.get('maxFeeCents') is not None and (fee is None or u['estimatedFeeCents']+fee>t['maxFeeCents']):fail(429,'fee-budget','本任务费用预算不足，未外发')
-                guide_scopes.admit(b['scopeId'],None,'C5 scoped candidate',lambda _:cost,key,profile,ctx,lambda:self.usage(self.home,meter))
+                def charge():
+                    if t.get('_s10GrantId'):
+                        return self.agent_grants.admit(t['_s10GrantId'],key,profile,ctx['policy']['revision'],t['scopeId'],t['_s10Capability'],t.get('_s10ConversationId'),
+                            cost,cap,lambda:self.usage(self.home,meter))
+                    return self.usage(self.home,meter)
+                guide_scopes.admit(b['scopeId'],None,'C5 scoped candidate',lambda _:cost,key,profile,ctx,charge)
                 for acct in (u,b['usage']):
                     acct['calls']+=1;acct['inputChars']+=cost;acct['feeUnknown']|=fee is None;acct['estimatedFeeCents']+=fee or 0
                 t['_reserved']+=cap;self.save(key)
