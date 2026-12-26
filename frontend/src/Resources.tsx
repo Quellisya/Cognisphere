@@ -4,7 +4,7 @@ import { ExternalResources } from './ExternalResources'
 
 type Resource = {source:string, body:string, duplicate?:string}
 
-export function Resources({node,token,context,workspacePath}:{node:string,token:string,context:string,workspacePath?:string}) {
+export function Resources({node,token,context,workspacePath,showExternalRecommendations=true}:{node:string,token:string,context:string,workspacePath?:string;showExternalRecommendations?:boolean}) {
   const [items,list] = useState<Resource[]>([])
   const [preview,show] = useState<Resource>()
   const [file,choose] = useState<File>()
@@ -77,7 +77,7 @@ export function Resources({node,token,context,workspacePath}:{node:string,token:
       <pre style={{maxHeight:200,overflow:"auto",whiteSpace:"pre-wrap"}}>{preview.body}</pre>
       <button onClick={()=>load(file,true)}>关联资料</button>
     </>}
-    <ExternalResources context={context} save={file=>load(file,true)}/>
+    {showExternalRecommendations&&<ExternalResources context={context} save={file=>load(file,true)}/>}
     {items.map((item,index)=><details key={index}><summary>{item.source}</summary><pre style={{maxHeight:200,overflow:"auto",whiteSpace:"pre-wrap"}}>{item.body}</pre></details>)}
   </fieldset>
 }

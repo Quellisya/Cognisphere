@@ -1,0 +1,7 @@
+{
+  "status": "failed",
+  "scope": "owned actual synthetic HTTP; public live links unverified",
+  "indexSHA256": "51faf0c640c76f1d513cd7f90366359277723e53a1f3b7ab8ccc389522c8bf62",
+  "retainedSyntheticRoot": "C:\\Users\\JACK\\AppData\\Local\\Temp\\e2-independent-1kawgfj3",
+  "failure": "AssertionError((422, '{\"detail\":\"请求字段无效，请检查输入\"}'))"
+}

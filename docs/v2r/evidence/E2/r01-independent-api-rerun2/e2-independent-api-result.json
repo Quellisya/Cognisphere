@@ -1,0 +1,531 @@
+{
+  "status": "passed",
+  "scope": "owned actual synthetic HTTP; public live links unverified",
+  "indexSHA256": "51faf0c640c76f1d513cd7f90366359277723e53a1f3b7ab8ccc389522c8bf62",
+  "retainedSyntheticRoot": "C:\\Users\\JACK\\AppData\\Local\\Temp\\e2-independent-5lsx8264",
+  "api": {
+    "exam": {
+      "workspaceId": "8987276e-5995-415c-9c67-c6c3a80ae352",
+      "profileInstanceId": null,
+      "knowledgeId": "b28fd47a-8047-5919-b5f6-1142fed98389",
+      "context": {
+        "knowledgeId": "b28fd47a-8047-5919-b5f6-1142fed98389",
+        "noteId": "736fd6a6-d2f1-48c7-94ac-46f487c25a59",
+        "goalId": "58e2c80f-edf9-522c-8c7d-cdbc5339fc28",
+        "title": "CSAPP cache locality and blocked transpose",
+        "purposes": [
+          "knowledge",
+          "exam"
+        ],
+        "gaps": [
+          {
+            "conditionId": "d9731805-84a1-5f7d-af72-4d26e4271bb0",
+            "label": "synthetic independent application",
+            "knowledgeId": "b28fd47a-8047-5919-b5f6-1142fed98389",
+            "status": "pending",
+            "taskId": "50987bc5-0424-49cb-81a5-509c28e5990f",
+            "criterionIndex": 1
+          }
+        ],
+        "prerequisites": [
+          {
+            "knowledgeId": "79263f60-8c9f-5c49-9728-71f103c99fde",
+            "noteId": "f6c894c8-57f3-4f60-9f20-369a55299948",
+            "title": "C arrays and indexing",
+            "state": "met",
+            "actions": {
+              "continue": true,
+              "definition": true,
+              "resources": true,
+              "verify": true
+            }
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "csapp3e-memory-text",
+          "kind": "catalog",
+          "provider": "Pearson",
+          "site": "Pearson 官方书目",
+          "title": "Computer Systems: A Programmer’s Perspective（第 3 版）",
+          "chapter": "第 6 章 · The Memory Hierarchy",
+          "url": "https://www.pearson.com/en-us/subject-catalog/p/computer-systems-a-programmers-perspective/P200000003479/9780134123837",
+          "language": "en",
+          "fee": "paid",
+          "difficulty": "intermediate",
+          "prerequisite": {
+            "label": "建议先熟悉 C 数组索引；链接指向出版方书目，正版正文需另行取得。",
+            "state": "met"
+          },
+          "reason": "当前知识点涉及「高速缓存、缓存局部性」；适合作为备考／理解知识参考。完整存储层次章节适合按考试章节回顾；书目开放，不代表正文免费。",
+          "linkCheck": {
+            "status": "unchecked",
+            "checkedAt": null,
+            "httpStatus": null,
+            "reason": null
+          },
+          "saved": false,
+          "revision": 0,
+          "feedback": null
+        },
+        {
+          "id": "csapp3e-spatial-locality",
+          "kind": "catalog",
+          "provider": "Randal E. Bryant、David R. O’Hallaron",
+          "site": "CS:APP 官方站（Carnegie Mellon University）",
+          "title": "CS:APP 3e 空间局部性曲线",
+          "chapter": "第 6 章 · 图 6.43",
+          "url": "https://csapp.cs.cmu.edu/3e/ics3/mem/corei7linesize4x4.pdf",
+          "language": "en",
+          "fee": "free",
+          "difficulty": "intermediate",
+          "prerequisite": {
+            "label": "无指定前置。",
+            "state": "none"
+          },
+          "reason": "当前知识点涉及「高速缓存、缓存局部性」；适合作为备考／理解知识参考。用步长和吞吐率的原始图理解空间局部性，不是作答评分。",
+          "linkCheck": {
+            "status": "unchecked",
+            "checkedAt": null,
+            "httpStatus": null,
+            "reason": null
+          },
+          "saved": false,
+          "revision": 0,
+          "feedback": null
+        },
+        {
+          "id": "csapp3e-cache-address",
+          "kind": "catalog",
+          "provider": "Randal E. Bryant、David R. O’Hallaron",
+          "site": "CS:APP 官方站（Carnegie Mellon University）",
+          "title": "CS:APP 3e 高速缓存地址划分图",
+          "chapter": "第 6 章 · 图 6.25 的物理地址图",
+          "url": "https://csapp.cs.cmu.edu/3e/ics3/mem/physaddr.pdf",
+          "language": "en",
+          "fee": "free",
+          "difficulty": "beginner",
+          "prerequisite": {
+            "label": "无指定前置。",
+            "state": "none"
+          },
+          "reason": "当前知识点涉及「高速缓存」；适合作为备考／理解知识参考。用作者原图对照标记、组索引和块内偏移。",
+          "linkCheck": {
+            "status": "unchecked",
+            "checkedAt": null,
+            "httpStatus": null,
+            "reason": null
+          },
+          "saved": false,
+          "revision": 0,
+          "feedback": null
+        },
+        {
+          "id": "csapp3e-cache-lab-b",
+          "kind": "catalog",
+          "provider": "Randal E. Bryant、David R. O’Hallaron",
+          "site": "CS:APP 官方站（Carnegie Mellon University）",
+          "title": "CS:APP 3e Cache Lab：矩阵转置",
+          "chapter": "Cache Lab · §4.3 Part B: Optimizing Matrix Transpose",
+          "url": "https://csapp.cs.cmu.edu/3e/cachelab.pdf#page=4",
+          "language": "en",
+          "fee": "free",
+          "difficulty": "advanced",
+          "prerequisite": {
+            "label": "建议先掌握 C 数组索引及缓存局部性。",
+            "state": "unknown"
+          },
+          "reason": "当前知识点涉及「高速缓存、缓存局部性」。用官方转置任务检查相同结果下，不同访存顺序对未命中的影响。",
+          "linkCheck": {
+            "status": "unchecked",
+            "checkedAt": null,
+            "httpStatus": null,
+            "reason": null
+          },
+          "saved": false,
+          "revision": 0,
+          "feedback": null
+        },
+        {
+          "id": "csapp3e-memory-hierarchy",
+          "kind": "catalog",
+          "provider": "Randal E. Bryant、David R. O’Hallaron",
+          "site": "CS:APP 官方站（Carnegie Mellon University）",
+          "title": "CS:APP 3e 存储层次图",
+          "chapter": "第 6 章 · 图 6.21",
+          "url": "https://csapp.cs.cmu.edu/3e/ics3/mem/memhier.pdf",
+          "language": "en",
+          "fee": "free",
+          "difficulty": "beginner",
+          "prerequisite": {
+            "label": "无指定前置。",
+            "state": "none"
+          },
+          "reason": "当前知识点涉及「高速缓存」；适合作为备考／理解知识参考。按图区分各层存储及其相邻关系，适合快速查定义。",
+          "linkCheck": {
+            "status": "unchecked",
+            "checkedAt": null,
+            "httpStatus": null,
+            "reason": null
+          },
+          "saved": false,
+          "revision": 0,
+          "feedback": null
+        },
+        {
+          "id": "csapp3e-matrix-locality",
+          "kind": "catalog",
+          "provider": "Randal E. Bryant、David R. O’Hallaron",
+          "site": "CS:APP 官方站（Carnegie Mellon University）",
+          "title": "CS:APP 3e 矩阵乘法实验图",
+          "chapter": "第 6 章 · 图 6.46",
+          "url": "https://csapp.cs.cmu.edu/3e/ics3/mem/corei7mm.pdf",
+          "language": "en",
+          "fee": "free",
+          "difficulty": "advanced",
+          "prerequisite": {
+            "label": "建议理解缓存局部性。",
+            "state": "unknown"
+          },
+          "reason": "当前知识点涉及「缓存局部性」；适合作为备考参考。用于对照矩阵乘法实现的访存性能差异；不是矩阵转置题的答案。",
+          "linkCheck": {
+            "status": "unchecked",
+            "checkedAt": null,
+            "httpStatus": null,
+            "reason": null
+          },
+          "saved": false,
+          "revision": 0,
+          "feedback": null
+        },
+        {
+          "id": "csapp3e-cache-lab-a",
+          "kind": "catalog",
+          "provider": "Randal E. Bryant、David R. O’Hallaron",
+          "site": "CS:APP 官方站（Carnegie Mellon University）",
+          "title": "CS:APP 3e Cache Lab：缓存模拟",
+          "chapter": "Cache Lab · §4.2 Part A: Writing a Cache Simulator",
+          "url": "https://csapp.cs.cmu.edu/3e/cachelab.pdf#page=2",
+          "language": "en",
+          "fee": "free",
+          "difficulty": "intermediate",
+          "prerequisite": {
+            "label": "建议熟悉 C 数组索引。",
+            "state": "met"
+          },
+          "reason": "当前知识点涉及「高速缓存」。按官方题目将访问轨迹转成命中、未命中和替换记录。",
+          "linkCheck": {
+            "status": "unchecked",
+            "checkedAt": null,
+            "httpStatus": null,
+            "reason": null
+          },
+          "saved": false,
+          "revision": 0,
+          "feedback": null
+        }
+      ],
+      "saved": []
+    },
+    "practice": {
+      "workspaceId": "8987276e-5995-415c-9c67-c6c3a80ae352",
+      "profileInstanceId": null,
+      "knowledgeId": "3360bdf3-2348-5c44-a1c6-2b041fd71bb9",
+      "context": {
+        "knowledgeId": "3360bdf3-2348-5c44-a1c6-2b041fd71bb9",
+        "noteId": "260310e6-9f5c-4c3b-acd9-d7592e4b9e58",
+        "goalId": "54b3f7ed-cf73-53e0-aa08-f145d78e353f",
+        "title": "TensorFlow image classification and overfitting",
+        "purposes": [
+          "knowledge",
+          "practice"
+        ],
+        "gaps": [
+          {
+            "conditionId": "129ba2ad-8322-5067-ade6-bcc110da61a5",
+            "label": "synthetic independent application",
+            "knowledgeId": "3360bdf3-2348-5c44-a1c6-2b041fd71bb9",
+            "status": "pending",
+            "taskId": "c3a74514-44fa-42e2-8796-205d8bf89746",
+            "criterionIndex": 1
+          }
+        ],
+        "prerequisites": [
+          {
+            "knowledgeId": "8a992028-828b-5dc3-88be-e5dc727bafee",
+            "noteId": "4f8592a6-a4f7-4c64-b59e-646bbe833504",
+            "title": "TensorFlow data pipeline",
+            "state": "gap",
+            "actions": {
+              "continue": true,
+              "definition": true,
+              "resources": true,
+              "verify": true
+            },
+            "taskId": "412de5f3-952a-472e-a016-58768ef135d4",
+            "criterionIndex": 1
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "tf-image-classification-en",
+          "kind": "catalog",
+          "provider": "TensorFlow",
+          "site": "TensorFlow 官方文档",
+          "title": "TensorFlow Image classification",
+          "chapter": "Image classification · Create a dataset / Overfitting",
+          "url": "https://www.tensorflow.org/tutorials/images/classification?hl=en",
+          "language": "en",
+          "fee": "free",
+          "difficulty": "beginner",
+          "prerequisite": {
+            "label": "建议先能运行基础 Python。",
+            "state": "unknown"
+          },
+          "reason": "当前知识点涉及「图像分类、过拟合诊断」；适合作为项目实践参考。参照英文原版，核对训练与验证数据输入、以及过拟合的判断。",
+          "linkCheck": {
+            "status": "unchecked",
+            "checkedAt": null,
+            "httpStatus": null,
+            "reason": null
+          },
+          "saved": false,
+          "revision": 0,
+          "feedback": null
+        },
+        {
+          "id": "tf-image-classification-zh",
+          "kind": "catalog",
+          "provider": "TensorFlow",
+          "site": "TensorFlow 官方文档",
+          "title": "TensorFlow 图像分类",
+          "chapter": "图像分类 · 创建数据集／过拟合",
+          "url": "https://www.tensorflow.org/tutorials/images/classification?hl=zh-cn",
+          "language": "zh",
+          "fee": "free",
+          "difficulty": "beginner",
+          "prerequisite": {
+            "label": "建议先能运行基础 Python。",
+            "state": "unknown"
+          },
+          "reason": "当前知识点涉及「图像分类、过拟合诊断」；适合作为项目实践参考。参考中文官方示例，把目录标签、验证划分与图像分类结果连起来。",
+          "linkCheck": {
+            "status": "unchecked",
+            "checkedAt": null,
+            "httpStatus": null,
+            "reason": null
+          },
+          "saved": false,
+          "revision": 0,
+          "feedback": null
+        },
+        {
+          "id": "tf-data-pipeline",
+          "kind": "catalog",
+          "provider": "TensorFlow",
+          "site": "TensorFlow 官方文档",
+          "title": "TensorFlow tf.data 输入流水线指南",
+          "chapter": "tf.data: Build TensorFlow input pipelines · Dataset abstraction",
+          "url": "https://www.tensorflow.org/guide/data",
+          "language": "en",
+          "fee": "free",
+          "difficulty": "intermediate",
+          "prerequisite": {
+            "label": "建议先掌握基础 Python。",
+            "state": "unknown"
+          },
+          "reason": "当前正式前置有待核验项「数据输入流水线」；适合作为理解知识／项目实践参考。核对样本与标签怎样组成 Dataset，以及怎样组织输入变换。",
+          "linkCheck": {
+            "status": "unchecked",
+            "checkedAt": null,
+            "httpStatus": null,
+            "reason": null
+          },
+          "saved": false,
+          "revision": 0,
+          "feedback": null
+        },
+        {
+          "id": "tf-overfit-zh",
+          "kind": "catalog",
+          "provider": "TensorFlow",
+          "site": "TensorFlow 官方文档",
+          "title": "TensorFlow 过拟合与欠拟合",
+          "chapter": "过拟合与欠拟合 · 演示过拟合／防止过拟合",
+          "url": "https://www.tensorflow.org/tutorials/keras/overfit_and_underfit?hl=zh-cn",
+          "language": "zh",
+          "fee": "free",
+          "difficulty": "advanced",
+          "prerequisite": {
+            "label": "建议先能解释训练集与验证集的用途和区别。",
+            "state": "unknown"
+          },
+          "reason": "当前知识点涉及「过拟合诊断」；适合作为理解知识／项目实践参考。对照训练和验证曲线，判断项目诊断是否把过拟合与欠拟合区分开。",
+          "linkCheck": {
+            "status": "unchecked",
+            "checkedAt": null,
+            "httpStatus": null,
+            "reason": null
+          },
+          "saved": false,
+          "revision": 0,
+          "feedback": null
+        },
+        {
+          "id": "tf-load-images-en",
+          "kind": "catalog",
+          "provider": "TensorFlow",
+          "site": "TensorFlow 官方文档",
+          "title": "TensorFlow Load and preprocess images",
+          "chapter": "Load data using a Keras utility · Create a dataset",
+          "url": "https://www.tensorflow.org/tutorials/load_data/images?hl=en",
+          "language": "en",
+          "fee": "free",
+          "difficulty": "intermediate",
+          "prerequisite": {
+            "label": "建议能读懂基础 Python。",
+            "state": "unknown"
+          },
+          "reason": "当前正式前置有待核验项「数据输入流水线」；适合作为项目实践参考。对照官方目录输入与验证划分示例，核查项目的输入处理。",
+          "linkCheck": {
+            "status": "unchecked",
+            "checkedAt": null,
+            "httpStatus": null,
+            "reason": null
+          },
+          "saved": false,
+          "revision": 0,
+          "feedback": null
+        },
+        {
+          "id": "tf-load-images-zh",
+          "kind": "catalog",
+          "provider": "TensorFlow",
+          "site": "TensorFlow 官方文档",
+          "title": "TensorFlow 加载和预处理图像",
+          "chapter": "加载和预处理图像 · 使用 Keras 实用工具加载数据／创建数据集",
+          "url": "https://www.tensorflow.org/tutorials/load_data/images?hl=zh-cn",
+          "language": "zh",
+          "fee": "free",
+          "difficulty": "intermediate",
+          "prerequisite": {
+            "label": "建议能读懂基础 Python。",
+            "state": "unknown"
+          },
+          "reason": "当前正式前置有待核验项「数据输入流水线」；适合作为项目实践参考。适合补齐目录标签、训练／验证划分和独立的数据输入流程。",
+          "linkCheck": {
+            "status": "unchecked",
+            "checkedAt": null,
+            "httpStatus": null,
+            "reason": null
+          },
+          "saved": false,
+          "revision": 0,
+          "feedback": null
+        }
+      ],
+      "saved": []
+    },
+    "unrelated": {
+      "workspaceId": "8987276e-5995-415c-9c67-c6c3a80ae352",
+      "profileInstanceId": null,
+      "knowledgeId": "a41e8af1-775d-59a6-84b1-f847bb5b2371",
+      "context": {
+        "knowledgeId": "a41e8af1-775d-59a6-84b1-f847bb5b2371",
+        "noteId": "b926f541-5ec1-4066-979f-d24e8118e559",
+        "goalId": null,
+        "title": "Unrelated ancient literature",
+        "purposes": [],
+        "gaps": [],
+        "prerequisites": []
+      },
+      "items": [],
+      "saved": []
+    },
+    "filterCases": 13,
+    "privateLink": {
+      "id": "e2-private-8f2ee18405a060e20b8bf63d2c1c2d8f459e82eea7876a3bf05256b56772fb05",
+      "kind": "private-link",
+      "provider": "私人链接",
+      "title": "E2 owned synthetic private source",
+      "url": "https://example.com/e2?private=E2_PRIVATE_QUERY",
+      "linkCheck": {
+        "status": "unchecked",
+        "checkedAt": null,
+        "httpStatus": null,
+        "reason": null
+      },
+      "saved": true,
+      "revision": 1,
+      "feedback": null
+    },
+    "protectedUnchanged": true
+  },
+  "checker": {
+    "observations": [
+      {
+        "status": "reachable",
+        "checkedAt": "2026-12-26T10:34:29.395624+00:00",
+        "httpStatus": 200,
+        "reason": null
+      },
+      {
+        "status": "invalid",
+        "checkedAt": "2026-12-26T10:34:29.452228+00:00",
+        "httpStatus": 404,
+        "reason": "not-found"
+      },
+      {
+        "status": "unverified",
+        "checkedAt": "2026-12-26T10:34:29.524519+00:00",
+        "httpStatus": 403,
+        "reason": "permission"
+      },
+      {
+        "status": "invalid",
+        "checkedAt": "2026-12-26T10:34:29.729795+00:00",
+        "httpStatus": 410,
+        "reason": "not-found"
+      }
+    ],
+    "resourceId": "csapp3e-memory-text",
+    "peer": [
+      {
+        "status": 200,
+        "path": "/owned-e2-check",
+        "headers": {
+          "Host": "127.0.0.1:49955",
+          "Accept-Encoding": "identity"
+        }
+      },
+      {
+        "status": 404,
+        "path": "/owned-e2-check",
+        "headers": {
+          "Host": "127.0.0.1:49955",
+          "Accept-Encoding": "identity"
+        }
+      },
+      {
+        "status": 403,
+        "path": "/owned-e2-check",
+        "headers": {
+          "Host": "127.0.0.1:49955",
+          "Accept-Encoding": "identity"
+        }
+      },
+      {
+        "status": 410,
+        "path": "/owned-e2-check",
+        "headers": {
+          "Host": "127.0.0.1:49955",
+          "Accept-Encoding": "identity"
+        }
+      }
+    ],
+    "privateVerifyStatus": 200
+  },
+  "coldRestartVerified": true
+}

@@ -1,0 +1,66 @@
+[
+  {
+    "url": "http://127.0.0.1/",
+    "result": [
+      "unverified",
+      null,
+      "unsafe-destination"
+    ]
+  },
+  {
+    "url": "http://169.254.169.254/",
+    "result": [
+      "unverified",
+      null,
+      "unsafe-destination"
+    ]
+  },
+  {
+    "url": "http://[::1]/",
+    "result": [
+      "unverified",
+      null,
+      "unsafe-destination"
+    ]
+  },
+  {
+    "url": "http://10.0.0.1/",
+    "result": [
+      "unverified",
+      null,
+      "unsafe-destination"
+    ]
+  },
+  {
+    "url": "http://[::ffff:8.8.8.8]/",
+    "result": [
+      "unverified",
+      null,
+      "unsafe-destination"
+    ]
+  },
+  {
+    "url": "https://example.com/?private=fixture",
+    "result": [
+      "unverified",
+      null,
+      "unsafe-url"
+    ]
+  },
+  {
+    "url": "https://user:pass@example.com/",
+    "result": [
+      "unverified",
+      null,
+      "unsafe-destination"
+    ]
+  },
+  {
+    "url": "http://a.local/",
+    "result": [
+      "unverified",
+      null,
+      "unsafe-destination"
+    ]
+  }
+]

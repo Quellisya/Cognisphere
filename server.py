@@ -1127,13 +1127,14 @@ async def stop_inspection_schedule():
     if _inspection_periodic:_inspection_periodic.cancel()
     await asyncio.to_thread(inspection.shutdown)
 
-import e1_goals,e1_schedule,s10_grants,s10_agent_actions
+import e1_goals,e1_schedule,s10_grants,s10_agent_actions,e2_resources
 agent_grants=s10_grants.Service(home,active_workspace,database,d2_activation)
 analyses.agent_grants=agent_grants
 app.include_router(agent_grants.routes(authorize))
 app.include_router(s10_agent_actions.Service(agent_grants,domains,analyses).routes(authorize))
 app.include_router(e1_goals.router(active_workspace,database,authorize))
 app.include_router(e1_schedule.Service().routes(authorize,active_workspace,database))
+app.include_router(e2_resources.router(home,active_workspace,database,authorize))
 app.include_router(guide_api.router(home,active_workspace,database,authorize,usage,materials,changes,domains,journal,agent_grants))
 app.include_router(library_api.router(home,active_workspace,database,authorize))
 app.include_router(public_sharing.c2_router(home,active_workspace,database,authorize))

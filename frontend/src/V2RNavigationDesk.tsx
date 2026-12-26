@@ -117,7 +117,7 @@ export function NavigationDesk({path,token,workspaceId,revision,initialPlotId,ac
         </div>
         <aside className="v2r-nav-inspector" aria-label="知识详情">
           {selected?<article aria-label="所选知识" data-testid="v2r-nav-selection"><small>当前知识</small><h3>{selected.name}</h3><p>{data.planets.find(p=>p.id===selected.planetId)?.name} · {selected.status==='unlocked'?'已解锁建设':'待建'}</p>
-            {onOpenAssessment&&<button className="v2r-nav-action" onClick={()=>onOpenAssessment({knowledgeId:selected.knowledgeId,plotId:selected.id})}>查看学习成果与核验 · {selected.name}</button>}
+            {onOpenAssessment&&<><button className="v2r-nav-action" onClick={()=>onOpenAssessment({knowledgeId:selected.knowledgeId,plotId:selected.id})}>查看学习成果与核验 · {selected.name}</button><small>成果评估中可按需查看可信外部资源及前置证据缺口。</small></>}
             {selected.noteId&&!selected.sourceMissing&&(onOpenAssessment?<details><summary>原始笔记佐证（可选）</summary><button onClick={()=>onRead(selected.noteId,selected.id)}>打开原始笔记 · {selected.name}</button></details>:<button className="v2r-nav-action" onClick={()=>onRead(selected.noteId,selected.id)}>打开原始笔记 · {selected.name}</button>)}
             <button onClick={()=>onLocate(selected.planetId,selected.id)}>星图定位 · {selected.name}</button>
             {!!outgoing.length&&<><h4>正式关系</h4><ul aria-label="正式有向关系">{outgoing.slice(0,12).map(e=>{const target=byKnowledge.get(e.target);return target?<li key={e.id}><button onClick={()=>choose(target)}>沿正式关系查看 · {target.name}</button> · {e.kind}</li>:null})}</ul></>}

@@ -300,3 +300,24 @@ test_e1_schedule.py text eol=crlf
 # Exact tested terminal blank lines are deliberately retained.
 qa/e1_native_actual_browser.py -whitespace
 s10_agent_actions.py -whitespace
+
+# E2 R01: exact source checkouts and original failed QA evidence.
+docs/v2r/evidence/E2/** -text -whitespace
+e2_resource_catalog.py -text -whitespace
+e2_resource_match.py -text -whitespace
+e2_resources.py text eol=lf
+frontend/src/App.tsx text eol=crlf
+frontend/src/E1AssessmentRoute.tsx text eol=crlf
+frontend/src/E1GoalPanel.tsx text eol=lf
+frontend/src/E2ResourceClient.ts text eol=lf
+frontend/src/E2ResourcePanel.test.tsx text eol=lf
+frontend/src/E2ResourcePanel.tsx text eol=lf
+frontend/src/Resources.tsx text eol=crlf
+frontend/src/V2RNavigationDesk.tsx text eol=crlf
+frontend/src/e2-resources.css text eol=lf
+qa/e2_independent_api.py -text -whitespace
+qa/e2_independent_browser.py -text -whitespace
+qa/e2_independent_fixture.py -text -whitespace
+qa/e2_resource_match_unit.py -text -whitespace
+qa/e2_resources_unit.py text eol=lf
+server.py text eol=lf

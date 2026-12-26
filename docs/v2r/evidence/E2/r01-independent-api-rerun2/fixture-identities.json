@@ -1,0 +1,510 @@
+{
+  "notes": {
+    "array": {
+      "id": "f6c894c8-57f3-4f60-9f20-369a55299948",
+      "body": "# C arrays and indexing\n\nSynthetic prerequisite about C arrays, indexing and addresses.",
+      "source": "D4 independent synthetic C arrays and indexing",
+      "expected_version": "5a281414b5a0b35d2fb65ba5e4274d577134784059aa4c8c4dcf421b8c100373"
+    },
+    "cache": {
+      "id": "736fd6a6-d2f1-48c7-94ac-46f487c25a59",
+      "body": "# CSAPP cache locality and blocked transpose\n\nSynthetic exam review on cache mapping, locality, transpose and memory hierarchy.",
+      "source": "D4 independent synthetic CSAPP cache locality and blocked transpose",
+      "expected_version": "61875b94e4d0cb3d71e9bb1101b02924f8754cbe42dc7e7318708fe97882b40e"
+    },
+    "data": {
+      "id": "4f8592a6-a4f7-4c64-b59e-646bbe833504",
+      "body": "# TensorFlow data pipeline\n\nSynthetic practice on data, labels and train-validation split.",
+      "source": "D4 independent synthetic TensorFlow data pipeline",
+      "expected_version": "c29748aa4db6114974b4a0850368d87c1ac29eeb272afb428cfef8440a3d65f9"
+    },
+    "practice": {
+      "id": "260310e6-9f5c-4c3b-acd9-d7592e4b9e58",
+      "body": "# TensorFlow image classification and overfitting\n\nSynthetic practice on image classification, overfitting, keras and validation.",
+      "source": "D4 independent synthetic TensorFlow image classification and overfitting",
+      "expected_version": "0e97428a58ac8427bdca8c2ed241c3d5bbe8f344b82a32ed024ba00194714632"
+    },
+    "other": {
+      "id": "b926f541-5ec1-4066-979f-d24e8118e559",
+      "body": "# Unrelated ancient literature\n\nSynthetic unrelated text. E2_NOT_AUTHORIZED_OTHER_NODE",
+      "source": "D4 independent synthetic Unrelated ancient literature",
+      "expected_version": "6b33d11cfbf2707001912f1f0df7f975026432bf9ad9265b031e7a0eb95b976c"
+    }
+  },
+  "plots": {
+    "array": {
+      "id": "plot:79263f60-8c9f-5c49-9728-71f103c99fde",
+      "knowledgeId": "79263f60-8c9f-5c49-9728-71f103c99fde",
+      "sourceNoteId": "f6c894c8-57f3-4f60-9f20-369a55299948",
+      "noteRefs": [
+        "f6c894c8-57f3-4f60-9f20-369a55299948"
+      ],
+      "planetId": "0da48cad-a832-5f51-ba51-964578b1eca4",
+      "x": -60,
+      "z": -64,
+      "scale": 1,
+      "name": "C arrays and indexing",
+      "recipe": {
+        "version": 1,
+        "artRevision": 2,
+        "seed": 1322905429,
+        "archetype": "rotunda",
+        "style": "slate",
+        "components": {
+          "window": 0,
+          "roof": 0,
+          "equipment": 2
+        }
+      },
+      "regionId": "region:0da48cad-a832-5f51-ba51-964578b1eca4:0:0",
+      "cityId": "city:0da48cad-a832-5f51-ba51-964578b1eca4:0:0",
+      "districtId": "district:0da48cad-a832-5f51-ba51-964578b1eca4:0:0",
+      "noteId": "f6c894c8-57f3-4f60-9f20-369a55299948",
+      "noteIds": [
+        "f6c894c8-57f3-4f60-9f20-369a55299948"
+      ],
+      "sourceMissing": false,
+      "evidenceTaskIds": [],
+      "status": "pending",
+      "stage": 0
+    },
+    "cache": {
+      "id": "plot:b28fd47a-8047-5919-b5f6-1142fed98389",
+      "knowledgeId": "b28fd47a-8047-5919-b5f6-1142fed98389",
+      "sourceNoteId": "736fd6a6-d2f1-48c7-94ac-46f487c25a59",
+      "noteRefs": [
+        "736fd6a6-d2f1-48c7-94ac-46f487c25a59"
+      ],
+      "planetId": "0da48cad-a832-5f51-ba51-964578b1eca4",
+      "x": -36,
+      "z": -64,
+      "scale": 1,
+      "name": "CSAPP cache locality and blocked transpose",
+      "recipe": {
+        "version": 1,
+        "artRevision": 2,
+        "seed": 2511045906,
+        "archetype": "terrace",
+        "style": "copper",
+        "components": {
+          "window": 1,
+          "roof": 0,
+          "equipment": 2
+        }
+      },
+      "regionId": "region:0da48cad-a832-5f51-ba51-964578b1eca4:0:0",
+      "cityId": "city:0da48cad-a832-5f51-ba51-964578b1eca4:0:0",
+      "districtId": "district:0da48cad-a832-5f51-ba51-964578b1eca4:0:0",
+      "noteId": "736fd6a6-d2f1-48c7-94ac-46f487c25a59",
+      "noteIds": [
+        "736fd6a6-d2f1-48c7-94ac-46f487c25a59"
+      ],
+      "sourceMissing": false,
+      "evidenceTaskIds": [],
+      "status": "pending",
+      "stage": 0
+    },
+    "data": {
+      "id": "plot:8a992028-828b-5dc3-88be-e5dc727bafee",
+      "knowledgeId": "8a992028-828b-5dc3-88be-e5dc727bafee",
+      "sourceNoteId": "4f8592a6-a4f7-4c64-b59e-646bbe833504",
+      "noteRefs": [
+        "4f8592a6-a4f7-4c64-b59e-646bbe833504"
+      ],
+      "planetId": "6d529569-eec8-5f7c-b41d-907a067208dd",
+      "x": -60,
+      "z": -64,
+      "scale": 1,
+      "name": "TensorFlow data pipeline",
+      "recipe": {
+        "version": 1,
+        "artRevision": 2,
+        "seed": 583000765,
+        "archetype": "terrace",
+        "style": "jade",
+        "components": {
+          "window": 0,
+          "roof": 1,
+          "equipment": 1
+        }
+      },
+      "regionId": "region:6d529569-eec8-5f7c-b41d-907a067208dd:0:0",
+      "cityId": "city:6d529569-eec8-5f7c-b41d-907a067208dd:0:0",
+      "districtId": "district:6d529569-eec8-5f7c-b41d-907a067208dd:0:0",
+      "noteId": "4f8592a6-a4f7-4c64-b59e-646bbe833504",
+      "noteIds": [
+        "4f8592a6-a4f7-4c64-b59e-646bbe833504"
+      ],
+      "sourceMissing": false,
+      "evidenceTaskIds": [],
+      "status": "pending",
+      "stage": 0
+    },
+    "practice": {
+      "id": "plot:3360bdf3-2348-5c44-a1c6-2b041fd71bb9",
+      "knowledgeId": "3360bdf3-2348-5c44-a1c6-2b041fd71bb9",
+      "sourceNoteId": "260310e6-9f5c-4c3b-acd9-d7592e4b9e58",
+      "noteRefs": [
+        "260310e6-9f5c-4c3b-acd9-d7592e4b9e58"
+      ],
+      "planetId": "6d529569-eec8-5f7c-b41d-907a067208dd",
+      "x": -36,
+      "z": -64,
+      "scale": 1,
+      "name": "TensorFlow image classification and overfitting",
+      "recipe": {
+        "version": 1,
+        "artRevision": 2,
+        "seed": 2688688163,
+        "archetype": "terrace",
+        "style": "jade",
+        "components": {
+          "window": 1,
+          "roof": 1,
+          "equipment": 2
+        }
+      },
+      "regionId": "region:6d529569-eec8-5f7c-b41d-907a067208dd:0:0",
+      "cityId": "city:6d529569-eec8-5f7c-b41d-907a067208dd:0:0",
+      "districtId": "district:6d529569-eec8-5f7c-b41d-907a067208dd:0:0",
+      "noteId": "260310e6-9f5c-4c3b-acd9-d7592e4b9e58",
+      "noteIds": [
+        "260310e6-9f5c-4c3b-acd9-d7592e4b9e58"
+      ],
+      "sourceMissing": false,
+      "evidenceTaskIds": [],
+      "status": "pending",
+      "stage": 0
+    },
+    "other": {
+      "id": "plot:a41e8af1-775d-59a6-84b1-f847bb5b2371",
+      "knowledgeId": "a41e8af1-775d-59a6-84b1-f847bb5b2371",
+      "sourceNoteId": "b926f541-5ec1-4066-979f-d24e8118e559",
+      "noteRefs": [
+        "b926f541-5ec1-4066-979f-d24e8118e559"
+      ],
+      "planetId": "6d529569-eec8-5f7c-b41d-907a067208dd",
+      "x": -12,
+      "z": -64,
+      "scale": 1,
+      "name": "Unrelated ancient literature",
+      "recipe": {
+        "version": 1,
+        "artRevision": 2,
+        "seed": 2826164080,
+        "archetype": "arcade",
+        "style": "copper",
+        "components": {
+          "window": 1,
+          "roof": 2,
+          "equipment": 1
+        }
+      },
+      "regionId": "region:6d529569-eec8-5f7c-b41d-907a067208dd:0:0",
+      "cityId": "city:6d529569-eec8-5f7c-b41d-907a067208dd:0:0",
+      "districtId": "district:6d529569-eec8-5f7c-b41d-907a067208dd:0:0",
+      "noteId": "b926f541-5ec1-4066-979f-d24e8118e559",
+      "noteIds": [
+        "b926f541-5ec1-4066-979f-d24e8118e559"
+      ],
+      "sourceMissing": false,
+      "evidenceTaskIds": [],
+      "status": "pending",
+      "stage": 0
+    }
+  },
+  "goals": {
+    "exam": {
+      "id": "58e2c80f-edf9-522c-8c7d-cdbc5339fc28",
+      "revision": 1,
+      "state": "active",
+      "types": [
+        "知识",
+        "考试"
+      ],
+      "scope": "CSAPP final examination",
+      "deadline": "2027-01-25",
+      "outcome": "examination cache mapping",
+      "dayBudgetMinutes": 30,
+      "restDays": [],
+      "conditionMode": "all",
+      "conditions": [
+        {
+          "id": "d9731805-84a1-5f7d-af72-4d26e4271bb0",
+          "kind": "independent-criterion",
+          "label": "synthetic independent application",
+          "operator": "verified",
+          "threshold": null,
+          "scale": null,
+          "knowledgeId": "b28fd47a-8047-5919-b5f6-1142fed98389",
+          "taskId": "50987bc5-0424-49cb-81a5-509c28e5990f",
+          "criterionIndex": 1,
+          "personalScope": null
+        }
+      ],
+      "stageRecords": [
+        {
+          "id": "8053cce9-8072-5ff5-8e49-b5d08468bb2d",
+          "title": "C arrays and indexing",
+          "knowledgeId": "79263f60-8c9f-5c49-9728-71f103c99fde",
+          "taskId": null,
+          "nodeId": "79263f60-8c9f-5c49-9728-71f103c99fde",
+          "done": false,
+          "skipped": ""
+        },
+        {
+          "id": "4056eb5b-625f-5ade-b075-570826420159",
+          "title": "CSAPP cache locality and blocked transpose",
+          "knowledgeId": "b28fd47a-8047-5919-b5f6-1142fed98389",
+          "taskId": null,
+          "nodeId": "b28fd47a-8047-5919-b5f6-1142fed98389",
+          "done": false,
+          "skipped": ""
+        }
+      ],
+      "history": [
+        {
+          "id": "6a6e2576-38ea-59e4-8313-2c37be17e871",
+          "operation": "create",
+          "at": "2026-12-26T10:34:28.439596+00:00",
+          "removedConditionIds": [],
+          "reason": null
+        }
+      ],
+      "evidence": [],
+      "assessment": {
+        "status": "pending",
+        "conditions": [
+          {
+            "id": "d9731805-84a1-5f7d-af72-4d26e4271bb0",
+            "kind": "independent-criterion",
+            "status": "pending",
+            "observations": [
+              {
+                "taskId": "50987bc5-0424-49cb-81a5-509c28e5990f",
+                "criterionIndex": 1,
+                "dimension": "应用",
+                "qualified": false,
+                "score": null,
+                "status": "pending",
+                "knowledgeId": "b28fd47a-8047-5919-b5f6-1142fed98389",
+                "source": "学习日志",
+                "provenance": "independent-frozen-criterion"
+              }
+            ],
+            "reason": "按冻结标准及当前独立证据判定，不计算虚构掌握分。",
+            "fingerprint": "916a036840fa1d76c7b521b372cfc7268b78581535eeba4bee46cb1850a47a10"
+          }
+        ],
+        "metrics": {
+          "mock": [],
+          "official": [],
+          "independent": [
+            {
+              "taskId": "50987bc5-0424-49cb-81a5-509c28e5990f",
+              "criterionIndex": 1,
+              "dimension": "应用",
+              "qualified": false,
+              "score": null,
+              "status": "pending",
+              "knowledgeId": "b28fd47a-8047-5919-b5f6-1142fed98389",
+              "source": "学习日志",
+              "provenance": "independent-frozen-criterion",
+              "conditionId": "d9731805-84a1-5f7d-af72-4d26e4271bb0"
+            }
+          ]
+        },
+        "fingerprint": "87f9d883adf9084e8dcb843d3d706c1a8db600f6b00d461795a4ccf98c249b4f"
+      },
+      "currentStatus": "pending",
+      "effectiveActive": true
+    },
+    "practice": {
+      "id": "54b3f7ed-cf73-53e0-aa08-f145d78e353f",
+      "revision": 1,
+      "state": "active",
+      "types": [
+        "知识",
+        "实践"
+      ],
+      "scope": "TensorFlow image classification practice",
+      "deadline": "2027-01-25",
+      "outcome": "implement train-validation workflow",
+      "dayBudgetMinutes": 30,
+      "restDays": [],
+      "conditionMode": "all",
+      "conditions": [
+        {
+          "id": "129ba2ad-8322-5067-ade6-bcc110da61a5",
+          "kind": "independent-criterion",
+          "label": "synthetic independent application",
+          "operator": "verified",
+          "threshold": null,
+          "scale": null,
+          "knowledgeId": "3360bdf3-2348-5c44-a1c6-2b041fd71bb9",
+          "taskId": "c3a74514-44fa-42e2-8796-205d8bf89746",
+          "criterionIndex": 1,
+          "personalScope": null
+        }
+      ],
+      "stageRecords": [
+        {
+          "id": "3f7da0b8-0c94-530d-a7ab-140a617402a7",
+          "title": "TensorFlow data pipeline",
+          "knowledgeId": "8a992028-828b-5dc3-88be-e5dc727bafee",
+          "taskId": null,
+          "nodeId": "8a992028-828b-5dc3-88be-e5dc727bafee",
+          "done": false,
+          "skipped": ""
+        },
+        {
+          "id": "ada69b08-d599-5c69-a1ad-e06de805df83",
+          "title": "TensorFlow image classification and overfitting",
+          "knowledgeId": "3360bdf3-2348-5c44-a1c6-2b041fd71bb9",
+          "taskId": null,
+          "nodeId": "3360bdf3-2348-5c44-a1c6-2b041fd71bb9",
+          "done": false,
+          "skipped": ""
+        }
+      ],
+      "history": [
+        {
+          "id": "01ecc61c-c784-5624-ae7f-e9194a9a7a8b",
+          "operation": "create",
+          "at": "2026-12-26T10:34:28.564801+00:00",
+          "removedConditionIds": [],
+          "reason": null
+        }
+      ],
+      "evidence": [],
+      "assessment": {
+        "status": "pending",
+        "conditions": [
+          {
+            "id": "129ba2ad-8322-5067-ade6-bcc110da61a5",
+            "kind": "independent-criterion",
+            "status": "pending",
+            "observations": [
+              {
+                "taskId": "c3a74514-44fa-42e2-8796-205d8bf89746",
+                "criterionIndex": 1,
+                "dimension": "应用",
+                "qualified": false,
+                "score": null,
+                "status": "pending",
+                "knowledgeId": "3360bdf3-2348-5c44-a1c6-2b041fd71bb9",
+                "source": "学习日志",
+                "provenance": "independent-frozen-criterion"
+              }
+            ],
+            "reason": "按冻结标准及当前独立证据判定，不计算虚构掌握分。",
+            "fingerprint": "57d4066a3aca2492625a6249b4c5badbbee0d7887ddfd5fafc6d16c5aeb33d18"
+          }
+        ],
+        "metrics": {
+          "mock": [],
+          "official": [],
+          "independent": [
+            {
+              "taskId": "c3a74514-44fa-42e2-8796-205d8bf89746",
+              "criterionIndex": 1,
+              "dimension": "应用",
+              "qualified": false,
+              "score": null,
+              "status": "pending",
+              "knowledgeId": "3360bdf3-2348-5c44-a1c6-2b041fd71bb9",
+              "source": "学习日志",
+              "provenance": "independent-frozen-criterion",
+              "conditionId": "129ba2ad-8322-5067-ade6-bcc110da61a5"
+            }
+          ]
+        },
+        "fingerprint": "70c9ec1bff47344021fb1d5937307b4fb43fef9e22d846bd4aaf10311c23c156"
+      },
+      "currentStatus": "pending",
+      "effectiveActive": true
+    }
+  },
+  "tasks": {
+    "array": {
+      "id": "a73f7460-9b57-4975-90e9-e013a80ffa69",
+      "core": false,
+      "body_id": "79263f60-8c9f-5c49-9728-71f103c99fde",
+      "source": "学习日志",
+      "evidence": "D4 synthetic explicitly verified",
+      "scope": "D4合成学习",
+      "difficulty": "普通知识学习",
+      "output": "合成回答",
+      "criteria": [
+        {
+          "dimension": "理解",
+          "standard": "明确说明"
+        },
+        {
+          "dimension": "应用",
+          "standard": "独立应用"
+        }
+      ]
+    },
+    "data": {
+      "id": "412de5f3-952a-472e-a016-58768ef135d4",
+      "core": false,
+      "body_id": "8a992028-828b-5dc3-88be-e5dc727bafee",
+      "source": "学习日志",
+      "evidence": "G3 synthetic partial criterion",
+      "scope": "G3合成虚拟内存",
+      "difficulty": "普通知识学习",
+      "output": "仅合成首个答题",
+      "criteria": [
+        {
+          "dimension": "理解",
+          "standard": "明确说明"
+        },
+        {
+          "dimension": "应用",
+          "standard": "独立应用"
+        }
+      ]
+    },
+    "cache": {
+      "id": "50987bc5-0424-49cb-81a5-509c28e5990f",
+      "core": false,
+      "body_id": "b28fd47a-8047-5919-b5f6-1142fed98389",
+      "source": "学习日志",
+      "evidence": "G3 synthetic partial criterion",
+      "scope": "G3合成虚拟内存",
+      "difficulty": "普通知识学习",
+      "output": "仅合成首个答题",
+      "criteria": [
+        {
+          "dimension": "理解",
+          "standard": "明确说明"
+        },
+        {
+          "dimension": "应用",
+          "standard": "独立应用"
+        }
+      ]
+    },
+    "practice": {
+      "id": "c3a74514-44fa-42e2-8796-205d8bf89746",
+      "core": false,
+      "body_id": "3360bdf3-2348-5c44-a1c6-2b041fd71bb9",
+      "source": "学习日志",
+      "evidence": "G3 synthetic partial criterion",
+      "scope": "G3合成虚拟内存",
+      "difficulty": "普通知识学习",
+      "output": "仅合成首个答题",
+      "criteria": [
+        {
+          "dimension": "理解",
+          "standard": "明确说明"
+        },
+        {
+          "dimension": "应用",
+          "standard": "独立应用"
+        }
+      ]
+    }
+  }
+}

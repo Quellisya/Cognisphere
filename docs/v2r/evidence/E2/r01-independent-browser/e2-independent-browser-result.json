@@ -1,0 +1,70 @@
+{
+  "status": "failed",
+  "indexSHA256": "51faf0c640c76f1d513cd7f90366359277723e53a1f3b7ab8ccc389522c8bf62",
+  "prior": "C:\\Users\\JACK\\AppData\\Local\\Temp\\cog-v2r-b1\\docs\\v2r\\evidence\\E2\\r01-independent-api-rerun2",
+  "exam": {
+    "goalId": "58e2c80f-edf9-522c-8c7d-cdbc5339fc28",
+    "knowledgeId": "b28fd47a-8047-5919-b5f6-1142fed98389",
+    "zeroWebGLDraws": true,
+    "width": 1366
+  },
+  "practice": {
+    "goalId": "54b3f7ed-cf73-53e0-aa08-f145d78e353f",
+    "knowledgeId": "3360bdf3-2348-5c44-a1c6-2b041fd71bb9",
+    "zeroWebGLDraws": true,
+    "width": 390
+  },
+  "failure": "",
+  "timeline": [
+    {
+      "step": "G2_begin_actual_e2-exam",
+      "elapsed_ms": 82129.01,
+      "segment": "e2-exam"
+    },
+    {
+      "step": "G2_begin_actual_e2-practice",
+      "elapsed_ms": 85163.07,
+      "segment": "e2-practice"
+    }
+  ],
+  "external_attempts": [],
+  "page_errors": [
+    {
+      "step": "G2_begin_actual_e2-exam",
+      "error": "Cannot redefine property: __b1Graphics"
+    },
+    {
+      "step": "G2_begin_actual_e2-practice",
+      "error": "Cannot redefine property: __b1Graphics"
+    }
+  ],
+  "loopback_responses": 84,
+  "recordings": [
+    {
+      "name": "e2-exam-01",
+      "frameCount": 8,
+      "durationMs": 2838.863,
+      "archive": "e2-exam-01-raw-screencast.zip",
+      "errors": []
+    },
+    {
+      "name": "e2-practice-02",
+      "frameCount": 8,
+      "durationMs": 2073.79,
+      "archive": "e2-practice-02-raw-screencast.zip",
+      "errors": []
+    }
+  ],
+  "segments": [
+    {
+      "name": "e2-exam",
+      "startMs": 82128.988
+    },
+    {
+      "name": "e2-practice",
+      "startMs": 85163.049
+    }
+  ],
+  "trustedUIEventCount": 12,
+  "allUIEventCount": 16
+}
