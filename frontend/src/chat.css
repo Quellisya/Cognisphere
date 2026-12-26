@@ -27,3 +27,210 @@
 .chat .guide-compose textarea {resize:vertical; font:inherit; flex:1; min-width:0}
 .chat input[type=checkbox] {display:inline; width:auto}
 @media(max-width:650px){.workspace-tools .chat {min-height:calc(100dvh - 118px)}}
+
+.v2r-panel[data-panel-kind=guide]:has(.cg-chat) {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  inset-block: var(--cg-chat-viewport-top, 0px) auto;
+  block-size: var(--cg-chat-viewport-height, 100dvh);
+  padding: 0 clamp(.65rem, 2.3vw, 1.25rem);
+  overflow: hidden;
+  background: linear-gradient(155deg, #e8f2ff21, #e8f2ff08 48%, #080e1c38), #142236df;
+  border: 1px solid var(--cg-line, #889cb456);
+  box-shadow: inset 0 1px #ecf3ff34, inset 0 -1px #040a16a0, var(--cg-shadow, 0 16px 48px #03071070);
+  -webkit-backdrop-filter: blur(45px) saturate(180%);
+  backdrop-filter: blur(45px) saturate(180%);
+}
+.v2r-panel[data-panel-kind=guide]:has(.cg-chat) > header {
+  position: static;
+  background: linear-gradient(105deg, #1d2d43d9, #17283bbb);
+}
+.v2r-panel[data-panel-kind=guide]:has(.cg-chat) > div:has(> .cg-chat) {
+  min-block-size: 0;
+  min-inline-size: 0;
+  overflow: hidden;
+}
+.v2r-panel .cg-chat.chat, .cg-chat.chat {
+  display: grid;
+  grid-template: auto minmax(0, 1fr) auto / minmax(0, 1fr);
+  gap: .55rem;
+  block-size: 100%;
+  min-block-size: 0;
+  padding: .45rem 0 max(.7rem, env(safe-area-inset-bottom));
+  box-sizing: border-box;
+}
+.cg-chat-toolbar {
+  grid-row: 1;
+  display: flex;
+  justify-content: flex-end;
+}
+.v2r-panel .cg-chat .cg-chat-toolbar button {
+  display: inline-flex;
+  align-items: center;
+  gap: .55rem;
+  margin: 0;
+  padding: .35rem .75rem;
+  color: var(--cg-ink, #eaf2fc);
+  border-color: #9bbbd64d;
+  background: #0f1c30a6;
+  box-shadow: inset 0 1px #d9edfd18;
+}
+.v2r-panel .cg-chat .cg-chat-toolbar button:hover,
+.v2r-panel .cg-chat .cg-chat-toolbar button[aria-expanded=true] {
+  background: var(--cg-surface-raised, #25384c);
+  border-color: #96afca85;
+}
+.cg-chat-chevron {
+  width: .4rem;
+  height: .4rem;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: translateY(-.12rem) rotate(45deg);
+}
+[aria-expanded=true] > .cg-chat-chevron {
+  transform: translateY(.1rem) rotate(-135deg);
+}
+.cg-chat .cg-chat-pane, .v2r-panel .cg-chat.chat [role=log] {
+  grid-area: 2 / 1;
+  min-block-size: 0;
+  max-block-size: none;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scroll-padding-block: .8rem;
+  scroll-behavior: auto;
+  scrollbar-gutter: stable;
+  background: #111d2e;
+  border: 1px solid var(--cg-line, #889cb456);
+  border-radius: var(--cg-radius, 16px);
+  padding: clamp(.65rem, 2vw, 1rem);
+  white-space: normal;
+}
+.cg-chat .cg-chat-content {
+  padding: 0;
+  margin: 0;
+  min-inline-size: 0;
+  border: 0;
+}
+.cg-chat .cg-chat-thread article {
+  padding: .8rem 0;
+}
+.cg-chat .cg-chat-thread article + article {
+  border-top: 1px solid var(--cg-line, #889cb456);
+}
+.cg-chat .cg-chat-thread > fieldset > p:first-child {
+  margin: .25rem 0;
+  color: var(--cg-muted, #bdcde0);
+}
+.cg-chat .cg-chat-thread :is(.guide-answer, .guide-question) {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.cg-chat .cg-chat-thread .guide-question {
+  background: #24384e;
+  border: 1px solid #8ea8c341;
+}
+.cg-chat .cg-chat-thread .guide-answer {
+  margin-bottom: .6rem;
+}
+.cg-chat .cg-chat-thread .cg-reply-actions button {
+  background: var(--cg-surface-raised, #1c2d43);
+}
+.cg-chat .cg-chat-tools > .cg-chat-content > * + * {
+  margin-block-start: .65rem;
+}
+.cg-chat .cg-chat-tools > .cg-chat-content > :is(details, .cg-chat-service, .cg-draft-status) {
+  padding: .45rem .65rem;
+  border: 1px solid var(--cg-line, #889cb456);
+  border-radius: 10px;
+  background: var(--cg-surface, #152336);
+}
+.cg-chat .cg-chat-tools .cg-chat-service .cg-guide-identity {
+  align-items: center;
+  margin: 0;
+}
+.cg-chat .cg-chat-tools .cg-guide-identity button {
+  flex: none;
+}
+.cg-chat .cg-chat-footer {
+  grid-row: 3;
+  min-inline-size: 0;
+  background: #152337;
+  border: 1px solid var(--cg-line, #889cb456);
+  border-radius: var(--cg-radius, 16px);
+  box-shadow: inset 0 1px #ecf3ff1a;
+}
+.cg-chat .cg-chat-status {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  padding: .35rem .7rem 0;
+  font-size: .85rem;
+  color: var(--cg-muted, #bdcde0);
+}
+.cg-chat .cg-chat-status:not(:has(output:not(:empty), button)) {
+  padding: 0;
+}
+.cg-chat .cg-chat-status output {
+  flex: 1;
+  max-block-size: min(6rem,max(1.5rem,calc(var(--cg-chat-viewport-height, 100dvh) * .15)));
+  overflow: auto;
+}
+.v2r-panel[data-panel-kind=guide] .cg-chat.chat .guide-compose, .cg-chat .guide-compose {
+  position: static;
+  gap: .55rem;
+  padding: .55rem;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+.v2r-panel[data-panel-kind=guide] .cg-chat.chat .guide-compose textarea, .cg-chat .guide-compose textarea {
+  min-block-size: 3rem;
+  max-block-size: min(8.5rem,max(3rem,calc(var(--cg-chat-viewport-height, 100dvh) * .24)));
+  padding: .55rem .65rem;
+  font-size: 1rem;
+  line-height: 1.4;
+}
+.v2r-panel .cg-chat .guide-compose button {
+  flex: none;
+  margin: 0;
+  padding-inline: .9rem;
+}
+.cg-chat :is(button, textarea, input, select, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--cg-focus, #ffe1a3);
+  outline-offset: 2px;
+}
+[data-cg-low-transparency=true] .v2r-panel[data-panel-kind=guide]:has(.cg-chat) {
+  background: #192a40;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+[data-cg-low-transparency=true] .v2r-panel[data-panel-kind=guide] .cg-chat.chat .guide-compose {
+  background: transparent;
+}
+/* A narrow or zoomed viewport is an opaque reading surface by default when
+   transparency is disabled by either the user preference or the OS. */
+@media(prefers-reduced-transparency: reduce) {
+  .v2r-panel[data-panel-kind=guide]:has(.cg-chat) {
+    background: #192a40;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+@media(max-width: 600px) {
+  .v2r-panel[data-panel-kind=guide]:has(.cg-chat) {
+    border-inline: 0;
+  }
+  .cg-chat .cg-chat-thread :is(.guide-question, .guide-answer) {
+    line-height: 1.55;
+  }
+}
+
+/* Only one pane carries the glass filter. The reading surface and composer
+   remain solid. An engine without the filter must not expose sharp page text. */
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))) {
+  .v2r-panel[data-panel-kind=guide]:has(.cg-chat) {
+    background: #192a40;
+  }
+}

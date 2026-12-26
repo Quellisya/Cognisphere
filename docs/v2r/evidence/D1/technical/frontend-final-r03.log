@@ -1,0 +1,12 @@
+Strict tsc after two tests-only changes, then full front-end suite. Actual exit 0.
+> test
+> vitest run --environment jsdom --maxWorkers=2
+
+
+ RUN v4.1.12 in the frozen candidate checkout
+
+
+ Test Files  68 passed (68)
+      Tests  213 passed (213)
+   Start at  10:27:20
+   Duration  93.56s (transform 2.75s, setup 0ms, import 21.27s, tests 62.19s, environment 88.68s)

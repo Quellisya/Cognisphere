@@ -1,4 +1,8 @@
 import * as T from 'three'
+import {addD1TerrainMaterial} from './V2RD1SurfaceMaterial'
+import {makeEnvironmentBelt} from './V2REnvironmentBelt'
+import type {C4Recipe} from './C4DomainClient'
+import {environmentAtlas,localRelief,globalRelief} from './V2REnvironmentAtlas'
 import {stableValue} from './V2RSceneModel'
 
 /** A8 uses a 36km radial sphere and concentric shared rings; this production
@@ -29,8 +33,9 @@ function noise(x:number,y:number,z:number,seed:number,scale:number){
  }
  return v
 }
-export function terrainSampler(planetId:string){
- const seed=stableValue(planetId)*5000
+export function terrainSampler(planetId:string,recipe?:C4Recipe){
+ const seed=stableValue(recipe?planetId+':'+recipe.seed:planetId)*5000
+ const palette=recipe&&environmentAtlas(recipe.visualType)
  return (direction:Direction)=>{
   const [x,y,z]=normalized(direction)
   const f=.65*noise(x,y,z,seed+19,2.2)+.20*noise(x,y,z,seed+30,5.5)+.10*noise(x,y,z,seed+7,11)+.05*noise(x,y,z,seed+16,26)-.455
@@ -44,18 +49,22 @@ export function terrainSampler(planetId:string){
   const ridge=250*ga(-820,-340,420,900)+310*ga(920,-550,440,880)+175*ga(0,-1700,680,520)
   const inland=1-smooth((s-shore+160)/240)
   const detail=(noise(x,y,z,seed+26,880)-.5)*21
-  const local=lerp(-68,12+ridge+detail,inland)
-  const global=f*2650+(noise(x,y,z,seed+62,90)-.5)*72
+  const local=recipe?localRelief(recipe.visualType,e,s,seed,detail):lerp(-68,12+ridge+detail,inland)
+  const global=recipe?globalRelief(recipe.visualType,f,noise(x,y,z,seed+62,90)-.5,x,y,z,seed):f*2650+(noise(x,y,z,seed+62,90)-.5)*72
   const height=lerp(local,global,smooth((r-1800)/7600))
   const water=height<0
   let color=water?blend([.09,.29,.26],[.025,.11,.18],smooth(-height/170)):
     blend([.20,.34,.21],[.33,.36,.30],smooth((height-35)/350))
+  if(palette){
+   color=water?blend(palette.shore,palette.deep,.38+.62*smooth(-height/105)):
+     blend(blend(palette.shore,palette.low,smooth(height/24)),blend(palette.rock,palette.high,smooth((height-250)/470)),smooth((height-65)/280))
+  }
   if(!water)color=blend(color,[.8,.85,.89],smooth((Math.abs(y)-.87)/.1)*smooth((r-6500)/15000))
   const grain=.91+.16*noise(x,y,z,seed+45,260)
   return {height,groundHeight:Math.max(0,height),water,color:color.map(x=>x*grain) as RGB}
  }
 }
-export function sampleTerrain(planetId:string,direction:Direction){return terrainSampler(planetId)(direction)}
+export function sampleTerrain(planetId:string,direction:Direction,recipe?:C4Recipe){return terrainSampler(planetId,recipe)(direction)}
 function ringRadii(){
  const result=[0]
  for(const [end,step] of [[600,12],[1400,24],[3600,67],[11000,165],[40000,510],[Math.PI*R,880]]){
@@ -66,15 +75,15 @@ function ringRadii(){
 }
 // As with A8, one vertex per pole and a wrapped index per angular ring;
 // no seam or duplicate face, no altitude-specific scene swap.
-export function makeTerrainGeometry(planetId:string,segments=160){
+export function makeTerrainGeometry(planetId:string,segments=160,recipe?:C4Recipe){
  if(segments<8||!Number.isInteger(segments))throw Error('invalid terrain segments')
- const sample=terrainSampler(planetId),radii=ringRadii(),last=radii.length-1
- const positions:number[]=[],colors:number[]=[],indices:number[]=[]
+ const sample=terrainSampler(planetId,recipe),radii=ringRadii(),last=radii.length-1
+ const positions:number[]=[],colors:number[]=[],indices:number[]=[],landWeights:number[]=[]
  const id=(j:number,k:number)=>j===0?0:j===last?1+(last-1)*segments:1+(j-1)*segments+(k%segments)
  const vertex=(angle:number,r:number)=>{
   const a=r/R,st=Math.sin(a),v:[number,number,number]=[Math.cos(angle)*st,Math.cos(a),Math.sin(angle)*st]
   const q=sample(v), radius=R+q.groundHeight
-  positions.push(...v.map(n=>n*radius));colors.push(...q.color)
+  positions.push(...v.map(n=>n*radius));colors.push(...q.color);landWeights.push(q.water?0:1)
  }
  vertex(0,0)
  for(let j=1;j<last;j++)for(let k=0;k<segments;k++)vertex(k*TAU/segments,radii[j])
@@ -88,23 +97,55 @@ export function makeTerrainGeometry(planetId:string,segments=160){
  const geometry=new T.BufferGeometry()
  geometry.setAttribute('position',new T.Float32BufferAttribute(positions,3))
  geometry.setAttribute('color',new T.Float32BufferAttribute(colors,3))
+ if(recipe)geometry.setAttribute('landWeight',new T.Float32BufferAttribute(landWeights,1))
  geometry.setIndex(indices);geometry.computeVertexNormals();geometry.computeBoundingSphere()
  return geometry
 }
-export function makeFlightTerrain(planetId:string){
+export function makeFlightTerrain(planetId:string,recipe?:C4Recipe){
  if(!planetId)throw Error('real planet ID required')
  const root=new T.Group();root.name='real-terrain:'+planetId;root.userData.planetId=planetId
  root.userData.assetIds=['A8-nested-sphere-terrain-v2r-adapted','A8-cloud-banks-v2r-adapted']
- const segments=160,ground=new T.Mesh(makeTerrainGeometry(planetId,segments),new T.MeshStandardMaterial({vertexColors:true,roughness:.85}))
+ root.userData.terrainFamily=recipe?.visualType??'legacy-a8'
+ const cloudBand=recipe?[850,2400]:[250,1800]
+ root.userData.cloudAltitudeBandMeters=cloudBand
+ if(recipe)root.userData.environmentRecipe={...recipe}
+ const palette=recipe&&environmentAtlas(recipe.visualType)
+ if(palette)root.userData.skyColor=palette.air
+ const segments=160,ground=new T.Mesh(makeTerrainGeometry(planetId,segments,recipe),new T.MeshStandardMaterial({vertexColors:true,roughness:.85}))
+ const groundDetail=recipe?addD1TerrainMaterial(ground.geometry,ground.material,recipe.visualType):null
  ground.name='continuous-radial-terrain';root.add(ground)
  // A8 atmospheric envelope, scaled shell; fixed-seed cloud banks are actual
  // geometry distributed over the whole planet. Nothing is a screen overlay.
- const atmosphere=new T.Mesh(new T.SphereGeometry(R+1300,72,40),new T.MeshBasicMaterial({color:0x68a9de,transparent:true,opacity:.095,side:T.BackSide,depthWrite:false}))
+ const atmosphere=new T.Mesh(new T.SphereGeometry(R+1300,72,40),new T.MeshBasicMaterial({color:palette?.air??0x68a9de,transparent:true,opacity:.095,side:T.BackSide,depthWrite:false}))
+ if(recipe){
+  atmosphere.material.onBeforeCompile=shader=>{
+   shader.vertexShader='varying vec3 vD1AirNormal;varying vec3 vD1AirEye;\n'+shader.vertexShader.replace('#include <project_vertex>','#include <project_vertex>\n vD1AirNormal=normalize(normalMatrix*normal);vD1AirEye=-mvPosition.xyz;')
+   shader.fragmentShader='varying vec3 vD1AirNormal;varying vec3 vD1AirEye;\n'+shader.fragmentShader.replace('#include <alphamap_fragment>','#include <alphamap_fragment>\n float limb=1.0-abs(dot(normalize(vD1AirNormal),normalize(vD1AirEye)));diffuseColor.a*=.16+2.4*limb*limb;')
+  }
+ }
  atmosphere.name='atmospheric-envelope';root.add(atmosphere)
  const bankGeometry=new T.IcosahedronGeometry(1,1),bankMaterial=new T.MeshStandardMaterial({color:0xf0f4f8,transparent:true,opacity:.64,depthWrite:false,roughness:1})
  // Fibonacci sphere gives near-uniform coverage even for arbitrary directions.
  // The number/position and actual convex lobe geometry are fixed, never tied
  // to the camera or scripted route. A seed-random phase differentiates planets.
+ if(recipe){
+  // Dissolve the rim in local coordinates instead of showing intersecting
+  // solid facets. No texture fetches, external images or extra draw passes.
+  bankMaterial.fog=false
+  bankMaterial.color.set(0xf5f9ff);bankMaterial.emissive.set(0xd5e2f1);bankMaterial.emissiveIntensity=.24;bankMaterial.opacity=.58
+  bankMaterial.onBeforeCompile=(shader)=>{
+   shader.vertexShader='varying vec3 vD1Cloud;\n'+shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\n vD1Cloud=position;')
+   shader.fragmentShader='varying vec3 vD1Cloud;\n'+shader.fragmentShader.replace('#include <normal_fragment_begin>',`#include <normal_fragment_begin>
+    float rim=abs(dot(normal,normalize(vViewPosition)));
+    float w1=sin(vD1Cloud.x*5.7+vD1Cloud.y*4.3+vD1Cloud.z*4.5);
+    float w2=sin(vD1Cloud.z*13.0-vD1Cloud.x*7.0+vD1Cloud.y*11.0+w1*1.4);
+    float wisps=.80+.15*w1+.09*w2;
+    float feather=smoothstep(-.18,.18,w1*.16+w2*.09+rim-.12);
+    diffuseColor.a*=smoothstep(.02,.63,rim)*clamp(wisps,.25,.99)*feather;
+    diffuseColor.rgb*=.91+.09*smoothstep(-.72,.75,vD1Cloud.y);
+   `)
+  }
+ }
  const bankCount=768
  const clouds=new T.InstancedMesh(bankGeometry,bankMaterial,bankCount)
  const bankTransforms:T.Matrix4[]=[],bankCenters:T.Vector3[]=[]
@@ -124,10 +165,37 @@ export function makeFlightTerrain(planetId:string){
   matrix.position.copy(radial).multiplyScalar(R+590+seed(6*i+2)*80)
   matrix.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),radial)
   matrix.scale.set(4400+seed(6*i+3)*1600,190+seed(6*i+4)*100,4400+seed(6*i+5)*1600)
+  if(palette){
+   // 48 six-lobe banks + 96 five-lobe banks = unchanged 768 actual convex
+   // instances. Bank shape/offset is deterministic, not camera dependent.
+   const group=i<288?Math.floor(i/6):48+Math.floor((i-288)/5)
+   const lobe=i<288?i%6:(i-288)%5
+   const gy=group===0?1:1-2*(group+.5)/144
+   const ga=group*Math.PI*(3-Math.sqrt(5))+seed(1)*TAU+(seed(group*9+31)-.5)*.28
+   const gst=Math.sqrt(Math.max(0,1-gy*gy))
+   const center=new T.Vector3(gst*Math.cos(ga),gy,gst*Math.sin(ga))
+   const east=new T.Vector3(-Math.sin(ga),0,Math.cos(ga))
+   const south=new T.Vector3().crossVectors(east,center).normalize()
+   // A single north-pole cluster guarantees a real cloud on the ordinary
+   // starting descent; its base remains safely above the city's terrain.
+   const wind=seed(group*9+33)*TAU
+   const extent=(group===0?1400:1550+seed(group*9+34)*400)*(.85+.25*palette.bank)
+   const phase=wind+lobe*2.39996323+(seed(i*7+35)-.5)*.38
+   const offset=lobe?extent*(.32+.25*seed(i*7+36)):0
+   radial.copy(center).addScaledVector(east,Math.cos(phase)*offset/R).addScaledVector(south,Math.sin(phase)*offset/R).normalize()
+   const base=group===0?1540:1420+seed(group*9+38)*100
+   const altitude=base+(lobe?(seed(i*7+39)-.5)*160:0)
+   const width=extent*(lobe?.54+.28*seed(i*7+40):1)
+   const thickness=lobe?260+seed(i*7+41)*160:430+seed(i*7+41)*70
+   matrix.position.copy(radial).multiplyScalar(R+altitude)
+   matrix.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),radial)
+   matrix.scale.set(width,thickness,width*(.69+.31*seed(i*7+42)))
+   matrix.rotateY(wind+(seed(i*7+43)-.5)*.43)
+  }
   matrix.updateMatrix();clouds.setMatrixAt(i,matrix.matrix);bankTransforms.push(matrix.matrix.clone().invert());bankCenters.push(matrix.position.clone())
  }
  clouds.instanceMatrix.needsUpdate=true;clouds.name='curved-cloud-banks';root.add(clouds)
- const rings=ringRadii(),last=rings.length-1,analytic=terrainSampler(planetId)
+ const rings=ringRadii(),last=rings.length-1,analytic=terrainSampler(planetId,recipe)
  const pos=ground.geometry.getAttribute('position'),ray=new T.Ray(),va=new T.Vector3(),vb=new T.Vector3(),vc=new T.Vector3(),hit=new T.Vector3()
  const vertex=(j:number,k:number)=>j===0?0:j===last?1+(last-1)*segments:1+(j-1)*segments+((k%segments+segments)%segments)
  function meshGroundHeight(direction:Direction){
@@ -154,7 +222,7 @@ export function makeFlightTerrain(planetId:string){
  const local=new T.Vector3()
  function cloudAt(position:T.Vector3){
   const altitude=position.length()-R,instanceIds:number[]=[];let density=0
-  if(altitude<250||altitude>1800)return {inside:false,density,instances:0,instanceIds}
+  if(altitude<cloudBand[0]||altitude>cloudBand[1])return {inside:false,density,instances:0,instanceIds}
   for(let i=0;i<bankCount;i++){
    if(position.distanceToSquared(bankCenters[i])>6100*6100)continue
    local.copy(position).applyMatrix4(bankTransforms[i])
@@ -170,11 +238,14 @@ export function makeFlightTerrain(planetId:string){
   }
   return {inside:instanceIds.length>0,density,instances:instanceIds.length,instanceIds}
  }
- return {root,collisionHeight,meshGroundHeight,cloudAt,update(cameraPosition:T.Vector3){
+ const belt=recipe?makeEnvironmentBelt(planetId,recipe,R,analytic,meshGroundHeight):null
+ if(belt)root.add(belt.root)
+ return {root,sampler:analytic,collisionHeight,meshGroundHeight,cloudAt,update(cameraPosition:T.Vector3){
   const altitude=cameraPosition.length()-R
+  if(belt)belt.root.visible=altitude<7500
   atmosphere.material.opacity=.04+.11*smooth((altitude-1300)/18000)
  },dispose(){
-  root.removeFromParent();ground.geometry.dispose();ground.material.dispose();atmosphere.geometry.dispose();atmosphere.material.dispose();clouds.dispose();bankGeometry.dispose();bankMaterial.dispose()
+  belt?.dispose();groundDetail?.dispose();root.removeFromParent();ground.geometry.dispose();ground.material.dispose();atmosphere.geometry.dispose();atmosphere.material.dispose();clouds.dispose();bankGeometry.dispose();bankMaterial.dispose()
  }}
 }
 

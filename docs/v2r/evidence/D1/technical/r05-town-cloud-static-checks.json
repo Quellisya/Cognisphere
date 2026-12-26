@@ -1,0 +1,92 @@
+{
+  "candidate": "R05-bounded-town-cloud",
+  "priorRealVisualFailure": "../worlds-r04-attempt01/d1-worlds-result.json",
+  "priorRecordedCityPoses": {
+    "temperate-coast": {
+      "altitude": 379.2566095109214,
+      "clearance": 275.00000000000216,
+      "insideCloud": true,
+      "cloudDensity": 1
+    },
+    "rocky-highland": {
+      "altitude": 2614.0130844434752,
+      "clearance": 2199.999999999997,
+      "insideCloud": false,
+      "cloudDensity": 0
+    },
+    "wetland-archipelago": {
+      "altitude": 340.98890274117,
+      "clearance": 275.0000000000019,
+      "insideCloud": false,
+      "cloudDensity": 0
+    },
+    "empty-public-town": {
+      "altitude": 411.5988518618178,
+      "clearance": 275.00000000000034,
+      "insideCloud": true,
+      "cloudDensity": 1
+    }
+  },
+  "productionInputChanged": [
+    "frontend/src/V2RFeatureFlight.ts",
+    "frontend/src/V2RFlightModel.ts",
+    "frontend/src/V2RFlightScene.tsx",
+    "frontend/src/V2RFlightTerrain.ts",
+    "frontend/src/V2RKnowledgeLandscape.ts"
+  ],
+  "sameBackend": true,
+  "runtimeIndex": "6a3459f3dfb8d1596d44cc34360cbd0262fb7c7aeadf671fc3d5f6026c5c32af",
+  "runtimeFlight": {
+    "V2RFlightScene-C6pIrt0g.js": "8c6230816f63e6e0dd2ed2c4f1dd343dd255c2efcc3c914db0abfdbb7f70afb6"
+  },
+  "runtimeStaticTokens": {
+    "overviewFov": 2,
+    "cameraFov": 1,
+    "data-flight-overview-status": 1,
+    "cloudAltitudeBandMeters": 2,
+    "d1PatchValue": 3,
+    "public-settlement:": 2,
+    "data-flight-public-overview": 1
+  },
+  "unchangedR04ChatAndWorkbenchCSS": true,
+  "explicitOverviewPolicy": {
+    "preferredGroundClearanceM": 275,
+    "actualGroundClearanceRangeM": [
+      190,
+      360
+    ],
+    "FovRangeDegrees": [
+      54,
+      62
+    ],
+    "typedPhysicalCloudBandM": [
+      850,
+      2400
+    ],
+    "absoluteViewCeilingM": 822,
+    "rejectAnyActualCloudIntersection": true,
+    "wideScopeFallback": "real local generated anchor, explicit included/total and real extent; otherwise keep prior pose",
+    "knowledgeLocate": {
+      "horizontalM": 42,
+      "groundClearanceM": 36,
+      "nearFovDegrees": 46
+    }
+  },
+  "strictBuild": {
+    "exit": 0,
+    "modules": 199
+  },
+  "targeted": {
+    "exit": 0,
+    "files": 5,
+    "passed": 37
+  },
+  "fullFrontend": {
+    "exit": 0,
+    "files": 68,
+    "passed": 221,
+    "durationSeconds": 94.67
+  },
+  "allRuntimeAndProductionHashesRechecked": true,
+  "note": "Actual R04 city fog/2.2km visuals retained. R05 policy and CPU tests do not prove actual browser visuals, shader compilation, or readable city shots; independent browser rerun required."
+}

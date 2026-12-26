@@ -2,9 +2,10 @@ import { useEffect, useRef, useState } from 'react'
 import {useText} from './Display'
 import type {C4VisualType} from './C4DomainClient'
 import {C4PlanetPicker} from './C4PlanetPicker'
+import {archivedBodyIds} from './V2RActiveCelestials'
 
 export type Body = {
-  form?: string, celestial?: '行星' | '卫星', id: string, name: string, kind: '星系' | '天体', parent: string,
+  form?: string, celestial?: '行星' | '卫星', id: string, name: string, kind: '星系' | '天体', parent: string, archived?:true,
   x: number, y: number, color: string, visualType?:C4VisualType, environmentRecipe?:{version:1;visualType:C4VisualType;seed:number}
 }
 
@@ -25,7 +26,10 @@ export function BodyEditor({ body, bodies, save, close,compatibilityAppearance=f
     }
     for (const id of family) children.get(id)?.forEach(child=>family.add(child))
   }
-  const choices=bodies.filter(item=>!family.has(item.id) && (body.celestial==='行星'
+  const archived=archivedBodyIds(bodies)
+  const usesLifecycle=!compatibilityAppearance&&!!body.id&&body.kind==='天体'&&body.celestial!=='卫星'&&
+    (body.celestial==='行星'||parent?.kind==='星系'||!body.parent)
+  const choices=bodies.filter(item=>!family.has(item.id)&&!archived.has(item.id) && (body.celestial==='行星'
     ? item.kind==='星系'
     : body.celestial==='卫星'
       ? item.kind==='天体' && (item.celestial==='行星' || (!item.celestial &&
@@ -98,7 +102,8 @@ export function BodyEditor({ body, bodies, save, close,compatibilityAppearance=f
       {error && <p role="alert">{error}</p>}
       <button disabled={busy || (!!body.celestial && !choices.length)}>{t('保存')}</button>
       <button type="button" onClick={close}>取消</button>
-      {body.id && <button type="button" disabled={busy} onClick={() => { setError(''); setDeleting(true) }}>删除</button>}
+      {usesLifecycle?<p>归档、恢复或永久删除行星，请前往「认知核心 → 行星归档与恢复」。</p>:
+        body.id&&<button type="button" disabled={busy} onClick={() => { setError(''); setDeleting(true) }}>删除</button>}
     </form>
   </dialog>
 }

@@ -1,0 +1,5 @@
+{"kind": "input", "trusted": false, "relativeMs": 1278.2000000001863, "tag": "select", "role": null, "testId": null, "aria": "选择目标地块", "segment": "desktop", "elapsedMs": 82254.943}
+{"kind": "change", "trusted": false, "relativeMs": 1279, "tag": "select", "role": null, "testId": null, "aria": "选择目标地块", "segment": "desktop", "elapsedMs": 82255.453}
+{"kind": "click", "trusted": true, "relativeMs": 1299, "tag": "button", "role": null, "testId": null, "aria": null, "x": 1087, "y": 670, "button": "阅读源笔记", "segment": "desktop", "elapsedMs": 82275.406}
+{"kind": "keydown", "trusted": true, "relativeMs": 1459.7999999998137, "tag": "h2", "role": null, "testId": null, "aria": null, "navigationKey": "Escape", "segment": "desktop", "elapsedMs": 82441.884}
+{"kind": "click", "trusted": true, "relativeMs": 1491.5, "tag": "path", "role": null, "testId": null, "aria": null, "x": 642, "y": 470, "segment": "desktop", "elapsedMs": 82467.857}

@@ -1,0 +1,15 @@
+Curated from the unmodified local regression log. Failed before business assertions; no browser action launched.
+ ❯ src/C3AppRoute.test.tsx (3 tests | 1 failed) 3418ms
+ ❯ src/Guide.test.tsx (2 tests | 1 failed) 2418ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  src/C3AppRoute.test.tsx > Escape after native approval returns to the same guide, preserves next draft and restores the proposal button focus
+TestingLibraryElementError: Unable to find an accessible element with the role "checkbox" and name "计算机系统"
+ ❯ src/C3AppRoute.test.tsx:136:65
+ FAIL  src/Guide.test.tsx > 收起、跳过和测试服务均保留草稿，历史只记录成功的对话
+TestingLibraryElementError: Unable to find an accessible element with the role "button" and name "配置 AI"
+ ❯ click src/Guide.test.tsx:33:53
+ ❯ src/Guide.test.tsx:39:3
+ Test Files  2 failed | 66 passed (68)
+      Tests  2 failed | 211 passed (213)
+   Start at  10:24:21
+   Duration  100.31s (transform 2.91s, setup 0ms, import 23.12s, tests 61.16s, environment 100.35s)

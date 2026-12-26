@@ -14,34 +14,42 @@ type Props={
   initialNavigationKind?:NavigationRequest['kind'],initialRelationsVisible?:boolean,candidateTasks?:readonly C5Task[],initialCandidateVisible?:boolean,onRefreshCandidates?:()=>void,hasNavigationBack?:boolean,onBackNavigation?:()=>void,
   onNavigate?:(request:NavigationRequest,frame:FlightNavigationFrame)=>void,onOpenReaderGuide?:()=>void,guideName?:string,guideOverlayActive?:boolean
 }
+type FlightOwner={path:string;token:string;planetId:string}
+type OwnedResult<T>={owner:FlightOwner;value:T}
 /** A flight uses only the current real workspace/planet. Demo and comparison
  * views receive neither credential nor workspace path and cannot access plots. */
 export function WorkspaceFlight({planet,startDirection,onReturn,workspacePath,token,initialPlotId,restoreNavigation,initialNavigationKind,initialRelationsVisible,candidateTasks,initialCandidateVisible,onRefreshCandidates,hasNavigationBack,onBackNavigation,onNavigate,onOpenReaderGuide,guideName,guideOverlayActive}:Props){
-  const [surface,setSurface]=useState<SurfaceView>()
-  const [error,fail]=useState('')
-  const [navigation,setNavigation]=useState<NavigationSnapshot>()
-  const [navError,failNav]=useState('')
+  const owner=useMemo(()=>workspacePath&&token?{path:workspacePath,token,planetId:planet.id}:undefined,[workspacePath,token,planet.id])
+  const [surfaceRead,setSurface]=useState<OwnedResult<SurfaceView>>()
+  const [surfaceFailure,fail]=useState<OwnedResult<string>>()
+  const [navigationRead,setNavigation]=useState<OwnedResult<NavigationSnapshot>>()
+  const [navigationFailure,failNav]=useState<OwnedResult<string>>()
+  // A different live workspace or body may reuse this component. Reject stale
+  // projections in render, before effect cleanup or a new read resolves.
+  const surface=surfaceRead?.owner===owner?surfaceRead?.value:undefined
+  const navigation=navigationRead?.owner===owner?navigationRead?.value:undefined
+  const error=surfaceFailure?.owner===owner?surfaceFailure?.value:undefined
+  const navError=navigationFailure?.owner===owner?navigationFailure?.value:undefined
   const candidateEdges=useMemo(()=>navigation&&candidateTasks?boundCandidateEdges(candidateTasks,navigation):[],[navigation,candidateTasks])
   const [moving,setMoving]=useState<KnowledgePlot>()
   const origin=useRef<HTMLElement|null>(null)
-  const enabled=!!(workspacePath&&token)
+  const enabled=!!owner
   useEffect(()=>{
-    setSurface(undefined);setMoving(undefined);fail('')
-    if(!workspacePath||!token)return
+    setMoving(undefined)
+    if(!owner)return
     const controller=new AbortController()
-    readSurface({path:workspacePath,planetId:planet.id},controller.signal)
-      .then(view=>{if(!controller.signal.aborted)setSurface(view)})
-      .catch(error=>{if(!controller.signal.aborted)fail(error instanceof Error?error.message:'无法读取星球地块。')})
+    readSurface({path:owner.path,planetId:owner.planetId},controller.signal)
+      .then(value=>{if(!controller.signal.aborted)setSurface({owner,value})})
+      .catch(error=>{if(!controller.signal.aborted)fail({owner,value:error instanceof Error?error.message:'无法读取星球地块。'})})
     return()=>controller.abort()
-  },[workspacePath,token,planet.id])
+  },[owner])
   useEffect(()=>{
-    failNav('')
-    if(!workspacePath||!token){setNavigation(undefined);return}
+    if(!owner)return
     const controller=new AbortController()
-    readNavigation(workspacePath,controller.signal).then(value=>{if(!controller.signal.aborted)setNavigation(value)})
-      .catch(error=>{if(!controller.signal.aborted)failNav(error instanceof Error?error.message:'跨域关系读取失败。')})
+    readNavigation(owner.path,controller.signal).then(value=>{if(!controller.signal.aborted){setNavigation({owner,value});failNav(undefined)}})
+      .catch(error=>{if(!controller.signal.aborted)failNav({owner,value:error instanceof Error?error.message:'跨域关系读取失败。'})})
     return()=>controller.abort()
-  },[workspacePath,token,planet.id,surface?.revision])
+  },[owner,surface?.revision])
   function closeMove(){
     setMoving(undefined)
     requestAnimationFrame(()=>{if(origin.current?.isConnected)origin.current.focus({preventScroll:true})})
@@ -64,7 +72,7 @@ export function WorkspaceFlight({planet,startDirection,onReturn,workspacePath,to
     <Suspense fallback={<div><p role="status">正在打开 {planet.name} 的实时轨道…</p>
       <button onClick={onReturn}>返回轨道视角</button></div>}>
       <FlightScene planet={planet} startDirection={startDirection} onReturn={onReturn}
-        workspacePath={enabled?workspacePath:undefined}
+        workspacePath={owner?.path} token={owner?.token}
         plots={surface?.plots} links={surface?.links} plotRevision={surface?.revision}
         initialPlotId={surface?.plots.some(plot=>plot.id===initialPlotId)?initialPlotId:undefined}
         onAdjustPlot={enabled&&surface?adjust:undefined} navigation={navigation} candidateEdges={candidateEdges} initialCandidateVisible={initialCandidateVisible} onRefreshCandidates={onRefreshCandidates}
@@ -72,7 +80,7 @@ export function WorkspaceFlight({planet,startDirection,onReturn,workspacePath,to
         hasNavigationBack={hasNavigationBack} onBackNavigation={onBackNavigation}
         onNavigate={enabled&&navigation?onNavigate:undefined} onOpenReaderGuide={enabled?onOpenReaderGuide:undefined} guideName={guideName} guideOverlayActive={guideOverlayActive}/>
     </Suspense>
-    {enabled&&workspacePath&&token&&moving&&<MovePlotDialog workspacePath={workspacePath} token={token} plot={moving}
-      onSaved={view=>{setSurface(view);closeMove()}} onClose={closeMove}/>}
+    {owner&&moving&&surface?.plots.includes(moving)&&<MovePlotDialog workspacePath={owner.path} token={owner.token} plot={moving}
+      onSaved={value=>{setSurface({owner,value});closeMove()}} onClose={closeMove}/>}
   </>
 }

@@ -1,0 +1,24 @@
+{"kind": "input", "trusted": false, "relativeMs": 1319.2999999998137, "tag": "select", "role": null, "testId": null, "aria": "选择目标地块", "segment": "desktop", "elapsedMs": 80732.586}
+{"kind": "change", "trusted": false, "relativeMs": 1320.5999999996275, "tag": "select", "role": null, "testId": null, "aria": "选择目标地块", "segment": "desktop", "elapsedMs": 80732.979}
+{"kind": "click", "trusted": true, "relativeMs": 1350.5999999996275, "tag": "button", "role": null, "testId": null, "aria": null, "x": 1087, "y": 670, "button": "阅读源笔记", "segment": "desktop", "elapsedMs": 80763.519}
+{"kind": "keydown", "trusted": true, "relativeMs": 1557.2999999998137, "tag": "h2", "role": null, "testId": null, "aria": null, "navigationKey": "Escape", "segment": "desktop", "elapsedMs": 80969.348}
+{"kind": "click", "trusted": true, "relativeMs": 1577.699999999255, "tag": "button", "role": "tab", "testId": null, "aria": null, "x": 789, "y": 53, "button": "认知核心", "segment": "desktop", "elapsedMs": 80990.675}
+{"kind": "click", "trusted": true, "relativeMs": 1849.3999999994412, "tag": "button", "role": "tab", "testId": null, "aria": null, "x": 569, "y": 53, "button": "工作台", "segment": "desktop", "elapsedMs": 81261.721}
+{"kind": "click", "trusted": true, "relativeMs": 1874.2999999998137, "tag": "button", "role": null, "testId": null, "aria": null, "x": 1110, "y": 53, "button": "AI 向导", "segment": "desktop", "elapsedMs": 81286.598}
+{"kind": "click", "trusted": true, "relativeMs": 2419.399999999441, "tag": "button", "role": null, "testId": null, "aria": null, "x": 1283, "y": 103, "button": "工具与设置", "segment": "desktop", "elapsedMs": 81831.698}
+{"kind": "click", "trusted": true, "relativeMs": 2449, "tag": "button", "role": null, "testId": null, "aria": "全息投影", "x": 1058, "y": 615, "button": "全息投影", "segment": "desktop", "elapsedMs": 81861.124}
+{"kind": "click", "trusted": true, "relativeMs": 2613, "tag": "button", "role": null, "testId": null, "aria": "简化图标", "x": 895, "y": 615, "button": "简化图标", "segment": "desktop", "elapsedMs": 82025.261}
+{"kind": "click", "trusted": true, "relativeMs": 2642.699999999255, "tag": "summary", "role": null, "testId": null, "aria": null, "x": 1058, "y": 178, "segment": "desktop", "elapsedMs": 82054.782}
+{"kind": "input", "trusted": false, "relativeMs": 2673.7999999998137, "tag": "select", "role": null, "testId": null, "aria": "选择已有会话", "segment": "desktop", "elapsedMs": 82086.043}
+{"kind": "change", "trusted": false, "relativeMs": 2673.899999999441, "tag": "select", "role": null, "testId": null, "aria": "选择已有会话", "segment": "desktop", "elapsedMs": 82086.644}
+{"kind": "click", "trusted": true, "relativeMs": 2817.899999999441, "tag": "button", "role": null, "testId": null, "aria": null, "x": 1283, "y": 103, "button": "工具与设置", "segment": "desktop", "elapsedMs": 82230.131}
+{"kind": "input", "trusted": true, "relativeMs": 2837.5999999996275, "tag": "textarea", "role": null, "testId": null, "aria": "消息", "segment": "desktop", "elapsedMs": 82253.294}
+{"kind": "input", "trusted": true, "relativeMs": 2840.5, "tag": "textarea", "role": null, "testId": null, "aria": "消息", "segment": "desktop", "elapsedMs": 82256.408}
+{"kind": "input", "trusted": true, "relativeMs": 2840.5999999996275, "tag": "textarea", "role": null, "testId": null, "aria": "消息", "segment": "desktop", "elapsedMs": 82256.878}
+{"kind": "wheel", "trusted": true, "relativeMs": 2876.5999999996275, "tag": "article", "role": null, "testId": null, "aria": null, "x": 1066, "y": 398, "segment": "desktop", "elapsedMs": 82289.08}
+{"kind": "wheel", "trusted": true, "relativeMs": 3330.699999999255, "tag": "p", "role": null, "testId": null, "aria": null, "x": 1066, "y": 398, "segment": "desktop", "elapsedMs": 82742.874}
+{"kind": "change", "trusted": true, "relativeMs": 3787.2999999998137, "tag": "textarea", "role": null, "testId": null, "aria": "消息", "segment": "desktop", "elapsedMs": 83199.317}
+{"kind": "click", "trusted": true, "relativeMs": 3787.699999999255, "tag": "button", "role": null, "testId": null, "aria": null, "x": 1283, "y": 103, "button": "工具与设置", "segment": "desktop", "elapsedMs": 83199.795}
+{"kind": "wheel", "trusted": true, "relativeMs": 3821.5999999996275, "tag": "div", "role": null, "testId": null, "aria": null, "x": 1066, "y": 398, "segment": "desktop", "elapsedMs": 83233.871}
+{"kind": "click", "trusted": true, "relativeMs": 4328, "tag": "section", "role": null, "testId": null, "aria": "工具与设置", "x": 796, "y": 142, "segment": "desktop", "elapsedMs": 83740.332}
+{"kind": "keydown", "trusted": true, "relativeMs": 4329.899999999441, "tag": "body", "role": null, "testId": null, "aria": null, "navigationKey": "Escape", "segment": "desktop", "elapsedMs": 83741.968}

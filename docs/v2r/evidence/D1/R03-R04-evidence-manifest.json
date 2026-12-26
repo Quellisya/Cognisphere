@@ -1,0 +1,466 @@
+{
+  "boundary": "R03 failure and R04 functional pass / visual fail; original actual browser artifacts",
+  "count": 115,
+  "files": {
+    "worlds-r03-attempt01/browser.log": {
+      "bytes": 5702,
+      "sha256": "10f9c8bc02b5447364be16577e9502d9ae456815748cd3632248280de0386e38"
+    },
+    "worlds-r03-attempt01/candidate-inputs.json": {
+      "bytes": 35623,
+      "sha256": "479e4218cfcbdf8f34dd4f3f031f766acd956d0f376a38f9aa171e90a971c46f"
+    },
+    "worlds-r03-attempt01/d1-worlds-result.json": {
+      "bytes": 10282,
+      "sha256": "4cb22a7d3feb1d7d429080b19904b91eea52010b2ccb62d80466c92950c99d6f"
+    },
+    "worlds-r03-attempt01/SHA256SUMS.txt": {
+      "bytes": 2545,
+      "sha256": "61ce71f8ae93fc0b0be60c6bfe7b2a34c83e480054a97bd1061578ab7c9c8c6d"
+    },
+    "worlds-r03-attempt01/thermal.jsonl": {
+      "bytes": 4863,
+      "sha256": "608f841325a077be6c71a0977da02632d78a191f7b5eb6f100bedf4453c39d54"
+    },
+    "worlds-r03-attempt01/trusted-browser-events.jsonl": {
+      "bytes": 12249,
+      "sha256": "2cdb4280ebc548cf9e229b95b339ef7e1fd73184f3821909e0d07ef3c12f185a"
+    },
+    "worlds-r03-attempt01/temperate-coast/focused-reader-paused-draws.png": {
+      "bytes": 142241,
+      "sha256": "988b4bb932386469cafe0a33a116a69ae96d751c354888b64a06c90df3386979"
+    },
+    "worlds-r03-attempt01/temperate-coast/returned-exact-building-focus.png": {
+      "bytes": 448812,
+      "sha256": "af25ea69af28612089df1dae8021df24e9612043f8ae85bcbf27654d1c5a9388"
+    },
+    "worlds-r03-attempt01/temperate-coast/temperate-coast-actual-mesh-pick.png": {
+      "bytes": 447120,
+      "sha256": "14883480dfa197b278901f0cd66db6ce0137510d7a25c944fbe789d1c56df9e6"
+    },
+    "worlds-r03-attempt01/temperate-coast/temperate-coast-actual-mesh.png": {
+      "bytes": 377075,
+      "sha256": "5858212e741c169e9898f957a1fe5ba212621f00cc4603a67e81bfc2d6ac4f5a"
+    },
+    "worlds-r03-attempt01/temperate-coast/temperate-coast-city-near-profile.png": {
+      "bytes": 441595,
+      "sha256": "24934a6d9429dfb2490761c54b928546950dff1668f2c7073faba331e75fbfb9"
+    },
+    "worlds-r03-attempt01/temperate-coast/temperate-coast-city-overview.png": {
+      "bytes": 469633,
+      "sha256": "47899ebac2dcd778f408b0b164f6ec8cb70f699a0ba1b982762a8455f9811104"
+    },
+    "worlds-r03-attempt01/temperate-coast/temperate-coast-city-wide-aerial.png": {
+      "bytes": 457380,
+      "sha256": "8303259b3806472c2f77c908addb822d9b4e0838176185fd0b49d9bf43b6a175"
+    },
+    "worlds-r03-attempt01/temperate-coast/temperate-coast-cloud-deck-above.png": {
+      "bytes": 480730,
+      "sha256": "4043652d6693947e8c1d8034af3b7c7702117e2a952e4c0ea36c528c1930d568"
+    },
+    "worlds-r03-attempt01/temperate-coast/temperate-coast-cloud-deck-near.png": {
+      "bytes": 486633,
+      "sha256": "9cde3730cf685f746f57d3c1139f4af7f4c941293eab63214a83bbb1ea530d34"
+    },
+    "worlds-r03-attempt01/temperate-coast/temperate-coast-cloud-side-profile.png": {
+      "bytes": 210567,
+      "sha256": "d4c43dcc33e489520029c95213d11358f781cd8d2ca9d45f58c50de1cfdbe781"
+    },
+    "worlds-r03-attempt01/temperate-coast/temperate-coast-cloud-side-translated.png": {
+      "bytes": 211008,
+      "sha256": "3dfa6e2926d6bed37722eb33d1dad84c043eda59c15323c0efd694164edc583d"
+    },
+    "worlds-r03-attempt01/temperate-coast/temperate-coast-connected-settlement.png": {
+      "bytes": 449174,
+      "sha256": "457f258e606e9554676ac05e75add5144f2e0e8309fae9762cb9371160464d5d"
+    },
+    "worlds-r03-attempt01/temperate-coast/temperate-coast-failure.png": {
+      "bytes": 581168,
+      "sha256": "86be435be78e0b121000bb35f4eb45b44ccc4557927e69b2e73a95e6ed484a66"
+    },
+    "worlds-r03-attempt01/temperate-coast/temperate-coast-inside-cloud.png": {
+      "bytes": 459522,
+      "sha256": "562510afca2daf53119c5fdeb92fbb4a6d87a2990a9fbe8dea8a5c1de36bc43a"
+    },
+    "worlds-r03-attempt01/temperate-coast/temperate-coast-orbit.png": {
+      "bytes": 150925,
+      "sha256": "b12560d0633703f75bd8f4cf41f5c23de358655dfb7ba0e03a8aea6f62b62e3a"
+    },
+    "worlds-r03-attempt01/temperate-coast/temperate-coast-plot-details.png": {
+      "bytes": 448812,
+      "sha256": "af25ea69af28612089df1dae8021df24e9612043f8ae85bcbf27654d1c5a9388"
+    },
+    "worlds-r03-attempt01/temperate-coast/temperate-coast-surface.png": {
+      "bytes": 446234,
+      "sha256": "840a503c532c32fc129debe00315fa9d1757a254068dc1090af4b1a1263f7795"
+    },
+    "worlds-r03-attempt01/videos/temperate-coast-01-raw-screencast.zip": {
+      "bytes": 54301965,
+      "sha256": "cc9bbfd65ba969473a5bd58a2b10016c61d1ae7060b14ebcf88c5210c76114ff"
+    },
+    "feedback-r04-attempt01/browser.log": {
+      "bytes": 12657,
+      "sha256": "877a38b49cc4ad79c460143087b20c27d1312f662ec6217365bf49bac3f812b2"
+    },
+    "feedback-r04-attempt01/candidate-inputs.json": {
+      "bytes": 35623,
+      "sha256": "c3c8486c07801a129f62e7ec3736690c13ea2ab0a7d3c39b3c32253b2798ace0"
+    },
+    "feedback-r04-attempt01/d1-feedback-result.json": {
+      "bytes": 6295,
+      "sha256": "dd5f8328d2137be69f36f0758b70f9ad215572034fc19b1d67636f972b3634a4"
+    },
+    "feedback-r04-attempt01/SHA256SUMS.txt": {
+      "bytes": 2125,
+      "sha256": "37e101bd43016de7455a37c2fc7816934b8e33fdf179f76e27ea1f1dfc42f5a7"
+    },
+    "feedback-r04-attempt01/thermal.jsonl": {
+      "bytes": 2778,
+      "sha256": "3ffc02aac6889d923f0d9968a67df1c0433875b26205c51719e0b1bdc337fd7a"
+    },
+    "feedback-r04-attempt01/trusted-browser-events.jsonl": {
+      "bytes": 17286,
+      "sha256": "0075ab21664d892facda884340fc0674f5d7d924e2e719dc3b924a5827bb5d06"
+    },
+    "feedback-r04-attempt01/390/390-growth-core.png": {
+      "bytes": 249891,
+      "sha256": "e268ef750dc8b983f77bdb41b5e05f5fa811e911f8afbdc7096267ea13b641da"
+    },
+    "feedback-r04-attempt01/390/390-guide-default.png": {
+      "bytes": 56541,
+      "sha256": "2b3eedb5fe45fdb4d19b2230b1a00fed8cf753f90b3aa905d23ce62f2c4f3c79"
+    },
+    "feedback-r04-attempt01/390/390-guide-light-hologram.png": {
+      "bytes": 108791,
+      "sha256": "ae55630f624809e45a1cc364431879a88696105e6cd958ee7ddc6cb53c0fba5c"
+    },
+    "feedback-r04-attempt01/390/390-guide-reduced-transparency.png": {
+      "bytes": 36983,
+      "sha256": "dc38f440936f00d08640cb51237723da77e5ec3ff0ea7ab2df085c372a672448"
+    },
+    "feedback-r04-attempt01/390/390-original-reader.png": {
+      "bytes": 130074,
+      "sha256": "2b013ace714df92b956a870b9bcf4311e6898340889c0d8694f7739c8f16e352"
+    },
+    "feedback-r04-attempt01/390/390-short-viewport.png": {
+      "bytes": 67254,
+      "sha256": "d198136f9f4784a4a4e1dd65249ebe8b6fc92daa98c440acf3e5c5f7a5910059"
+    },
+    "feedback-r04-attempt01/390/390-tools-scrolled.png": {
+      "bytes": 109922,
+      "sha256": "fd8b410bd08793c50b3f4219583616913164f99ca1c3b33e6b6e88736c65f72c"
+    },
+    "feedback-r04-attempt01/390/390-workbench.png": {
+      "bytes": 246954,
+      "sha256": "551d3c6a8e64f6b5c529f16eda1ee79ce1421a15b70fbdced061f6d0e15ae88b"
+    },
+    "feedback-r04-attempt01/desktop/desktop-growth-core.png": {
+      "bytes": 628807,
+      "sha256": "e3c3e44dac14047e13aca47a4e8becd5cc7570be67a2cd0b05d0b4f5a19b8db9"
+    },
+    "feedback-r04-attempt01/desktop/desktop-guide-default.png": {
+      "bytes": 449282,
+      "sha256": "d968899c99004bdea5c85a86692b501b95eabf9c2f18f0d0e8f450d0c78a589c"
+    },
+    "feedback-r04-attempt01/desktop/desktop-guide-light-hologram.png": {
+      "bytes": 520161,
+      "sha256": "f209340263a0a9d350261b2626b941534b4cabfefc88456b809b33203031683f"
+    },
+    "feedback-r04-attempt01/desktop/desktop-guide-reduced-transparency.png": {
+      "bytes": 336383,
+      "sha256": "0b63f98eec38ce8604f6def0a9589636ae68030ef423b4c67c8b6afb85105489"
+    },
+    "feedback-r04-attempt01/desktop/desktop-original-reader.png": {
+      "bytes": 273881,
+      "sha256": "40403bd7d9f093d264246fc4fa6a47ae36e15179b82c59a8b3cd88053e29b905"
+    },
+    "feedback-r04-attempt01/desktop/desktop-tools-scrolled.png": {
+      "bytes": 520674,
+      "sha256": "e629b835a30b5bde69dd04dca32e4a3208c59941079495f5f1ff8f8b686e3e25"
+    },
+    "feedback-r04-attempt01/desktop/desktop-workbench.png": {
+      "bytes": 616892,
+      "sha256": "9e6f7d685d26a0601fc53b20187517080dce5ab86618ebe8f9c987372ee8add9"
+    },
+    "feedback-r04-attempt01/videos/390-02-raw-screencast.zip": {
+      "bytes": 533711,
+      "sha256": "389b3a975936bf33b9473b88336eb9fb847b9920a614f7dd45061e283bd8c53d"
+    },
+    "feedback-r04-attempt01/videos/desktop-01-raw-screencast.zip": {
+      "bytes": 1357650,
+      "sha256": "a385e4c390515cb8036863e9221a5e3bc5e0023de13a9da903374db11a5b7a8f"
+    },
+    "worlds-r04-attempt01/browser.log": {
+      "bytes": 19524,
+      "sha256": "765d8078915f1c7efd3abd906951abe13e84a9e8f4daea7cae2a5155758da855"
+    },
+    "worlds-r04-attempt01/candidate-inputs.json": {
+      "bytes": 35623,
+      "sha256": "c3c8486c07801a129f62e7ec3736690c13ea2ab0a7d3c39b3c32253b2798ace0"
+    },
+    "worlds-r04-attempt01/d1-worlds-result.json": {
+      "bytes": 100122,
+      "sha256": "05472bf442843685fb8657375396dd66327ebf7e6ca5bf3602f60fe705f24743"
+    },
+    "worlds-r04-attempt01/SHA256SUMS.txt": {
+      "bytes": 7283,
+      "sha256": "b4217f8e7f892b92220b2934755f4568e9ec4ee3fff8a9ce4bdeb89860a923a2"
+    },
+    "worlds-r04-attempt01/thermal.jsonl": {
+      "bytes": 10224,
+      "sha256": "bf5ccaab7e609b54b0693e85b7e26f4b1717d05fc38e5b50910cb76e7f79474a"
+    },
+    "worlds-r04-attempt01/trusted-browser-events.jsonl": {
+      "bytes": 38728,
+      "sha256": "c386bbc23a93d811f9a87c8fc5ff0ed790852339ca36095215f8e3b4ed03f924"
+    },
+    "worlds-r04-attempt01/empty-public-town/empty-public-town-overview.png": {
+      "bytes": 102202,
+      "sha256": "a341d048b1e839dbe17bb271b6d84e066e5779e845cc63428b841aeacbc8e678"
+    },
+    "worlds-r04-attempt01/empty-public-town/empty-typed-no-knowledge-after-return.png": {
+      "bytes": 615992,
+      "sha256": "0fca8f761daa3140889a161cef7882de3ed462994aff58666c4a078baf8b77c9"
+    },
+    "worlds-r04-attempt01/empty-public-town/raw-flight.json": {
+      "bytes": 27,
+      "sha256": "2bb0076bcbef33146d4d2e84d289eafe2036452601178f0f27f8e7d57e03e09b"
+    },
+    "worlds-r04-attempt01/rocky-highland/focused-reader-paused-draws.png": {
+      "bytes": 138667,
+      "sha256": "020b87d93659c13296cd71892a29471aa084283a1e34de22bb44fa0b0e546f77"
+    },
+    "worlds-r04-attempt01/rocky-highland/raw-flight.json": {
+      "bytes": 499157,
+      "sha256": "59e262a4823c9aed2b547eb9b97200e7a3ee0a5d6a9537e8efa84eba1c5680a9"
+    },
+    "worlds-r04-attempt01/rocky-highland/returned-exact-building-focus.png": {
+      "bytes": 417988,
+      "sha256": "582cc24826e36966bf5e49f7361a95f97fe1966de9380790a21323a8dba07b6d"
+    },
+    "worlds-r04-attempt01/rocky-highland/rocky-highland-actual-mesh-pick.png": {
+      "bytes": 416054,
+      "sha256": "6396eef584a28fa982e70802cc6a001fc528795d4d5b60a6663adde9ed43bb24"
+    },
+    "worlds-r04-attempt01/rocky-highland/rocky-highland-actual-mesh.png": {
+      "bytes": 345944,
+      "sha256": "37029c9db6a8dc88f66a92f85ea91692d668668869135c44cb8125adf5339cfc"
+    },
+    "worlds-r04-attempt01/rocky-highland/rocky-highland-city-near-profile.png": {
+      "bytes": 571193,
+      "sha256": "f85c87f3f34befaf0f896cfcb9e444bed34b32f86de3787abf7de22131ea39c8"
+    },
+    "worlds-r04-attempt01/rocky-highland/rocky-highland-city-overview.png": {
+      "bytes": 719880,
+      "sha256": "8a2bb8188db15b7d3d9cd9319a0bf3c363b26d5b89704e7482f22e18f63f2c0b"
+    },
+    "worlds-r04-attempt01/rocky-highland/rocky-highland-city-wide-aerial.png": {
+      "bytes": 762259,
+      "sha256": "aa0c47a51e29c39733d259f9053fb5d9bb5f45b5f91932be5b340266f4e8ff24"
+    },
+    "worlds-r04-attempt01/rocky-highland/rocky-highland-cloud-deck-above.png": {
+      "bytes": 494636,
+      "sha256": "f5da3d774a9f91b013130d5b95258c94be4e5868528b2fd03ec78dd49d3dd6db"
+    },
+    "worlds-r04-attempt01/rocky-highland/rocky-highland-cloud-deck-near.png": {
+      "bytes": 699626,
+      "sha256": "fafedabd4d7ab4e6a23830c60e2c6ea6293d0ec2871e6290629ae01308c98427"
+    },
+    "worlds-r04-attempt01/rocky-highland/rocky-highland-cloud-side-profile.png": {
+      "bytes": 383167,
+      "sha256": "b5934a3ac4aa5db99d24a4518b5e88313a350eb436eb2a13795b9f149793071b"
+    },
+    "worlds-r04-attempt01/rocky-highland/rocky-highland-cloud-side-translated.png": {
+      "bytes": 382825,
+      "sha256": "896db0be7682ccbd17c5e8e6e8413d42e793e62367629a8e6988c42671d0cb9d"
+    },
+    "worlds-r04-attempt01/rocky-highland/rocky-highland-connected-settlement.png": {
+      "bytes": 418179,
+      "sha256": "18f6456c6dcf3dae9b67be64c0841ff55dd239b7610e360364e7421df1134702"
+    },
+    "worlds-r04-attempt01/rocky-highland/rocky-highland-inside-cloud.png": {
+      "bytes": 93511,
+      "sha256": "dd1a0cf4408d1865c696a3602a98d139731eb95193eccd9a085c8440e3a66526"
+    },
+    "worlds-r04-attempt01/rocky-highland/rocky-highland-orbit.png": {
+      "bytes": 131479,
+      "sha256": "e2172408fb52cafbcbaa158667c246cba00daa33e22ef9e1e391a09b039eb753"
+    },
+    "worlds-r04-attempt01/rocky-highland/rocky-highland-plot-details.png": {
+      "bytes": 417988,
+      "sha256": "582cc24826e36966bf5e49f7361a95f97fe1966de9380790a21323a8dba07b6d"
+    },
+    "worlds-r04-attempt01/rocky-highland/rocky-highland-surface.png": {
+      "bytes": 355246,
+      "sha256": "e860d1e7a757a9273905b9deed267dfae286fadcfb17312c542a24f45e6d1cce"
+    },
+    "worlds-r04-attempt01/temperate-coast/focused-reader-paused-draws.png": {
+      "bytes": 142241,
+      "sha256": "988b4bb932386469cafe0a33a116a69ae96d751c354888b64a06c90df3386979"
+    },
+    "worlds-r04-attempt01/temperate-coast/raw-flight.json": {
+      "bytes": 467787,
+      "sha256": "c9d023a06c6c7fd6dffb3b57ddfd3bf47688fd8fd8ade175cb2f8edc5298029d"
+    },
+    "worlds-r04-attempt01/temperate-coast/returned-exact-building-focus.png": {
+      "bytes": 353908,
+      "sha256": "e170ff287f277622a2537111d05b4e6e5df1d454f4bad2ce6355987d7aac64c0"
+    },
+    "worlds-r04-attempt01/temperate-coast/temperate-coast-actual-mesh-pick.png": {
+      "bytes": 352483,
+      "sha256": "aaa371964d1f223cc40568c043b8d2c9bd1aa01fdefc9f0d7573b688cfdcd7c6"
+    },
+    "worlds-r04-attempt01/temperate-coast/temperate-coast-actual-mesh.png": {
+      "bytes": 282047,
+      "sha256": "a69b09d9fb64830a5c543a9dcd7a4c7ce223ed3493c019cb51cb1ab8924fb1d9"
+    },
+    "worlds-r04-attempt01/temperate-coast/temperate-coast-city-near-profile.png": {
+      "bytes": 551652,
+      "sha256": "609442069a70270736328ad89829534c92aa3243405717c7cc9146af6863f5d2"
+    },
+    "worlds-r04-attempt01/temperate-coast/temperate-coast-city-overview.png": {
+      "bytes": 141325,
+      "sha256": "55498c738e88cf25078a75676a82691064c6f67ae486f64ea475d108515ab6ad"
+    },
+    "worlds-r04-attempt01/temperate-coast/temperate-coast-city-wide-aerial.png": {
+      "bytes": 76077,
+      "sha256": "f2b2d80f58db210c371392f34d614e9406a5672e5c56606c62918b69b84b3e13"
+    },
+    "worlds-r04-attempt01/temperate-coast/temperate-coast-cloud-deck-above.png": {
+      "bytes": 505977,
+      "sha256": "1a8ac0cde1f6a477bde626311b184f9f40c47cc8fef815c51ce3df201c6c166b"
+    },
+    "worlds-r04-attempt01/temperate-coast/temperate-coast-cloud-deck-near.png": {
+      "bytes": 592076,
+      "sha256": "ebaba291e637d55d2e9eecc1a725e10aecfdd90c955b295fde8d43200961b3e6"
+    },
+    "worlds-r04-attempt01/temperate-coast/temperate-coast-cloud-side-profile.png": {
+      "bytes": 294082,
+      "sha256": "88832ef145055e76c33978cf3b70eaf0858e5050a171e712156851851ec4ae58"
+    },
+    "worlds-r04-attempt01/temperate-coast/temperate-coast-cloud-side-translated.png": {
+      "bytes": 293769,
+      "sha256": "236608e7d8e0b509c736f982999ef466033b2d9dc1742fe07bc6bf42db1d1fd0"
+    },
+    "worlds-r04-attempt01/temperate-coast/temperate-coast-connected-settlement.png": {
+      "bytes": 354683,
+      "sha256": "c4ed414cfe8b67d444e22324e095b683b2040e6c1adb6f023f9220921d1a5744"
+    },
+    "worlds-r04-attempt01/temperate-coast/temperate-coast-inside-cloud.png": {
+      "bytes": 137679,
+      "sha256": "391d539a303258d206a6dc725783e6a92962ff1970fb5eb59112573408a7a4d9"
+    },
+    "worlds-r04-attempt01/temperate-coast/temperate-coast-orbit.png": {
+      "bytes": 160456,
+      "sha256": "5404d61f939adf1530df9f5deca4c07904a3b58051938f8c5454c1f97ae17ea0"
+    },
+    "worlds-r04-attempt01/temperate-coast/temperate-coast-plot-details.png": {
+      "bytes": 353908,
+      "sha256": "e170ff287f277622a2537111d05b4e6e5df1d454f4bad2ce6355987d7aac64c0"
+    },
+    "worlds-r04-attempt01/temperate-coast/temperate-coast-surface.png": {
+      "bytes": 288985,
+      "sha256": "1d8f18d35db11fadf7f936a3a82180f9e1baf295e8f9ce511e49afbb556e77fd"
+    },
+    "worlds-r04-attempt01/videos/empty-public-town-04-raw-screencast.zip": {
+      "bytes": 859458,
+      "sha256": "21ea3b08c39a6598ab4a94a4bc8bf9279d3e21a9d65888c715d09dc4b49a30b7"
+    },
+    "worlds-r04-attempt01/videos/rocky-highland-02-raw-screencast.zip": {
+      "bytes": 49511176,
+      "sha256": "66c923a3fa68deeff8d0f9662b91587a8f45a41fcc0c385e3685a1bc5fd61fc9"
+    },
+    "worlds-r04-attempt01/videos/temperate-coast-01-raw-screencast.zip": {
+      "bytes": 44769257,
+      "sha256": "e503cf590796b1f123370b9b28088fbd852264b61214b87f9f11900fc747e07f"
+    },
+    "worlds-r04-attempt01/videos/wetland-archipelago-03-raw-screencast.zip": {
+      "bytes": 47431051,
+      "sha256": "e5fe6018794ef4e5b43cdfe26a3d4006b5581d4af42d2eddef721f878da68b01"
+    },
+    "worlds-r04-attempt01/wetland-archipelago/focused-reader-paused-draws.png": {
+      "bytes": 138746,
+      "sha256": "123e16ecd63b5873dfe2554a34a5201ea8fb1eeaa1bd5ad4dfbaf102b7594adc"
+    },
+    "worlds-r04-attempt01/wetland-archipelago/raw-flight.json": {
+      "bytes": 460494,
+      "sha256": "ec37c88c7dd91919c5fac07ddcde6c3fe9e4072391eaf645a11187d7fc9df488"
+    },
+    "worlds-r04-attempt01/wetland-archipelago/returned-exact-building-focus.png": {
+      "bytes": 394627,
+      "sha256": "9a595150ee8c84512722069f6a912d6be6e8f3b7a87ee65991ed848d1a9e770c"
+    },
+    "worlds-r04-attempt01/wetland-archipelago/wetland-archipelago-actual-mesh-pick.png": {
+      "bytes": 392007,
+      "sha256": "a62628e68224c3ac8dd025364d3e3d61a7d1e10db323b2fbe36d3b250efd0ec5"
+    },
+    "worlds-r04-attempt01/wetland-archipelago/wetland-archipelago-actual-mesh.png": {
+      "bytes": 324771,
+      "sha256": "4ab6c129cdaf67e726c66b5be3cd922288cee7bb170e71b79fdb0ccc3d30402b"
+    },
+    "worlds-r04-attempt01/wetland-archipelago/wetland-archipelago-city-near-profile.png": {
+      "bytes": 473981,
+      "sha256": "83809f3f82de0d2787259e64e73530dfa445a26795257eca27517526acc7a35f"
+    },
+    "worlds-r04-attempt01/wetland-archipelago/wetland-archipelago-city-overview.png": {
+      "bytes": 650416,
+      "sha256": "ce8d2a5c80b69575cfbf920d1c610dcb29d2d2498ee3e49ebe5425c899627573"
+    },
+    "worlds-r04-attempt01/wetland-archipelago/wetland-archipelago-city-wide-aerial.png": {
+      "bytes": 76337,
+      "sha256": "6e0e30c9c0e236465ec06b791242da228662b93608bd95c96e16ec2c1f7260c7"
+    },
+    "worlds-r04-attempt01/wetland-archipelago/wetland-archipelago-cloud-deck-above.png": {
+      "bytes": 537624,
+      "sha256": "341ea290143588b4ce632ce7ac9c920a97d01e82a477ec282aa6d20ed6d4ecfc"
+    },
+    "worlds-r04-attempt01/wetland-archipelago/wetland-archipelago-cloud-deck-near.png": {
+      "bytes": 509829,
+      "sha256": "4f1f9ba562de506d3959677d313b49bf43d3628eca2ffd9abc4b18e41f2aa6b8"
+    },
+    "worlds-r04-attempt01/wetland-archipelago/wetland-archipelago-cloud-side-profile.png": {
+      "bytes": 251988,
+      "sha256": "4de406a2c5301cf58296b242e0ad5f0f44243b991bddab490f110b8bb305efe1"
+    },
+    "worlds-r04-attempt01/wetland-archipelago/wetland-archipelago-cloud-side-translated.png": {
+      "bytes": 251900,
+      "sha256": "811bc39fde6f5fa20454a89d35959bb705aa96bd880164fafa0b712a232695a2"
+    },
+    "worlds-r04-attempt01/wetland-archipelago/wetland-archipelago-connected-settlement.png": {
+      "bytes": 394145,
+      "sha256": "7db7cad4ff48f622437e314a73c99c66351fd53e3a3deeff585ae50eb89ed48a"
+    },
+    "worlds-r04-attempt01/wetland-archipelago/wetland-archipelago-inside-cloud.png": {
+      "bytes": 65708,
+      "sha256": "8a78635ccb45808aa17ccbc0be10507a1881df763bc98ef6bc7064d05db09e16"
+    },
+    "worlds-r04-attempt01/wetland-archipelago/wetland-archipelago-orbit.png": {
+      "bytes": 126643,
+      "sha256": "26b386d7181eff9ab05b2fdb0496240759585ffac82a29ab74ad16ea779e5f76"
+    },
+    "worlds-r04-attempt01/wetland-archipelago/wetland-archipelago-plot-details.png": {
+      "bytes": 394627,
+      "sha256": "9a595150ee8c84512722069f6a912d6be6e8f3b7a87ee65991ed848d1a9e770c"
+    },
+    "worlds-r04-attempt01/wetland-archipelago/wetland-archipelago-surface.png": {
+      "bytes": 314086,
+      "sha256": "4fb5289284e88048087dbe54462017d8452ed177fa4a068e4da1add089f8bb5e"
+    },
+    "R04-BROWSER-REVIEW.md": {
+      "bytes": 3362,
+      "sha256": "cffd3164dafe0c29a5d93b3d194c4c563b977523b4ef698b40bc6b31e575d129"
+    },
+    "technical/candidate-build-r03.json": {
+      "bytes": 35966,
+      "sha256": "9d95c80ac965472af61087a208a3f697c7dc52a2d917501db1e6c74a2a7c9cbb"
+    },
+    "technical/candidate-build-r04.json": {
+      "bytes": 35966,
+      "sha256": "734fde2878f8b3550fe04079c73c27df8a4a4f5a020f258ac517c7cabcadc35c"
+    },
+    "R02-evidence-manifest.json": {
+      "bytes": 32310,
+      "sha256": "97df9c24e2f91861be8f9d56c03904952e2bc8f82d5e27aad935d43617e47baf"
+    }
+  }
+}

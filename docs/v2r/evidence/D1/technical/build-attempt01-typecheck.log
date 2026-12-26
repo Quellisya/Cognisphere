@@ -1,0 +1,13 @@
+D1 strict attempt 01 on 080986c + candidate edits; actual exit 2. Production dist not updated.
+> build
+> tsc --noEmit && vite build
+
+src/D1OrbitArchive.test.tsx(19,52): error TS2322: Type '{ archived: boolean; form?: string; celestial?: "\u884C\u661F" | "\u536B\u661F"; id: string; name: string; kind: "\u661F\u7CFB" | "\u5929\u4F53"; parent: string; x: number; y: number; color: string; visualType?: C4VisualType; environmentRecipe?: { version: 1; visualType: C4VisualType; seed: number; }; }' is not assignable to type 'SceneBody'.
+  Type '{ archived: boolean; form?: string; celestial?: "\u884C\u661F" | "\u536B\u661F"; id: string; name: string; kind: "\u661F\u7CFB" | "\u5929\u4F53"; parent: string; x: number; y: number; color: string; visualType?: C4VisualType; environmentRecipe?: { version: 1; visualType: C4VisualType; seed: number; }; }' is not assignable to type 'Body'.
+    Types of property 'archived' are incompatible.
+      Type 'boolean' is not assignable to type 'true'.
+src/V2RWorkbench.test.tsx(430,55): error TS2769: No overload matches this call.
+  Overload 1 of 2, '(role: ByRoleMatcher, options?: ByRoleOptions | undefined): HTMLElement', gave the following error.
+    Object literal may only specify known properties, and 'exact' does not exist in type 'ByRoleOptions'.
+  Overload 2 of 2, '(role: ByRoleMatcher, options?: ByRoleOptions | undefined): HTMLElement', gave the following error.
+    Object literal may only specify known properties, and 'exact' does not exist in type 'ByRoleOptions'.

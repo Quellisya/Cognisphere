@@ -262,7 +262,7 @@
 /* C1 first-fold refinement after the creator-size 1366×768 browser check.
    Preserve the SVG viewBox (no clipping or fabricated map zoom). */
 .v2rw .v2rw-first-create{flex:none;min-height:2.75rem;white-space:nowrap;border-radius:10px}
-.v2rw .v2rw-menu-items{backdrop-filter:var(--cg-glass-filter,blur(32px) saturate(150%));-webkit-backdrop-filter:var(--cg-glass-filter,blur(32px) saturate(150%))}
+.v2rw .v2rw-menu-items{-webkit-backdrop-filter:var(--cg-glass-filter,blur(32px) saturate(150%));backdrop-filter:var(--cg-glass-filter,blur(32px) saturate(150%))}
 @media(min-width:64.01rem){
   .v2rw .v2rw-page-heading>div:first-child{flex:0 1 auto;min-width:17rem}
   .v2rw .v2rw-page-actions{flex:1 1 auto;gap:.5rem;min-width:0}
@@ -281,3 +281,140 @@
   .v2rw .v2rw-day-plan{margin-top:.75rem;padding-top:.65rem}
 }
 @media(max-width:32rem){.v2rw .v2rw-page-actions .v2rw-first-create{order:1;flex:1 1 auto}.v2rw .v2rw-page-actions>.v2rw-capture{order:2;flex:1 1 auto}}
+
+/* D1. A single atmospheric backdrop, with opaque paper for long reading. */
+.v2rw {
+  --desk-glass:linear-gradient(140deg,#dfedff24,#b5d9f006 47%,transparent 70%),#0c1b30ae;
+  --desk-filter:blur(44px) saturate(180%);
+  --desk-relief:inset 0 1px #eafdff48,inset 0 -1px #0209188c,0 16px 42px #01071265;
+  background:
+    radial-gradient(ellipse 42rem 28rem at 8% 17rem,#296d8373,transparent),
+    radial-gradient(ellipse 47rem 24rem at 88% 9rem,#61538a65,transparent),
+    radial-gradient(ellipse 29rem 26rem at 71% 36rem,#25567c6b,transparent),
+    radial-gradient(circle at 17px 21px,#b6daff66 .65px,transparent 1px) 0 0/127px 151px,
+    radial-gradient(circle at 64px 53px,#b3d8ff40 .7px,transparent 1.2px) 0 0/201px 173px,
+    radial-gradient(circle at 73px 35px,#d9eeff29 .5px,transparent 1px) 0 0/79px 113px,
+    radial-gradient(circle at 96px 131px,#f6dfa944 .6px,transparent 1.1px) 0 0/239px 181px,
+    #080f1d;
+}
+.v2rw .v2rw-top {
+  padding:.72rem 1rem;
+  border:1px solid var(--work-edge);
+  border-radius:1.25rem;
+  background:var(--desk-glass);
+  box-shadow:var(--desk-relief);
+  /* Keep dialog descendants anchored to the viewport. */
+  z-index:2;
+}
+.v2rw .v2rw-brand{display:grid;grid-template-columns:auto minmax(0,1fr);gap:.22rem .75rem;align-items:center}
+.v2rw .v2rw-brand .v2rw-wordmark{grid-row:span 2;display:grid;justify-items:center;gap:.1rem;margin:0;padding-right:.75rem;border-right:1px solid var(--work-edge)}
+.v2rw .v2rw-wordmark svg{width:1.6rem;height:1.6rem}
+.v2rw .v2rw-wordmark small{display:none}
+.v2rw .v2rw-brand p{margin:0;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+.v2rw .v2rw-main-nav{padding:.2rem;background:#050d1f61;border-radius:.9rem;box-shadow:inset 0 1px 3px #02081850}
+.v2rw .v2rw-main-nav button[aria-selected=true]{background:#bdd9f11c;border-color:#c0d7ee40;box-shadow:inset 0 1px #ffffff22}
+.v2rw .v2rw-page-heading{margin-inline:.3rem}
+.v2rw .v2rw-page-heading h2{font-size:clamp(1.6rem,2.4vw,2.25rem);letter-spacing:.04em}
+.v2rw .v2rw-kicker{color:#a6d8e2;letter-spacing:.17em}
+.v2rw .v2rw-search-mark{display:flex;top:.78rem}
+.v2rw .v2rw-search input{background:#081325b8;box-shadow:inset 0 2px 5px #0002,0 1px #ffffff10}
+.v2rw .v2rw-search input::placeholder{color:#adbed2}
+.v2rw .v2rw-trail{gap:.2rem;margin:.25rem 0 .7rem;font-size:.92rem}
+.v2rw .v2rw-trail button{border:0;background:transparent;color:var(--work-accent);min-height:44px}
+.v2rw .v2rw-trail [aria-current]{color:var(--work-ink)}
+.v2rw .v2rw-trail [aria-current]:not(:empty)::before{content:"/";color:var(--work-muted);margin-right:.7rem}
+.v2rw .v2rw-hero .v2rw-card,.v2rw .v2r-macro-map,.v2rw .v2rw-core-view .v2rw-growth,.v2rw .v2rw-ledger{
+  background:var(--desk-glass);
+  border:1px solid var(--work-edge);
+  border-radius:1.3rem;
+  box-shadow:var(--desk-relief);
+  -webkit-backdrop-filter:var(--desk-filter);
+  backdrop-filter:var(--desk-filter);
+}
+.v2rw .v2r-macro-map{padding:.7rem}
+.v2rw .v2r-macro-map>svg{background:#0a1528;box-shadow:0 1px #fff2,0 0 0 1px #0003}
+.v2rw .v2r-macro-zoom{gap:.15rem}
+.v2rw .v2r-macro-zoom button{border-color:transparent;background:#0a152861;min-width:44px}
+.v2rw .v2rw-map-actions{justify-content:flex-start;gap:.35rem 1rem;margin:.55rem .25rem}
+.v2rw .v2rw-map-actions button:last-child{margin-inline-start:auto}
+.v2rw .v2rw-map-actions .v2rw-text-button{color:var(--work-muted)}
+.v2rw .v2rw-hero-knowledge{margin-top:1.35rem}
+.v2rw .v2rw-growth-total{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:.8rem;align-items:center}
+.v2rw .v2rw-growth-total strong{grid-column:1;grid-row:1/3;font-size:2rem}
+.v2rw .v2rw-growth-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.36rem}
+.v2rw .v2rw-growth-list li{
+  grid-template-columns:1.85rem minmax(0,1fr);gap:.32rem;padding:.39rem .33rem;
+  border:1px solid #90b1d231;border-radius:.58rem;background:#09172b70;
+}
+.v2rw .v2rw-growth-list li[data-growth-stage=construction]{background:#684a1f32;border-color:#d4aa5956}
+.v2rw .v2rw-growth-list li:is([data-growth-stage=uncertain],[data-growth-stage=complete]){grid-column:1/-1}
+.v2rw .v2rw-growth-list li[data-growth-stage=complete]>div{display:flex;flex-wrap:wrap;column-gap:.55rem}
+.v2rw .v2rw-growth-list li[data-growth-stage=complete] .v2rw-unrecorded{order:1}
+.v2rw .v2rw-town-threshold{margin-top:.65rem}
+.v2rw .v2rw-town-threshold strong{color:var(--work-ink);font-weight:600}
+.v2rw .v2rw-building-icon{width:1.85rem}
+.v2rw .v2rw-growth-list strong{font-size:1.12rem}
+.v2rw .v2rw-goal{padding:.72rem .8rem;border-inline-start:2px solid #edc580;background:linear-gradient(100deg,#f5c87f16,#121f3240);border-radius:0 .85rem .85rem 0;min-width:0}
+.v2rw .v2rw-goal h3{font-size:.84rem;color:#ffda97;margin-bottom:.4rem}
+.v2rw .v2rw-goal strong{font-size:.98rem;display:block;line-height:1.45}
+.v2rw .v2rw-goal p,.v2rw [data-core-inspection] p{font-size:.85rem;line-height:1.5;margin:.3rem 0 .5rem}
+.v2rw .v2rw-goal select{display:block;min-width:0;width:100%;max-width:100%;min-height:44px;background:#112038;border:1px solid var(--work-edge);color:var(--work-ink);border-radius:.6rem;margin-bottom:.4rem;padding:.3rem}
+.v2rw .v2rw-goal button,.v2rw .v2rw-growth>button{font-size:.83rem;min-height:44px}
+.v2rw .v2rw-growth>button+button{margin-inline-start:.7rem}
+.v2rw .v2rw-goal .v2rw-row{gap:.2rem .55rem}
+.v2rw .v2rw-ledger dl{margin:.8rem 0 0}
+.v2rw .v2rw-ledger dl div{display:flex;justify-content:space-between;gap:.6rem;border-top:1px solid var(--work-edge);padding:.56rem 0}
+.v2rw .v2rw-ledger dd{margin:0;color:var(--work-muted)}
+.v2rw [data-core-inspection]{margin:1rem 0;padding:1rem 0;border-block:1px solid var(--work-edge)}
+.v2rw .v2rw-directory{background:#101d30f5;border-color:var(--work-edge);box-shadow:inset 0 1px #ffffff12}
+.v2rw .v2rw-reader{background:#111e30;max-width:64rem;margin-inline:auto}
+.v2rw :is(button,a,input,select,summary,textarea):focus-visible{outline:3px solid #ffde9f;outline-offset:3px}
+/* At dashboard scale the star map remains the hero; desktop companions sit to
+   its sides. On a phone, show the actionable growth card directly below the
+   atlas, before the calendar summary. DOM focus order follows the main view. */
+.v2rw .v2rw-hero>.v2rw-map-panel{grid-area:atlas}
+.v2rw .v2rw-hero>.v2rw-growth{grid-area:growth}
+.v2rw .v2rw-hero>.v2rw-today{grid-area:today}
+@media(min-width:64.01rem){
+  .v2rw .v2rw-hero{
+    grid-template-columns:minmax(12rem,.84fr) minmax(23rem,2.5fr) minmax(17rem,1.13fr);
+    grid-template-areas:"today atlas growth";
+  }
+  .v2rw .v2rw-hero-knowledge{grid-template-columns:minmax(0,2fr) minmax(18rem,1fr);grid-template-areas:"atlas growth"}
+}
+@media(max-width:64rem){
+  .v2rw .v2rw-hero{grid-template-areas:"atlas atlas" "growth today"}
+  .v2rw .v2rw-hero-knowledge{grid-template-areas:"atlas" "growth"}
+}
+@media(max-width:45rem){
+  .v2rw .v2rw-shell{padding:.7rem .8rem 2rem}
+  .v2rw .v2rw-top{gap:.45rem;padding:.6rem;margin-bottom:1rem}
+  .v2rw .v2rw-global{justify-content:space-between;gap:.25rem}
+  .v2rw .v2rw-main-nav button{padding-inline:.15rem}
+  .v2rw .v2rw-page-heading{gap:.7rem;margin-inline:0}
+  .v2rw .v2rw-page-heading .v2rw-kicker,.v2rw .v2rw-page-heading p{display:none}
+  .v2rw .v2rw-page-actions form{flex:1 1 100%}
+  .v2rw .v2rw-page-actions input{font-size:1rem;min-width:0}
+  .v2rw .v2rw-map-actions{gap:.2rem .52rem;margin-inline:0}
+  .v2rw .v2rw-map-actions .v2rw-map-explore{padding-inline:.48rem}
+  .v2rw .v2rw-hero{grid-template-columns:minmax(0,1fr);grid-template-areas:"atlas" "growth" "today"}
+  .v2rw .v2rw-hero-knowledge{grid-template-areas:"atlas" "growth"}
+  .v2rw .v2rw-hero .v2rw-today{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:.36rem .7rem}
+  .v2rw .v2rw-today .v2rw-kicker,.v2rw .v2rw-today .v2rw-day-plan{grid-column:1/-1}
+  .v2rw .v2rw-hero .v2rw-today>.v2rw-primary{grid-column:2;grid-row:2/4;margin:0;gap:.6rem}
+  .v2rw .v2rw-hero .v2rw-today-total,.v2rw .v2rw-hero .v2rw-day-plan{margin:0}
+  .v2rw .v2rw-today-total strong{font-size:1.5rem}
+}
+[data-cg-low-transparency=true] .v2rw,.v2rw[data-cg-low-transparency=true]{--desk-glass:#17283d;--desk-filter:none}
+@media(prefers-reduced-transparency:reduce){
+  .v2rw{--desk-glass:#17283d;--desk-filter:none}
+  .v2rw .v2rw-menu-items{-webkit-backdrop-filter:none;backdrop-filter:none;background:#17283d}
+}
+
+/* Fallback is a quiet opaque surface, not a transparent pane with sharp
+   underlying content. Standard backdrop declaration must come after WebKit:
+   LightningCSS otherwise discards the standard one during production build. */
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  .v2rw{--desk-glass:#17283d;--desk-filter:none}
+  .v2rw .v2rw-menu-items{background:#17283d}
+}

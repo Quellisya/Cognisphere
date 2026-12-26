@@ -25,6 +25,7 @@ test('an explicitly loaded analysis Skill opens same real parent scope and prese
  }))
  render(<Chat path={path} token={token} bodies={bodies} locate={()=>{}} scopedGuide onOpenAnalysis={onOpenAnalysis}/>)
  await screen.findByText('本地兼容服务 · stub')
+ fireEvent.click(screen.getByRole('button',{name:'工具与设置'}))
  fireEvent.click(screen.getByText('Skill 工作流',{exact:true}))
  fireEvent.click(await within(await screen.findByRole('group',{name:'可用 Skills'})).findByRole('button',{name:/候选分析/}))
  fireEvent.click(await screen.findByRole('button',{name:'在对话中 @Skill'}))

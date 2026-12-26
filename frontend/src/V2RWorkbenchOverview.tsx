@@ -12,7 +12,7 @@ export const localDay=(day=new Date())=>new Date(day.getTime()-day.getTimezoneOf
 
 /** The actual surface records are unique formal knowledge IDs. References are never counted again.
  * Missing/contradictory state is kept separate instead of upgrading a building by assumption. */
-export function summarizeGrowth(plots:readonly KnowledgePlot[],planetIds?:ReadonlySet<string>){
+function growthModel(plots:readonly KnowledgePlot[],planetIds?:ReadonlySet<string>){
   const groups=new Map<string,KnowledgePlot[]>(), plotIds=new Set<string>(), districts=new Set<string>()
   for(const plot of plots){
     if(planetIds&&!planetIds.has(plot.planetId))continue
@@ -22,14 +22,27 @@ export function summarizeGrowth(plots:readonly KnowledgePlot[],planetIds?:Readon
     const group=groups.get(plot.knowledgeId)
     if(group)group.push(plot);else groups.set(plot.knowledgeId,[plot])
   }
-  let pending=0,construction=0,uncertain=0
+  const pending:KnowledgePlot[]=[],construction:KnowledgePlot[]=[],uncertain:KnowledgePlot[]=[]
+  const evidence=new Set<string>()
+  let missingEvidence=false
   for(const group of groups.values()){
-    if(group.some(p=>p.sourceMissing)){uncertain++;continue}
-    if(group.every(p=>p.status==='pending'&&p.stage===0))pending++
-    else if(group.every(p=>p.status==='unlocked'&&p.stage===1))construction++
-    else uncertain++
+    const first=group[0]
+    if(group.some(p=>p.sourceMissing||!p.noteId||!p.planetId)){uncertain.push(first);continue}
+    if(group.every(p=>p.status==='pending'&&p.stage===0&&!p.evidenceTaskIds?.length))pending.push(first)
+    else if(group.every(p=>p.status==='unlocked'&&p.stage===1&&(!p.evidenceTaskIds||p.evidenceTaskIds.some(Boolean)))){
+      construction.push(first)
+      for(const p of group){
+        if(!p.evidenceTaskIds)missingEvidence=true
+        p.evidenceTaskIds?.forEach(id=>{if(id)evidence.add(id)})
+      }
+    }
+    else uncertain.push(first)
   }
-  return {knowledge:groups.size,plots:plotIds.size,districts:districts.size,pending,construction,uncertain}
+  return {counts:{knowledge:groups.size,plots:plotIds.size,districts:districts.size,pending:pending.length,construction:construction.length,uncertain:uncertain.length},
+    pending,construction,uncertain,evidence:missingEvidence?undefined:evidence.size}
+}
+export function summarizeGrowth(plots:readonly KnowledgePlot[],planetIds?:ReadonlySet<string>){
+  return growthModel(plots,planetIds).counts
 }
 export function summarizeToday(tasks:readonly ScheduledTask[],today=localDay()){
   const due=tasks.filter(task=>!task.done&&task.day<=today)
@@ -89,21 +102,72 @@ export function BuildingIcon({kind}:{kind:'pending'|'construction'|'unrecorded'|
 }
 
 type Text=(s:string)=>string
-export function GrowthSummary({navigation,scopeIds,scopeName,t,onDetails}:{navigation:ReadState<NavigationSnapshot>;scopeIds?:ReadonlySet<string>;scopeName?:string;t:Text;onDetails?:(origin:HTMLElement)=>void}){
+type GrowthActions={
+  selected?:string
+  select:(id:string)=>void
+  onRead:(id:string,plotId:string,origin:HTMLElement)=>void
+  onLocate?:(planetId:string,plotId:string)=>void
+  hasNotes:boolean
+  onStart?:()=>void
+  onCore?:()=>void
+}
+export function GrowthSummary({selected,select,navigation,scopeIds,scopeName,t,onDetails,onLocate,onRead,hasNotes,onStart,onCore}:GrowthActions&{navigation:ReadState<NavigationSnapshot>;scopeIds?:ReadonlySet<string>;scopeName?:string;t:Text;onDetails?:(origin:HTMLElement)=>void}){
   const data=navigation.state==='ready'?navigation.data:undefined
-  const growth=useMemo(()=>data&&summarizeGrowth(data.plots,scopeIds),[data,scopeIds])
+  const model=useMemo(()=>data&&growthModel(data.plots,scopeIds),[data,scopeIds])
+  const growth=model?.counts
+  // If a deliberately chosen plot unlocks while this desk is open, follow
+  // that same plot rather than silently switching to another pending one.
+  const previousSelection=model?.construction.find(plot=>plot.id===selected)
+  const candidates=model?.pending.length
+    ?previousSelection?[previousSelection,...model.pending]:model.pending
+    :model?.construction
+  const target=candidates?.find(p=>p.id===selected)??candidates?.[0]
+  const planetNames=new Map(data?.planets.map(p=>[p.id,p.name])??[])
+  const planet=target&&planetNames.get(target.planetId)
+  const waiting=target?.status==='pending'
+  const label=(plot:KnowledgePlot)=>plot.name||t('未命名地块')
   return <section className="v2rw-growth v2rw-card" data-v2r-growth data-status={navigation.state} aria-labelledby="v2rw-growth-title">
     <div className="v2rw-kicker">CIVILIZATION</div><h2 id="v2rw-growth-title">{t('文明成长')}</h2>
     <p className="v2rw-caption">{scopeName??t('全宇宙')} · {t('仅统计实际知识地块')}</p>
     <div className="v2rw-growth-total"><span>{t('已收录知识（去重）')}</span><strong>{growth?.knowledge??'—'}</strong><small>{growth?`${growth.plots} ${t('地块')} · ${growth.districts} ${t('实际街区')}`:t(navigation.state==='loading'?'正在读取…':'读取失败')}</small></div>
-    <ul className="v2rw-growth-list">
+    <ul className="v2rw-growth-list" aria-label={t('实际建设状态')}>
       <li data-growth-stage="pending"><BuildingIcon kind="pending"/><div><strong>{growth?.pending??'—'}</strong><span>{t('待建地块')}</span></div></li>
       <li data-growth-stage="construction"><BuildingIcon kind="construction"/><div><strong>{growth?.construction??'—'}</strong><span>{t('核验解锁 · 建设中')}</span></div></li>
       {!!growth?.uncertain&&<li data-growth-stage="uncertain"><BuildingIcon kind="uncertain"/><div><strong>{growth.uncertain}</strong><span>{t('来源或状态待复核')}</span></div></li>}
-      <li data-growth-stage="complete"><BuildingIcon kind="unrecorded"/><div><strong className="v2rw-unrecorded">{t('尚未记录')}</strong><span>{t('建成、升级')}</span></div></li>
+      <li data-growth-stage="complete"><BuildingIcon kind="unrecorded"/><div><strong className="v2rw-unrecorded">{t('尚未记录')}</strong><span>{t('已建与升级')}</span></div></li>
     </ul>
-    <p className="v2rw-caption">{t('近期增长、成长事件与装饰统计尚未记录。建设中不代表已经建成。')}</p>
+    {growth&&<section className="v2rw-goal" data-growth-target={target?.id} aria-label={t('成长的下一步')}>
+      <h3>{t(waiting?'下一步 · 解锁建设':target?'下一步 · 跟进在建地块':growth.uncertain?'先复核地块':'从知识地块开始')}</h3>
+      {target?<><strong>{planet?planet+' · ':''}{label(target)}</strong>
+        <p>{waiting?t('还差 1 次独立核验。需通过本知识核验任务的全部标准，才解锁建设。'):t('已解锁建设。建成条件尚未确定。')}</p>
+        {candidates&&candidates.length>1&&<select aria-label={t('选择目标地块')} value={target.id} onChange={event=>select(event.currentTarget.value)}>
+          {candidates.map(p=><option key={p.id} value={p.id}>{label(p)}{planetNames.has(p.planetId)?' · '+planetNames.get(p.planetId):''}</option>)}
+        </select>}
+        <div className="v2rw-row">
+          <button type="button" onClick={event=>onRead(target.noteId,target.id,event.currentTarget)}>{t('阅读源笔记')}</button>
+          {onLocate&&planet&&<button type="button" className="v2rw-text-button" onClick={()=>onLocate(target.planetId,target.id)}>{t('在三维中定位')}</button>}
+        </div>
+      </>:growth.uncertain?<p>{t('来源缺失或状态不一致，请先检查地块记录。')}</p>:<>
+        <p>{t(!data?.planets.length?'放置地块前须先创建行星。也可以先在知识库整理笔记。':hasNotes?'从知识库打开笔记，在知识地块操作中确认放置。':'先记录想法，再从知识库打开笔记，确认放置地块。')}</p>
+        {onStart&&<button type="button" onClick={onStart}>{t(hasNotes?'选择笔记':'新建笔记')}</button>}
+      </>}
+    </section>}
+    <p className="v2rw-caption v2rw-town-threshold"><strong>{t('距城镇升级')}</strong> · {t('无已批准的量化条件，暂不能计算差额。')}</p>
+    {onCore&&<button type="button" className="v2rw-text-button" onClick={onCore}>{t('核心与资源')}</button>}
     {onDetails&&<button type="button" className="v2rw-text-button" onClick={e=>onDetails(e.currentTarget)}>{t('查看知识地块')} <span aria-hidden="true">↗</span></button>}
+  </section>
+}
+
+export function CoreLedger({navigation,t,onHistory}:{onHistory:(origin:HTMLElement)=>void;navigation:ReadState<NavigationSnapshot>;t:Text}){
+  const model=useMemo(()=>navigation.state==='ready'?growthModel(navigation.data.plots):undefined,[navigation])
+  return <section className="v2rw-card v2rw-ledger" data-core-ledger>
+    <div className="v2rw-kicker">CORE RECORDS</div><h2>{t('核验与资源')}</h2>
+    <p>{t('关联独立核验任务（去重）')} <strong>{model?.evidence??t(navigation.state==='loading'?'正在读取…':navigation.state==='unavailable'?'读取失败':'尚未记录')}</strong></p>
+    <p className="v2rw-caption">{t('仅统计来源有效、状态一致的在建地块。核心等级与升级条件待确认。')}</p>
+    <p>{t('历史学习贡献单独记录，不计作可用资源。')}</p>
+    <button type="button" className="v2rw-text-button" onClick={event=>onHistory(event.currentTarget)}>{t('查看历史贡献')}</button>
+    <dl data-core-resource-status="unrecorded" aria-label={t('认知核心资源记录')}>{['资源余额','资源产出','能量储存','能量转化'].map(label=><div key={label}><dt>{t(label)}</dt><dd>{t('尚未记录')}</dd></div>)}</dl>
+    <p className="v2rw-caption">{t('产出和转化规则尚未接入；未记录不等于零。')}</p>
   </section>
 }
 
@@ -126,4 +190,36 @@ export function TodaySummary({planner,review,t,onReview,onPlan}: {planner:ReadSt
       {onPlan&&<button type="button" className="v2rw-text-button" onClick={onPlan}>{t('今日安排')} <span aria-hidden="true">↗</span></button>}
     </div>
   </section>
+}
+
+
+type Contribution={id:string;kind:string;name?:string;raw:number;at:string}
+export function ContributionHistory({path,t}:{path:string;t:Text}){
+  const [records,setRecords]=useState<ReadState<Contribution[]>>(loading)
+  const [limit,setLimit]=useState(24)
+  useEffect(()=>{
+    const controller=new AbortController()
+    async function read(){
+      try{
+        const response=await fetch('/api/v1/contributions?'+new URLSearchParams({path}),{signal:controller.signal,cache:'no-store'})
+        if(!response.ok)throw Error()
+        const rows:unknown=await response.json()
+        if(!Array.isArray(rows)||!rows.every(row=>row&&typeof row.id==='string'&&row.id&&typeof row.kind==='string'&&Number.isFinite(row.raw)&&typeof row.at==='string'&&(!row.name||typeof row.name==='string')))throw Error()
+        const unique=new Map<string,Contribution>(rows.map(row=>[row.id,row]))
+        if(!controller.signal.aborted)setRecords({state:'ready',data:Array.from(unique.values())})
+      }catch{if(!controller.signal.aborted)setRecords(unavailable)}
+    }
+    void read()
+    return ()=>controller.abort()
+  },[path])
+  if(records.state!=='ready')return <p role="status">{t(records.state==='loading'?'正在读取…':'贡献记录读取失败')}</p>
+  if(!records.data.length)return <p>{t('暂无历史贡献记录')}</p>
+  return <div data-contribution-history>
+    <p>{t('历史贡献按事件去重，原始单位不计作可用资源。')}</p>
+    <ol>{records.data.slice(0,limit).map(row=><li key={row.id}>
+      <strong>{row.name||row.kind}</strong> · {row.kind} · {t('原始单位')} {row.raw}
+      <p className="v2rw-caption"><time dateTime={row.at}>{row.at}</time></p>
+    </li>)}</ol>
+    {limit<records.data.length&&<button type="button" onClick={()=>setLimit(n=>n+24)}>{t('加载更多')}</button>}
+  </div>
 }

@@ -1,0 +1,177 @@
+{
+  "status": "passed",
+  "candidateIndex": "50a2208cba8851c2f62a58ea0d5d759dca935097199782185be27e2a6e28170c",
+  "boundary": "D1 two-viewport feedback subset only; neither D1 nor D2/G3 approval. Simulated CSS viewport, not phone IME.",
+  "cases": {
+    "desktop": {
+      "initialHistoryY": 0,
+      "scrolledHistoryY": 165,
+      "composerBefore": {
+        "left": 796.796875,
+        "top": 681.640625,
+        "bottom": 746.015625,
+        "width": 466.828125,
+        "height": 64.375,
+        "topmost": true,
+        "position": "static"
+      },
+      "composerAfter": {
+        "left": 796.796875,
+        "top": 681.640625,
+        "bottom": 746.015625,
+        "width": 466.828125,
+        "height": 64.375,
+        "topmost": true,
+        "position": "static"
+      },
+      "viewportOverflow": 0,
+      "svgCount": 16,
+      "visibleMaterials": [
+        {
+          "className": "v2r-macro-map",
+          "bg": "linear-gradient(140deg, rgba(255, 255, 255, 0.09), rgba(0, 0, 0, 0) 58%), none",
+          "color": "rgba(12, 27, 48, 0.66)",
+          "filter": "none"
+        },
+        {
+          "className": "v2rw-growth v2rw-card",
+          "bg": "linear-gradient(140deg, rgba(255, 255, 255, 0.09), rgba(0, 0, 0, 0) 58%), none",
+          "color": "rgba(12, 27, 48, 0.66)",
+          "filter": "none"
+        },
+        {
+          "className": "v2rw-today v2rw-card",
+          "bg": "linear-gradient(140deg, rgba(255, 255, 255, 0.09), rgba(0, 0, 0, 0) 58%), none",
+          "color": "rgba(12, 27, 48, 0.66)",
+          "filter": "none"
+        },
+        {
+          "className": "v2rw-card v2rw-directory",
+          "bg": "none",
+          "color": "rgba(16, 29, 48, 0.96)",
+          "filter": "none"
+        },
+        {
+          "className": "v2rw-card v2rw-directory",
+          "bg": "none",
+          "color": "rgba(16, 29, 48, 0.96)",
+          "filter": "none"
+        }
+      ],
+      "readerMaterial": {
+        "color": "rgb(17, 30, 48)",
+        "filter": "none"
+      },
+      "outerScroll": 0,
+      "originalFirstPromptPresent": true,
+      "originalEighthPromptPresent": true
+    },
+    "390": {
+      "initialHistoryY": 0,
+      "scrolledHistoryY": 165,
+      "composerBefore": {
+        "left": 20.1875,
+        "top": 757.640625,
+        "bottom": 822.015625,
+        "width": 278.046875,
+        "height": 64.375,
+        "topmost": true,
+        "position": "static"
+      },
+      "composerAfter": {
+        "left": 20.1875,
+        "top": 757.640625,
+        "bottom": 822.015625,
+        "width": 278.046875,
+        "height": 64.375,
+        "topmost": true,
+        "position": "static"
+      },
+      "viewportOverflow": 0,
+      "svgCount": 16,
+      "visibleMaterials": [
+        {
+          "className": "v2r-macro-map",
+          "bg": "linear-gradient(140deg, rgba(255, 255, 255, 0.09), rgba(0, 0, 0, 0) 58%), none",
+          "color": "rgba(12, 27, 48, 0.66)",
+          "filter": "none"
+        },
+        {
+          "className": "v2rw-growth v2rw-card",
+          "bg": "linear-gradient(140deg, rgba(255, 255, 255, 0.09), rgba(0, 0, 0, 0) 58%), none",
+          "color": "rgba(12, 27, 48, 0.66)",
+          "filter": "none"
+        },
+        {
+          "className": "v2rw-today v2rw-card",
+          "bg": "linear-gradient(140deg, rgba(255, 255, 255, 0.09), rgba(0, 0, 0, 0) 58%), none",
+          "color": "rgba(12, 27, 48, 0.66)",
+          "filter": "none"
+        },
+        {
+          "className": "v2rw-card v2rw-directory",
+          "bg": "none",
+          "color": "rgba(16, 29, 48, 0.96)",
+          "filter": "none"
+        },
+        {
+          "className": "v2rw-card v2rw-directory",
+          "bg": "none",
+          "color": "rgba(16, 29, 48, 0.96)",
+          "filter": "none"
+        }
+      ],
+      "readerMaterial": {
+        "color": "rgb(17, 30, 48)",
+        "filter": "none"
+      },
+      "outerScroll": 0,
+      "originalFirstPromptPresent": true,
+      "originalEighthPromptPresent": true
+    }
+  },
+  "sameProductionHashes": true,
+  "timeline": [
+    {
+      "step": "G2_begin_actual_desktop",
+      "elapsed_ms": 81988.98,
+      "segment": "desktop"
+    },
+    {
+      "step": "G2_begin_actual_390",
+      "elapsed_ms": 86555.06,
+      "segment": "390"
+    }
+  ],
+  "external_attempts": [],
+  "page_errors": [],
+  "loopback_responses": 63,
+  "recordings": [
+    {
+      "name": "desktop-01",
+      "frameCount": 15,
+      "durationMs": 4370.908,
+      "archive": "desktop-01-raw-screencast.zip",
+      "errors": []
+    },
+    {
+      "name": "390-02",
+      "frameCount": 17,
+      "durationMs": 3022.189,
+      "archive": "390-02-raw-screencast.zip",
+      "errors": []
+    }
+  ],
+  "segments": [
+    {
+      "name": "desktop",
+      "startMs": 81988.966
+    },
+    {
+      "name": "390",
+      "startMs": 86555.048
+    }
+  ],
+  "trustedUIEventCount": 41,
+  "allUIEventCount": 49
+}

@@ -31,6 +31,8 @@ export type FlightState = {
   heading: Vec3
   altitude: number
   pitch: number
+  /** Optional presentation FOV of an explicitly located town, not motion data. */
+  overviewFov?: number
   elapsed: number
   travelMeters: number
 }
@@ -232,7 +234,8 @@ export function flightPose(state: FlightState): FlightPose {
   const up = unit(cross(right,forward))
   const target = add(position,scale(forward,Math.max(10,state.altitude*.4)))
   const p = clamp((state.altitude-1500)/40000,0,1)
-  const fov = 46+10*p*p*(3-2*p)
+  const overviewFov=state.overviewFov
+  const fov = typeof overviewFov==='number'&&Number.isFinite(overviewFov)&&overviewFov>=54&&overviewFov<=62 ? overviewFov : 46+10*p*p*(3-2*p)
   return {
     position, target, forward, up,
     quaternion: cameraQuaternion(right,up,scale(forward,-1)),

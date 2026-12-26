@@ -1,0 +1,332 @@
+{
+  "status": "failed",
+  "boundary": "Three-world flight subset only. Synthetic public fixtures; no G3/D1 or visual creator signature.",
+  "indexSHA256": "1a59111dffa0f1d3c8833d2d8c75682d68a79c65b3a74ce143bc84d35e0ccda9",
+  "cases": {},
+  "failure": "[\"THREE.WebGLProgram: Shader Error 0 - VALIDATE_STATUS false\\n\\nMaterial Name: \\nMaterial Type: MeshStandardMaterial\\n\\nProgram Info Log: Fragment shader is not compiled.\\n\\nFRAGMENT\\n\\nERROR: 0:1595: 'patch' : Illegal use of reserved word\\nERROR: 0:1595: 'patch' : syntax error\\n\\n  1590: \\tdiffuseColor *= sampledDiffuseColor;\\n  1591: #endif\\n  1592:   vec2 p=vD1Ground.xz;float land=smoothstep(.01,.85,vD1Land);\\n  1593:   float fade=1.-smoothstep(1200.,7000.,length(vViewPosition));\\n  1594:   float macro=d1noise(p*d1Params.x);\\n> 1595:   float patch=d1noise(p*d1Params.x*.34+vec2(19.,7.));\\n  1596:   float grain=d1noise(p*.88);\\n  1597:   float stripe=abs(sin(p.x*.31+p.y*.12+macro*5.));\\n  1598:   float textureContrast=(macro-.5)*1.5+(patch-.5)*.95+(grain-.5)*.55+(stripe-.5)*d1Params.z;\\n  1599:   vec3 sediment=mix(diffuseColor.rgb,d1Accent,.4*patch*fade);\\n  1600:   float layers=sin(p.x*.17+p.y*.08+d1noise(p*.024)*5.);\\n  1601:   float moss=smoothstep(.28,.68,d1noise(p*.24+vec2(13.,4.)));\"]",
+  "timeline": [
+    {
+      "step": "G2_begin_actual_temperate-coast",
+      "elapsed_ms": 80126.01,
+      "segment": "temperate-coast"
+    },
+    {
+      "step": "actual_personal_orbit",
+      "elapsed_ms": 83437.78,
+      "segment": "temperate-coast",
+      "planet": "829141b2-bbe7-44d6-8ac0-4bbc997dbf44",
+      "camera": {
+        "position": [
+          1.748657618920032e-06,
+          11.499999999994252,
+          1.1366274522980204e-05
+        ],
+        "target": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "step": "actual_canvas_geometry_pick",
+      "elapsed_ms": 101462.58,
+      "segment": "temperate-coast",
+      "tag": "temperate-coast",
+      "hit": {
+        "knowledgeId": "52273f0b-fdb1-58a7-9783-f27e89bc19f1",
+        "plotId": "plot:52273f0b-fdb1-58a7-9783-f27e89bc19f1",
+        "regionId": "region:829141b2-bbe7-44d6-8ac0-4bbc997dbf44:0:0",
+        "cityId": "city:829141b2-bbe7-44d6-8ac0-4bbc997dbf44:0:0",
+        "districtId": "district:829141b2-bbe7-44d6-8ac0-4bbc997dbf44:0:0",
+        "state": "pending",
+        "normal": [
+          -0.0003333331515775332,
+          0.9999983641979768,
+          -0.0017777768084135102
+        ],
+        "position": [
+          -12.034097592578446,
+          36102.25340691364,
+          -64.18185382708505
+        ],
+        "distance": 54.9893833745976,
+        "point": [
+          -12.04316946201238,
+          36102.50344292013,
+          -64.16013344634406
+        ],
+        "mesh": "merged:box:soil",
+        "instanceId": 0,
+        "geometryWorldScale": [
+          1,
+          1,
+          1
+        ],
+        "geometryPalette": [
+          "6c6e59",
+          "af875d",
+          "bb9b75"
+        ],
+        "visualStyle": "copper"
+      },
+      "screenPoint": {
+        "plotId": "plot:52273f0b-fdb1-58a7-9783-f27e89bc19f1",
+        "knowledgeId": "52273f0b-fdb1-58a7-9783-f27e89bc19f1",
+        "state": "pending",
+        "x": 452.0000000000263,
+        "y": 309.6562499999034
+      },
+      "attempts": [
+        {
+          "x": 473.0000000000263,
+          "y": 449.3437499999034
+        }
+      ],
+      "actualPose": {
+        "planetId": "829141b2-bbe7-44d6-8ac0-4bbc997dbf44",
+        "frame": 1941,
+        "position": [
+          3.798314587330247,
+          36137.71351685197,
+          -103.31534204939852
+        ],
+        "quaternion": [
+          -0.06563722843980939,
+          0.9228851063198296,
+          0.3341143772147368,
+          0.17983997807547092
+        ],
+        "forward": [
+          -0.2880825911689369,
+          -0.6403067605247119,
+          0.7120503304484457
+        ],
+        "up": [
+          -0.24132548564042064,
+          0.7681186743622976,
+          0.593089969630512
+        ],
+        "target": [
+          -12.087873381589414,
+          36102.40408175493,
+          -64.04963929750285
+        ],
+        "normal": [
+          0.00010510623595218259,
+          0.9999959077492743,
+          -0.0028589224165755977
+        ],
+        "heading": [
+          -0.37580521325132366,
+          0.0026888589492928302,
+          0.9266947780853618
+        ],
+        "pitch": -0.6975868262336901,
+        "elapsed": 12.873808000000011,
+        "travelMeters": 46298.114516872716,
+        "altitude": 137.8614020415116,
+        "terrainHeight": 101.86140204150433,
+        "analyticTerrainHeight": 101.85967063727499,
+        "clearance": 36.000000000007276,
+        "radius": 36000,
+        "cloudAltitudeBand": [
+          250,
+          1800
+        ],
+        "insideCloudBand": false,
+        "insideCloud": false,
+        "cloudDensity": 0,
+        "cloudInsideCount": 0,
+        "cloudInstanceIds": [],
+        "meshGroundHeight": 101.86140204150433,
+        "meshClearance": 36.000000000007276,
+        "worldGenerationId": "sphere-a8-v2r:829141b2-bbe7-44d6-8ac0-4bbc997dbf44",
+        "terrainFamily": "temperate-coast",
+        "environmentRecipe": {
+          "version": 1,
+          "visualType": "temperate-coast",
+          "seed": 1496267451
+        },
+        "speed": 0,
+        "drawCalls": 33,
+        "triangles": 279632,
+        "terrainDraws": 1,
+        "cloudDraws": 1,
+        "renderedAssetIds": [
+          "A8-nested-sphere-terrain-v2r-adapted",
+          "G0-art-revision-1-2",
+          "A7-tidal-walk-far-public",
+          "A8-cloud-banks-v2r-adapted"
+        ],
+        "biomeDraws": 2,
+        "drawnBiomes": [
+          "grove-habitat-0",
+          "grove-habitat-1"
+        ],
+        "townDraws": 5,
+        "drawnTownComponents": [
+          "public-town:gable",
+          "public-town:drum",
+          "public-town:lane",
+          "public-town:box",
+          "public-town:dome"
+        ],
+        "drawnSettlements": [
+          {
+            "id": "public-settlement:0:0",
+            "lod": 2,
+            "chartAnchor": [
+              0,
+              0
+            ]
+          }
+        ],
+        "selectedPlotId": "plot:52273f0b-fdb1-58a7-9783-f27e89bc19f1",
+        "relatedPlotIds": [],
+        "renderedPlotIds": [
+          "plot:52273f0b-fdb1-58a7-9783-f27e89bc19f1",
+          "plot:e5a7a9d1-2177-547f-87a5-4bbb0957db74",
+          "plot:5b7d54a2-a03b-5d16-b032-1da92f67886e"
+        ],
+        "landscapeDraws": 26,
+        "drawnRelationIds": [],
+        "relationshipDraws": 0,
+        "landscapeRevision": "6ce688f14910f85ef8ee63da7be695e18328fbcaea8033780669f1e16731c27a",
+        "navigationLayers": {
+          "relations": true,
+          "jump": false,
+          "learning": false,
+          "candidates": false
+        },
+        "drawnNavigation": {
+          "relations": [],
+          "jump": [],
+          "learning": [],
+          "candidates": []
+        },
+        "learningRouteId": "",
+        "activeView": "surface",
+        "drawingBuffer": [
+          906,
+          621
+        ],
+        "paused": false,
+        "input": {
+          "forward": 0,
+          "strafe": 0,
+          "lift": 0,
+          "yaw": 0,
+          "pitch": 0
+        }
+      }
+    },
+    {
+      "step": "focused_read_exact_return",
+      "elapsed_ms": 103157.76,
+      "segment": "temperate-coast",
+      "restoredEyeError": 0.0,
+      "pre": {
+        "position": [
+          3.798314587330247,
+          36137.71351685197,
+          -103.31534204939852
+        ],
+        "quaternion": [
+          -0.06563722843980939,
+          0.9228851063198296,
+          0.3341143772147368,
+          0.17983997807547092
+        ],
+        "forward": [
+          -0.2880825911689369,
+          -0.6403067605247119,
+          0.7120503304484457
+        ],
+        "up": [
+          -0.24132548564042064,
+          0.7681186743622976,
+          0.593089969630512
+        ],
+        "target": [
+          -12.087873381589414,
+          36102.40408175493,
+          -64.04963929750285
+        ],
+        "normal": [
+          0.00010510623595218259,
+          0.9999959077492743,
+          -0.0028589224165755977
+        ],
+        "heading": [
+          -0.37580521325132366,
+          0.0026888589492928302,
+          0.9266947780853618
+        ],
+        "pitch": -0.6975868262336901,
+        "selectedPlotId": "plot:52273f0b-fdb1-58a7-9783-f27e89bc19f1"
+      },
+      "restored": {
+        "position": [
+          3.798314587330247,
+          36137.71351685197,
+          -103.31534204939852
+        ],
+        "quaternion": [
+          -0.06563722843980939,
+          0.9228851063198296,
+          0.3341143772147368,
+          0.17983997807547092
+        ],
+        "forward": [
+          -0.2880825911689369,
+          -0.6403067605247119,
+          0.7120503304484457
+        ],
+        "up": [
+          -0.24132548564042064,
+          0.7681186743622976,
+          0.593089969630512
+        ],
+        "target": [
+          -12.087873381589414,
+          36102.40408175493,
+          -64.04963929750285
+        ],
+        "normal": [
+          0.00010510623595218259,
+          0.9999959077492743,
+          -0.0028589224165755977
+        ],
+        "heading": [
+          -0.37580521325132366,
+          0.0026888589492928302,
+          0.9266947780853618
+        ],
+        "pitch": -0.6975868262336901,
+        "selectedPlotId": "plot:52273f0b-fdb1-58a7-9783-f27e89bc19f1"
+      },
+      "drawsWhileReading": 0
+    }
+  ],
+  "external_attempts": [],
+  "page_errors": [],
+  "loopback_responses": 45,
+  "recordings": [
+    {
+      "name": "temperate-coast-01",
+      "frameCount": 828,
+      "durationMs": 33449.481,
+      "archive": "temperate-coast-01-raw-screencast.zip",
+      "errors": []
+    }
+  ],
+  "segments": [
+    {
+      "name": "temperate-coast",
+      "startMs": 80125.99
+    }
+  ],
+  "trustedUIEventCount": 52,
+  "allUIEventCount": 54
+}

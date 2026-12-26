@@ -2,9 +2,11 @@ import {useEffect, useMemo, useRef, useState, useId, type KeyboardEvent, type Po
 import * as T from 'three'
 import {stableValue,type SceneBody} from './V2RSceneModel'
 import {createFlightState, stepFlight, flightPose, type FlightState, type FlightInput, type HeightSampler} from './V2RFlightModel'
-import {makeFlightTerrain, terrainSampler, PLANET_RADIUS} from './V2RFlightTerrain'
-import {makeKnowledgeLandscape, type LandscapePlot, type LandscapeTarget} from './V2RKnowledgeLandscape'
-import {copyFlight, locateFeature, lookAtFeature} from './V2RFeatureFlight'
+import {makeFlightTerrain, PLANET_RADIUS} from './V2RFlightTerrain'
+import {persistedFlightEnvironment} from './V2RFlightEntry'
+import type {C4Recipe} from './C4DomainClient'
+import {makeKnowledgeLandscape, plotCoordinate, type LandscapePlot, type LandscapeTarget} from './V2RKnowledgeLandscape'
+import {copyFlight, locateFeature, locateOverview, lookAtFeature} from './V2RFeatureFlight'
 import {makeNavigationLayers,isFormal,type NavigationEndpoint} from './V2RNavigationLayers'
 import type {BoundCandidateEdge} from './C5CandidateOverlay'
 import type {NavigationSnapshot,NavStep} from './V2RNavigationClient'
@@ -29,13 +31,14 @@ type PlotPick = LandscapeTarget & {
   distance:number;point:Direction;mesh:string;instanceId?:number;
   geometryWorldScale?:Direction;geometryPalette:string[];visualStyle?:string
 }
-export type FlightVisit = {pose:FlightState; selectedId:string; source:'ray'|'locate'|''}
+type OverviewNotice={mode:'full'|'partial'|'blocked';width?:number;depth?:number;included?:number;total?:number}
+export type FlightVisit = {pose:FlightState; selectedId:string; source:'ray'|'locate'|'';overviewNotice?:OverviewNotice}
 type FlightView='surface'|'reader'|'tree'|'network'|'list'
 type LayerState={relations:boolean;jump:boolean;learning:boolean;candidates?:boolean}
 export type FlightNavigationRequest={kind:'relation'|'free'|'learning';targetPlanetId:string;targetPlotId?:string;knowledgeId?:string;routeId?:string;routeNumber?:number}
 export type FlightNavigationFrame={
   planetId:string;pose:FlightState;selectedPlotId:string;selectionSource:'ray'|'locate'|'';
-  localHistory:FlightVisit[];regionFilter:string;cityFilter:string;districtFilter:string;query:string;page:number;
+  localHistory:FlightVisit[];regionFilter:string;cityFilter:string;districtFilter:string;query:string;page:number;overviewNotice?:OverviewNotice;
   paused:boolean;layers:LayerState;focusRouteIds?:string[];activeView?:FlightView;
   requestedNoteId?:string;readerTrail?:readonly ReaderVisit[];readerScroll?:number;learningRouteId?:string;freeDestination?:string;jumpTargetId?:string;freeQuery?:string;scrollY?:number;plotListScroll?:number;sidebarScroll?:number;
   originRoute?:{kind:string;id?:string;plotId?:string;number?:string}
@@ -43,6 +46,7 @@ export type FlightNavigationFrame={
 type ReaderVisit={id:string;scroll:number}
 const noteHeading=(body:string)=>(body.trim().split(/\r?\n/)[0]??'').replace(/^#{1,6}\s+/,'').trim()||'原始笔记'
 type GroupKind='regionId'|'cityId'|'districtId'
+type FocusGroupKind=GroupKind|'public'
 const EMPTY_PLOTS:readonly Plot[]=[]
 const EMPTY_LINKS:readonly FlightLink[]=[]
 const EMPTY_CANDIDATES:readonly BoundCandidateEdge[]=[]
@@ -50,13 +54,16 @@ type Motion = 'forward'|'back'|'left'|'right'|'down'|'up'|'yawLeft'|'yawRight'|'
 type Drag = {x:number;y:number}
 type Trace = {
   planetId:string; frame:number; position:Direction; quaternion:[number,number,number,number];
-  forward:Direction; up:Direction; target:Direction;
+  forward:Direction; up:Direction; target:Direction;cameraFov:number;
   normal:Direction; heading:Direction; pitch:number; elapsed:number; travelMeters:number;
   altitude:number; terrainHeight:number; analyticTerrainHeight:number; clearance:number; radius:number; speed:number;
   cloudAltitudeBand:[number,number]; insideCloudBand:boolean; worldGenerationId:string;
+  terrainFamily:string; environmentRecipe?:C4Recipe;
   insideCloud:boolean; cloudDensity:number; cloudInsideCount:number; cloudInstanceIds:number[];
   meshGroundHeight:number; meshClearance:number;
   drawCalls:number; triangles:number; terrainDraws:number; cloudDraws:number;
+  biomeDraws:number; drawnBiomes:string[]; townDraws:number; drawnTownComponents:string[];
+  drawnSettlements:{id:string;lod:number;chartAnchor:[number,number]}[];
   renderedAssetIds:string[]; drawingBuffer:[number,number]; paused:boolean;
   selectedPlotId:string; relatedPlotIds:string[]; renderedPlotIds:string[]; landscapeDraws:number;
   drawnRelationIds:string[]; relationshipDraws:number; landscapeRevision?:string|number;
@@ -68,7 +75,7 @@ type Runtime = {
   pause(value:boolean):void; wake():void; release():void; steer(x:number,y:number):void
   snapshot():FlightState; restore(pose:FlightState):void; suspend(value:boolean):void
   setLandscape(plots:readonly LandscapePlot[]):void; highlight(id:string):void
-  focusPlot(id:string,locate:boolean):boolean; focusGroup(kind:GroupKind,id:string):boolean
+  focusPlot(id:string,locate:boolean):boolean; focusGroup(kind:FocusGroupKind,id:string):boolean
   pick(x:number,y:number):PlotPick|undefined
   syncNavigation():void;setLayers(visibility:LayerState):void
 }
@@ -166,16 +173,18 @@ export function oneHopPlots(id:string,plots:readonly Plot[],links:readonly Fligh
 }
 
 /** Rebuild only the world projection at the existing physical camera position, not the flight state. */
-export function refreshLandscapeAtPose(rows:readonly LandscapePlot[],pose:FlightState,heightAt:HeightSampler){
-  const landscape=makeKnowledgeLandscape(pose.planetId,rows,heightAt)
-  try{
-    landscape.update(new T.Vector3(...flightPose(pose).position),true)
-    return landscape
-  }catch(error){landscape.dispose();throw error}
+export function refreshLandscapeAtPose(rows:readonly LandscapePlot[],pose:FlightState,heightAt:HeightSampler,recipe?:C4Recipe,landAt?:(normal:readonly [number,number,number])=>boolean,townGroundHeight?:HeightSampler){
+  return makeKnowledgeLandscape(pose.planetId,rows,heightAt,recipe?.visualType,landAt,townGroundHeight,
+    new T.Vector3(...flightPose(pose).position))
 }
 
 export function V2RFlightScene({planet,onReturn,startDirection,workspacePath,token,plots=EMPTY_PLOTS,links=EMPTY_LINKS,
   plotRevision,initialPlotId,onAdjustPlot,navigation,candidateEdges=EMPTY_CANDIDATES,initialCandidateVisible,onRefreshCandidates,restoreNavigation,initialNavigationKind,initialRelationsVisible,onNavigate,onBackNavigation,hasNavigationBack,onOpenReaderGuide,guideName,guideOverlayActive=false}:Props){
+  // The actual saved recipe determines both visuals and metric geometry. A
+  // rename or an edited preview color cannot reinitialize the live world.
+  const recipe=useMemo(()=>persistedFlightEnvironment(planet),
+    [planet.environmentRecipe?.version,planet.environmentRecipe?.visualType,planet.environmentRecipe?.seed])
+  const terrainFamily=recipe?.visualType??'legacy-a8'
   const restored=restoreNavigation?.planetId===planet.id&&restoreNavigation.pose.planetId===planet.id?restoreNavigation:undefined
   const [status,setStatus]=useState<'starting'|'webgl2'|'unavailable'|'lost'>('starting')
   const [paused,setPaused]=useState(restored?.paused??false)
@@ -191,6 +200,7 @@ export function V2RFlightScene({planet,onReturn,startDirection,workspacePath,tok
   const selectedRef=useRef(restored?.selectedPlotId??''),sourceRef=useRef<'ray'|'locate'|''>(restored?.selectionSource??'')
   const [history,setHistory]=useState<FlightVisit[]>(()=>restored?.localHistory.map(v=>({...v,pose:copyFlight(v.pose)}))??[])
   const [landError,setLandError]=useState(false)
+  const [overviewNotice,setOverviewNotice]=useState<OverviewNotice|undefined>(restored?.overviewNotice)
   const [activeView,setActiveView]=useState<FlightView>(restored?.activeView??'surface')
   const reading=activeView!=='surface',readingRef=useRef(reading)
   const guideOverlayRef=useRef(guideOverlayActive);guideOverlayRef.current=guideOverlayActive
@@ -281,6 +291,7 @@ export function V2RFlightScene({planet,onReturn,startDirection,workspacePath,tok
     const target=actualPlots.find(p=>p.id===initialPlotId||p.knowledgeId===initialPlotId)
     if(!target||!runtime.current.focusPlot(target.id,true))return
     arrivedRef.current=true
+    setOverviewNotice(undefined)
     selectedRef.current=target.id;sourceRef.current='locate';setSelectedId(target.id);setSelectionSource('locate')
     runtime.current.highlight(target.id)
   },[status,actualPlots,initialNavigationKind,initialPlotId])
@@ -317,7 +328,7 @@ export function V2RFlightScene({planet,onReturn,startDirection,workspacePath,tok
       plotId:focused.dataset.targetPlotId,number:focused.dataset.routeNumber}:undefined
     return {planetId:planet.id,pose:copyFlight(pose),selectedPlotId:selectedRef.current,selectionSource:sourceRef.current,
       localHistory:history.map(v=>({...v,pose:copyFlight(v.pose)})),
-      regionFilter,cityFilter,districtFilter,query,page,paused:pausedRef.current,layers:{...layers},
+      regionFilter,cityFilter,districtFilter,query,page,overviewNotice,paused:pausedRef.current,layers:{...layers},
       focusRouteIds:route?.steps.flatMap(s=>learningStepAvailable(s)&&s.knowledgeId?[s.knowledgeId]:[]),
       activeView:viewRef.current,requestedNoteId,readerTrail:readerTrail.map(v=>({...v})),readerScroll:readerArea.current?.scrollTop,learningRouteId,freeDestination,jumpTargetId,freeQuery,
       scrollY:window.scrollY,sidebarScroll:rootElement.current?.querySelector<HTMLElement>('.v2rf-sidebar')?.scrollTop,plotListScroll:rootElement.current?.querySelector<HTMLElement>('.v2rf-live .v2rf-plot-list')?.scrollTop,originRoute}
@@ -341,18 +352,19 @@ export function V2RFlightScene({planet,onReturn,startDirection,workspacePath,tok
   function selectPlot(id:string,source:'ray'|'locate'){
     const rt=runtime.current
     if(!rt)return
-    const prior=rt.snapshot()
+    const visit:FlightVisit={pose:rt.snapshot(),selectedId:selectedRef.current,source:sourceRef.current,overviewNotice}
     if(!rt.focusPlot(id,source==='locate'))return
-    setHistory(h=>[...h,{pose:prior,selectedId:selectedRef.current,source:sourceRef.current}])
+    setHistory(h=>[...h,visit]);setOverviewNotice(undefined)
     selectedRef.current=id;sourceRef.current=source;setSelectedId(id);setSelectionSource(source);setRequestedNoteId(undefined);setReaderTrail([])
     rt.highlight(id)
   }
-  function locateGroup(kind:GroupKind,id:string){
+  function locateGroup(kind:FocusGroupKind,id:string){
     const rt=runtime.current
-    if(!rt||!id)return
-    const prior=rt.snapshot()
+    if(!rt||(!id&&kind!=='public'))return
+    const visit:FlightVisit={pose:rt.snapshot(),selectedId:selectedRef.current,source:sourceRef.current,overviewNotice}
+    setOverviewNotice(undefined)
     if(!rt.focusGroup(kind,id))return
-    setHistory(h=>[...h,{pose:prior,selectedId:selectedRef.current,source:sourceRef.current}])
+    setHistory(h=>[...h,visit])
     selectedRef.current='';sourceRef.current='';setSelectedId('');setSelectionSource('');setRequestedNoteId(undefined);setReaderTrail([])
     rt.highlight('')
   }
@@ -360,7 +372,7 @@ export function V2RFlightScene({planet,onReturn,startDirection,workspacePath,tok
     const last=history.at(-1)
     if(!last||!runtime.current)return
     const id=actualPlots.some(p=>p.id===last.selectedId)?last.selectedId:''
-    runtime.current.restore(last.pose)
+    runtime.current.restore(last.pose);setOverviewNotice(last.overviewNotice)
     selectedRef.current=id;sourceRef.current=id?last.source:'';setSelectedId(id);setSelectionSource(sourceRef.current);setRequestedNoteId(undefined);setReaderTrail([])
     runtime.current.highlight(id);setHistory(history.slice(0,-1))
   }
@@ -419,14 +431,18 @@ export function V2RFlightScene({planet,onReturn,startDirection,workspacePath,tok
     }
     setStatus('starting');setReadout(undefined);setPaused(restored?.paused??false);pausedRef.current=restored?.paused??false
     active.current.clear()
-    const sample=terrainSampler(planet.id)
     let terrain:ReturnType<typeof makeFlightTerrain>
-    try{terrain=makeFlightTerrain(planet.id)}
+    try{terrain=makeFlightTerrain(planet.id,recipe)}
     catch{renderer.dispose();renderer.forceContextLoss();setStatus('unavailable');return}
     const heightAt=(normal:readonly [number,number,number])=>terrain.collisionHeight(normal)
+    const band=terrain.root.userData.cloudAltitudeBandMeters
+    const cloudAltitudeBand:[number,number]=Array.isArray(band)&&band.length===2&&band.every(Number.isFinite)&&band[0]<=band[1]
+      ?[band[0],band[1]]:[430,1000]
     const scene=new T.Scene()
-    const night=new T.Color('#071021'),day=new T.Color('#667f9b'),background=new T.Color()
-    const cloudFog=new T.FogExp2('#d9e5f0',0)
+    const night=new T.Color('#071021'),day=new T.Color('#667f9b'),background=new T.Color(),mist=new T.Color('#d9e5f0')
+    const sky=terrain.root.userData.skyColor
+    if(recipe&&typeof sky==='number'&&Number.isFinite(sky)){const air=new T.Color(sky);day.lerp(air,.48);mist.lerp(air,.26)}
+    const cloudFog=new T.FogExp2(mist,0)
     // Keep the same fog-enabled shader path both inside and outside banks.
     scene.fog=cloudFog
     const camera=new T.PerspectiveCamera(58,1,1,220000)
@@ -436,15 +452,20 @@ export function V2RFlightScene({planet,onReturn,startDirection,workspacePath,tok
     scene.add(terrain.root,new T.HemisphereLight(0xdcecff,0x53637b,1.75),sun,stars)
     let state:FlightState=restored?copyFlight(restored.pose):createFlightState(planet.id,{normal:initialDirection.current})
     let disposed=false,contextLost=false,dirty=true,rendered=false,frame=0,lastTime=0,lastTrace=-Infinity,drawnFrames=0
-    let terrainDraws=0,cloudDraws=0,landscapeDraws=0,relationshipDraws=0
+    let terrainDraws=0,cloudDraws=0,biomeDraws=0,landscapeDraws=0,townDraws=0,relationshipDraws=0
     const drawnAssets=new Set<string>(),drawnPlots=new Set<string>(),drawnRelations=new Set<string>()
+    const drawnBiomes=new Set<string>(),drawnTownComponents=new Set<string>()
+    const drawnSettlements=new Map<string,Trace['drawnSettlements'][number]>()
     const assetIds=(terrain.root.userData.assetIds ?? []) as string[]
+    const biomeRoot=terrain.root.getObjectByName('peripheral-biome-belt')
     terrain.root.traverse(n=>{
       if(!(n instanceof T.Mesh))return
       if(n.name==='continuous-radial-terrain'){
         n.onAfterRender=()=>{terrainDraws++;if(assetIds[0])drawnAssets.add(assetIds[0])}
       }else if(n.name==='curved-cloud-banks'){
         n.onAfterRender=()=>{cloudDraws++;if(assetIds[1])drawnAssets.add(assetIds[1])}
+      }else if(biomeRoot&&n.parent===biomeRoot){
+        n.onAfterRender=()=>{biomeDraws++;drawnBiomes.add(n.name)}
       }
     })
     let landscape:ReturnType<typeof makeKnowledgeLandscape>|undefined
@@ -503,16 +524,22 @@ export function V2RFlightScene({planet,onReturn,startDirection,workspacePath,tok
         if(!(mesh instanceof T.Mesh)||traceMeshes.has(mesh))return
         traceMeshes.add(mesh)
         let parent:T.Object3D|null=mesh
-        let plotId:string|undefined,decorative=false
+        let plotId:string|undefined,a7Public=false,settlement:Trace['drawnSettlements'][number]|undefined
         while(parent&&parent!==landscape!.root){
           if(parent.userData.plotId)plotId=parent.userData.plotId
-          if(parent.userData.decorativeOnly)decorative=true
+          if(parent.name==='original-public-environment')a7Public=true
+          if(parent.name.startsWith('public-settlement:')&&parent.userData.decorativeOnly){
+            const {lod,chartAnchor}=parent.userData
+            if(Number.isInteger(lod)&&Array.isArray(chartAnchor)&&chartAnchor.length===2&&chartAnchor.every(Number.isFinite))
+              settlement={id:parent.name,lod,chartAnchor:[chartAnchor[0],chartAnchor[1]]}
+          }
           parent=parent.parent
         }
         mesh.onAfterRender=()=>{
           landscapeDraws++
           if(plotId){drawnPlots.add(plotId);if(mesh.name!=='plot-boundary')drawnAssets.add('G0-art-revision-1-2')}
-          if(decorative)drawnAssets.add('A7-tidal-walk-far-public')
+          if(a7Public)drawnAssets.add('A7-tidal-walk-far-public')
+          if(settlement){townDraws++;drawnTownComponents.add(mesh.name);drawnSettlements.set(settlement.id,settlement)}
         }
       })
     }
@@ -567,8 +594,8 @@ export function V2RFlightScene({planet,onReturn,startDirection,workspacePath,tok
       landscape?.dispose();landscape=undefined;targetIndex.clear();lastLandscapeInspection=undefined;delete element.dataset.lastPlotPick
       try{
         setLandError(false)
-        if(rows.length){
-          landscape=refreshLandscapeAtPose(rows,state,heightAt)
+        if(rows.length||(recipe&&revisionRef.current!==undefined)){
+          landscape=refreshLandscapeAtPose(rows,state,heightAt,recipe,normal=>!terrain.sampler(normal).water,terrain.meshGroundHeight)
           const current=landscape
           targetIndex=new Map(current.targets().map(t=>[t.plotId,t]))
           scene.add(current.root)
@@ -589,7 +616,45 @@ export function V2RFlightScene({planet,onReturn,startDirection,workspacePath,tok
       dirty=true;lastTime=0;wake()
       return true
     }
-    function focusGroup(kind:GroupKind,id:string){
+    function focusGroup(kind:FocusGroupKind,id:string){
+      // Real city/district/public overview. The cloud floor is a conservative
+      // global bound of the same convex instances rendered by this terrain.
+      // All sampled bounds and the eye must be below it, so the sightline
+      // cannot cut through overhead clouds. Do not hide any cloud instance.
+      if(recipe&&kind!=='regionId'){
+        const rect=element.getBoundingClientRect(),aspect=rect.width>0&&rect.height>0?rect.width/rect.height:camera.aspect
+        const ceiling=cloudAltitudeBand[0]-28
+        function frame(bounds:ReturnType<NonNullable<typeof landscape>['settlementBounds']>){
+          if(!bounds)return false
+          const {x,z,halfWidth,halfDepth,maxHeight}=bounds
+          if(![x,z,halfWidth,halfDepth,maxHeight].every(Number.isFinite)||halfWidth<0||halfDepth<0||maxHeight<0)return false
+          const center=plotCoordinate(x,z,terrain.meshGroundHeight),lift=maxHeight*.35
+          const target:Direction=[center.position[0]+center.normal[0]*lift,center.position[1]+center.normal[1]*lift,center.position[2]+center.normal[2]*lift]
+          const corners:Direction[]=[]
+          for(const u of [-1,0,1])for(const v of [-1,0,1]){
+            const p=plotCoordinate(x+u*halfWidth,z+v*halfDepth,terrain.meshGroundHeight)
+            corners.push(p.position,[p.position[0]+p.normal[0]*maxHeight,p.position[1]+p.normal[1]*maxHeight,p.position[2]+p.normal[2]*maxHeight])
+          }
+          const targetVector=new T.Vector3(...target)
+          const framed=locateOverview(state,target,corners,heightAt,aspect,view=>{
+            const eye=new T.Vector3(...flightPose(view).position)
+            for(let i=0;i<=8;i++)if(terrain.cloudAt(eye.clone().lerp(targetVector,i/8)).inside)return 1
+            return 0
+          },ceiling)
+          if(!framed)return false
+          releaseAll();state=framed;dirty=true;lastTime=0;wake()
+          setOverviewNotice({mode:bounds.isPartial?'partial':'full',width:Math.round(halfWidth*2),depth:Math.round(halfDepth*2),included:bounds.includedAnchors,total:bounds.anchorCount})
+          return true
+        }
+        const full=landscape?.settlementBounds(kind,id)
+        if(frame(full))return true
+        const local=kind==='public'?undefined:landscape?.settlementBounds(kind,id,true)
+        if(local?.isPartial&&frame(local))return true
+        // A typed city's failed view must not fall through to the old broad
+        // region jump that can climb kilometres. Preserve the previous pose.
+        setOverviewNotice({mode:'blocked'});return false
+      }
+      if(kind==='public')return false
       const group=landscape?.targets().filter(t=>t[kind]===id)
       if(!group?.length)return false
       const center=new T.Vector3()
@@ -611,7 +676,7 @@ export function V2RFlightScene({planet,onReturn,startDirection,workspacePath,tok
       raycaster.setFromCamera(new T.Vector2((x-rect.left)/rect.width*2-1,1-(y-rect.top)/rect.height*2),camera)
       const hit=landscape.pick(raycaster)
       if(!hit)return
-      const blockers=[terrainMesh,...landscape.root.children.filter(n=>n.name==='district-streets'||n.name==='original-public-environment')].filter((o):o is T.Object3D=>!!o)
+      const blockers=[terrainMesh,biomeRoot?.visible?biomeRoot:undefined,...landscape.root.children.filter(n=>n.name==='district-streets'||n.name==='original-public-environment')].filter((o):o is T.Object3D=>!!o)
       const blocked=raycaster.intersectObjects(blockers,true)[0]
       if(blocked&&blocked.distance+0.05<hit.distance)return
       element.dataset.lastPlotPick=JSON.stringify(hit)
@@ -687,7 +752,8 @@ export function V2RFlightScene({planet,onReturn,startDirection,workspacePath,tok
             traceLandscape();lastLandscapeInspection=camera.position.clone()
           }
         }
-        terrainDraws=0;cloudDraws=0;landscapeDraws=0;relationshipDraws=0;drawnAssets.clear();drawnPlots.clear();drawnRelations.clear()
+        terrainDraws=0;cloudDraws=0;biomeDraws=0;landscapeDraws=0;townDraws=0;relationshipDraws=0
+        drawnAssets.clear();drawnPlots.clear();drawnRelations.clear();drawnBiomes.clear();drawnTownComponents.clear();drawnSettlements.clear()
         navigationLayers.clearDrawn();renderer.render(scene,camera);drawnFrames++
         if(!rendered||time-lastTrace>=85||!motion){
           lastTrace=time
@@ -698,17 +764,18 @@ export function V2RFlightScene({planet,onReturn,startDirection,workspacePath,tok
           const nativeNavigation=navigationLayers.drawn()
           const trace:Trace={
             planetId:planet.id,frame:drawnFrames,position:camera.position.toArray(),quaternion:camera.quaternion.toArray(),
-            forward:actualForward.toArray(),up:actualUp.toArray(),target:pose.target,
+            forward:actualForward.toArray(),up:actualUp.toArray(),target:pose.target,cameraFov:camera.fov,
             normal:[...state.normal],heading:[...state.heading],pitch:state.pitch,elapsed:state.elapsed,travelMeters:state.travelMeters,
-            altitude,terrainHeight,analyticTerrainHeight:sample(state.normal).groundHeight,
+            altitude,terrainHeight,analyticTerrainHeight:terrain.sampler(state.normal).groundHeight,
             clearance:altitude-terrainHeight,radius:PLANET_RADIUS,
-            cloudAltitudeBand:[430,1000],insideCloudBand:altitude>=430&&altitude<=1000,
+            cloudAltitudeBand,insideCloudBand:altitude>=cloudAltitudeBand[0]&&altitude<=cloudAltitudeBand[1],
             insideCloud:cloud.inside,cloudDensity:cloud.density,cloudInsideCount:cloud.instances,
             cloudInstanceIds:[...cloud.instanceIds],meshGroundHeight,meshClearance:altitude-meshGroundHeight,
-            worldGenerationId:'sphere-a8-v2r:'+planet.id,
+            worldGenerationId:'sphere-a8-v2r:'+planet.id,terrainFamily,environmentRecipe:recipe,
             speed:rendered&&dt>0?camera.position.distanceTo(oldPosition)/dt:0,
             drawCalls:renderer.info.render.calls,triangles:renderer.info.render.triangles,
             terrainDraws,cloudDraws,renderedAssetIds:[...drawnAssets],
+            biomeDraws,drawnBiomes:[...drawnBiomes],townDraws,drawnTownComponents:[...drawnTownComponents],drawnSettlements:[...drawnSettlements.values()],
             selectedPlotId:selectedRef.current,relatedPlotIds:[...highlightedIds],
             renderedPlotIds:[...drawnPlots],landscapeDraws,drawnRelationIds:[...new Set([...drawnRelations,...nativeNavigation.relations])],relationshipDraws:relationshipDraws+nativeNavigation.relations.length,landscapeRevision:revisionRef.current,
             navigationLayers:{...layerRef.current},drawnNavigation:nativeNavigation,learningRouteId:learningRef.current,activeView:viewRef.current,
@@ -754,7 +821,7 @@ export function V2RFlightScene({planet,onReturn,startDirection,workspacePath,tok
       // On removal only; Strict Effects may immediately reuse the same canvas.
       queueMicrotask(()=>{if(!element.isConnected)renderer.forceContextLoss()})
     }
-  },[planet.id])
+  },[planet.id,recipe,terrainFamily])
 
   function pointerDown(e:PointerEvent<HTMLCanvasElement>){
     if(e.button!==0||readingRef.current)return
@@ -782,6 +849,7 @@ export function V2RFlightScene({planet,onReturn,startDirection,workspacePath,tok
   const usable=status==='webgl2'
   const motionDisabled=!usable||paused||reading
   return <section ref={rootElement} className="v2rf" data-v2r-flight-scene data-world-id={planet.id} data-renderer={status} data-flight-active="true" data-reading={reading} data-selected-plot-id={selectedId} data-flight-view={activeView}
+    data-flight-environment-family={terrainFamily} data-flight-environment-seed={recipe?.seed} data-flight-environment-version={recipe?.version}
     aria-label="星球自由飞行" onKeyDown={keyDown} onKeyUp={keyUp} onBlur={e=>{
       if(!(e.relatedTarget instanceof Node)||!e.currentTarget.contains(e.relatedTarget))runtime.current?.release()
     }}>
@@ -803,7 +871,7 @@ export function V2RFlightScene({planet,onReturn,startDirection,workspacePath,tok
         <div><small>离地</small><strong>{formatMeters(readout.clearance)}</strong></div>
         <div><small>海拔</small><strong>{formatMeters(readout.altitude)}</strong></div>
         <div><small>地速与升降合计</small><strong>{formatMeters(readout.speed)}/s</strong></div>
-        <span>{readout.insideCloud?'穿行云团中':readout.altitude>12000?'轨道':readout.altitude>1300?'大气上层':readout.insideCloudBand?'云层高度':'地表上空'}</span>
+        <span>{readout.insideCloud?'穿行云团中':readout.altitude>12000?'轨道':readout.altitude>readout.cloudAltitudeBand[1]?'大气上层':readout.insideCloudBand?'云层高度':'地表上空'}</span>
       </div>}
       {paused&&usable&&<div className="v2rf-pause" role="status">飞行已暂停</div>}
     </div>
@@ -825,6 +893,9 @@ export function V2RFlightScene({planet,onReturn,startDirection,workspacePath,tok
     {workspacePath&&<section className="v2rf-settlement" data-v2r-settlement-index aria-label="真实知识聚落">
       <h3>知识聚落索引</h3>
       <p>{actualPlots.length} 个已放置知识地块，{regions.length} 个地区，{new Set(actualPlots.map(p=>p.cityId)).size} 个城市。仅显示当前星球的真实记录。</p>
+      {recipe&&plotRevision!==undefined&&!actualPlots.length&&<p><button type="button" data-flight-public-overview="true" disabled={!usable||landError}
+        onClick={()=>locateGroup('public','')}>查看公共城镇</button> <small>公共环境，不计入知识或成长。</small></p>}
+      {overviewNotice&&<p role="status" data-flight-overview-status={overviewNotice.mode}>{overviewNotice.mode==='blocked'?'未找到云下可阅读的城镇取景，已保留原位置。可选择实际街区或手动飞行。':<>最近定位：{overviewNotice.mode==='partial'?`范围较大，显示 ${overviewNotice.included}/${overviewNotice.total} 个实际公共聚落片区的局部`:'实际城镇全览'} · 约 {overviewNotice.width} × {overviewNotice.depth} m</>}</p>}
       {landError&&<p role="alert">部分布局未能加载，无法进行实际定位。</p>}
       {suggested&&!selected&&<p>待定位：{suggested.name} <button type="button" disabled={!usable||landError}
         onClick={()=>selectPlot(suggested.id,'locate')}>定位目标</button></p>}

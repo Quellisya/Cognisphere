@@ -34,6 +34,7 @@ test('收起、跳过和测试服务均保留草稿，历史只记录成功的�
   const input=()=>screen.getByRole('textbox',{name:'消息'}) as HTMLTextAreaElement
   click('AI 向导')
   await screen.findByRole('textbox',{name:'消息'})
+  click('工具与设置')
   await screen.findByText('临时内存草稿 · 不写入磁盘')
   fireEvent.change(input(),{target:{value:'学习注意力'}})
   click('配置 AI');click('跳过 / 仅离线');click('保存配置')
@@ -49,7 +50,7 @@ test('收起、跳过和测试服务均保留草稿，历史只记录成功的�
   expect(tests).toEqual([{path:'one',kind:'connection'}]);expect(requests).toHaveLength(0)
   expect(input().value).toBe('学习注意力')
   click('发送')
-  const log=within(screen.getByRole('log'))
+  const log=within(await screen.findByRole('log'))
   await log.findByText('从词向量开始')
   expect(requests[0]).toMatchObject({path:'one',prompt:'学习注意力',memories:[]})
   fireEvent.change(input(),{target:{value:'然后呢'}})

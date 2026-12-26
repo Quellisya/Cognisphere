@@ -198,6 +198,7 @@ class Body(BaseModel):
     celestial: Literal["行星", "卫星"] | None = None
     visualType: planet_environment.VisualType | None = None
     environmentRecipe: planet_environment.Recipe | None = None
+    archived: Literal[True] | None = None
 
 
 def bind_celestial_types(bodies, old):
@@ -263,11 +264,12 @@ def validate_projections(edges, galaxies):
         raise HTTPException(409, "投影目标不存在，请先移除对应投影")
 
 
-def persist_sky(db, bodies):
+def persist_sky(db, bodies, *, lifecycle=False):
     if db.dialect.has_table(db, "knowledge_links"):
         validate_projections(links(db), {b.id for b in bodies})
     raw = db.scalar(text("SELECT data FROM sky WHERE id=1")) if db.dialect.has_table(db, "sky") else None
     old = json.loads(raw or "[]")
+    bodies = d1_lifecycle.guard_sky(db,bodies,old,lifecycle=lifecycle)
     bodies = bind_celestial_types(bodies, old)
     surface_layout.validate_planets(db,bodies)
     rows = [body.model_dump(exclude_none=True) for body in bodies]
@@ -969,6 +971,8 @@ import guide_scopes
 import c3_changes
 changes=c3_changes.Service(home,active_workspace,database,Body,persist_sky,structure,record)
 app.include_router(changes.routes(authorize))
+import d1_lifecycle
+app.include_router(d1_lifecycle.router(changes,authorize))
 import c4_domain
 domains=c4_domain.Service(changes)
 app.include_router(domains.routes(authorize))

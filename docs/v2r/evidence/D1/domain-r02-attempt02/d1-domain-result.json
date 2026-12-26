@@ -1,0 +1,260 @@
+{
+  "status": "passed",
+  "candidateIndex": "50a2208cba8851c2f62a58ea0d5d759dca935097199782185be27e2a6e28170c",
+  "boundary": "Blank-to-selected formal site plus cold restart; separate G3, D2, visual and lifecycle gates.",
+  "sameOriginalEntries": [
+    "/?workspace=e144ebc3-e711-442e-9b07-dd1559e9b734&note=2ee1b871-6ee4-5ea5-a6ab-b05f53a6f717",
+    "/?workspace=e144ebc3-e711-442e-9b07-dd1559e9b734&note=2ee1b871-6ee4-5ea5-a6ab-b05f53a6f717"
+  ],
+  "secondReceipt": "b93c8967-55cc-45d0-9447-8609d025f29b",
+  "verifiedStage": 1,
+  "lifecycle": {
+    "archive": "44a2cc38-c083-4079-bd63-7e122e01d168",
+    "restore": "578d00b2-7cbd-42e5-adf0-41623af15425",
+    "delete": "c081a77a-ed51-4c9d-8b15-b97f5ab6f4cb",
+    "migration": {
+      "knowledgeId": "0051f22a-c9bb-5bbd-b605-83c16c7be22c",
+      "plotId": "plot:0051f22a-c9bb-5bbd-b605-83c16c7be22c",
+      "noteId": "2ee1b871-6ee4-5ea5-a6ab-b05f53a6f717",
+      "fromPlanetId": "cbdb8a7f-80b1-576f-b8a4-a2901853edc4",
+      "toPlanetId": "590612fe-64ac-50c3-b05d-a16cb364c1d0",
+      "position": {
+        "x": -60,
+        "z": -64
+      },
+      "oldPosition": {
+        "x": -60,
+        "z": -64
+      }
+    },
+    "persistedOriginal": "2ee1b871-6ee4-5ea5-a6ab-b05f53a6f717"
+  },
+  "workspaceName": "D1 隔离空白宇宙",
+  "nativeCall": "c4-native-90627c951d454cf1a562304f5c44a5d8",
+  "receipt": {
+    "changeId": "b3bd799d-aa06-4139-8ad5-8d7e2ed7ded8",
+    "proposalId": "8279c541-cef6-46df-a5a2-07be0791208a",
+    "version": 3,
+    "revision": {
+      "提交": "b3bd799d-aa06-4139-8ad5-8d7e2ed7ded8"
+    },
+    "focusId": "cbdb8a7f-80b1-576f-b8a4-a2901853edc4",
+    "bodies": [
+      {
+        "id": "96994b5b-2efe-4757-8ee3-5293900421ee",
+        "name": "计算机系统",
+        "kind": "星系",
+        "parent": "",
+        "x": 28,
+        "y": 29,
+        "form": "自动",
+        "color": "#88ccff"
+      },
+      {
+        "id": "cbdb8a7f-80b1-576f-b8a4-a2901853edc4",
+        "name": "计算机系统课程甲",
+        "kind": "天体",
+        "parent": "96994b5b-2efe-4757-8ee3-5293900421ee",
+        "x": 50,
+        "y": 50,
+        "form": "自动",
+        "color": "#88ccff",
+        "celestial": "行星",
+        "visualType": "temperate-coast",
+        "environmentRecipe": {
+          "version": 1,
+          "visualType": "temperate-coast",
+          "seed": 1120544315
+        }
+      }
+    ],
+    "createdKnowledge": [
+      {
+        "itemId": "chosen",
+        "noteId": "2ee1b871-6ee4-5ea5-a6ab-b05f53a6f717",
+        "knowledgeId": "0051f22a-c9bb-5bbd-b605-83c16c7be22c",
+        "plotId": "plot:0051f22a-c9bb-5bbd-b605-83c16c7be22c",
+        "planetId": "cbdb8a7f-80b1-576f-b8a4-a2901853edc4"
+      }
+    ],
+    "reusedKnowledge": [],
+    "remainingCandidates": [
+      "unchecked"
+    ],
+    "publicMetadataCount": 0,
+    "resources": 0,
+    "routes": 0,
+    "noteId": null,
+    "taskId": null
+  },
+  "plot": {
+    "id": "plot:0051f22a-c9bb-5bbd-b605-83c16c7be22c",
+    "knowledgeId": "0051f22a-c9bb-5bbd-b605-83c16c7be22c",
+    "sourceNoteId": "2ee1b871-6ee4-5ea5-a6ab-b05f53a6f717",
+    "noteRefs": [
+      "2ee1b871-6ee4-5ea5-a6ab-b05f53a6f717"
+    ],
+    "planetId": "590612fe-64ac-50c3-b05d-a16cb364c1d0",
+    "x": -60,
+    "z": -64,
+    "scale": 1,
+    "name": "CSAPP 第九章：虚拟内存与地址转换",
+    "recipe": {
+      "version": 1,
+      "artRevision": 2,
+      "seed": 2571225090,
+      "archetype": "arcade",
+      "style": "jade",
+      "components": {
+        "window": 0,
+        "roof": 1,
+        "equipment": 0
+      }
+    },
+    "regionId": "region:590612fe-64ac-50c3-b05d-a16cb364c1d0:0:0",
+    "cityId": "city:590612fe-64ac-50c3-b05d-a16cb364c1d0:0:0",
+    "districtId": "district:590612fe-64ac-50c3-b05d-a16cb364c1d0:0:0",
+    "noteId": "2ee1b871-6ee4-5ea5-a6ab-b05f53a6f717",
+    "noteIds": [
+      "2ee1b871-6ee4-5ea5-a6ab-b05f53a6f717"
+    ],
+    "sourceMissing": false,
+    "evidenceTaskIds": [
+      "f40d571b-ca48-46db-b08b-4d74bb53ccf7"
+    ],
+    "status": "unlocked",
+    "stage": 1
+  },
+  "href": "/?workspace=e144ebc3-e711-442e-9b07-dd1559e9b734&note=2ee1b871-6ee4-5ea5-a6ab-b05f53a6f717",
+  "restartedBackend": true,
+  "persistedFields": [
+    "id",
+    "noteId",
+    "knowledgeId",
+    "x",
+    "z",
+    "stage",
+    "status"
+  ],
+  "sameProductionHashes": true,
+  "timeline": [
+    {
+      "step": "G2_begin_actual_blank-domain",
+      "elapsed_ms": 75473.74,
+      "segment": "blank-domain"
+    },
+    {
+      "step": "AT07_fresh_native_preview_never_writes_business",
+      "elapsed_ms": 78757.55,
+      "segment": "blank-domain",
+      "changedTables": [],
+      "changedFiles": [],
+      "noBusinessWrite": true,
+      "tableCount": 18,
+      "fileCount": 1
+    },
+    {
+      "step": "AT07_actual_distinct_native_offer",
+      "elapsed_ms": 79124.27,
+      "segment": "blank-domain",
+      "proposalId": "8279c541-cef6-46df-a5a2-07be0791208a",
+      "nativeCallId": "c4-native-90627c951d454cf1a562304f5c44a5d8",
+      "scopeId": "d567b1b5-0cb1-4f35-b82a-66a18cb75b08",
+      "inputSha256": "1bfac93fcbacf09c12df7698e34473fb21284cdf8897d0b435e0bb401c612828",
+      "selected": [
+        "galaxy",
+        "planet",
+        "chosen",
+        "unchecked"
+      ]
+    },
+    {
+      "step": "real_exact_approved_receipt_replay_no_second_write",
+      "elapsed_ms": 79950.81,
+      "segment": "blank-domain",
+      "changedTables": [],
+      "changedFiles": [],
+      "noBusinessWrite": true,
+      "tableCount": 25,
+      "fileCount": 2
+    },
+    {
+      "step": "AT07_fresh_native_preview_never_writes_business",
+      "elapsed_ms": 81067.02,
+      "segment": "blank-domain",
+      "changedTables": [],
+      "changedFiles": [],
+      "noBusinessWrite": true,
+      "tableCount": 25,
+      "fileCount": 2
+    },
+    {
+      "step": "AT07_actual_distinct_native_offer",
+      "elapsed_ms": 81201.77,
+      "segment": "blank-domain",
+      "proposalId": "c9e58857-40b6-4152-9591-b882834eda4b",
+      "nativeCallId": "c4-native-a9322e51b24d423385591ddaee58001d",
+      "scopeId": "af3b9ced-e231-4692-a513-5adf524e9417",
+      "inputSha256": "1bfac93fcbacf09c12df7698e34473fb21284cdf8897d0b435e0bb401c612828",
+      "selected": [
+        "galaxy",
+        "planet",
+        "chosen",
+        "unchecked"
+      ]
+    },
+    {
+      "step": "real_exact_approved_receipt_replay_no_second_write",
+      "elapsed_ms": 81660.83,
+      "segment": "blank-domain",
+      "changedTables": [],
+      "changedFiles": [],
+      "noBusinessWrite": true,
+      "tableCount": 25,
+      "fileCount": 2
+    },
+    {
+      "step": "G2_begin_actual_restart",
+      "elapsed_ms": 87087.46,
+      "segment": "restart"
+    },
+    {
+      "step": "cold_link_opened_same_note",
+      "elapsed_ms": 87568.54,
+      "segment": "restart",
+      "note": "2ee1b871-6ee4-5ea5-a6ab-b05f53a6f717",
+      "href": "/?workspace=e144ebc3-e711-442e-9b07-dd1559e9b734&note=2ee1b871-6ee4-5ea5-a6ab-b05f53a6f717"
+    }
+  ],
+  "external_attempts": [],
+  "page_errors": [],
+  "loopback_responses": 207,
+  "recordings": [
+    {
+      "name": "blank-domain-01",
+      "frameCount": 63,
+      "durationMs": 9948.878,
+      "archive": "blank-domain-01-raw-screencast.zip",
+      "errors": []
+    },
+    {
+      "name": "restart-02",
+      "frameCount": 2,
+      "durationMs": 526.108,
+      "archive": "restart-02-raw-screencast.zip",
+      "errors": []
+    }
+  ],
+  "segments": [
+    {
+      "name": "blank-domain",
+      "startMs": 75473.728
+    },
+    {
+      "name": "restart",
+      "startMs": 87087.444
+    }
+  ],
+  "trustedUIEventCount": 105,
+  "allUIEventCount": 115
+}

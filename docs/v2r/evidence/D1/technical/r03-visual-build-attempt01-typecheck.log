@@ -1,0 +1,9 @@
+R03 visual candidate: strict typecheck exit 2, no production dist built. Test fixtures fixed only.
+> tsc --noEmit && vite build
+src/V2RD1Environment.test.ts(47,15): error TS2571: Object is of type 'unknown'.
+src/V2RFlightScene.test.tsx(210,48): error TS2322: Type '{ environmentRecipe: { version: 1; visualType: "temperate-coast"; seed: number; }; id: string; kind: "澶╀綋"; celestial: "琛屾槦"; name: string; x: number; y: number; color: string; }' is not assignable to type 'SceneBody'.
+  Property 'parent' is missing in type '{ environmentRecipe: { version: 1; visualType: "temperate-coast"; seed: number; }; id: string; kind: "澶╀綋"; celestial: "琛屾槦"; name: string; x: number; y: number; color: string; }' but required in type 'Body'.
+src/V2RFlightScene.test.tsx(212,44): error TS2322: Type '{ environmentRecipe: { version: 1; visualType: "temperate-coast"; seed: number; }; id: string; kind: "澶╀綋"; celestial: "琛屾槦"; name: string; x: number; y: number; color: string; }' is not assignable to type 'SceneBody'.
+  Property 'parent' is missing in type '{ environmentRecipe: { version: 1; visualType: "temperate-coast"; seed: number; }; id: string; kind: "澶╀綋"; celestial: "琛屾槦"; name: string; x: number; y: number; color: string; }' but required in type 'Body'.
+src/V2RFlightScene.test.tsx(216,44): error TS2322: Type '{ id: string; kind: "澶╀綋"; celestial: "琛屾槦"; name: string; x: number; y: number; color: string; }' is not assignable to type 'SceneBody'.
+  Property 'parent' is missing in type '{ id: string; kind: "澶╀綋"; celestial: "琛屾槦"; name: string; x: number; y: number; color: string; }' but required in type 'Body'.

@@ -1,0 +1,37 @@
+{
+  "candidate": "R04-real-glsl-lexical-fix",
+  "priorFailure": "../worlds-r03-attempt01/browser.log",
+  "productionInputChanged": [
+    "frontend/src/V2RD1SurfaceMaterial.ts"
+  ],
+  "r03SourceHash": "43a44506e008bbe5af19e8114ba964017fa2edaed92aef8772e1ecaf8943e583",
+  "r04SourceHash": "e544403d9bc364e64b196c05775151f8d4519639d1787750768167fa66f44aad",
+  "replaceCount": 3,
+  "inverseLexicalRenameReproducesR03SHA256": "43a44506e008bbe5af19e8114ba964017fa2edaed92aef8772e1ecaf8943e583",
+  "runtimeIndex": "f42156cfe4b7dbf5f1df5b184b1ef74ae6f744235ffa5edc5a0c899a059a13be",
+  "runtimeFlight": {
+    "V2RFlightScene-pMg22b3k.js": "790ea37871dcea85f34bda5afd86a696d6a87d8f0e2d0dfb288190cef9987f2d"
+  },
+  "runtimeChecks": {
+    "d1PatchValueOccurrences": 3,
+    "reservedFloatPatch": false,
+    "standardBackdropR03Identical": true
+  },
+  "strictBuild": {
+    "exit": 0,
+    "modules": 199
+  },
+  "targeted": {
+    "exit": 0,
+    "files": 3,
+    "passed": 19
+  },
+  "fullFrontend": {
+    "exit": 0,
+    "files": 68,
+    "passed": 218,
+    "durationSeconds": 93.95
+  },
+  "allRuntimeAndProductionHashesRechecked": true,
+  "note": "This proves the lexical repair and CPU gates, not actual GLSL compilation or visual quality. Independent browser rerun required, prior actual R03 failure retained."
+}

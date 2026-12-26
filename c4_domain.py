@@ -278,6 +278,7 @@ class Service:
             if check_select(g) and not galaxy:sky[gid]=gr
             planet,pissue=sky_pick(domain.planetName,"天体",gid,domain.planetId)
             if planet and not surf.is_planet(planet,sky):pissue="这不是可收录知识的实际行星"
+            if planet and planet.get("archived"):pissue="目标行星已归档，请先显式恢复"
             if issue:pissue=issue
             pid=planet["id"] if planet else uid(workspace,"planet",gid,norm(domain.planetName))
             typ=env.describe(planet)["visualType"] if planet else (domain.visualType or env.DEFAULT)

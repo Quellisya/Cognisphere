@@ -1,0 +1,14 @@
+{"step": "G2_begin_actual_desktop", "method": "GET", "path": "/", "status": 200, "type": "document"}
+{"step": "G2_begin_actual_desktop", "method": "GET", "path": "/assets/index-DUHQIpfi.css", "status": 200, "type": "stylesheet"}
+{"step": "G2_begin_actual_desktop", "method": "GET", "path": "/assets/index-DKCysUK9.js", "status": 200, "type": "script"}
+{"step": "G2_begin_actual_desktop", "method": "GET", "path": "/api/session", "status": 200, "type": "fetch"}
+{"step": "G2_begin_actual_desktop", "method": "GET", "path": "/api/v1/planner", "status": 200, "type": "fetch"}
+{"step": "G2_begin_actual_desktop", "method": "GET", "path": "/api/v1/planner", "status": 200, "type": "fetch"}
+{"step": "G2_begin_actual_desktop", "method": "GET", "path": "/api/v1/echoes", "status": 200, "type": "fetch"}
+{"step": "G2_begin_actual_desktop", "method": "GET", "path": "/api/v2/surface/navigation", "status": 200, "type": "fetch"}
+{"step": "G2_begin_actual_desktop", "method": "GET", "path": "/api/v1/notes", "status": 200, "type": "fetch"}
+{"step": "G2_begin_actual_desktop", "method": "GET", "path": "/api/v1/structure", "status": 200, "type": "fetch"}
+{"step": "G2_begin_actual_desktop", "method": "GET", "path": "/api/v2/journal/settings", "status": 200, "type": "fetch"}
+{"step": "G2_begin_actual_desktop", "method": "GET", "path": "/api/v2/library/note/b47a3a9b-c720-46ff-b102-49a234e9a047", "status": 200, "type": "fetch"}
+{"step": "G2_begin_actual_desktop", "method": "GET", "path": "/assets/V2RPlanetLifecycle-D2P3NVHw.css", "status": 200, "type": "stylesheet"}
+{"step": "G2_begin_actual_desktop", "method": "GET", "path": "/assets/V2RPlanetLifecycle-5RkJ1r8O.js", "status": 200, "type": "script"}

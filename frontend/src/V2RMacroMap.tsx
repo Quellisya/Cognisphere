@@ -9,6 +9,17 @@ type Props={
  links?:readonly NavigationEdge[];plots?:readonly OrbitPlot[];language?:'zh-CN'|'en'
 }
 const W=720,H=460,CX=W/2,CY=H/2,PI=Math.PI
+// Decorative background only: a fixed-seed generator avoids correlated
+// hashes of adjacent decimal suffixes forming diagonal bands. These 144
+// points never enter projection, label, relationship, or selection data.
+const MACRO_DUST=(()=>{
+ let seed=0x87ad3a41
+ const next=()=>{seed^=seed<<13;seed^=seed>>>17;seed^=seed<<5;return (seed>>>0)/0x100000000}
+ return Array.from({length:144},(_,i)=>{
+  const x=next()*W,y=next()*H,size=next(),light=next()
+  return {x,y,r:.38+size*.68,opacity:.18+light*.55,fill:i%7===0?'#ffe1ad':i%3===0?'#a8d0f7':'#d1e6f9'}
+ })
+})()
 type Point={x:number;y:number}
 const EMPTY_EDGES:readonly NavigationEdge[]=[],EMPTY_PLOTS:readonly OrbitPlot[]=[]
 export function macroPoint(xyz:readonly [number,number,number],scopeId:string):Point{
@@ -150,7 +161,9 @@ export function V2RMacroMap({bodies,scopeId='',selectedId='',onSelect,onScope,on
    <rect width={W} height={H} rx="15" fill={`url(#${gid}-space)`}/>
    <ellipse cx="180" cy="80" rx="360" ry="170" fill={`url(#${gid}-nebula)`} transform="rotate(-18 180 80)"/>
    <ellipse cx="580" cy="380" rx="320" ry="160" fill={`url(#${gid}-nebula)`} opacity=".5"/>
-   {Array.from({length:144},(_,i)=><circle key={i} cx={stableValue('background-x'+i)*W} cy={stableValue('background-y'+i)*H} r={.3+stableValue('background-z'+i)*.85} fill={i%5?'#d1e6f9':'#ffe1ad'} opacity={.17+.5*stableValue('background-o'+i)}/>)}
+   <g data-macro-dust="" aria-hidden="true" pointerEvents="none">
+    {MACRO_DUST.map((star,i)=><circle key={i} cx={star.x} cy={star.y} r={star.r} fill={star.fill} opacity={star.opacity}/>)}
+   </g>
    <g transform={`translate(${CX} ${CY}) scale(${zoom}) translate(-${CX} -${CY})`}>
     {scopeId&&visible.slice(1).map(b=>{
       const {x,y}=macroPoint(b.xyz,scopeId),rx=Math.max(19,Math.hypot(x-CX,(y-CY)*1.44)),ry=rx*.61

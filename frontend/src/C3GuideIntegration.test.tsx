@@ -41,6 +41,7 @@ test('the checked parent and actual skill can request a proposal only through th
  }))
  render(<Chat path={path} token={token} bodies={bodies} locate={()=>{}} scopedGuide onOpenProposal={open}/>)
  await screen.findByText('本地兼容服务 · stub')
+ click('工具与设置')
  fireEvent.click(screen.getByText('资料、权限与预算',{exact:true}))
  await screen.findByLabelText('任务名称')
  change('任务名称','缓存关系');fireEvent.click(screen.getByLabelText('计算机系统',{exact:true}));click('建立资料任务')
@@ -61,6 +62,7 @@ test('the checked parent and actual skill can request a proposal only through th
  expect(requests.filter(r=>r.url.endsWith('/guide/chat'))[0].body.proposalMode).toBeUndefined()
  expect(open).not.toHaveBeenCalled()
  change('消息','明确生成缓存关联的提案。')
+ click('工具与设置')
  click('在对话中 @Skill')
  click('生成关系变更提案')
  const review=await screen.findByTestId('v2r-guide-open-proposal')
@@ -69,6 +71,7 @@ test('the checked parent and actual skill can request a proposal only through th
  expect(open).not.toHaveBeenCalled();fireEvent.click(review);expect(open).toHaveBeenCalledWith('accepted-proposal')
  expect(requests.filter(r=>r.url.includes('/changes/')&&!r.url.endsWith('/scope-grant'))).toHaveLength(0)
  change('消息','核验不一致的候选回执。')
+ click('工具与设置')
  click('在对话中 @Skill');mismatch=true
  click('生成关系变更提案')
  await screen.findByText('未取得同一任务的完整原生候选回执，草稿保留。')

@@ -303,3 +303,139 @@ test('C2 exact deep Unicode body hit opens the same versioned original at the au
  expect(reader.querySelector('[data-note-match-offset]')?.getAttribute('data-note-match-offset')).toBe(String(offset))
  expect(reader.querySelector('[data-note-markdown-original]')?.textContent).toBe(body)
 })
+
+test('growth guidance uses scoped plot identity and separates evidence, resources and inspection',async()=>{
+  const planet=body('p','微积分','g')
+  const plots=[
+    plot('a','limits','p','pending'), plot('duplicate','limits','p','pending'),
+    plot('b','derivative','p','pending'), plot('problem','bad','p','pending',{sourceMissing:true}),
+    plot('c','series','p','unlocked',{evidenceTaskIds:['task1','task1']}),
+    plot('d','proof','p','unlocked',{evidenceTaskIds:['task1','task2']}),
+  ]
+  let unlocked=false
+  const base=workspaceApi([{id:'note:derivative',body:'# 导数的定义',source:'教材'}])
+  vi.stubGlobal('fetch',async(input:string|URL,init?:RequestInit)=>{
+    if(new URL(input,'http://localhost').pathname==='/api/v2/surface/navigation')
+      return Response.json({workspaceId:'private-test',revision:1,planets:[planet],plots:unlocked?plots.map(p=>p.id==='b'?{...p,status:'unlocked',stage:1,evidenceTaskIds:['task3']}:p):plots,references:[],links:[],routes:[]})
+    return base(input,init)
+  })
+  const setup=props({bodies:[body('g','数学','','星系'),planet],onOpenPlot:vi.fn(),onOpenSuggestions:vi.fn()})
+  const {container,rerender}=render(<V2RWorkbench {...setup}/>)
+  click('数学')
+  const picker=await screen.findByRole('combobox',{name:'选择目标地块'})
+  expect(within(picker).getAllByRole('option')).toHaveLength(2)
+  expect(screen.getByText(/还差 1 次独立核验/)).toBeTruthy()
+  fireEvent.change(picker,{target:{value:'b'}})
+  expect(container.querySelector('[data-growth-target]')?.getAttribute('data-growth-target')).toBe('b')
+  click('阅读源笔记')
+  const reader=await screen.findByRole('article',{name:'导数的定义'})
+  expect(reader.getAttribute('data-entity-id')).toBe('note:derivative')
+  expect(reader.getAttribute('data-knowledge-plot-context')).toBe('b')
+  expect(setup.onOpenPlot).not.toHaveBeenCalled()
+  click('返回笔记列表')
+  click('在三维中定位')
+  expect(setup.onOpenPlot).toHaveBeenCalledWith('p','b')
+  click('核心与资源')
+  expect(document.activeElement).toBe(screen.getByRole('heading',{name:'认知核心'}))
+  expect(container.querySelector('[data-core-ledger] strong')?.textContent).toBe('2')
+  expect(container.querySelector('[data-core-ledger]')?.textContent).toContain('能量转化尚未记录')
+  expect(container.querySelector('[data-core-inspection]')?.textContent).toContain('巡检建议')
+  click('返回上一级')
+  expect(container.querySelector('[data-v2r-workbench]')?.getAttribute('data-scope-id')).toBe('g')
+  expect(container.querySelector('[data-growth-target]')?.getAttribute('data-growth-target')).toBe('b')
+  expect(screen.getByText(/无已批准的量化条件/)).toBeTruthy()
+  unlocked=true
+  rerender(<V2RWorkbench {...setup} dashboardRevision={1}/>)
+  await screen.findByRole('heading',{name:'下一步 · 跟进在建地块'})
+  expect(container.querySelector('[data-growth-target]')?.getAttribute('data-growth-target')).toBe('b')
+  expect(container.querySelector('[data-growth-stage=construction] strong')?.textContent).toBe('3')
+  expect(container.querySelector('[data-growth-stage=complete] strong')?.textContent).toBe('尚未记录')
+  expect(container.querySelector('canvas')).toBeNull()
+})
+
+test('core tab restores the knowledge search and page without losing its scope',async()=>{
+  vi.stubGlobal('fetch',workspaceApi(Array.from({length:30},(_,i)=>({id:'n'+i,body:'课程 '+i,source:''}))))
+  const {container}=render(<V2RWorkbench {...props({bodies:[body('g','数学','','星系')]})}/>)
+  click('数学')
+  fireEvent.change(screen.getByRole('searchbox'),{target:{value:'课程'}})
+  const paging=await screen.findByRole('navigation',{name:'笔记分页'})
+  fireEvent.click(within(paging).getByRole('button',{name:'下一页'}))
+  fireEvent.click(screen.getByRole('tab',{name:'认知核心'}))
+  fireEvent.click(screen.getByRole('tab',{name:'知识库'}))
+  expect((screen.getByRole('searchbox') as HTMLInputElement).value).toBe('课程')
+  expect(container.querySelector('[data-v2r-workbench]')?.getAttribute('data-scope-id')).toBe('g')
+  expect(await screen.findByRole('button',{name:'课程 24'})).toBeTruthy()
+})
+
+test('empty plots lead to the workbench reader and historical contributions load only on demand',async()=>{
+  const api=workspaceApi([{id:'n',body:'# 极限',source:'教材'}])
+  vi.stubGlobal('fetch',api)
+  const setup=props({onOpenPlot:vi.fn()})
+  const {container}=render(<V2RWorkbench {...setup}/>)
+  fireEvent.click(await screen.findByRole('button',{name:'选择笔记'}))
+  expect(document.activeElement?.id).toBe('v2rw-notes-title')
+  click('极限')
+  expect(await screen.findByText('知识地块操作')).toBeTruthy()
+  expect(setup.onOpenNotes).not.toHaveBeenCalled()
+  click('返回笔记列表')
+  click('核心与资源')
+  const calls=()=>api.mock.calls.map(([url])=>new URL(url,'http://localhost')).filter(url=>url.pathname==='/api/v1/contributions')
+  expect(calls()).toHaveLength(0)
+  const offset=api.mock.calls.length
+  const row={id:'event-1',name:'极限核验',kind:'M',raw:2,at:'2026-01-01T00:00:00Z'}
+  api.mockResolvedValueOnce(Response.json([row,row]))
+  click('查看历史贡献')
+  expect(await screen.findAllByText('极限核验')).toHaveLength(1)
+  expect(api.mock.calls.slice(offset).map(([url,init])=>[new URL(url,'http://localhost').pathname,init?.method??'GET'])).toEqual([['/api/v1/contributions','GET']])
+  expect(container.querySelector('[data-contribution-history] form')).toBeNull()
+  await waitFor(()=>expect(calls()[0]?.searchParams.get('path')).toBe(workspace.path))
+  click('返回认知核心')
+  expect(container.querySelector('[data-core-ledger]')).toBeTruthy()
+})
+
+
+
+test('archived planets and satellites leave the ordinary desk, but raw recovery choices and shared notes stay available',async()=>{
+  const galaxy=body('g','计算机系统','','星系')
+  const source={...body('archived','历史计算','g'),celestial:'行星'} as const
+  const active={...body('active','现行计算','g'),celestial:'行星'} as const
+  const archived={...source,archived:true} as const
+  const satellite={...body('past-moon','历史卫星',source.id),celestial:'卫星'} as const
+  const all=[galaxy,archived,active,satellite]
+  const sourceOnly={id:'history-note',body:'# 已归档私人原文',source:''}
+  const shared={id:'shared-note',body:'# 活跃共享原文',source:''}
+  const links=[{node:sourceOnly.id,target:archived.id,kind:'投影'},
+    {node:shared.id,target:archived.id,kind:'投影'},{node:shared.id,target:active.id,kind:'投影'}]
+  const base=workspaceApi([sourceOnly,shared],{aliases:{},links})
+  const api=vi.fn(async(input:string|URL,init?:RequestInit)=>{
+    if(new URL(input,'http://127.0.0.1').pathname==='/api/v2/surface/navigation')return Response.json({
+      workspaceId:'private-test',revision:1,planets:[archived,active,satellite],
+      plots:[plot('history-only','past','archived','pending'),plot('shared-plot','present','active','pending')],
+      references:[],links:[],routes:[],
+    })
+    return base(input,init)
+  })
+  vi.stubGlobal('fetch',api)
+  const applied=vi.fn(),setup=props({bodies:all,onPlanetLifecycleApplied:applied})
+  const {container,rerender}=render(<V2RWorkbench {...setup}/>)
+  await screen.findByRole('button',{name:'活跃共享原文'})
+  expect(screen.queryByRole('button',{name:'已归档私人原文'})).toBeNull()
+  click('计算机系统')
+  expect(screen.getByRole('button',{name:'现行计算'})).toBeTruthy()
+  expect(screen.queryByRole('button',{name:'历史计算'})).toBeNull()
+  expect(container.querySelector('[data-macro-body-id="archived"],[data-macro-body-id="past-moon"]')).toBeNull()
+  expect(container.querySelector('[data-growth-stage=pending] strong')?.textContent).toBe('1')
+  fireEvent.click(screen.getByRole('tab',{name:'认知核心'}))
+  fireEvent.click(await screen.findByText('行星归档与恢复'))
+  const picker=screen.getByRole('combobox',{name:'行星'})
+  const historical=within(picker).getByRole('option',{name:'历史计算（已归档）'})
+  expect((historical as HTMLOptionElement).value).toBe('archived')
+  fireEvent.change(picker,{target:{value:'archived'}})
+  expect(screen.getByRole('button',{name:'预览恢复'})).toBeTruthy()
+  expect(applied).not.toHaveBeenCalled()
+  expect(api.mock.calls.every(([,init])=>!init?.method)).toBe(true)
+  click('返回上一级')
+  rerender(<V2RWorkbench {...setup} bodies={[galaxy,source,active,satellite]}/>)
+  expect(screen.getByRole('button',{name:'历史计算'})).toBeTruthy()
+  expect(screen.getByRole('button',{name:'已归档私人原文'})).toBeTruthy()
+})

@@ -3,7 +3,7 @@
 [data-cg-low-transparency=true]{--cg-glass:#192a40;--cg-blur:0px;--cg-glass-filter:none;--cg-line:#5a708c}
 [data-cg-reduced-motion=true] :is(.v2rw,.v2r-entry,.v2r-panel,.v2r-viewer,.display-dialog),[data-cg-reduced-motion=true] :is(.v2rw,.v2r-entry,.v2r-panel,.v2r-viewer,.display-dialog) *{scroll-behavior:auto!important;animation-duration:.001ms!important;transition-duration:.001ms!important}
 .v2r-panel,.v2r-entry,.v2r-viewer,.display-dialog{color:var(--cg-ink);background:var(--cg-bg)}
-.v2r-panel{background:var(--cg-glass);border-left:1px solid var(--cg-line);box-shadow:var(--cg-shadow),inset 0 1px #ffffff18;backdrop-filter:var(--cg-glass-filter);-webkit-backdrop-filter:var(--cg-glass-filter)}
+.v2r-panel{background:var(--cg-glass);border-left:1px solid var(--cg-line);box-shadow:var(--cg-shadow),inset 0 1px #ffffff18;-webkit-backdrop-filter:var(--cg-glass-filter);backdrop-filter:var(--cg-glass-filter)}
 .v2r-panel>header{background:var(--cg-surface);border-color:var(--cg-line)}
 .v2r-panel button,.v2r-viewer button,.v2r-entry button,.display-dialog button{min-height:44px;border-radius:10px;border-color:var(--cg-line)}
 .v2r-panel button:focus-visible,.v2r-viewer button:focus-visible,.v2r-entry button:focus-visible,.display-dialog :focus-visible{outline-color:var(--cg-focus)}
@@ -36,12 +36,12 @@
 .cg-service-settings header>div{flex:1;min-inline-size:0}
 .cg-service-settings .cg-service-chip{flex:none}
 .v2r-panel .chat [role=log]{max-height:38dvh;min-height:80px;padding:.65rem;overflow:auto;overscroll-behavior:contain;background:#101c2c;border-radius:12px;border:1px solid var(--cg-line)}
-.v2r-panel .chat .guide-compose{background:var(--cg-glass);border-top:1px solid var(--cg-line);padding:.7rem .3rem;backdrop-filter:var(--cg-glass-filter);-webkit-backdrop-filter:var(--cg-glass-filter)}
+.v2r-panel .chat .guide-compose{background:var(--cg-glass);border-top:1px solid var(--cg-line);padding:.7rem .3rem;-webkit-backdrop-filter:var(--cg-glass-filter);backdrop-filter:var(--cg-glass-filter)}
 .v2r-panel .chat .guide-compose button{background:var(--cg-accent);color:#152131;font-weight:650}
 .cg-reply-actions button{font-size:.85rem}
 .cg-suggestions ul{list-style:none;padding:0}.cg-suggestions li{padding:.7rem;border:1px solid var(--cg-line);border-radius:10px;margin:.6rem 0}
 @media(max-width:600px){.v2r-panel{padding-inline:10px;--cg-glass-filter:none;background:var(--cg-surface)}.cg-service-modes button{flex:1 1 45%;min-inline-size:0}.cg-service-settings,.cg-offline-guide{padding:.7rem}}
-.v2r-panel:is([data-panel-kind=approval],[data-panel-kind=domain],[data-panel-kind=analysis],[data-panel-kind=evidence],[data-panel-kind=guide],[data-panel-kind=memory]){background:linear-gradient(155deg,#1c334c,#13243b 48%,#101d30);backdrop-filter:none;-webkit-backdrop-filter:none;overflow-wrap:anywhere}
+.v2r-panel:is([data-panel-kind=approval],[data-panel-kind=domain],[data-panel-kind=analysis],[data-panel-kind=evidence],[data-panel-kind=guide],[data-panel-kind=memory]){background:linear-gradient(155deg,#1c334c,#13243b 48%,#101d30);-webkit-backdrop-filter:none;backdrop-filter:none;overflow-wrap:anywhere}
 .v2r-panel:is([data-panel-kind=approval],[data-panel-kind=domain],[data-panel-kind=analysis],[data-panel-kind=evidence],[data-panel-kind=guide],[data-panel-kind=memory])>header{background:#182a40}
 [data-cg-low-transparency=true] .v2r-panel:is([data-panel-kind=approval],[data-panel-kind=domain],[data-panel-kind=analysis],[data-panel-kind=evidence],[data-panel-kind=guide],[data-panel-kind=memory]){background:#192a40}
 
@@ -61,8 +61,8 @@
   z-index:1;
   background:#17283c;
   background-image:linear-gradient(180deg,#21364d,#182a40);
-  backdrop-filter:none;
   -webkit-backdrop-filter:none;
+  backdrop-filter:none;
   box-shadow:0 -8px 20px #07111f36,inset 0 1px #ffffff18;
   border-top:1px solid var(--cg-line);
   padding:.65rem .3rem;
@@ -94,4 +94,13 @@
 }
 [data-cg-low-transparency=true] .v2r-panel[data-panel-kind=guide] .chat .guide-compose{
   background:#192a40;
+}
+
+/* Shared float material must remain legible with old engines and with the
+   system transparency preference, including native WebKit surfaces. */
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  :root{--cg-glass:#192a40;--cg-glass-filter:none}
+}
+@media(prefers-reduced-transparency:reduce){
+  :root{--cg-glass:#192a40;--cg-blur:0px;--cg-glass-filter:none}
 }

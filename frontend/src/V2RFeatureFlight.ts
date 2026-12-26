@@ -36,3 +36,50 @@ export function locateFeature(state:FlightState,target:Vec3,heightAt:HeightSampl
   const moved=createFlightState(state.planetId,{normal:cameraNormal,heading:state.heading,altitude})
   return lookAtFeature({...moved,elapsed:state.elapsed,travelMeters:state.travelMeters},target)
 }
+
+/** True frustum coverage for a requested public-town overview, not a change
+ * to the plot position or a scripted path. Prefer a close, oblique ground
+ * pose; enlarge only when the actual bounds or viewport require it. */
+const cross=(a:Vec3,b:Vec3):Vec3=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]]
+export function overviewFits(state:FlightState,corners:readonly Vec3[],aspect:number,margin=.88){
+  if(!corners.length||!Number.isFinite(aspect)||aspect<=0||!(margin>0&&margin<=1))return false
+  const pose=flightPose(state),right=cross(pose.forward,pose.up),half=Math.tan(pose.fov*Math.PI/360)
+  return corners.every(point=>{
+    const d=add(point,scale(pose.position,-1)),depth=dot(d,pose.forward)
+    return depth>pose.near&&depth<pose.far&&Math.abs(dot(d,right))<=margin*depth*half*aspect&&
+      Math.abs(dot(d,pose.up))<=margin*depth*half
+  })
+}
+export function locateOverview(
+  state:FlightState,target:Vec3,corners:readonly Vec3[],heightAt:HeightSampler,aspect:number,
+  obscuration?:(pose:FlightState)=>number,maxAltitude=Infinity,
+):FlightState|undefined {
+  if(!corners.length||!Number.isFinite(aspect)||aspect<=0||!target.every(Number.isFinite)||!corners.every(c=>c.every(Number.isFinite))||Number.isNaN(maxAltitude))return
+  if(corners.some(c=>Math.hypot(...c)-PLANET_RADIUS>maxAltitude)||Math.hypot(...target)-PLANET_RADIUS>maxAltitude)return
+  const normal=unit(target),side=tangent(normal,state.normal)??tangent(normal,scale(state.heading,-1))??
+    tangent(normal,[1,0,0])??tangent(normal,[0,0,1])!,around=cross(normal,side)
+  // A readable town view, not a command to climb above every cloud. Choose
+  // an actual compatible side and modest FOV; if the genuine group is too
+  // broad, the caller can retry its real neighborhood rather than a distant
+  // dot. Never claim an obscured overview succeeded.
+  for(const clearance of [275,250,300,330,360,230,210,190]){
+    for(const yaw of [0,Math.PI/4,-Math.PI/4,Math.PI/2,-Math.PI/2,3*Math.PI/4,-3*Math.PI/4,Math.PI]){
+      const approach=add(scale(side,Math.cos(yaw)),scale(around,Math.sin(yaw)))
+      for(const run of [.72,.5,.94]){
+        const a=clearance*run/PLANET_RADIUS
+        const cameraNormal=unit(add(scale(normal,Math.cos(a)),scale(approach,Math.sin(a))))
+        const ground=heightAt(cameraNormal)
+        if(!Number.isFinite(ground)||Math.max(0,ground)+clearance>maxAltitude)continue
+        const moved=createFlightState(state.planetId,{normal:cameraNormal,heading:state.heading,altitude:Math.max(0,ground)+clearance})
+        const aimed=lookAtFeature({...moved,elapsed:state.elapsed,travelMeters:state.travelMeters},target)
+        if(aimed.pitch>-.62||aimed.pitch< -1.25)continue
+        for(const fov of [54,58,62]){
+          const view={...aimed,overviewFov:fov}
+          if(!overviewFits(view,corners,aspect))continue
+          if((obscuration?.(view)??0)===0)return view
+        }
+      }
+    }
+  }
+  return undefined
+}

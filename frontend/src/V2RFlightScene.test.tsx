@@ -201,3 +201,18 @@ test('C2 actual focused flight reader uses scoped library original and explicit 
  expect(widget.container.querySelector('[data-v2r-flight-scene]')?.getAttribute('data-selected-plot-id')).toBe(row.id)
  vi.unstubAllGlobals()
 })
+
+
+test('public town is offered only after a successful empty typed surface read, never for a legacy body or an unread workspace',()=>{
+  const basis={id:'p',kind:'\u5929\u4f53' as const,celestial:'\u884c\u661f' as const,name:'typed',parent:'galaxy',x:0,y:0,color:'#fff'}
+  const planet={...basis,environmentRecipe:{version:1 as const,visualType:'temperate-coast' as const,seed:87}}
+  const props={onReturn:vi.fn(),workspacePath:'C:\\synthetic',token:'unused'}
+  const view=render(<V2RFlightScene {...props} planet={planet}/>)
+  expect(view.container.querySelector('[data-flight-public-overview]')).toBeNull()
+  view.rerender(<V2RFlightScene {...props} planet={planet} plots={[]} plotRevision={0}/>)
+  // No CPU test claims a successful WebGL frame. The authoritative-empty
+  // offer appears, but the unavailable renderer makes the action disabled.
+  expect((view.container.querySelector('[data-flight-public-overview]') as HTMLButtonElement).disabled).toBe(true)
+  view.rerender(<V2RFlightScene {...props} planet={basis} plots={[]} plotRevision={0}/>)
+  expect(view.container.querySelector('[data-flight-public-overview]')).toBeNull()
+})

@@ -398,6 +398,7 @@ export function App({session}:{session?:Session}) {
           initialBodyId={locateId} locateRevision={locateRevision}
           workspaceId={workspaceId} coldNote={coldNote} onCloseColdNote={closeColdNote}
           onOpenPlot={(planetId,plotId)=>openViewer({kind:'personal',focusId:planetId,plotId})}
+          onPlanetLifecycleApplied={applyChange}
           onSurfaceChanged={()=>reloadNotes(value=>value+1)}/></div>
         {body && !choosing && <div className="v2r-dialog">
           <BodyEditor key={body.id || body.celestial || body.kind} body={body} bodies={bodies}

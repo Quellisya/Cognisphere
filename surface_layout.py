@@ -104,12 +104,15 @@ def make_table(db):
         planet_id TEXT NOT NULL, record TEXT NOT NULL)"""))
 
 
-def persist(db, entry, previous=None, operation=None):
+def persist(db, entry, previous=None, operation=None, *, rehome=False):
     make_table(db)
     values = dict(id=entry["knowledgeId"], note=entry["sourceNoteId"],
                   planet=entry["planetId"], record=json.dumps(entry, ensure_ascii=False))
     if previous is not None:
-        changed = db.execute(text(f"UPDATE {TABLE} SET record=:record WHERE knowledge_id=:id AND planet_id=:planet"), values)
+        if previous["planetId"]!=entry["planetId"] and not rehome:
+            raise HTTPException(409,"知识主归属须明确预览")
+        changed = db.execute(text(f"UPDATE {TABLE} SET planet_id=:planet,record=:record WHERE knowledge_id=:id AND planet_id=:old"),
+                             dict(values,old=previous["planetId"]))
         if changed.rowcount != 1:
             raise HTTPException(409, "原地块已改变")
     else:
@@ -174,6 +177,17 @@ def is_planet(body, by_id):
     if not body or body.get("kind")!="天体" or body.get("celestial")=="卫星":
         return False
     return body.get("celestial")=="行星" or not body.get("parent") or by_id.get(body["parent"],{}).get("kind")=="星系"
+
+
+def active_body(body_id, bodies):
+    """Archived ancestry removes an object from active exploration, not from local history."""
+    visited=set()
+    while body_id in bodies:
+        if body_id in visited or bodies[body_id].get("archived"):
+            return False
+        visited.add(body_id)
+        body_id=bodies[body_id].get("parent")
+    return True
 
 
 def load_context(db, root, planet=None):
@@ -342,17 +356,23 @@ def navigation(db,context):
     or reward calculation. Goal stages are stable IDs, never title matches.
     """
     bodies=context["bodies"]
-    planets=[b for b in bodies.values() if is_planet(b,bodies)]
+    planets=[b for b in bodies.values() if is_planet(b,bodies) and active_body(b["id"],bodies)]
     planet_ids={b["id"] for b in planets}
     evidence=independent_tasks(db,context)
     plots=[decorate(row,context,evidence) for row in context["layout"] if row["planetId"] in planet_ids]
     plot_by_knowledge={row["knowledgeId"]:row for row in plots}
     owner_by_note={row["noteId"]:row for row in plots}
+    all_owners=primary_index(context["layout"],context["aliases"])
+    archived_plots={row["knowledgeId"] for row in context["layout"] if not active_body(row["planetId"],bodies)}
+    archived_notes={uid for uid,row in all_owners.items() if row["knowledgeId"] in archived_plots}
+    active_references={uid for row in plots for uid in row["noteIds"]}
+    active_references.update(resolve(edge["node"],context["aliases"]) for edge in context["links"]
+                             if edge["kind"]=="投影" and active_body(edge["target"],bodies))
     reference_map={}
     for row in plots:
         for uid in row["noteIds"]:
             note=context["notes"].get(uid)
-            owner=owner_by_note.get(uid)
+            owner=all_owners.get(uid)
             ref=reference_map.setdefault(uid,dict(noteId=uid,name=label(note) if note else "笔记已失效",
                 source=note.get("source","") if note else "",missing=note is None,
                 ownerKnowledgeId=owner["knowledgeId"] if owner else None,plotIds=[]))
@@ -378,6 +398,12 @@ def navigation(db,context):
                 if stage.get("done") or (index+1<len(stages) and stages[index+1].get("skipped")==node_id):
                     continue
                 canonical=resolve(node_id,context["aliases"])
+                # Archived nodes are no longer active study targets. A note
+                # also referenced by an active domain stays independently
+                # reachable without inventing a second primary plot.
+                if (not active_body(node_id,bodies) or node_id in archived_plots or
+                        canonical in archived_notes and canonical not in active_references):
+                    continue
                 plot=plot_by_knowledge.get(node_id) or owner_by_note.get(canonical)
                 body=bodies.get(node_id)
                 note=context["notes"].get(canonical)
@@ -398,7 +424,13 @@ def navigation(db,context):
         noteVersions={key:note["expected_version"] for key,note in context["notes"].items() if key in reference_map}))
     return result
 
+def writable_planet(context, planet):
+    if not active_body(planet,context["bodies"]):
+        raise HTTPException(409,"行星已归档，恢复后才能编辑地块")
+
+
 def plan_place(db,context,data):
+    writable_planet(context,data.planetId)
     source=resolve(data.noteId,context["aliases"])
     refs=list(dict.fromkeys([source,*[resolve(n,context["aliases"]) for n in data.relatedNoteIds]]))
     if any(n not in context["notes"] for n in refs):
@@ -423,6 +455,7 @@ def plan_place(db,context,data):
 
 
 def plan_move(db,context,data):
+    writable_planet(context,data.planetId)
     entry=next((row for row in context["layout"] if row["id"]==data.plotId and row["planetId"]==data.planetId),None)
     if not entry:
         raise HTTPException(404,"地块不存在")
@@ -438,6 +471,7 @@ def plan_move(db,context,data):
 
 
 def plan_appearance(db,context,data):
+    writable_planet(context,data.planetId)
     entry=next((row for row in context["layout"] if row["id"]==data.plotId and row["planetId"]==data.planetId),None)
     if not entry:
         raise HTTPException(404,"地块不存在")
@@ -456,6 +490,7 @@ def plan_appearance(db,context,data):
 
 
 def plan_reference(db,context,data):
+    writable_planet(context,data.planetId)
     entry=next((row for row in context["layout"] if row["id"]==data.plotId and row["planetId"]==data.planetId),None)
     if not entry:
         raise HTTPException(404,"地块不存在")

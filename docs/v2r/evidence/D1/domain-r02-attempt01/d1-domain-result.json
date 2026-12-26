@@ -1,0 +1,93 @@
+{
+  "status": "failed",
+  "candidateIndex": "50a2208cba8851c2f62a58ea0d5d759dca935097199782185be27e2a6e28170c",
+  "boundary": "Blank-to-selected formal site plus cold restart; separate G3, D2, visual and lifecycle gates.",
+  "failure": "",
+  "timeline": [
+    {
+      "step": "G2_begin_actual_blank-domain",
+      "elapsed_ms": 77962.33,
+      "segment": "blank-domain"
+    },
+    {
+      "step": "AT07_fresh_native_preview_never_writes_business",
+      "elapsed_ms": 81181.59,
+      "segment": "blank-domain",
+      "changedTables": [],
+      "changedFiles": [],
+      "noBusinessWrite": true,
+      "tableCount": 18,
+      "fileCount": 1
+    },
+    {
+      "step": "AT07_actual_distinct_native_offer",
+      "elapsed_ms": 81542.36,
+      "segment": "blank-domain",
+      "proposalId": "202a3711-f6f1-4908-8d13-cf90d4a68873",
+      "nativeCallId": "c4-native-47e79bb9103e4ee6bb51be1807c038cf",
+      "scopeId": "9c0e47e7-6369-4531-b4ba-7a656b60f285",
+      "inputSha256": "1bfac93fcbacf09c12df7698e34473fb21284cdf8897d0b435e0bb401c612828",
+      "selected": [
+        "galaxy",
+        "planet",
+        "chosen",
+        "unchecked"
+      ]
+    },
+    {
+      "step": "real_exact_approved_receipt_replay_no_second_write",
+      "elapsed_ms": 82299.26,
+      "segment": "blank-domain",
+      "changedTables": [],
+      "changedFiles": [],
+      "noBusinessWrite": true,
+      "tableCount": 25,
+      "fileCount": 2
+    },
+    {
+      "step": "AT07_fresh_native_preview_never_writes_business",
+      "elapsed_ms": 83205.57,
+      "segment": "blank-domain",
+      "changedTables": [],
+      "changedFiles": [],
+      "noBusinessWrite": true,
+      "tableCount": 25,
+      "fileCount": 2
+    },
+    {
+      "step": "AT07_actual_distinct_native_offer",
+      "elapsed_ms": 83276.46,
+      "segment": "blank-domain",
+      "proposalId": "6e804918-ffd2-4218-9042-a48e993f6713",
+      "nativeCallId": "c4-native-eb0be1ff8f504f3fa724edc6599522d6",
+      "scopeId": "9c0e47e7-6369-4531-b4ba-7a656b60f285",
+      "inputSha256": "1bfac93fcbacf09c12df7698e34473fb21284cdf8897d0b435e0bb401c612828",
+      "selected": [
+        "galaxy",
+        "planet",
+        "chosen",
+        "unchecked"
+      ]
+    }
+  ],
+  "external_attempts": [],
+  "page_errors": [],
+  "loopback_responses": 68,
+  "recordings": [
+    {
+      "name": "blank-domain-01",
+      "frameCount": 25,
+      "durationMs": 5400.462,
+      "archive": "blank-domain-01-raw-screencast.zip",
+      "errors": []
+    }
+  ],
+  "segments": [
+    {
+      "name": "blank-domain",
+      "startMs": 77962.313
+    }
+  ],
+  "trustedUIEventCount": 56,
+  "allUIEventCount": 56
+}

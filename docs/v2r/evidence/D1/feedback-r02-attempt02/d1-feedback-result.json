@@ -1,0 +1,34 @@
+{
+  "status": "failed",
+  "candidateIndex": "50a2208cba8851c2f62a58ea0d5d759dca935097199782185be27e2a6e28170c",
+  "boundary": "D1 two-viewport feedback subset only; neither D1 nor D2/G3 approval. Simulated CSS viewport, not phone IME.",
+  "cases": {},
+  "failure": "Locator expected to have attribute 'false'\nActual value: None\nError: element(s) not found \nCall log:\n  - Expect \"to_have_attribute\" get_by_role(\"complementary\", name=\"工作台工具\").locator(\".cg-chat\").get_by_role(\"button\", name=\"工具与设置\") with timeout 5000ms\n  - waiting for get_by_role(\"complementary\", name=\"工作台工具\").locator(\".cg-chat\").get_by_role(\"button\", name=\"工具与设置\")\n\nAria snapshot:\n- main:\n  - text: 知穹\n  - heading \"知识工作台\" [level=1]\n  - paragraph: 知穹 G2 创造者验收 · 隔离合成宇宙\n  - tablist \"工作台\":\n    - tab \"工作台\" [selected]\n    - tab \"知识库\"\n    - tab \"学习\"\n    - tab \"认知核心\"\n  - button \"AI 向导\"\n  - button \"管理\": 设置\n  - group: 更多 ⌄\n  - tabpanel \"工作台\":\n    - text: PERSONAL KNOWLEDGE UNIVERSE\n    - heading \"我的知识宇宙\" [level=2]\n    - paragraph: 从星图进入星系，或直接搜索笔记。\n    - search:\n      - text: 搜索知识、星系或天体\n      - searchbox \"搜索知识、星系或天体\"\n    - button \"捕获想法\"\n    - region \"二维星图\":\n      - strong: 个人宇宙\n      - text: · 轻量星图\n      - button \"缩小星图\": −\n      - button \"还原星图缩放\": 100%\n      - button \"放大星图\": ＋\n      - group \"可交互的二维宇宙星图\":\n        - button \"认知核心\"\n        - button \"计算机系统 · 合成 · 星系\": 计算机系统 · 合成\n        - button \"数学与机器学习 · 合成 · 星系\": 数学与机器学习 · 合成\n      - text: 显示当前范围内真实天体 · 正式航道来自已确认关系\n      - button \"查看三维宇宙\"\n      - button \"体验演示宇宙\"\n      - button \"刷新概览\"\n    - region \"文明成长\":\n      - text: CIVILIZATION\n      - heading \"文明成长\" [level=2]\n      - paragraph: 全宇宙 · 仅统计实际知识地块\n      - text: 已收录知识（去重）\n      - strong: \"4\"\n      - text: 4 地块 · 3 实际街区\n      - list \"实际建设状态\":\n        - listitem:\n          - strong: \"4\"\n          - text: 待建地块\n        - listitem:\n          - strong: \"0\"\n          - text: 核验解锁 · 建设中\n        - listitem:\n          - strong: 尚未记录\n          - text: 已建与升级\n      - region \"成长的下一步\":\n        - heading \"下一步 · 解锁建设\" [level=3]\n        - strong: CSAPP 温带滨海 · 虚拟内存\n        - paragraph: 还差 1 次独立核验。需通过本知识核验任务的全部标准，才解锁建设。\n        - combobox \"选择目标地块\":\n          - option \"高速缓存 · CSAPP 温带滨海\"\n          - option \"虚拟内存 · CSAPP 温带滨海\" [selected]\n          - option \"矩阵乘法 · 线性代数 干旱沙岩\"\n          - option \"条件概率 · 冰雪概率\"\n        - button \"阅读源笔记\"\n        - button \"在三维中定位\"\n      - paragraph:\n        - strong: 距城镇升级\n        - text: · 无已批准的量化条件，暂不能计算差额。\n      - button \"核心与资源\"\n      - button \"查看知识地块\"\n    - region \"今日继续\":\n      - text: TODAY · 2026-12-26\n      - heading \"今日继续\" [level=2]\n      - strong: \"0\"\n      - text: 待复习\n      - button \"今日复习\"\n      - heading \"下一步任务\" [level=3]\n      - paragraph: 今日已完成 0/0 · 0 分钟待办（含逾期）\n      - paragraph: 没有到期的计划任务\n      - button \"今日安排\"\n    - term: 星系数量\n    - definition: \"2\"\n    - term: 行星数量\n    - definition: \"6\"\n    - term: 本地笔记数量\n    - definition: \"4\"\n    - heading \"知识索引\" [level=2]\n    - button \"导航与路径\"\n    - region \"认知核心\":\n      - heading \"认知核心\" [level=2]\n      - button \"新建星系\"\n      - list \"下级天体\":\n        - listitem:\n          - button \"计算机系统 · 合成\": 计算机系统 · 合成 星系\n        - listitem:\n          - button \"数学与机器学习 · 合成\": 数学与机器学习 · 合成 星系\n    - region \"工作区笔记\":\n      - heading \"工作区笔记\" [level=2]\n      - button \"打开笔记档案\"\n      - region \"个人笔记\":\n        - heading \"个人笔记 4\" [level=3]\n        - list:\n          - listitem:\n            - button \"矩阵乘法\": 矩阵乘法 G2 合成教材 / 矩阵乘法\n          - listitem:\n            - button \"虚拟内存\": 虚拟内存 G2 合成教材 / 虚拟内存\n          - listitem:\n            - button \"高速缓存\": 高速缓存 G2 合成教材 / 高速缓存\n          - listitem:\n            - button \"条件概率\": 条件概率 G2 合成教材 / 条件概率\n      - region \"AI 笔记\":\n        - heading \"AI 笔记 0\" [level=3]\n        - paragraph: 暂无 AI 笔记",
+  "timeline": [
+    {
+      "step": "G2_begin_actual_desktop",
+      "elapsed_ms": 79182.95,
+      "segment": "desktop"
+    }
+  ],
+  "external_attempts": [],
+  "page_errors": [],
+  "loopback_responses": 33,
+  "recordings": [
+    {
+      "name": "desktop-01",
+      "frameCount": 16,
+      "durationMs": 9564.784,
+      "archive": "desktop-01-raw-screencast.zip",
+      "errors": []
+    }
+  ],
+  "segments": [
+    {
+      "name": "desktop",
+      "startMs": 79182.937
+    }
+  ],
+  "trustedUIEventCount": 20,
+  "allUIEventCount": 24
+}

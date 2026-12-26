@@ -71,8 +71,13 @@ function server(){
 }
 const field=()=>screen.getByRole('textbox',{name:'消息'}) as HTMLTextAreaElement
 const send=()=>screen.getByRole('button',{name:'发送'}) as HTMLButtonElement
+function openTools(){
+ const toggle=screen.getByRole('button',{name:'工具与设置'})
+ if(toggle.getAttribute('aria-expanded')==='false')fireEvent.click(toggle)
+}
 async function enabled(){await vi.waitFor(()=>expect(field().disabled).toBe(false))}
 async function openNew(recording:'allow'|'exclude'){
+ openTools()
  const details=screen.getByTestId('v2r-c6-conversation') as HTMLDetailsElement
  if(!details.open)fireEvent.click(screen.getByText('会话与本地回忆'))
  fireEvent.click(await screen.findByRole('button',{name:recording==='allow'?'新建并允许记录':'新建排除会话'}))
@@ -119,6 +124,7 @@ test('R06 excluded draft never hits persistence before/after failure or rapid sw
  fireEvent.change(field(),{target:{value:'SUCCESS_EXCLUDED_SECRET'}});fireEvent.click(send());await screen.findByText('真实模型回复')
  await vi.waitFor(()=>expect(field().value).toBe(''))
  fireEvent.change(field(),{target:{value:'EXCLUDED_NEXT_UNSENT'}});fireEvent.blur(field())
+ openTools()
  fireEvent.change(screen.getByLabelText('选择已有会话'),{target:{value:'conv-1'}})
  await vi.waitFor(()=>expect(field().value).toBe('NORMAL_INDEPENDENT_DRAFT'))
  await new Promise(r=>setTimeout(r,350))
@@ -136,6 +142,7 @@ test('same guide drawer from core and scene keeps actual draft, persona, task di
  fireEvent.click(screen.getByRole('button',{name:'AI 向导'}))
  const input=await screen.findByRole('textbox',{name:'消息'});await enabled()
  fireEvent.change(input,{target:{value:'未提交草稿'}})
+ openTools()
  fireEvent.click(screen.getByTestId('v2r-c6-open-tasks'));await screen.findByTestId('v2r-c6-journal-drawer')
  fireEvent.click(screen.getByRole('button',{name:'返回向导'}));expect((input as HTMLTextAreaElement).value).toBe('未提交草稿')
  fireEvent.click(screen.getByRole('button',{name:'收起向导'}));expect(seen.imports).toBe(0)

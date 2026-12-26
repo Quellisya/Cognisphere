@@ -1,0 +1,211 @@
+{
+  "status": "passed",
+  "candidateIndex": "f42156cfe4b7dbf5f1df5b184b1ef74ae6f744235ffa5edc5a0c899a059a13be",
+  "boundary": "D1 two-viewport feedback subset only; neither D1 nor D2/G3 approval. Simulated CSS viewport, not phone IME.",
+  "cases": {
+    "desktop": {
+      "initialHistoryY": 0,
+      "scrolledHistoryY": 165,
+      "composerBefore": {
+        "left": 796.796875,
+        "top": 681.640625,
+        "bottom": 746.015625,
+        "width": 466.828125,
+        "height": 64.375,
+        "topmost": true,
+        "position": "static"
+      },
+      "composerAfter": {
+        "left": 796.796875,
+        "top": 681.640625,
+        "bottom": 746.015625,
+        "width": 466.828125,
+        "height": 64.375,
+        "topmost": true,
+        "position": "static"
+      },
+      "viewportOverflow": 0,
+      "svgCount": 16,
+      "visibleMaterials": [
+        {
+          "className": "v2r-macro-map",
+          "bg": "linear-gradient(140deg, rgba(223, 237, 255, 0.14), rgba(181, 217, 240, 0.024) 47%, rgba(0, 0, 0, 0) 70%), none",
+          "color": "rgba(12, 27, 48, 0.682)",
+          "filter": "blur(44px) saturate(1.8)",
+          "webkit": null
+        },
+        {
+          "className": "v2rw-growth v2rw-card",
+          "bg": "linear-gradient(140deg, rgba(223, 237, 255, 0.14), rgba(181, 217, 240, 0.024) 47%, rgba(0, 0, 0, 0) 70%), none",
+          "color": "rgba(12, 27, 48, 0.682)",
+          "filter": "blur(44px) saturate(1.8)",
+          "webkit": null
+        },
+        {
+          "className": "v2rw-today v2rw-card",
+          "bg": "linear-gradient(140deg, rgba(223, 237, 255, 0.14), rgba(181, 217, 240, 0.024) 47%, rgba(0, 0, 0, 0) 70%), none",
+          "color": "rgba(12, 27, 48, 0.682)",
+          "filter": "blur(44px) saturate(1.8)",
+          "webkit": null
+        },
+        {
+          "className": "v2rw-card v2rw-directory",
+          "bg": "none",
+          "color": "rgba(16, 29, 48, 0.96)",
+          "filter": "none",
+          "webkit": null
+        },
+        {
+          "className": "v2rw-card v2rw-directory",
+          "bg": "none",
+          "color": "rgba(16, 29, 48, 0.96)",
+          "filter": "none",
+          "webkit": null
+        }
+      ],
+      "normalPanel": {
+        "filter": "blur(45px) saturate(1.8)",
+        "webkit": null,
+        "color": "rgba(20, 34, 54, 0.875)",
+        "supports": true
+      },
+      "reducedPanel": {
+        "filter": "none",
+        "webkit": null,
+        "color": "rgb(25, 42, 64)",
+        "supports": true
+      },
+      "readerMaterial": {
+        "color": "rgb(17, 30, 48)",
+        "filter": "none"
+      },
+      "outerScroll": 0,
+      "originalFirstPromptPresent": true,
+      "originalEighthPromptPresent": true
+    },
+    "390": {
+      "initialHistoryY": 0,
+      "scrolledHistoryY": 165,
+      "composerBefore": {
+        "left": 20.1875,
+        "top": 757.640625,
+        "bottom": 822.015625,
+        "width": 278.046875,
+        "height": 64.375,
+        "topmost": true,
+        "position": "static"
+      },
+      "composerAfter": {
+        "left": 20.1875,
+        "top": 757.640625,
+        "bottom": 822.015625,
+        "width": 278.046875,
+        "height": 64.375,
+        "topmost": true,
+        "position": "static"
+      },
+      "viewportOverflow": 0,
+      "svgCount": 16,
+      "visibleMaterials": [
+        {
+          "className": "v2r-macro-map",
+          "bg": "linear-gradient(140deg, rgba(223, 237, 255, 0.14), rgba(181, 217, 240, 0.024) 47%, rgba(0, 0, 0, 0) 70%), none",
+          "color": "rgba(12, 27, 48, 0.682)",
+          "filter": "blur(44px) saturate(1.8)",
+          "webkit": null
+        },
+        {
+          "className": "v2rw-growth v2rw-card",
+          "bg": "linear-gradient(140deg, rgba(223, 237, 255, 0.14), rgba(181, 217, 240, 0.024) 47%, rgba(0, 0, 0, 0) 70%), none",
+          "color": "rgba(12, 27, 48, 0.682)",
+          "filter": "blur(44px) saturate(1.8)",
+          "webkit": null
+        },
+        {
+          "className": "v2rw-today v2rw-card",
+          "bg": "linear-gradient(140deg, rgba(223, 237, 255, 0.14), rgba(181, 217, 240, 0.024) 47%, rgba(0, 0, 0, 0) 70%), none",
+          "color": "rgba(12, 27, 48, 0.682)",
+          "filter": "blur(44px) saturate(1.8)",
+          "webkit": null
+        },
+        {
+          "className": "v2rw-card v2rw-directory",
+          "bg": "none",
+          "color": "rgba(16, 29, 48, 0.96)",
+          "filter": "none",
+          "webkit": null
+        },
+        {
+          "className": "v2rw-card v2rw-directory",
+          "bg": "none",
+          "color": "rgba(16, 29, 48, 0.96)",
+          "filter": "none",
+          "webkit": null
+        }
+      ],
+      "normalPanel": {
+        "filter": "blur(45px) saturate(1.8)",
+        "webkit": null,
+        "color": "rgba(20, 34, 54, 0.875)",
+        "supports": true
+      },
+      "reducedPanel": {
+        "filter": "none",
+        "webkit": null,
+        "color": "rgb(25, 42, 64)",
+        "supports": true
+      },
+      "readerMaterial": {
+        "color": "rgb(17, 30, 48)",
+        "filter": "none"
+      },
+      "outerScroll": 0,
+      "originalFirstPromptPresent": true,
+      "originalEighthPromptPresent": true
+    }
+  },
+  "sameProductionHashes": true,
+  "timeline": [
+    {
+      "step": "G2_begin_actual_desktop",
+      "elapsed_ms": 81603.7,
+      "segment": "desktop"
+    },
+    {
+      "step": "G2_begin_actual_390",
+      "elapsed_ms": 87311.21,
+      "segment": "390"
+    }
+  ],
+  "external_attempts": [],
+  "page_errors": [],
+  "loopback_responses": 104,
+  "recordings": [
+    {
+      "name": "desktop-01",
+      "frameCount": 23,
+      "durationMs": 5455.936,
+      "archive": "desktop-01-raw-screencast.zip",
+      "errors": []
+    },
+    {
+      "name": "390-02",
+      "frameCount": 26,
+      "durationMs": 3753.15,
+      "archive": "390-02-raw-screencast.zip",
+      "errors": []
+    }
+  ],
+  "segments": [
+    {
+      "name": "desktop",
+      "startMs": 81603.685
+    },
+    {
+      "name": "390",
+      "startMs": 87311.195
+    }
+  ],
+  "trustedUIEventCount": 77,
+  "allUIEventCount": 85
+}

@@ -18,6 +18,24 @@ describe('lightweight personal map',()=>{
   fireEvent.keyDown(r.getByRole('button',{name:'认知核心'}),{key:'Enter'})
   expect(core).toHaveBeenCalledTimes(1)
  })
+ it('keeps decorative dust distributed, stable and separate from canonical clickable bodies',()=>{
+  const r=render(<V2RMacroMap bodies={[]}/>)
+  const stars=()=>[...r.container.querySelectorAll('[data-macro-dust] circle')].map(el=>({
+    x:Number(el.getAttribute('cx')),y:Number(el.getAttribute('cy')),r:Number(el.getAttribute('r'))}))
+  const first=stars()
+  expect(first).toHaveLength(144)
+  const tiles=Array.from({length:12},()=>0)
+  for(const {x,y,r:radius} of first){
+   expect(x>=0&&x<720&&y>=0&&y<460&&radius>0).toBe(true)
+   tiles[Math.floor(y/460*3)*4+Math.floor(x/720*4)]++
+  }
+  expect(Math.min(...tiles)).toBeGreaterThanOrEqual(3)
+  expect(r.container.querySelector('[data-macro-dust]')?.getAttribute('aria-hidden')).toBe('true')
+  expect(r.container.querySelector('[data-macro-dust]')?.getAttribute('pointer-events')).toBe('none')
+  expect(r.container.querySelectorAll('[data-macro-dust] [role=button],[data-macro-dust] [data-macro-body-id]')).toHaveLength(0)
+  r.rerender(<V2RMacroMap bodies={[galaxy,other,p,q]} scopeId="g1" selectedId="p1"/>)
+  expect(stars()).toEqual(first)
+ })
  it('same canonical bodies have stable projected positions and click/keyboard selection',()=>{
   const select=vi.fn(),r=render(<V2RMacroMap bodies={[galaxy,other,p,q]} onSelect={select}/>)
   const node=r.container.querySelector('[data-macro-body-id="g1"]')!

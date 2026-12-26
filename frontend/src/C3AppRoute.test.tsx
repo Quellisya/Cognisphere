@@ -130,6 +130,7 @@ test('Escape after native approval returns to the same guide, preserves next dra
  }))
  render(<App session={appSession}/>)
  const guideLaunch=screen.getByRole('button',{name:'AI 向导'});guideLaunch.focus();fireEvent.click(guideLaunch)
+ fireEvent.click(await screen.findByRole('button',{name:'工具与设置'}))
  await screen.findByText('本地兼容服务 · stub')
  fireEvent.click(screen.getByText('资料、权限与预算',{exact:true}))
  fireEvent.change(await screen.findByLabelText('任务名称'),{target:{value:'审批任务'}})

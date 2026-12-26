@@ -1,0 +1,3457 @@
+{
+  "status": "passed",
+  "boundary": "Three-world flight subset only. Synthetic public fixtures; no G3/D1 or visual creator signature.",
+  "indexSHA256": "f42156cfe4b7dbf5f1df5b184b1ef74ae6f744235ffa5edc5a0c899a059a13be",
+  "cases": {
+    "temperate-coast": {
+      "family": "temperate-coast",
+      "renderer": {
+        "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A78B) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "vendor": "Google Inc. (Intel)"
+      },
+      "planet": "e6007a56-bdca-4a56-bfb2-5f7d411ae669",
+      "plot": "plot:bbebca96-994a-5f18-8ee5-e49c2f4925b6",
+      "knowledge": "bbebca96-994a-5f18-8ee5-e49c2f4925b6",
+      "note": "0264f25f-c77e-4e35-864d-1922e8b021b2",
+      "world": "sphere-a8-v2r:e6007a56-bdca-4a56-bfb2-5f7d411ae669",
+      "recipe": {
+        "version": 1,
+        "visualType": "temperate-coast",
+        "seed": 2909769085
+      },
+      "terrain": "temperate-coast",
+      "visualReview": {
+        "cloudSide": {
+          "planetId": "e6007a56-bdca-4a56-bfb2-5f7d411ae669",
+          "frame": 687,
+          "position": [
+            0.005783989064387551,
+            38038.2491808223,
+            0.03759592891851906
+          ],
+          "quaternion": [
+            0.03127638361253788,
+            0.948024363446572,
+            0.09852857008113546,
+            -0.30093805843995547
+          ],
+          "forward": [
+            0.5644299878694673,
+            -0.20563947818369954,
+            0.7994568117203134
+          ],
+          "up": [
+            0.11860354049253802,
+            0.9786278174117764,
+            0.16799046154617803
+          ],
+          "target": [
+            460.18536815594916,
+            37870.59138163967,
+            651.834472571692
+          ],
+          "normal": [
+            1.5205718425391584e-07,
+            0.9999999999995002,
+            9.883716976504526e-07
+          ],
+          "heading": [
+            0.5767564572882294,
+            -8.951167605810033e-07,
+            0.8169161456205465
+          ],
+          "pitch": -0.20711621103704966,
+          "elapsed": 4.694199999999977,
+          "travelMeters": 43961.750819158726,
+          "altitude": 2038.2491808413106,
+          "terrainHeight": 102.80119145439676,
+          "analyticTerrainHeight": 102.80049124753758,
+          "clearance": 1935.4479893869138,
+          "radius": 36000,
+          "cloudAltitudeBand": [
+            250,
+            1800
+          ],
+          "insideCloudBand": false,
+          "insideCloud": false,
+          "cloudDensity": 0,
+          "cloudInsideCount": 0,
+          "cloudInstanceIds": [],
+          "meshGroundHeight": 102.80119145439676,
+          "meshClearance": 1935.4479893869138,
+          "worldGenerationId": "sphere-a8-v2r:e6007a56-bdca-4a56-bfb2-5f7d411ae669",
+          "terrainFamily": "temperate-coast",
+          "environmentRecipe": {
+            "version": 1,
+            "visualType": "temperate-coast",
+            "seed": 2909769085
+          },
+          "speed": 0,
+          "drawCalls": 5,
+          "triangles": 194780,
+          "terrainDraws": 1,
+          "cloudDraws": 1,
+          "renderedAssetIds": [
+            "A8-nested-sphere-terrain-v2r-adapted",
+            "A8-cloud-banks-v2r-adapted"
+          ],
+          "biomeDraws": 2,
+          "drawnBiomes": [
+            "grove-habitat-0",
+            "grove-habitat-1"
+          ],
+          "townDraws": 0,
+          "drawnTownComponents": [],
+          "drawnSettlements": [],
+          "selectedPlotId": "",
+          "relatedPlotIds": [],
+          "renderedPlotIds": [],
+          "landscapeDraws": 0,
+          "drawnRelationIds": [],
+          "relationshipDraws": 0,
+          "landscapeRevision": "ac2f98363167aaa818c90835d1c124208276dc4df0e6553a71e0f0e68f6b13bb",
+          "navigationLayers": {
+            "relations": true,
+            "jump": false,
+            "learning": false,
+            "candidates": false
+          },
+          "drawnNavigation": {
+            "relations": [],
+            "jump": [],
+            "learning": [],
+            "candidates": []
+          },
+          "learningRouteId": "",
+          "activeView": "surface",
+          "drawingBuffer": [
+            906,
+            621
+          ],
+          "paused": false,
+          "input": {
+            "forward": 0,
+            "strafe": 0,
+            "lift": 0,
+            "yaw": 0,
+            "pitch": 0
+          }
+        },
+        "cloudSideTranslated": {
+          "planetId": "e6007a56-bdca-4a56-bfb2-5f7d411ae669",
+          "frame": 701,
+          "position": [
+            -56.87382183716536,
+            38038.185425044125,
+            40.195548574472454
+          ],
+          "quaternion": [
+            0.030408713041940313,
+            0.9479953412676095,
+            0.0988039554003413,
+            -0.3010281074971055
+          ],
+          "forward": [
+            0.5647374847413671,
+            -0.20563913351354812,
+            0.799239713787917
+          ],
+          "up": [
+            0.11714017201019236,
+            0.9786261771367606,
+            0.16902362415979677
+          ],
+          "target": [
+            403.55646442862377,
+            37870.527906870964,
+            691.815425344098
+          ],
+          "normal": [
+            -0.0014951745430441875,
+            0.9999983239029512,
+            0.0010567139508281496
+          ],
+          "heading": [
+            0.5767564572882294,
+            -8.951167605813466e-07,
+            0.8169161456205465
+          ],
+          "pitch": -0.20711621103704966,
+          "elapsed": 4.7791999999999755,
+          "travelMeters": 44031.378084924676,
+          "altitude": 2038.2491808413106,
+          "terrainHeight": 103.05325148825466,
+          "analyticTerrainHeight": 103.05325148825466,
+          "clearance": 1935.1959293530558,
+          "radius": 36000,
+          "cloudAltitudeBand": [
+            250,
+            1800
+          ],
+          "insideCloudBand": false,
+          "insideCloud": false,
+          "cloudDensity": 0,
+          "cloudInsideCount": 0,
+          "cloudInstanceIds": [],
+          "meshGroundHeight": 103.04749730123149,
+          "meshClearance": 1935.201683540079,
+          "worldGenerationId": "sphere-a8-v2r:e6007a56-bdca-4a56-bfb2-5f7d411ae669",
+          "terrainFamily": "temperate-coast",
+          "environmentRecipe": {
+            "version": 1,
+            "visualType": "temperate-coast",
+            "seed": 2909769085
+          },
+          "speed": 819.0955303405784,
+          "drawCalls": 5,
+          "triangles": 194780,
+          "terrainDraws": 1,
+          "cloudDraws": 1,
+          "renderedAssetIds": [
+            "A8-nested-sphere-terrain-v2r-adapted",
+            "A8-cloud-banks-v2r-adapted"
+          ],
+          "biomeDraws": 2,
+          "drawnBiomes": [
+            "grove-habitat-0",
+            "grove-habitat-1"
+          ],
+          "townDraws": 0,
+          "drawnTownComponents": [],
+          "drawnSettlements": [],
+          "selectedPlotId": "",
+          "relatedPlotIds": [],
+          "renderedPlotIds": [],
+          "landscapeDraws": 0,
+          "drawnRelationIds": [],
+          "relationshipDraws": 0,
+          "landscapeRevision": "ac2f98363167aaa818c90835d1c124208276dc4df0e6553a71e0f0e68f6b13bb",
+          "navigationLayers": {
+            "relations": true,
+            "jump": false,
+            "learning": false,
+            "candidates": false
+          },
+          "drawnNavigation": {
+            "relations": [],
+            "jump": [],
+            "learning": [],
+            "candidates": []
+          },
+          "learningRouteId": "",
+          "activeView": "surface",
+          "drawingBuffer": [
+            906,
+            621
+          ],
+          "paused": false,
+          "input": {
+            "forward": 0,
+            "strafe": 1,
+            "lift": 0,
+            "yaw": 0,
+            "pitch": 0
+          }
+        },
+        "cityWide": {
+          "planetId": "e6007a56-bdca-4a56-bfb2-5f7d411ae669",
+          "frame": 1388,
+          "position": [
+            -6.349209287308818,
+            36484.43126619145,
+            178.06349912962378
+          ],
+          "quaternion": [
+            -0.4506928199035444,
+            -0.04867954306586774,
+            -0.024825134739432875,
+            0.8910050487283778
+          ],
+          "forward": [
+            0.06437041732255641,
+            -0.8055561083507035,
+            -0.5890125683485793
+          ],
+          "up": [
+            0.08811768184833779,
+            0.5925193895451206,
+            -0.8007222034880468
+          ],
+          "target": [
+            6.135210135153595,
+            36328.196449900264,
+            63.82655218678178
+          ],
+          "normal": [
+            -0.00017402309298322812,
+            0.9999880752659486,
+            0.004880475577942041
+          ],
+          "heading": [
+            0.10912491098080242,
+            0.004870319697549603,
+            -0.9940161134455897
+          ],
+          "pitch": -0.9414838460964459,
+          "elapsed": 10.48010799999998,
+          "travelMeters": 46091.882663742595,
+          "altitude": 484.866338519445,
+          "terrainHeight": 104.25660951091922,
+          "analyticTerrainHeight": 104.25660951091922,
+          "clearance": 380.60972900852573,
+          "radius": 36000,
+          "cloudAltitudeBand": [
+            250,
+            1800
+          ],
+          "insideCloudBand": true,
+          "insideCloud": true,
+          "cloudDensity": 1,
+          "cloudInsideCount": 3,
+          "cloudInstanceIds": [
+            0,
+            3,
+            6
+          ],
+          "meshGroundHeight": 104.19702733489248,
+          "meshClearance": 380.6693111845525,
+          "worldGenerationId": "sphere-a8-v2r:e6007a56-bdca-4a56-bfb2-5f7d411ae669",
+          "terrainFamily": "temperate-coast",
+          "environmentRecipe": {
+            "version": 1,
+            "visualType": "temperate-coast",
+            "seed": 2909769085
+          },
+          "speed": 336.55026327110824,
+          "drawCalls": 35,
+          "triangles": 258690,
+          "terrainDraws": 1,
+          "cloudDraws": 1,
+          "renderedAssetIds": [
+            "A8-nested-sphere-terrain-v2r-adapted",
+            "G0-art-revision-1-2",
+            "A7-tidal-walk-far-public",
+            "A8-cloud-banks-v2r-adapted"
+          ],
+          "biomeDraws": 2,
+          "drawnBiomes": [
+            "grove-habitat-0",
+            "grove-habitat-1"
+          ],
+          "townDraws": 5,
+          "drawnTownComponents": [
+            "public-town:gable",
+            "public-town:dome",
+            "public-town:box",
+            "public-town:drum",
+            "public-town:lane"
+          ],
+          "drawnSettlements": [
+            {
+              "id": "public-settlement:0:0",
+              "lod": 1,
+              "chartAnchor": [
+                0,
+                0
+              ]
+            }
+          ],
+          "selectedPlotId": "",
+          "relatedPlotIds": [],
+          "renderedPlotIds": [
+            "plot:dac4739f-6425-599b-a756-142cac3df7b1",
+            "plot:0f1228ea-a47a-590a-a328-e608b242f1e2",
+            "plot:bbebca96-994a-5f18-8ee5-e49c2f4925b6"
+          ],
+          "landscapeDraws": 30,
+          "drawnRelationIds": [],
+          "relationshipDraws": 0,
+          "landscapeRevision": "ac2f98363167aaa818c90835d1c124208276dc4df0e6553a71e0f0e68f6b13bb",
+          "navigationLayers": {
+            "relations": true,
+            "jump": false,
+            "learning": false,
+            "candidates": false
+          },
+          "drawnNavigation": {
+            "relations": [],
+            "jump": [],
+            "learning": [],
+            "candidates": []
+          },
+          "learningRouteId": "",
+          "activeView": "surface",
+          "drawingBuffer": [
+            906,
+            621
+          ],
+          "paused": false,
+          "input": {
+            "forward": 0,
+            "strafe": 0,
+            "lift": 1,
+            "yaw": 0,
+            "pitch": 0
+          }
+        },
+        "cityNear": {
+          "planetId": "e6007a56-bdca-4a56-bfb2-5f7d411ae669",
+          "frame": 1594,
+          "position": [
+            -6.293837207268151,
+            36166.24694482282,
+            176.51058980186937
+          ],
+          "quaternion": [
+            -0.4506928199035444,
+            -0.04867954306586774,
+            -0.024825134739432875,
+            0.8910050487283778
+          ],
+          "forward": [
+            0.06437041732255641,
+            -0.8055561083507035,
+            -0.5890125683485793
+          ],
+          "up": [
+            0.08811768184833779,
+            0.5925193895451206,
+            -0.8007222034880468
+          ],
+          "target": [
+            -2.002178502095579,
+            36112.53948060701,
+            137.24036255225604
+          ],
+          "normal": [
+            -0.00017402309298322812,
+            0.9999880752659486,
+            0.004880475577942041
+          ],
+          "heading": [
+            0.10912491098080242,
+            0.004870319697549603,
+            -0.9940161134455897
+          ],
+          "pitch": -0.9414838460964459,
+          "elapsed": 12.321907999999977,
+          "travelMeters": 46319.21266581088,
+          "altitude": 166.678222842158,
+          "terrainHeight": 104.25660951091922,
+          "analyticTerrainHeight": 104.25660951091922,
+          "clearance": 62.421613331238774,
+          "radius": 36000,
+          "cloudAltitudeBand": [
+            250,
+            1800
+          ],
+          "insideCloudBand": false,
+          "insideCloud": false,
+          "cloudDensity": 0,
+          "cloudInsideCount": 0,
+          "cloudInstanceIds": [],
+          "meshGroundHeight": 104.19702733489248,
+          "meshClearance": 62.48119550726551,
+          "worldGenerationId": "sphere-a8-v2r:e6007a56-bdca-4a56-bfb2-5f7d411ae669",
+          "terrainFamily": "temperate-coast",
+          "environmentRecipe": {
+            "version": 1,
+            "visualType": "temperate-coast",
+            "seed": 2909769085
+          },
+          "speed": 55.528829616797196,
+          "drawCalls": 10,
+          "triangles": 278436,
+          "terrainDraws": 1,
+          "cloudDraws": 1,
+          "renderedAssetIds": [
+            "A8-nested-sphere-terrain-v2r-adapted",
+            "A8-cloud-banks-v2r-adapted"
+          ],
+          "biomeDraws": 2,
+          "drawnBiomes": [
+            "grove-habitat-0",
+            "grove-habitat-1"
+          ],
+          "townDraws": 5,
+          "drawnTownComponents": [
+            "public-town:dome",
+            "public-town:gable",
+            "public-town:box",
+            "public-town:drum",
+            "public-town:lane"
+          ],
+          "drawnSettlements": [
+            {
+              "id": "public-settlement:0:0",
+              "lod": 2,
+              "chartAnchor": [
+                0,
+                0
+              ]
+            }
+          ],
+          "selectedPlotId": "",
+          "relatedPlotIds": [],
+          "renderedPlotIds": [],
+          "landscapeDraws": 5,
+          "drawnRelationIds": [],
+          "relationshipDraws": 0,
+          "landscapeRevision": "ac2f98363167aaa818c90835d1c124208276dc4df0e6553a71e0f0e68f6b13bb",
+          "navigationLayers": {
+            "relations": true,
+            "jump": false,
+            "learning": false,
+            "candidates": false
+          },
+          "drawnNavigation": {
+            "relations": [],
+            "jump": [],
+            "learning": [],
+            "candidates": []
+          },
+          "learningRouteId": "",
+          "activeView": "surface",
+          "drawingBuffer": [
+            906,
+            621
+          ],
+          "paused": false,
+          "input": {
+            "forward": 0,
+            "strafe": 0,
+            "lift": -1,
+            "yaw": 0,
+            "pitch": 0
+          }
+        }
+      },
+      "townComponents": [
+        "public-town:dome",
+        "public-town:drum",
+        "public-town:gable",
+        "public-town:box",
+        "public-town:lane"
+      ],
+      "settlements": [
+        {
+          "id": "public-settlement:0:0",
+          "lod": 2,
+          "chartAnchor": [
+            0,
+            0
+          ]
+        }
+      ],
+      "townDraws": 5,
+      "cityPose": {
+        "planetId": "e6007a56-bdca-4a56-bfb2-5f7d411ae669",
+        "frame": 1347,
+        "position": [
+          -6.330830755617635,
+          36378.82279655086,
+          177.54807342640464
+        ],
+        "quaternion": [
+          -0.4506928199035444,
+          -0.04867954306586774,
+          -0.024825134739432875,
+          0.8910050487283778
+        ],
+        "forward": [
+          0.06437041732255641,
+          -0.8055561083507035,
+          -0.5890125683485793
+        ],
+        "up": [
+          0.08811768184833779,
+          0.5925193895451206,
+          -0.8007222034880468
+        ],
+        "target": [
+          3.4343317350046387,
+          36256.617805181304,
+          88.19330957392432
+        ],
+        "normal": [
+          -0.00017402309298322812,
+          0.9999880752659486,
+          0.004880475577942041
+        ],
+        "heading": [
+          0.10912491098080242,
+          0.004870319697549603,
+          -0.9940161134455897
+        ],
+        "pitch": -0.9414838460964459,
+        "elapsed": 10.11660799999998,
+        "travelMeters": 45986.2729347341,
+        "altitude": 379.2566095109214,
+        "terrainHeight": 104.25660951091922,
+        "analyticTerrainHeight": 104.25660951091922,
+        "clearance": 275.00000000000216,
+        "radius": 36000,
+        "cloudAltitudeBand": [
+          250,
+          1800
+        ],
+        "insideCloudBand": true,
+        "insideCloud": true,
+        "cloudDensity": 1,
+        "cloudInsideCount": 2,
+        "cloudInstanceIds": [
+          3,
+          6
+        ],
+        "meshGroundHeight": 104.19702733489248,
+        "meshClearance": 275.0595821760289,
+        "worldGenerationId": "sphere-a8-v2r:e6007a56-bdca-4a56-bfb2-5f7d411ae669",
+        "terrainFamily": "temperate-coast",
+        "environmentRecipe": {
+          "version": 1,
+          "visualType": "temperate-coast",
+          "seed": 2909769085
+        },
+        "speed": 0,
+        "drawCalls": 35,
+        "triangles": 258690,
+        "terrainDraws": 1,
+        "cloudDraws": 1,
+        "renderedAssetIds": [
+          "A8-nested-sphere-terrain-v2r-adapted",
+          "G0-art-revision-1-2",
+          "A7-tidal-walk-far-public",
+          "A8-cloud-banks-v2r-adapted"
+        ],
+        "biomeDraws": 2,
+        "drawnBiomes": [
+          "grove-habitat-0",
+          "grove-habitat-1"
+        ],
+        "townDraws": 5,
+        "drawnTownComponents": [
+          "public-town:gable",
+          "public-town:dome",
+          "public-town:box",
+          "public-town:drum",
+          "public-town:lane"
+        ],
+        "drawnSettlements": [
+          {
+            "id": "public-settlement:0:0",
+            "lod": 1,
+            "chartAnchor": [
+              0,
+              0
+            ]
+          }
+        ],
+        "selectedPlotId": "",
+        "relatedPlotIds": [],
+        "renderedPlotIds": [
+          "plot:dac4739f-6425-599b-a756-142cac3df7b1",
+          "plot:0f1228ea-a47a-590a-a328-e608b242f1e2",
+          "plot:bbebca96-994a-5f18-8ee5-e49c2f4925b6"
+        ],
+        "landscapeDraws": 30,
+        "drawnRelationIds": [],
+        "relationshipDraws": 0,
+        "landscapeRevision": "ac2f98363167aaa818c90835d1c124208276dc4df0e6553a71e0f0e68f6b13bb",
+        "navigationLayers": {
+          "relations": true,
+          "jump": false,
+          "learning": false,
+          "candidates": false
+        },
+        "drawnNavigation": {
+          "relations": [],
+          "jump": [],
+          "learning": [],
+          "candidates": []
+        },
+        "learningRouteId": "",
+        "activeView": "surface",
+        "drawingBuffer": [
+          906,
+          621
+        ],
+        "paused": false,
+        "input": {
+          "forward": 0,
+          "strafe": 0,
+          "lift": 0,
+          "yaw": 0,
+          "pitch": 0
+        }
+      },
+      "actualCloudDensity": 0.9192516935906357,
+      "meshClearance": 30.085365216051287,
+      "finalAltitude": 44974.56527185667,
+      "rafMs": {
+        "sample": [
+          6,
+          6,
+          6.099999999998545,
+          6,
+          12.099999999998545,
+          12.30000000000291,
+          18,
+          6.099999999998545,
+          6.099999999998545,
+          6,
+          6.100000000002183,
+          6.099999999998545,
+          5.900000000001455,
+          6.200000000000728,
+          12.099999999998545,
+          12.099999999998545,
+          6.100000000002183,
+          6,
+          6,
+          6.099999999998545,
+          12.100000000002183,
+          12.19999999999709,
+          6,
+          6.100000000002183,
+          6.200000000000728,
+          5.899999999997817,
+          6.100000000002183,
+          12,
+          12.19999999999709,
+          12.700000000000728,
+          5.400000000001455,
+          6.099999999998545,
+          6,
+          6.100000000002183,
+          6.099999999998545,
+          12.200000000000728,
+          12,
+          6.099999999998545,
+          6.100000000002183,
+          6,
+          6.19999999999709,
+          6.100000000002183,
+          11.899999999997817,
+          12.200000000000728,
+          6,
+          6.100000000002183,
+          6,
+          6.099999999998545,
+          6,
+          18.700000000000728,
+          5.700000000000728,
+          6,
+          6,
+          6.5,
+          5.599999999998545,
+          12.200000000000728,
+          12,
+          6.200000000000728,
+          6.399999999997817,
+          5.600000000002183,
+          6.099999999998545,
+          6.099999999998545,
+          12.100000000002183,
+          12.099999999998545,
+          6.100000000002183,
+          6,
+          6.099999999998545,
+          6.099999999998545,
+          12,
+          12.200000000000728,
+          6.100000000002183,
+          6,
+          6,
+          12.19999999999709,
+          12.100000000002183,
+          6,
+          6.099999999998545,
+          6.100000000002183,
+          6,
+          6.099999999998545,
+          12,
+          12.200000000000728,
+          6,
+          6.099999999998545,
+          6.100000000002183,
+          6.099999999998545,
+          6.099999999998545,
+          12,
+          12.100000000002183,
+          6.099999999998545
+        ],
+        "frameCounterGain": 82,
+        "input": "W real camera translation",
+        "p50": 6.100000000000364,
+        "p95": 12.200000000000728
+      },
+      "console": []
+    },
+    "rocky-highland": {
+      "family": "rocky-highland",
+      "renderer": {
+        "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A78B) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "vendor": "Google Inc. (Intel)"
+      },
+      "planet": "bce0502c-f322-4b9e-afd7-56038a2ceb19",
+      "plot": "plot:456ff893-7b2b-5c87-93d7-2d0f5faab35f",
+      "knowledge": "456ff893-7b2b-5c87-93d7-2d0f5faab35f",
+      "note": "5b644d49-88c5-4fde-929d-13130825a2a7",
+      "world": "sphere-a8-v2r:bce0502c-f322-4b9e-afd7-56038a2ceb19",
+      "recipe": {
+        "version": 1,
+        "visualType": "rocky-highland",
+        "seed": 112579666
+      },
+      "terrain": "rocky-highland",
+      "visualReview": {
+        "cloudSide": {
+          "planetId": "bce0502c-f322-4b9e-afd7-56038a2ceb19",
+          "frame": 587,
+          "position": [
+            0.005778157161514648,
+            37999.895827762964,
+            0.0375580215498452
+          ],
+          "quaternion": [
+            -0.028386947768214946,
+            0.9644127012769587,
+            0.11607405213960147,
+            0.23585829905258282
+          ],
+          "forward": [
+            -0.4483395025051163,
+            -0.2372771747760425,
+            0.861795354375831
+          ],
+          "up": [
+            -0.10950752295987864,
+            0.9714419912325954,
+            0.2104959859124198
+          ],
+          "target": [
+            -358.64714203876645,
+            37810.083975017966,
+            689.4379314687885
+          ],
+          "normal": [
+            1.5205718425391584e-07,
+            0.9999999999995002,
+            9.883716976504526e-07
+          ],
+          "heading": [
+            -0.46151945472679734,
+            -8.06636922278931e-07,
+            0.8871300879285003
+          ],
+          "pitch": -0.23956121103705347,
+          "elapsed": 4.811299999999987,
+          "travelMeters": 44000.10417221806,
+          "altitude": 1999.8958277819693,
+          "terrainHeight": 325.3536381823685,
+          "analyticTerrainHeight": 325.3536381823685,
+          "clearance": 1674.5421895996008,
+          "radius": 36000,
+          "cloudAltitudeBand": [
+            250,
+            1800
+          ],
+          "insideCloudBand": false,
+          "insideCloud": false,
+          "cloudDensity": 0,
+          "cloudInsideCount": 0,
+          "cloudInstanceIds": [],
+          "meshGroundHeight": 325.35219537578814,
+          "meshClearance": 1674.5436324061811,
+          "worldGenerationId": "sphere-a8-v2r:bce0502c-f322-4b9e-afd7-56038a2ceb19",
+          "terrainFamily": "rocky-highland",
+          "environmentRecipe": {
+            "version": 1,
+            "visualType": "rocky-highland",
+            "seed": 112579666
+          },
+          "speed": 0,
+          "drawCalls": 5,
+          "triangles": 185908,
+          "terrainDraws": 1,
+          "cloudDraws": 1,
+          "renderedAssetIds": [
+            "A8-nested-sphere-terrain-v2r-adapted",
+            "A8-cloud-banks-v2r-adapted"
+          ],
+          "biomeDraws": 2,
+          "drawnBiomes": [
+            "scree-habitat-0",
+            "scree-habitat-1"
+          ],
+          "townDraws": 0,
+          "drawnTownComponents": [],
+          "drawnSettlements": [],
+          "selectedPlotId": "",
+          "relatedPlotIds": [],
+          "renderedPlotIds": [],
+          "landscapeDraws": 0,
+          "drawnRelationIds": [],
+          "relationshipDraws": 0,
+          "landscapeRevision": "ef868b8d2172b50c756a389fda3d33cdbce689d7e90a9d1eca2f2d6746f97192",
+          "navigationLayers": {
+            "relations": true,
+            "jump": false,
+            "learning": false,
+            "candidates": false
+          },
+          "drawnNavigation": {
+            "relations": [],
+            "jump": [],
+            "learning": [],
+            "candidates": []
+          },
+          "learningRouteId": "",
+          "activeView": "surface",
+          "drawingBuffer": [
+            906,
+            621
+          ],
+          "paused": false,
+          "input": {
+            "forward": 0,
+            "strafe": 0,
+            "lift": 0,
+            "yaw": 0,
+            "pitch": 0
+          }
+        },
+        "cloudSideTranslated": {
+          "planetId": "bce0502c-f322-4b9e-afd7-56038a2ceb19",
+          "frame": 595,
+          "position": [
+            -57.289752364228896,
+            37999.84098079494,
+            -29.769797639785217
+          ],
+          "quaternion": [
+            -0.029206503950096913,
+            0.9644364768384929,
+            0.11587357582266426,
+            0.23575957392317595
+          ],
+          "forward": [
+            -0.44798174161087106,
+            -0.23727683230429739,
+            0.8619814754592636
+          ],
+          "up": [
+            -0.11097224527061428,
+            0.9714405891061645,
+            0.20973398059605577
+          ],
+          "target": [
+            -415.656478752259,
+            37810.02940201307,
+            659.779464918741
+          ],
+          "normal": [
+            -0.001507629195192267,
+            0.9999985566542798,
+            -0.0007834178750042871
+          ],
+          "heading": [
+            -0.46151945472679734,
+            -8.066369222792296e-07,
+            0.8871300879285003
+          ],
+          "pitch": -0.23956121103705347,
+          "elapsed": 4.902299999999986,
+          "travelMeters": 44064.689466841264,
+          "altitude": 1999.8958277819474,
+          "terrainHeight": 324.8271385323807,
+          "analyticTerrainHeight": 324.8271385323807,
+          "clearance": 1675.068689249567,
+          "radius": 36000,
+          "cloudAltitudeBand": [
+            250,
+            1800
+          ],
+          "insideCloudBand": false,
+          "insideCloud": false,
+          "cloudDensity": 0,
+          "cloudInsideCount": 0,
+          "cloudInstanceIds": [],
+          "meshGroundHeight": 324.82493060528213,
+          "meshClearance": 1675.0708971766653,
+          "worldGenerationId": "sphere-a8-v2r:bce0502c-f322-4b9e-afd7-56038a2ceb19",
+          "terrainFamily": "rocky-highland",
+          "environmentRecipe": {
+            "version": 1,
+            "visualType": "rocky-highland",
+            "seed": 112579666
+          },
+          "speed": 709.8300874013348,
+          "drawCalls": 5,
+          "triangles": 185908,
+          "terrainDraws": 1,
+          "cloudDraws": 1,
+          "renderedAssetIds": [
+            "A8-nested-sphere-terrain-v2r-adapted",
+            "A8-cloud-banks-v2r-adapted"
+          ],
+          "biomeDraws": 2,
+          "drawnBiomes": [
+            "scree-habitat-0",
+            "scree-habitat-1"
+          ],
+          "townDraws": 0,
+          "drawnTownComponents": [],
+          "drawnSettlements": [],
+          "selectedPlotId": "",
+          "relatedPlotIds": [],
+          "renderedPlotIds": [],
+          "landscapeDraws": 0,
+          "drawnRelationIds": [],
+          "relationshipDraws": 0,
+          "landscapeRevision": "ef868b8d2172b50c756a389fda3d33cdbce689d7e90a9d1eca2f2d6746f97192",
+          "navigationLayers": {
+            "relations": true,
+            "jump": false,
+            "learning": false,
+            "candidates": false
+          },
+          "drawnNavigation": {
+            "relations": [],
+            "jump": [],
+            "learning": [],
+            "candidates": []
+          },
+          "learningRouteId": "",
+          "activeView": "surface",
+          "drawingBuffer": [
+            906,
+            621
+          ],
+          "paused": false,
+          "input": {
+            "forward": 0,
+            "strafe": 1,
+            "lift": 0,
+            "yaw": 0,
+            "pitch": 0
+          }
+        },
+        "cityWide": {
+          "planetId": "bce0502c-f322-4b9e-afd7-56038a2ceb19",
+          "frame": 1137,
+          "position": [
+            -1974.0905605737064,
+            38737.51816059837,
+            -1001.529373438956
+          ],
+          "quaternion": [
+            0.20059874568635963,
+            0.7870215214094562,
+            0.32652177827754203,
+            -0.4834674718922415
+          ],
+          "forward": [
+            0.6299988922377222,
+            -0.707925270310103,
+            0.3192854638651921
+          ],
+          "up": [
+            0.6314763773690193,
+            0.7062873430790618,
+            0.3199933965431466
+          ],
+          "target": [
+            -1268.3118704660503,
+            37944.43967089042,
+            -643.8384644013572
+          ],
+          "normal": [
+            -0.050877686424642556,
+            0.9983712709061574,
+            -0.025812137712713314
+          ],
+          "heading": [
+            0.8905461697295277,
+            0.05705089628162354,
+            0.45130113540022343
+          ],
+          "pitch": -0.8436382430810926,
+          "elapsed": 10.080499999999988,
+          "travelMeters": 45925.87005432247,
+          "altitude": 2800.714012372191,
+          "terrainHeight": 414.0130844434786,
+          "analyticTerrainHeight": 414.0130844434786,
+          "clearance": 2386.7009279287126,
+          "radius": 36000,
+          "cloudAltitudeBand": [
+            250,
+            1800
+          ],
+          "insideCloudBand": false,
+          "insideCloud": false,
+          "cloudDensity": 0,
+          "cloudInsideCount": 0,
+          "cloudInstanceIds": [],
+          "meshGroundHeight": 411.84925751780247,
+          "meshClearance": 2388.8647548543886,
+          "worldGenerationId": "sphere-a8-v2r:bce0502c-f322-4b9e-afd7-56038a2ceb19",
+          "terrainFamily": "rocky-highland",
+          "environmentRecipe": {
+            "version": 1,
+            "visualType": "rocky-highland",
+            "seed": 112579666
+          },
+          "speed": 2135.3996768808374,
+          "drawCalls": 28,
+          "triangles": 199162,
+          "terrainDraws": 1,
+          "cloudDraws": 1,
+          "renderedAssetIds": [
+            "A8-nested-sphere-terrain-v2r-adapted",
+            "G0-art-revision-1-2",
+            "A7-tidal-walk-far-public",
+            "A8-cloud-banks-v2r-adapted"
+          ],
+          "biomeDraws": 2,
+          "drawnBiomes": [
+            "scree-habitat-0",
+            "scree-habitat-1"
+          ],
+          "townDraws": 5,
+          "drawnTownComponents": [
+            "public-town:lane",
+            "public-town:gable",
+            "public-town:dome",
+            "public-town:drum",
+            "public-town:box"
+          ],
+          "drawnSettlements": [
+            {
+              "id": "public-settlement:0:0",
+              "lod": 0,
+              "chartAnchor": [
+                0,
+                0
+              ]
+            }
+          ],
+          "selectedPlotId": "",
+          "relatedPlotIds": [],
+          "renderedPlotIds": [
+            "plot:456ff893-7b2b-5c87-93d7-2d0f5faab35f"
+          ],
+          "landscapeDraws": 23,
+          "drawnRelationIds": [],
+          "relationshipDraws": 0,
+          "landscapeRevision": "ef868b8d2172b50c756a389fda3d33cdbce689d7e90a9d1eca2f2d6746f97192",
+          "navigationLayers": {
+            "relations": true,
+            "jump": false,
+            "learning": false,
+            "candidates": false
+          },
+          "drawnNavigation": {
+            "relations": [],
+            "jump": [],
+            "learning": [],
+            "candidates": []
+          },
+          "learningRouteId": "",
+          "activeView": "surface",
+          "drawingBuffer": [
+            906,
+            621
+          ],
+          "paused": false,
+          "input": {
+            "forward": 0,
+            "strafe": 0,
+            "lift": 1,
+            "yaw": 0,
+            "pitch": 0
+          }
+        },
+        "cityNear": {
+          "planetId": "bce0502c-f322-4b9e-afd7-56038a2ceb19",
+          "frame": 1699,
+          "position": [
+            -1855.8699039814924,
+            36417.67786392624,
+            -941.5516487645963
+          ],
+          "quaternion": [
+            0.20059874568635894,
+            0.7870215214094569,
+            0.3265217782775409,
+            -0.4834674718922418
+          ],
+          "forward": [
+            0.6299988922377238,
+            -0.7079252703101007,
+            0.31928546386519363
+          ],
+          "up": [
+            0.6314763773690175,
+            0.7062873430790638,
+            0.31999339654314585
+          ],
+          "target": [
+            -1735.643646986362,
+            36282.580474819195,
+            -880.6205952239793
+          ],
+          "normal": [
+            -0.050877686424642674,
+            0.9983712709061571,
+            -0.025812137712713373
+          ],
+          "heading": [
+            0.8905461697295275,
+            0.05705089628162368,
+            0.4513011354002233
+          ],
+          "pitch": -0.8436382430810899,
+          "elapsed": 14.273600000000012,
+          "travelMeters": 48128.55944381321,
+          "altitude": 477.0891603003183,
+          "terrainHeight": 414.013084443472,
+          "analyticTerrainHeight": 414.013084443472,
+          "clearance": 63.07607585684633,
+          "radius": 36000,
+          "cloudAltitudeBand": [
+            250,
+            1800
+          ],
+          "insideCloudBand": true,
+          "insideCloud": false,
+          "cloudDensity": 0,
+          "cloudInsideCount": 0,
+          "cloudInstanceIds": [],
+          "meshGroundHeight": 411.849257517817,
+          "meshClearance": 65.2399027825013,
+          "worldGenerationId": "sphere-a8-v2r:bce0502c-f322-4b9e-afd7-56038a2ceb19",
+          "terrainFamily": "rocky-highland",
+          "environmentRecipe": {
+            "version": 1,
+            "visualType": "rocky-highland",
+            "seed": 112579666
+          },
+          "speed": 55.97071010541822,
+          "drawCalls": 5,
+          "triangles": 185908,
+          "terrainDraws": 1,
+          "cloudDraws": 1,
+          "renderedAssetIds": [
+            "A8-nested-sphere-terrain-v2r-adapted",
+            "A8-cloud-banks-v2r-adapted"
+          ],
+          "biomeDraws": 2,
+          "drawnBiomes": [
+            "scree-habitat-0",
+            "scree-habitat-1"
+          ],
+          "townDraws": 0,
+          "drawnTownComponents": [],
+          "drawnSettlements": [],
+          "selectedPlotId": "",
+          "relatedPlotIds": [],
+          "renderedPlotIds": [],
+          "landscapeDraws": 0,
+          "drawnRelationIds": [],
+          "relationshipDraws": 0,
+          "landscapeRevision": "ef868b8d2172b50c756a389fda3d33cdbce689d7e90a9d1eca2f2d6746f97192",
+          "navigationLayers": {
+            "relations": true,
+            "jump": false,
+            "learning": false,
+            "candidates": false
+          },
+          "drawnNavigation": {
+            "relations": [],
+            "jump": [],
+            "learning": [],
+            "candidates": []
+          },
+          "learningRouteId": "",
+          "activeView": "surface",
+          "drawingBuffer": [
+            906,
+            621
+          ],
+          "paused": false,
+          "input": {
+            "forward": 0,
+            "strafe": 0,
+            "lift": -1,
+            "yaw": 0,
+            "pitch": 0
+          }
+        }
+      },
+      "townComponents": [
+        "public-town:cone",
+        "public-town:gable",
+        "public-town:lane",
+        "public-town:drum",
+        "public-town:box",
+        "public-town:dome",
+        "public-town:rock"
+      ],
+      "settlements": [
+        {
+          "id": "public-settlement:0:0",
+          "lod": 2,
+          "chartAnchor": [
+            0,
+            0
+          ]
+        }
+      ],
+      "townDraws": 7,
+      "cityPose": {
+        "planetId": "bce0502c-f322-4b9e-afd7-56038a2ceb19",
+        "frame": 1122,
+        "position": [
+          -1964.5916493073598,
+          38551.12131790282,
+          -996.7102233761688
+        ],
+        "quaternion": [
+          0.20059874568635963,
+          0.7870215214094562,
+          0.32652177827754203,
+          -0.4834674718922415
+        ],
+        "forward": [
+          0.6299988922377222,
+          -0.707925270310103,
+          0.3192854638651921
+        ],
+        "up": [
+          0.6314763773690193,
+          0.7062873430790618,
+          0.3199933965431466
+        ],
+        "target": [
+          -1305.861510309639,
+          37810.910950143305,
+          -662.8636712896811
+        ],
+        "normal": [
+          -0.050877686424642556,
+          0.9983712709061574,
+          -0.025812137712713314
+        ],
+        "heading": [
+          0.8905461697295277,
+          0.05705089628162354,
+          0.45130113540022343
+        ],
+        "pitch": -0.8436382430810926,
+        "elapsed": 9.989699999999988,
+        "travelMeters": 45739.169126393754,
+        "altitude": 2614.0130844434752,
+        "terrainHeight": 414.0130844434786,
+        "analyticTerrainHeight": 414.0130844434786,
+        "clearance": 2199.999999999997,
+        "radius": 36000,
+        "cloudAltitudeBand": [
+          250,
+          1800
+        ],
+        "insideCloudBand": false,
+        "insideCloud": false,
+        "cloudDensity": 0,
+        "cloudInsideCount": 0,
+        "cloudInstanceIds": [],
+        "meshGroundHeight": 411.84925751780247,
+        "meshClearance": 2202.1638269256728,
+        "worldGenerationId": "sphere-a8-v2r:bce0502c-f322-4b9e-afd7-56038a2ceb19",
+        "terrainFamily": "rocky-highland",
+        "environmentRecipe": {
+          "version": 1,
+          "visualType": "rocky-highland",
+          "seed": 112579666
+        },
+        "speed": 0,
+        "drawCalls": 28,
+        "triangles": 199162,
+        "terrainDraws": 1,
+        "cloudDraws": 1,
+        "renderedAssetIds": [
+          "A8-nested-sphere-terrain-v2r-adapted",
+          "G0-art-revision-1-2",
+          "A7-tidal-walk-far-public",
+          "A8-cloud-banks-v2r-adapted"
+        ],
+        "biomeDraws": 2,
+        "drawnBiomes": [
+          "scree-habitat-0",
+          "scree-habitat-1"
+        ],
+        "townDraws": 5,
+        "drawnTownComponents": [
+          "public-town:lane",
+          "public-town:gable",
+          "public-town:dome",
+          "public-town:drum",
+          "public-town:box"
+        ],
+        "drawnSettlements": [
+          {
+            "id": "public-settlement:0:0",
+            "lod": 0,
+            "chartAnchor": [
+              0,
+              0
+            ]
+          }
+        ],
+        "selectedPlotId": "",
+        "relatedPlotIds": [],
+        "renderedPlotIds": [
+          "plot:456ff893-7b2b-5c87-93d7-2d0f5faab35f"
+        ],
+        "landscapeDraws": 23,
+        "drawnRelationIds": [],
+        "relationshipDraws": 0,
+        "landscapeRevision": "ef868b8d2172b50c756a389fda3d33cdbce689d7e90a9d1eca2f2d6746f97192",
+        "navigationLayers": {
+          "relations": true,
+          "jump": false,
+          "learning": false,
+          "candidates": false
+        },
+        "drawnNavigation": {
+          "relations": [],
+          "jump": [],
+          "learning": [],
+          "candidates": []
+        },
+        "learningRouteId": "",
+        "activeView": "surface",
+        "drawingBuffer": [
+          906,
+          621
+        ],
+        "paused": false,
+        "input": {
+          "forward": 0,
+          "strafe": 0,
+          "lift": 0,
+          "yaw": 0,
+          "pitch": 0
+        }
+      },
+      "actualCloudDensity": 1,
+      "meshClearance": 31.21560816145211,
+      "finalAltitude": 44972.58333678788,
+      "rafMs": {
+        "sample": [
+          6.200000000000728,
+          6,
+          24.19999999999709,
+          24.200000000000728,
+          24.299999999999272,
+          18.200000000000728,
+          5.900000000001455,
+          6.200000000000728,
+          5.899999999997817,
+          6,
+          6.100000000002183,
+          6.19999999999709,
+          6,
+          6.100000000002183,
+          6,
+          6.099999999998545,
+          6,
+          6,
+          6.200000000000728,
+          5.900000000001455,
+          6.19999999999709,
+          6.100000000002183,
+          6,
+          6,
+          6.099999999998545,
+          6,
+          6.100000000002183,
+          6.099999999998545,
+          6,
+          6,
+          6.099999999998545,
+          6.100000000002183,
+          6,
+          6,
+          6.099999999998545,
+          6.100000000002183,
+          6.099999999998545,
+          6,
+          6.099999999998545,
+          6,
+          6.200000000000728,
+          5.900000000001455,
+          6.099999999998545,
+          6.100000000002183,
+          6,
+          6.099999999998545,
+          6.099999999998545,
+          6.100000000002183,
+          5.899999999997817,
+          6.100000000002183,
+          6.099999999998545,
+          6,
+          6.100000000002183,
+          6,
+          6.099999999998545,
+          6,
+          6.099999999998545,
+          6.100000000002183,
+          6.099999999998545,
+          6.100000000002183,
+          5.899999999997817,
+          6.200000000000728,
+          6,
+          6.200000000000728,
+          5.899999999997817,
+          6.200000000000728,
+          6,
+          6,
+          6.100000000002183,
+          6,
+          6.099999999998545,
+          6,
+          6.099999999998545,
+          6.200000000000728,
+          5.900000000001455,
+          6.200000000000728,
+          6,
+          6,
+          6.099999999998545,
+          6,
+          6,
+          6.200000000000728,
+          5.899999999997817,
+          6.200000000000728,
+          6.100000000002183,
+          5.899999999997817,
+          6.100000000002183,
+          6.099999999998545,
+          6,
+          6.099999999998545
+        ],
+        "frameCounterGain": 80,
+        "input": "W real camera translation",
+        "p50": 6.099999999998545,
+        "p95": 6.200000000000728
+      },
+      "console": []
+    },
+    "wetland-archipelago": {
+      "family": "wetland-archipelago",
+      "renderer": {
+        "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A78B) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "vendor": "Google Inc. (Intel)"
+      },
+      "planet": "4913bc37-ec6c-44a7-b803-5526190909b5",
+      "plot": "plot:6f71fbc7-073c-57db-8cb9-f7c80d0a5ac2",
+      "knowledge": "6f71fbc7-073c-57db-8cb9-f7c80d0a5ac2",
+      "note": "2f442195-d029-4bc9-8586-c3e3ec05366e",
+      "world": "sphere-a8-v2r:4913bc37-ec6c-44a7-b803-5526190909b5",
+      "recipe": {
+        "version": 1,
+        "visualType": "wetland-archipelago",
+        "seed": 2025234252
+      },
+      "terrain": "wetland-archipelago",
+      "visualReview": {
+        "cloudSide": {
+          "planetId": "4913bc37-ec6c-44a7-b803-5526190909b5",
+          "frame": 653,
+          "position": [
+            0.005793794844624415,
+            38102.736631941254,
+            0.03765966649005868
+          ],
+          "quaternion": [
+            -0.07508794443861058,
+            0.7330130220960502,
+            0.08202045234729535,
+            0.6710636001411079
+          ],
+          "forward": [
+            -0.9714792207788108,
+            -0.22102169194189103,
+            0.08589257992480091
+          ],
+          "up": [
+            -0.2201627622266089,
+            0.9752688919934583,
+            0.019466546653213096
+          ],
+          "target": [
+            -817.1001840930952,
+            37916.83646869963,
+            72.28144935507287
+          ],
+          "normal": [
+            1.5205718425391584e-07,
+            0.9999999999995002,
+            9.883716976504526e-07
+          ],
+          "heading": [
+            -0.9961142094540327,
+            6.441954649450792e-08,
+            0.08807089033138706
+          ],
+          "pitch": -0.2228620110370525,
+          "elapsed": 4.626703999999984,
+          "travelMeters": 43897.26336803974,
+          "altitude": 2102.7366319603098,
+          "terrainHeight": 70.70720574016013,
+          "analyticTerrainHeight": 70.70622082552593,
+          "clearance": 2032.0294262201496,
+          "radius": 36000,
+          "cloudAltitudeBand": [
+            250,
+            1800
+          ],
+          "insideCloudBand": false,
+          "insideCloud": false,
+          "cloudDensity": 0,
+          "cloudInsideCount": 0,
+          "cloudInstanceIds": [],
+          "meshGroundHeight": 70.70720574016013,
+          "meshClearance": 2032.0294262201496,
+          "worldGenerationId": "sphere-a8-v2r:4913bc37-ec6c-44a7-b803-5526190909b5",
+          "terrainFamily": "wetland-archipelago",
+          "environmentRecipe": {
+            "version": 1,
+            "visualType": "wetland-archipelago",
+            "seed": 2025234252
+          },
+          "speed": 0,
+          "drawCalls": 3,
+          "triangles": 163696,
+          "terrainDraws": 1,
+          "cloudDraws": 1,
+          "renderedAssetIds": [
+            "A8-nested-sphere-terrain-v2r-adapted",
+            "A8-cloud-banks-v2r-adapted"
+          ],
+          "biomeDraws": 0,
+          "drawnBiomes": [],
+          "townDraws": 0,
+          "drawnTownComponents": [],
+          "drawnSettlements": [],
+          "selectedPlotId": "",
+          "relatedPlotIds": [],
+          "renderedPlotIds": [],
+          "landscapeDraws": 0,
+          "drawnRelationIds": [],
+          "relationshipDraws": 0,
+          "landscapeRevision": "602cac1b87f39d6496d40c0dd529651ad2e22f16bda3051cf8868e1e19d4c576",
+          "navigationLayers": {
+            "relations": true,
+            "jump": false,
+            "learning": false,
+            "candidates": false
+          },
+          "drawnNavigation": {
+            "relations": [],
+            "jump": [],
+            "learning": [],
+            "candidates": []
+          },
+          "learningRouteId": "",
+          "activeView": "surface",
+          "drawingBuffer": [
+            906,
+            621
+          ],
+          "paused": false,
+          "input": {
+            "forward": 0,
+            "strafe": 0,
+            "lift": 0,
+            "yaw": 0,
+            "pitch": 0
+          }
+        },
+        "cloudSideTranslated": {
+          "planetId": "4913bc37-ec6c-44a7-b803-5526190909b5",
+          "frame": 669,
+          "position": [
+            -6.877564853373383,
+            38102.65655130074,
+            -77.81566198496503
+          ],
+          "quaternion": [
+            -0.07583969020651002,
+            0.7330896482876743,
+            0.08133216003201743,
+            0.6709791268790415
+          ],
+          "forward": [
+            -0.9714392926229457,
+            -0.22102122741977917,
+            0.08634418207433092
+          ],
+          "up": [
+            -0.22033894709041227,
+            0.9752668422678138,
+            0.017473830949614827
+          ],
+          "target": [
+            -823.9499593829196,
+            37916.756778766176,
+            -5.1920321432271095
+          ],
+          "normal": [
+            -0.00018050054828882113,
+            0.9999978982963788,
+            -0.002042259135783277
+          ],
+          "heading": [
+            -0.9961142094540327,
+            6.441954649451172e-08,
+            0.08807089033138706
+          ],
+          "pitch": -0.2228620110370525,
+          "elapsed": 4.717603999999983,
+          "travelMeters": 43975.42044624228,
+          "altitude": 2102.7366319603025,
+          "terrainHeight": 70.46703045995112,
+          "analyticTerrainHeight": 70.46703045995112,
+          "clearance": 2032.2696015003514,
+          "radius": 36000,
+          "cloudAltitudeBand": [
+            250,
+            1800
+          ],
+          "insideCloudBand": false,
+          "insideCloud": false,
+          "cloudDensity": 0,
+          "cloudInsideCount": 0,
+          "cloudInstanceIds": [],
+          "meshGroundHeight": 70.46698251101043,
+          "meshClearance": 2032.269649449292,
+          "worldGenerationId": "sphere-a8-v2r:4913bc37-ec6c-44a7-b803-5526190909b5",
+          "terrainFamily": "wetland-archipelago",
+          "environmentRecipe": {
+            "version": 1,
+            "visualType": "wetland-archipelago",
+            "seed": 2025234252
+          },
+          "speed": 859.8644090959459,
+          "drawCalls": 3,
+          "triangles": 163696,
+          "terrainDraws": 1,
+          "cloudDraws": 1,
+          "renderedAssetIds": [
+            "A8-nested-sphere-terrain-v2r-adapted",
+            "A8-cloud-banks-v2r-adapted"
+          ],
+          "biomeDraws": 0,
+          "drawnBiomes": [],
+          "townDraws": 0,
+          "drawnTownComponents": [],
+          "drawnSettlements": [],
+          "selectedPlotId": "",
+          "relatedPlotIds": [],
+          "renderedPlotIds": [],
+          "landscapeDraws": 0,
+          "drawnRelationIds": [],
+          "relationshipDraws": 0,
+          "landscapeRevision": "602cac1b87f39d6496d40c0dd529651ad2e22f16bda3051cf8868e1e19d4c576",
+          "navigationLayers": {
+            "relations": true,
+            "jump": false,
+            "learning": false,
+            "candidates": false
+          },
+          "drawnNavigation": {
+            "relations": [],
+            "jump": [],
+            "learning": [],
+            "candidates": []
+          },
+          "learningRouteId": "",
+          "activeView": "surface",
+          "drawingBuffer": [
+            906,
+            621
+          ],
+          "paused": false,
+          "input": {
+            "forward": 0,
+            "strafe": 1,
+            "lift": 0,
+            "yaw": 0,
+            "pitch": 0
+          }
+        },
+        "cityWide": {
+          "planetId": "4913bc37-ec6c-44a7-b803-5526190909b5",
+          "frame": 1337,
+          "position": [
+            -26.134024163606895,
+            36443.719402614544,
+            -256.0829904837522
+          ],
+          "quaternion": [
+            0.02193575492554865,
+            0.9209170458521123,
+            0.3856131620969579,
+            -0.0522791213817722
+          ],
+          "forward": [
+            0.07937203640564185,
+            -0.7125290321487515,
+            0.6971387653702705
+          ],
+          "up": [
+            0.0807210558644961,
+            0.7016426237468631,
+            0.7079419041713372
+          ],
+          "target": [
+            -12.017596856412775,
+            36316.99512109065,
+            -132.0958893580847
+          ],
+          "normal": [
+            -0.0007170885052275414,
+            0.9999750558027343,
+            -0.007026631938142673
+          ],
+          "heading": [
+            0.11320465894623465,
+            0.007062640125127989,
+            0.9935465888962276
+          ],
+          "pitch": -0.8001587915208239,
+          "elapsed": 10.369807999999942,
+          "travelMeters": 46137.24658555522,
+          "altitude": 444.62848461674,
+          "terrainHeight": 65.98890274116816,
+          "analyticTerrainHeight": 65.98890274116816,
+          "clearance": 378.6395818755719,
+          "radius": 36000,
+          "cloudAltitudeBand": [
+            250,
+            1800
+          ],
+          "insideCloudBand": true,
+          "insideCloud": true,
+          "cloudDensity": 1,
+          "cloudInsideCount": 3,
+          "cloudInstanceIds": [
+            0,
+            3,
+            6
+          ],
+          "meshGroundHeight": 65.97402429162321,
+          "meshClearance": 378.6544603251168,
+          "worldGenerationId": "sphere-a8-v2r:4913bc37-ec6c-44a7-b803-5526190909b5",
+          "terrainFamily": "wetland-archipelago",
+          "environmentRecipe": {
+            "version": 1,
+            "visualType": "wetland-archipelago",
+            "seed": 2025234252
+          },
+          "speed": 337.79075129591746,
+          "drawCalls": 27,
+          "triangles": 232940,
+          "terrainDraws": 1,
+          "cloudDraws": 1,
+          "renderedAssetIds": [
+            "A8-nested-sphere-terrain-v2r-adapted",
+            "G0-art-revision-1-2",
+            "A7-tidal-walk-far-public",
+            "A8-cloud-banks-v2r-adapted"
+          ],
+          "biomeDraws": 2,
+          "drawnBiomes": [
+            "reeds-habitat-0",
+            "reeds-habitat-1"
+          ],
+          "townDraws": 5,
+          "drawnTownComponents": [
+            "public-town:lane",
+            "public-town:box",
+            "public-town:drum",
+            "public-town:gable",
+            "public-town:dome"
+          ],
+          "drawnSettlements": [
+            {
+              "id": "public-settlement:0:0",
+              "lod": 1,
+              "chartAnchor": [
+                0,
+                0
+              ]
+            }
+          ],
+          "selectedPlotId": "",
+          "relatedPlotIds": [],
+          "renderedPlotIds": [
+            "plot:6f71fbc7-073c-57db-8cb9-f7c80d0a5ac2"
+          ],
+          "landscapeDraws": 22,
+          "drawnRelationIds": [],
+          "relationshipDraws": 0,
+          "landscapeRevision": "602cac1b87f39d6496d40c0dd529651ad2e22f16bda3051cf8868e1e19d4c576",
+          "navigationLayers": {
+            "relations": true,
+            "jump": false,
+            "learning": false,
+            "candidates": false
+          },
+          "drawnNavigation": {
+            "relations": [],
+            "jump": [],
+            "learning": [],
+            "candidates": []
+          },
+          "learningRouteId": "",
+          "activeView": "surface",
+          "drawingBuffer": [
+            906,
+            621
+          ],
+          "paused": false,
+          "input": {
+            "forward": 0,
+            "strafe": 0,
+            "lift": 1,
+            "yaw": 0,
+            "pitch": 0
+          }
+        },
+        "cityNear": {
+          "planetId": "4913bc37-ec6c-44a7-b803-5526190909b5",
+          "frame": 1599,
+          "position": [
+            -25.907267911154346,
+            36127.50934688661,
+            -253.8610433823256
+          ],
+          "quaternion": [
+            0.021935754925548653,
+            0.9209170458521123,
+            0.3856131620969579,
+            -0.05227912138177221
+          ],
+          "forward": [
+            0.07937203640564186,
+            -0.7125290321487515,
+            0.6971387653702705
+          ],
+          "up": [
+            0.0807210558644961,
+            0.7016426237468631,
+            0.7079419041713372
+          ],
+          "target": [
+            -21.83038545437461,
+            36090.910851463515,
+            -218.05305695302545
+          ],
+          "normal": [
+            -0.0007170885052275415,
+            0.9999750558027343,
+            -0.007026631938142673
+          ],
+          "heading": [
+            0.11320465894623467,
+            0.007062640125127989,
+            0.9935465888962276
+          ],
+          "pitch": -0.8001587915208239,
+          "elapsed": 12.345007999999943,
+          "travelMeters": 46364.42978944163,
+          "altitude": 128.41054108605022,
+          "terrainHeight": 65.98890274116816,
+          "analyticTerrainHeight": 65.98890274116816,
+          "clearance": 62.421638344882055,
+          "radius": 36000,
+          "cloudAltitudeBand": [
+            250,
+            1800
+          ],
+          "insideCloudBand": false,
+          "insideCloud": false,
+          "cloudDensity": 0,
+          "cloudInsideCount": 0,
+          "cloudInstanceIds": [],
+          "meshGroundHeight": 65.97402429162321,
+          "meshClearance": 62.43651679442701,
+          "worldGenerationId": "sphere-a8-v2r:4913bc37-ec6c-44a7-b803-5526190909b5",
+          "terrainFamily": "wetland-archipelago",
+          "environmentRecipe": {
+            "version": 1,
+            "visualType": "wetland-archipelago",
+            "seed": 2025234252
+          },
+          "speed": 55.53262448895988,
+          "drawCalls": 10,
+          "triangles": 252970,
+          "terrainDraws": 1,
+          "cloudDraws": 1,
+          "renderedAssetIds": [
+            "A8-nested-sphere-terrain-v2r-adapted",
+            "A8-cloud-banks-v2r-adapted"
+          ],
+          "biomeDraws": 2,
+          "drawnBiomes": [
+            "reeds-habitat-0",
+            "reeds-habitat-1"
+          ],
+          "townDraws": 5,
+          "drawnTownComponents": [
+            "public-town:lane",
+            "public-town:gable",
+            "public-town:box",
+            "public-town:drum",
+            "public-town:dome"
+          ],
+          "drawnSettlements": [
+            {
+              "id": "public-settlement:0:0",
+              "lod": 2,
+              "chartAnchor": [
+                0,
+                0
+              ]
+            }
+          ],
+          "selectedPlotId": "",
+          "relatedPlotIds": [],
+          "renderedPlotIds": [],
+          "landscapeDraws": 5,
+          "drawnRelationIds": [],
+          "relationshipDraws": 0,
+          "landscapeRevision": "602cac1b87f39d6496d40c0dd529651ad2e22f16bda3051cf8868e1e19d4c576",
+          "navigationLayers": {
+            "relations": true,
+            "jump": false,
+            "learning": false,
+            "candidates": false
+          },
+          "drawnNavigation": {
+            "relations": [],
+            "jump": [],
+            "learning": [],
+            "candidates": []
+          },
+          "learningRouteId": "",
+          "activeView": "surface",
+          "drawingBuffer": [
+            906,
+            621
+          ],
+          "paused": false,
+          "input": {
+            "forward": 0,
+            "strafe": 0,
+            "lift": -1,
+            "yaw": 0,
+            "pitch": 0
+          }
+        }
+      },
+      "townComponents": [
+        "public-town:lane",
+        "public-town:gable",
+        "public-town:box",
+        "public-town:drum",
+        "public-town:dome"
+      ],
+      "settlements": [
+        {
+          "id": "public-settlement:0:0",
+          "lod": 2,
+          "chartAnchor": [
+            0,
+            0
+          ]
+        }
+      ],
+      "townDraws": 5,
+      "cityPose": {
+        "planetId": "4913bc37-ec6c-44a7-b803-5526190909b5",
+        "frame": 1296,
+        "position": [
+          -26.059705410757335,
+          36340.08240594515,
+          -255.35475328768956
+        ],
+        "quaternion": [
+          0.02193575492554865,
+          0.9209170458521123,
+          0.3856131620969579,
+          -0.0522791213817722
+        ],
+        "forward": [
+          0.07937203640564185,
+          -0.7125290321487515,
+          0.6971387653702705
+        ],
+        "up": [
+          0.0807210558644961,
+          0.7016426237468631,
+          0.7079419041713372
+        ],
+        "target": [
+          -15.233711969840588,
+          36242.8966088077,
+          -160.2681202229131
+        ],
+        "normal": [
+          -0.0007170885052275414,
+          0.9999750558027343,
+          -0.007026631938142673
+        ],
+        "heading": [
+          0.11320465894623465,
+          0.007062640125127989,
+          0.9935465888962276
+        ],
+        "pitch": -0.8001587915208239,
+        "elapsed": 10.01210799999994,
+        "travelMeters": 46033.60700367964,
+        "altitude": 340.98890274117,
+        "terrainHeight": 65.98890274116816,
+        "analyticTerrainHeight": 65.98890274116816,
+        "clearance": 275.0000000000019,
+        "radius": 36000,
+        "cloudAltitudeBand": [
+          250,
+          1800
+        ],
+        "insideCloudBand": true,
+        "insideCloud": false,
+        "cloudDensity": 0,
+        "cloudInsideCount": 0,
+        "cloudInstanceIds": [],
+        "meshGroundHeight": 65.97402429162321,
+        "meshClearance": 275.0148784495468,
+        "worldGenerationId": "sphere-a8-v2r:4913bc37-ec6c-44a7-b803-5526190909b5",
+        "terrainFamily": "wetland-archipelago",
+        "environmentRecipe": {
+          "version": 1,
+          "visualType": "wetland-archipelago",
+          "seed": 2025234252
+        },
+        "speed": 0,
+        "drawCalls": 27,
+        "triangles": 232940,
+        "terrainDraws": 1,
+        "cloudDraws": 1,
+        "renderedAssetIds": [
+          "A8-nested-sphere-terrain-v2r-adapted",
+          "G0-art-revision-1-2",
+          "A7-tidal-walk-far-public",
+          "A8-cloud-banks-v2r-adapted"
+        ],
+        "biomeDraws": 2,
+        "drawnBiomes": [
+          "reeds-habitat-0",
+          "reeds-habitat-1"
+        ],
+        "townDraws": 5,
+        "drawnTownComponents": [
+          "public-town:lane",
+          "public-town:box",
+          "public-town:drum",
+          "public-town:gable",
+          "public-town:dome"
+        ],
+        "drawnSettlements": [
+          {
+            "id": "public-settlement:0:0",
+            "lod": 1,
+            "chartAnchor": [
+              0,
+              0
+            ]
+          }
+        ],
+        "selectedPlotId": "",
+        "relatedPlotIds": [],
+        "renderedPlotIds": [
+          "plot:6f71fbc7-073c-57db-8cb9-f7c80d0a5ac2"
+        ],
+        "landscapeDraws": 22,
+        "drawnRelationIds": [],
+        "relationshipDraws": 0,
+        "landscapeRevision": "602cac1b87f39d6496d40c0dd529651ad2e22f16bda3051cf8868e1e19d4c576",
+        "navigationLayers": {
+          "relations": true,
+          "jump": false,
+          "learning": false,
+          "candidates": false
+        },
+        "drawnNavigation": {
+          "relations": [],
+          "jump": [],
+          "learning": [],
+          "candidates": []
+        },
+        "learningRouteId": "",
+        "activeView": "surface",
+        "drawingBuffer": [
+          906,
+          621
+        ],
+        "paused": false,
+        "input": {
+          "forward": 0,
+          "strafe": 0,
+          "lift": 0,
+          "yaw": 0,
+          "pitch": 0
+        }
+      },
+      "actualCloudDensity": 1,
+      "meshClearance": 31.868196303730656,
+      "finalAltitude": 45404.11638051398,
+      "rafMs": {
+        "sample": [
+          6.099999999998545,
+          6,
+          6.100000000002183,
+          6,
+          6,
+          18.799999999999272,
+          11.599999999998545,
+          12,
+          6.100000000002183,
+          6,
+          6.200000000000728,
+          6,
+          6,
+          12.19999999999709,
+          12.100000000002183,
+          6,
+          6.099999999998545,
+          6.100000000002183,
+          6.399999999997817,
+          5.600000000002183,
+          6.099999999998545,
+          6.200000000000728,
+          12.200000000000728,
+          12,
+          6,
+          12.099999999998545,
+          6.099999999998545,
+          6,
+          6.100000000002183,
+          12.200000000000728,
+          24.099999999998545,
+          6.099999999998545,
+          6,
+          6.100000000002183,
+          12.099999999998545,
+          6.100000000002183,
+          12.099999999998545,
+          12.099999999998545,
+          6.100000000002183,
+          6,
+          6.200000000000728,
+          6,
+          6,
+          6.19999999999709,
+          18.30000000000291,
+          5.899999999997817,
+          12.200000000000728,
+          5.900000000001455,
+          6.099999999998545,
+          6,
+          18.200000000000728,
+          6,
+          6.099999999998545,
+          6.200000000000728,
+          5.900000000001455,
+          6.399999999997817,
+          11.900000000001455,
+          18.099999999998545,
+          6.100000000002183,
+          6,
+          6.099999999998545,
+          6,
+          6.099999999998545,
+          12.100000000002183,
+          12.099999999998545,
+          6,
+          6.200000000000728,
+          6,
+          6.099999999998545,
+          6.100000000002183,
+          12.099999999998545,
+          6,
+          12.100000000002183,
+          6,
+          6.099999999998545,
+          6.099999999998545,
+          18.200000000000728,
+          6.100000000002183,
+          6,
+          6,
+          6.299999999999272,
+          11.899999999997817,
+          6.100000000002183,
+          12.099999999998545,
+          6.200000000000728,
+          5.900000000001455,
+          6.099999999998545,
+          6,
+          12.200000000000728,
+          6
+        ],
+        "frameCounterGain": 90,
+        "input": "W real camera translation",
+        "p50": 6.100000000002183,
+        "p95": 18.200000000000728
+      },
+      "console": []
+    }
+  },
+  "emptyPublicTown": {
+    "planet": "4a526ec8-5400-4f23-b0eb-703b3fcb94f9",
+    "world": "sphere-a8-v2r:4a526ec8-5400-4f23-b0eb-703b3fcb94f9",
+    "recipe": {
+      "version": 1,
+      "visualType": "volcanic-geothermal",
+      "seed": 3993858426
+    },
+    "cityPose": {
+      "planetId": "4a526ec8-5400-4f23-b0eb-703b3fcb94f9",
+      "frame": 6,
+      "position": [
+        132.7953816635202,
+        36410.65715871516,
+        225.70247233510787
+      ],
+      "quaternion": [
+        -0.4203593529989689,
+        0.21340115640807275,
+        0.10218525329463476,
+        0.8759658296983373
+      ],
+      "forward": [
+        -0.28795518814122734,
+        -0.7800537612842501,
+        -0.5555159215799711
+      ],
+      "up": [
+        -0.35843192444419747,
+        0.6257123767107992,
+        -0.6928279564005423
+      ],
+      "target": [
+        85.38657173288703,
+        36282.22946570113,
+        134.24258612979767
+      ],
+      "normal": [
+        0.003647062635282494,
+        0.9999741375502216,
+        0.006198642175900142
+      ],
+      "heading": [
+        -0.4597589953142352,
+        0.007181440905093318,
+        -0.8880146919585122
+      ],
+      "pitch": -0.9019333301256152,
+      "elapsed": 0,
+      "travelMeters": 0,
+      "altitude": 411.5988518618178,
+      "terrainHeight": 136.59885186181745,
+      "analyticTerrainHeight": 136.59885186181745,
+      "clearance": 275.00000000000034,
+      "radius": 36000,
+      "cloudAltitudeBand": [
+        250,
+        1800
+      ],
+      "insideCloudBand": true,
+      "insideCloud": true,
+      "cloudDensity": 1,
+      "cloudInsideCount": 1,
+      "cloudInstanceIds": [
+        0
+      ],
+      "meshGroundHeight": 136.4871378133248,
+      "meshClearance": 275.111714048493,
+      "worldGenerationId": "sphere-a8-v2r:4a526ec8-5400-4f23-b0eb-703b3fcb94f9",
+      "terrainFamily": "volcanic-geothermal",
+      "environmentRecipe": {
+        "version": 1,
+        "visualType": "volcanic-geothermal",
+        "seed": 3993858426
+      },
+      "speed": 0,
+      "drawCalls": 11,
+      "triangles": 215856,
+      "terrainDraws": 1,
+      "cloudDraws": 1,
+      "renderedAssetIds": [
+        "A8-nested-sphere-terrain-v2r-adapted",
+        "A8-cloud-banks-v2r-adapted"
+      ],
+      "biomeDraws": 2,
+      "drawnBiomes": [
+        "scree-habitat-0",
+        "scree-habitat-1"
+      ],
+      "townDraws": 6,
+      "drawnTownComponents": [
+        "public-town:rock",
+        "public-town:dome",
+        "public-town:drum",
+        "public-town:box",
+        "public-town:lane",
+        "public-town:gable"
+      ],
+      "drawnSettlements": [
+        {
+          "id": "public-settlement:0:0",
+          "lod": 1,
+          "chartAnchor": [
+            0,
+            0
+          ]
+        }
+      ],
+      "selectedPlotId": "",
+      "relatedPlotIds": [],
+      "renderedPlotIds": [],
+      "landscapeDraws": 6,
+      "drawnRelationIds": [],
+      "relationshipDraws": 0,
+      "landscapeRevision": "602cac1b87f39d6496d40c0dd529651ad2e22f16bda3051cf8868e1e19d4c576",
+      "navigationLayers": {
+        "relations": true,
+        "jump": false,
+        "learning": false,
+        "candidates": false
+      },
+      "drawnNavigation": {
+        "relations": [],
+        "jump": [],
+        "learning": [],
+        "candidates": []
+      },
+      "learningRouteId": "",
+      "activeView": "surface",
+      "drawingBuffer": [
+        906,
+        621
+      ],
+      "paused": false,
+      "input": {
+        "forward": 0,
+        "strafe": 0,
+        "lift": 0,
+        "yaw": 0,
+        "pitch": 0
+      }
+    },
+    "samePoseError": 0.0,
+    "zeroKnowledgeBeforeAfter": true,
+    "noBusinessWrites": true
+  },
+  "sameProductionHashes": true,
+  "timeline": [
+    {
+      "step": "G2_begin_actual_temperate-coast",
+      "elapsed_ms": 81740.85,
+      "segment": "temperate-coast"
+    },
+    {
+      "step": "actual_personal_orbit",
+      "elapsed_ms": 85004.98,
+      "segment": "temperate-coast",
+      "planet": "e6007a56-bdca-4a56-bfb2-5f7d411ae669",
+      "camera": {
+        "position": [
+          1.748657618920032e-06,
+          11.499999999994252,
+          1.1366274522980204e-05
+        ],
+        "target": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "step": "actual_canvas_geometry_pick",
+      "elapsed_ms": 102865.02,
+      "segment": "temperate-coast",
+      "tag": "temperate-coast",
+      "hit": {
+        "knowledgeId": "bbebca96-994a-5f18-8ee5-e49c2f4925b6",
+        "plotId": "plot:bbebca96-994a-5f18-8ee5-e49c2f4925b6",
+        "regionId": "region:e6007a56-bdca-4a56-bfb2-5f7d411ae669:0:0",
+        "cityId": "city:e6007a56-bdca-4a56-bfb2-5f7d411ae669:0:0",
+        "districtId": "district:e6007a56-bdca-4a56-bfb2-5f7d411ae669:0:0",
+        "state": "pending",
+        "normal": [
+          -0.0003333331515775332,
+          0.9999983641979768,
+          -0.0017777768084135102
+        ],
+        "position": [
+          -12.034095234090442,
+          36102.24633145734,
+          -64.18184124848234
+        ],
+        "distance": 55.42715949838762,
+        "point": [
+          -12.0347398723031,
+          36102.4962891615,
+          -64.20574598880519
+        ],
+        "mesh": "merged:box:soil",
+        "instanceId": 0,
+        "geometryWorldScale": [
+          1,
+          1,
+          1
+        ],
+        "geometryPalette": [
+          "38505a",
+          "6c6e59",
+          "bb9b75"
+        ],
+        "visualStyle": "slate"
+      },
+      "screenPoint": {
+        "plotId": "plot:bbebca96-994a-5f18-8ee5-e49c2f4925b6",
+        "knowledgeId": "bbebca96-994a-5f18-8ee5-e49c2f4925b6",
+        "state": "pending",
+        "x": 451.99999999999915,
+        "y": 309.65625
+      },
+      "attempts": [
+        {
+          "x": 472.99999999999915,
+          "y": 449.34375
+        }
+      ],
+      "actualPose": {
+        "planetId": "e6007a56-bdca-4a56-bfb2-5f7d411ae669",
+        "frame": 1696,
+        "position": [
+          -11.037705246296026,
+          36138.52413655237,
+          -22.096719113389547
+        ],
+        "quaternion": [
+          -0.3464333970079117,
+          0.01116942529031636,
+          0.004280198958476717,
+          0.9379983077133555
+        ],
+        "forward": [
+          -0.017988196310785368,
+          -0.6500034949826091,
+          -0.7597182907524853
+        ],
+        "up": [
+          -0.015768562651356007,
+          0.759931162668869,
+          -0.6498122655326316
+        ],
+        "target": [
+          -12.034485727003801,
+          36102.50547270212,
+          -64.19501234830969
+        ],
+        "normal": [
+          -0.0003054275992692013,
+          0.99999976642457,
+          -0.0006114448356729963
+        ],
+        "heading": [
+          -0.02391922842791332,
+          -0.0006185755178224362,
+          -0.999713702954872
+        ],
+        "pitch": -0.706970496355263,
+        "elapsed": 12.927007999999981,
+        "travelMeters": 46322.46974405809,
+        "altitude": 138.53257762565772,
+        "terrainHeight": 102.53257762565725,
+        "analyticTerrainHeight": 102.53257762565725,
+        "clearance": 36.00000000000047,
+        "radius": 36000,
+        "cloudAltitudeBand": [
+          250,
+          1800
+        ],
+        "insideCloudBand": false,
+        "insideCloud": false,
+        "cloudDensity": 0,
+        "cloudInsideCount": 0,
+        "cloudInstanceIds": [],
+        "meshGroundHeight": 102.53195743300603,
+        "meshClearance": 36.000620192651695,
+        "worldGenerationId": "sphere-a8-v2r:e6007a56-bdca-4a56-bfb2-5f7d411ae669",
+        "terrainFamily": "temperate-coast",
+        "environmentRecipe": {
+          "version": 1,
+          "visualType": "temperate-coast",
+          "seed": 2909769085
+        },
+        "speed": 0,
+        "drawCalls": 20,
+        "triangles": 278788,
+        "terrainDraws": 1,
+        "cloudDraws": 1,
+        "renderedAssetIds": [
+          "A8-nested-sphere-terrain-v2r-adapted",
+          "G0-art-revision-1-2",
+          "A8-cloud-banks-v2r-adapted"
+        ],
+        "biomeDraws": 2,
+        "drawnBiomes": [
+          "grove-habitat-0",
+          "grove-habitat-1"
+        ],
+        "townDraws": 5,
+        "drawnTownComponents": [
+          "public-town:dome",
+          "public-town:drum",
+          "public-town:gable",
+          "public-town:box",
+          "public-town:lane"
+        ],
+        "drawnSettlements": [
+          {
+            "id": "public-settlement:0:0",
+            "lod": 2,
+            "chartAnchor": [
+              0,
+              0
+            ]
+          }
+        ],
+        "selectedPlotId": "plot:bbebca96-994a-5f18-8ee5-e49c2f4925b6",
+        "relatedPlotIds": [],
+        "renderedPlotIds": [
+          "plot:bbebca96-994a-5f18-8ee5-e49c2f4925b6",
+          "plot:0f1228ea-a47a-590a-a328-e608b242f1e2"
+        ],
+        "landscapeDraws": 13,
+        "drawnRelationIds": [],
+        "relationshipDraws": 0,
+        "landscapeRevision": "ac2f98363167aaa818c90835d1c124208276dc4df0e6553a71e0f0e68f6b13bb",
+        "navigationLayers": {
+          "relations": true,
+          "jump": false,
+          "learning": false,
+          "candidates": false
+        },
+        "drawnNavigation": {
+          "relations": [],
+          "jump": [],
+          "learning": [],
+          "candidates": []
+        },
+        "learningRouteId": "",
+        "activeView": "surface",
+        "drawingBuffer": [
+          906,
+          621
+        ],
+        "paused": false,
+        "input": {
+          "forward": 0,
+          "strafe": 0,
+          "lift": 0,
+          "yaw": 0,
+          "pitch": 0
+        }
+      }
+    },
+    {
+      "step": "focused_read_exact_return",
+      "elapsed_ms": 104565.55,
+      "segment": "temperate-coast",
+      "restoredEyeError": 0.0,
+      "pre": {
+        "position": [
+          -11.037705246296026,
+          36138.52413655237,
+          -22.096719113389547
+        ],
+        "quaternion": [
+          -0.3464333970079117,
+          0.01116942529031636,
+          0.004280198958476717,
+          0.9379983077133555
+        ],
+        "forward": [
+          -0.017988196310785368,
+          -0.6500034949826091,
+          -0.7597182907524853
+        ],
+        "up": [
+          -0.015768562651356007,
+          0.759931162668869,
+          -0.6498122655326316
+        ],
+        "target": [
+          -12.034485727003801,
+          36102.50547270212,
+          -64.19501234830969
+        ],
+        "normal": [
+          -0.0003054275992692013,
+          0.99999976642457,
+          -0.0006114448356729963
+        ],
+        "heading": [
+          -0.02391922842791332,
+          -0.0006185755178224362,
+          -0.999713702954872
+        ],
+        "pitch": -0.706970496355263,
+        "selectedPlotId": "plot:bbebca96-994a-5f18-8ee5-e49c2f4925b6"
+      },
+      "restored": {
+        "position": [
+          -11.037705246296026,
+          36138.52413655237,
+          -22.096719113389547
+        ],
+        "quaternion": [
+          -0.3464333970079117,
+          0.01116942529031636,
+          0.004280198958476717,
+          0.9379983077133555
+        ],
+        "forward": [
+          -0.017988196310785368,
+          -0.6500034949826091,
+          -0.7597182907524853
+        ],
+        "up": [
+          -0.015768562651356007,
+          0.759931162668869,
+          -0.6498122655326316
+        ],
+        "target": [
+          -12.034485727003801,
+          36102.50547270212,
+          -64.19501234830969
+        ],
+        "normal": [
+          -0.0003054275992692013,
+          0.99999976642457,
+          -0.0006114448356729963
+        ],
+        "heading": [
+          -0.02391922842791332,
+          -0.0006185755178224362,
+          -0.999713702954872
+        ],
+        "pitch": -0.706970496355263,
+        "selectedPlotId": "plot:bbebca96-994a-5f18-8ee5-e49c2f4925b6"
+      },
+      "drawsWhileReading": 0
+    },
+    {
+      "step": "G2_begin_actual_rocky-highland",
+      "elapsed_ms": 114880.73,
+      "segment": "rocky-highland"
+    },
+    {
+      "step": "actual_personal_orbit",
+      "elapsed_ms": 117491.21,
+      "segment": "rocky-highland",
+      "planet": "bce0502c-f322-4b9e-afd7-56038a2ceb19",
+      "camera": {
+        "position": [
+          1.748657618920032e-06,
+          11.499999999994252,
+          1.1366274522980204e-05
+        ],
+        "target": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "step": "actual_canvas_geometry_pick",
+      "elapsed_ms": 137452.3,
+      "segment": "rocky-highland",
+      "tag": "rocky-highland",
+      "hit": {
+        "knowledgeId": "456ff893-7b2b-5c87-93d7-2d0f5faab35f",
+        "buildingId": "building:456ff893-7b2b-5c87-93d7-2d0f5faab35f",
+        "plotId": "plot:456ff893-7b2b-5c87-93d7-2d0f5faab35f",
+        "regionId": "region:bce0502c-f322-4b9e-afd7-56038a2ceb19:0:0",
+        "cityId": "city:bce0502c-f322-4b9e-afd7-56038a2ceb19:0:0",
+        "districtId": "district:bce0502c-f322-4b9e-afd7-56038a2ceb19:0:0",
+        "state": "building",
+        "normal": [
+          -0.0016666650171472661,
+          0.9999970308656668,
+          -0.0017777760182904171
+        ],
+        "position": [
+          -60.54074587013399,
+          36324.3756205735,
+          -64.57679559480958
+        ],
+        "distance": 55.58651935142419,
+        "point": [
+          -59.82503274747089,
+          36324.832435461365,
+          -64.22766314781418
+        ],
+        "mesh": "merged:box:darktile",
+        "instanceId": 0,
+        "geometryWorldScale": [
+          1,
+          1,
+          1
+        ],
+        "geometryPalette": [
+          "3d5153",
+          "9e7960",
+          "af875d",
+          "bb9b75"
+        ],
+        "visualStyle": "copper"
+      },
+      "screenPoint": {
+        "plotId": "plot:456ff893-7b2b-5c87-93d7-2d0f5faab35f",
+        "knowledgeId": "456ff893-7b2b-5c87-93d7-2d0f5faab35f",
+        "state": "building",
+        "x": 451.99999999998056,
+        "y": 312.26256695977577
+      },
+      "attempts": [
+        {
+          "x": 472.99999999998056,
+          "y": 451.95006695977577
+        }
+      ],
+      "actualPose": {
+        "planetId": "bce0502c-f322-4b9e-afd7-56038a2ceb19",
+        "frame": 1784,
+        "position": [
+          -98.71604468499137,
+          36359.69285355196,
+          -83.25662987306457
+        ],
+        "quaternion": [
+          0.17556497895319476,
+          0.8005196635726174,
+          0.2803663459965179,
+          -0.4997398507536782
+        ],
+        "forward": [
+          0.7016581311302035,
+          -0.6243511787077175,
+          0.3433095872025045
+        ],
+        "up": [
+          0.5613069075827981,
+          0.7811433003954502,
+          0.2734039131891487
+        ],
+        "target": [
+          2.3008849559638236,
+          36269.805718646,
+          -33.830735870183894
+        ],
+        "normal": [
+          -0.002714968535866577,
+          0.9999936928811629,
+          -0.0022897912009031927
+        ],
+        "heading": [
+          0.8985444932929826,
+          0.0034444599442026813,
+          0.43886892037207414
+        ],
+        "pitch": -0.6777454204956326,
+        "elapsed": 14.735800000000024,
+        "travelMeters": 48129.23119855995,
+        "altitude": 359.9221799020597,
+        "terrainHeight": 323.92217990205955,
+        "analyticTerrainHeight": 323.92217990205955,
+        "clearance": 36.00000000000017,
+        "radius": 36000,
+        "cloudAltitudeBand": [
+          250,
+          1800
+        ],
+        "insideCloudBand": true,
+        "insideCloud": true,
+        "cloudDensity": 1,
+        "cloudInsideCount": 2,
+        "cloudInstanceIds": [
+          3,
+          6
+        ],
+        "meshGroundHeight": 323.92060138611123,
+        "meshClearance": 36.001578515948495,
+        "worldGenerationId": "sphere-a8-v2r:bce0502c-f322-4b9e-afd7-56038a2ceb19",
+        "terrainFamily": "rocky-highland",
+        "environmentRecipe": {
+          "version": 1,
+          "visualType": "rocky-highland",
+          "seed": 112579666
+        },
+        "speed": 0,
+        "drawCalls": 29,
+        "triangles": 246376,
+        "terrainDraws": 1,
+        "cloudDraws": 1,
+        "renderedAssetIds": [
+          "A8-nested-sphere-terrain-v2r-adapted",
+          "G0-art-revision-1-2",
+          "A7-tidal-walk-far-public",
+          "A8-cloud-banks-v2r-adapted"
+        ],
+        "biomeDraws": 2,
+        "drawnBiomes": [
+          "scree-habitat-0",
+          "scree-habitat-1"
+        ],
+        "townDraws": 7,
+        "drawnTownComponents": [
+          "public-town:cone",
+          "public-town:gable",
+          "public-town:lane",
+          "public-town:drum",
+          "public-town:box",
+          "public-town:dome",
+          "public-town:rock"
+        ],
+        "drawnSettlements": [
+          {
+            "id": "public-settlement:0:0",
+            "lod": 2,
+            "chartAnchor": [
+              0,
+              0
+            ]
+          }
+        ],
+        "selectedPlotId": "plot:456ff893-7b2b-5c87-93d7-2d0f5faab35f",
+        "relatedPlotIds": [],
+        "renderedPlotIds": [
+          "plot:456ff893-7b2b-5c87-93d7-2d0f5faab35f"
+        ],
+        "landscapeDraws": 22,
+        "drawnRelationIds": [],
+        "relationshipDraws": 0,
+        "landscapeRevision": "ef868b8d2172b50c756a389fda3d33cdbce689d7e90a9d1eca2f2d6746f97192",
+        "navigationLayers": {
+          "relations": true,
+          "jump": false,
+          "learning": false,
+          "candidates": false
+        },
+        "drawnNavigation": {
+          "relations": [],
+          "jump": [],
+          "learning": [],
+          "candidates": []
+        },
+        "learningRouteId": "",
+        "activeView": "surface",
+        "drawingBuffer": [
+          906,
+          621
+        ],
+        "paused": false,
+        "input": {
+          "forward": 0,
+          "strafe": 0,
+          "lift": 0,
+          "yaw": 0,
+          "pitch": 0
+        }
+      }
+    },
+    {
+      "step": "focused_read_exact_return",
+      "elapsed_ms": 139069.54,
+      "segment": "rocky-highland",
+      "restoredEyeError": 0.0,
+      "pre": {
+        "position": [
+          -98.71604468499137,
+          36359.69285355196,
+          -83.25662987306457
+        ],
+        "quaternion": [
+          0.17556497895319476,
+          0.8005196635726174,
+          0.2803663459965179,
+          -0.4997398507536782
+        ],
+        "forward": [
+          0.7016581311302035,
+          -0.6243511787077175,
+          0.3433095872025045
+        ],
+        "up": [
+          0.5613069075827981,
+          0.7811433003954502,
+          0.2734039131891487
+        ],
+        "target": [
+          2.3008849559638236,
+          36269.805718646,
+          -33.830735870183894
+        ],
+        "normal": [
+          -0.002714968535866577,
+          0.9999936928811629,
+          -0.0022897912009031927
+        ],
+        "heading": [
+          0.8985444932929826,
+          0.0034444599442026813,
+          0.43886892037207414
+        ],
+        "pitch": -0.6777454204956326,
+        "selectedPlotId": "plot:456ff893-7b2b-5c87-93d7-2d0f5faab35f"
+      },
+      "restored": {
+        "position": [
+          -98.71604468499137,
+          36359.69285355196,
+          -83.25662987306457
+        ],
+        "quaternion": [
+          0.17556497895319476,
+          0.8005196635726174,
+          0.2803663459965179,
+          -0.4997398507536782
+        ],
+        "forward": [
+          0.7016581311302035,
+          -0.6243511787077175,
+          0.3433095872025045
+        ],
+        "up": [
+          0.5613069075827981,
+          0.7811433003954502,
+          0.2734039131891487
+        ],
+        "target": [
+          2.3008849559638236,
+          36269.805718646,
+          -33.830735870183894
+        ],
+        "normal": [
+          -0.002714968535866577,
+          0.9999936928811629,
+          -0.0022897912009031927
+        ],
+        "heading": [
+          0.8985444932929826,
+          0.0034444599442026813,
+          0.43886892037207414
+        ],
+        "pitch": -0.6777454204956326,
+        "selectedPlotId": "plot:456ff893-7b2b-5c87-93d7-2d0f5faab35f"
+      },
+      "drawsWhileReading": 0
+    },
+    {
+      "step": "G2_begin_actual_wetland-archipelago",
+      "elapsed_ms": 149241.88,
+      "segment": "wetland-archipelago"
+    },
+    {
+      "step": "actual_personal_orbit",
+      "elapsed_ms": 151111.76,
+      "segment": "wetland-archipelago",
+      "planet": "4913bc37-ec6c-44a7-b803-5526190909b5",
+      "camera": {
+        "position": [
+          1.748657618920032e-06,
+          11.499999999994252,
+          1.1366274522980204e-05
+        ],
+        "target": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "step": "actual_canvas_geometry_pick",
+      "elapsed_ms": 168828.64,
+      "segment": "wetland-archipelago",
+      "tag": "wetland-archipelago",
+      "hit": {
+        "knowledgeId": "6f71fbc7-073c-57db-8cb9-f7c80d0a5ac2",
+        "plotId": "plot:6f71fbc7-073c-57db-8cb9-f7c80d0a5ac2",
+        "regionId": "region:4913bc37-ec6c-44a7-b803-5526190909b5:0:0",
+        "cityId": "city:4913bc37-ec6c-44a7-b803-5526190909b5:0:0",
+        "districtId": "district:4913bc37-ec6c-44a7-b803-5526190909b5:0:0",
+        "state": "pending",
+        "normal": [
+          -0.0016666650171472661,
+          0.9999970308656668,
+          -0.0017777760182904171
+        ],
+        "position": [
+          -60.117423884491735,
+          36070.38293194853,
+          -64.12525214345784
+        ],
+        "distance": 55.024977347302624,
+        "point": [
+          -60.12208261749642,
+          36070.632965830846,
+          -64.10224754455409
+        ],
+        "mesh": "merged:box:soil",
+        "instanceId": 0,
+        "geometryWorldScale": [
+          1,
+          1,
+          1
+        ],
+        "geometryPalette": [
+          "38505a",
+          "6c6e59",
+          "bb9b75"
+        ],
+        "visualStyle": "slate"
+      },
+      "screenPoint": {
+        "plotId": "plot:6f71fbc7-073c-57db-8cb9-f7c80d0a5ac2",
+        "knowledgeId": "6f71fbc7-073c-57db-8cb9-f7c80d0a5ac2",
+        "state": "pending",
+        "x": 452.00000000000995,
+        "y": 309.65625
+      },
+      "attempts": [
+        {
+          "x": 473.00000000000995,
+          "y": 449.34375
+        }
+      ],
+      "actualPose": {
+        "planetId": "4913bc37-ec6c-44a7-b803-5526190909b5",
+        "frame": 1677,
+        "position": [
+          -52.678081166710285,
+          36105.94568954299,
+          -105.63953824221055
+        ],
+        "quaternion": [
+          -0.03142383548567572,
+          0.9361906151257051,
+          0.33994149186324285,
+          0.08366275649125954
+        ],
+        "forward": [
+          -0.1352840438951973,
+          -0.6417580781409175,
+          0.7548806505721541
+        ],
+        "up": [
+          -0.11571828425594738,
+          0.766904649346324,
+          0.6312420593558794
+        ],
+        "target": [
+          -58.421627942162424,
+          36078.699552938866,
+          -73.59073040347006
+        ],
+        "normal": [
+          -0.0014589785317371542,
+          0.9999946555076954,
+          -0.0029258054770493524
+        ],
+        "heading": [
+          -0.1780178789487781,
+          0.0026193518621171934,
+          0.9840237668727317
+        ],
+        "pitch": -0.6994094608739976,
+        "elapsed": 12.817607999999941,
+        "travelMeters": 46367.69211071977,
+        "altitude": 106.13865852319577,
+        "terrainHeight": 70.13865852320305,
+        "analyticTerrainHeight": 70.13560413688865,
+        "clearance": 35.999999999992724,
+        "radius": 36000,
+        "cloudAltitudeBand": [
+          250,
+          1800
+        ],
+        "insideCloudBand": false,
+        "insideCloud": false,
+        "cloudDensity": 0,
+        "cloudInsideCount": 0,
+        "cloudInstanceIds": [],
+        "meshGroundHeight": 70.13865852320305,
+        "meshClearance": 35.999999999992724,
+        "worldGenerationId": "sphere-a8-v2r:4913bc37-ec6c-44a7-b803-5526190909b5",
+        "terrainFamily": "wetland-archipelago",
+        "environmentRecipe": {
+          "version": 1,
+          "visualType": "wetland-archipelago",
+          "seed": 2025234252
+        },
+        "speed": 0,
+        "drawCalls": 25,
+        "triangles": 255074,
+        "terrainDraws": 1,
+        "cloudDraws": 1,
+        "renderedAssetIds": [
+          "A8-nested-sphere-terrain-v2r-adapted",
+          "G0-art-revision-1-2",
+          "A7-tidal-walk-far-public",
+          "A8-cloud-banks-v2r-adapted"
+        ],
+        "biomeDraws": 2,
+        "drawnBiomes": [
+          "reeds-habitat-0",
+          "reeds-habitat-1"
+        ],
+        "townDraws": 5,
+        "drawnTownComponents": [
+          "public-town:lane",
+          "public-town:gable",
+          "public-town:box",
+          "public-town:drum",
+          "public-town:dome"
+        ],
+        "drawnSettlements": [
+          {
+            "id": "public-settlement:0:0",
+            "lod": 2,
+            "chartAnchor": [
+              0,
+              0
+            ]
+          }
+        ],
+        "selectedPlotId": "plot:6f71fbc7-073c-57db-8cb9-f7c80d0a5ac2",
+        "relatedPlotIds": [],
+        "renderedPlotIds": [
+          "plot:6f71fbc7-073c-57db-8cb9-f7c80d0a5ac2"
+        ],
+        "landscapeDraws": 18,
+        "drawnRelationIds": [],
+        "relationshipDraws": 0,
+        "landscapeRevision": "602cac1b87f39d6496d40c0dd529651ad2e22f16bda3051cf8868e1e19d4c576",
+        "navigationLayers": {
+          "relations": true,
+          "jump": false,
+          "learning": false,
+          "candidates": false
+        },
+        "drawnNavigation": {
+          "relations": [],
+          "jump": [],
+          "learning": [],
+          "candidates": []
+        },
+        "learningRouteId": "",
+        "activeView": "surface",
+        "drawingBuffer": [
+          906,
+          621
+        ],
+        "paused": false,
+        "input": {
+          "forward": 0,
+          "strafe": 0,
+          "lift": 0,
+          "yaw": 0,
+          "pitch": 0
+        }
+      }
+    },
+    {
+      "step": "focused_read_exact_return",
+      "elapsed_ms": 170411.5,
+      "segment": "wetland-archipelago",
+      "restoredEyeError": 0.0,
+      "pre": {
+        "position": [
+          -52.678081166710285,
+          36105.94568954299,
+          -105.63953824221055
+        ],
+        "quaternion": [
+          -0.03142383548567572,
+          0.9361906151257051,
+          0.33994149186324285,
+          0.08366275649125954
+        ],
+        "forward": [
+          -0.1352840438951973,
+          -0.6417580781409175,
+          0.7548806505721541
+        ],
+        "up": [
+          -0.11571828425594738,
+          0.766904649346324,
+          0.6312420593558794
+        ],
+        "target": [
+          -58.421627942162424,
+          36078.699552938866,
+          -73.59073040347006
+        ],
+        "normal": [
+          -0.0014589785317371542,
+          0.9999946555076954,
+          -0.0029258054770493524
+        ],
+        "heading": [
+          -0.1780178789487781,
+          0.0026193518621171934,
+          0.9840237668727317
+        ],
+        "pitch": -0.6994094608739976,
+        "selectedPlotId": "plot:6f71fbc7-073c-57db-8cb9-f7c80d0a5ac2"
+      },
+      "restored": {
+        "position": [
+          -52.678081166710285,
+          36105.94568954299,
+          -105.63953824221055
+        ],
+        "quaternion": [
+          -0.03142383548567572,
+          0.9361906151257051,
+          0.33994149186324285,
+          0.08366275649125954
+        ],
+        "forward": [
+          -0.1352840438951973,
+          -0.6417580781409175,
+          0.7548806505721541
+        ],
+        "up": [
+          -0.11571828425594738,
+          0.766904649346324,
+          0.6312420593558794
+        ],
+        "target": [
+          -58.421627942162424,
+          36078.699552938866,
+          -73.59073040347006
+        ],
+        "normal": [
+          -0.0014589785317371542,
+          0.9999946555076954,
+          -0.0029258054770493524
+        ],
+        "heading": [
+          -0.1780178789487781,
+          0.0026193518621171934,
+          0.9840237668727317
+        ],
+        "pitch": -0.6994094608739976,
+        "selectedPlotId": "plot:6f71fbc7-073c-57db-8cb9-f7c80d0a5ac2"
+      },
+      "drawsWhileReading": 0
+    },
+    {
+      "step": "G2_begin_actual_empty-public-town",
+      "elapsed_ms": 180614.36,
+      "segment": "empty-public-town"
+    },
+    {
+      "step": "actual_personal_orbit",
+      "elapsed_ms": 182278.86,
+      "segment": "empty-public-town",
+      "planet": "4a526ec8-5400-4f23-b0eb-703b3fcb94f9",
+      "camera": {
+        "position": [
+          1.748657618920032e-06,
+          11.499999999994252,
+          1.1366274522980204e-05
+        ],
+        "target": [
+          0,
+          0,
+          0
+        ]
+      }
+    }
+  ],
+  "external_attempts": [],
+  "page_errors": [],
+  "loopback_responses": 153,
+  "recordings": [
+    {
+      "name": "temperate-coast-01",
+      "frameCount": 795,
+      "durationMs": 32830.287,
+      "archive": "temperate-coast-01-raw-screencast.zip",
+      "errors": []
+    },
+    {
+      "name": "rocky-highland-02",
+      "frameCount": 830,
+      "durationMs": 34064.793,
+      "archive": "rocky-highland-02-raw-screencast.zip",
+      "errors": []
+    },
+    {
+      "name": "wetland-archipelago-03",
+      "frameCount": 827,
+      "durationMs": 30990.332,
+      "archive": "wetland-archipelago-03-raw-screencast.zip",
+      "errors": []
+    },
+    {
+      "name": "empty-public-town-04",
+      "frameCount": 20,
+      "durationMs": 3106.967,
+      "archive": "empty-public-town-04-raw-screencast.zip",
+      "errors": []
+    }
+  ],
+  "segments": [
+    {
+      "name": "temperate-coast",
+      "startMs": 81740.831
+    },
+    {
+      "name": "rocky-highland",
+      "startMs": 114880.719
+    },
+    {
+      "name": "wetland-archipelago",
+      "startMs": 149241.868
+    },
+    {
+      "name": "empty-public-town",
+      "startMs": 180614.348
+    }
+  ],
+  "trustedUIEventCount": 163,
+  "allUIEventCount": 169
+}

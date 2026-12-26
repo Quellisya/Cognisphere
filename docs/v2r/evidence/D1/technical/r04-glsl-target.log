@@ -1,0 +1,10 @@
+Actual exit 0. Targeted environment, flight scene, and town suites.
+
+ RUN  v4.1.12 in the frozen candidate checkout
+
+
+ Test Files  3 passed (3)
+      Tests  19 passed (19)
+   Start at  10:56:20
+   Duration  9.11s (transform 375ms, setup 0ms, import 942ms, tests 3.17s, environment 4.21s)
+

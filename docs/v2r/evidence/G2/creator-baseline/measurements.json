@@ -1,0 +1,617 @@
+{
+  "utc": "2026-12-26T01:55:13.110018+00:00",
+  "screenshots": {
+    "desktop-workbench.png": "默认标准透明度的轻量工作台。",
+    "desktop-growth-core.png": "认知核心及合成数据的文明成长卡。",
+    "desktop-knowledge-reader.png": "搜索高速缓存后，实际打开合成笔记原文。",
+    "desktop-guide-default.png": "默认简化 SVG 向导与首屏操作。",
+    "desktop-guide-skill-overlay.png": "实滚轮停在 Skill 工作流被输入框遮住的位置。",
+    "390-workbench.png": "默认标准透明度的轻量工作台。",
+    "390-growth-core.png": "认知核心及合成数据的文明成长卡。",
+    "390-knowledge-reader.png": "搜索高速缓存后，实际打开合成笔记原文。",
+    "390-guide-default.png": "默认简化 SVG 向导与首屏操作。",
+    "390-guide-light-hologram.png": "明确选择轻量全息之后的实际 SVG 外观。",
+    "390-guide-skill-reached.png": "滚动后实际打开 Skill 注册中心。"
+  },
+  "cases": {
+    "desktop": {
+      "entrances_opened": [
+        "配置 AI",
+        "统一任务记录",
+        "记忆与历史",
+        "向导设置",
+        "会话与本地回忆",
+        "Skill 工作流 → Skill 注册中心",
+        "资料、权限与预算"
+      ],
+      "workbench": {
+        "viewport": [
+          1366,
+          768,
+          1366
+        ],
+        "growth": "CIVILIZATION\n文明成长\n\n全宇宙 · 仅统计实际知识地块\n\n已收录知识（去重）\n4\n4 地块 · 3 实际街区\n4\n待建地块\n0\n核验解锁 · 建设中\n尚未记录\n建成、升级\n\n近期增长、成长事件与装饰统计尚未记录。建设中不代表已经建成。\n\n查看知识地块 ↗",
+        "materials": {
+          ".v2rw": {
+            "background": "rgb(9, 17, 30)",
+            "image": "radial-gradient(at 36% -12%, rgba(25, 52, 74, 0.5), rgba(0, 0, 0, 0) 848px), radial-gradient(at 88% 15%, rgba(57, 52, 81, 0.2), rgba(0, 0, 0, 0) 608px), none",
+            "backdropFilter": "none",
+            "color": "rgb(234, 242, 252)",
+            "fontSize": "16px"
+          },
+          ".v2rw-card": {
+            "background": "rgba(0, 0, 0, 0)",
+            "image": "linear-gradient(rgba(26, 48, 74, 0.267), rgb(21, 35, 54))",
+            "backdropFilter": "none",
+            "color": "rgb(234, 242, 252)",
+            "fontSize": "16px"
+          },
+          ".v2rw-map-panel": {
+            "background": "rgba(0, 0, 0, 0)",
+            "image": "none",
+            "backdropFilter": "none",
+            "color": "rgb(234, 242, 252)",
+            "fontSize": "16px"
+          },
+          ".v2r-panel": null,
+          ".guide-compose": null,
+          "[role=log]": null
+        },
+        "contexts": {},
+        "3d_resource_requests": []
+      },
+      "growth_core": {
+        "text": "CIVILIZATION\n文明成长\n\n全宇宙 · 仅统计实际知识地块\n\n已收录知识（去重）\n4\n4 地块 · 3 实际街区\n4\n待建地块\n0\n核验解锁 · 建设中\n尚未记录\n建成、升级\n\n近期增长、成长事件与装饰统计尚未记录。建设中不代表已经建成。\n\n查看知识地块 ↗",
+        "action_labels": [
+          "查看知识地块 ↗",
+          "查看建议",
+          "提问与整理",
+          "统一任务记录"
+        ],
+        "plot_navigation_opened": true
+      },
+      "source_note_opened": true,
+      "guide_icon": {
+        "identity": "guide.workspace",
+        "3d": "off",
+        "solid_disabled": true,
+        "first_view_controls": [
+          "收起向导",
+          "简化图标",
+          "全息投影",
+          "实体向导",
+          "配置 AI",
+          "统一任务记录",
+          "记忆与历史",
+          "向导设置",
+          "会话与本地回忆",
+          "查看建议",
+          "资料、权限与预算",
+          "发送"
+        ],
+        "fold_sections": [
+          "会话与本地回忆",
+          "资料、权限与预算",
+          "Skill 工作流"
+        ],
+        "materials": {
+          ".v2rw": {
+            "background": "rgb(9, 17, 30)",
+            "image": "radial-gradient(at 36% -12%, rgba(25, 52, 74, 0.5), rgba(0, 0, 0, 0) 848px), radial-gradient(at 88% 15%, rgba(57, 52, 81, 0.2), rgba(0, 0, 0, 0) 608px), none",
+            "backdropFilter": "none",
+            "color": "rgb(234, 242, 252)",
+            "fontSize": "16px"
+          },
+          ".v2rw-card": {
+            "background": "rgba(0, 0, 0, 0)",
+            "image": "linear-gradient(rgba(26, 48, 74, 0.267), rgb(21, 35, 54))",
+            "backdropFilter": "none",
+            "color": "rgb(234, 242, 252)",
+            "fontSize": "16px"
+          },
+          ".v2rw-map-panel": {
+            "background": "rgba(0, 0, 0, 0)",
+            "image": "none",
+            "backdropFilter": "none",
+            "color": "rgb(234, 242, 252)",
+            "fontSize": "16px"
+          },
+          ".v2r-panel": {
+            "background": "rgba(0, 0, 0, 0)",
+            "image": "linear-gradient(155deg, rgb(28, 51, 76), rgb(19, 36, 59) 48%, rgb(16, 29, 48))",
+            "backdropFilter": "none",
+            "color": "rgb(234, 242, 252)",
+            "fontSize": "16px"
+          },
+          ".guide-compose": {
+            "background": "rgb(23, 40, 60)",
+            "image": "linear-gradient(rgb(33, 54, 77), rgb(24, 42, 64))",
+            "backdropFilter": "none",
+            "color": "rgb(234, 242, 252)",
+            "fontSize": "16px"
+          },
+          "[role=log]": {
+            "background": "rgb(16, 28, 44)",
+            "image": "none",
+            "backdropFilter": "none",
+            "color": "rgb(234, 242, 252)",
+            "fontSize": "16px"
+          }
+        },
+        "contexts": {},
+        "3d_resource_requests": []
+      },
+      "guide_light_hologram": {
+        "identity": "guide.workspace",
+        "3d": "off",
+        "svg": 1,
+        "contexts": {},
+        "3d_resource_requests": []
+      },
+      "native_diagnostic_visible_offline": false,
+      "long_conversation": {
+        "turns": 8,
+        "height": 290,
+        "scrollHeight": 1717
+      },
+      "ordinary_wheel": {
+        "scroll_positions": [
+          0,
+          67,
+          134,
+          201,
+          268,
+          335,
+          402,
+          469,
+          536,
+          603,
+          670,
+          674
+        ],
+        "controls": {
+          ".cg-skill-panel > summary": {
+            "dock_blocked_samples": 2,
+            "clear_samples": 7,
+            "max_covered_points": 9,
+            "strongest": {
+              "target_box": [
+                781,
+                488,
+                571,
+                36
+              ],
+              "dock_box": [
+                781,
+                434,
+                571,
+                116
+              ],
+              "composer_position": "sticky",
+              "panel_scroll": 536,
+              "center_hit": false,
+              "pts": [
+                {
+                  "x": 791,
+                  "y": 492,
+                  "hit": false,
+                  "composer": true,
+                  "header": false
+                },
+                {
+                  "x": 791,
+                  "y": 506,
+                  "hit": false,
+                  "composer": true,
+                  "header": false
+                },
+                {
+                  "x": 791,
+                  "y": 520,
+                  "hit": false,
+                  "composer": true,
+                  "header": false
+                },
+                {
+                  "x": 1067,
+                  "y": 492,
+                  "hit": false,
+                  "composer": true,
+                  "header": false
+                },
+                {
+                  "x": 1067,
+                  "y": 506,
+                  "hit": false,
+                  "composer": true,
+                  "header": false
+                },
+                {
+                  "x": 1067,
+                  "y": 520,
+                  "hit": false,
+                  "composer": true,
+                  "header": false
+                },
+                {
+                  "x": 1342,
+                  "y": 492,
+                  "hit": false,
+                  "composer": true,
+                  "header": false
+                },
+                {
+                  "x": 1342,
+                  "y": 506,
+                  "hit": false,
+                  "composer": true,
+                  "header": false
+                },
+                {
+                  "x": 1342,
+                  "y": 520,
+                  "hit": false,
+                  "composer": true,
+                  "header": false
+                }
+              ]
+            }
+          },
+          ".cg-access > summary": {
+            "dock_blocked_samples": 3,
+            "clear_samples": 8,
+            "max_covered_points": 9,
+            "strongest": {
+              "target_box": [
+                793,
+                475,
+                547,
+                56
+              ],
+              "dock_box": [
+                781,
+                434,
+                571,
+                116
+              ],
+              "composer_position": "sticky",
+              "panel_scroll": 469,
+              "center_hit": false,
+              "pts": [
+                {
+                  "x": 803,
+                  "y": 479,
+                  "hit": false,
+                  "composer": true,
+                  "header": false
+                },
+                {
+                  "x": 803,
+                  "y": 503,
+                  "hit": false,
+                  "composer": true,
+                  "header": false
+                },
+                {
+                  "x": 803,
+                  "y": 527,
+                  "hit": false,
+                  "composer": true,
+                  "header": false
+                },
+                {
+                  "x": 1067,
+                  "y": 479,
+                  "hit": false,
+                  "composer": true,
+                  "header": false
+                },
+                {
+                  "x": 1067,
+                  "y": 503,
+                  "hit": false,
+                  "composer": true,
+                  "header": false
+                },
+                {
+                  "x": 1067,
+                  "y": 527,
+                  "hit": false,
+                  "composer": true,
+                  "header": false
+                },
+                {
+                  "x": 1330,
+                  "y": 479,
+                  "hit": false,
+                  "composer": true,
+                  "header": false
+                },
+                {
+                  "x": 1330,
+                  "y": 503,
+                  "hit": false,
+                  "composer": true,
+                  "header": false
+                },
+                {
+                  "x": 1330,
+                  "y": 527,
+                  "hit": false,
+                  "composer": true,
+                  "header": false
+                }
+              ]
+            }
+          },
+          ".cg-c6-chat-journal > summary": {
+            "dock_blocked_samples": 0,
+            "clear_samples": 5,
+            "max_covered_points": 0,
+            "strongest": null
+          }
+        },
+        "composer_position": "sticky",
+        "composer_height": 116
+      },
+      "keyboard": {
+        "escape_returns_to_launcher": true,
+        "enter_opens_with_heading_focus": true,
+        "tab_reaches_close_control": true
+      },
+      "step_errors": {
+        "preview_and_draft": "Locator.click: Timeout 4200ms exceeded."
+      },
+      "trusted_user_events": {
+        "wheel": 23,
+        "click": 27,
+        "keydown": 3
+      },
+      "contexts": {},
+      "3d_resource_requests": [],
+      "browser_chat_posts": 0,
+      "http_calls": 50,
+      "http_status_ge_400": [],
+      "page_errors": 0,
+      "browser_external_requests_blocked": 0
+    },
+    "390": {
+      "entrances_opened": [
+        "配置 AI",
+        "统一任务记录",
+        "记忆与历史",
+        "向导设置",
+        "会话与本地回忆",
+        "Skill 工作流 → Skill 注册中心",
+        "资料、权限与预算"
+      ],
+      "workbench": {
+        "viewport": [
+          390,
+          844,
+          390
+        ],
+        "growth": "CIVILIZATION\n文明成长\n\n全宇宙 · 仅统计实际知识地块\n\n已收录知识（去重）\n4\n4 地块 · 3 实际街区\n4\n待建地块\n0\n核验解锁 · 建设中\n尚未记录\n建成、升级\n\n近期增长、成长事件与装饰统计尚未记录。建设中不代表已经建成。\n\n查看知识地块 ↗",
+        "materials": {
+          ".v2rw": {
+            "background": "rgb(9, 17, 30)",
+            "image": "radial-gradient(at 36% -12%, rgba(25, 52, 74, 0.5), rgba(0, 0, 0, 0) 848px), radial-gradient(at 88% 15%, rgba(57, 52, 81, 0.2), rgba(0, 0, 0, 0) 608px), none",
+            "backdropFilter": "none",
+            "color": "rgb(234, 242, 252)",
+            "fontSize": "16px"
+          },
+          ".v2rw-card": {
+            "background": "rgba(0, 0, 0, 0)",
+            "image": "linear-gradient(rgba(26, 48, 74, 0.267), rgb(21, 35, 54))",
+            "backdropFilter": "none",
+            "color": "rgb(234, 242, 252)",
+            "fontSize": "16px"
+          },
+          ".v2rw-map-panel": {
+            "background": "rgba(0, 0, 0, 0)",
+            "image": "none",
+            "backdropFilter": "none",
+            "color": "rgb(234, 242, 252)",
+            "fontSize": "16px"
+          },
+          ".v2r-panel": null,
+          ".guide-compose": null,
+          "[role=log]": null
+        },
+        "contexts": {},
+        "3d_resource_requests": []
+      },
+      "growth_core": {
+        "text": "CIVILIZATION\n文明成长\n\n全宇宙 · 仅统计实际知识地块\n\n已收录知识（去重）\n4\n4 地块 · 3 实际街区\n4\n待建地块\n0\n核验解锁 · 建设中\n尚未记录\n建成、升级\n\n近期增长、成长事件与装饰统计尚未记录。建设中不代表已经建成。\n\n查看知识地块 ↗",
+        "action_labels": [
+          "查看知识地块 ↗",
+          "查看建议",
+          "提问与整理",
+          "统一任务记录"
+        ],
+        "plot_navigation_opened": true
+      },
+      "source_note_opened": true,
+      "guide_icon": {
+        "identity": "guide.workspace",
+        "3d": "off",
+        "solid_disabled": true,
+        "first_view_controls": [
+          "收起向导",
+          "简化图标",
+          "全息投影",
+          "实体向导",
+          "配置 AI",
+          "统一任务记录",
+          "记忆与历史",
+          "向导设置",
+          "会话与本地回忆",
+          "查看建议"
+        ],
+        "fold_sections": [
+          "会话与本地回忆",
+          "资料、权限与预算",
+          "Skill 工作流"
+        ],
+        "materials": {
+          ".v2rw": {
+            "background": "rgb(9, 17, 30)",
+            "image": "radial-gradient(at 36% -12%, rgba(25, 52, 74, 0.5), rgba(0, 0, 0, 0) 848px), radial-gradient(at 88% 15%, rgba(57, 52, 81, 0.2), rgba(0, 0, 0, 0) 608px), none",
+            "backdropFilter": "none",
+            "color": "rgb(234, 242, 252)",
+            "fontSize": "16px"
+          },
+          ".v2rw-card": {
+            "background": "rgba(0, 0, 0, 0)",
+            "image": "linear-gradient(rgba(26, 48, 74, 0.267), rgb(21, 35, 54))",
+            "backdropFilter": "none",
+            "color": "rgb(234, 242, 252)",
+            "fontSize": "16px"
+          },
+          ".v2rw-map-panel": {
+            "background": "rgba(0, 0, 0, 0)",
+            "image": "none",
+            "backdropFilter": "none",
+            "color": "rgb(234, 242, 252)",
+            "fontSize": "16px"
+          },
+          ".v2r-panel": {
+            "background": "rgba(0, 0, 0, 0)",
+            "image": "linear-gradient(155deg, rgb(28, 51, 76), rgb(19, 36, 59) 48%, rgb(16, 29, 48))",
+            "backdropFilter": "none",
+            "color": "rgb(234, 242, 252)",
+            "fontSize": "16px"
+          },
+          ".guide-compose": {
+            "background": "rgb(23, 40, 60)",
+            "image": "linear-gradient(rgb(33, 54, 77), rgb(24, 42, 64))",
+            "backdropFilter": "none",
+            "color": "rgb(234, 242, 252)",
+            "fontSize": "16px"
+          },
+          "[role=log]": {
+            "background": "rgb(16, 28, 44)",
+            "image": "none",
+            "backdropFilter": "none",
+            "color": "rgb(234, 242, 252)",
+            "fontSize": "16px"
+          }
+        },
+        "contexts": {},
+        "3d_resource_requests": []
+      },
+      "guide_light_hologram": {
+        "identity": "guide.workspace",
+        "3d": "off",
+        "svg": 1,
+        "contexts": {},
+        "3d_resource_requests": []
+      },
+      "native_diagnostic_visible_offline": false,
+      "long_conversation": {
+        "turns": 8,
+        "height": 319,
+        "scrollHeight": 2101
+      },
+      "ordinary_wheel": {
+        "scroll_positions": [
+          0,
+          67,
+          134,
+          201,
+          268,
+          335,
+          402,
+          469,
+          495
+        ],
+        "controls": {
+          ".cg-skill-panel > summary": {
+            "dock_blocked_samples": 0,
+            "clear_samples": 5,
+            "max_covered_points": 0,
+            "strongest": null
+          },
+          ".cg-access > summary": {
+            "dock_blocked_samples": 0,
+            "clear_samples": 6,
+            "max_covered_points": 0,
+            "strongest": null
+          },
+          ".cg-c6-chat-journal > summary": {
+            "dock_blocked_samples": 0,
+            "clear_samples": 6,
+            "max_covered_points": 0,
+            "strongest": null
+          }
+        },
+        "composer_position": "static",
+        "composer_height": 116
+      },
+      "keyboard": {
+        "escape_returns_to_launcher": true,
+        "enter_opens_with_heading_focus": true,
+        "tab_reaches_close_control": true
+      },
+      "step_errors": {
+        "preview_and_draft": "Locator.click: Timeout 4200ms exceeded."
+      },
+      "trusted_user_events": {
+        "wheel": 23,
+        "click": 27,
+        "keydown": 3
+      },
+      "contexts": {},
+      "3d_resource_requests": [],
+      "browser_chat_posts": 0,
+      "http_calls": 50,
+      "http_status_ge_400": [],
+      "page_errors": 0,
+      "browser_external_requests_blocked": 0
+    }
+  },
+  "load_before_launch": {
+    "cpu_percent": 8.0,
+    "gpu": [
+      {
+        "temp_C": 52,
+        "utilization_percent": 0,
+        "memory_MiB": 0
+      }
+    ],
+    "memory_available_MiB": 17089.0
+  },
+  "frozen_build": {
+    "git_head": "6623504d9f48e1eba1f0b0563dc2f538a8f1c12b",
+    "matches_prior_frozen_dist_files": 112,
+    "matches_prior_frozen_source_files": 291,
+    "index_html_sha256": "05cbe943ea542bed6e40c811c0e99f8878298269dd4fff9a50ca18720b56c35a",
+    "entry_js_sha256": "83d919422e340fc77e1ac7df37690c342ef1929413e189fa154a80e9468ef152",
+    "entry_css_sha256": "a12303d4146e0f7fcd9389dbd3118aef6decd21ea98956469a9c769316a0018f",
+    "rebuilt": false
+  },
+  "isolation": {
+    "loopback": true,
+    "dedicated_port": 53183,
+    "fresh_workspace_verified": true,
+    "profile": {
+      "mode": "skip",
+      "configured": false,
+      "onlineConfigured": false
+    },
+    "online_change_blocked_http_status": 403,
+    "seed_provider_stopped": true,
+    "synthetic_manual_seed_calls": 5,
+    "synthetic_long_history_calls": 8,
+    "body_count": 8,
+    "recipe_count": 6,
+    "seeded_notes": 4
+  },
+  "browser": {
+    "chrome": "159.0.8154.113",
+    "headless": true,
+    "hardware_gpu_disabled": true
+  },
+  "backend_external_connect_attempts": 0,
+  "isolated_server_stopped": true
+}

@@ -1,0 +1,119 @@
+{
+  "success": true,
+  "mode": "real isolated loopback HTTP, no browser",
+  "paidModelCalls": 0,
+  "externalRequests": 0,
+  "syntheticVerifierCalls": [
+    "ask",
+    "answer",
+    "ask",
+    "answer"
+  ],
+  "events": [
+    {
+      "name": "selective_explicit_domain_from_empty",
+      "proposalId": "f45ee500-bab5-45be-a7f7-3592e2a6382e",
+      "knowledgeId": "9109c073-5f8c-5b64-9a77-18dff45b15bc",
+      "plotId": "plot:9109c073-5f8c-5b64-9a77-18dff45b15bc",
+      "noteId": "0e58ac15-7275-484a-b468-80c722eff529",
+      "unselectedFormalCount": 0,
+      "priorCancelledWrites": 0,
+      "status": "pending",
+      "position": [
+        -60,
+        -64
+      ]
+    },
+    {
+      "name": "stable_6_recipes_and_legacy",
+      "recipes": {
+        "09e1d766-b60f-5694-bc28-71e2194023a6": {
+          "version": 1,
+          "visualType": "temperate-coast",
+          "seed": 348476897
+        },
+        "c2de91e9-4911-5101-9e0d-cde91c1397b5": {
+          "version": 1,
+          "visualType": "rocky-highland",
+          "seed": 487024569
+        },
+        "e5f6e1a2-7911-5211-be6a-a9d3e4425cce": {
+          "version": 1,
+          "visualType": "wetland-archipelago",
+          "seed": 636292879
+        },
+        "bf3b1780-75b3-5327-9d8c-8238a22b8d8d": {
+          "version": 1,
+          "visualType": "arid-sandstone",
+          "seed": 2765742574
+        },
+        "1b4fec12-d531-5102-984a-080aa24ed0fa": {
+          "version": 1,
+          "visualType": "polar-ice",
+          "seed": 3357833682
+        },
+        "7c7e8206-8ff2-5e97-81f0-ba288f14339c": {
+          "version": 1,
+          "visualType": "volcanic-geothermal",
+          "seed": 2964768250
+        }
+      },
+      "legacyReadOnly": true,
+      "sharedExistingProjection": "9c33cb7c-8fae-5a31-8733-307ae0f66479",
+      "distinctFormalPlotCount": 6
+    },
+    {
+      "name": "genuine_criterion_complete_unlock",
+      "taskId": "9a061026-d471-4d44-9475-b657aad6b885",
+      "stageBefore": 0,
+      "after": 1,
+      "passed": 2,
+      "modelCalls": 4,
+      "completedBuildingNotAsserted": true
+    },
+    {
+      "name": "archive_restore_delete_shared_explicit",
+      "archiveChange": "01dbefdb-04d8-43bf-ae51-f0b931c80409",
+      "archiveRestoreABARejected": true,
+      "archivedHiddenFromActiveNavigation": true,
+      "targetPlotMoveAwayAndBackStatus": 409,
+      "targetPlotMoveAwayAndBackSameVisibleMigration": true,
+      "staleConfirmationAddedNoBusinessWrites": true,
+      "cancelWrites": 0,
+      "missingExplicitFlagStatus": 422,
+      "stalePolicyStatus": 409,
+      "crossWorkspaceStatus": 409,
+      "migrated": {
+        "knowledgeId": "9109c073-5f8c-5b64-9a77-18dff45b15bc",
+        "plotId": "plot:9109c073-5f8c-5b64-9a77-18dff45b15bc",
+        "noteId": "0e58ac15-7275-484a-b468-80c722eff529",
+        "fromPlanetId": "09e1d766-b60f-5694-bc28-71e2194023a6",
+        "toPlanetId": "c2de91e9-4911-5101-9e0d-cde91c1397b5",
+        "position": {
+          "x": -36,
+          "z": -64
+        },
+        "oldPosition": {
+          "x": -60,
+          "z": -64
+        }
+      },
+      "permanentChange": "55cced06-cb36-4690-b809-9cdb98151784",
+      "originalSha": "57e233c469ae3f6ecde0edd744f89fffeaf89aa47cc68c436a82fe8f229c2e7a",
+      "preservedTaskId": "9a061026-d471-4d44-9475-b657aad6b885",
+      "evidenceAndContributionRowsUnchanged": true,
+      "unrelatedPlotUnchanged": true,
+      "originalProjectionRetained": true
+    },
+    {
+      "name": "restarted_stable_note_environment_lifecycle",
+      "sameNoteId": "0e58ac15-7275-484a-b468-80c722eff529",
+      "samePlotId": "plot:9109c073-5f8c-5b64-9a77-18dff45b15bc",
+      "oldOriginalVersion": "57e233c469ae3f6ecde0edd744f89fffeaf89aa47cc68c436a82fe8f229c2e7a",
+      "newVersion": "82187021276b8e874af6fa0a4dcafda15fef0f6e223672f473a51d7f16dd122f",
+      "lostSourceStatus": 404,
+      "preservedEnvironmentCount": 5,
+      "deletedPlanetStatus": 404
+    }
+  ]
+}

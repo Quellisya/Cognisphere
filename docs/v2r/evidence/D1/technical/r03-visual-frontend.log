@@ -1,0 +1,10 @@
+Actual exit 0. Vitest run --environment jsdom --maxWorkers=1.
+
+ RUN  v4.1.12 in the frozen candidate checkout
+
+
+ Test Files  68 passed (68)
+      Tests  218 passed (218)
+   Start at  10:50:22
+   Duration  175.03s (transform 2.39s, setup 0ms, import 19.05s, tests 60.25s, environment 82.07s)
+

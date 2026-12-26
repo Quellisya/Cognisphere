@@ -1,0 +1,65 @@
+{
+  "candidate": "R03-visual",
+  "strictBuild": {
+    "firstExit": 2,
+    "testTypeOnly": true,
+    "secondExit": 0,
+    "modules": 199
+  },
+  "index": "1a59111dffa0f1d3c8833d2d8c75682d68a79c65b3a74ce143bc84d35e0ccda9",
+  "productionInputTotal": 222,
+  "runtimeFileTotal": 115,
+  "r02ExactBackendInputs": 66,
+  "sameBackend": true,
+  "changedInputPaths": [
+    "frontend/src/D1Town.ts",
+    "frontend/src/V2RD1SurfaceMaterial.ts",
+    "frontend/src/V2RFeatureFlight.ts",
+    "frontend/src/V2RFlightScene.tsx",
+    "frontend/src/V2RFlightTerrain.ts",
+    "frontend/src/V2RKnowledgeLandscape.ts",
+    "frontend/src/V2RMacroMap.tsx",
+    "frontend/src/chat.css",
+    "frontend/src/cognisphere-tokens.css",
+    "frontend/src/v2r-workbench.css"
+  ],
+  "runtimeStaticChecks": {
+    "Chat-BcIt-_hd.css": {
+      "standardBackdropFilter": true,
+      "sha256": "79089b1b2fbae9f765b1925f9aea4d75b90b66ca8c272447faaa6c3c04a109fa"
+    },
+    "index-BOKVHDdF.css": {
+      "standardBackdropFilter": true,
+      "sha256": "421f2f98a8bf971af579b47bc430f8965e317cad1285b7c7cdafa63b7bc31ad6"
+    },
+    "V2RFlightScene-CrqM8u5M.js": {
+      "tokens": {
+        "A8-land-albedo": 1,
+        "A8-land-normal": 1,
+        "A8-water-albedo": 1,
+        "d1Water": 3,
+        "vD1Ground": 4,
+        "landWeight": 3,
+        "public-settlement:": 2,
+        "public-town:": 1,
+        "data-flight-public-overview": 1,
+        "curved-cloud-banks": 2
+      },
+      "sha256": "fd1c3b694ed4c68bbd7b8cae7b16f3ac6ae56dfd8b38c8a25bd9d87b00a161ea"
+    }
+  },
+  "authoredSourceImports": {
+    "docs/v2r/evidence/A8/terrain/terrain.mjs": "b635712f41d2fb692fafa34aa48bae6b5d15afab6720098c2610540f6bc4a674",
+    "docs/v2r/evidence/A9/neighborhood/district-kit.mjs": "46bdfa7f81709faec013fa1a19ce595aa2ed52e14a3f8ca9ce1545fa1594675c",
+    "docs/v2r/evidence/G0-scale/generator/building.mjs": "4052dd5fabfbfb4879b2a13b3c17e6ca9613661e91a6aa27912fccfad92fc3e2"
+  },
+  "note": "Static bundle checks and CPU geometry do not constitute actual shader/render/visual acceptance. R02 actual screenshots and failures retained; R03 independent browser pending.",
+  "frontendRegression": {
+    "exit": 0,
+    "files": 68,
+    "passed": 218,
+    "total": 218,
+    "durationSeconds": 175.03,
+    "finalProductionHashesRechecked": true
+  }
+}

@@ -1,5 +1,5 @@
 import {expect,test} from 'vitest'
-import {isFlightPlanet,prepareFlightLaunch,returnOrbitPose,type OrbitPose} from './V2RFlightEntry'
+import {isFlightPlanet,persistedFlightEnvironment,prepareFlightLaunch,returnOrbitPose,type OrbitPose} from './V2RFlightEntry'
 import type {SceneBody} from './V2RSceneModel'
 
 const galaxy:SceneBody={id:'science',name:'Science',kind:'星系',parent:'',color:'#88ccff',x:10,y:20}
@@ -38,4 +38,26 @@ test('different real planet launches keep identity, actual viewing direction and
   restore.target[1]=100
   expect(returnOrbitPose(launch)).toEqual({position:[12,4,8],target:[1,2,.5]})
   expect(returnOrbitPose(other)).toEqual({position:[0,0,20],target:[-3,2,0]})
+})
+test('orbit launches snapshot the real recipe only, not an inferred type from name or visual metadata',()=>{
+  const recipe={version:1,visualType:'wetland-archipelago',seed:18272643} as const
+  const typed={...planet,name:'Temperate coast',color:'#88ccff',visualType:'temperate-coast',environmentRecipe:{...recipe}} as SceneBody
+  const old={...legacyPlanet,name:'岩谷高地',visualType:'rocky-highland'} as SceneBody
+  expect(persistedFlightEnvironment(old)).toBeUndefined()
+  expect(persistedFlightEnvironment({...typed,environmentRecipe:{...recipe,seed:-1}})).toBeUndefined()
+  const pose:OrbitPose={position:[9,5,2],target:[0,0,0]}
+  const launch=prepareFlightLaunch([galaxy,typed],typed.id,[0,0,0],pose,true)!
+  expect(launch.planet.id).toBe(typed.id)
+  expect(launch.planet.environmentRecipe).toEqual(recipe)
+  typed.environmentRecipe!.seed=0
+  expect(launch.planet.environmentRecipe?.seed).toBe(recipe.seed)
+  expect(prepareFlightLaunch([galaxy,old],old.id,[0,0,0],pose,true)?.planet.environmentRecipe).toBeUndefined()
+})
+test('archived bodies do not launch; restoring the same identity permits entry without changing its recipe',()=>{
+  const current={...planet,environmentRecipe:{version:1,visualType:'rocky-highland',seed:719}} as SceneBody
+  const archived={...current,archived:true} as SceneBody
+  const pose:OrbitPose={position:[9,5,2],target:[0,0,0]}
+  expect(isFlightPlanet([galaxy,archived],archived.id)).toBe(false)
+  expect(prepareFlightLaunch([galaxy,archived],archived.id,[0,0,0],pose,true)).toBeUndefined()
+  expect(prepareFlightLaunch([galaxy,current],current.id,[0,0,0],pose,true)?.planet).toEqual(current)
 })
