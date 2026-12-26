@@ -21,6 +21,7 @@ function mockNotes(){
       return note&&path===session.workspace?.path?Response.json({entityId:id,notes:[note],evidence:[],reviews:[],bodies:[],links:[]}):new Response(null,{status:404})
     }
     if(url.pathname.startsWith('/api/v1/resources/'))return Response.json({items:[]})
+    if(url.pathname==='/api/v2/maintenance/suggestions/query'&&init?.method==='POST'){const query=JSON.parse(String(init.body));expect(query.path).toBe(session.workspace?.path);expect(query.status).toBe('pending');expect(['evidence-review','missing-reference']).toContain(query.kind);return Response.json({items:[],nextCursor:null,total:0})}
     if(init?.method&&init.method!=='GET')writes.push(url.pathname)
     return new Response(null,{status:404})
   }))

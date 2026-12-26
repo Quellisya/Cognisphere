@@ -1,0 +1,114 @@
+{
+  "scope": "independent synthetic candidate graph only; no personal data and no actual proof",
+  "goal": "以 CSAPP 高速缓存为起点梳理未知知识并建立循序学习路线",
+  "firstWave": {
+    "nodes": [
+      {
+        "localKey": "cache",
+        "title": "CSAPP 高速缓存",
+        "alreadyPersonal": true
+      },
+      {
+        "localKey": "hierarchy",
+        "title": "存储层次"
+      },
+      {
+        "localKey": "locality",
+        "title": "时空局部性"
+      },
+      {
+        "localKey": "address",
+        "title": "地址映射"
+      },
+      {
+        "localKey": "virtual-memory",
+        "title": "虚拟内存"
+      },
+      {
+        "localKey": "blocking",
+        "title": "分块矩阵乘法",
+        "alreadyPersonal": true
+      },
+      {
+        "localKey": "comparison",
+        "title": "直接映射与组相联"
+      }
+    ],
+    "relations": [
+      {
+        "node": "hierarchy",
+        "target": "cache",
+        "kind": "包含"
+      },
+      {
+        "node": "locality",
+        "target": "cache",
+        "kind": "先修"
+      },
+      {
+        "node": "cache",
+        "target": "address",
+        "kind": "应用"
+      },
+      {
+        "node": "locality",
+        "target": "blocking",
+        "kind": "类比"
+      },
+      {
+        "node": "address",
+        "target": "virtual-memory",
+        "kind": "对比"
+      }
+    ]
+  },
+  "secondWave": {
+    "nodes": [
+      {
+        "localKey": "locality",
+        "title": "时空局部性"
+      },
+      {
+        "localKey": "tlb",
+        "title": "TLB地址翻译缓存"
+      },
+      {
+        "localKey": "page",
+        "title": "页表与页大小"
+      },
+      {
+        "localKey": "alias-virtual-memory",
+        "title": "虚拟内存"
+      }
+    ],
+    "relations": [
+      {
+        "node": "virtual-memory",
+        "target": "tlb",
+        "kind": "包含"
+      },
+      {
+        "node": "virtual-memory",
+        "target": "page",
+        "kind": "先修"
+      },
+      {
+        "node": "tlb",
+        "target": "cache",
+        "kind": "类比"
+      }
+    ]
+  },
+  "selection": [
+    "hierarchy",
+    "locality"
+  ],
+  "deselected": "locality",
+  "negative": {
+    "duplicateExisting": "cache",
+    "nonSelected": "page",
+    "modelGeneratedNotVerified": true,
+    "formalRelationsAutoCreated": 0,
+    "importStatus": "pending, stage=0"
+  }
+}

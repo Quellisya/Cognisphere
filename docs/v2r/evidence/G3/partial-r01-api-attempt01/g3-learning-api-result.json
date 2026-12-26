@@ -1,0 +1,921 @@
+{
+ "status": "passed",
+ "indexSHA256": "09c0c4e81a26e25327d7ec320ce9f10a1a49e44fb56975f9d2ca74624206151c",
+ "scope": "Real API isolated synthetic state and profile, no real key, no external provider",
+ "retainedSyntheticRoot": "C:\\Users\\JACK\\AppData\\Local\\Temp\\g3-rework-retained-q3za3spe",
+ "learning": {
+  "recent": {
+   "workspaceId": "3b3ff046-6208-4c0f-ae0f-f478fcc0947e",
+   "asOf": "2026-12-26T06:55:42.381331+00:00",
+   "growth": {
+    "knowledge": 5,
+    "plots": 5,
+    "districts": 3,
+    "pending": 3,
+    "construction": 2,
+    "uncertain": 0,
+    "missingIndependentUnlocks": 3,
+    "completionThreshold": null,
+    "townThreshold": null,
+    "resourceBalance": null,
+    "recentVerifiedEvidence": [
+     {
+      "taskId": "39fb4770-4980-4352-98fc-6560a6680151",
+      "knowledgeId": "c938fa30-ea46-593e-9d70-3b46819217f8",
+      "plotId": "plot:c938fa30-ea46-593e-9d70-3b46819217f8",
+      "name": "CSAPP 高速缓存",
+      "planetId": "cda0480d-ae8d-52f5-82b7-35e89b83f462",
+      "confirmedAt": "2026-12-26T06:55:40.531436+00:00"
+     }
+    ],
+    "recordedStageEvents": null
+   },
+   "learning": {
+    "recentDays": 7,
+    "recentWindowStart": "2026-12-19T06:55:42.381331+00:00",
+    "verificationAnswers": 3,
+    "independentPassedAnswers": 3,
+    "activeTaskCount": 1,
+    "completedVerifiedTaskCount": 2,
+    "recentCompletedVerifiedTasks": 1,
+    "dailyPlan": {
+     "total": 0,
+     "done": 0,
+     "due": 0,
+     "overdue": 0,
+     "minutesDue": 0
+    },
+    "recentContributionEvents": 1,
+    "reviewEvents": 0,
+    "independentCorrectReviews": 0,
+    "reviewDueCount": 2,
+    "overdueReviewCount": 2,
+    "upcomingReviewCount": 3,
+    "dueReviews": [
+     {
+      "id": "899a7f8c-7963-547e-8860-4b0d86a4f220",
+      "knowledgeId": "c6abfde1-29b4-58f8-947b-7be0dc05531e",
+      "plotId": "plot:c6abfde1-29b4-58f8-947b-7be0dc05531e",
+      "scope": "D4合成学习",
+      "dimension": "理解",
+      "standard": "明确说明",
+      "due": "2026-12-06T06:55:39.860318+00:00",
+      "overdue": true,
+      "action": "open-review"
+     },
+     {
+      "id": "551319b8-0f9f-54fb-963f-37b2101c00b0",
+      "knowledgeId": "c6abfde1-29b4-58f8-947b-7be0dc05531e",
+      "plotId": "plot:c6abfde1-29b4-58f8-947b-7be0dc05531e",
+      "scope": "D4合成学习",
+      "dimension": "应用",
+      "standard": "独立应用",
+      "due": "2026-12-06T06:55:39.919280+00:00",
+      "overdue": true,
+      "action": "open-review"
+     }
+    ],
+    "overdueDefinition": "prior-local-day"
+   },
+   "target": {
+    "plotId": "plot:c938fa30-ea46-593e-9d70-3b46819217f8",
+    "knowledgeId": "c938fa30-ea46-593e-9d70-3b46819217f8",
+    "noteId": "fb0e0fa6-f259-4d55-9806-f57fd1369d5c",
+    "name": "CSAPP 高速缓存",
+    "planetId": "cda0480d-ae8d-52f5-82b7-35e89b83f462",
+    "state": "unlocked",
+    "requiredIndependentTaskCount": 1,
+    "qualifiedTaskCount": 1,
+    "remainingIndependentTasks": 0,
+    "verificationTaskCount": 1,
+    "verificationTasks": [
+     {
+      "id": "39fb4770-4980-4352-98fc-6560a6680151",
+      "scope": "D4合成学习",
+      "criterionCount": 2,
+      "qualifiedCriteria": 2,
+      "remainingCriteria": 0,
+      "missingCriteria": [],
+      "currentQuestionPending": false
+     }
+    ],
+    "review": {
+     "knownUnits": 2,
+     "due": 0,
+     "overdue": 0,
+     "latestReviewAt": null,
+     "nextDueAt": "2026-12-27T06:55:40.484041+00:00"
+    },
+    "nextAction": "follow-construction"
+   },
+   "prosperity": {
+    "verifiedKnowledge": 2,
+    "totalKnowledge": 5,
+    "verifiedShare": 0.4,
+    "excludedUncertain": 0,
+    "officialScore": null,
+    "knowledgeRows": [
+     {
+      "knowledgeId": "c6abfde1-29b4-58f8-947b-7be0dc05531e",
+      "plotId": "plot:c6abfde1-29b4-58f8-947b-7be0dc05531e",
+      "noteId": "2366779a-b95e-4e5a-9956-3a243b3a36f9",
+      "name": "分块矩阵乘法",
+      "planetId": "191fc770-04e4-5ba9-bd6f-578d7e8685b0",
+      "state": "unlocked",
+      "qualifiedTaskCount": 1,
+      "remainingCriteria": 0,
+      "taskId": "931e8c36-93ac-4f28-8283-1e0d41cd8f62",
+      "nextDueAt": "2026-12-06T06:55:39.860318+00:00",
+      "overdue": true,
+      "review": {
+       "knownUnits": 2,
+       "due": 2,
+       "overdue": 2,
+       "latestReviewAt": null,
+       "nextDueAt": "2026-12-06T06:55:39.860318+00:00"
+      },
+      "officialScore": null
+     },
+     {
+      "knowledgeId": "e243d81c-e024-55c3-846b-dd887642599b",
+      "plotId": "plot:e243d81c-e024-55c3-846b-dd887642599b",
+      "noteId": "21a64d3b-2b5c-4b3a-8e69-c9b90f0f16b2",
+      "name": "CSAPP 虚拟内存",
+      "planetId": "cda0480d-ae8d-52f5-82b7-35e89b83f462",
+      "state": "pending",
+      "qualifiedTaskCount": 0,
+      "remainingCriteria": 1,
+      "taskId": "2e240e0d-012c-47a4-a8ce-9a55bf49a4b0",
+      "nextDueAt": "2026-12-27T06:55:41.124008+00:00",
+      "overdue": false,
+      "review": {
+       "knownUnits": 1,
+       "due": 0,
+       "overdue": 0,
+       "latestReviewAt": null,
+       "nextDueAt": "2026-12-27T06:55:41.124008+00:00"
+      },
+      "officialScore": null
+     },
+     {
+      "knowledgeId": "46b68d61-70a6-54de-ad8c-8736adc834a9",
+      "plotId": "plot:46b68d61-70a6-54de-ad8c-8736adc834a9",
+      "noteId": "884024db-daed-4d4f-8774-19635de9ae5e",
+      "name": "CSAPP 输入输出",
+      "planetId": "cda0480d-ae8d-52f5-82b7-35e89b83f462",
+      "state": "pending",
+      "qualifiedTaskCount": 0,
+      "remainingCriteria": null,
+      "taskId": null,
+      "nextDueAt": null,
+      "overdue": null,
+      "review": {
+       "knownUnits": 0,
+       "due": 0,
+       "overdue": 0,
+       "latestReviewAt": null,
+       "nextDueAt": null
+      },
+      "officialScore": null
+     },
+     {
+      "knowledgeId": "25985003-afe6-5973-ad3b-0b7d83b254e2",
+      "plotId": "plot:25985003-afe6-5973-ad3b-0b7d83b254e2",
+      "noteId": "22883de2-3f6b-4b74-886a-e7fddc94f691",
+      "name": "整数运算",
+      "planetId": "6f29d2a0-0ee6-5ab3-a107-af2f673d2749",
+      "state": "pending",
+      "qualifiedTaskCount": 0,
+      "remainingCriteria": null,
+      "taskId": null,
+      "nextDueAt": null,
+      "overdue": null,
+      "review": {
+       "knownUnits": 0,
+       "due": 0,
+       "overdue": 0,
+       "latestReviewAt": null,
+       "nextDueAt": null
+      },
+      "officialScore": null
+     },
+     {
+      "knowledgeId": "c938fa30-ea46-593e-9d70-3b46819217f8",
+      "plotId": "plot:c938fa30-ea46-593e-9d70-3b46819217f8",
+      "noteId": "fb0e0fa6-f259-4d55-9806-f57fd1369d5c",
+      "name": "CSAPP 高速缓存",
+      "planetId": "cda0480d-ae8d-52f5-82b7-35e89b83f462",
+      "state": "unlocked",
+      "qualifiedTaskCount": 1,
+      "remainingCriteria": 0,
+      "taskId": "39fb4770-4980-4352-98fc-6560a6680151",
+      "nextDueAt": "2026-12-27T06:55:40.484041+00:00",
+      "overdue": false,
+      "review": {
+       "knownUnits": 2,
+       "due": 0,
+       "overdue": 0,
+       "latestReviewAt": null,
+       "nextDueAt": "2026-12-27T06:55:40.484041+00:00"
+      },
+      "officialScore": null
+     }
+    ],
+    "knowledgeRowsTotal": 5
+   }
+  },
+  "old": {
+   "workspaceId": "3b3ff046-6208-4c0f-ae0f-f478fcc0947e",
+   "asOf": "2026-12-26T06:55:42.393315+00:00",
+   "growth": {
+    "knowledge": 5,
+    "plots": 5,
+    "districts": 3,
+    "pending": 3,
+    "construction": 2,
+    "uncertain": 0,
+    "missingIndependentUnlocks": 3,
+    "completionThreshold": null,
+    "townThreshold": null,
+    "resourceBalance": null,
+    "recentVerifiedEvidence": [
+     {
+      "taskId": "39fb4770-4980-4352-98fc-6560a6680151",
+      "knowledgeId": "c938fa30-ea46-593e-9d70-3b46819217f8",
+      "plotId": "plot:c938fa30-ea46-593e-9d70-3b46819217f8",
+      "name": "CSAPP 高速缓存",
+      "planetId": "cda0480d-ae8d-52f5-82b7-35e89b83f462",
+      "confirmedAt": "2026-12-26T06:55:40.531436+00:00"
+     }
+    ],
+    "recordedStageEvents": null
+   },
+   "learning": {
+    "recentDays": 7,
+    "recentWindowStart": "2026-12-19T06:55:42.393315+00:00",
+    "verificationAnswers": 3,
+    "independentPassedAnswers": 3,
+    "activeTaskCount": 1,
+    "completedVerifiedTaskCount": 2,
+    "recentCompletedVerifiedTasks": 1,
+    "dailyPlan": {
+     "total": 0,
+     "done": 0,
+     "due": 0,
+     "overdue": 0,
+     "minutesDue": 0
+    },
+    "recentContributionEvents": 1,
+    "reviewEvents": 0,
+    "independentCorrectReviews": 0,
+    "reviewDueCount": 2,
+    "overdueReviewCount": 2,
+    "upcomingReviewCount": 3,
+    "dueReviews": [
+     {
+      "id": "899a7f8c-7963-547e-8860-4b0d86a4f220",
+      "knowledgeId": "c6abfde1-29b4-58f8-947b-7be0dc05531e",
+      "plotId": "plot:c6abfde1-29b4-58f8-947b-7be0dc05531e",
+      "scope": "D4合成学习",
+      "dimension": "理解",
+      "standard": "明确说明",
+      "due": "2026-12-06T06:55:39.860318+00:00",
+      "overdue": true,
+      "action": "open-review"
+     },
+     {
+      "id": "551319b8-0f9f-54fb-963f-37b2101c00b0",
+      "knowledgeId": "c6abfde1-29b4-58f8-947b-7be0dc05531e",
+      "plotId": "plot:c6abfde1-29b4-58f8-947b-7be0dc05531e",
+      "scope": "D4合成学习",
+      "dimension": "应用",
+      "standard": "独立应用",
+      "due": "2026-12-06T06:55:39.919280+00:00",
+      "overdue": true,
+      "action": "open-review"
+     }
+    ],
+    "overdueDefinition": "prior-local-day"
+   },
+   "target": {
+    "plotId": "plot:c6abfde1-29b4-58f8-947b-7be0dc05531e",
+    "knowledgeId": "c6abfde1-29b4-58f8-947b-7be0dc05531e",
+    "noteId": "2366779a-b95e-4e5a-9956-3a243b3a36f9",
+    "name": "分块矩阵乘法",
+    "planetId": "191fc770-04e4-5ba9-bd6f-578d7e8685b0",
+    "state": "unlocked",
+    "requiredIndependentTaskCount": 1,
+    "qualifiedTaskCount": 1,
+    "remainingIndependentTasks": 0,
+    "verificationTaskCount": 1,
+    "verificationTasks": [
+     {
+      "id": "931e8c36-93ac-4f28-8283-1e0d41cd8f62",
+      "scope": "D4合成学习",
+      "criterionCount": 2,
+      "qualifiedCriteria": 2,
+      "remainingCriteria": 0,
+      "missingCriteria": [],
+      "currentQuestionPending": false
+     }
+    ],
+    "review": {
+     "knownUnits": 2,
+     "due": 2,
+     "overdue": 2,
+     "latestReviewAt": null,
+     "nextDueAt": "2026-12-06T06:55:39.860318+00:00"
+    },
+    "nextAction": "follow-construction"
+   },
+   "prosperity": {
+    "verifiedKnowledge": 2,
+    "totalKnowledge": 5,
+    "verifiedShare": 0.4,
+    "excludedUncertain": 0,
+    "officialScore": null,
+    "knowledgeRows": [
+     {
+      "knowledgeId": "c6abfde1-29b4-58f8-947b-7be0dc05531e",
+      "plotId": "plot:c6abfde1-29b4-58f8-947b-7be0dc05531e",
+      "noteId": "2366779a-b95e-4e5a-9956-3a243b3a36f9",
+      "name": "分块矩阵乘法",
+      "planetId": "191fc770-04e4-5ba9-bd6f-578d7e8685b0",
+      "state": "unlocked",
+      "qualifiedTaskCount": 1,
+      "remainingCriteria": 0,
+      "taskId": "931e8c36-93ac-4f28-8283-1e0d41cd8f62",
+      "nextDueAt": "2026-12-06T06:55:39.860318+00:00",
+      "overdue": true,
+      "review": {
+       "knownUnits": 2,
+       "due": 2,
+       "overdue": 2,
+       "latestReviewAt": null,
+       "nextDueAt": "2026-12-06T06:55:39.860318+00:00"
+      },
+      "officialScore": null
+     },
+     {
+      "knowledgeId": "e243d81c-e024-55c3-846b-dd887642599b",
+      "plotId": "plot:e243d81c-e024-55c3-846b-dd887642599b",
+      "noteId": "21a64d3b-2b5c-4b3a-8e69-c9b90f0f16b2",
+      "name": "CSAPP 虚拟内存",
+      "planetId": "cda0480d-ae8d-52f5-82b7-35e89b83f462",
+      "state": "pending",
+      "qualifiedTaskCount": 0,
+      "remainingCriteria": 1,
+      "taskId": "2e240e0d-012c-47a4-a8ce-9a55bf49a4b0",
+      "nextDueAt": "2026-12-27T06:55:41.124008+00:00",
+      "overdue": false,
+      "review": {
+       "knownUnits": 1,
+       "due": 0,
+       "overdue": 0,
+       "latestReviewAt": null,
+       "nextDueAt": "2026-12-27T06:55:41.124008+00:00"
+      },
+      "officialScore": null
+     },
+     {
+      "knowledgeId": "46b68d61-70a6-54de-ad8c-8736adc834a9",
+      "plotId": "plot:46b68d61-70a6-54de-ad8c-8736adc834a9",
+      "noteId": "884024db-daed-4d4f-8774-19635de9ae5e",
+      "name": "CSAPP 输入输出",
+      "planetId": "cda0480d-ae8d-52f5-82b7-35e89b83f462",
+      "state": "pending",
+      "qualifiedTaskCount": 0,
+      "remainingCriteria": null,
+      "taskId": null,
+      "nextDueAt": null,
+      "overdue": null,
+      "review": {
+       "knownUnits": 0,
+       "due": 0,
+       "overdue": 0,
+       "latestReviewAt": null,
+       "nextDueAt": null
+      },
+      "officialScore": null
+     },
+     {
+      "knowledgeId": "25985003-afe6-5973-ad3b-0b7d83b254e2",
+      "plotId": "plot:25985003-afe6-5973-ad3b-0b7d83b254e2",
+      "noteId": "22883de2-3f6b-4b74-886a-e7fddc94f691",
+      "name": "整数运算",
+      "planetId": "6f29d2a0-0ee6-5ab3-a107-af2f673d2749",
+      "state": "pending",
+      "qualifiedTaskCount": 0,
+      "remainingCriteria": null,
+      "taskId": null,
+      "nextDueAt": null,
+      "overdue": null,
+      "review": {
+       "knownUnits": 0,
+       "due": 0,
+       "overdue": 0,
+       "latestReviewAt": null,
+       "nextDueAt": null
+      },
+      "officialScore": null
+     },
+     {
+      "knowledgeId": "c938fa30-ea46-593e-9d70-3b46819217f8",
+      "plotId": "plot:c938fa30-ea46-593e-9d70-3b46819217f8",
+      "noteId": "fb0e0fa6-f259-4d55-9806-f57fd1369d5c",
+      "name": "CSAPP 高速缓存",
+      "planetId": "cda0480d-ae8d-52f5-82b7-35e89b83f462",
+      "state": "unlocked",
+      "qualifiedTaskCount": 1,
+      "remainingCriteria": 0,
+      "taskId": "39fb4770-4980-4352-98fc-6560a6680151",
+      "nextDueAt": "2026-12-27T06:55:40.484041+00:00",
+      "overdue": false,
+      "review": {
+       "knownUnits": 2,
+       "due": 0,
+       "overdue": 0,
+       "latestReviewAt": null,
+       "nextDueAt": "2026-12-27T06:55:40.484041+00:00"
+      },
+      "officialScore": null
+     }
+    ],
+    "knowledgeRowsTotal": 5
+   }
+  },
+  "partial": {
+   "workspaceId": "3b3ff046-6208-4c0f-ae0f-f478fcc0947e",
+   "asOf": "2026-12-26T06:55:42.405661+00:00",
+   "growth": {
+    "knowledge": 5,
+    "plots": 5,
+    "districts": 3,
+    "pending": 3,
+    "construction": 2,
+    "uncertain": 0,
+    "missingIndependentUnlocks": 3,
+    "completionThreshold": null,
+    "townThreshold": null,
+    "resourceBalance": null,
+    "recentVerifiedEvidence": [
+     {
+      "taskId": "39fb4770-4980-4352-98fc-6560a6680151",
+      "knowledgeId": "c938fa30-ea46-593e-9d70-3b46819217f8",
+      "plotId": "plot:c938fa30-ea46-593e-9d70-3b46819217f8",
+      "name": "CSAPP 高速缓存",
+      "planetId": "cda0480d-ae8d-52f5-82b7-35e89b83f462",
+      "confirmedAt": "2026-12-26T06:55:40.531436+00:00"
+     }
+    ],
+    "recordedStageEvents": null
+   },
+   "learning": {
+    "recentDays": 7,
+    "recentWindowStart": "2026-12-19T06:55:42.405661+00:00",
+    "verificationAnswers": 3,
+    "independentPassedAnswers": 3,
+    "activeTaskCount": 1,
+    "completedVerifiedTaskCount": 2,
+    "recentCompletedVerifiedTasks": 1,
+    "dailyPlan": {
+     "total": 0,
+     "done": 0,
+     "due": 0,
+     "overdue": 0,
+     "minutesDue": 0
+    },
+    "recentContributionEvents": 1,
+    "reviewEvents": 0,
+    "independentCorrectReviews": 0,
+    "reviewDueCount": 2,
+    "overdueReviewCount": 2,
+    "upcomingReviewCount": 3,
+    "dueReviews": [
+     {
+      "id": "899a7f8c-7963-547e-8860-4b0d86a4f220",
+      "knowledgeId": "c6abfde1-29b4-58f8-947b-7be0dc05531e",
+      "plotId": "plot:c6abfde1-29b4-58f8-947b-7be0dc05531e",
+      "scope": "D4合成学习",
+      "dimension": "理解",
+      "standard": "明确说明",
+      "due": "2026-12-06T06:55:39.860318+00:00",
+      "overdue": true,
+      "action": "open-review"
+     },
+     {
+      "id": "551319b8-0f9f-54fb-963f-37b2101c00b0",
+      "knowledgeId": "c6abfde1-29b4-58f8-947b-7be0dc05531e",
+      "plotId": "plot:c6abfde1-29b4-58f8-947b-7be0dc05531e",
+      "scope": "D4合成学习",
+      "dimension": "应用",
+      "standard": "独立应用",
+      "due": "2026-12-06T06:55:39.919280+00:00",
+      "overdue": true,
+      "action": "open-review"
+     }
+    ],
+    "overdueDefinition": "prior-local-day"
+   },
+   "target": {
+    "plotId": "plot:e243d81c-e024-55c3-846b-dd887642599b",
+    "knowledgeId": "e243d81c-e024-55c3-846b-dd887642599b",
+    "noteId": "21a64d3b-2b5c-4b3a-8e69-c9b90f0f16b2",
+    "name": "CSAPP 虚拟内存",
+    "planetId": "cda0480d-ae8d-52f5-82b7-35e89b83f462",
+    "state": "pending",
+    "requiredIndependentTaskCount": 1,
+    "qualifiedTaskCount": 0,
+    "remainingIndependentTasks": 1,
+    "verificationTaskCount": 1,
+    "verificationTasks": [
+     {
+      "id": "2e240e0d-012c-47a4-a8ce-9a55bf49a4b0",
+      "scope": "G3合成虚拟内存",
+      "criterionCount": 2,
+      "qualifiedCriteria": 1,
+      "remainingCriteria": 1,
+      "missingCriteria": [
+       {
+        "dimension": "应用",
+        "standard": "独立应用"
+       }
+      ],
+      "currentQuestionPending": false
+     }
+    ],
+    "review": {
+     "knownUnits": 1,
+     "due": 0,
+     "overdue": 0,
+     "latestReviewAt": null,
+     "nextDueAt": "2026-12-27T06:55:41.124008+00:00"
+    },
+    "nextAction": "open-verification"
+   },
+   "prosperity": {
+    "verifiedKnowledge": 2,
+    "totalKnowledge": 5,
+    "verifiedShare": 0.4,
+    "excludedUncertain": 0,
+    "officialScore": null,
+    "knowledgeRows": [
+     {
+      "knowledgeId": "c6abfde1-29b4-58f8-947b-7be0dc05531e",
+      "plotId": "plot:c6abfde1-29b4-58f8-947b-7be0dc05531e",
+      "noteId": "2366779a-b95e-4e5a-9956-3a243b3a36f9",
+      "name": "分块矩阵乘法",
+      "planetId": "191fc770-04e4-5ba9-bd6f-578d7e8685b0",
+      "state": "unlocked",
+      "qualifiedTaskCount": 1,
+      "remainingCriteria": 0,
+      "taskId": "931e8c36-93ac-4f28-8283-1e0d41cd8f62",
+      "nextDueAt": "2026-12-06T06:55:39.860318+00:00",
+      "overdue": true,
+      "review": {
+       "knownUnits": 2,
+       "due": 2,
+       "overdue": 2,
+       "latestReviewAt": null,
+       "nextDueAt": "2026-12-06T06:55:39.860318+00:00"
+      },
+      "officialScore": null
+     },
+     {
+      "knowledgeId": "e243d81c-e024-55c3-846b-dd887642599b",
+      "plotId": "plot:e243d81c-e024-55c3-846b-dd887642599b",
+      "noteId": "21a64d3b-2b5c-4b3a-8e69-c9b90f0f16b2",
+      "name": "CSAPP 虚拟内存",
+      "planetId": "cda0480d-ae8d-52f5-82b7-35e89b83f462",
+      "state": "pending",
+      "qualifiedTaskCount": 0,
+      "remainingCriteria": 1,
+      "taskId": "2e240e0d-012c-47a4-a8ce-9a55bf49a4b0",
+      "nextDueAt": "2026-12-27T06:55:41.124008+00:00",
+      "overdue": false,
+      "review": {
+       "knownUnits": 1,
+       "due": 0,
+       "overdue": 0,
+       "latestReviewAt": null,
+       "nextDueAt": "2026-12-27T06:55:41.124008+00:00"
+      },
+      "officialScore": null
+     },
+     {
+      "knowledgeId": "46b68d61-70a6-54de-ad8c-8736adc834a9",
+      "plotId": "plot:46b68d61-70a6-54de-ad8c-8736adc834a9",
+      "noteId": "884024db-daed-4d4f-8774-19635de9ae5e",
+      "name": "CSAPP 输入输出",
+      "planetId": "cda0480d-ae8d-52f5-82b7-35e89b83f462",
+      "state": "pending",
+      "qualifiedTaskCount": 0,
+      "remainingCriteria": null,
+      "taskId": null,
+      "nextDueAt": null,
+      "overdue": null,
+      "review": {
+       "knownUnits": 0,
+       "due": 0,
+       "overdue": 0,
+       "latestReviewAt": null,
+       "nextDueAt": null
+      },
+      "officialScore": null
+     },
+     {
+      "knowledgeId": "25985003-afe6-5973-ad3b-0b7d83b254e2",
+      "plotId": "plot:25985003-afe6-5973-ad3b-0b7d83b254e2",
+      "noteId": "22883de2-3f6b-4b74-886a-e7fddc94f691",
+      "name": "整数运算",
+      "planetId": "6f29d2a0-0ee6-5ab3-a107-af2f673d2749",
+      "state": "pending",
+      "qualifiedTaskCount": 0,
+      "remainingCriteria": null,
+      "taskId": null,
+      "nextDueAt": null,
+      "overdue": null,
+      "review": {
+       "knownUnits": 0,
+       "due": 0,
+       "overdue": 0,
+       "latestReviewAt": null,
+       "nextDueAt": null
+      },
+      "officialScore": null
+     },
+     {
+      "knowledgeId": "c938fa30-ea46-593e-9d70-3b46819217f8",
+      "plotId": "plot:c938fa30-ea46-593e-9d70-3b46819217f8",
+      "noteId": "fb0e0fa6-f259-4d55-9806-f57fd1369d5c",
+      "name": "CSAPP 高速缓存",
+      "planetId": "cda0480d-ae8d-52f5-82b7-35e89b83f462",
+      "state": "unlocked",
+      "qualifiedTaskCount": 1,
+      "remainingCriteria": 0,
+      "taskId": "39fb4770-4980-4352-98fc-6560a6680151",
+      "nextDueAt": "2026-12-27T06:55:40.484041+00:00",
+      "overdue": false,
+      "review": {
+       "knownUnits": 2,
+       "due": 0,
+       "overdue": 0,
+       "latestReviewAt": null,
+       "nextDueAt": "2026-12-27T06:55:40.484041+00:00"
+      },
+      "officialScore": null
+     }
+    ],
+    "knowledgeRowsTotal": 5
+   }
+  },
+  "notStarted": {
+   "workspaceId": "3b3ff046-6208-4c0f-ae0f-f478fcc0947e",
+   "asOf": "2026-12-26T06:55:42.417536+00:00",
+   "growth": {
+    "knowledge": 5,
+    "plots": 5,
+    "districts": 3,
+    "pending": 3,
+    "construction": 2,
+    "uncertain": 0,
+    "missingIndependentUnlocks": 3,
+    "completionThreshold": null,
+    "townThreshold": null,
+    "resourceBalance": null,
+    "recentVerifiedEvidence": [
+     {
+      "taskId": "39fb4770-4980-4352-98fc-6560a6680151",
+      "knowledgeId": "c938fa30-ea46-593e-9d70-3b46819217f8",
+      "plotId": "plot:c938fa30-ea46-593e-9d70-3b46819217f8",
+      "name": "CSAPP 高速缓存",
+      "planetId": "cda0480d-ae8d-52f5-82b7-35e89b83f462",
+      "confirmedAt": "2026-12-26T06:55:40.531436+00:00"
+     }
+    ],
+    "recordedStageEvents": null
+   },
+   "learning": {
+    "recentDays": 7,
+    "recentWindowStart": "2026-12-19T06:55:42.417536+00:00",
+    "verificationAnswers": 3,
+    "independentPassedAnswers": 3,
+    "activeTaskCount": 1,
+    "completedVerifiedTaskCount": 2,
+    "recentCompletedVerifiedTasks": 1,
+    "dailyPlan": {
+     "total": 0,
+     "done": 0,
+     "due": 0,
+     "overdue": 0,
+     "minutesDue": 0
+    },
+    "recentContributionEvents": 1,
+    "reviewEvents": 0,
+    "independentCorrectReviews": 0,
+    "reviewDueCount": 2,
+    "overdueReviewCount": 2,
+    "upcomingReviewCount": 3,
+    "dueReviews": [
+     {
+      "id": "899a7f8c-7963-547e-8860-4b0d86a4f220",
+      "knowledgeId": "c6abfde1-29b4-58f8-947b-7be0dc05531e",
+      "plotId": "plot:c6abfde1-29b4-58f8-947b-7be0dc05531e",
+      "scope": "D4合成学习",
+      "dimension": "理解",
+      "standard": "明确说明",
+      "due": "2026-12-06T06:55:39.860318+00:00",
+      "overdue": true,
+      "action": "open-review"
+     },
+     {
+      "id": "551319b8-0f9f-54fb-963f-37b2101c00b0",
+      "knowledgeId": "c6abfde1-29b4-58f8-947b-7be0dc05531e",
+      "plotId": "plot:c6abfde1-29b4-58f8-947b-7be0dc05531e",
+      "scope": "D4合成学习",
+      "dimension": "应用",
+      "standard": "独立应用",
+      "due": "2026-12-06T06:55:39.919280+00:00",
+      "overdue": true,
+      "action": "open-review"
+     }
+    ],
+    "overdueDefinition": "prior-local-day"
+   },
+   "target": {
+    "plotId": "plot:46b68d61-70a6-54de-ad8c-8736adc834a9",
+    "knowledgeId": "46b68d61-70a6-54de-ad8c-8736adc834a9",
+    "noteId": "884024db-daed-4d4f-8774-19635de9ae5e",
+    "name": "CSAPP 输入输出",
+    "planetId": "cda0480d-ae8d-52f5-82b7-35e89b83f462",
+    "state": "pending",
+    "requiredIndependentTaskCount": 1,
+    "qualifiedTaskCount": 0,
+    "remainingIndependentTasks": 1,
+    "verificationTaskCount": 0,
+    "verificationTasks": [],
+    "review": {
+     "knownUnits": 0,
+     "due": 0,
+     "overdue": 0,
+     "latestReviewAt": null,
+     "nextDueAt": null
+    },
+    "nextAction": "create-verification"
+   },
+   "prosperity": {
+    "verifiedKnowledge": 2,
+    "totalKnowledge": 5,
+    "verifiedShare": 0.4,
+    "excludedUncertain": 0,
+    "officialScore": null,
+    "knowledgeRows": [
+     {
+      "knowledgeId": "c6abfde1-29b4-58f8-947b-7be0dc05531e",
+      "plotId": "plot:c6abfde1-29b4-58f8-947b-7be0dc05531e",
+      "noteId": "2366779a-b95e-4e5a-9956-3a243b3a36f9",
+      "name": "分块矩阵乘法",
+      "planetId": "191fc770-04e4-5ba9-bd6f-578d7e8685b0",
+      "state": "unlocked",
+      "qualifiedTaskCount": 1,
+      "remainingCriteria": 0,
+      "taskId": "931e8c36-93ac-4f28-8283-1e0d41cd8f62",
+      "nextDueAt": "2026-12-06T06:55:39.860318+00:00",
+      "overdue": true,
+      "review": {
+       "knownUnits": 2,
+       "due": 2,
+       "overdue": 2,
+       "latestReviewAt": null,
+       "nextDueAt": "2026-12-06T06:55:39.860318+00:00"
+      },
+      "officialScore": null
+     },
+     {
+      "knowledgeId": "e243d81c-e024-55c3-846b-dd887642599b",
+      "plotId": "plot:e243d81c-e024-55c3-846b-dd887642599b",
+      "noteId": "21a64d3b-2b5c-4b3a-8e69-c9b90f0f16b2",
+      "name": "CSAPP 虚拟内存",
+      "planetId": "cda0480d-ae8d-52f5-82b7-35e89b83f462",
+      "state": "pending",
+      "qualifiedTaskCount": 0,
+      "remainingCriteria": 1,
+      "taskId": "2e240e0d-012c-47a4-a8ce-9a55bf49a4b0",
+      "nextDueAt": "2026-12-27T06:55:41.124008+00:00",
+      "overdue": false,
+      "review": {
+       "knownUnits": 1,
+       "due": 0,
+       "overdue": 0,
+       "latestReviewAt": null,
+       "nextDueAt": "2026-12-27T06:55:41.124008+00:00"
+      },
+      "officialScore": null
+     },
+     {
+      "knowledgeId": "46b68d61-70a6-54de-ad8c-8736adc834a9",
+      "plotId": "plot:46b68d61-70a6-54de-ad8c-8736adc834a9",
+      "noteId": "884024db-daed-4d4f-8774-19635de9ae5e",
+      "name": "CSAPP 输入输出",
+      "planetId": "cda0480d-ae8d-52f5-82b7-35e89b83f462",
+      "state": "pending",
+      "qualifiedTaskCount": 0,
+      "remainingCriteria": null,
+      "taskId": null,
+      "nextDueAt": null,
+      "overdue": null,
+      "review": {
+       "knownUnits": 0,
+       "due": 0,
+       "overdue": 0,
+       "latestReviewAt": null,
+       "nextDueAt": null
+      },
+      "officialScore": null
+     },
+     {
+      "knowledgeId": "25985003-afe6-5973-ad3b-0b7d83b254e2",
+      "plotId": "plot:25985003-afe6-5973-ad3b-0b7d83b254e2",
+      "noteId": "22883de2-3f6b-4b74-886a-e7fddc94f691",
+      "name": "整数运算",
+      "planetId": "6f29d2a0-0ee6-5ab3-a107-af2f673d2749",
+      "state": "pending",
+      "qualifiedTaskCount": 0,
+      "remainingCriteria": null,
+      "taskId": null,
+      "nextDueAt": null,
+      "overdue": null,
+      "review": {
+       "knownUnits": 0,
+       "due": 0,
+       "overdue": 0,
+       "latestReviewAt": null,
+       "nextDueAt": null
+      },
+      "officialScore": null
+     },
+     {
+      "knowledgeId": "c938fa30-ea46-593e-9d70-3b46819217f8",
+      "plotId": "plot:c938fa30-ea46-593e-9d70-3b46819217f8",
+      "noteId": "fb0e0fa6-f259-4d55-9806-f57fd1369d5c",
+      "name": "CSAPP 高速缓存",
+      "planetId": "cda0480d-ae8d-52f5-82b7-35e89b83f462",
+      "state": "unlocked",
+      "qualifiedTaskCount": 1,
+      "remainingCriteria": 0,
+      "taskId": "39fb4770-4980-4352-98fc-6560a6680151",
+      "nextDueAt": "2026-12-27T06:55:40.484041+00:00",
+      "overdue": false,
+      "review": {
+       "knownUnits": 2,
+       "due": 0,
+       "overdue": 0,
+       "latestReviewAt": null,
+       "nextDueAt": "2026-12-27T06:55:40.484041+00:00"
+      },
+      "officialScore": null
+     }
+    ],
+    "knowledgeRowsTotal": 5
+   }
+  },
+  "pathRejected": 409,
+  "missingRejected": 404,
+  "zeroBusinessWrite": true
+ },
+ "profiles": {
+  "onlineDummyConfigAccepted": true,
+  "noKeyEcho": true,
+  "paidWithoutConsentRejected": 403,
+  "localConfiguration": {
+   "mode": "local",
+   "model": "G3-ACTUAL-SYNTHETIC",
+   "localModel": "G3-ACTUAL-SYNTHETIC",
+   "onlineModel": "qa-unreachable",
+   "endpoint": "http://127.0.0.1:58029/v1",
+   "address": "https://example.invalid/v1",
+   "configured": true,
+   "onlineConfigured": false,
+   "persistent": true,
+   "connection": "untested",
+   "nativeTools": "untested",
+   "revision": 3,
+   "legacyAvailable": false
+  },
+  "actualConnection": {
+   "kind": "connection",
+   "status": "ok",
+   "message": "连接成功（仅测试文本）"
+  },
+  "actualNativeTools": {
+   "kind": "native-tools",
+   "status": "supported",
+   "message": "原生工具调用协议探测通过（未执行任何工具）"
+  },
+  "actualOrdinaryReply": "【本地合成协议回复，非真实模型】建议复习高速缓存局部性；此处只是待审建议，不代表完成。",
+  "localSyntheticCalls": 3,
+  "paidExternalCalls": 0,
+  "zeroBusinessWrite": true
+ },
+ "sameProductionHashes": true
+}

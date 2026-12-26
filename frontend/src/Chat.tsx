@@ -20,6 +20,8 @@ import {useC6ChatJournal} from './C6ChatJournal'
 import type {C6Settings,C6Turn} from './C6MemoryClient'
 import {D2GuideSuggestionHint} from './D2GuideSuggestionHint'
 import type {D2MaintenanceTarget} from './D2MaintenanceClient'
+import type {G3KnowledgeMapTarget} from './G3KnowledgeMapClient'
+import {g3KnowledgeMapIntent} from './G3KnowledgeMapIntent'
 type RecommendedMode='planet'|'domain'|'relation'|'analysis'|'study'
 type ReplyOrigin={replyId:string;receipt:string}
 type GuideMessage={question:string;answer:string;rawReply?:string;origin?:ReplyOrigin;proposalId?:string;domainProposalId?:string;domainMode?:'planet'|'domain'}
@@ -37,7 +39,7 @@ export function Chat(props:Parameters<typeof Conversation>[0]) {
   return <Conversation key={JSON.stringify([props.path??null,props.workspaceIdentity??null])} {...props}/>
 }
 
-function Conversation({settingsRequest=0,token,path,commit,bodies=[],locate,onLocateKnowledge,scopedGuide=false,workspaceIdentity,onOpenSuggestions,onNotesChanged,onOpenProposal,onOpenDomain,onOpenAnalysis,persona,guideForm='icon',onGuideFormChange,guideContext='workbench',guideVisible=true,allowGuide3D=false,conversationRequest,journalRevision,onOpenJournal}: {settingsRequest?:number,locate:(body:Body)=>void,bodies?:Body[],token:string,path?:string,commit?:(added:Body[])=>Promise<void>,onLocateKnowledge?:(plot:import('./V2RSurfaceClient').KnowledgePlot)=>void,scopedGuide?:boolean,workspaceIdentity?:string,onOpenSuggestions?:(target?:D2MaintenanceTarget)=>void,onNotesChanged?:()=>void,onOpenProposal?:(id:string)=>void,onOpenDomain?:(target:{proposalId?:string;initialMode?:'planet'|'domain';initialTitle?:string})=>void,onOpenAnalysis?:(target:{scopeId:string;skillId:string;skillVersion:number;initialPrompt:string;initialMode?:'chapters'|'analogy'|'planning'})=>void,persona?:C6Settings,guideForm?:C6GuideForm,onGuideFormChange?:(form:C6GuideForm)=>void,guideContext?:'workbench'|'star-map'|'reading',guideVisible?:boolean,allowGuide3D?:boolean,conversationRequest?:{id:string;serial:number},journalRevision?:number,onOpenJournal?:(tab:'tasks'|'memory'|'settings',scopeId?:string)=>void}) {
+function Conversation({settingsRequest=0,token,path,commit,bodies=[],locate,onLocateKnowledge,scopedGuide=false,workspaceIdentity,onOpenSuggestions,onNotesChanged,onOpenProposal,onOpenDomain,onOpenAnalysis,onOpenAnalysisHub,onOpenApprovalHub,onOpenKnowledgeMap,persona,guideForm='icon',onGuideFormChange,guideContext='workbench',guideVisible=true,allowGuide3D=false,conversationRequest,journalRevision,onOpenJournal}: {settingsRequest?:number,locate:(body:Body)=>void,bodies?:Body[],token:string,path?:string,commit?:(added:Body[])=>Promise<void>,onLocateKnowledge?:(plot:import('./V2RSurfaceClient').KnowledgePlot)=>void,scopedGuide?:boolean,workspaceIdentity?:string,onOpenSuggestions?:(target?:D2MaintenanceTarget)=>void,onNotesChanged?:()=>void,onOpenProposal?:(id:string)=>void,onOpenDomain?:(target:{proposalId?:string;initialMode?:'planet'|'domain';initialTitle?:string})=>void,onOpenAnalysis?:(target:{scopeId:string;skillId:string;skillVersion:number;initialPrompt:string;initialMode?:'chapters'|'analogy'|'planning'})=>void,onOpenAnalysisHub?:()=>void,onOpenApprovalHub?:()=>void,onOpenKnowledgeMap?:(target?:G3KnowledgeMapTarget)=>void,persona?:C6Settings,guideForm?:C6GuideForm,onGuideFormChange?:(form:C6GuideForm)=>void,guideContext?:'workbench'|'star-map'|'reading',guideVisible?:boolean,allowGuide3D?:boolean,conversationRequest?:{id:string;serial:number},journalRevision?:number,onOpenJournal?:(tab:'tasks'|'memory'|'settings',scopeId?:string)=>void}) {
   const t=useText()
   const scoped=!!(scopedGuide&&path)
   const scope=path?'?path='+encodeURIComponent(path):''
@@ -206,6 +208,7 @@ function Conversation({settingsRequest=0,token,path,commit,bodies=[],locate,onLo
     if(!scoped){preview(undefined);setTree(undefined);remember([])}
   },[service,model])
   const naturalRecommendation=scoped?recommendationIntent(prompt):'none'
+  const knowledgeMapIntent=scoped&&onOpenKnowledgeMap?g3KnowledgeMapIntent(prompt):'none'
   const asksRecall=scoped&&/上次.{0,16}(?:定了什么|目标|讨论|决定|说过|做了什么)|还有什么没做|回忆上次|你(?:还)?记得|我(?:以前|之前)的?学习目标/i.test(prompt)
   async function send(test: boolean, galaxy=false, structure=false, longTerm=false, analogy=false, proposalMode=false,domainMode?:'planet'|'domain') {
 
@@ -228,6 +231,11 @@ function Conversation({settingsRequest=0,token,path,commit,bodies=[],locate,onLo
       if(accessScope||materialGrant)return show('当前资料任务已有独立范围；请先退出任务，再向本地记忆询问跨会话历史。')
       wait(true);try{answer(await journal.recallPrompt(prompt))}catch(e){show(e instanceof Error?e.message:'本地回忆读取失败。')}finally{journal.resetGrant();wait(false)};return
     }
+    if(scoped&&ordinary&&!proposalMode&&!domainMode&&knowledgeMapIntent!=='none'&&onOpenKnowledgeMap){
+      if(activeSkill||materialGrant||journal.grant)return show('本次知识拓展图只发送明确目标与焦点。请先解除其他 Skill、片段或记忆授权，再打开独立预览；未调用模型。')
+      onOpenKnowledgeMap({...(accessScope&&!accessScope.parentId?{scopeId:accessScope.id}:{}),...(knowledgeMapIntent==='generate'?{goal:prompt.trim()}:{})})
+      return show('已打开 AI 知识拓展图。请选择真实范围、目标和预算，并查看独立外发预览；未调用模型或写入知识，原草稿保留。')
+    }
     if(scoped&&ordinary&&!proposalMode&&!domainMode&&!explicitSkill&&naturalRecommendation!=='none'){
       if(naturalRecommendation==='clarify')return show('请明确这次希望建立、分析或规划的具体对象；未调用模型，也未创建候选。')
       showTools(true)
@@ -242,7 +250,7 @@ function Conversation({settingsRequest=0,token,path,commit,bodies=[],locate,onLo
     if(proposalMode&&(!canPropose||!explicitSkill||personal.context.memories.length||materialGrant))return show('请在已授权的父任务中明确选择关系 Skill；不能把其他记忆或资料合并发送。')
     if(domainMode&&(!canProposeDomain||!explicitSkill||personal.context.memories.length||materialGrant||domainMode==='domain'&&!domainSkill))return show('请明确选择有对应能力且已授权的父任务 Skill；其他记忆和资料不能合并发送。')
     if (ordinary && intent!=='chat') clarify(undefined)
-    if (intent==='inspect') return answer(scoped?'可在认知核心的统一建议区查看、暂缓和忽略已有建议。打开巡检与建议可明确开始检查；离线不会自动调用模型。':'自动巡检尚未接入，请在更多工具中查看维护功能。')
+    if (intent==='inspect') return answer(scoped?'可在向导工具与设置的统一建议区查看、暂缓和忽略已有建议。打开巡检与建议可明确开始检查；离线不会自动调用模型。':'自动巡检尚未接入，请在更多工具中查看维护功能。')
     if (intent==='review') return answer('对话复习尚未接入，请打开复习面板。')
     if (intent==='clarify') return answer('你想对哪个知识点做什么？')
     if (intent==='revise' && !plan && !tree) return answer('要修改哪份方案？请先生成预览。')
@@ -407,7 +415,7 @@ function Conversation({settingsRequest=0,token,path,commit,bodies=[],locate,onLo
   const domainSkill=planetSkill&&!!activeSkill?.capabilities.includes('create_knowledge')&&(!activeSkill.recommendedMode||activeSkill.recommendedMode==='domain')
   const canProposeDomain=!!(planetSkill&&configured&&profile?.nativeTools==='supported'&&accessScope&&!accessScope.parentId&&accessScope.changeActions?.includes('domain')&&prompt.trim()&&durable.loaded&&(mode!=='online'||paid))
   const canPropose=!!(relationSkill&&configured&&profile?.nativeTools==='supported'&&accessScope&&!accessScope.parentId&&accessScope.changeActions?.includes('relation')&&prompt.trim()&&durable.loaded&&(mode!=='online'||paid))
-  const localAction = path && !(scoped&&activeSkill&&prompt.includes(activeSkill.selector))&&(asksRecall||naturalRecommendation!=='none'||['lookup','inspect','review','clarify'].includes(guideIntent(prompt)))
+  const localAction = path && !(scoped&&activeSkill&&prompt.includes(activeSkill.selector))&&(asksRecall||knowledgeMapIntent!=='none'||naturalRecommendation!=='none'||['lookup','inspect','review','clarify'].includes(guideIntent(prompt)))
   useEffect(()=>{if(activeSkill&&!prompt.includes(activeSkill.selector))setActiveSkill(undefined)},[prompt,activeSkill])
   const stripRecommended=(value:string,selector:string)=>value.replace(selector,'').trimEnd()
   function changePrompt(value:string){
@@ -440,7 +448,7 @@ function Conversation({settingsRequest=0,token,path,commit,bodies=[],locate,onLo
   }
   async function saveSuggestion(index:number){
     if(!path||busy||savedSuggestions.includes(index)||!history[index])return;wait(true);show('')
-    try{await addSuggestion(token,path,history[index].answer,'向导回复');setSavedSuggestions(old=>[...old,index]);show('已记录到认知核心统一建议区。')}
+    try{await addSuggestion(token,path,history[index].answer,'向导回复');setSavedSuggestions(old=>[...old,index]);show('已记录到统一建议区，可在向导工具或设置中查看。')}
     catch{show('保存建议失败，回复保留。')}finally{wait(false)}
   }
   const legacySettings = !enabled ? mode==='skip'
@@ -645,9 +653,29 @@ function Conversation({settingsRequest=0,token,path,commit,bodies=[],locate,onLo
     </div>
     <section ref={toolsPane} className="cg-chat-pane cg-chat-tools" id={toolsId} aria-label={t('工具与设置')} hidden={!toolsOpen}>
       <fieldset className="cg-chat-content" disabled={busy}>
+        <div className="cg-chat-service">
+          <div className="cg-guide-identity" data-guide-context={guideContext}>
+            <small>{mode==='skip'?'仅离线 · 不调用模型':mode==='local'?'本地兼容服务':'在线 API'}{model?' · '+model:''}</small>
+            <button type="button" ref={settingsToggle} aria-expanded={settings} onClick={()=>configure(!settings)}>配置 AI</button>
+          </div>
+          {profileError&&<p role="alert">{profileError}<button onClick={()=>retryProfile(n=>n+1)}>重试读取配置</button></p>}
+          {!profile&&!profileError&&<p role="status">正在读取本工作区服务配置…</p>}
+          {settings&&<ScopedGuideSettings path={path} token={token} saved={profile} onSaved={value=>{applyProfile(value);personal.reset();show('')}}/>}
+          {mode==='skip'&&<small>离线可检索与整理；配置真实模型服务后即可对话。</small>}
+          {mode==='online'&&<small>每次在线生成需单独授权；费用和网络连接可能有变化。</small>}
+          {mode==='online'&&<label className="cg-inline-check"><input type="checkbox" checked={paid} onChange={e=>setPaid(e.target.checked)}/>授权本次在线调用（可能产生费用）</label>}
+        </div>
         <V2RSkillRecommendation path={path} token={token} prompt={prompt} scope={accessScope}
           activeSkill={activeSkill?{id:activeSkill.id,mode:activeSkill.recommendedMode}:undefined}
           onLoad={(skill,mode)=>invokeSkill('@Skill '+skill.id,skill,mode)} onOpenScope={openTaskScope}/>
+        {(onOpenKnowledgeMap||onOpenAnalysisHub||onOpenDomain||onOpenApprovalHub)&&<nav className="cg-workflow-hub" aria-label="知识工作流">
+          <h3>知识工作流</h3>
+          <p>在对话中说明要学习的领域，向导会按需引导；也可查看或恢复已有工作。打开入口不执行任务或批准变更。</p>
+          {onOpenKnowledgeMap&&<button type="button" data-testid="v2r-guide-knowledge-map" onClick={()=>onOpenKnowledgeMap(accessScope&&!accessScope.parentId&&!materialGrant&&!journal.grant?{scopeId:accessScope.id}:undefined)}>AI 知识拓展图 <span aria-hidden="true">↗</span></button>}
+          {onOpenAnalysisHub&&<button type="button" data-testid="v2r-guide-analysis-hub" onClick={onOpenAnalysisHub}>候选分析与协作 <span aria-hidden="true">↗</span></button>}
+          {onOpenDomain&&<button type="button" data-testid="v2r-guide-domain-hub" onClick={()=>onOpenDomain({})}>建星与建域 <span aria-hidden="true">↗</span></button>}
+          {onOpenApprovalHub&&<button type="button" data-testid="v2r-guide-approval-hub" onClick={onOpenApprovalHub}>关系与变更审批 <span aria-hidden="true">↗</span></button>}
+        </nav>}
         <details className="cg-skill-panel"><summary>Skill 工作流</summary><V2RSkillEditor path={path} token={token} onInvoke={invokeSkill}/></details>
         <div ref={scopeControls}><GuideAccess path={path} token={token} bodies={bodies} profile={profile} purpose={prompt} usage={usage}
           scope={accessScope} grant={materialGrant} onScope={setAccessScope} onGrant={setMaterialGrant}
@@ -655,7 +683,6 @@ function Conversation({settingsRequest=0,token,path,commit,bodies=[],locate,onLo
         {activeSkill&&<p data-testid="v2r-loaded-skill">已选择 Skill · {activeSkill.selector} · 版本 {activeSkill.version} {profile?.nativeTools!=='supported'?'（需要通过原生工具调用测试）':''}<button onClick={cancelSkill}>取消 Skill</button></p>}
         {activeSkill?.recommendedMode==='study'&&<p data-testid="v2r-guide-study-boundary">当前只执行实际已开放的范围检查；草拟正式学习计划及写入排程属于后续 E1，不执行、不计分。</p>}
         {activeSkill&&<small>{relationSkill?'普通发送仍仅检查范围。生成关系提案需要先在「资料、权限与预算」中授权当前父任务，再使用独立按钮；不会自动提交。':'当前 Skill 只读预览；Skill 本身不授予资料权限，不创建或修改任何知识。'}</small>}
-        {mode==='online'&&<label className="cg-inline-check"><input type="checkbox" checked={paid} onChange={e=>setPaid(e.target.checked)}/>授权本次在线调用（可能产生费用）</label>}
         {skillActions}{context}
         {journal.panel}
         {onOpenJournal&&<nav className="cg-service-actions" aria-label="向导统一管理">
@@ -666,17 +693,6 @@ function Conversation({settingsRequest=0,token,path,commit,bodies=[],locate,onLo
         {onOpenSuggestions&&<button type="button" onClick={()=>onOpenSuggestions({tab:"suggestions"})}>查看建议</button>}
         {extraTools}
         {goals&&<details open={goal?true:undefined}><summary>长期目标</summary>{goals}</details>}
-        <div className="cg-chat-service">
-          <div className="cg-guide-identity" data-guide-context={guideContext}>
-            <small>{mode==='skip'?'仅离线 · 不调用模型':mode==='local'?'本地兼容服务':'在线 API'}{model?' · '+model:''}</small>
-            <button type="button" ref={settingsToggle} aria-expanded={settings} onClick={()=>configure(!settings)}>配置 AI</button>
-          </div>
-          {profileError&&<p role="alert">{profileError}<button onClick={()=>retryProfile(n=>n+1)}>重试读取配置</button></p>}
-          {!profile&&!profileError&&<p role="status">正在读取本工作区服务配置…</p>}
-          {settings&&<ScopedGuideSettings path={path} token={token} saved={profile} onSaved={value=>{applyProfile(value);personal.reset();show('')}}/>}
-          {mode==='skip'&&<small>离线向导可以协助本地检索和手动整理，不会将笔记或草稿发送给模型。</small>}
-          {mode==='online'&&<small>每次在线生成需单独授权；费用和网络连接可能有变化。</small>}
-        </div>
         <div className="cg-draft-status">
           <small role="status">{durable.status}</small>
           {draftError&&<button onClick={durable.retry}>重试保存草稿</button>}

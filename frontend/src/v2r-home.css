@@ -1,0 +1,43 @@
+/* G3 learning-first layout: real records on the first fold, optional scenery. */
+.v2rw .g3-recent,.v2rw .g3-home-boards>.v2rw-card,.v2rw .g3-home-hero>.v2rw-card,.v2rw .g3-core-settings{
+ background:linear-gradient(150deg,rgba(36,69,102,.5),rgba(13,27,47,.78));
+ border:1px solid rgba(163,201,239,.22);border-radius:20px;
+ box-shadow:inset 0 1px 0 #c7e8ff13,0 10px 32px #0003;
+ -webkit-backdrop-filter:var(--desk-filter,blur(28px) saturate(140%));backdrop-filter:var(--desk-filter,blur(28px) saturate(140%));
+ min-width:0;overflow-wrap:anywhere;
+}
+.v2rw .g3-recent{margin-bottom:1rem;padding:clamp(.8rem,1.5vw,1.25rem)}
+.v2rw .g3-panel-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:.65rem;flex-wrap:wrap}
+.v2rw .g3-panel-heading h2,.v2rw .g3-prosperity h2,.v2rw .g3-recent h2{margin:.25rem 0 .35rem;font-size:1.23rem}
+.v2rw .g3-chip{display:inline-flex;align-self:flex-start;padding:.32rem .55rem;border:1px solid #8eacce55;border-radius:999px;background:#11283e88;color:#c2dcf3;font-size:.72rem;white-space:normal}
+.v2rw .g3-caption{color:#b8cce0;margin:.4rem 0;font-size:.82rem;line-height:1.6}
+.v2rw .g3-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem;margin:.8rem 0}
+.v2rw .g3-metrics>div{padding:.7rem .8rem;border-radius:12px;background:#0a1c3266;border:1px solid #98bbdd26;display:grid;gap:.25rem;min-width:0}
+.v2rw .g3-metrics strong,.v2rw .g3-coverage strong{font-size:clamp(1.45rem,2vw,2rem);font-variant-numeric:tabular-nums;color:#eaf4ff;line-height:1.18}
+.v2rw .g3-metrics span{font-size:.78rem;color:#bfd1e6}
+.v2rw .g3-today-strip{display:flex;align-items:center;gap:.6rem 1.15rem;flex-wrap:wrap;font-size:.88rem;color:#bed2e7;padding-top:.7rem;border-top:1px solid #90b8d62b}
+.v2rw .g3-today-strip strong{color:#fff;font-size:1.02rem;margin-left:.15rem}
+.v2rw .g3-today-strip .v2rw-primary{margin-left:auto;white-space:nowrap}
+.v2rw .g3-home-hero{grid-template-columns:minmax(0,1.8fr) minmax(17.5rem,.9fr);grid-template-areas:'atlas growth';align-items:start;gap:1rem}
+.v2rw .g3-construction{margin-top:.8rem;border-top:1px solid #8fabcc45;padding-top:.65rem}
+.v2rw .g3-construction h3{font-size:1rem;color:#e9c784;margin:0 0 .45rem}
+.v2rw .g3-proof{border-radius:10px;background:#07172766;padding:.6rem;margin:.6rem 0;font-size:.82rem}
+.v2rw .g3-proof>div{display:flex;justify-content:space-between;gap:.4rem}.v2rw .g3-proof ul{padding-left:1.1rem;margin:.4rem 0;line-height:1.55}
+.v2rw .g3-proof .v2rw-primary,.v2rw .g3-construction>.v2rw-primary{width:100%;margin-top:.4rem;white-space:normal}
+.v2rw .g3-home-boards{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.4fr);gap:1rem;margin:1rem 0 0;grid-column:1/-1;min-width:0}
+.v2rw .g3-home-boards>.v2rw-card{padding:clamp(.85rem,1.5vw,1.25rem)}
+.v2rw .g3-coverage{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:.35rem;margin:1.2rem 0 .6rem;color:#bce1ec}
+.v2rw .g3-prosperity progress{width:100%;height:.58rem;accent-color:#79d4c6;border:none;border-radius:999px;overflow:hidden;background:#0a1d32}
+.v2rw .g3-prosperity progress::-webkit-progress-bar{background:#0a1d32;border-radius:999px}
+.v2rw .g3-prosperity progress::-webkit-progress-value{background:#79d4c6;border-radius:999px}
+.v2rw .g3-review-list{list-style:none;padding:0;margin:.4rem 0;display:grid;gap:.35rem}.v2rw .g3-review-list li{display:flex;justify-content:space-between;align-items:flex-start;gap:.6rem;padding:.65rem 0;border-top:1px solid #8bbad928}.v2rw .g3-review-list li>span:first-child{min-width:0;display:grid;gap:.25rem}.v2rw .g3-review-list small{color:#b0c5de;line-height:1.45}.v2rw .g3-chip[data-overdue=true]{border-color:#f1ae7c55;color:#ffcaac;background:#562d2066}
+.v2rw .g3-core-settings{grid-column:1/-1;padding:1rem}.v2rw .g3-core-settings summary{cursor:pointer;color:#c7dff1;font-weight:650}.v2rw .g3-core-settings[open] summary{margin-bottom:.8rem}
+.v2rw .g3-growth-event{display:flex;align-items:center;gap:.7rem;padding:.65rem .9rem;margin:0 0 .9rem;border:1px solid #ebcb8577;background:#553f1c88;border-radius:14px;animation:g3-growth-enter .5s ease-out}.v2rw .g3-growth-event p{margin:.2rem 0;font-size:.8rem;color:#f9dbad}.v2rw .g3-growth-event button{margin-left:auto;flex-shrink:0}.v2rw .g3-growth-spark{font-size:2rem;color:#f6d78f}
+@keyframes g3-growth-enter{from{opacity:.3;transform:translateY(-5px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:64rem){.v2rw .g3-home-hero{grid-template-columns:minmax(0,1fr);grid-template-areas:'atlas' 'growth'}}
+@media(max-width:45rem){.v2rw .g3-metrics{gap:.3rem}.v2rw .g3-metrics>div{padding:.55rem .35rem}.v2rw .g3-metrics span{font-size:.7rem}.v2rw .g3-home-boards{grid-template-columns:minmax(0,1fr)}.v2rw .g3-today-strip .v2rw-primary{margin-left:0}.v2rw .g3-review-list li{flex-wrap:wrap}.v2rw .g3-growth-event{flex-wrap:wrap}}
+@media(prefers-reduced-motion:reduce){.v2rw .g3-growth-event{animation:none}}
+[data-cg-low-transparency=true] .v2rw .g3-recent,[data-cg-low-transparency=true] .v2rw .g3-home-boards>.v2rw-card,[data-cg-low-transparency=true] .v2rw .g3-home-hero>.v2rw-card,[data-cg-low-transparency=true] .v2rw .g3-core-settings{background:#17283d;backdrop-filter:none}
+@media(prefers-reduced-transparency:reduce){.v2rw .g3-recent,.v2rw .g3-home-boards>.v2rw-card,.v2rw .g3-home-hero>.v2rw-card,.v2rw .g3-core-settings{background:#17283d;backdrop-filter:none}}
+.v2rw .g3-recent-evidence{display:flex;flex-wrap:wrap;list-style:none;margin:.5rem 0;padding:0;gap:.35rem;color:#dceaf5;font-size:.8rem}.v2rw .g3-recent-evidence li{display:flex;flex-wrap:wrap;gap:.4rem;padding:.35rem .55rem;border-radius:8px;background:#0e302e66;border:1px solid #89d3bb33}.v2rw .g3-recent-evidence small{color:#a7d3c7}
+.v2rw .g3-knowledge-prosperity{margin:1rem 0 .7rem}.v2rw .g3-knowledge-prosperity h3{font-size:.92rem;color:#e0eff9;margin:0 0 .3rem}.v2rw .g3-knowledge-prosperity ol{list-style:none;margin:.4rem 0;padding:0;display:grid;gap:.45rem}.v2rw .g3-knowledge-prosperity li{padding:.65rem;border-radius:11px;border:1px solid #7fa9cd2e;background:#081c3066;min-width:0}.v2rw .g3-knowledge-prosperity li .g3-caption{margin:.2rem 0}.v2rw .g3-prosperity-row-head{display:flex;justify-content:space-between;align-items:center;gap:.5rem;flex-wrap:wrap}.v2rw .g3-prosperity-row-head strong{font-size:.94rem;color:#e4f0ff}.v2rw .g3-prosperity-actions{display:flex;flex-wrap:wrap;gap:.3rem .6rem}.v2rw .g3-prosperity-actions button{font-size:.73rem;padding:.25rem .18rem;min-height:2.2rem}

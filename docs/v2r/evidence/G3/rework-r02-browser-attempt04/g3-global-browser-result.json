@@ -1,0 +1,50 @@
+{
+  "status": "failed",
+  "indexSHA256": "2b7a91ff469a890b6942ca9964d24de1d31a14e28c18102c4eab4fdbc1b61f72",
+  "retainedSyntheticRoot": "C:\\Users\\JACK\\AppData\\Local\\Temp\\g3-rework-global-75mhdsrx",
+  "scope": "Actual independent synthetic browser graph",
+  "profile": {
+    "launcherFixed": true,
+    "window": {
+      "top": 0,
+      "left": 766,
+      "right": 1366,
+      "bottom": 768,
+      "width": 600,
+      "height": 768,
+      "iw": 1366,
+      "ih": 768
+    },
+    "realLocalCalls": 3,
+    "draftRestored": true,
+    "formalUnchanged": true
+  },
+  "failure": "Locator expected to be visible\nActual value: None\nError: element(s) not found \nCall log:\n  - Expect \"to_be_visible\" get_by_test_id(\"v2r-g3-map-panel\").get_by_test_id(\"v2r-global-graph\").locator(\"canvas[data-g3-map-3d-canvas]\") with timeout 18000ms\n  - waiting for get_by_test_id(\"v2r-g3-map-panel\").get_by_test_id(\"v2r-global-graph\").locator(\"canvas[data-g3-map-3d-canvas]\")\n\nAria snapshot:\n- main:\n  - text: 知穹\n  - heading \"知识工作台\" [level=1]\n  - paragraph: G3整改独立合成学习库\n  - tablist \"工作台\":\n    - tab \"工作台\" [selected]\n    - tab \"知识库\"\n    - tab \"学习\"\n    - tab \"认知核心\"\n  - button \"管理\": 设置\n  - group: 更多 ⌄\n  - tabpanel \"工作台\":\n    - text: PERSONAL KNOWLEDGE UNIVERSE\n    - heading \"我的知识宇宙\" [level=2]\n    - paragraph: 从星图进入星系，或直接搜索笔记。\n    - search:\n      - text: 搜索知识、星系或天体\n      - searchbox \"搜索知识、星系或天体\"\n    - button \"捕获想法\"\n    - text: LEARNING JOURNAL\n    - heading \"近期学习成果\" [level=2]\n    - text: 最近 7 天\n    - paragraph: 2026-12-19 至 2026-12-26 · 已记录事件，非学习时长或知识掌握率\n    - strong: \"3\"\n    - text: 独立核验通过记录\n    - strong: \"0\"\n    - text: 独立正确复习记录\n    - strong: \"1\"\n    - text: 学习贡献事件\n    - list \"近期实际地块核验证据\":\n      - listitem: CSAPP 高速缓存 已核验 · 2026-12-26\n    - text: 今日计划\n    - strong: 0/0\n    - text: 待办\n    - strong: \"0\"\n    - text: 待复习\n    - strong: \"2\"\n    - button \"今日复习\"\n    - button \"计划与回响\"\n    - region \"二维星图\":\n      - strong: 个人宇宙\n      - text: · 轻量星图\n      - button \"缩小星图\": −\n      - button \"还原星图缩放\": 100%\n      - button \"放大星图\": ＋\n      - group \"可交互的二维宇宙星图\":\n        - button \"认知核心\"\n        - button \"CSAPP 湾岸 星系 · 星系\": CSAPP 湾岸 星系\n        - button \"线性代数 湿地 星系 · 星系\": 线性代数 湿地 星系\n        - button \"计算机结构 高地 星系 · 星系\": 计算机结构 高地 星系\n      - text: 显示当前范围内真实天体 · 正式航道来自已确认关系\n      - button \"查看三维宇宙\"\n      - button \"体验演示宇宙\"\n      - button \"新建星系\"\n      - button \"刷新概览\"\n    - region \"文明成长\":\n      - text: CIVILIZATION\n      - heading \"文明成长\" [level=2]\n      - paragraph: 全宇宙 · 仅统计实际知识地块\n      - text: 已收录知识（去重）\n      - strong: \"5\"\n      - text: 5 地块 · 3 实际街区\n      - list \"实际建设状态\":\n        - listitem:\n          - strong: \"3\"\n          - text: 待建地块\n        - listitem:\n          - strong: \"2\"\n          - text: 核验解锁 · 建设中\n        - listitem:\n          - strong: 尚未记录\n          - text: 已建与升级\n      - region \"成长的下一步\":\n        - heading \"下一步 · 解锁建设\" [level=3]\n        - strong: CSAPP 湾岸 行星 · CSAPP 虚拟内存\n        - combobox \"选择目标地块\":\n          - option \"CSAPP 虚拟内存 · CSAPP 湾岸 行星\" [selected]\n          - option \"CSAPP 输入输出 · CSAPP 湾岸 行星\"\n          - option \"整数运算 · 计算机结构 高地 行星\"\n        - button \"阅读源笔记\"\n        - button \"在三维中定位\"\n      - heading \"提升建设度\" [level=3]\n      - strong: CSAPP 虚拟内存\n      - paragraph: 独立合格核验尚差 1 项；通过后解锁建设，不代表建成。\n      - text: G3合成虚拟内存\n      - strong: 1/2\n      - list:\n        - listitem: 应用 · 独立应用\n      - button \"提交证明 / 继续核验\"\n      - paragraph:\n        - strong: 距城镇升级\n        - text: · 无已批准的量化条件，暂不能计算差额。\n      - button \"核心与资源\"\n      - button \"查看知识地块\"\n    - term: 星系数量\n    - definition: \"3\"\n    - term: 行星数量\n    - definition: \"3\"\n    - term: 本地笔记数量\n    - definition: \"5\"\n    - text: KNOWLEDGE PROSPERITY\n    - heading \"知识繁荣度\" [level=2]\n    - paragraph: 核验覆盖率 · 当前真实知识状态，非正式繁荣分数\n    - strong: 2 / 5\n    - text: 40%\n    - progressbar \"核验覆盖率\"\n    - paragraph: 正式评分规则尚未接入。待复核状态从覆盖率分母单独排除（0 项）。\n    - heading \"各知识点状态\" [level=3]\n    - paragraph: 优先展示到期、待建设等知识，共 5 个实际知识点；没有正式繁荣分数。\n    - list:\n      - listitem:\n        - strong: 分块矩阵乘法\n        - text: 已核验 · 建设中\n        - paragraph: 繁荣度：未接入 · 合格核验任务 1 · 尚缺标准 0\n        - paragraph: 最近复习：尚未记录 · 逾期 · 2026-12-06\n        - button \"查看建设进度\"\n        - button \"阅读原文\"\n        - button \"打开复习集合\"\n      - listitem:\n        - strong: CSAPP 虚拟内存\n        - text: 待建\n        - paragraph: 繁荣度：未接入 · 合格核验任务 0 · 尚缺标准 1\n        - paragraph: 最近复习：尚未记录 · 未到期 · 2026-12-27\n        - button \"查看建设进度\"\n        - button \"阅读原文\"\n      - listitem:\n        - strong: CSAPP 输入输出\n        - text: 待建\n        - paragraph: 繁荣度：未接入 · 合格核验任务 0 · 尚缺标准 —\n        - paragraph: 最近复习：尚未记录 · 无已记录复习计划\n        - button \"查看建设进度\"\n        - button \"阅读原文\"\n      - listitem:\n        - strong: 整数运算\n        - text: 待建\n        - paragraph: 繁荣度：未接入 · 合格核验任务 0 · 尚缺标准 —\n        - paragraph: 最近复习：尚未记录 · 无已记录复习计划\n        - button \"查看建设进度\"\n        - button \"阅读原文\"\n      - listitem:\n        - strong: CSAPP 高速缓存\n        - text: 已核验 · 建设中\n        - paragraph: 繁荣度：未接入 · 合格核验任务 1 · 尚缺标准 0\n        - paragraph: 最近复习：尚未记录 · 未到期 · 2026-12-27\n        - button \"查看建设进度\"\n        - button \"阅读原文\"\n    - button \"打开知识库 ↗\"\n    - text: REVIEW RADAR\n    - heading \"复习集合\" [level=2]\n    - button \"打开复习 ↗\"\n    - strong: \"2\"\n    - text: 逾期\n    - strong: \"2\"\n    - text: 当前到期\n    - strong: \"3\"\n    - text: 未到期\n    - list:\n      - listitem:\n        - strong: D4合成学习\n        - text: 理解 · 明确说明 逾期 2026-12-06\n      - listitem:\n        - strong: D4合成学习\n        - text: 应用 · 独立应用 逾期 2026-12-06\n- complementary \"工作台工具\":\n  - heading \"AI 知识拓展图\" [level=2]\n  - button \"返回向导\"\n  - region \"AI 知识拓展图\":\n    - heading \"AI 知识拓展图\" [level=3]\n    - paragraph: 探索未想到的知识、先修条件和跨域类比。这里的图只记录模型候选；明确选点收录后才会在个人宇宙生成待建地块。\n    - status: 已保存真实候选图 v2；没有写入个人知识、成绩或航道。\n    - heading \"1 · 本次资料范围\" [level=4]\n    - paragraph:\n      - strong: AI知识拓展图\n      - text: · 1 个星系 · 剩余 4 次 / 189278 字符\n      - button \"刷新图目录\"\n    - group: 核验或更换父任务范围\n    - heading \"2 · 选择或拓展目标\" [level=4]\n    - group:\n      - text: 候选图\n      - combobox \"候选图\":\n        - option \"新知识拓展图\"\n        - option \"CSAPP cache exploration independent synthetic · v2 · 7 节点\" [selected]\n      - text: 学习目标\n      - textbox \"学习目标\":\n        - /placeholder: 例如：CSAPP 计算机系统，从高速缓存向未知知识拓展\n        - text: CSAPP cache exploration independent synthetic\n    - paragraph:\n      - text: 实际候选图 v2 · 7 节点 / 7 条候选关系\n      - button \"在导航中查看全局图\"\n    - strong: CSAPP cache exploration independent synthetic\n    - paragraph: AI 候选 · 第 2 版 · 7 节点 / 7 候选关系 · 未经核验\n    - text: 查找拓展节点\n    - textbox \"查找拓展节点\":\n      - /placeholder: 概念名称\n    - text: 已选 0/100 · 焦点 0/10\n    - button \"返回二维候选图\" [pressed]\n    - button \"┄ 包含\" [pressed]\n    - button \"┄ 先修\" [pressed]\n    - button \"┄ 应用\" [pressed]\n    - button \"┄ 类比\" [pressed]\n    - button \"┄ 对比\" [pressed]\n    - button \"┄ 相关\" [pressed]\n    - paragraph: 候选三维图（非正式知识航路）· 拖动旋转 / 滚轮缩放 / 点击选择，实际显示 7/7 个节点\n    - complementary \"AI 候选详情\":\n      - strong: G3 cache hierarchy\n      - text: 模型建议 · 版本 1\n      - term: 来源声明\n      - definition: QA synthetic protocol only\n      - term: 拓展理由\n      - definition: illustrative candidate, not verified\n      - term: 不确定性\n      - definition: unverified\n      - button \"选入导入预览\"\n      - button \"设为拓展焦点\"\n      - group: 候选关系（3）\n    - paragraph: 所有虚线与菱形均为模型建议，非个人知识或正式航道；选择仅暂存，导入须预览并确认。\n    - text: 继续拓展选择 1–10 个真实焦点；收录选择可与焦点不同。模型推断并非正式证据或学习掌握。\n    - group \"外发预算\":\n      - text: 外发预算 分析 Skill\n      - combobox \"分析 Skill\":\n        - option \"章节与类比分析 · v1\" [selected]\n      - text: 本次输入字符上限\n      - spinbutton \"本次输入字符上限\": \"50000\"\n      - text: 本次输出 Token 上限\n      - spinbutton \"本次输出 Token 上限\": \"8000\"\n      - text: 超时秒数\n      - spinbutton \"超时秒数\": \"45\"\n      - text: 费用上限（分，选填）\n      - spinbutton \"费用上限（分，选填）\"\n      - text: 一次最多 2 次调用，单分支；费用由真实服务和全局预算共同约束。\n      - button \"预览继续拓展\" [disabled]\n    - heading \"3 · 选点进入个人知识\" [level=4]\n    - paragraph: 已选择 0 个候选节点（最多100）。导入只会创建新的待核验知识；候选边、分数和奖励不会写入。\n    - group:\n      - text: 目标星球\n      - combobox \"目标星球\":\n        - option \"选择范围内已有星球\" [selected]\n        - option \"CSAPP 湾岸 行星\"\n      - button \"明确授权本父任务生成收录预览\" [disabled]\n      - button \"预览所选知识收录\" [disabled]",
+  "timeline": [
+    {
+      "step": "G2_begin_actual_g3-global-actual",
+      "elapsed_ms": 84233.77,
+      "segment": "g3-global-actual"
+    }
+  ],
+  "external_attempts": [],
+  "page_errors": [],
+  "loopback_responses": 77,
+  "recordings": [
+    {
+      "name": "g3-global-actual-01",
+      "frameCount": 572,
+      "durationMs": 24891.476,
+      "archive": "g3-global-actual-01-raw-screencast.zip",
+      "errors": []
+    }
+  ],
+  "segments": [
+    {
+      "name": "g3-global-actual",
+      "startMs": 84233.749
+    }
+  ],
+  "trustedUIEventCount": 39,
+  "allUIEventCount": 39
+}

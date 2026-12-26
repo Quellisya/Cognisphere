@@ -1,5 +1,6 @@
 import {useText} from './Display'
 import { useEffect, useState } from 'react'
+import {guideSettings,type GuideSettings} from './GuideClient'
 
 type Unit = {
   prediction:{independent:boolean}|null, cycle:string, dates:string[], id:string, scope:string, dimension:string, question:string, standard:string, minutes:number
@@ -14,12 +15,18 @@ function scopedQuery(workspacePath?: string) {
   return workspacePath === undefined ? '' : '?' + new URLSearchParams({path:workspacePath}).toString()
 }
 
-function Answer({unit,token,workspacePath,update,done}:{unit:Unit,token:string,workspacePath?:string,update:(q:Queue)=>void,done:(event:Event,queue:Queue)=>void}) {
+function Answer({unit,token,workspacePath,scopedProfile,update,done}:{unit:Unit,token:string,workspacePath?:string,scopedProfile?:boolean,update:(q:Queue)=>void,done:(event:Event,queue:Queue)=>void}) {
   const tr=useText()
   const [answer, write] = useState('')
   const [hinted, hint] = useState(false)
   const [busy, wait] = useState(false)
   const [error, report] = useState('')
+  const useScoped=!!workspacePath&&!!scopedProfile
+  const [profile,setProfile]=useState<{path:string;value:GuideSettings|null}>()
+  const usable=(value:GuideSettings|null|undefined)=>!!(value?.mode==='local'&&value.configured&&value.endpoint&&value.model)
+  const current=profile?.path===workspacePath?profile?.value:undefined
+  const allowReview=!useScoped||usable(current)
+  useEffect(()=>{if(!useScoped||!workspacePath)return;const ctrl=new AbortController();void guideSettings(workspacePath,ctrl.signal).then(value=>{if(!ctrl.signal.aborted)setProfile({path:workspacePath,value})}).catch(()=>{if(!ctrl.signal.aborted)setProfile({path:workspacePath,value:null})});return()=>ctrl.abort()},[workspacePath,useScoped])
   async function predict(independent:boolean) {
     wait(true)
     try {
@@ -35,10 +42,16 @@ function Answer({unit,token,workspacePath,update,done}:{unit:Unit,token:string,w
   async function submit() {
     wait(true)
     try {
+      let endpoint='',model=''
+      if(useScoped&&workspacePath){
+        const fresh=await guideSettings(workspacePath);setProfile({path:workspacePath,value:fresh})
+        if(!usable(fresh)){report('请先在 AI 向导中配置当前工作区本地兼容模型；复习尚未提交。');return}
+        endpoint=fresh.endpoint;model=fresh.model
+      }else{endpoint=localStorage.getItem('ai-address')||'';model=localStorage.getItem('ai-model')||''}
       const response = await fetch('/api/v1/echoes/'+encodeURIComponent(unit.id)+scopedQuery(workspacePath),{
         method:'POST', headers:{'X-Session':token,'Content-Type':'application/json'},
         body:JSON.stringify({cycle:unit.cycle, answer, hinted,
-          endpoint:localStorage.getItem('ai-address') || '', model:localStorage.getItem('ai-model') || ''})
+          endpoint, model})
       })
       if (response.status===409) return report('此周期已结束')
       if (!response.ok) throw Error()
@@ -55,7 +68,8 @@ function Answer({unit,token,workspacePath,update,done}:{unit:Unit,token:string,w
     </>}
     <label>{tr("复习回答")}<textarea value={answer} onChange={e=>write(e.target.value)}/></label>
     <label><input type="checkbox" checked={hinted} onChange={e=>hint(e.target.checked)}/>{tr("使用过提示")}</label>
-    <button disabled={busy || !answer.trim()} onClick={submit}>{tr("确认复习评分")}</button>
+    {useScoped&&!allowReview&&<p role="status">{current===undefined?'正在读取当前工作区服务…':'本阶段复习核验使用当前工作区已配置的本地兼容模型；在线 AI 向导仍可独立使用。'}</p>}
+    <button disabled={busy || !answer.trim() || !allowReview} onClick={submit}>{tr("确认复习评分")}</button>
     {error && <p role="alert">{error}</p>}
   </>
 }
@@ -66,7 +80,7 @@ type Policy = {intent:string, frequency:string}
 const intents = ['仅收录','了解','短期','长期','核心']
 const normal = {intent:'长期',frequency:'活跃'}
 
-export function Echoes({token,bodies,workspacePath}:{token:string,bodies:Body[],workspacePath?:string}) {
+export function Echoes({token,bodies,workspacePath,scopedProfile=false}:{token:string,bodies:Body[],workspacePath?:string,scopedProfile?:boolean}) {
   const tr=useText()
   const [region, choose] = useState('')
   const [goalId, focus] = useState('')
@@ -208,7 +222,7 @@ export function Echoes({token,bodies,workspacePath}:{token:string,bodies:Body[],
       <strong>{unit.scope} · {unit.dimension}</strong>
       <p>{unit.standard}</p>
       <p>{unit.question}</p>
-      <Answer update={setData} unit={unit} token={token} workspacePath={workspacePath} done={(event,queue)=>{record(event);setData(queue)}}/>
+      <Answer update={setData} unit={unit} token={token} workspacePath={workspacePath} scopedProfile={scopedProfile} done={(event,queue)=>{record(event);setData(queue)}}/>
       <details>
         <summary>{tr("预计到期日（按时独立通过）")}</summary>
         <p>{unit.dates.join(' → ')}</p>

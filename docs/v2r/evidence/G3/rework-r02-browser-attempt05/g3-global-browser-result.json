@@ -1,0 +1,50 @@
+{
+  "status": "failed",
+  "indexSHA256": "2b7a91ff469a890b6942ca9964d24de1d31a14e28c18102c4eab4fdbc1b61f72",
+  "retainedSyntheticRoot": "C:\\Users\\JACK\\AppData\\Local\\Temp\\g3-rework-global-dppi25oj",
+  "scope": "Actual independent synthetic browser graph",
+  "profile": {
+    "launcherFixed": true,
+    "window": {
+      "top": 0,
+      "left": 766,
+      "right": 1366,
+      "bottom": 768,
+      "width": 600,
+      "height": 768,
+      "iw": 1366,
+      "ih": 768
+    },
+    "realLocalCalls": 3,
+    "draftRestored": true,
+    "formalUnchanged": true
+  },
+  "failure": "Locator.scroll_into_view_if_needed: Timeout 8969ms exceeded.\nCall log:\n  - attempting scroll into view action\n    2 × waiting for element to be stable\n      - element is not stable\n    - retrying scroll into view action\n    - waiting 20ms\n    2 × waiting for element to be stable\n      - element is not stable\n    - retrying scroll into view action\n      - waiting 100ms\n    16 × waiting for element to be stable\n       - element is not stable\n     - retrying scroll into view action\n       - waiting 500ms\n    - waiting for element to be stable\n",
+  "timeline": [
+    {
+      "step": "G2_begin_actual_g3-global-actual",
+      "elapsed_ms": 81752.27,
+      "segment": "g3-global-actual"
+    }
+  ],
+  "external_attempts": [],
+  "page_errors": [],
+  "loopback_responses": 74,
+  "recordings": [
+    {
+      "name": "g3-global-actual-01",
+      "frameCount": 332,
+      "durationMs": 15622.373,
+      "archive": "g3-global-actual-01-raw-screencast.zip",
+      "errors": []
+    }
+  ],
+  "segments": [
+    {
+      "name": "g3-global-actual",
+      "startMs": 81752.257
+    }
+  ],
+  "trustedUIEventCount": 39,
+  "allUIEventCount": 39
+}

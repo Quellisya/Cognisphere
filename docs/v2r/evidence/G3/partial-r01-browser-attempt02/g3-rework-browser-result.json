@@ -1,0 +1,69 @@
+{
+  "status": "failed",
+  "indexSHA256": "09c0c4e81a26e25327d7ec320ce9f10a1a49e44fb56975f9d2ca74624206151c",
+  "scope": "Actual real product browser, isolated synthetic local provider only",
+  "retainedSyntheticRoot": "C:\\Users\\JACK\\AppData\\Local\\Temp\\g3-rework-browser-bct_1r37",
+  "home": {
+    "prosperity": "KNOWLEDGE PROSPERITY\n知识繁荣度\n\n核验覆盖率 · 当前真实知识状态，非正式繁荣分数\n\n2 / 5\n40%\n\n正式评分规则尚未接入。待复核状态从覆盖率分母单独排除（0 项）。\n\n各知识点状态\n\n优先展示到期、待建设等知识，共 5 个实际知识点；没有正式繁荣分数。\n\n分块矩阵乘法\n已核验 · 建设中\n\n繁荣度：未接入 · 合格核验任务 1 · 尚缺标准 0\n\n最近复习：尚未记录 · 逾期 · 2026-12-06\n\n查看建设进度\n阅读原文\n打开复习集合\nCSAPP 虚拟内存\n待建\n\n繁荣度：未接入 · 合格核验任务 0 · 尚缺标准 1\n\n最近复习：尚未记录 · 未到期 · 2026-12-27\n\n查看建设进度\n阅读原文\nCSAPP 输入输出\n待建\n\n繁荣度：未接入 · 合格核验任务 0 · 尚缺标准 —\n\n最近复习：尚未记录 · 无已记录复习计划\n\n查看建设进度\n阅读原文\n整数运算\n待建\n\n繁荣度：未接入 · 合格核验任务 0 · 尚缺标准 —\n\n最近复习：尚未记录 · 无已记录复习计划\n\n查看建设进度\n阅读原文\nCSAPP 高速缓存\n已核验 · 建设中\n\n繁荣度：未接入 · 合格核验任务 1 · 尚缺标准 0\n\n最近复习：尚未记录 · 未到期 · 2026-12-27\n\n查看建设进度\n阅读原文\n打开知识库 ↗",
+    "recent": "LEARNING JOURNAL\n近期学习成果\n最近 7 天\n\n2026-12-19 至 2026-12-26 · 已记录事件，非学习时长或知识掌握率\n\n3\n独立核验通过记录\n0\n独立正确复习记录\n1\n学习贡献事件\nCSAPP 高速缓存\n已核验 · 2026-12-26\n今日计划 0/0\n待办 0\n待复习 2\n今日复习 →\n计划与回响",
+    "review": "REVIEW RADAR\n复习集合\n打开复习 ↗\n2\n逾期\n2\n当前到期\n3\n未到期\nD4合成学习\n理解 · 明确说明\n逾期 2026-12-06\nD4合成学习\n应用 · 独立应用\n逾期 2026-12-06"
+  },
+  "warning": {
+    "id": "bec9dc64-4c32-575f-b8ca-d972589e6061",
+    "revision": 1
+  },
+  "floatingGuide": {
+    "launcherFixed": true,
+    "window": {
+      "top": 0,
+      "left": 766,
+      "right": 1366,
+      "bottom": 768,
+      "width": 600,
+      "height": 768,
+      "iw": 1366,
+      "ih": 768
+    },
+    "realLocalCalls": 3,
+    "draftRestored": true,
+    "formalUnchanged": true
+  },
+  "constructionAction": {
+    "taskId": "2800a927-673d-48a0-b49c-706eb856890d",
+    "actualKnowledge": "2f85a4bf-7262-51e1-95b9-e71da063bdd0",
+    "beforeStage": 0,
+    "afterStage": 1,
+    "otherUnchanged": true,
+    "syntheticVerifierCalls": 2,
+    "skipReadOnly": true,
+    "noReplayByReload": true
+  },
+  "failure": "Locator.click: Timeout 9000ms exceeded.\nCall log:\n  - waiting for locator(\"[data-v2r-workbench]\").get_by_role(\"button\", name=\"导航与路径\", exact=True)\n",
+  "timeline": [
+    {
+      "step": "G2_begin_actual_g3-learning-first-desktop",
+      "elapsed_ms": 83672.96,
+      "segment": "g3-learning-first-desktop"
+    }
+  ],
+  "external_attempts": [],
+  "page_errors": [],
+  "loopback_responses": 113,
+  "recordings": [
+    {
+      "name": "g3-learning-first-desktop-01",
+      "frameCount": 36,
+      "durationMs": 16517.186,
+      "archive": "g3-learning-first-desktop-01-raw-screencast.zip",
+      "errors": []
+    }
+  ],
+  "segments": [
+    {
+      "name": "g3-learning-first-desktop",
+      "startMs": 83672.951
+    }
+  ],
+  "trustedUIEventCount": 33,
+  "allUIEventCount": 33
+}

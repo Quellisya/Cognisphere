@@ -1,5 +1,6 @@
 import {useText} from './Display'
 import {useEffect, useState} from 'react'
+import {guideSettings,type GuideSettings} from './GuideClient'
 
 type Question = {index:number, question:string}
 type Grade = {score:number, reason:string, passed:boolean, at:string, objection?:string, supplement?:string}
@@ -7,8 +8,8 @@ type Review = {credited?:number,count:number, limit:number, revision:number, cur
   mode:string, answer:string, versions?:Grade[]
 })[]}
 
-export function Verification({id, criteria, token,workspacePath}:{
-  id:string, criteria:{dimension:string, standard:string}[], token:string, workspacePath?:string
+export function Verification({id, criteria, token,workspacePath,scopedProfile=false}:{
+  id:string, criteria:{dimension:string, standard:string}[], token:string, workspacePath?:string;scopedProfile?:boolean
 }) {
   const tr=useText()
   const url = '/api/v1/tasks/'+id+'/verification'+(workspacePath?'?path='+encodeURIComponent(workspacePath):'')
@@ -17,6 +18,17 @@ export function Verification({id, criteria, token,workspacePath}:{
   const [mode, choose] = useState("独立")
   const [busy, wait] = useState(false)
   const [error, report] = useState('')
+  const useScoped=!!workspacePath&&scopedProfile
+  const [profile,setProfile]=useState<{path:string;value:GuideSettings|null}>()
+  useEffect(()=>{
+    if(!useScoped||!workspacePath)return
+    const ctrl=new AbortController()
+    void guideSettings(workspacePath,ctrl.signal).then(value=>{if(!ctrl.signal.aborted)setProfile({path:workspacePath,value})}).catch(()=>{if(!ctrl.signal.aborted)setProfile({path:workspacePath,value:null})})
+    return()=>ctrl.abort()
+  },[workspacePath,useScoped])
+  const currentProfile=profile?.path===workspacePath?profile?.value:undefined
+  const isLocalReady=(p:GuideSettings|null|undefined)=>!!(p?.mode==='local'&&p.configured&&p.endpoint&&p.model)
+  const allowLocal=!useScoped||isLocalReady(currentProfile)
   useEffect(()=>{
     fetch(url).then(r=>{if(!r.ok)throw Error();return r.json()}).then(update).catch(()=>report('无法读取核验记录'))
   },[url])
@@ -29,9 +41,17 @@ export function Verification({id, criteria, token,workspacePath}:{
     wait(true)
     report('')
     try {
+      let endpoint='',model=''
+      if(['ask','answer','appeal'].includes(action)){
+        if(useScoped&&workspacePath){
+          // Revalidate the actual workspace's own configured local provider; never use the online key or a stale browser address.
+          const fresh=await guideSettings(workspacePath);setProfile({path:workspacePath,value:fresh})
+          if(!isLocalReady(fresh)){report('请先在 AI 向导中配置当前工作区的本地兼容核验服务；本阶段在线向导仍可独立使用。');return}
+          endpoint=fresh.endpoint;model=fresh.model
+        }else{endpoint=localStorage.getItem('ai-address')||'';model=localStorage.getItem('ai-model')||''}
+      }
       const response = await fetch(url,{method:'POST',headers:{'X-Session':token,'Content-Type':'application/json'},
-        body:JSON.stringify({action, revision, mode, target, objection:fields?.get("objection"), answer:fields?.get("supplement") ?? answer,
-          endpoint:localStorage.getItem('ai-address') || '',model:localStorage.getItem('ai-model') || ''})})
+        body:JSON.stringify({action, revision, mode, target, objection:fields?.get("objection"), answer:fields?.get("supplement") ?? answer,endpoint,model})})
       if (!response.ok) throw Error()
       update(await response.json())
       window.dispatchEvent(new Event('memory-change'))
@@ -58,12 +78,13 @@ export function Verification({id, criteria, token,workspacePath}:{
           <label>{tr("申诉理由")}<textarea name="objection" required maxLength={2000}/></label>
           <label>{tr("补充证据")}<textarea name="supplement" required maxLength={16000}/></label>
           <p>{tr("发送至本地模型，仅复评此项，沿用原作答方式。")}</p>
-          <button>{tr("提交复评")}</button>
+          <button disabled={!allowLocal}>{tr("提交复评")}</button>
         </form>}
       </>}
     </details>)}
     {!complete && <>
       <p>{tr("请先测试本地兼容服务。核验会将本任务及作答发送到本地模型。")}</p>
+      {useScoped&&!allowLocal&&<p role="status">{currentProfile===undefined?'正在读取当前工作区服务…':'本阶段核验使用已配置的本地兼容服务。请先在 AI 向导中配置本地模型；在线向导仍可独立使用。'}</p>}
       {current ? <>
         <p>{tr("第")} {count}/{limit} {tr("题 ·")} {criteria[current.index].dimension}</p>
         <label>{tr("作答方式")}<select value={mode} onChange={e=>choose(e.target.value)}>
@@ -71,9 +92,9 @@ export function Verification({id, criteria, token,workspacePath}:{
         </select></label>
         <p>{current.question}</p>
         <label>{tr("本题回答")}<textarea value={answer} onChange={e=>write(e.target.value)}/></label>
-        <button disabled={!answer.trim()} onClick={()=>send('answer')}>{tr("提交回答")}</button>
+        <button disabled={!answer.trim()||!allowLocal} onClick={()=>send('answer')}>{tr("提交回答")}</button>
         <button onClick={()=>send('skip')}>{tr("跳过本题")}</button>
-      </> : <button onClick={()=>send('ask')}>{tr(count?'下一题':history.length?'补证核验':'开始核验')}</button>}
+      </> : <button disabled={!allowLocal} onClick={()=>send('ask')}>{tr(count?'下一题':history.length?'补证核验':'开始核验')}</button>}
       {count>0 && <button onClick={()=>send('end')}>{tr("提前结束")}</button>}
     </>}
     {error && <p role="alert">{error}</p>}

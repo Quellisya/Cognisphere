@@ -1,0 +1,100 @@
+{
+  "rootHttp": 200,
+  "indexSha256": "459293f2a816fdcb2d1a95ba1142d6323ae4740e44d19749518bd51209011ae1",
+  "assets": {
+    "index-CUZPvfzB.css": [
+      200,
+      true
+    ],
+    "index-D1c1Nbba.js": [
+      200,
+      true
+    ]
+  },
+  "workspaceIsolated": true,
+  "bodies": 5,
+  "fixture": {
+    "syntheticOnly": true,
+    "bodies": 5,
+    "typedFamilies": [
+      "temperate-coast",
+      "rocky-highland",
+      "wetland-archipelago"
+    ],
+    "planetIds": [
+      "429e6a0f-a169-42c9-8038-1d1bb18b82be",
+      "a7581af0-603a-40b3-9509-3c2275c47e26",
+      "bca047f7-03df-4abd-ae1c-7694ec0c2b51"
+    ],
+    "verifiedPlot": "plot:5a04ecf8-f756-59fc-ab3b-a699fb0d26a0",
+    "pendingPlot": "plot:0889c667-c2a4-5ea2-904b-44184c96e388",
+    "unknownIntakeNote": "4dac4093-9bcd-4c31-be3f-46a4bf812de1",
+    "sharedOriginalNote": "6725c065-1177-45df-8f16-db6895a489c2",
+    "formalRelation": "f70da475-c839-5f96-8e0b-d3d36bf8bd5a",
+    "twoSources": [
+      "3f4578e2-d47b-4674-b44d-3a4564cb6fc2",
+      "d049eb87-4e3b-44c4-b0d2-deddb5ac11f5"
+    ],
+    "withdrawnPendingRelation": "6ee337fa-6533-5a3f-90e2-9be693973a18",
+    "migrationChange": "c2c8b18a-96c0-4ad1-a61f-4653ca69448a",
+    "historyPort": "7e422a42-f804-596d-832f-3d32e4cc388c",
+    "pausedDomain": "e2c95e1e-9a9a-4f38-8fd1-d86e98ad5723",
+    "conversation": "4f5fe8f4-19e2-421f-88f0-37a76b546e53",
+    "inspectionJob": "d8e38c82-e291-4073-891c-a873f7cd9af3",
+    "inspectionCounts": {
+      "total": 10,
+      "scanned": 10,
+      "failed": 0,
+      "skipped": 0
+    },
+    "crossDomainSuggestion": "ed21b54f-057d-5d4d-85fd-c22d3187ede1",
+    "defaultMode": "skip",
+    "provider": "stopped",
+    "syntheticVerificationProtocolCalls": [
+      "ask",
+      "answer",
+      "ask",
+      "answer"
+    ],
+    "syntheticDialogProtocolCalls": 8,
+    "paidCalls": 0
+  },
+  "profile": {
+    "mode": "skip",
+    "configured": false
+  },
+  "providerMarkerAbsent": true,
+  "rejectedOutsideDirectOpen": 403,
+  "rejectedOutsideScopeRead": 403,
+  "rejectedOnline": 403,
+  "rejectedNewLocalModel": 403,
+  "usage": {
+    "modelCalls": 0,
+    "onlineCalls": 0,
+    "cost": 0
+  },
+  "job": {
+    "status": "completed",
+    "total": 10,
+    "scanned": 10,
+    "failed": 0,
+    "skipped": 0
+  },
+  "crossCandidatePresent": true,
+  "navigationKeys": [
+    "workspaceId",
+    "planets",
+    "plots",
+    "links",
+    "references",
+    "routes",
+    "migrationPorts",
+    "pendingLinks",
+    "revision"
+  ],
+  "formalAndPendingLinks": [
+    1,
+    1
+  ],
+  "historyPortPresent": true
+}

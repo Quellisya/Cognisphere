@@ -1,0 +1,52 @@
+{
+  "status": "failed",
+  "indexSHA256": "2b7a91ff469a890b6942ca9964d24de1d31a14e28c18102c4eab4fdbc1b61f72",
+  "retainedSyntheticRoot": "C:\\Users\\JACK\\AppData\\Local\\Temp\\g3-rework-global-dppi25oj",
+  "prior": "C:\\Users\\JACK\\AppData\\Local\\Temp\\cog-v2r-b1\\docs\\v2r\\evidence\\G3\\rework-r02-browser-attempt05",
+  "coldRestart": true,
+  "profile": {
+    "launcherFixed": true,
+    "window": {
+      "top": 0,
+      "left": 766,
+      "right": 1366,
+      "bottom": 768,
+      "width": 600,
+      "height": 768,
+      "iw": 1366,
+      "ih": 768
+    },
+    "realLocalCalls": 3,
+    "draftRestored": true,
+    "formalUnchanged": true
+  },
+  "exactActualGraphAfterColdRestart": true,
+  "failure": "Locator.select_option: Timeout 9000ms exceeded.\nCall log:\n  - waiting for get_by_test_id(\"v2r-g3-map-panel\").locator(\"select:has(option[value=\\\"9577c420-e5f1-5624-a9a8-8912bb08f132\\\"])\")\n",
+  "timeline": [
+    {
+      "step": "G2_begin_actual_g3-actual-resume-cold",
+      "elapsed_ms": 78759.57,
+      "segment": "g3-actual-resume-cold"
+    }
+  ],
+  "external_attempts": [],
+  "page_errors": [],
+  "loopback_responses": 63,
+  "recordings": [
+    {
+      "name": "g3-actual-resume-cold-01",
+      "frameCount": 25,
+      "durationMs": 12895.736,
+      "archive": "g3-actual-resume-cold-01-raw-screencast.zip",
+      "errors": []
+    }
+  ],
+  "segments": [
+    {
+      "name": "g3-actual-resume-cold",
+      "startMs": 78759.551
+    }
+  ],
+  "trustedUIEventCount": 35,
+  "allUIEventCount": 37
+}

@@ -1,0 +1,129 @@
+{"kind": "wheel", "trusted": true, "relativeMs": 1142.0999999977648, "tag": "div", "role": null, "testId": null, "aria": null, "x": 0, "y": 0, "segment": "g3-actual-resume-cold", "elapsedMs": 79642.174}
+{"kind": "click", "trusted": true, "relativeMs": 1282.199999999255, "tag": "svg", "role": null, "testId": null, "aria": null, "x": 1308, "y": 710, "button": "AI 向导", "segment": "g3-actual-resume-cold", "elapsedMs": 79781.642}
+{"kind": "click", "trusted": true, "relativeMs": 1829.199999999255, "tag": "button", "role": null, "testId": null, "aria": null, "x": 1271, "y": 164, "button": "工具与设置", "segment": "g3-actual-resume-cold", "elapsedMs": 80328.68}
+{"kind": "click", "trusted": true, "relativeMs": 1866.7999999970198, "tag": "button", "role": null, "testId": null, "aria": null, "x": 1246, "y": 246, "button": "配置 AI", "segment": "g3-actual-resume-cold", "elapsedMs": 80367.374}
+{"kind": "click", "trusted": true, "relativeMs": 1891.8999999985099, "tag": "button", "role": null, "testId": null, "aria": null, "x": 1108, "y": 427, "button": "本地兼容服务", "segment": "g3-actual-resume-cold", "elapsedMs": 80391.231}
+{"kind": "input", "trusted": true, "relativeMs": 1912, "tag": "input", "role": null, "testId": null, "aria": null, "segment": "g3-actual-resume-cold", "elapsedMs": 80411.503}
+{"kind": "input", "trusted": true, "relativeMs": 1916.699999999255, "tag": "input", "role": null, "testId": null, "aria": null, "segment": "g3-actual-resume-cold", "elapsedMs": 80416.446}
+{"kind": "change", "trusted": true, "relativeMs": 1931.5999999977648, "tag": "input", "role": null, "testId": null, "aria": null, "segment": "g3-actual-resume-cold", "elapsedMs": 80430.842}
+{"kind": "click", "trusted": true, "relativeMs": 1931.8999999985099, "tag": "button", "role": null, "testId": null, "aria": null, "x": 993, "y": 420, "button": "保存配置", "segment": "g3-actual-resume-cold", "elapsedMs": 80431.321}
+{"kind": "click", "trusted": true, "relativeMs": 1985.8999999985099, "tag": "button", "role": null, "testId": null, "aria": null, "x": 993, "y": 594, "button": "测试连接", "segment": "g3-actual-resume-cold", "elapsedMs": 80485.22}
+{"kind": "click", "trusted": true, "relativeMs": 2089.2999999970198, "tag": "button", "role": null, "testId": null, "aria": null, "x": 1113, "y": 594, "button": "测试工具调用", "segment": "g3-actual-resume-cold", "elapsedMs": 80588.987}
+{"kind": "click", "trusted": true, "relativeMs": 2308.89999999851, "tag": "button", "role": null, "testId": null, "aria": null, "x": 1271, "y": 164, "button": "工具与设置", "segment": "g3-actual-resume-cold", "elapsedMs": 80808.298}
+{"kind": "input", "trusted": true, "relativeMs": 2318.7999999970198, "tag": "textarea", "role": null, "testId": null, "aria": "消息", "segment": "g3-actual-resume-cold", "elapsedMs": 80818.338}
+{"kind": "change", "trusted": true, "relativeMs": 2406.39999999851, "tag": "textarea", "role": null, "testId": null, "aria": "消息", "segment": "g3-actual-resume-cold", "elapsedMs": 80905.595}
+{"kind": "click", "trusted": true, "relativeMs": 2406.7999999970198, "tag": "button", "role": null, "testId": null, "aria": null, "x": 1291, "y": 695, "button": "发送", "segment": "g3-actual-resume-cold", "elapsedMs": 80906.029}
+{"kind": "input", "trusted": true, "relativeMs": 2706.2999999970198, "tag": "textarea", "role": null, "testId": null, "aria": "消息", "segment": "g3-actual-resume-cold", "elapsedMs": 81208.316}
+{"kind": "change", "trusted": true, "relativeMs": 2721.599999997765, "tag": "textarea", "role": null, "testId": null, "aria": "消息", "segment": "g3-actual-resume-cold", "elapsedMs": 81220.925}
+{"kind": "click", "trusted": true, "relativeMs": 2722, "tag": "button", "role": null, "testId": null, "aria": null, "x": 1283, "y": 98, "button": "收起向导", "segment": "g3-actual-resume-cold", "elapsedMs": 81221.528}
+{"kind": "click", "trusted": true, "relativeMs": 2845.699999999255, "tag": "svg", "role": null, "testId": null, "aria": null, "x": 1308, "y": 710, "button": "AI 向导", "segment": "g3-actual-resume-cold", "elapsedMs": 81346.173}
+{"kind": "click", "trusted": true, "relativeMs": 2887.699999999255, "tag": "button", "role": null, "testId": null, "aria": null, "x": 1283, "y": 98, "button": "收起向导", "segment": "g3-actual-resume-cold", "elapsedMs": 81388.016}
+{"kind": "click", "trusted": true, "relativeMs": 2919.5, "tag": "svg", "role": null, "testId": null, "aria": null, "x": 1308, "y": 710, "button": "AI 向导", "segment": "g3-actual-resume-cold", "elapsedMs": 81418.789}
+{"kind": "click", "trusted": true, "relativeMs": 3009, "tag": "button", "role": null, "testId": null, "aria": null, "x": 1271, "y": 164, "button": "工具与设置", "segment": "g3-actual-resume-cold", "elapsedMs": 81511.005}
+{"kind": "click", "trusted": true, "relativeMs": 3037.89999999851, "tag": "button", "role": null, "testId": "v2r-guide-knowledge-map", "aria": null, "x": 1104, "y": 399, "button": "AI 知识拓展图\n↗", "segment": "g3-actual-resume-cold", "elapsedMs": 81537.251}
+{"kind": "click", "trusted": true, "relativeMs": 3405.5, "tag": "input", "role": null, "testId": null, "aria": null, "x": 801, "y": 375, "segment": "g3-actual-resume-cold", "elapsedMs": 81904.946}
+{"kind": "input", "trusted": true, "relativeMs": 3405.7999999970198, "tag": "input", "role": null, "testId": null, "aria": null, "segment": "g3-actual-resume-cold", "elapsedMs": 81905.354}
+{"kind": "change", "trusted": true, "relativeMs": 3406, "tag": "input", "role": null, "testId": null, "aria": null, "segment": "g3-actual-resume-cold", "elapsedMs": 81905.649}
+{"kind": "click", "trusted": true, "relativeMs": 3423.699999999255, "tag": "button", "role": null, "testId": "v2r-g3-map-scope", "aria": null, "x": 859, "y": 597, "button": "建立明确范围", "segment": "g3-actual-resume-cold", "elapsedMs": 81923.12}
+{"kind": "input", "trusted": false, "relativeMs": 3507.2999999970198, "tag": "select", "role": null, "testId": null, "aria": null, "segment": "g3-actual-resume-cold", "elapsedMs": 82006.599}
+{"kind": "change", "trusted": false, "relativeMs": 3507.5, "tag": "select", "role": null, "testId": null, "aria": null, "segment": "g3-actual-resume-cold", "elapsedMs": 82006.997}
+{"kind": "click", "trusted": true, "relativeMs": 3532.699999999255, "tag": "button", "role": null, "testId": null, "aria": null, "x": 1269, "y": 741, "button": "三维候选图", "segment": "g3-actual-resume-cold", "elapsedMs": 82032.504}
+{"kind": "click", "trusted": true, "relativeMs": 5405.39999999851, "tag": "button", "role": null, "testId": null, "aria": null, "x": 867, "y": 745, "button": "返回二维候选图", "segment": "g3-actual-resume-cold", "elapsedMs": 83904.476}
+{"kind": "click", "trusted": true, "relativeMs": 727.8000000007451, "tag": "button", "role": null, "testId": null, "aria": null, "x": 1260, "y": 383, "button": "打开复习 ↗", "segment": "g3-actual-resume-cold", "elapsedMs": 84656.883}
+{"kind": "click", "trusted": true, "relativeMs": 1574.800000000745, "tag": "textarea", "role": null, "testId": null, "aria": null, "x": 388, "y": 734, "segment": "g3-actual-resume-cold", "elapsedMs": 85501.624}
+{"kind": "keydown", "trusted": true, "relativeMs": 1578.8999999985099, "tag": "textarea", "role": null, "testId": null, "aria": null, "segment": "g3-actual-resume-cold", "elapsedMs": 85505.134}
+{"kind": "input", "trusted": true, "relativeMs": 1579.699999999255, "tag": "textarea", "role": null, "testId": null, "aria": null, "segment": "g3-actual-resume-cold", "elapsedMs": 85506.118}
+{"kind": "keydown", "trusted": true, "relativeMs": 1596, "tag": "textarea", "role": null, "testId": null, "aria": null, "segment": "g3-actual-resume-cold", "elapsedMs": 85522.46}
+{"kind": "input", "trusted": true, "relativeMs": 1596.699999999255, "tag": "textarea", "role": null, "testId": null, "aria": null, "segment": "g3-actual-resume-cold", "elapsedMs": 85523.497}
+{"kind": "keydown", "trusted": true, "relativeMs": 1616.3999999985099, "tag": "textarea", "role": null, "testId": null, "aria": null, "segment": "g3-actual-resume-cold", "elapsedMs": 85543.108}
+{"kind": "input", "trusted": true, "relativeMs": 1617, "tag": "textarea", "role": null, "testId": null, "aria": null, "segment": "g3-actual-resume-cold", "elapsedMs": 85543.631}
+{"kind": "keydown", "trusted": true, "relativeMs": 1647.699999999255, "tag": "textarea", "role": null, "testId": null, "aria": null, "segment": "g3-actual-resume-cold", "elapsedMs": 85574.329}
+{"kind": "input", "trusted": true, "relativeMs": 1648.5999999977648, "tag": "textarea", "role": null, "testId": null, "aria": null, "segment": "g3-actual-resume-cold", "elapsedMs": 85575.397}
+{"kind": "keydown", "trusted": true, "relativeMs": 1677.8999999985099, "tag": "textarea", "role": null, "testId": null, "aria": null, "segment": "g3-actual-resume-cold", "elapsedMs": 85604.538}
+{"kind": "input", "trusted": true, "relativeMs": 1678.5999999977648, "tag": "textarea", "role": null, "testId": null, "aria": null, "segment": "g3-actual-resume-cold", "elapsedMs": 85604.978}
+{"kind": "keydown", "trusted": true, "relativeMs": 1709.199999999255, "tag": "textarea", "role": null, "testId": null, "aria": null, "segment": "g3-actual-resume-cold", "elapsedMs": 85635.769}
+{"kind": "input", "trusted": true, "relativeMs": 1709.699999999255, "tag": "textarea", "role": null, "testId": null, "aria": null, "segment": "g3-actual-resume-cold", "elapsedMs": 85636.442}
+{"kind": "keydown", "trusted": true, "relativeMs": 1740, "tag": "textarea", "role": null, "testId": null, "aria": null, "segment": "g3-actual-resume-cold", "elapsedMs": 85666.599}
+{"kind": "input", "trusted": true, "relativeMs": 1740.5999999977648, "tag": "textarea", "role": null, "testId": null, "aria": null, "segment": "g3-actual-resume-cold", "elapsedMs": 85668.403}
+{"kind": "keydown", "trusted": true, "relativeMs": 1770.5, "tag": "textarea", "role": null, "testId": null, "aria": null, "segment": "g3-actual-resume-cold", "elapsedMs": 85697.376}
+{"kind": "input", "trusted": true, "relativeMs": 1771.300000000745, "tag": "textarea", "role": null, "testId": null, "aria": null, "segment": "g3-actual-resume-cold", "elapsedMs": 85698.59}
+{"kind": "keydown", "trusted": true, "relativeMs": 1801.3999999985099, "tag": "textarea", "role": null, "testId": null, "aria": null, "segment": "g3-actual-resume-cold", "elapsedMs": 85728.175}
+{"kind": "input", "trusted": true, "relativeMs": 1802.0999999977648, "tag": "textarea", "role": null, "testId": null, "aria": null, "segment": "g3-actual-resume-cold", "elapsedMs": 85728.682}
+{"kind": "keydown", "trusted": true, "relativeMs": 1831.5999999977648, "tag": "textarea", "role": null, "testId": null, "aria": null, "segment": "g3-actual-resume-cold", "elapsedMs": 85758.449}
+{"kind": "input", "trusted": true, "relativeMs": 1832.199999999255, "tag": "textarea", "role": null, "testId": null, "aria": null, "segment": "g3-actual-resume-cold", "elapsedMs": 85758.996}
+{"kind": "keydown", "trusted": true, "relativeMs": 1863.3999999985099, "tag": "textarea", "role": null, "testId": null, "aria": null, "segment": "g3-actual-resume-cold", "elapsedMs": 85790.205}
+{"kind": "input", "trusted": true, "relativeMs": 1864.199999999255, "tag": "textarea", "role": null, "testId": null, "aria": null, "segment": "g3-actual-resume-cold", "elapsedMs": 85791.582}
+{"kind": "keydown", "trusted": true, "relativeMs": 1892.5999999977648, "tag": "textarea", "role": null, "testId": null, "aria": null, "segment": "g3-actual-resume-cold", "elapsedMs": 85819.047}
+{"kind": "input", "trusted": true, "relativeMs": 1893.0999999977648, "tag": "textarea", "role": null, "testId": null, "aria": null, "segment": "g3-actual-resume-cold", "elapsedMs": 85819.599}
+{"kind": "keydown", "trusted": true, "relativeMs": 1923, "tag": "textarea", "role": null, "testId": null, "aria": null, "segment": "g3-actual-resume-cold", "elapsedMs": 85849.734}
+{"kind": "input", "trusted": true, "relativeMs": 1923.800000000745, "tag": "textarea", "role": null, "testId": null, "aria": null, "segment": "g3-actual-resume-cold", "elapsedMs": 85850.836}
+{"kind": "keydown", "trusted": true, "relativeMs": 1954.300000000745, "tag": "textarea", "role": null, "testId": null, "aria": null, "segment": "g3-actual-resume-cold", "elapsedMs": 85880.882}
+{"kind": "input", "trusted": true, "relativeMs": 1954.800000000745, "tag": "textarea", "role": null, "testId": null, "aria": null, "segment": "g3-actual-resume-cold", "elapsedMs": 85881.48}
+{"kind": "keydown", "trusted": true, "relativeMs": 1986.300000000745, "tag": "textarea", "role": null, "testId": null, "aria": null, "segment": "g3-actual-resume-cold", "elapsedMs": 85912.817}
+{"kind": "input", "trusted": true, "relativeMs": 1986.800000000745, "tag": "textarea", "role": null, "testId": null, "aria": null, "segment": "g3-actual-resume-cold", "elapsedMs": 85913.31}
+{"kind": "keydown", "trusted": true, "relativeMs": 2017.800000000745, "tag": "textarea", "role": null, "testId": null, "aria": null, "segment": "g3-actual-resume-cold", "elapsedMs": 85944.576}
+{"kind": "input", "trusted": true, "relativeMs": 2018.300000000745, "tag": "textarea", "role": null, "testId": null, "aria": null, "segment": "g3-actual-resume-cold", "elapsedMs": 85945.089}
+{"kind": "keydown", "trusted": true, "relativeMs": 2050.39999999851, "tag": "textarea", "role": null, "testId": null, "aria": null, "segment": "g3-actual-resume-cold", "elapsedMs": 85977.112}
+{"kind": "input", "trusted": true, "relativeMs": 2051.099999997765, "tag": "textarea", "role": null, "testId": null, "aria": null, "segment": "g3-actual-resume-cold", "elapsedMs": 85977.75}
+{"kind": "keydown", "trusted": true, "relativeMs": 2080.89999999851, "tag": "textarea", "role": null, "testId": null, "aria": null, "segment": "g3-actual-resume-cold", "elapsedMs": 86007.511}
+{"kind": "input", "trusted": true, "relativeMs": 2081.5, "tag": "textarea", "role": null, "testId": null, "aria": null, "segment": "g3-actual-resume-cold", "elapsedMs": 86008.042}
+{"kind": "keydown", "trusted": true, "relativeMs": 2112.5, "tag": "textarea", "role": null, "testId": null, "aria": null, "segment": "g3-actual-resume-cold", "elapsedMs": 86039.008}
+{"kind": "input", "trusted": true, "relativeMs": 2113.099999997765, "tag": "textarea", "role": null, "testId": null, "aria": null, "segment": "g3-actual-resume-cold", "elapsedMs": 86039.397}
+{"kind": "keydown", "trusted": true, "relativeMs": 2133.699999999255, "tag": "textarea", "role": null, "testId": null, "aria": null, "segment": "g3-actual-resume-cold", "elapsedMs": 86060.268}
+{"kind": "input", "trusted": true, "relativeMs": 2134.39999999851, "tag": "textarea", "role": null, "testId": null, "aria": null, "segment": "g3-actual-resume-cold", "elapsedMs": 86060.678}
+{"kind": "keydown", "trusted": true, "relativeMs": 2160, "tag": "textarea", "role": null, "testId": null, "aria": null, "segment": "g3-actual-resume-cold", "elapsedMs": 86086.661}
+{"kind": "input", "trusted": true, "relativeMs": 2160.599999997765, "tag": "textarea", "role": null, "testId": null, "aria": null, "segment": "g3-actual-resume-cold", "elapsedMs": 86087.424}
+{"kind": "keydown", "trusted": true, "relativeMs": 2191.800000000745, "tag": "textarea", "role": null, "testId": null, "aria": null, "segment": "g3-actual-resume-cold", "elapsedMs": 86118.389}
+{"kind": "input", "trusted": true, "relativeMs": 2192.699999999255, "tag": "textarea", "role": null, "testId": null, "aria": null, "segment": "g3-actual-resume-cold", "elapsedMs": 86119.087}
+{"kind": "keydown", "trusted": true, "relativeMs": 2212.800000000745, "tag": "textarea", "role": null, "testId": null, "aria": null, "segment": "g3-actual-resume-cold", "elapsedMs": 86139.226}
+{"kind": "input", "trusted": true, "relativeMs": 2213.39999999851, "tag": "textarea", "role": null, "testId": null, "aria": null, "segment": "g3-actual-resume-cold", "elapsedMs": 86139.935}
+{"kind": "keydown", "trusted": true, "relativeMs": 2238.300000000745, "tag": "textarea", "role": null, "testId": null, "aria": null, "segment": "g3-actual-resume-cold", "elapsedMs": 86164.752}
+{"kind": "input", "trusted": true, "relativeMs": 2238.800000000745, "tag": "textarea", "role": null, "testId": null, "aria": null, "segment": "g3-actual-resume-cold", "elapsedMs": 86165.168}
+{"kind": "keydown", "trusted": true, "relativeMs": 2270.099999997765, "tag": "textarea", "role": null, "testId": null, "aria": null, "segment": "g3-actual-resume-cold", "elapsedMs": 86196.766}
+{"kind": "input", "trusted": true, "relativeMs": 2271.099999997765, "tag": "textarea", "role": null, "testId": null, "aria": null, "segment": "g3-actual-resume-cold", "elapsedMs": 86197.591}
+{"kind": "keydown", "trusted": true, "relativeMs": 2286.599999997765, "tag": "textarea", "role": null, "testId": null, "aria": null, "segment": "g3-actual-resume-cold", "elapsedMs": 86214.818}
+{"kind": "input", "trusted": true, "relativeMs": 2287.199999999255, "tag": "textarea", "role": null, "testId": null, "aria": null, "segment": "g3-actual-resume-cold", "elapsedMs": 86215.179}
+{"kind": "keydown", "trusted": true, "relativeMs": 2317.099999997765, "tag": "textarea", "role": null, "testId": null, "aria": null, "segment": "g3-actual-resume-cold", "elapsedMs": 86244.117}
+{"kind": "input", "trusted": true, "relativeMs": 2317.699999999255, "tag": "textarea", "role": null, "testId": null, "aria": null, "segment": "g3-actual-resume-cold", "elapsedMs": 86244.636}
+{"kind": "keydown", "trusted": true, "relativeMs": 2349, "tag": "textarea", "role": null, "testId": null, "aria": null, "segment": "g3-actual-resume-cold", "elapsedMs": 86276.095}
+{"kind": "input", "trusted": true, "relativeMs": 2349.5, "tag": "textarea", "role": null, "testId": null, "aria": null, "segment": "g3-actual-resume-cold", "elapsedMs": 86276.832}
+{"kind": "keydown", "trusted": true, "relativeMs": 2369.599999997765, "tag": "textarea", "role": null, "testId": null, "aria": null, "segment": "g3-actual-resume-cold", "elapsedMs": 86296.078}
+{"kind": "input", "trusted": true, "relativeMs": 2370.099999997765, "tag": "textarea", "role": null, "testId": null, "aria": null, "segment": "g3-actual-resume-cold", "elapsedMs": 86296.482}
+{"kind": "keydown", "trusted": true, "relativeMs": 2395.89999999851, "tag": "textarea", "role": null, "testId": null, "aria": null, "segment": "g3-actual-resume-cold", "elapsedMs": 86322.36}
+{"kind": "input", "trusted": true, "relativeMs": 2396.5, "tag": "textarea", "role": null, "testId": null, "aria": null, "segment": "g3-actual-resume-cold", "elapsedMs": 86323.086}
+{"kind": "keydown", "trusted": true, "relativeMs": 2427.599999997765, "tag": "textarea", "role": null, "testId": null, "aria": null, "segment": "g3-actual-resume-cold", "elapsedMs": 86354.568}
+{"kind": "input", "trusted": true, "relativeMs": 2428.199999999255, "tag": "textarea", "role": null, "testId": null, "aria": null, "segment": "g3-actual-resume-cold", "elapsedMs": 86354.936}
+{"kind": "keydown", "trusted": true, "relativeMs": 2446.5, "tag": "textarea", "role": null, "testId": null, "aria": null, "segment": "g3-actual-resume-cold", "elapsedMs": 86372.977}
+{"kind": "input", "trusted": true, "relativeMs": 2447.099999997765, "tag": "textarea", "role": null, "testId": null, "aria": null, "segment": "g3-actual-resume-cold", "elapsedMs": 86373.597}
+{"kind": "keydown", "trusted": true, "relativeMs": 2473.099999997765, "tag": "textarea", "role": null, "testId": null, "aria": null, "segment": "g3-actual-resume-cold", "elapsedMs": 86399.737}
+{"kind": "input", "trusted": true, "relativeMs": 2473.599999997765, "tag": "textarea", "role": null, "testId": null, "aria": null, "segment": "g3-actual-resume-cold", "elapsedMs": 86400.196}
+{"kind": "keydown", "trusted": true, "relativeMs": 2503, "tag": "textarea", "role": null, "testId": null, "aria": null, "segment": "g3-actual-resume-cold", "elapsedMs": 86429.733}
+{"kind": "input", "trusted": true, "relativeMs": 2503.599999997765, "tag": "textarea", "role": null, "testId": null, "aria": null, "segment": "g3-actual-resume-cold", "elapsedMs": 86430.347}
+{"kind": "keydown", "trusted": true, "relativeMs": 2535, "tag": "textarea", "role": null, "testId": null, "aria": null, "segment": "g3-actual-resume-cold", "elapsedMs": 86461.57}
+{"kind": "input", "trusted": true, "relativeMs": 2535.599999997765, "tag": "textarea", "role": null, "testId": null, "aria": null, "segment": "g3-actual-resume-cold", "elapsedMs": 86462.112}
+{"kind": "keydown", "trusted": true, "relativeMs": 2566.099999997765, "tag": "textarea", "role": null, "testId": null, "aria": null, "segment": "g3-actual-resume-cold", "elapsedMs": 86492.738}
+{"kind": "input", "trusted": true, "relativeMs": 2566.599999997765, "tag": "textarea", "role": null, "testId": null, "aria": null, "segment": "g3-actual-resume-cold", "elapsedMs": 86493.204}
+{"kind": "keydown", "trusted": true, "relativeMs": 2598.39999999851, "tag": "textarea", "role": null, "testId": null, "aria": null, "segment": "g3-actual-resume-cold", "elapsedMs": 86524.991}
+{"kind": "input", "trusted": true, "relativeMs": 2598.89999999851, "tag": "textarea", "role": null, "testId": null, "aria": null, "segment": "g3-actual-resume-cold", "elapsedMs": 86528.388}
+{"kind": "keydown", "trusted": true, "relativeMs": 2630.099999997765, "tag": "textarea", "role": null, "testId": null, "aria": null, "segment": "g3-actual-resume-cold", "elapsedMs": 86556.56}
+{"kind": "input", "trusted": true, "relativeMs": 2630.599999997765, "tag": "textarea", "role": null, "testId": null, "aria": null, "segment": "g3-actual-resume-cold", "elapsedMs": 86557.189}
+{"kind": "keydown", "trusted": true, "relativeMs": 2661.099999997765, "tag": "textarea", "role": null, "testId": null, "aria": null, "segment": "g3-actual-resume-cold", "elapsedMs": 86588.089}
+{"kind": "input", "trusted": true, "relativeMs": 2661.699999999255, "tag": "textarea", "role": null, "testId": null, "aria": null, "segment": "g3-actual-resume-cold", "elapsedMs": 86588.627}
+{"kind": "keydown", "trusted": true, "relativeMs": 2692.599999997765, "tag": "textarea", "role": null, "testId": null, "aria": null, "segment": "g3-actual-resume-cold", "elapsedMs": 86619.248}
+{"kind": "input", "trusted": true, "relativeMs": 2693.199999999255, "tag": "textarea", "role": null, "testId": null, "aria": null, "segment": "g3-actual-resume-cold", "elapsedMs": 86619.912}
+{"kind": "keydown", "trusted": true, "relativeMs": 2710.599999997765, "tag": "textarea", "role": null, "testId": null, "aria": null, "segment": "g3-actual-resume-cold", "elapsedMs": 86637.312}
+{"kind": "input", "trusted": true, "relativeMs": 2711.300000000745, "tag": "textarea", "role": null, "testId": null, "aria": null, "segment": "g3-actual-resume-cold", "elapsedMs": 86637.925}
+{"kind": "keydown", "trusted": true, "relativeMs": 2738.300000000745, "tag": "textarea", "role": null, "testId": null, "aria": null, "segment": "g3-actual-resume-cold", "elapsedMs": 86664.933}
+{"kind": "input", "trusted": true, "relativeMs": 2738.800000000745, "tag": "textarea", "role": null, "testId": null, "aria": null, "segment": "g3-actual-resume-cold", "elapsedMs": 86665.512}
+{"kind": "keydown", "trusted": true, "relativeMs": 2770, "tag": "textarea", "role": null, "testId": null, "aria": null, "segment": "g3-actual-resume-cold", "elapsedMs": 86696.695}
+{"kind": "input", "trusted": true, "relativeMs": 2770.800000000745, "tag": "textarea", "role": null, "testId": null, "aria": null, "segment": "g3-actual-resume-cold", "elapsedMs": 86697.4}
+{"kind": "keydown", "trusted": true, "relativeMs": 2801.300000000745, "tag": "textarea", "role": null, "testId": null, "aria": null, "segment": "g3-actual-resume-cold", "elapsedMs": 86727.914}
+{"kind": "input", "trusted": true, "relativeMs": 2801.800000000745, "tag": "textarea", "role": null, "testId": null, "aria": null, "segment": "g3-actual-resume-cold", "elapsedMs": 86728.489}
+{"kind": "keydown", "trusted": true, "relativeMs": 2833.099999997765, "tag": "textarea", "role": null, "testId": null, "aria": null, "segment": "g3-actual-resume-cold", "elapsedMs": 86759.623}
+{"kind": "input", "trusted": true, "relativeMs": 2833.599999997765, "tag": "textarea", "role": null, "testId": null, "aria": null, "segment": "g3-actual-resume-cold", "elapsedMs": 86760.962}
+{"kind": "keydown", "trusted": true, "relativeMs": 2864.699999999255, "tag": "textarea", "role": null, "testId": null, "aria": null, "segment": "g3-actual-resume-cold", "elapsedMs": 86792.763}
+{"kind": "input", "trusted": true, "relativeMs": 2865.199999999255, "tag": "textarea", "role": null, "testId": null, "aria": null, "segment": "g3-actual-resume-cold", "elapsedMs": 86793.353}
+{"kind": "keydown", "trusted": true, "relativeMs": 2895.39999999851, "tag": "textarea", "role": null, "testId": null, "aria": null, "segment": "g3-actual-resume-cold", "elapsedMs": 86824.6}
+{"kind": "input", "trusted": true, "relativeMs": 2895.89999999851, "tag": "textarea", "role": null, "testId": null, "aria": null, "segment": "g3-actual-resume-cold", "elapsedMs": 86825.505}
+{"kind": "keydown", "trusted": true, "relativeMs": 2926.199999999255, "tag": "textarea", "role": null, "testId": null, "aria": null, "segment": "g3-actual-resume-cold", "elapsedMs": 86852.988}
+{"kind": "input", "trusted": true, "relativeMs": 2926.599999997765, "tag": "textarea", "role": null, "testId": null, "aria": null, "segment": "g3-actual-resume-cold", "elapsedMs": 86853.336}

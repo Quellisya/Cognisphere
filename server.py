@@ -999,6 +999,8 @@ app.include_router(approval.router(current, database, authorize, Body, persist_s
 
 import surface_layout
 app.include_router(surface_layout.router(active_workspace,database,authorize,structure,record,home=home))
+import g3_learning_overview
+app.include_router(g3_learning_overview.router(active_workspace,database))
 
 import library_api
 import guide_scopes
@@ -1015,6 +1017,9 @@ app.include_router(domains.routes(authorize))
 import c5_analysis
 analyses=c5_analysis.Service(domains,usage)
 domains.c5_guard=analyses.check_handoff
+import knowledge_map
+analyses.maps = knowledge_map.Service(analyses)
+app.include_router(analyses.maps.routes(authorize))
 app.include_router(analyses.routes(authorize))
 import c6_journal
 journal=c6_journal.Service(home,active_workspace,database,changes,domains,analyses)

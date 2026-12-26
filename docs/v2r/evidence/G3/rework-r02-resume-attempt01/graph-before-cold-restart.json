@@ -1,0 +1,346 @@
+{
+ "edges": [
+  {
+   "id": "4f94fa49-128b-5638-ac68-18231cf0543b",
+   "kind": "包含",
+   "modelSuggested": true,
+   "reason": "illustrative candidate, not verified",
+   "source": "QA synthetic protocol only",
+   "sourceId": "7c0e7375-2efc-5bdd-a052-c86d899f5d32",
+   "targetId": "bd73c6d4-dc7b-50a5-b943-dec6d1bd9596",
+   "taskId": "d59300df-fc93-4a58-b72a-c705a545ff66",
+   "uncertainty": "unverified",
+   "version": 1
+  },
+  {
+   "id": "c23f76ef-c8fc-52d0-b530-0a86119c9315",
+   "kind": "先修",
+   "modelSuggested": true,
+   "reason": "illustrative candidate, not verified",
+   "source": "QA synthetic protocol only",
+   "sourceId": "bd73c6d4-dc7b-50a5-b943-dec6d1bd9596",
+   "targetId": "ce4f8ac4-80db-5b54-9b62-8033f37ec69c",
+   "taskId": "d59300df-fc93-4a58-b72a-c705a545ff66",
+   "uncertainty": "unverified",
+   "version": 1
+  },
+  {
+   "id": "78dc944b-73e6-545d-92d2-4aff7c74344b",
+   "kind": "应用",
+   "modelSuggested": true,
+   "reason": "illustrative candidate, not verified",
+   "source": "QA synthetic protocol only",
+   "sourceId": "ce4f8ac4-80db-5b54-9b62-8033f37ec69c",
+   "targetId": "d52e9b85-3e6b-5dce-b853-a1baff1d0f4d",
+   "taskId": "d59300df-fc93-4a58-b72a-c705a545ff66",
+   "uncertainty": "unverified",
+   "version": 1
+  },
+  {
+   "id": "0f35d387-69d4-5979-9f3a-6182db08a9db",
+   "kind": "类比",
+   "modelSuggested": true,
+   "reason": "illustrative candidate, not verified",
+   "source": "QA synthetic protocol only",
+   "sourceId": "580ed2a0-5e5d-5200-8e08-b544a12a8d3c",
+   "targetId": "d52e9b85-3e6b-5dce-b853-a1baff1d0f4d",
+   "taskId": "d59300df-fc93-4a58-b72a-c705a545ff66",
+   "uncertainty": "unverified",
+   "version": 1
+  },
+  {
+   "id": "616ce15f-1899-5238-a869-39f10c071925",
+   "kind": "对比",
+   "modelSuggested": true,
+   "reason": "illustrative candidate, not verified",
+   "source": "QA synthetic protocol only",
+   "sourceId": "580ed2a0-5e5d-5200-8e08-b544a12a8d3c",
+   "targetId": "9803d590-b1f3-5fb4-b115-78ccdd1d6c2b",
+   "taskId": "d59300df-fc93-4a58-b72a-c705a545ff66",
+   "uncertainty": "unverified",
+   "version": 1
+  },
+  {
+   "id": "3dbcd8b4-86e9-5bd4-a139-7de391360520",
+   "kind": "相关",
+   "modelSuggested": true,
+   "reason": "illustrative candidate, not verified",
+   "source": "QA synthetic protocol only",
+   "sourceId": "7c0e7375-2efc-5bdd-a052-c86d899f5d32",
+   "targetId": "9803d590-b1f3-5fb4-b115-78ccdd1d6c2b",
+   "taskId": "d59300df-fc93-4a58-b72a-c705a545ff66",
+   "uncertainty": "unverified",
+   "version": 1
+  },
+  {
+   "id": "39b11ba9-ab83-59d0-88ba-7785f579dba1",
+   "kind": "包含",
+   "modelSuggested": true,
+   "reason": "illustrative candidate, not verified",
+   "source": "QA synthetic protocol only",
+   "sourceId": "7c0e7375-2efc-5bdd-a052-c86d899f5d32",
+   "targetId": "e7e3e23c-e814-53e8-a07e-4500ab1d6f0d",
+   "taskId": "71ff9836-a57b-4c78-aacc-ff57384b50a5",
+   "uncertainty": "unverified",
+   "version": 2
+  }
+ ],
+ "galaxyIds": [
+  "62c56cf8-46ea-533b-b08f-e5fb4fa9fb49"
+ ],
+ "goal": "CSAPP cache exploration independent synthetic",
+ "history": [
+  {
+   "at": 1798270442,
+   "changes": [
+    {
+     "id": "7c0e7375-2efc-5bdd-a052-c86d899f5d32",
+     "modelSuggested": true,
+     "reason": "illustrative candidate, not verified",
+     "source": "QA synthetic protocol only",
+     "taskId": "d59300df-fc93-4a58-b72a-c705a545ff66",
+     "title": "G3 cache hierarchy",
+     "uncertainty": "unverified",
+     "version": 1
+    },
+    {
+     "id": "bd73c6d4-dc7b-50a5-b943-dec6d1bd9596",
+     "modelSuggested": true,
+     "reason": "illustrative candidate, not verified",
+     "source": "QA synthetic protocol only",
+     "taskId": "d59300df-fc93-4a58-b72a-c705a545ff66",
+     "title": "G3 cache-line mapping",
+     "uncertainty": "unverified",
+     "version": 1
+    },
+    {
+     "id": "ce4f8ac4-80db-5b54-9b62-8033f37ec69c",
+     "modelSuggested": true,
+     "reason": "illustrative candidate, not verified",
+     "source": "QA synthetic protocol only",
+     "taskId": "d59300df-fc93-4a58-b72a-c705a545ff66",
+     "title": "G3 reuse distance",
+     "uncertainty": "unverified",
+     "version": 1
+    },
+    {
+     "id": "d52e9b85-3e6b-5dce-b853-a1baff1d0f4d",
+     "modelSuggested": true,
+     "reason": "illustrative candidate, not verified",
+     "source": "QA synthetic protocol only",
+     "taskId": "d59300df-fc93-4a58-b72a-c705a545ff66",
+     "title": "G3 latency tradeoffs",
+     "uncertainty": "unverified",
+     "version": 1
+    },
+    {
+     "id": "580ed2a0-5e5d-5200-8e08-b544a12a8d3c",
+     "modelSuggested": true,
+     "reason": "illustrative candidate, not verified",
+     "source": "QA synthetic protocol only",
+     "taskId": "d59300df-fc93-4a58-b72a-c705a545ff66",
+     "title": "G3 cache conflicts",
+     "uncertainty": "unverified",
+     "version": 1
+    },
+    {
+     "id": "9803d590-b1f3-5fb4-b115-78ccdd1d6c2b",
+     "modelSuggested": true,
+     "reason": "illustrative candidate, not verified",
+     "source": "QA synthetic protocol only",
+     "taskId": "d59300df-fc93-4a58-b72a-c705a545ff66",
+     "title": "G3 working set",
+     "uncertainty": "unverified",
+     "version": 1
+    },
+    {
+     "id": "4f94fa49-128b-5638-ac68-18231cf0543b",
+     "kind": "包含",
+     "modelSuggested": true,
+     "reason": "illustrative candidate, not verified",
+     "source": "QA synthetic protocol only",
+     "sourceId": "7c0e7375-2efc-5bdd-a052-c86d899f5d32",
+     "targetId": "bd73c6d4-dc7b-50a5-b943-dec6d1bd9596",
+     "taskId": "d59300df-fc93-4a58-b72a-c705a545ff66",
+     "uncertainty": "unverified",
+     "version": 1
+    },
+    {
+     "id": "c23f76ef-c8fc-52d0-b530-0a86119c9315",
+     "kind": "先修",
+     "modelSuggested": true,
+     "reason": "illustrative candidate, not verified",
+     "source": "QA synthetic protocol only",
+     "sourceId": "bd73c6d4-dc7b-50a5-b943-dec6d1bd9596",
+     "targetId": "ce4f8ac4-80db-5b54-9b62-8033f37ec69c",
+     "taskId": "d59300df-fc93-4a58-b72a-c705a545ff66",
+     "uncertainty": "unverified",
+     "version": 1
+    },
+    {
+     "id": "78dc944b-73e6-545d-92d2-4aff7c74344b",
+     "kind": "应用",
+     "modelSuggested": true,
+     "reason": "illustrative candidate, not verified",
+     "source": "QA synthetic protocol only",
+     "sourceId": "ce4f8ac4-80db-5b54-9b62-8033f37ec69c",
+     "targetId": "d52e9b85-3e6b-5dce-b853-a1baff1d0f4d",
+     "taskId": "d59300df-fc93-4a58-b72a-c705a545ff66",
+     "uncertainty": "unverified",
+     "version": 1
+    },
+    {
+     "id": "0f35d387-69d4-5979-9f3a-6182db08a9db",
+     "kind": "类比",
+     "modelSuggested": true,
+     "reason": "illustrative candidate, not verified",
+     "source": "QA synthetic protocol only",
+     "sourceId": "580ed2a0-5e5d-5200-8e08-b544a12a8d3c",
+     "targetId": "d52e9b85-3e6b-5dce-b853-a1baff1d0f4d",
+     "taskId": "d59300df-fc93-4a58-b72a-c705a545ff66",
+     "uncertainty": "unverified",
+     "version": 1
+    },
+    {
+     "id": "616ce15f-1899-5238-a869-39f10c071925",
+     "kind": "对比",
+     "modelSuggested": true,
+     "reason": "illustrative candidate, not verified",
+     "source": "QA synthetic protocol only",
+     "sourceId": "580ed2a0-5e5d-5200-8e08-b544a12a8d3c",
+     "targetId": "9803d590-b1f3-5fb4-b115-78ccdd1d6c2b",
+     "taskId": "d59300df-fc93-4a58-b72a-c705a545ff66",
+     "uncertainty": "unverified",
+     "version": 1
+    },
+    {
+     "id": "3dbcd8b4-86e9-5bd4-a139-7de391360520",
+     "kind": "相关",
+     "modelSuggested": true,
+     "reason": "illustrative candidate, not verified",
+     "source": "QA synthetic protocol only",
+     "sourceId": "7c0e7375-2efc-5bdd-a052-c86d899f5d32",
+     "targetId": "9803d590-b1f3-5fb4-b115-78ccdd1d6c2b",
+     "taskId": "d59300df-fc93-4a58-b72a-c705a545ff66",
+     "uncertainty": "unverified",
+     "version": 1
+    }
+   ],
+   "focus": [],
+   "model": "G3-rework-synthetic-local",
+   "skillId": "builtin:analysis",
+   "skillVersion": 1,
+   "taskId": "d59300df-fc93-4a58-b72a-c705a545ff66",
+   "version": 1
+  },
+  {
+   "at": 1798270443,
+   "changes": [
+    {
+     "id": "e7e3e23c-e814-53e8-a07e-4500ab1d6f0d",
+     "modelSuggested": true,
+     "reason": "illustrative candidate, not verified",
+     "source": "QA synthetic protocol only",
+     "taskId": "71ff9836-a57b-4c78-aacc-ff57384b50a5",
+     "title": "G3 cache associativity",
+     "uncertainty": "unverified",
+     "version": 2
+    },
+    {
+     "id": "39b11ba9-ab83-59d0-88ba-7785f579dba1",
+     "kind": "包含",
+     "modelSuggested": true,
+     "reason": "illustrative candidate, not verified",
+     "source": "QA synthetic protocol only",
+     "sourceId": "7c0e7375-2efc-5bdd-a052-c86d899f5d32",
+     "targetId": "e7e3e23c-e814-53e8-a07e-4500ab1d6f0d",
+     "taskId": "71ff9836-a57b-4c78-aacc-ff57384b50a5",
+     "uncertainty": "unverified",
+     "version": 2
+    }
+   ],
+   "focus": [
+    "7c0e7375-2efc-5bdd-a052-c86d899f5d32"
+   ],
+   "model": "G3-rework-synthetic-local",
+   "skillId": "builtin:analysis",
+   "skillVersion": 1,
+   "taskId": "71ff9836-a57b-4c78-aacc-ff57384b50a5",
+   "version": 2
+  }
+ ],
+ "id": "b0587782-a72b-57d5-8138-5337bdc8ef67",
+ "nodes": [
+  {
+   "id": "7c0e7375-2efc-5bdd-a052-c86d899f5d32",
+   "modelSuggested": true,
+   "reason": "illustrative candidate, not verified",
+   "source": "QA synthetic protocol only",
+   "taskId": "d59300df-fc93-4a58-b72a-c705a545ff66",
+   "title": "G3 cache hierarchy",
+   "uncertainty": "unverified",
+   "version": 1
+  },
+  {
+   "id": "bd73c6d4-dc7b-50a5-b943-dec6d1bd9596",
+   "modelSuggested": true,
+   "reason": "illustrative candidate, not verified",
+   "source": "QA synthetic protocol only",
+   "taskId": "d59300df-fc93-4a58-b72a-c705a545ff66",
+   "title": "G3 cache-line mapping",
+   "uncertainty": "unverified",
+   "version": 1
+  },
+  {
+   "id": "ce4f8ac4-80db-5b54-9b62-8033f37ec69c",
+   "modelSuggested": true,
+   "reason": "illustrative candidate, not verified",
+   "source": "QA synthetic protocol only",
+   "taskId": "d59300df-fc93-4a58-b72a-c705a545ff66",
+   "title": "G3 reuse distance",
+   "uncertainty": "unverified",
+   "version": 1
+  },
+  {
+   "id": "d52e9b85-3e6b-5dce-b853-a1baff1d0f4d",
+   "modelSuggested": true,
+   "reason": "illustrative candidate, not verified",
+   "source": "QA synthetic protocol only",
+   "taskId": "d59300df-fc93-4a58-b72a-c705a545ff66",
+   "title": "G3 latency tradeoffs",
+   "uncertainty": "unverified",
+   "version": 1
+  },
+  {
+   "id": "580ed2a0-5e5d-5200-8e08-b544a12a8d3c",
+   "modelSuggested": true,
+   "reason": "illustrative candidate, not verified",
+   "source": "QA synthetic protocol only",
+   "taskId": "d59300df-fc93-4a58-b72a-c705a545ff66",
+   "title": "G3 cache conflicts",
+   "uncertainty": "unverified",
+   "version": 1
+  },
+  {
+   "id": "9803d590-b1f3-5fb4-b115-78ccdd1d6c2b",
+   "modelSuggested": true,
+   "reason": "illustrative candidate, not verified",
+   "source": "QA synthetic protocol only",
+   "taskId": "d59300df-fc93-4a58-b72a-c705a545ff66",
+   "title": "G3 working set",
+   "uncertainty": "unverified",
+   "version": 1
+  },
+  {
+   "id": "e7e3e23c-e814-53e8-a07e-4500ab1d6f0d",
+   "modelSuggested": true,
+   "reason": "illustrative candidate, not verified",
+   "source": "QA synthetic protocol only",
+   "taskId": "71ff9836-a57b-4c78-aacc-ff57384b50a5",
+   "title": "G3 cache associativity",
+   "uncertainty": "unverified",
+   "version": 2
+  }
+ ],
+ "version": 2
+}

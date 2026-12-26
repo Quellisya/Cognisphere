@@ -1,0 +1,686 @@
+{
+ "clockFixture": {
+  "oldDays": -21,
+  "restored": 0,
+  "actualNowAtSeed": "2026-12-26T07:29:29.312782+00:00",
+  "noSQLInjection": true,
+  "oldVerification": {
+   "revision": 4,
+   "history": [
+    {
+     "index": 0,
+     "question": "解释合成实例并给出独立例证",
+     "mode": "独立",
+     "answer": "合成独立回答0",
+     "score": 4,
+     "reason": "隔离合成证据",
+     "confidence": "high",
+     "critical_error": false,
+     "sufficient": true,
+     "passed": true,
+     "at": "2026-12-05T07:29:29.350972+00:00"
+    },
+    {
+     "index": 1,
+     "question": "解释合成实例并给出独立例证",
+     "mode": "独立",
+     "answer": "合成独立回答1",
+     "score": 4,
+     "reason": "隔离合成证据",
+     "confidence": "high",
+     "critical_error": false,
+     "sufficient": true,
+     "passed": true,
+     "at": "2026-12-05T07:29:29.371421+00:00"
+    }
+   ],
+   "current": null,
+   "count": 0,
+   "limit": 2,
+   "credited": 0
+  },
+  "newVerification": {
+   "revision": 4,
+   "history": [
+    {
+     "index": 0,
+     "question": "解释合成实例并给出独立例证",
+     "mode": "独立",
+     "answer": "合成独立回答0",
+     "score": 4,
+     "reason": "隔离合成证据",
+     "confidence": "high",
+     "critical_error": false,
+     "sufficient": true,
+     "passed": true,
+     "at": "2026-12-26T07:29:30.037836+00:00"
+    },
+    {
+     "index": 1,
+     "question": "解释合成实例并给出独立例证",
+     "mode": "独立",
+     "answer": "合成独立回答1",
+     "score": 4,
+     "reason": "隔离合成证据",
+     "confidence": "high",
+     "critical_error": false,
+     "sufficient": true,
+     "passed": true,
+     "at": "2026-12-26T07:29:30.084164+00:00"
+    }
+   ],
+   "current": null,
+   "count": 0,
+   "limit": 2,
+   "credited": 0
+  }
+ },
+ "notes": {
+  "cache": {
+   "id": "b89be44c-186c-4f80-995a-87dbf7d33d2b",
+   "body": "# CSAPP 高速缓存\n\n合成模拟原文：高速缓存利用时间和空间局部性减少访存代价。这里不是用户学习证明。",
+   "source": "D4 independent synthetic CSAPP 高速缓存",
+   "expected_version": "2d0efaf941c6c4872b9d89443af99b51d7cb9048b35fbe2cb2400afe14adb6b2"
+  },
+  "matrix": {
+   "id": "a1c329a4-7a02-4f53-92d7-a588972f6c13",
+   "body": "# 分块矩阵乘法\n\n合成原文：分块使数据复用，条件是明确的数据布局和访问模式。",
+   "source": "D4 independent synthetic 分块矩阵乘法",
+   "expected_version": "f34364b6090057071eb72790a9e76f4603a6f2df3b602a9578d5d3409ebf9974"
+  },
+  "vm": {
+   "id": "4ea43cb6-3d9c-4a9f-8247-8bf48aaa3f8a",
+   "body": "# CSAPP 虚拟内存\n\n合成待建原文：地址翻译与页表。",
+   "source": "D4 independent synthetic CSAPP 虚拟内存",
+   "expected_version": "609f54a81d15a60dc98b786cfc92a8663156e76b39ee86903001e241bc228d3c"
+  },
+  "io": {
+   "id": "e862be72-a571-4429-9d31-51946488b9ba",
+   "body": "# CSAPP 输入输出\n\n合成未核验知识：文件描述符与缓冲区。",
+   "source": "D4 independent synthetic CSAPP 输入输出",
+   "expected_version": "ae91e97431cb7755b5821de9b665372c1e3a528dc77c2aaebbd2fc08a1206211"
+  },
+  "arithmetic": {
+   "id": "fbecf678-d13b-45df-b051-aec1f2c45785",
+   "body": "# 整数运算\n\n合成待核知识：机器整数与溢出。",
+   "source": "D4 independent synthetic 整数运算",
+   "expected_version": "66606fba4a2c2436b3b54bfe9c9f08b3187fbba085a462d9e890c267f6579b1e"
+  }
+ },
+ "plots": {
+  "cache": {
+   "id": "plot:04959209-6eff-5455-9785-871d23bce271",
+   "knowledgeId": "04959209-6eff-5455-9785-871d23bce271",
+   "sourceNoteId": "b89be44c-186c-4f80-995a-87dbf7d33d2b",
+   "noteRefs": [
+    "b89be44c-186c-4f80-995a-87dbf7d33d2b"
+   ],
+   "planetId": "3e01ab93-ba9c-5894-ba11-9d2ed384e448",
+   "x": -60,
+   "z": -64,
+   "scale": 1,
+   "name": "CSAPP 高速缓存",
+   "recipe": {
+    "version": 1,
+    "artRevision": 2,
+    "seed": 1937064095,
+    "archetype": "rotunda",
+    "style": "copper",
+    "components": {
+     "window": 2,
+     "roof": 0,
+     "equipment": 0
+    }
+   },
+   "regionId": "region:3e01ab93-ba9c-5894-ba11-9d2ed384e448:0:0",
+   "cityId": "city:3e01ab93-ba9c-5894-ba11-9d2ed384e448:0:0",
+   "districtId": "district:3e01ab93-ba9c-5894-ba11-9d2ed384e448:0:0",
+   "noteId": "b89be44c-186c-4f80-995a-87dbf7d33d2b",
+   "noteIds": [
+    "b89be44c-186c-4f80-995a-87dbf7d33d2b"
+   ],
+   "sourceMissing": false,
+   "evidenceTaskIds": [
+    "58eb8ab4-9fc6-4d35-b740-11e1757a0a61"
+   ],
+   "status": "unlocked",
+   "stage": 1
+  },
+  "matrix": {
+   "id": "plot:12310ae7-7fd1-5155-b930-456656b90e52",
+   "knowledgeId": "12310ae7-7fd1-5155-b930-456656b90e52",
+   "sourceNoteId": "a1c329a4-7a02-4f53-92d7-a588972f6c13",
+   "noteRefs": [
+    "a1c329a4-7a02-4f53-92d7-a588972f6c13"
+   ],
+   "planetId": "de43dcaf-7d82-5fa2-8767-96c7407b2834",
+   "x": -60,
+   "z": -64,
+   "scale": 1,
+   "name": "分块矩阵乘法",
+   "recipe": {
+    "version": 1,
+    "artRevision": 2,
+    "seed": 1438006562,
+    "archetype": "rotunda",
+    "style": "slate",
+    "components": {
+     "window": 2,
+     "roof": 0,
+     "equipment": 0
+    }
+   },
+   "regionId": "region:de43dcaf-7d82-5fa2-8767-96c7407b2834:0:0",
+   "cityId": "city:de43dcaf-7d82-5fa2-8767-96c7407b2834:0:0",
+   "districtId": "district:de43dcaf-7d82-5fa2-8767-96c7407b2834:0:0",
+   "noteId": "a1c329a4-7a02-4f53-92d7-a588972f6c13",
+   "noteIds": [
+    "a1c329a4-7a02-4f53-92d7-a588972f6c13"
+   ],
+   "sourceMissing": false,
+   "evidenceTaskIds": [
+    "003605c8-6d3e-4f77-a745-f7f737639737"
+   ],
+   "status": "unlocked",
+   "stage": 1
+  },
+  "vm": {
+   "id": "plot:6f02d192-2d49-5569-bfa3-0aa2cd3ba7ec",
+   "knowledgeId": "6f02d192-2d49-5569-bfa3-0aa2cd3ba7ec",
+   "sourceNoteId": "4ea43cb6-3d9c-4a9f-8247-8bf48aaa3f8a",
+   "noteRefs": [
+    "4ea43cb6-3d9c-4a9f-8247-8bf48aaa3f8a"
+   ],
+   "planetId": "3e01ab93-ba9c-5894-ba11-9d2ed384e448",
+   "x": -36,
+   "z": -64,
+   "scale": 1,
+   "name": "CSAPP 虚拟内存",
+   "recipe": {
+    "version": 1,
+    "artRevision": 2,
+    "seed": 2088798765,
+    "archetype": "terrace",
+    "style": "slate",
+    "components": {
+     "window": 0,
+     "roof": 0,
+     "equipment": 1
+    }
+   },
+   "regionId": "region:3e01ab93-ba9c-5894-ba11-9d2ed384e448:0:0",
+   "cityId": "city:3e01ab93-ba9c-5894-ba11-9d2ed384e448:0:0",
+   "districtId": "district:3e01ab93-ba9c-5894-ba11-9d2ed384e448:0:0",
+   "noteId": "4ea43cb6-3d9c-4a9f-8247-8bf48aaa3f8a",
+   "noteIds": [
+    "4ea43cb6-3d9c-4a9f-8247-8bf48aaa3f8a"
+   ],
+   "sourceMissing": false,
+   "evidenceTaskIds": [],
+   "status": "pending",
+   "stage": 0
+  },
+  "io": {
+   "id": "plot:15ef2ef6-bfc1-513a-b82e-5c426513fc9a",
+   "knowledgeId": "15ef2ef6-bfc1-513a-b82e-5c426513fc9a",
+   "sourceNoteId": "e862be72-a571-4429-9d31-51946488b9ba",
+   "noteRefs": [
+    "e862be72-a571-4429-9d31-51946488b9ba"
+   ],
+   "planetId": "3e01ab93-ba9c-5894-ba11-9d2ed384e448",
+   "x": -12,
+   "z": -64,
+   "scale": 1,
+   "name": "CSAPP 输入输出",
+   "recipe": {
+    "version": 1,
+    "artRevision": 2,
+    "seed": 3316351377,
+    "archetype": "arcade",
+    "style": "copper",
+    "components": {
+     "window": 2,
+     "roof": 1,
+     "equipment": 0
+    }
+   },
+   "regionId": "region:3e01ab93-ba9c-5894-ba11-9d2ed384e448:0:0",
+   "cityId": "city:3e01ab93-ba9c-5894-ba11-9d2ed384e448:0:0",
+   "districtId": "district:3e01ab93-ba9c-5894-ba11-9d2ed384e448:0:0",
+   "noteId": "e862be72-a571-4429-9d31-51946488b9ba",
+   "noteIds": [
+    "e862be72-a571-4429-9d31-51946488b9ba"
+   ],
+   "sourceMissing": false,
+   "evidenceTaskIds": [],
+   "status": "pending",
+   "stage": 0
+  },
+  "arithmetic": {
+   "id": "plot:f712f418-29cf-5d6a-aecf-f7d45ca88cf3",
+   "knowledgeId": "f712f418-29cf-5d6a-aecf-f7d45ca88cf3",
+   "sourceNoteId": "fbecf678-d13b-45df-b051-aec1f2c45785",
+   "noteRefs": [
+    "fbecf678-d13b-45df-b051-aec1f2c45785"
+   ],
+   "planetId": "0650ecb2-76f0-5cb5-a250-fb906f4dbb6a",
+   "x": -60,
+   "z": -64,
+   "scale": 1,
+   "name": "整数运算",
+   "recipe": {
+    "version": 1,
+    "artRevision": 2,
+    "seed": 4082044341,
+    "archetype": "arcade",
+    "style": "jade",
+    "components": {
+     "window": 1,
+     "roof": 1,
+     "equipment": 1
+    }
+   },
+   "regionId": "region:0650ecb2-76f0-5cb5-a250-fb906f4dbb6a:0:0",
+   "cityId": "city:0650ecb2-76f0-5cb5-a250-fb906f4dbb6a:0:0",
+   "districtId": "district:0650ecb2-76f0-5cb5-a250-fb906f4dbb6a:0:0",
+   "noteId": "fbecf678-d13b-45df-b051-aec1f2c45785",
+   "noteIds": [
+    "fbecf678-d13b-45df-b051-aec1f2c45785"
+   ],
+   "sourceMissing": false,
+   "evidenceTaskIds": [],
+   "status": "pending",
+   "stage": 0
+  }
+ },
+ "planets": {
+  "cache": "3e01ab93-ba9c-5894-ba11-9d2ed384e448",
+  "matrix": "de43dcaf-7d82-5fa2-8767-96c7407b2834",
+  "arithmetic": "0650ecb2-76f0-5cb5-a250-fb906f4dbb6a"
+ },
+ "plan": {
+  "id": "e5e8b15f-1ae3-460d-9822-10436db9d8fd",
+  "stages": [
+   {
+    "node": "04959209-6eff-5455-9785-871d23bce271",
+    "done": false,
+    "skipped": ""
+   },
+   {
+    "node": "6f02d192-2d49-5569-bfa3-0aa2cd3ba7ec",
+    "done": false,
+    "skipped": ""
+   },
+   {
+    "node": "12310ae7-7fd1-5155-b930-456656b90e52",
+    "done": false,
+    "skipped": ""
+   }
+  ],
+  "types": [
+   "探索"
+  ],
+  "scope": "G3 CSAPP合成学习路线",
+  "deadline": "2031-01-01",
+  "budget": "模拟三阶段",
+  "outcome": "按保存顺序理解系统知识"
+ },
+ "recentTask": {
+  "id": "58eb8ab4-9fc6-4d35-b740-11e1757a0a61",
+  "core": false,
+  "body_id": "04959209-6eff-5455-9785-871d23bce271",
+  "source": "学习日志",
+  "evidence": "D4 synthetic explicitly verified",
+  "scope": "D4合成学习",
+  "difficulty": "普通知识学习",
+  "output": "合成回答",
+  "criteria": [
+   {
+    "dimension": "理解",
+    "standard": "明确说明"
+   },
+   {
+    "dimension": "应用",
+    "standard": "独立应用"
+   }
+  ]
+ },
+ "oldTask": {
+  "id": "003605c8-6d3e-4f77-a745-f7f737639737",
+  "core": false,
+  "body_id": "12310ae7-7fd1-5155-b930-456656b90e52",
+  "source": "学习日志",
+  "evidence": "D4 synthetic explicitly verified",
+  "scope": "D4合成学习",
+  "difficulty": "普通知识学习",
+  "output": "合成回答",
+  "criteria": [
+   {
+    "dimension": "理解",
+    "standard": "明确说明"
+   },
+   {
+    "dimension": "应用",
+    "standard": "独立应用"
+   }
+  ]
+ },
+ "partialTask": {
+  "id": "beb99714-429e-4310-8d0c-e675191f27c5",
+  "core": false,
+  "body_id": "6f02d192-2d49-5569-bfa3-0aa2cd3ba7ec",
+  "source": "学习日志",
+  "evidence": "G3 synthetic partial criterion",
+  "scope": "G3合成虚拟内存",
+  "difficulty": "普通知识学习",
+  "output": "仅合成首个答题",
+  "criteria": [
+   {
+    "dimension": "理解",
+    "standard": "明确说明"
+   },
+   {
+    "dimension": "应用",
+    "standard": "独立应用"
+   }
+  ]
+ },
+ "partialVerification": {
+  "revision": 2,
+  "history": [
+   {
+    "index": 0,
+    "question": "解释合成实例并给出独立例证",
+    "mode": "独立",
+    "answer": "真实协议模拟的第一个回答",
+    "score": 4,
+    "reason": "隔离合成证据",
+    "confidence": "high",
+    "critical_error": false,
+    "sufficient": true,
+    "passed": true,
+    "at": "2026-12-26T07:29:30.813424+00:00"
+   }
+  ],
+  "current": null,
+  "count": 1,
+  "limit": 2,
+  "credited": 0
+ },
+ "oldDue": [
+  {
+   "id": "5357303a-c3de-5ee1-a989-236d15717111",
+   "body_id": "12310ae7-7fd1-5155-b930-456656b90e52",
+   "scope": "D4合成学习",
+   "dimension": "理解",
+   "standard": "明确说明",
+   "question": "回忆卡 · 请用自己的话回答。解释合成实例并给出独立例证",
+   "core": false,
+   "passed": "2026-12-05T07:29:29.350972+00:00",
+   "stage": 0,
+   "due": "2026-12-06T07:29:29.350972+00:00",
+   "minutes": 2,
+   "cycle": "0286ec54-c7fe-5a58-bf62-f39813a2acde",
+   "target": "D4合成学习",
+   "prediction": null,
+   "priority": 0.6601745520103212,
+   "dates": [
+    "2026-12-06",
+    "2026-12-09",
+    "2026-12-16",
+    "2026-12-30",
+    "2027-01-29",
+    "2027-03-30",
+    "2027-07-28",
+    "2028-01-24"
+   ]
+  },
+  {
+   "id": "45e5ad31-0ec1-52c7-8781-982a4b6f509e",
+   "body_id": "12310ae7-7fd1-5155-b930-456656b90e52",
+   "scope": "D4合成学习",
+   "dimension": "应用",
+   "standard": "独立应用",
+   "question": "回忆卡 · 请用自己的话回答。解释合成实例并给出独立例证",
+   "core": false,
+   "passed": "2026-12-05T07:29:29.371421+00:00",
+   "stage": 0,
+   "due": "2026-12-06T07:29:29.371421+00:00",
+   "minutes": 2,
+   "cycle": "1c9d7a94-08d4-5637-970f-dc5b7ea549e4",
+   "target": "D4合成学习",
+   "prediction": null,
+   "priority": 0.6601745514400648,
+   "dates": [
+    "2026-12-06",
+    "2026-12-09",
+    "2026-12-16",
+    "2026-12-30",
+    "2027-01-29",
+    "2027-03-30",
+    "2027-07-28",
+    "2028-01-24"
+   ]
+  }
+ ],
+ "freshFuture": [
+  {
+   "id": "2d987793-550a-5c50-b436-f38d84138d1c",
+   "body_id": "04959209-6eff-5455-9785-871d23bce271",
+   "scope": "D4合成学习",
+   "content": 4,
+   "dimension": "理解",
+   "risk": 0,
+   "result": null,
+   "due": false,
+   "level": 0
+  },
+  {
+   "id": "e2955761-8d69-5165-ae72-220a9b763017",
+   "body_id": "04959209-6eff-5455-9785-871d23bce271",
+   "scope": "D4合成学习",
+   "content": 4,
+   "dimension": "应用",
+   "risk": 0,
+   "result": null,
+   "due": false,
+   "level": 0
+  }
+ ],
+ "formal": {
+  "id": "9ac0f007-1eb4-509e-b73e-d8900b67dfd8",
+  "node": "b89be44c-186c-4f80-995a-87dbf7d33d2b",
+  "target": "a1c329a4-7a02-4f53-92d7-a588972f6c13",
+  "kind": "应用",
+  "nodeTitle": "CSAPP 高速缓存",
+  "targetTitle": "分块矩阵乘法",
+  "status": "confirmed",
+  "conflict": false,
+  "independentConflict": false,
+  "sourceConflict": false,
+  "independentCount": 1,
+  "evidence": [
+   {
+    "id": "a96053ec-17e0-559b-a790-26e85805b976",
+    "noteId": "b89be44c-186c-4f80-995a-87dbf7d33d2b",
+    "sourceVersion": "2d0efaf941c6c4872b9d89443af99b51d7cb9048b35fbe2cb2400afe14adb6b2",
+    "currentVersion": "2d0efaf941c6c4872b9d89443af99b51d7cb9048b35fbe2cb2400afe14adb6b2",
+    "offset": 21,
+    "sourceOffset": 21,
+    "length": 21,
+    "claim": "限定条件的独立合成结论",
+    "conditions": "测试合成条件",
+    "method": "original",
+    "originIds": [],
+    "stance": "support",
+    "valid": true,
+    "independent": true,
+    "excerpt": "高速缓存利用时间和空间局部性减少访存代价。",
+    "withdrawn": false,
+    "conflict": false,
+    "noteTitle": "CSAPP 高速缓存",
+    "source": "D4 independent synthetic CSAPP 高速缓存",
+    "independentConflict": false,
+    "sourceConflict": false
+   }
+  ],
+  "claimStates": [
+   {
+    "claim": "限定条件的独立合成结论",
+    "conditions": "测试合成条件",
+    "supported": true,
+    "required": true,
+    "independentConflict": false,
+    "sourceConflict": false,
+    "conflict": false
+   }
+  ]
+ },
+ "pending": {
+  "id": "ac91abf6-73b5-5d83-a96e-1f253e67c28d",
+  "node": "4ea43cb6-3d9c-4a9f-8247-8bf48aaa3f8a",
+  "target": "fbecf678-d13b-45df-b051-aec1f2c45785",
+  "kind": "应用",
+  "nodeTitle": "CSAPP 虚拟内存",
+  "targetTitle": "整数运算",
+  "status": "confirmed",
+  "conflict": false,
+  "independentConflict": false,
+  "sourceConflict": false,
+  "independentCount": 1,
+  "evidence": [
+   {
+    "id": "ee17bb8f-eb45-5561-8d14-25dd80eaffdf",
+    "noteId": "4ea43cb6-3d9c-4a9f-8247-8bf48aaa3f8a",
+    "sourceVersion": "609f54a81d15a60dc98b786cfc92a8663156e76b39ee86903001e241bc228d3c",
+    "currentVersion": "609f54a81d15a60dc98b786cfc92a8663156e76b39ee86903001e241bc228d3c",
+    "offset": 21,
+    "sourceOffset": 21,
+    "length": 8,
+    "claim": "限定条件的独立合成结论",
+    "conditions": "测试合成条件",
+    "method": "original",
+    "originIds": [],
+    "stance": "support",
+    "valid": true,
+    "independent": true,
+    "excerpt": "地址翻译与页表。",
+    "withdrawn": false,
+    "conflict": false,
+    "noteTitle": "CSAPP 虚拟内存",
+    "source": "D4 independent synthetic CSAPP 虚拟内存",
+    "independentConflict": false,
+    "sourceConflict": false
+   }
+  ],
+  "claimStates": [
+   {
+    "claim": "限定条件的独立合成结论",
+    "conditions": "测试合成条件",
+    "supported": true,
+    "required": true,
+    "independentConflict": false,
+    "sourceConflict": false,
+    "conflict": false
+   }
+  ]
+ },
+ "warning": {
+  "claim": "限定条件的独立合成结论",
+  "conditions": "测试合成条件",
+  "details": {
+   "claimSupported": false,
+   "independentSupport": 0,
+   "omittedSources": 0,
+   "proofRevision": "059f0dabed704e071546a675ec035cda62f5c83b76add80c641dba3e2a46c47f",
+   "required": true,
+   "sourceStates": [
+    {
+     "currentVersion": "609f54a81d15a60dc98b786cfc92a8663156e76b39ee86903001e241bc228d3c",
+     "independent": false,
+     "length": 8,
+     "method": "original",
+     "noteId": "4ea43cb6-3d9c-4a9f-8247-8bf48aaa3f8a",
+     "offset": 21,
+     "originIds": [],
+     "proofId": "ee17bb8f-eb45-5561-8d14-25dd80eaffdf",
+     "sourceVersion": "609f54a81d15a60dc98b786cfc92a8663156e76b39ee86903001e241bc228d3c",
+     "stance": "support",
+     "valid": false,
+     "withdrawn": true
+    }
+   ],
+   "state": "pending",
+   "unavailableSources": 0
+  },
+  "endpointIds": [
+   "6f02d192-2d49-5569-bfa3-0aa2cd3ba7ec",
+   "f712f418-29cf-5d6a-aecf-f7d45ca88cf3"
+  ],
+  "evidence": [],
+  "independence": "missing",
+  "kind": "evidence-review",
+  "reason": "当前适用条件缺少有效独立支持；转引、相同出处或已撤回原文不补票。保留原关系 ID，待用户复核。",
+  "relationId": "ac91abf6-73b5-5d83-a96e-1f253e67c28d",
+  "sourceVersions": {
+   "4ea43cb6-3d9c-4a9f-8247-8bf48aaa3f8a": "609f54a81d15a60dc98b786cfc92a8663156e76b39ee86903001e241bc228d3c",
+   "fbecf678-d13b-45df-b051-aec1f2c45785": "66606fba4a2c2436b3b54bfe9c9f08b3187fbba085a462d9e890c267f6579b1e"
+  },
+  "id": "69c77842-56c4-57c2-87d4-2e5c9ccf75a0",
+  "revision": 1,
+  "status": "pending",
+  "endpoints": [
+   {
+    "id": "6f02d192-2d49-5569-bfa3-0aa2cd3ba7ec",
+    "knowledgeId": "6f02d192-2d49-5569-bfa3-0aa2cd3ba7ec",
+    "noteId": "4ea43cb6-3d9c-4a9f-8247-8bf48aaa3f8a",
+    "title": "CSAPP 虚拟内存",
+    "planetIds": [
+     "3e01ab93-ba9c-5894-ba11-9d2ed384e448"
+    ]
+   },
+   {
+    "id": "f712f418-29cf-5d6a-aecf-f7d45ca88cf3",
+    "knowledgeId": "f712f418-29cf-5d6a-aecf-f7d45ca88cf3",
+    "noteId": "fbecf678-d13b-45df-b051-aec1f2c45785",
+    "title": "整数运算",
+    "planetIds": [
+     "0650ecb2-76f0-5cb5-a250-fb906f4dbb6a"
+    ]
+   }
+  ],
+  "fingerprint": "c34cf1b001efd5aa0e6c18bfed5d10088f807d360124e0603bb9474c776daada",
+  "sourceRevision": "bbb498c9a55717e52717a8a4c0793b289555043122ca2412de093b5a0b84f8d2",
+  "canPreview": true,
+  "blocking": [],
+  "snoozeUntil": null,
+  "expiresAt": 1800862171,
+  "proposalId": null,
+  "changeId": null
+ },
+ "inspection": {
+  "id": "7b87f749-b242-4eea-87d1-8adcafb7442d",
+  "mode": "full",
+  "status": "completed",
+  "revision": 3,
+  "generation": 1,
+  "worksetRevision": "573f472cdfcfd381009031c88f4e8adc922b865fc7b60dc6616274af4c1b12ca",
+  "total": 5,
+  "cursor": 5,
+  "processed": 5,
+  "scanned": 5,
+  "skipped": 0,
+  "failed": 0,
+  "pending": 0,
+  "unvisited": 0,
+  "batchSize": 32,
+  "maxItems": 10000,
+  "runProcessed": 5,
+  "reason": null,
+  "createdAt": 1798270171.6446395,
+  "updatedAt": 1798270171.7584453,
+  "modelCalls": 0
+ },
+ "seedLoopbackVerificationCalls": 10,
+ "modelCost": 0
+}

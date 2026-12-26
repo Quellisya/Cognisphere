@@ -1,0 +1,72 @@
+{
+  "status": "passed",
+  "indexSHA256": "09c0c4e81a26e25327d7ec320ce9f10a1a49e44fb56975f9d2ca74624206151c",
+  "scope": "Actual real product browser, isolated synthetic local provider only",
+  "retainedSyntheticRoot": "C:\\Users\\JACK\\AppData\\Local\\Temp\\g3-rework-browser-zvfl62ay",
+  "navigation": {
+    "actualStageNumbers": [
+      1,
+      2,
+      3
+    ],
+    "knowledgeAndLearningSeparated": true,
+    "no3DDefault": true
+  },
+  "mobile": {
+    "viewport": {
+      "top": 0,
+      "left": 0,
+      "right": 390,
+      "bottom": 844,
+      "width": 390,
+      "height": 844,
+      "iw": 390,
+      "ih": 844
+    },
+    "overflow": 0
+  },
+  "sameProductionHashes": true,
+  "timeline": [
+    {
+      "step": "G2_begin_actual_g3-learning-first-desktop",
+      "elapsed_ms": 81885.52,
+      "segment": "g3-learning-first-desktop"
+    },
+    {
+      "step": "G2_begin_actual_g3-learning-first-390",
+      "elapsed_ms": 83785.46,
+      "segment": "g3-learning-first-390"
+    }
+  ],
+  "external_attempts": [],
+  "page_errors": [],
+  "loopback_responses": 43,
+  "recordings": [
+    {
+      "name": "g3-learning-first-desktop-01",
+      "frameCount": 4,
+      "durationMs": 1766.744,
+      "archive": "g3-learning-first-desktop-01-raw-screencast.zip",
+      "errors": []
+    },
+    {
+      "name": "g3-learning-first-390-02",
+      "frameCount": 4,
+      "durationMs": 1280.629,
+      "archive": "g3-learning-first-390-02-raw-screencast.zip",
+      "errors": []
+    }
+  ],
+  "segments": [
+    {
+      "name": "g3-learning-first-desktop",
+      "startMs": 81885.509
+    },
+    {
+      "name": "g3-learning-first-390",
+      "startMs": 83785.442
+    }
+  ],
+  "trustedUIEventCount": 9,
+  "allUIEventCount": 9
+}

@@ -1,0 +1,3406 @@
+
+> test
+> vitest run --environment jsdom --maxWorkers=1
+
+
+ RUN  v4.1.12 C:/Users/JACK/AppData/Local/Temp/cog-v2r-b1/frontend
+
+ 鉂?src/V2RApp.test.tsx (3 tests | 3 failed) 4681ms
+   脳 current entry stays lightweight until explicit 3D, then returns to the same workbench scope 1086ms
+   脳 built-in demo and own structure preview are separately read-only and never import demo objects 2747ms
+   脳 typed child creation scopes writes to the selected local workspace and preserves the draft on failure 847ms
+ 鉂?src/V2RGuideIntegration.test.tsx (4 tests | 1 failed) 2334ms
+   脳 workspace guide recovers draft, no model call before explicit paid send, then note and suggestion require explicit action 1532ms
+stderr | src/StableNoteNavigation.test.tsx > cold stable link opens exact renamed note and no fabricated back path or GPU
+Encountered two children with the same key, `target-note`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted 鈥?the behavior is unsupported and could change in a future version.
+
+ 鉂?src/StableNoteNavigation.test.tsx (3 tests | 1 failed) 787ms
+   脳 cold stable link opens exact renamed note and no fabricated back path or GPU 398ms
+ 鉂?src/G3ScopedReview.test.tsx (2 tests | 2 failed) 296ms
+   脳 G3 review uses freshly checked actual local workspace profile and never stale browser model, only commits on explicit response 210ms
+   脳 G3 online-only guide cannot silently make a legacy local review model call 85ms
+
+鈳幆鈳幆鈳幆鈳?Failed Tests 7 鈳幆鈳幆鈳幆鈳?
+ FAIL  src/G3ScopedReview.test.tsx > G3 review uses freshly checked actual local workspace profile and never stale browser model, only commits on explicit response
+TestingLibraryElementError: Unable to find an accessible element with the role "button" and name "纭澶嶄範缁撴灉"
+
+Here are the accessible roles:
+
+  combobox:
+
+  Name "鎭㈠鏄熺郴":
+  <select />
+
+  Name "鎭㈠鐩爣":
+  <select />
+
+  Name "姣忔棩棰勭畻":
+  <select />
+
+  --------------------------------------------------
+  option:
+
+  Name "鍏ㄩ儴鏄熺郴":
+  <option
+    value=""
+  />
+
+  Name "缂撳瓨":
+  <option
+    value="scope:缂撳瓨"
+  />
+
+  Name "鍏ㄩ儴鐩爣":
+  <option
+    value=""
+  />
+
+  Name "鏆傚仠":
+  <option
+    value="0"
+  />
+
+  Name "10 鍒嗛挓":
+  <option
+    value="10"
+  />
+
+  Name "12 鍒嗛挓":
+  <option
+    value="12"
+  />
+
+  Name "15 鍒嗛挓":
+  <option
+    value="15"
+  />
+
+  --------------------------------------------------
+  paragraph:
+
+  Name "":
+  <p />
+
+  Name "":
+  <p />
+
+  Name "":
+  <p />
+
+  Name "":
+  <p />
+
+  Name "":
+  <p />
+
+  Name "":
+  <p />
+
+  Name "":
+  <p />
+
+  Name "":
+  <p />
+
+  Name "":
+  <p />
+
+  --------------------------------------------------
+  button:
+
+  Name "寮€濮嬫娊娴?:
+  <button />
+
+  Name "鑷瘎鑳界嫭绔嬪畬鎴?:
+  <button
+    disabled=""
+  />
+
+  Name "鑷瘎闇€瑕佸府鍔?:
+  <button
+    disabled=""
+  />
+
+  Name "纭澶嶄範璇勫垎":
+  <button />
+
+  Name "鏆傛椂璺宠繃":
+  <button />
+
+  --------------------------------------------------
+  article:
+
+  Name "":
+  <article />
+
+  --------------------------------------------------
+  strong:
+
+  Name "":
+  <strong />
+
+  Name "":
+  <strong />
+
+  --------------------------------------------------
+  textbox:
+
+  Name "澶嶄範鍥炵瓟":
+  <textarea />
+
+  --------------------------------------------------
+  checkbox:
+
+  Name "浣跨敤杩囨彁绀?:
+  <input
+    type="checkbox"
+  />
+
+  --------------------------------------------------
+  group:
+
+  Name "":
+  <details />
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <label>
+      鎭㈠鏄熺郴
+      <select>
+        <option
+          value=""
+        >
+          鍏ㄩ儴鏄熺郴
+        </option>
+        <option
+          value="scope:缂撳瓨"
+        >
+          缂撳瓨
+        </option>
+      </select>
+    </label>
+    <small>
+      鏈叧鑱斿ぉ浣撴椂鎸夌煡璇嗚寖鍥村垎缁勩€備綆棰戞垨浜嗚В姣忕粍瀹夋帓涓€椤癸紝浠呮敹褰曞拰鏆傚仠淇濈暀鍘嗗彶銆傚父瑙勪紭鍏堢骇涓烘牳蹇冦€侀暱鏈熴€佺煭鏈熴€佷簡瑙ｃ€?[0m
+    </small>
+    <label>
+      鎭㈠鐩爣
+      <select>
+        <option
+          value=""
+        >
+          鍏ㄩ儴鐩爣
+        </option>
+      </select>
+    </label>
+    <label>
+      姣忔棩棰勭畻
+       
+      <select>
+        <option
+          value="0"
+        >
+          鏆傚仠
+        </option>
+        <option
+          value="10"
+        >
+          10 鍒嗛挓
+        </option>
+        <option
+          value="12"
+        >
+          12 鍒嗛挓
+        </option>
+        <option
+          value="15"
+        >
+          15 鍒嗛挓
+        </option>
+      </select>
+    </label>
+    <p>
+      棰勮楂橀闄?[0m
+       
+      1
+       
+      椤癸紙鍚紭鍏堥噸鏂版牳楠岋級
+    </p>
+    <p>
+      瀹炴祴
+       
+      0
+       
+      椤?路 鐙珛姝ｇ‘
+       
+      0
+       
+      椤?路 鏈祴
+       
+      1
+       
+      椤?[0m
+    </p>
+    <small>
+      鎸夋瘡椤规渶杩戜竴娆″涔犵粺璁★紝椋庨櫓浼拌涓嶄唬琛ㄩ仐蹇樸€?[0m
+    </small>
+    <p>
+      鍒版湡鍏?[0m
+       
+      1
+       
+      椤?路 澶囪€冨彲鐢ㄦā鎷熷嵎鍔犵粌锛屾彁鍓嶇粌涔犱繚鐣欏師鍒版湡鏃ャ€?[0m
+    </p>
+    <button>
+      寮€濮嬫娊娴?[0m
+    </button>
+    <p>
+      浠婃棩瀹夋帓 路
+       
+      1
+       
+      椤?路
+       
+      2
+       
+      鍒嗛挓
+    </p>
+    <article>
+      <strong>
+        缂撳瓨
+         路 
+        鐞嗚В
+      </strong>
+      <p>
+        璇存槑绌洪棿灞€閮ㄦ€?[0m
+      </p>
+      <p>
+        涓轰綍鏈夊眬閮ㄦ€э紵
+      </p>
+      <button
+        disabled=""
+      >
+        鑷瘎鑳界嫭绔嬪畬鎴?[0m
+      </button>
+      <button
+        disabled=""
+      >
+        鑷瘎闇€瑕佸府鍔?[0m
+      </button>
+      <label>
+        澶嶄範鍥炵瓟
+        <textarea>
+          灞€閮ㄦ€ф潵鑷繛缁唴瀛樿闂?[0m
+        </textarea>
+      </label>
+      <label>
+        <input
+          type="checkbox"
+        />
+        浣跨敤杩囨彁绀?[0m
+      </label>
+      <button>
+        纭澶嶄範璇勫垎
+      </button>
+      <details>
+        <summary>
+          棰勮鍒版湡鏃ワ紙鎸夋椂鐙珛閫氳繃锛?[0m
+        </summary>
+        <p>
+          2026-12-21
+        </p>
+      </details>
+      <button>
+        鏆傛椂璺宠繃
+      </button>
+    </article>
+    <p>
+      鏈潵澶嶄範 路
+       
+      0
+       
+      椤?[0m
+    </p>
+    <p>
+      鐙珛閫氳繃鍚庣殑闂撮殧锛堝ぉ锛?[0m
+      1銆?
+    </p>
+    <div>
+      <strong>
+        cache
+         路 
+        璁板繂琛伴€€
+      </strong>
+      <div>
+        <svg
+          aria-hidden="true"
+          height="32"
+          style="vertical-align: middle;"
+          width="42"
+        >
+          <circle
+            cx="21"
+            cy="16"
+            fill="#82edff"
+            opacity="0.32"
+            r="10"
+          />
+          <ellipse
+            cx="21"
+            cy="16"
+            fill="none"
+            rx="19"
+            ry="6"
+            stroke="#ffc86e"
+            transform="rotate(-22 21 16)"
+          />
+          <circle
+            cx="21"
+            cy="16"
+            fill="#b7c6df"
+            opacity="0.4"
+            r="14"
+            style="filter: blur(3px);"
+          />
+        </svg>
+        鐞嗚В
+         路 
+        璁板繂琛伴€€
+         路 
+        楂橀闄?[0m
+         路 宸插埌鏈?[0m
+      </div>
+    </div>
+  </div>
+</body>
+ 鉂?Object.getElementError node_modules/@testing-library/dom/dist/config.js:37:19
+ 鉂?node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ 鉂?node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ 鉂?node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ 鉂?src/G3ScopedReview.test.tsx:14:304
+
+
+鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆[1/7]鈳?
+ FAIL  src/G3ScopedReview.test.tsx > G3 online-only guide cannot silently make a legacy local review model call
+TestingLibraryElementError: Unable to find an accessible element with the role "button" and name "纭澶嶄範缁撴灉"
+
+Here are the accessible roles:
+
+  combobox:
+
+  Name "鎭㈠鏄熺郴":
+  <select />
+
+  Name "鎭㈠鐩爣":
+  <select />
+
+  Name "姣忔棩棰勭畻":
+  <select />
+
+  --------------------------------------------------
+  option:
+
+  Name "鍏ㄩ儴鏄熺郴":
+  <option
+    value=""
+  />
+
+  Name "缂撳瓨":
+  <option
+    value="scope:缂撳瓨"
+  />
+
+  Name "鍏ㄩ儴鐩爣":
+  <option
+    value=""
+  />
+
+  Name "鏆傚仠":
+  <option
+    value="0"
+  />
+
+  Name "10 鍒嗛挓":
+  <option
+    value="10"
+  />
+
+  Name "12 鍒嗛挓":
+  <option
+    value="12"
+  />
+
+  Name "15 鍒嗛挓":
+  <option
+    value="15"
+  />
+
+  --------------------------------------------------
+  paragraph:
+
+  Name "":
+  <p />
+
+  Name "":
+  <p />
+
+  Name "":
+  <p />
+
+  Name "":
+  <p />
+
+  Name "":
+  <p />
+
+  Name "":
+  <p />
+
+  Name "":
+  <p />
+
+  Name "":
+  <p />
+
+  Name "":
+  <p />
+
+  --------------------------------------------------
+  button:
+
+  Name "寮€濮嬫娊娴?:
+  <button />
+
+  Name "鑷瘎鑳界嫭绔嬪畬鎴?:
+  <button
+    disabled=""
+  />
+
+  Name "鑷瘎闇€瑕佸府鍔?:
+  <button
+    disabled=""
+  />
+
+  Name "纭澶嶄範璇勫垎":
+  <button
+    disabled=""
+  />
+
+  Name "鏆傛椂璺宠繃":
+  <button />
+
+  --------------------------------------------------
+  article:
+
+  Name "":
+  <article />
+
+  --------------------------------------------------
+  strong:
+
+  Name "":
+  <strong />
+
+  Name "":
+  <strong />
+
+  --------------------------------------------------
+  textbox:
+
+  Name "澶嶄範鍥炵瓟":
+  <textarea />
+
+  --------------------------------------------------
+  checkbox:
+
+  Name "浣跨敤杩囨彁绀?:
+  <input
+    type="checkbox"
+  />
+
+  --------------------------------------------------
+  status:
+
+  Name "":
+  <p
+    role="status"
+  />
+
+  --------------------------------------------------
+  group:
+
+  Name "":
+  <details />
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <label>
+      鎭㈠鏄熺郴
+      <select>
+        <option
+          value=""
+        >
+          鍏ㄩ儴鏄熺郴
+        </option>
+        <option
+          value="scope:缂撳瓨"
+        >
+          缂撳瓨
+        </option>
+      </select>
+    </label>
+    <small>
+      鏈叧鑱斿ぉ浣撴椂鎸夌煡璇嗚寖鍥村垎缁勩€備綆棰戞垨浜嗚В姣忕粍瀹夋帓涓€椤癸紝浠呮敹褰曞拰鏆傚仠淇濈暀鍘嗗彶銆傚父瑙勪紭鍏堢骇涓烘牳蹇冦€侀暱鏈熴€佺煭鏈熴€佷簡瑙ｃ€?[0m
+    </small>
+    <label>
+      鎭㈠鐩爣
+      <select>
+        <option
+          value=""
+        >
+          鍏ㄩ儴鐩爣
+        </option>
+      </select>
+    </label>
+    <label>
+      姣忔棩棰勭畻
+       
+      <select>
+        <option
+          value="0"
+        >
+          鏆傚仠
+        </option>
+        <option
+          value="10"
+        >
+          10 鍒嗛挓
+        </option>
+        <option
+          value="12"
+        >
+          12 鍒嗛挓
+        </option>
+        <option
+          value="15"
+        >
+          15 鍒嗛挓
+        </option>
+      </select>
+    </label>
+    <p>
+      棰勮楂橀闄?[0m
+       
+      1
+       
+      椤癸紙鍚紭鍏堥噸鏂版牳楠岋級
+    </p>
+    <p>
+      瀹炴祴
+       
+      0
+       
+      椤?路 鐙珛姝ｇ‘
+       
+      0
+       
+      椤?路 鏈祴
+       
+      1
+       
+      椤?[0m
+    </p>
+    <small>
+      鎸夋瘡椤规渶杩戜竴娆″涔犵粺璁★紝椋庨櫓浼拌涓嶄唬琛ㄩ仐蹇樸€?[0m
+    </small>
+    <p>
+      鍒版湡鍏?[0m
+       
+      1
+       
+      椤?路 澶囪€冨彲鐢ㄦā鎷熷嵎鍔犵粌锛屾彁鍓嶇粌涔犱繚鐣欏師鍒版湡鏃ャ€?[0m
+    </p>
+    <button>
+      寮€濮嬫娊娴?[0m
+    </button>
+    <p>
+      浠婃棩瀹夋帓 路
+       
+      1
+       
+      椤?路
+       
+      2
+       
+      鍒嗛挓
+    </p>
+    <article>
+      <strong>
+        缂撳瓨
+         路 
+        鐞嗚В
+      </strong>
+      <p>
+        璇存槑绌洪棿灞€閮ㄦ€?[0m
+      </p>
+      <p>
+        涓轰綍鏈夊眬閮ㄦ€э紵
+      </p>
+      <button
+        disabled=""
+      >
+        鑷瘎鑳界嫭绔嬪畬鎴?[0m
+      </button>
+      <button
+        disabled=""
+      >
+        鑷瘎闇€瑕佸府鍔?[0m
+      </button>
+      <label>
+        澶嶄範鍥炵瓟
+        <textarea>
+          鐢ㄦ埛鍥炵瓟
+        </textarea>
+      </label>
+      <label>
+        <input
+          type="checkbox"
+        />
+        浣跨敤杩囨彁绀?[0m
+      </label>
+      <p
+        role="status"
+      >
+        鏈樁娈靛涔犳牳楠屼娇鐢ㄥ綋鍓嶅伐浣滃尯宸查厤缃殑鏈湴鍏煎妯″瀷锛涘湪绾?AI 鍚戝浠嶅彲鐙珛浣跨敤銆?[0m
+      </p>
+      <button
+        disabled=""
+      >
+        纭澶嶄範璇勫垎
+      </button>
+      <details>
+        <summary>
+          棰勮鍒版湡鏃ワ紙鎸夋椂鐙珛閫氳繃锛?[0m
+        </summary>
+        <p>
+          2026-12-21
+        </p>
+      </details>
+      <button>
+        鏆傛椂璺宠繃
+      </button>
+    </article>
+    <p>
+      鏈潵澶嶄範 路
+       
+      0
+       
+      椤?[0m
+    </p>
+    <p>
+      鐙珛閫氳繃鍚庣殑闂撮殧锛堝ぉ锛?[0m
+      1銆?
+    </p>
+    <div>
+      <strong>
+        cache
+         路 
+        璁板繂琛伴€€
+      </strong>
+      <div>
+        <svg
+          aria-hidden="true"
+          height="32"
+          style="vertical-align: middle;"
+          width="42"
+        >
+          <circle
+            cx="21"
+            cy="16"
+            fill="#82edff"
+            opacity="0.32"
+            r="10"
+          />
+          <ellipse
+            cx="21"
+            cy="16"
+            fill="none"
+            rx="19"
+            ry="6"
+            stroke="#ffc86e"
+            transform="rotate(-22 21 16)"
+          />
+          <circle
+            cx="21"
+            cy="16"
+            fill="#b7c6df"
+            opacity="0.4"
+            r="14"
+            style="filter: blur(3px);"
+          />
+        </svg>
+        鐞嗚В
+         路 
+        璁板繂琛伴€€
+         路 
+        楂橀闄?[0m
+         路 宸插埌鏈?[0m
+      </div>
+    </div>
+  </div>
+</body>
+ 鉂?Object.getElementError node_modules/@testing-library/dom/dist/config.js:37:19
+ 鉂?node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ 鉂?node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ 鉂?node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ 鉂?src/G3ScopedReview.test.tsx:17:220
+
+
+鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆[2/7]鈳?
+ FAIL  src/StableNoteNavigation.test.tsx > cold stable link opens exact renamed note and no fabricated back path or GPU
+AssertionError: expected [ 鈥?2) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "/api/v2/maintenance/suggestions/query",
++   "/api/v2/maintenance/suggestions/query",
++ ]
+
+ 鉂?src/StableNoteNavigation.test.tsx:44:18
+     42|   fireEvent.click(within(article).getByRole('button',{name:'杩斿洖鐭ヨ瘑宸ヤ綔鍙?}))
+     43|   expect(window.location.search).toBe('')
+     44|   expect(writes).toEqual([])
+       |                  ^
+     45| })
+     46|
+
+鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆[3/7]鈳?
+ FAIL  src/V2RApp.test.tsx > current entry stays lightweight until explicit 3D, then returns to the same workbench scope
+TestingLibraryElementError: Unable to find an accessible element with the role "button" and name "鏈湴鏄熺郴"
+
+Here are the accessible roles:
+
+  main:
+
+  Name "":
+  <main
+    class="v2rw"
+    data-scope-id=""
+    data-v2r-workbench="true"
+    data-workbench-section="workbench"
+    data-workspace-view="learning"
+  />
+
+  --------------------------------------------------
+  banner:
+
+  Name "":
+  <header
+    class="v2rw-top"
+  />
+
+  --------------------------------------------------
+  heading:
+
+  Name "鐭ヨ瘑宸ヤ綔鍙?:
+  <h1 />
+
+  Name "鎴戠殑鐭ヨ瘑瀹囧畽":
+  <h2
+    tabindex="-1"
+  />
+
+  Name "杩戞湡瀛︿範鎴愭灉":
+  <h2 />
+
+  Name "鏂囨槑鎴愰暱":
+  <h2
+    id="v2rw-growth-title"
+  />
+
+  Name "鎻愬崌寤鸿搴?:
+  <h3 />
+
+  Name "鐭ヨ瘑绻佽崳搴?:
+  <h2 />
+
+  Name "鍚勭煡璇嗙偣鐘舵€?:
+  <h3 />
+
+  Name "澶嶄範闆嗗悎":
+  <h2 />
+
+  --------------------------------------------------
+  paragraph:
+
+  Name "":
+  <p />
+
+  Name "":
+  <p />
+
+  Name "":
+  <p
+    class="v2rw-caption"
+  />
+
+  Name "":
+  <p
+    class="g3-caption"
+  />
+
+  Name "":
+  <p
+    class="v2rw-caption v2rw-town-threshold"
+  />
+
+  Name "":
+  <p
+    class="g3-caption"
+  />
+
+  Name "":
+  <p
+    class="g3-caption"
+  />
+
+  Name "":
+  <p
+    class="g3-caption"
+  />
+
+  Name "":
+  <p
+    class="g3-caption"
+  />
+
+  --------------------------------------------------
+  tablist:
+
+  Name "宸ヤ綔鍙?:
+  <nav
+    aria-label="宸ヤ綔鍙?
+    class="v2rw-main-nav"
+    role="tablist"
+  />
+
+  --------------------------------------------------
+  tab:
+
+  Name "宸ヤ綔鍙?:
+  <button
+    aria-controls="v2rw-main-panel"
+    aria-selected="true"
+    id="v2rw-tab-workbench"
+    role="tab"
+    tabindex="0"
+    type="button"
+  />
+
+  Name "鐭ヨ瘑搴?:
+  <button
+    aria-controls="v2rw-main-panel"
+    aria-selected="false"
+    id="v2rw-tab-knowledge"
+    role="tab"
+    tabindex="-1"
+    type="button"
+  />
+
+  Name "瀛︿範":
+  <button
+    aria-controls="v2rw-main-panel"
+    aria-selected="false"
+    id="v2rw-tab-learning"
+    role="tab"
+    tabindex="-1"
+    type="button"
+  />
+
+  Name "璁ょ煡鏍稿績":
+  <button
+    aria-controls="v2rw-main-panel"
+    aria-selected="false"
+    id="v2rw-tab-core"
+    role="tab"
+    tabindex="-1"
+    type="button"
+  />
+
+  --------------------------------------------------
+  button:
+
+  Name "绠＄悊":
+  <button
+    aria-label="绠＄悊"
+    type="button"
+  />
+
+  Name "宸℃涓庡缓璁?:
+  <button
+    data-testid="v2r-d2-open-home"
+    type="button"
+  />
+
+  Name "鍊欓€夊垎鏋愪笌鍗忎綔":
+  <button
+    data-testid="v2r-open-analysis"
+    type="button"
+  />
+
+  Name "寤烘槦涓庡缓鍩熷鎵?:
+  <button
+    data-testid="v2r-open-domain"
+    type="button"
+  />
+
+  Name "鍏崇郴涓庡彉鏇村鎵?:
+  <button
+    data-testid="v2r-open-changes"
+    type="button"
+  />
+
+  Name "鍏抽棴宸ヤ綔鍖?:
+  <button
+    type="button"
+  />
+
+  Name "鎹曡幏鎯虫硶":
+  <button
+    class="v2rw-capture"
+    type="button"
+  />
+
+  Name "浠婃棩澶嶄範":
+  <button
+    class="v2rw-primary"
+    type="button"
+  />
+
+  Name "璁″垝涓庡洖鍝?:
+  <button
+    class="v2rw-text-button"
+    type="button"
+  />
+
+  Name "缂╁皬鏄熷浘":
+  <button
+    aria-label="缂╁皬鏄熷浘"
+    type="button"
+  />
+
+  Name "杩樺師鏄熷浘缂╂斁":
+  <button
+    aria-label="杩樺師鏄熷浘缂╂斁"
+    type="button"
+  />
+
+  Name "鏀惧ぇ鏄熷浘":
+  <button
+    aria-label="鏀惧ぇ鏄熷浘"
+    type="button"
+  />
+
+  Name "璁ょ煡鏍稿績":
+  <g
+    aria-label="璁ょ煡鏍稿績"
+    class="v2r-macro-node"
+    data-role="core"
+    data-selected="true"
+    role="button"
+    tabindex="0"
+    transform="translate(360 230)"
+  />
+
+  Name "鏈湴鏄熺郴 路 鏄熺郴":
+  <g
+    aria-label="鏈湴鏄熺郴 路 鏄熺郴"
+    class="v2r-macro-node"
+    data-macro-body-id="personal-g"
+    data-role="galaxy"
+    data-selected="false"
+    role="button"
+    tabindex="0"
+    transform="translate(194.1330644250884 246.20981697302528)"
+  />
+
+  Name "鏌ョ湅涓夌淮瀹囧畽":
+  <button
+    class="v2rw-map-explore"
+    type="button"
+  />
+
+  Name "浣撻獙婕旂ず瀹囧畽":
+  <button
+    class="v2rw-text-button"
+    type="button"
+  />
+
+  Name "鏂板缓鏄熺郴":
+  <button
+    class="v2rw-text-button"
+    type="button"
+  />
+
+  Name "鍒锋柊姒傝":
+  <button
+    class="v2rw-text-button"
+    type="button"
+  />
+
+  Name "鏍稿績涓庤祫婧?:
+  <button
+    class="v2rw-text-button"
+    type="button"
+  />
+
+  Name "鏌ョ湅鐭ヨ瘑鍦板潡":
+  <button
+    class="v2rw-text-button"
+    type="button"
+  />
+
+  Name "鎵撳紑鐭ヨ瘑搴?鈫?:
+  <button
+    class="v2rw-text-button"
+    type="button"
+  />
+
+  Name "鎵撳紑澶嶄範 鈫?:
+  <button
+    class="v2rw-text-button"
+    type="button"
+  />
+
+  Name "AI 鍚戝":
+  <button
+    aria-expanded="false"
+    aria-haspopup="dialog"
+    aria-label="AI 鍚戝"
+    class="v2r-guide-launcher-trigger"
+    data-testid="v2r-c6-guide-launcher"
+    title="AI 鍚戝"
+    type="button"
+  />
+
+  --------------------------------------------------
+  group:
+
+  Name "":
+  <details
+    class="v2rw-menu v2rw-global-menu"
+  />
+
+  Name "鍙氦浜掔殑浜岀淮瀹囧畽鏄熷浘":
+  <svg
+    aria-label="鍙氦浜掔殑浜岀淮瀹囧畽鏄熷浘"
+    role="group"
+    viewBox="0 0 720 460"
+  />
+
+  --------------------------------------------------
+  tabpanel:
+
+  Name "宸ヤ綔鍙?:
+  <div
+    aria-labelledby="v2rw-tab-workbench"
+    id="v2rw-main-panel"
+    role="tabpanel"
+  />
+
+  --------------------------------------------------
+  search:
+
+  Name "":
+  <form
+    role="search"
+  />
+
+  --------------------------------------------------
+  searchbox:
+
+  Name "鎼滅储鐭ヨ瘑銆佹槦绯绘垨澶╀綋":
+  <input
+    autocomplete="off"
+    id="v2rw-search"
+    maxlength="240"
+    placeholder="鍚嶇О銆佺瑪璁板師鏂囨垨鏉ユ簮"
+    type="search"
+    value=""
+  />
+
+  --------------------------------------------------
+  status:
+
+  Name "":
+  <p
+    class="g3-caption"
+    role="status"
+  />
+
+  --------------------------------------------------
+  strong:
+
+  Name "":
+  <strong />
+
+  Name "":
+  <strong />
+
+  Name "":
+  <strong />
+
+  Name "":
+  <strong />
+
+  Name "":
+  <strong />
+
+  Name "":
+  <strong />
+
+  Name "":
+  <strong />
+
+  Name "":
+  <strong
+    class="v2rw-unrecorded"
+  />
+
+  Name "":
+  <strong />
+
+  Name "":
+  <strong />
+
+  Name "":
+  <strong />
+
+  Name "":
+  <strong />
+
+  Name "":
+  <strong />
+
+  --------------------------------------------------
+  region:
+
+  Name "浜岀淮鏄熷浘":
+  <section
+    aria-label="浜岀淮鏄熷浘"
+    class="v2rw-map-panel"
+  />
+
+  Name "鏂囨槑鎴愰暱":
+  <section
+    aria-labelledby="v2rw-growth-title"
+    class="v2rw-growth v2rw-card"
+    data-status="loading"
+    data-v2r-growth="true"
+  />
+
+  --------------------------------------------------
+  list:
+
+  Name "瀹為檯寤鸿鐘舵€?:
+  <ul
+    aria-label="瀹為檯寤鸿鐘舵€?
+    class="v2rw-growth-list"
+  />
+
+  --------------------------------------------------
+  listitem:
+
+  Name "":
+  <li
+    data-growth-stage="pending"
+  />
+
+  Name "":
+  <li
+    data-growth-stage="construction"
+  />
+
+  Name "":
+  <li
+    data-growth-stage="complete"
+  />
+
+  --------------------------------------------------
+  term:
+
+  Name "":
+  <dt />
+
+  Name "":
+  <dt />
+
+  Name "":
+  <dt />
+
+  --------------------------------------------------
+  definition:
+
+  Name "":
+  <dd />
+
+  Name "":
+  <dd />
+
+  Name "":
+  <dd />
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <div>
+      <div>
+        <div>
+          <main
+            class="v2rw"
+            data-scope-id=""
+            data-v2r-workbench="true"
+            data-workbench-section="workbench"
+            data-workspace-view="learning"
+          >
+            <div
+              class="v2rw-shell"
+            >
+              <header
+                class="v2rw-top"
+              >
+                <div
+                  class="v2rw-brand"
+                >
+                  <span
+                    class="v2rw-wordmark"
+                  >
+                    <svg
+                      aria-hidden="true"
+                      fill="none"
+                      focusable="false"
+                      height="23"
+                      stroke="currentColor"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="1.65"
+                      viewBox="0 0 24 24"
+                      width="23"
+                    >
+                      <path
+                        d="M12 2v20M2 12h20M5 5l14 14M19 5 5 19"
+                      />
+                      <circle
+                        cx="12"
+                        cy="12"
+                        r="4"
+                      />
+                    </svg>
+                     鐭ョ┕ 
+                    <small>
+                      COGNISPHERE
+                    </small>
+                  </span>
+                  <h1>
+                    鐭ヨ瘑宸ヤ綔鍙?[0m
+                  </h1>
+                  <p>
+                    娴嬭瘯瀹囧畽
+                  </p>
+                </div>
+                <nav
+                  aria-label="宸ヤ綔鍙?
+                  class="v2rw-main-nav"
+                  role="tablist"
+                >
+                  <button
+                    aria-controls="v2rw-main-panel"
+                    aria-selected="true"
+                    id="v2rw-tab-workbench"
+                    role="tab"
+                    tabindex="0"
+                    type="button"
+                  >
+                    宸ヤ綔鍙?[0m
+                  </button>
+                  <button
+                    aria-controls="v2rw-main-panel"
+                    aria-selected="false"
+                    id="v2rw-tab-knowledge"
+                    role="tab"
+                    tabindex="-1"
+                    type="button"
+                  >
+                    鐭ヨ瘑搴?[0m
+                  </button>
+                  <button
+                    aria-controls="v2rw-main-panel"
+                    aria-selected="false"
+                    id="v2rw-tab-learning"
+                    role="tab"
+                    tabindex="-1"
+                    type="button"
+                  >
+                    瀛︿範
+                  </button>
+                  <button
+                    aria-controls="v2rw-main-panel"
+                    aria-selected="false"
+                    id="v2rw-tab-core"
+                    role="tab"
+                    tabindex="-1"
+                    type="button"
+                  >
+                    璁ょ煡鏍稿績
+                  </button>
+                </nav>
+                <div
+                  class="v2rw-row v2rw-global"
+                >
+                  <button
+                    aria-label="绠＄悊"
+                    type="button"
+                  >
+                    璁剧疆
+                  </button>
+                  <details
+                    class="v2rw-menu v2rw-global-menu"
+                  >
+                    <summary>
+                      鏇村
+                    </summary>
+                    <div
+                      class="v2rw-menu-items"
+                    >
+                      <button
+                        data-testid="v2r-d2-open-home"
+                        type="button"
+                      >
+                        宸℃涓庡缓璁?[0m
+                      </button>
+                      <button
+                        data-testid="v2r-open-analysis"
+                        type="button"
+                      >
+                        鍊欓€夊垎鏋愪笌鍗忎綔
+                      </button>
+                      <button
+                        data-testid="v2r-open-domain"
+                        type="button"
+                      >
+                        寤烘槦涓庡缓鍩熷鎵?[0m
+                      </button>
+                      <button
+                        data-testid="v2r-open-changes"
+                        type="button"
+                      >
+                        鍏崇郴涓庡彉鏇村鎵?[0m
+                      </button>
+                      <button
+                        type="button"
+                      >
+                        鍏抽棴宸ヤ綔鍖?[0m
+                      </button>
+                    </div>
+                  </details>
+                </div>
+              </header>
+              <div
+                aria-labelledby="v2rw-tab-workbench"
+     ...
+ 鉂?Object.getElementError node_modules/@testing-library/dom/dist/config.js:37:19
+ 鉂?node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ 鉂?node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ 鉂?node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ 鉂?button src/V2RApp.test.tsx:16:36
+     14| const planet:Body={id:'personal-p',name:'鏈湴琛屾槦',kind:'澶╀綋',celestial:'琛屾槦鈥?     15| const session:Session={token:'fixture',workspace:{name:'娴嬭瘯瀹囧畽',path:'C:鈥?     16| const button=(name:string)=>screen.getByRole('button',{name})
+       |                                    ^
+     17| function mockLocal(of?:(url:URL,init:RequestInit|undefined)=>Response|鈥?     18|   return vi.stubGlobal('fetch',vi.fn(async(address:string,init?:Reques鈥? 鉂?src/V2RApp.test.tsx:34:19
+
+鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆[4/7]鈳?
+ FAIL  src/V2RApp.test.tsx > built-in demo and own structure preview are separately read-only and never import demo objects
+TestingLibraryElementError: Unable to find an accessible element with the role "button" and name "鏈湴鏄熺郴"
+
+Here are the accessible roles:
+
+  main:
+
+  Name "":
+  <main
+    class="v2rw"
+    data-scope-id=""
+    data-v2r-workbench="true"
+    data-workbench-section="workbench"
+    data-workspace-view="learning"
+  />
+
+  --------------------------------------------------
+  banner:
+
+  Name "":
+  <header
+    class="v2rw-top"
+  />
+
+  Name "":
+  <header />
+
+  --------------------------------------------------
+  heading:
+
+  Name "鐭ヨ瘑宸ヤ綔鍙?:
+  <h1 />
+
+  Name "鎴戠殑鐭ヨ瘑瀹囧畽":
+  <h2
+    tabindex="-1"
+  />
+
+  Name "杩戞湡瀛︿範鎴愭灉":
+  <h2 />
+
+  Name "鏂囨槑鎴愰暱":
+  <h2
+    id="v2rw-growth-title"
+  />
+
+  Name "鎻愬崌寤鸿搴?:
+  <h3 />
+
+  Name "鐭ヨ瘑绻佽崳搴?:
+  <h2 />
+
+  Name "鍚勭煡璇嗙偣鐘舵€?:
+  <h3 />
+
+  Name "澶嶄範闆嗗悎":
+  <h2 />
+
+  Name "绠＄悊":
+  <h2
+    tabindex="-1"
+  />
+
+  Name "鐣岄潰涓庢湇鍔?:
+  <h3 />
+
+  Name "澶囦唤涓庡伐浣滃尯":
+  <h3 />
+
+  --------------------------------------------------
+  paragraph:
+
+  Name "":
+  <p />
+
+  Name "":
+  <p />
+
+  Name "":
+  <p
+    class="v2rw-caption"
+  />
+
+  Name "":
+  <p
+    class="g3-caption"
+  />
+
+  Name "":
+  <p
+    class="v2rw-caption v2rw-town-threshold"
+  />
+
+  Name "":
+  <p
+    class="g3-caption"
+  />
+
+  Name "":
+  <p
+    class="g3-caption"
+  />
+
+  Name "":
+  <p
+    class="g3-caption"
+  />
+
+  Name "":
+  <p
+    class="g3-caption"
+  />
+
+  Name "":
+  <p />
+
+  Name "":
+  <p />
+
+  Name "":
+  <p />
+
+  --------------------------------------------------
+  tablist:
+
+  Name "宸ヤ綔鍙?:
+  <nav
+    aria-label="宸ヤ綔鍙?
+    class="v2rw-main-nav"
+    role="tablist"
+  />
+
+  --------------------------------------------------
+  tab:
+
+  Name "宸ヤ綔鍙?:
+  <button
+    aria-controls="v2rw-main-panel"
+    aria-selected="true"
+    id="v2rw-tab-workbench"
+    role="tab"
+    tabindex="0"
+    type="button"
+  />
+
+  Name "鐭ヨ瘑搴?:
+  <button
+    aria-controls="v2rw-main-panel"
+    aria-selected="false"
+    id="v2rw-tab-knowledge"
+    role="tab"
+    tabindex="-1"
+    type="button"
+  />
+
+  Name "瀛︿範":
+  <button
+    aria-controls="v2rw-main-panel"
+    aria-selected="false"
+    id="v2rw-tab-learning"
+    role="tab"
+    tabindex="-1"
+    type="button"
+  />
+
+  Name "璁ょ煡鏍稿績":
+  <button
+    aria-controls="v2rw-main-panel"
+    aria-selected="false"
+    id="v2rw-tab-core"
+    role="tab"
+    tabindex="-1"
+    type="button"
+  />
+
+  --------------------------------------------------
+  button:
+
+  Name "绠＄悊":
+  <button
+    aria-label="绠＄悊"
+    type="button"
+  />
+
+  Name "宸℃涓庡缓璁?:
+  <button
+    data-testid="v2r-d2-open-home"
+    type="button"
+  />
+
+  Name "鍊欓€夊垎鏋愪笌鍗忎綔":
+  <button
+    data-testid="v2r-open-analysis"
+    type="button"
+  />
+
+  Name "寤烘槦涓庡缓鍩熷鎵?:
+  <button
+    data-testid="v2r-open-domain"
+    type="button"
+  />
+
+  Name "鍏崇郴涓庡彉鏇村鎵?:
+  <button
+    data-testid="v2r-open-changes"
+    type="button"
+  />
+
+  Name "鍏抽棴宸ヤ綔鍖?:
+  <button
+    type="button"
+  />
+
+  Name "鎹曡幏鎯虫硶":
+  <button
+    class="v2rw-capture"
+    type="button"
+  />
+
+  Name "浠婃棩澶嶄範":
+  <button
+    class="v2rw-primary"
+    type="button"
+  />
+
+  Name "璁″垝涓庡洖鍝?:
+  <button
+    class="v2rw-text-button"
+    type="button"
+  />
+
+  Name "缂╁皬鏄熷浘":
+  <button
+    aria-label="缂╁皬鏄熷浘"
+    type="button"
+  />
+
+  Name "杩樺師鏄熷浘缂╂斁":
+  <button
+    aria-label="杩樺師鏄熷浘缂╂斁"
+    type="button"
+  />
+
+  Name "鏀惧ぇ鏄熷浘":
+  <button
+    aria-label="鏀惧ぇ鏄熷浘"
+    type="button"
+  />
+
+  Name "璁ょ煡鏍稿績":
+  <g
+    aria-label="璁ょ煡鏍稿績"
+    class="v2r-macro-node"
+    data-role="core"
+    data-selected="true"
+    role="button"
+    tabindex="0"
+    transform="translate(360 230)"
+  />
+
+  Name "鏈湴鏄熺郴 路 鏄熺郴":
+  <g
+    aria-label="鏈湴鏄熺郴 路 鏄熺郴"
+    class="v2r-macro-node"
+    data-macro-body-id="personal-g"
+    data-role="galaxy"
+    data-selected="false"
+    role="button"
+    tabindex="0"
+    transform="translate(194.1330644250884 246.20981697302528)"
+  />
+
+  Name "鏌ョ湅涓夌淮瀹囧畽":
+  <button
+    class="v2rw-map-explore"
+    type="button"
+  />
+
+  Name "浣撻獙婕旂ず瀹囧畽":
+  <button
+    class="v2rw-text-button"
+    type="button"
+  />
+
+  Name "鏂板缓鏄熺郴":
+  <button
+    class="v2rw-text-button"
+    type="button"
+  />
+
+  Name "鍒锋柊姒傝":
+  <button
+    class="v2rw-text-button"
+    type="button"
+  />
+
+  Name "鏍稿績涓庤祫婧?:
+  <button
+    class="v2rw-text-button"
+    type="button"
+  />
+
+  Name "鏌ョ湅鐭ヨ瘑鍦板潡":
+  <button
+    class="v2rw-text-button"
+    type="button"
+  />
+
+  Name "鎵撳紑鐭ヨ瘑搴?鈫?:
+  <button
+    class="v2rw-text-button"
+    type="button"
+  />
+
+  Name "鎵撳紑澶嶄範 鈫?:
+  <button
+    class="v2rw-text-button"
+    type="button"
+  />
+
+  Name "杩斿洖宸ヤ綔鍙?:
+  <button />
+
+  Name "鏄剧ず鍋忓ソ / Display":
+  <button
+    class="display-trigger"
+    type="button"
+  />
+
+  Name "浠婃棩宸ヤ綔鍙?:
+  <button />
+
+  Name "鍒楄〃涓庣瑪璁?:
+  <button />
+
+  Name "API 閰嶇疆":
+  <button />
+
+  Name "鏌ョ湅寤鸿":
+  <button />
+
+  Name "鍚戝浠诲姟涓庤蹇嗚缃?:
+  <button
+    data-testid="v2r-c6-open-memory-manage"
+    type="button"
+  />
+
+  Name "浠ュ綋鍓嶇粨鏋勯瑙?:
+  <button />
+
+  Name "鏌ョ湅鍏煎鏄熷浘":
+  <button />
+
+  Name "鍏紑妯℃澘":
+  <button />
+
+  Name "閫夋嫨鎬ц祫鏂欏鍏ヤ笌褰掔被":
+  <button
+    data-testid="v2r-open-import-approval"
+    type="button"
+  />
+
+  Name "鐭ヨ瘑鏄熷浘":
+  <button
+    aria-expanded="false"
+  />
+
+  Name "鎺㈢储璁″垝":
+  <button
+    aria-expanded="false"
+  />
+
+  Name "璁ょ煡鏍搁獙":
+  <button
+    aria-expanded="false"
+  />
+
+  Name "璁板繂鍥炲搷":
+  <button
+    aria-expanded="false"
+  />
+
+  Name "璁ょ煡鏍稿績":
+  <button
+    aria-expanded="false"
+  />
+
+  Name "鎼滅储":
+  <button />
+
+  Name "瀵煎嚭宸ヤ綔鍖哄浠?:
+  <button />
+
+  Name "鎭㈠骞舵墦寮€鏂板伐浣滃尯":
+  <button
+    disabled=""
+  />
+
+  Name "鍒涘缓宸ヤ綔鍖?:
+  <button />
+
+  Name "鎵撳紑宸ヤ綔鍖?:
+  <button />
+
+  --------------------------------------------------
+  group:
+
+  Name "":
+  <details
+    class="v2rw-menu v2rw-global-menu"
+  />
+
+  Name "鍙氦浜掔殑浜岀淮瀹囧畽鏄熷浘":
+  <svg
+    aria-label="鍙氦浜掔殑浜岀淮瀹囧畽鏄熷浘"
+    role="group"
+    viewBox="0 0 720 460"
+  />
+
+  Name "":
+  <details />
+
+  --------------------------------------------------
+  tabpanel:
+
+  Name "宸ヤ綔鍙?:
+  <div
+    aria-labelledby="v2rw-tab-workbench"
+    id="v2rw-main-panel"
+    role="tabpanel"
+  />
+
+  --------------------------------------------------
+  search:
+
+  Name "":
+  <form
+    role="search"
+  />
+
+  Name "":
+  <form
+    class="command glass"
+    role="search"
+  />
+
+  --------------------------------------------------
+  searchbox:
+
+  Name "鎼滅储鐭ヨ瘑銆佹槦绯绘垨澶╀綋":
+  <input
+    autocomplete="off"
+    id="v2rw-search"
+    maxlength="240"
+    placeholder="鍚嶇О銆佺瑪璁板師鏂囨垨鏉ユ簮"
+    type="search"
+    value=""
+  />
+
+  --------------------------------------------------
+  status:
+
+  Name "":
+  <p
+    class="g3-caption"
+    role="status"
+  />
+
+  Name "":
+  <p
+    role="status"
+  />
+
+  --------------------------------------------------
+  strong:
+
+  Name "":
+  <strong />
+
+  Name "":
+  <strong />
+
+  Name "":
+  <strong />
+
+  Name "":
+  <strong />
+
+  Name "":
+  <strong />
+
+  Name "":
+  <strong />
+
+  Name "":
+  <strong />
+
+  Name "":
+  <strong
+    class="v2rw-unrecorded"
+  />
+
+  Name "":
+  <strong />
+
+  Name "":
+  <strong />
+
+  Name "":
+  <strong />
+
+  Name "":
+  <strong />
+
+  Name "":
+  <strong />
+
+  --------------------------------------------------
+  region:
+
+  Name "浜岀淮鏄熷浘":
+  <section
+    aria-label="浜岀淮鏄熷浘"
+    class="v2rw-map-panel"
+  />
+
+  Name "鏂囨槑鎴愰暱":
+  <section
+    aria-labelledby="v2rw-growth-title"
+    class="v2rw-growth v2rw-card"
+    data-status="loading"
+    data-v2r-growth="true"
+  />
+
+  --------------------------------------------------
+  list:
+
+  Name "瀹為檯寤鸿鐘舵€?:
+  <ul
+    aria-label="瀹為檯寤鸿鐘舵€?
+    class="v2rw-growth-list"
+  />
+
+  --------------------------------------------------
+  listitem:
+
+  Name "":
+  <li
+    data-growth-stage="pending"
+  />
+
+  Name "":
+  <li
+    data-growth-stage="construction"
+  />
+
+  Name "":
+  <li
+    data-growth-stage="complete"
+  />
+
+  --------------------------------------------------
+  term:
+
+  Name "":
+  <dt />
+
+  Name "":
+  <dt />
+
+  Name "":
+  <dt />
+
+  --------------------------------------------------
+  definition:
+
+  Name "":
+  <dd />
+
+  Name "":
+  <dd />
+
+  Name "":
+  <dd />
+
+  --------------------------------------------------
+  complementary:
+
+  Name "宸ヤ綔鍙板伐鍏?:
+  <aside
+    aria-label="宸ヤ綔鍙板伐鍏?
+    class="v2r-panel"
+    data-panel-kind="manage"
+  />
+
+  --------------------------------------------------
+  navigation:
+
+  Name "浜旂┖闂?:
+  <nav
+    aria-label="浜旂┖闂?
+    class="spaces glass"
+  />
+
+  --------------------------------------------------
+  textbox:
+
+  Name "缁熶竴杈撳叆":
+  <input
+    aria-label="缁熶竴杈撳叆"
+    placeholder="鎼滅储绌洪棿锛屾垨杈撳叆鈥滃甫鎴戝幓鏁板鏄熺郴鈥?
+  />
+
+  Name "鏂板伐浣滃尯缁濆璺緞":
+  <input
+    value=""
+  />
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <div>
+      <div>
+        <div
+          inert=""
+        >
+          <main
+            class="v2rw"
+            data-scope-id=""
+            data-v2r-workbench="true"
+            data-workbench-section="workbench"
+            data-workspace-view="learning"
+          >
+            <div
+              class="v2rw-shell"
+            >
+              <header
+                class="v2rw-top"
+              >
+                <div
+                  class="v2rw-brand"
+                >
+                  <span
+                    class="v2rw-wordmark"
+                  >
+                    <svg
+                      aria-hidden="true"
+                      fill="none"
+                      focusable="false"
+                      height="23"
+                      stroke="currentColor"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="1.65"
+                      viewBox="0 0 24 24"
+                      width="23"
+                    >
+                      <path
+                        d="M12 2v20M2 12h20M5 5l14 14M19 5 5 19"
+                      />
+                      <circle
+                        cx="12"
+                        cy="12"
+                        r="4"
+                      />
+                    </svg>
+                     鐭ョ┕ 
+                    <small>
+                      COGNISPHERE
+                    </small>
+                  </span>
+                  <h1>
+                    鐭ヨ瘑宸ヤ綔鍙?[0m
+                  </h1>
+                  <p>
+                    娴嬭瘯瀹囧畽
+                  </p>
+                </div>
+                <nav
+                  aria-label="宸ヤ綔鍙?
+                  class="v2rw-main-nav"
+                  role="tablist"
+                >
+                  <button
+                    aria-controls="v2rw-main-panel"
+                    aria-selected="true"
+                    id="v2rw-tab-workbench"
+                    role="tab"
+                    tabindex="0"
+                    type="button"
+                  >
+                    宸ヤ綔鍙?[0m
+                  </button>
+                  <button
+                    aria-controls="v2rw-main-panel"
+                    aria-selected="false"
+                    id="v2rw-tab-knowledge"
+                    role="tab"
+                    tabindex="-1"
+                    type="button"
+                  >
+                    鐭ヨ瘑搴?[0m
+                  </button>
+                  <button
+                    aria-controls="v2rw-main-panel"
+                    aria-selected="false"
+                    id="v2rw-tab-learning"
+                    role="tab"
+                    tabindex="-1"
+                    type="button"
+                  >
+                    瀛︿範
+                  </button>
+                  <button
+                    aria-controls="v2rw-main-panel"
+                    aria-selected="false"
+                    id="v2rw-tab-core"
+                    role="tab"
+                    tabindex="-1"
+                    type="button"
+                  >
+                    璁ょ煡鏍稿績
+                  </button>
+                </nav>
+                <div
+                  class="v2rw-row v2rw-global"
+                >
+                  <button
+                    aria-label="绠＄悊"
+                    type="button"
+                  >
+                    璁剧疆
+                  </button>
+                  <details
+                    class="v2rw-menu v2rw-global-menu"
+                  >
+                    <summary>
+                      鏇村
+                    </summary>
+                    <div
+                      class="v2rw-menu-items"
+                    >
+                      <button
+                        data-testid="v2r-d2-open-home"
+                        type="button"
+                      >
+                        宸℃涓庡缓璁?[0m
+                      </button>
+                      <button
+                        data-testid="v2r-open-analysis"
+                        type="button"
+                      >
+                        鍊欓€夊垎鏋愪笌鍗忎綔
+                      </button>
+                      <button
+                        data-testid="v2r-open-domain"
+                        type="button"
+                      >
+                        寤烘槦涓庡缓鍩熷鎵?[0m
+                      </button>
+                      <button
+                        data-testid="v2r-open-changes"
+                        type="button"
+                      >
+                        鍏崇郴涓庡彉鏇村鎵?[0m
+                      </button>
+                      <button
+                        type="button"
+                      >
+                        鍏抽棴宸ヤ綔鍖?[0m
+                      </button>
+                    </div>
+                  </details>
+                </div>
+              </header>
+              <div
+                [33...
+ 鉂?Object.getElementError node_modules/@testing-library/dom/dist/config.js:37:19
+ 鉂?node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ 鉂?node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ 鉂?node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ 鉂?button src/V2RApp.test.tsx:16:36
+     14| const planet:Body={id:'personal-p',name:'鏈湴琛屾槦',kind:'澶╀綋',celestial:'琛屾槦鈥?     15| const session:Session={token:'fixture',workspace:{name:'娴嬭瘯瀹囧畽',path:'C:鈥?     16| const button=(name:string)=>screen.getByRole('button',{name})
+       |                                    ^
+     17| function mockLocal(of?:(url:URL,init:RequestInit|undefined)=>Response|鈥?     18|   return vi.stubGlobal('fetch',vi.fn(async(address:string,init?:Reques鈥? 鉂?src/V2RApp.test.tsx:65:10
+
+鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆[5/7]鈳?
+ FAIL  src/V2RApp.test.tsx > typed child creation scopes writes to the selected local workspace and preserves the draft on failure
+TestingLibraryElementError: Unable to find an accessible element with the role "button" and name "鏈湴鏄熺郴"
+
+Here are the accessible roles:
+
+  main:
+
+  Name "":
+  <main
+    class="v2rw"
+    data-scope-id=""
+    data-v2r-workbench="true"
+    data-workbench-section="workbench"
+    data-workspace-view="learning"
+  />
+
+  --------------------------------------------------
+  banner:
+
+  Name "":
+  <header
+    class="v2rw-top"
+  />
+
+  --------------------------------------------------
+  heading:
+
+  Name "鐭ヨ瘑宸ヤ綔鍙?:
+  <h1 />
+
+  Name "鎴戠殑鐭ヨ瘑瀹囧畽":
+  <h2
+    tabindex="-1"
+  />
+
+  Name "杩戞湡瀛︿範鎴愭灉":
+  <h2 />
+
+  Name "鏂囨槑鎴愰暱":
+  <h2
+    id="v2rw-growth-title"
+  />
+
+  Name "鎻愬崌寤鸿搴?:
+  <h3 />
+
+  Name "鐭ヨ瘑绻佽崳搴?:
+  <h2 />
+
+  Name "鍚勭煡璇嗙偣鐘舵€?:
+  <h3 />
+
+  Name "澶嶄範闆嗗悎":
+  <h2 />
+
+  --------------------------------------------------
+  paragraph:
+
+  Name "":
+  <p />
+
+  Name "":
+  <p />
+
+  Name "":
+  <p
+    class="v2rw-caption"
+  />
+
+  Name "":
+  <p
+    class="g3-caption"
+  />
+
+  Name "":
+  <p
+    class="v2rw-caption v2rw-town-threshold"
+  />
+
+  Name "":
+  <p
+    class="g3-caption"
+  />
+
+  Name "":
+  <p
+    class="g3-caption"
+  />
+
+  Name "":
+  <p
+    class="g3-caption"
+  />
+
+  Name "":
+  <p
+    class="g3-caption"
+  />
+
+  --------------------------------------------------
+  tablist:
+
+  Name "宸ヤ綔鍙?:
+  <nav
+    aria-label="宸ヤ綔鍙?
+    class="v2rw-main-nav"
+    role="tablist"
+  />
+
+  --------------------------------------------------
+  tab:
+
+  Name "宸ヤ綔鍙?:
+  <button
+    aria-controls="v2rw-main-panel"
+    aria-selected="true"
+    id="v2rw-tab-workbench"
+    role="tab"
+    tabindex="0"
+    type="button"
+  />
+
+  Name "鐭ヨ瘑搴?:
+  <button
+    aria-controls="v2rw-main-panel"
+    aria-selected="false"
+    id="v2rw-tab-knowledge"
+    role="tab"
+    tabindex="-1"
+    type="button"
+  />
+
+  Name "瀛︿範":
+  <button
+    aria-controls="v2rw-main-panel"
+    aria-selected="false"
+    id="v2rw-tab-learning"
+    role="tab"
+    tabindex="-1"
+    type="button"
+  />
+
+  Name "璁ょ煡鏍稿績":
+  <button
+    aria-controls="v2rw-main-panel"
+    aria-selected="false"
+    id="v2rw-tab-core"
+    role="tab"
+    tabindex="-1"
+    type="button"
+  />
+
+  --------------------------------------------------
+  button:
+
+  Name "绠＄悊":
+  <button
+    aria-label="绠＄悊"
+    type="button"
+  />
+
+  Name "宸℃涓庡缓璁?:
+  <button
+    data-testid="v2r-d2-open-home"
+    type="button"
+  />
+
+  Name "鍊欓€夊垎鏋愪笌鍗忎綔":
+  <button
+    data-testid="v2r-open-analysis"
+    type="button"
+  />
+
+  Name "寤烘槦涓庡缓鍩熷鎵?:
+  <button
+    data-testid="v2r-open-domain"
+    type="button"
+  />
+
+  Name "鍏崇郴涓庡彉鏇村鎵?:
+  <button
+    data-testid="v2r-open-changes"
+    type="button"
+  />
+
+  Name "鍏抽棴宸ヤ綔鍖?:
+  <button
+    type="button"
+  />
+
+  Name "鎹曡幏鎯虫硶":
+  <button
+    class="v2rw-capture"
+    type="button"
+  />
+
+  Name "浠婃棩澶嶄範":
+  <button
+    class="v2rw-primary"
+    type="button"
+  />
+
+  Name "璁″垝涓庡洖鍝?:
+  <button
+    class="v2rw-text-button"
+    type="button"
+  />
+
+  Name "缂╁皬鏄熷浘":
+  <button
+    aria-label="缂╁皬鏄熷浘"
+    type="button"
+  />
+
+  Name "杩樺師鏄熷浘缂╂斁":
+  <button
+    aria-label="杩樺師鏄熷浘缂╂斁"
+    type="button"
+  />
+
+  Name "鏀惧ぇ鏄熷浘":
+  <button
+    aria-label="鏀惧ぇ鏄熷浘"
+    type="button"
+  />
+
+  Name "璁ょ煡鏍稿績":
+  <g
+    aria-label="璁ょ煡鏍稿績"
+    class="v2r-macro-node"
+    data-role="core"
+    data-selected="true"
+    role="button"
+    tabindex="0"
+    transform="translate(360 230)"
+  />
+
+  Name "鏈湴鏄熺郴 路 鏄熺郴":
+  <g
+    aria-label="鏈湴鏄熺郴 路 鏄熺郴"
+    class="v2r-macro-node"
+    data-macro-body-id="personal-g"
+    data-role="galaxy"
+    data-selected="false"
+    role="button"
+    tabindex="0"
+    transform="translate(194.1330644250884 246.20981697302528)"
+  />
+
+  Name "鏌ョ湅涓夌淮瀹囧畽":
+  <button
+    class="v2rw-map-explore"
+    type="button"
+  />
+
+  Name "浣撻獙婕旂ず瀹囧畽":
+  <button
+    class="v2rw-text-button"
+    type="button"
+  />
+
+  Name "鏂板缓鏄熺郴":
+  <button
+    class="v2rw-text-button"
+    type="button"
+  />
+
+  Name "鍒锋柊姒傝":
+  <button
+    class="v2rw-text-button"
+    type="button"
+  />
+
+  Name "鏍稿績涓庤祫婧?:
+  <button
+    class="v2rw-text-button"
+    type="button"
+  />
+
+  Name "鏌ョ湅鐭ヨ瘑鍦板潡":
+  <button
+    class="v2rw-text-button"
+    type="button"
+  />
+
+  Name "鎵撳紑鐭ヨ瘑搴?鈫?:
+  <button
+    class="v2rw-text-button"
+    type="button"
+  />
+
+  Name "鎵撳紑澶嶄範 鈫?:
+  <button
+    class="v2rw-text-button"
+    type="button"
+  />
+
+  Name "AI 鍚戝":
+  <button
+    aria-expanded="false"
+    aria-haspopup="dialog"
+    aria-label="AI 鍚戝"
+    class="v2r-guide-launcher-trigger"
+    data-testid="v2r-c6-guide-launcher"
+    title="AI 鍚戝"
+    type="button"
+  />
+
+  --------------------------------------------------
+  group:
+
+  Name "":
+  <details
+    class="v2rw-menu v2rw-global-menu"
+  />
+
+  Name "鍙氦浜掔殑浜岀淮瀹囧畽鏄熷浘":
+  <svg
+    aria-label="鍙氦浜掔殑浜岀淮瀹囧畽鏄熷浘"
+    role="group"
+    viewBox="0 0 720 460"
+  />
+
+  --------------------------------------------------
+  tabpanel:
+
+  Name "宸ヤ綔鍙?:
+  <div
+    aria-labelledby="v2rw-tab-workbench"
+    id="v2rw-main-panel"
+    role="tabpanel"
+  />
+
+  --------------------------------------------------
+  search:
+
+  Name "":
+  <form
+    role="search"
+  />
+
+  --------------------------------------------------
+  searchbox:
+
+  Name "鎼滅储鐭ヨ瘑銆佹槦绯绘垨澶╀綋":
+  <input
+    autocomplete="off"
+    id="v2rw-search"
+    maxlength="240"
+    placeholder="鍚嶇О銆佺瑪璁板師鏂囨垨鏉ユ簮"
+    type="search"
+    value=""
+  />
+
+  --------------------------------------------------
+  status:
+
+  Name "":
+  <p
+    class="g3-caption"
+    role="status"
+  />
+
+  --------------------------------------------------
+  strong:
+
+  Name "":
+  <strong />
+
+  Name "":
+  <strong />
+
+  Name "":
+  <strong />
+
+  Name "":
+  <strong />
+
+  Name "":
+  <strong />
+
+  Name "":
+  <strong />
+
+  Name "":
+  <strong />
+
+  Name "":
+  <strong
+    class="v2rw-unrecorded"
+  />
+
+  Name "":
+  <strong />
+
+  Name "":
+  <strong />
+
+  Name "":
+  <strong />
+
+  Name "":
+  <strong />
+
+  Name "":
+  <strong />
+
+  --------------------------------------------------
+  region:
+
+  Name "浜岀淮鏄熷浘":
+  <section
+    aria-label="浜岀淮鏄熷浘"
+    class="v2rw-map-panel"
+  />
+
+  Name "鏂囨槑鎴愰暱":
+  <section
+    aria-labelledby="v2rw-growth-title"
+    class="v2rw-growth v2rw-card"
+    data-status="loading"
+    data-v2r-growth="true"
+  />
+
+  --------------------------------------------------
+  list:
+
+  Name "瀹為檯寤鸿鐘舵€?:
+  <ul
+    aria-label="瀹為檯寤鸿鐘舵€?
+    class="v2rw-growth-list"
+  />
+
+  --------------------------------------------------
+  listitem:
+
+  Name "":
+  <li
+    data-growth-stage="pending"
+  />
+
+  Name "":
+  <li
+    data-growth-stage="construction"
+  />
+
+  Name "":
+  <li
+    data-growth-stage="complete"
+  />
+
+  --------------------------------------------------
+  term:
+
+  Name "":
+  <dt />
+
+  Name "":
+  <dt />
+
+  Name "":
+  <dt />
+
+  --------------------------------------------------
+  definition:
+
+  Name "":
+  <dd />
+
+  Name "":
+  <dd />
+
+  Name "":
+  <dd />
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <div>
+      <div>
+        <div>
+          <main
+            class="v2rw"
+            data-scope-id=""
+            data-v2r-workbench="true"
+            data-workbench-section="workbench"
+            data-workspace-view="learning"
+          >
+            <div
+              class="v2rw-shell"
+            >
+              <header
+                class="v2rw-top"
+              >
+                <div
+                  class="v2rw-brand"
+                >
+                  <span
+                    class="v2rw-wordmark"
+                  >
+                    <svg
+                      aria-hidden="true"
+                      fill="none"
+                      focusable="false"
+                      height="23"
+                      stroke="currentColor"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="1.65"
+                      viewBox="0 0 24 24"
+                      width="23"
+                    >
+                      <path
+                        d="M12 2v20M2 12h20M5 5l14 14M19 5 5 19"
+                      />
+                      <circle
+                        cx="12"
+                        cy="12"
+                        r="4"
+                      />
+                    </svg>
+                     鐭ョ┕ 
+                    <small>
+                      COGNISPHERE
+                    </small>
+                  </span>
+                  <h1>
+                    鐭ヨ瘑宸ヤ綔鍙?[0m
+                  </h1>
+                  <p>
+                    娴嬭瘯瀹囧畽
+                  </p>
+                </div>
+                <nav
+                  aria-label="宸ヤ綔鍙?
+                  class="v2rw-main-nav"
+                  role="tablist"
+                >
+                  <button
+                    aria-controls="v2rw-main-panel"
+                    aria-selected="true"
+                    id="v2rw-tab-workbench"
+                    role="tab"
+                    tabindex="0"
+                    type="button"
+                  >
+                    宸ヤ綔鍙?[0m
+                  </button>
+                  <button
+                    aria-controls="v2rw-main-panel"
+                    aria-selected="false"
+                    id="v2rw-tab-knowledge"
+                    role="tab"
+                    tabindex="-1"
+                    type="button"
+                  >
+                    鐭ヨ瘑搴?[0m
+                  </button>
+                  <button
+                    aria-controls="v2rw-main-panel"
+                    aria-selected="false"
+                    id="v2rw-tab-learning"
+                    role="tab"
+                    tabindex="-1"
+                    type="button"
+                  >
+                    瀛︿範
+                  </button>
+                  <button
+                    aria-controls="v2rw-main-panel"
+                    aria-selected="false"
+                    id="v2rw-tab-core"
+                    role="tab"
+                    tabindex="-1"
+                    type="button"
+                  >
+                    璁ょ煡鏍稿績
+                  </button>
+                </nav>
+                <div
+                  class="v2rw-row v2rw-global"
+                >
+                  <button
+                    aria-label="绠＄悊"
+                    type="button"
+                  >
+                    璁剧疆
+                  </button>
+                  <details
+                    class="v2rw-menu v2rw-global-menu"
+                  >
+                    <summary>
+                      鏇村
+                    </summary>
+                    <div
+                      class="v2rw-menu-items"
+                    >
+                      <button
+                        data-testid="v2r-d2-open-home"
+                        type="button"
+                      >
+                        宸℃涓庡缓璁?[0m
+                      </button>
+                      <button
+                        data-testid="v2r-open-analysis"
+                        type="button"
+                      >
+                        鍊欓€夊垎鏋愪笌鍗忎綔
+                      </button>
+                      <button
+                        data-testid="v2r-open-domain"
+                        type="button"
+                      >
+                        寤烘槦涓庡缓鍩熷鎵?[0m
+                      </button>
+                      <button
+                        data-testid="v2r-open-changes"
+                        type="button"
+                      >
+                        鍏崇郴涓庡彉鏇村鎵?[0m
+                      </button>
+                      <button
+                        type="button"
+                      >
+                        鍏抽棴宸ヤ綔鍖?[0m
+                      </button>
+                    </div>
+                  </details>
+                </div>
+              </header>
+              <div
+                aria-labelledby="v2rw-tab-workbench"
+     ...
+ 鉂?Object.getElementError node_modules/@testing-library/dom/dist/config.js:37:19
+ 鉂?node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ 鉂?node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ 鉂?node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ 鉂?button src/V2RApp.test.tsx:16:36
+     14| const planet:Body={id:'personal-p',name:'鏈湴琛屾槦',kind:'澶╀綋',celestial:'琛屾槦鈥?     15| const session:Session={token:'fixture',workspace:{name:'娴嬭瘯瀹囧畽',path:'C:鈥?     16| const button=(name:string)=>screen.getByRole('button',{name})
+       |                                    ^
+     17| function mockLocal(of?:(url:URL,init:RequestInit|undefined)=>Response|鈥?     18|   return vi.stubGlobal('fetch',vi.fn(async(address:string,init?:Reques鈥? 鉂?src/V2RApp.test.tsx:80:19
+
+鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆[6/7]鈳?
+ FAIL  src/V2RGuideIntegration.test.tsx > workspace guide recovers draft, no model call before explicit paid send, then note and suggestion require explicit action
+TestingLibraryElementError: Unable to find an element with the text: 宸茶褰曞埌璁ょ煡鏍稿績缁熶竴寤鸿鍖恒€? This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <div
+      class="chat cg-chat"
+      data-guide-pane="conversation"
+    >
+      <div
+        class="cg-chat-toolbar"
+      >
+        <button
+          aria-controls="_r_0_"
+          aria-expanded="false"
+          type="button"
+        >
+          宸ュ叿涓庤缃?[0m
+           
+          <span
+            aria-hidden="true"
+            class="cg-chat-chevron"
+          />
+        </button>
+      </div>
+      <div
+        aria-label="娑堟伅鍘嗗彶"
+        class="cg-chat-pane cg-chat-thread"
+        role="log"
+        tabindex="0"
+      >
+        <fieldset
+          class="cg-chat-content"
+        >
+          <article>
+            <p
+              class="guide-question"
+            >
+              鎭㈠鐨勮崏绋?[0m
+            </p>
+            <small>
+              璁ょ煡鍚戝
+            </small>
+            <p
+              class="guide-answer"
+            >
+              瀹為檯妯″瀷鍥炲
+            </p>
+            <div
+              class="cg-reply-actions"
+            >
+              <small>
+                瀹為檯妯″瀷鍥炲 路 鏉ユ簮鍙拷婧?[0m
+              </small>
+              <button
+                disabled=""
+              >
+                AI 绗旇宸蹭繚瀛?[0m
+              </button>
+              <button
+                disabled=""
+              >
+                寤鸿宸茶褰?[0m
+              </button>
+            </div>
+          </article>
+        </fieldset>
+      </div>
+      <section
+        aria-label="宸ュ叿涓庤缃?
+        class="cg-chat-pane cg-chat-tools"
+        hidden=""
+        id="_r_0_"
+      >
+        <fieldset
+          class="cg-chat-content"
+        >
+          <div
+            class="cg-chat-service"
+          >
+            <div
+              class="cg-guide-identity"
+              data-guide-context="workbench"
+            >
+              <small>
+                鍦ㄧ嚎 API
+                 路 test-model
+              </small>
+              <button
+                aria-expanded="false"
+                type="button"
+              >
+                閰嶇疆 AI
+              </button>
+            </div>
+            <small>
+              姣忔鍦ㄧ嚎鐢熸垚闇€鍗曠嫭鎺堟潈锛涜垂鐢ㄥ拰缃戠粶杩炴帴鍙兘鏈夊彉鍖栥€?[0m
+            </small>
+            <label
+              class="cg-inline-check"
+            >
+              <input
+                type="checkbox"
+              />
+              鎺堟潈鏈鍦ㄧ嚎璋冪敤锛堝彲鑳戒骇鐢熻垂鐢級
+            </label>
+          </div>
+          <details
+            class="cg-skill-panel"
+          >
+            <summary>
+              Skill 宸ヤ綔娴?[0m
+            </summary>
+            <section
+              aria-label="Skill 娉ㄥ唽涓績"
+              class="v2r-skill-editor"
+              data-testid="v2r-skill-editor"
+            >
+              <header>
+                <strong>
+                  Skill 娉ㄥ唽涓績
+                </strong>
+                <span>
+                  鎸夐渶鍔犺浇 路 绉佹湁閰嶆柟
+                </span>
+              </header>
+              <p>
+                璇存槑涓庤兘鍔涘０鏄庡叡鍚屽畾涔夊伐浣滄祦绋嬨€傚姞杞?Skill 涓嶆巿浜堝伐鍏锋潈闄愶紝涓嶆墽琛屾搷浣滄垨澧炲姞璐圭敤銆?[0m
+              </p>
+              <label
+                class="v2r-skill-search"
+              >
+                鏌ユ壘 Skill
+                <input
+                  placeholder="鍚嶇О鎴?ID"
+                  type="search"
+                  value=""
+                />
+              </label>
+              <div
+                aria-label="鍙敤 Skills"
+                class="v2r-skill-list"
+                role="group"
+              />
+              <p>
+                娌℃湁鍖归厤鐨?Skill銆?[0m
+              </p>
+            </section>
+          </details>
+          <div>
+            <details
+              class="cg-access"
+              data-testid="v2r-guide-access"
+            >
+              <summary>
+                璧勬枡銆佹潈闄愪笌棰勭畻
+              </summary>
+              <p>
+                鏅€氭秷鎭粯璁や笉闄勫姞璧勬枡銆傚彂鐜?Skill銆佹绱㈢粨鏋滄垨寤虹珛浠诲姟閮戒笉鎺堜簣澶栧彂鏉冮檺锛涗弗鏍兼湰鍦板師鏂囧強娲剧敓璧勬枡涓嶈兘鍙戦€併€?[0m
+              </p>
+            </details>
+          </div>
+          <details>
+            <summary>
+              涓婁笅鏂?[0m
+               路 
+              褰撳墠娑堟伅涓庡亸濂?[0m
+            </summary>
+            <small>
+              浠呭彂閫佸綋鍓嶆秷鎭拰鏄庣‘鎺堟潈鐨勫師濮嬬墖娈点€傚巻鍙蹭細璇濅笉浼氳嚜鍔ㄥ鍙戙€?[0m
+            </small>
+          </details>
+          <details
+            class="cg-c6-chat-journal"
+            data-testid="v2r-c6-conversation"
+          >
+            <summary>
+              浼氳瘽涓庢湰鍦板洖蹇?[0m
+            </summary>
+          </details>
+          <details>
+            <summary>
+              鏇村宸ュ叿
+            </summary>
+            <p>
+              鍚庡彴缁存姢鏆備笉浣跨敤鏃х増鍏ㄥ眬鍦ㄧ嚎閰嶇疆锛涙湰娆¤浣跨敤鏄庣‘鎺堟潈鐨勫璇?鍙鍊欓€夈€?[0m
+            </p>
+            <p>
+              璺ㄧ珷鑺傘€佺被姣斾笌鍚庡彴鍒嗘瀽缁熶竴浠庡疄闄呭€欓€夊垎鏋愪换鍔′腑鏄惧紡鍙戣捣锛岃鍙栨潈闄愩€侀绠楀拰瀹℃壒鐙珛銆?[0m
+            </p>
+            <button
+              disabled=""
+            >
+              璁ㄨ闀挎湡鐩爣
+            </button>
+            <button
+              disabled=""
+            >
+              琛ラ綈缁撴瀯
+            </button>
+            <button
+              disabled=""
+            >
+              璁ㄨ鏄熺郴
+            </button>
+            <p>
+              鏆傛棤绫绘瘮鑸嚎
+            </p>
+          </details>
+          <details>
+            <summary>
+              闀挎湡鐩爣
+            </summary>
+          </details>
+          <div
+            class="cg-draft-status"
+          >
+            <small
+              role="status"
+            >
+              涓存椂鍐呭瓨鑽夌 路 涓嶅啓鍏ョ鐩?[0m
+            </small>
+          </div>
+        </fieldset>
+      </section>
+      <div
+        class="cg-chat-footer"
+      >
+        <div
+          class="cg-chat-status"
+        >
+          <output
+            role="status"
+          >
+            宸茶褰曞埌缁熶竴寤鸿鍖猴紝鍙湪鍚戝宸ュ叿鎴栬缃腑鏌ョ湅銆?[0m
+          </output>
+        </div>
+        <fieldset
+          class="cg-chat-content"
+        >
+          <div
+            class="guide-compose"
+          >
+            <textarea
+              aria-label="娑堟伅"
+              maxlength="32000"
+              placeholder="鎴戞兂瀛︿汉宸ユ櫤鑳斤紝浠庢敞鎰忓姏鏈哄埗寮€濮?
+              rows="2"
+            />
+            <button
+              aria-keyshortcuts="Control+Enter Meta+Enter"
+              disabled=""
+              type="button"
+            >
+              鍙戦€?[0m
+            </button>
+          </div>
+        </fieldset>
+      </div>
+    </div>
+  </div>
+</body>
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <div
+      class="chat cg-chat"
+      data-guide-pane="conversation"
+    >
+      <div
+        class="cg-chat-toolbar"
+      >
+        <button
+          aria-controls="_r_0_"
+          aria-expanded="false"
+          type="button"
+        >
+          宸ュ叿涓庤缃?[0m
+           
+          <span
+            aria-hidden="true"
+            class="cg-chat-chevron"
+          />
+        </button>
+      </div>
+      <div
+        aria-label="娑堟伅鍘嗗彶"
+        class="cg-chat-pane cg-chat-thread"
+        role="log"
+        tabindex="0"
+      >
+        <fieldset
+          class="cg-chat-content"
+        >
+          <article>
+            <p
+              class="guide-question"
+            >
+              鎭㈠鐨勮崏绋?[0m
+            </p>
+            <small>
+              璁ょ煡鍚戝
+            </small>
+            <p
+              class="guide-answer"
+            >
+              瀹為檯妯″瀷鍥炲
+            </p>
+            <div
+              class="cg-reply-actions"
+            >
+              <small>
+                瀹為檯妯″瀷鍥炲 路 鏉ユ簮鍙拷婧?[0m
+              </small>
+              <button
+                disabled=""
+              >
+                AI 绗旇宸蹭繚瀛?[0m
+              </button>
+              <button
+                disabled=""
+              >
+                寤鸿宸茶褰?[0m
+              </button>
+            </div>
+          </article>
+        </fieldset>
+      </div>
+      <section
+        aria-label="宸ュ叿涓庤缃?
+        class="cg-chat-pane cg-chat-tools"
+        hidden=""
+        id="_r_0_"
+      >
+        <fieldset
+          class="cg-chat-content"
+        >
+          <div
+            class="cg-chat-service"
+          >
+            <div
+              class="cg-guide-identity"
+              data-guide-context="workbench"
+            >
+              <small>
+                鍦ㄧ嚎 API
+                 路 test-model
+              </small>
+              <button
+                aria-expanded="false"
+                type="button"
+              >
+                閰嶇疆 AI
+              </button>
+            </div>
+            <small>
+              姣忔鍦ㄧ嚎鐢熸垚闇€鍗曠嫭鎺堟潈锛涜垂鐢ㄥ拰缃戠粶杩炴帴鍙兘鏈夊彉鍖栥€?[0m
+            </small>
+            <label
+              class="cg-inline-check"
+            >
+              <input
+                type="checkbox"
+              />
+              鎺堟潈鏈鍦ㄧ嚎璋冪敤锛堝彲鑳戒骇鐢熻垂鐢級
+            </label>
+          </div>
+          <details
+            class="cg-skill-panel"
+          >
+            <summary>
+              Skill 宸ヤ綔娴?[0m
+            </summary>
+            <section
+              aria-label="Skill 娉ㄥ唽涓績"
+              class="v2r-skill-editor"
+              data-testid="v2r-skill-editor"
+            >
+              <header>
+                <strong>
+                  Skill 娉ㄥ唽涓績
+                </strong>
+                <span>
+                  鎸夐渶鍔犺浇 路 绉佹湁閰嶆柟
+                </span>
+              </header>
+              <p>
+                璇存槑涓庤兘鍔涘０鏄庡叡鍚屽畾涔夊伐浣滄祦绋嬨€傚姞杞?Skill 涓嶆巿浜堝伐鍏锋潈闄愶紝涓嶆墽琛屾搷浣滄垨澧炲姞璐圭敤銆?[0m
+              </p>
+              <label
+                class="v2r-skill-search"
+              >
+                鏌ユ壘 Skill
+                <input
+                  placeholder="鍚嶇О鎴?ID"
+                  type="search"
+                  value=""
+                />
+              </label>
+              <div
+                aria-label="鍙敤 Skills"
+                class="v2r-skill-list"
+                role="group"
+              />
+              <p>
+                娌℃湁鍖归厤鐨?Skill銆?[0m
+              </p>
+            </section>
+          </details>
+          <div>
+            <details
+              class="cg-access"
+              data-testid="v2r-guide-access"
+            >
+              <summary>
+                璧勬枡銆佹潈闄愪笌棰勭畻
+              </summary>
+              <p>
+                鏅€氭秷鎭粯璁や笉闄勫姞璧勬枡銆傚彂鐜?Skill銆佹绱㈢粨鏋滄垨寤虹珛浠诲姟閮戒笉鎺堜簣澶栧彂鏉冮檺锛涗弗鏍兼湰鍦板師鏂囧強娲剧敓璧勬枡涓嶈兘鍙戦€併€?[0m
+              </p>
+            </details>
+          </div>
+          <details>
+            <summary>
+              涓婁笅鏂?[0m
+               路 
+              褰撳墠娑堟伅涓庡亸濂?[0m
+            </summary>
+            <small>
+              浠呭彂閫佸綋鍓嶆秷鎭拰鏄庣‘鎺堟潈鐨勫師濮嬬墖娈点€傚巻鍙蹭細璇濅笉浼氳嚜鍔ㄥ鍙戙€?[0m
+            </small>
+          </details>
+          <details
+            class="cg-c6-chat-journal"
+            data-testid="v2r-c6-conversation"
+          >
+            <summary>
+              浼氳瘽涓庢湰鍦板洖蹇?[0m
+            </summary>
+          </details>
+          <details>
+            <summary>
+              鏇村宸ュ叿
+            </summary>
+            <p>
+              鍚庡彴缁存姢鏆備笉浣跨敤鏃х増鍏ㄥ眬鍦ㄧ嚎閰嶇疆锛涙湰娆¤浣跨敤鏄庣‘鎺堟潈鐨勫璇?鍙鍊欓€夈€?[0m
+            </p>
+            <p>
+              璺ㄧ珷鑺傘€佺被姣斾笌鍚庡彴鍒嗘瀽缁熶竴浠庡疄闄呭€欓€夊垎鏋愪换鍔′腑鏄惧紡鍙戣捣锛岃鍙栨潈闄愩€侀绠楀拰瀹℃壒鐙珛銆?[0m
+            </p>
+            <button
+              disabled=""
+            >
+              璁ㄨ闀挎湡鐩爣
+            </button>
+            <button
+              disabled=""
+            >
+              琛ラ綈缁撴瀯
+            </button>
+            <button
+              disabled=""
+            >
+              璁ㄨ鏄熺郴
+            </button>
+            <p>
+              鏆傛棤绫绘瘮鑸嚎
+            </p>
+          </details>
+          <details>
+            <summary>
+              闀挎湡鐩爣
+            </summary>
+          </details>
+          <div
+            class="cg-draft-status"
+          >
+            <small
+              role="status"
+            >
+              涓存椂鍐呭瓨鑽夌 路 涓嶅啓鍏ョ鐩?[0m
+            </small>
+          </div>
+        </fieldset>
+      </section>
+      <div
+        class="cg-chat-footer"
+      >
+        <div
+          class="cg-chat-status"
+        >
+          <output
+            role="status"
+          >
+            宸茶褰曞埌缁熶竴寤鸿鍖猴紝鍙湪鍚戝宸ュ叿鎴栬缃腑鏌ョ湅銆?[0m
+          </output>
+        </div>
+        <fieldset
+          class="cg-chat-content"
+        >
+          <div
+            class="guide-compose"
+          >
+            <textarea
+              aria-label="娑堟伅"
+              maxlength="32000"
+              placeholder="鎴戞兂瀛︿汉宸ユ櫤鑳斤紝浠庢敞鎰忓姏鏈哄埗寮€濮?
+              rows="2"
+            />
+            <button
+              aria-keyshortcuts="Control+Enter Meta+Enter"
+              disabled=""
+              type="button"
+            >
+              鍙戦€?[0m
+            </button>
+          </div>
+        </fieldset>
+      </div>
+    </div>
+  </div>
+</body>
+ 鉂?waitForWrapper node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ 鉂?node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ 鉂?src/V2RGuideIntegration.test.tsx:58:74
+     56|  fireEvent.change(screen.getByLabelText('鍊欓€変富棰橈紙鍙€夛級'),{target:{value:'鍊欓€夆€?     57|  expect(calls.find(c=>c.url.endsWith('/guide/ai-note'))?.body).toEqual鈥?     58|  fireEvent.click(screen.getByRole('button',{name:'淇濆瓨涓哄缓璁?}));await scre鈥?       |                                                                          ^
+     59|  expect(calls.find(c=>c.url.endsWith('/suggestions'))?.body).toMatchOb鈥?     60| })
+
+
+鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆鈳幆[7/7]鈳?
+ Test Files  4 failed | 76 passed (80)
+      Tests  7 failed | 271 passed (278)
+   Start at  15:14:18
+   Duration  220.08s (transform 2.89s, setup 0ms, import 22.83s, tests 78.86s, environment 101.65s)
+
+npm notice
+npm notice New major version of npm available! 11.17.0 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice

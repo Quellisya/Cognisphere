@@ -177,3 +177,68 @@ qa/d4_history_read_api.py text eol=lf
 qa/d4_reclassification_api.py -text -whitespace
 server.py text eol=lf
 surface_layout.py text eol=lf
+
+# G3 R03: exact frozen production, selective QA scripts and original evidence; G3 user gate still open.
+docs/v2r/evidence/G3/** -text -whitespace
+c5_analysis.py text eol=crlf
+docs/v2r/ACCEPTANCE.md text eol=crlf
+docs/v2r/G3_FEEDBACK_20261226.md text eol=lf
+docs/v2r/G3_KNOWLEDGE_MAP.md text eol=lf
+docs/v2r/PRODUCT_SPEC.md text eol=crlf
+docs/v2r/PROGRESS.md text eol=lf
+docs/v2r/REQUIREMENTS_MATRIX.md text eol=crlf
+docs/v2r/tickets.psv text eol=lf
+frontend/src/App.tsx text eol=crlf
+frontend/src/C3AppRoute.test.tsx text eol=crlf
+frontend/src/Chat.tsx text eol=crlf
+frontend/src/D1ChatLayout.test.tsx text eol=lf
+frontend/src/Echoes.tsx text eol=crlf
+frontend/src/G3HomeOverview.test.tsx text eol=crlf
+frontend/src/G3HomeOverview.tsx text eol=crlf
+frontend/src/G3KnowledgeMap3D.tsx text eol=lf
+frontend/src/G3KnowledgeMapClient.ts text eol=lf
+frontend/src/G3KnowledgeMapIntent.ts text eol=lf
+frontend/src/G3KnowledgeMapPanel.test.tsx text eol=lf
+frontend/src/G3KnowledgeMapPanel.tsx text eol=lf
+frontend/src/G3KnowledgeMapView.tsx text eol=crlf
+frontend/src/G3ScopedReview.test.tsx text eol=lf
+frontend/src/G3VerificationRoute.test.tsx text eol=lf
+frontend/src/G3VerificationRoute.tsx text eol=lf
+frontend/src/StableNoteNavigation.test.tsx text eol=crlf
+frontend/src/Tasks.tsx text eol=crlf
+frontend/src/V2RApp.test.tsx text eol=crlf
+frontend/src/V2RGuideIntegration.test.tsx text eol=crlf
+frontend/src/V2RGuideLauncher.test.tsx text eol=lf
+frontend/src/V2RGuideLauncher.tsx text eol=lf
+frontend/src/V2RNavigationDesk.test.tsx -text -whitespace
+frontend/src/V2RNavigationDesk.tsx text eol=crlf
+frontend/src/V2RNavigationGraph.tsx text eol=crlf
+frontend/src/V2RWorkbench.test.tsx text eol=crlf
+frontend/src/V2RWorkbench.tsx text eol=crlf
+frontend/src/V2RWorkbenchOverview.tsx text eol=crlf
+frontend/src/Verification.tsx text eol=crlf
+frontend/src/chat.css text eol=crlf
+frontend/src/g3-knowledge-map-panel.css text eol=lf
+frontend/src/v2r-guide-launcher.css text eol=lf
+frontend/src/v2r-home.css -text -whitespace
+frontend/src/v2r-navigation-desk.css -text -whitespace
+g3_learning_overview.py text eol=crlf
+knowledge_map.py text eol=crlf
+qa/g3_live_manual.py text eol=crlf
+qa/g3_live_manual_api.py text eol=crlf
+qa/g3_live_manual_start.cmd -text -whitespace
+qa/g3_live_manual_stop.cmd -text -whitespace
+qa/g3_manual.py text eol=crlf
+qa/g3_manual_start.cmd text eol=crlf
+qa/g3_manual_stop.cmd text eol=crlf
+qa/g3_map_api.py text eol=crlf
+qa/g3_map_security_api.py text eol=crlf
+qa/g3_rework_browser.py text eol=crlf -whitespace
+qa/g3_rework_fixture.py -text -whitespace
+qa/g3_rework_global_browser.py text eol=crlf -whitespace
+qa/g3_rework_learning_api.py -text -whitespace
+qa/g3_rework_provider.py text eol=crlf -whitespace
+qa/g3_rework_resume_browser.py text eol=crlf -whitespace
+qa/g3_rework_review_diagnostics.py text eol=crlf -whitespace
+qa/g3_rework_snapshot.py -text -whitespace
+server.py text eol=lf

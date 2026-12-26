@@ -1,0 +1,50 @@
+{
+  "status": "failed",
+  "indexSHA256": "2b7a91ff469a890b6942ca9964d24de1d31a14e28c18102c4eab4fdbc1b61f72",
+  "retainedSyntheticRoot": "C:\\Users\\JACK\\AppData\\Local\\Temp\\g3-rework-global-213qto79",
+  "scope": "Actual independent synthetic browser graph",
+  "profile": {
+    "launcherFixed": true,
+    "window": {
+      "top": 0,
+      "left": 766,
+      "right": 1366,
+      "bottom": 768,
+      "width": 600,
+      "height": 768,
+      "iw": 1366,
+      "ih": 768
+    },
+    "realLocalCalls": 3,
+    "draftRestored": true,
+    "formalUnchanged": true
+  },
+  "failure": "'Response' object has no attribute 'ok'",
+  "timeline": [
+    {
+      "step": "G2_begin_actual_g3-global-actual",
+      "elapsed_ms": 83972.37,
+      "segment": "g3-global-actual"
+    }
+  ],
+  "external_attempts": [],
+  "page_errors": [],
+  "loopback_responses": 56,
+  "recordings": [
+    {
+      "name": "g3-global-actual-01",
+      "frameCount": 20,
+      "durationMs": 3510.492,
+      "archive": "g3-global-actual-01-raw-screencast.zip",
+      "errors": []
+    }
+  ],
+  "segments": [
+    {
+      "name": "g3-global-actual",
+      "startMs": 83972.356
+    }
+  ],
+  "trustedUIEventCount": 29,
+  "allUIEventCount": 29
+}

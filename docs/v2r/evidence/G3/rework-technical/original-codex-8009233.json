@@ -1,0 +1,38 @@
+{
+  "sourceCommit": "80092334961b29d6223018effbd9c72fe09c8045",
+  "parent": "50b8d3c5680ba31460ebcbb36bf777285eb83b39",
+  "sourceCheckoutClean": true,
+  "sourceBytes": {
+    "c5_analysis.py": {
+      "sourceWorkingBytesSHA256": "78bedae38f6f31551f66d6324d16f8059c66e2fd606cc824a31abcc9a8a3aeb5",
+      "sourceGitBlobSHA256": "999b94c2a05dd6468c479802bf133874a2d0704456fdf0c50b490fb4c613a215",
+      "sourceFilteredCheckoutSHA256": "78bedae38f6f31551f66d6324d16f8059c66e2fd606cc824a31abcc9a8a3aeb5"
+    },
+    "knowledge_map.py": {
+      "sourceWorkingBytesSHA256": "e52a679d561d9b1c2e29e1f3dff6472463c8ad60708de522a7ef00da82bf7a7b",
+      "sourceGitBlobSHA256": "02d9e8033adddcf077d36699887c98f3044fb6b6a0f55841fffa44a464851cd5",
+      "sourceFilteredCheckoutSHA256": "e52a679d561d9b1c2e29e1f3dff6472463c8ad60708de522a7ef00da82bf7a7b"
+    },
+    "qa/g3_map_api.py": {
+      "sourceWorkingBytesSHA256": "dd261e367484dd4321913019dd5bfcabd438e055bad733c4b6a0fdd78c43ae38",
+      "sourceGitBlobSHA256": "3b5c10dd7ba870701f04cf4e6a438e1daa1628a7ce84c7fae30df67d1b4ceae8",
+      "sourceFilteredCheckoutSHA256": "dd261e367484dd4321913019dd5bfcabd438e055bad733c4b6a0fdd78c43ae38"
+    },
+    "docs/v2r/G3_KNOWLEDGE_MAP.md": {
+      "sourceWorkingBytesSHA256": "4e024060d452b5637e86f7e4a1daf5389b933cc60d09b458b7f2833be6b11ac6",
+      "sourceGitBlobSHA256": "8fb82f0a00164d45f65eb89e624c128248de94a7962341facbe553b7495b01b7",
+      "sourceFilteredCheckoutSHA256": "2865a92a7304f529dbe0b9a1d16a7ae7b8645f82412e86c807518900fa79bfa3"
+    },
+    "server.py": {
+      "sourceWorkingBytesSHA256": "d69e49e0ace744be452c34ba564e94b191814b09051a52de94bc15bdf6b0fa16",
+      "sourceGitBlobSHA256": "85833d339073f3af023290cefe0c52ab6b18085846299f8e7ca3441000500f91",
+      "sourceFilteredCheckoutSHA256": "85833d339073f3af023290cefe0c52ab6b18085846299f8e7ca3441000500f91"
+    },
+    "docs/v2r/PROGRESS.md": {
+      "sourceWorkingBytesSHA256": "9459cc0768e4bf76f156cf5ad3211b7e5624a8f3d1a2b0b440d2d8c59e3f0d30",
+      "sourceGitBlobSHA256": "6576d2542d790c2ab9a1eae67b832367c7c2eecb5601d30e5d2fe6beb6edea12",
+      "sourceFilteredCheckoutSHA256": "9459cc0768e4bf76f156cf5ad3211b7e5624a8f3d1a2b0b440d2d8c59e3f0d30"
+    }
+  },
+  "mergePolicy": "Four nonoverlapping files match original physical checkout bytes; server only three knowledge map registration lines; main progress failed G3 retained; original independent branch untouched. Original commit preserved in its branch. Integrated security corrections and UI require new candidate."
+}

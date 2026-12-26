@@ -1,0 +1,9 @@
+{"kind": "click", "trusted": true, "relativeMs": 1247.2000000029802, "tag": "button", "role": "tab", "testId": null, "aria": null, "x": 645, "y": 53, "button": "知识库", "segment": "g3-learning-first-desktop", "elapsedMs": 83272.729}
+{"kind": "click", "trusted": true, "relativeMs": 1293.6000000014901, "tag": "button", "role": null, "testId": null, "aria": null, "x": 1274, "y": 245, "button": "导航与路径 ↗", "segment": "g3-learning-first-desktop", "elapsedMs": 83318.154}
+{"kind": "click", "trusted": true, "relativeMs": 1572.7000000029802, "tag": "button", "role": null, "testId": null, "aria": null, "x": 240, "y": 274, "button": "学习路线", "segment": "g3-learning-first-desktop", "elapsedMs": 83597.176}
+{"kind": "click", "trusted": true, "relativeMs": 1710.5, "tag": "button", "role": null, "testId": null, "aria": null, "x": 126, "y": 274, "button": "知识查找", "segment": "g3-learning-first-desktop", "elapsedMs": 83734.851}
+{"kind": "keydown", "trusted": true, "relativeMs": 1739.300000000745, "tag": "button", "role": null, "testId": null, "aria": null, "navigationKey": "Escape", "segment": "g3-learning-first-desktop", "elapsedMs": 83763.48}
+{"kind": "click", "trusted": true, "relativeMs": 772.5, "tag": "svg", "role": null, "testId": null, "aria": null, "x": 344, "y": 798, "button": "AI 向导", "segment": "g3-learning-first-390", "elapsedMs": 84668.385}
+{"kind": "input", "trusted": true, "relativeMs": 1136.199999999255, "tag": "textarea", "role": null, "testId": null, "aria": "消息", "segment": "g3-learning-first-390", "elapsedMs": 85032.931}
+{"kind": "change", "trusted": true, "relativeMs": 1247.8999999985099, "tag": "textarea", "role": null, "testId": null, "aria": "消息", "segment": "g3-learning-first-390", "elapsedMs": 85143.676}
+{"kind": "click", "trusted": true, "relativeMs": 1248.3999999985099, "tag": "button", "role": null, "testId": null, "aria": null, "x": 330, "y": 37, "button": "收起向导", "segment": "g3-learning-first-390", "elapsedMs": 85144.131}

@@ -1,0 +1,268 @@
+{
+  "status": "passed",
+  "syntheticOnly": true,
+  "paidExternalCalls": 0,
+  "checks": [
+    {
+      "name": "actual six-kind graph, two-call fee preflight, native+follow-up, no business writes",
+      "graphId": "fce07848-6c26-551d-bc2c-0f2879dffce0",
+      "usage": {
+        "calls": 2,
+        "estimatedFeeCents": 6,
+        "feeUnknown": false,
+        "inputChars": 5179,
+        "outputEstimated": false,
+        "outputTokens": 64
+      }
+    },
+    {
+      "name": "non-focused old node metadata overwrite denied",
+      "status": "ready",
+      "mergeHttp": 409,
+      "unchangedGraphVersion": 1
+    },
+    {
+      "name": "new or changed edge to unselected old endpoint denied",
+      "status": "ready",
+      "mergeHttp": 409,
+      "unchangedGraphVersion": 1
+    },
+    {
+      "name": "duplicate normalized node denied",
+      "status": "ready",
+      "mergeHttp": 409,
+      "unchangedGraphVersion": 1
+    },
+    {
+      "name": "same symmetric edge duplicate with contradictory content denied",
+      "status": "ready",
+      "mergeHttp": 409,
+      "unchangedGraphVersion": 1
+    },
+    {
+      "name": "unchanged old echo no version change; identical symmetric edge deduplicated",
+      "version": 2,
+      "nodes": 7,
+      "edges": 7
+    },
+    {
+      "name": "supported→unsupported old preview rejected before provider call"
+    },
+    {
+      "name": "native loss while actual first call in flight: no follow-up, late result invalidated"
+    },
+    {
+      "name": "user cancelled actual in-flight task, late result not merged and no second call"
+    },
+    {
+      "name": "actual permission withdrawal blocks old/fresh denied graph and late second call; restored scope reads saved version"
+    },
+    {
+      "name": "removed actual galaxy invalidates old map scope and preview, zero model calls"
+    },
+    {
+      "name": "deterministic formal/primary note ID previous and after-preview real independent tasks prevent pending-only import",
+      "priorTask": "4e9e6214-48c2-4262-b74e-163b47afbeec",
+      "lateTask": "7bd7e383-cb1a-472c-847c-510c69028dff",
+      "verificationCalls": [
+        "ask",
+        "answer",
+        "ask",
+        "answer"
+      ]
+    },
+    {
+      "name": "actual C4/D4 historic stable plot whose synthetic Markdown was temporarily absent cannot be recreated",
+      "former": {
+        "itemId": "former",
+        "noteId": "c0c93038-d4c0-5224-821a-815abef964bd",
+        "knowledgeId": "41080690-fbed-5744-b912-a62f0cb1dd23",
+        "plotId": "plot:41080690-fbed-5744-b912-a62f0cb1dd23",
+        "planetId": "558c295b-8742-4a69-86e7-13de97c5f0ef"
+      },
+      "port": {
+        "id": "ecbdefeb-d135-5812-9d91-cc99007f9a13",
+        "changeId": "3a039243-29f6-453f-a0f7-91e04674fd26",
+        "at": "2026-12-26T07:21:39.288760+00:00",
+        "reason": "隔离合成历史迁移",
+        "plotId": "plot:41080690-fbed-5744-b912-a62f0cb1dd23",
+        "knowledgeId": "41080690-fbed-5744-b912-a62f0cb1dd23",
+        "noteId": "c0c93038-d4c0-5224-821a-815abef964bd",
+        "fromPlanetId": "558c295b-8742-4a69-86e7-13de97c5f0ef",
+        "from": {
+          "x": -60,
+          "z": -64
+        },
+        "toPlanetId": "1b7e73a0-a625-4cac-8746-ae43ea6965e2",
+        "to": {
+          "x": -60,
+          "z": -64
+        },
+        "current": {
+          "planetId": "1b7e73a0-a625-4cac-8746-ae43ea6965e2",
+          "x": -60,
+          "z": -64
+        },
+        "sourceGone": false,
+        "sourceArchived": false,
+        "status": "available"
+      },
+      "migrationChange": "3a039243-29f6-453f-a0f7-91e04674fd26"
+    },
+    {
+      "name": "active target lifecycle + selective real C4 pending import + same-key idempotence; no knowledge grade/relationship writes",
+      "receipt": {
+        "changeId": "0a78ae73-a26d-4cb9-ab1d-62b69653af17",
+        "proposalId": "a452581a-58fc-4ac6-a8b3-f777e677cbdc",
+        "version": 2,
+        "revision": {
+          "提交": "0a78ae73-a26d-4cb9-ab1d-62b69653af17"
+        },
+        "focusId": "558c295b-8742-4a69-86e7-13de97c5f0ef",
+        "bodies": [
+          {
+            "id": "813c22ff-7839-4e22-bd13-1eb76ed213d3",
+            "name": "隔离主星系",
+            "kind": "星系",
+            "parent": "",
+            "x": 21,
+            "y": 35,
+            "form": "自动",
+            "color": "#88ccff"
+          },
+          {
+            "id": "558c295b-8742-4a69-86e7-13de97c5f0ef",
+            "name": "隔离主行星",
+            "kind": "天体",
+            "parent": "813c22ff-7839-4e22-bd13-1eb76ed213d3",
+            "x": 21,
+            "y": 35,
+            "form": "自动",
+            "color": "#88ccff",
+            "celestial": "行星"
+          },
+          {
+            "id": "1b7e73a0-a625-4cac-8746-ae43ea6965e2",
+            "name": "隔离历史迁移行星",
+            "kind": "天体",
+            "parent": "813c22ff-7839-4e22-bd13-1eb76ed213d3",
+            "x": 21,
+            "y": 35,
+            "form": "自动",
+            "color": "#88ccff",
+            "celestial": "行星"
+          }
+        ],
+        "createdKnowledge": [
+          {
+            "itemId": "bf6c3c6b-5d17-5f3d-b97b-75a76c4453d2",
+            "noteId": "ade05873-a98a-5f1a-a54e-472ac98d95c6",
+            "knowledgeId": "81d60cc3-cbc7-5564-abce-de2adede70be",
+            "plotId": "plot:81d60cc3-cbc7-5564-abce-de2adede70be",
+            "planetId": "558c295b-8742-4a69-86e7-13de97c5f0ef"
+          }
+        ],
+        "reusedKnowledge": [],
+        "remainingCandidates": [
+          "0421c007-b6e6-591a-9077-c97450d4af7a"
+        ],
+        "publicMetadataCount": 0,
+        "resources": 0,
+        "routes": 0,
+        "noteId": null,
+        "taskId": null
+      },
+      "plot": {
+        "id": "plot:81d60cc3-cbc7-5564-abce-de2adede70be",
+        "knowledgeId": "81d60cc3-cbc7-5564-abce-de2adede70be",
+        "sourceNoteId": "ade05873-a98a-5f1a-a54e-472ac98d95c6",
+        "noteRefs": [
+          "ade05873-a98a-5f1a-a54e-472ac98d95c6"
+        ],
+        "planetId": "558c295b-8742-4a69-86e7-13de97c5f0ef",
+        "x": -36,
+        "z": -64,
+        "scale": 1,
+        "name": "合法新待建",
+        "recipe": {
+          "version": 1,
+          "artRevision": 2,
+          "seed": 2535507945,
+          "archetype": "arcade",
+          "style": "jade",
+          "components": {
+            "window": 1,
+            "roof": 1,
+            "equipment": 0
+          }
+        },
+        "regionId": "region:558c295b-8742-4a69-86e7-13de97c5f0ef:0:0",
+        "cityId": "city:558c295b-8742-4a69-86e7-13de97c5f0ef:0:0",
+        "districtId": "district:558c295b-8742-4a69-86e7-13de97c5f0ef:0:0",
+        "noteId": "ade05873-a98a-5f1a-a54e-472ac98d95c6",
+        "noteIds": [
+          "ade05873-a98a-5f1a-a54e-472ac98d95c6"
+        ],
+        "sourceMissing": false,
+        "evidenceTaskIds": [],
+        "status": "pending",
+        "stage": 0
+      }
+    },
+    {
+      "name": "online dummy no-consent map preview refused without provider traffic"
+    },
+    {
+      "name": "real service restart retained verified graph and personal receipt, old merge task rejected without calls"
+    }
+  ],
+  "candidateInputs": {
+    "knowledge_map.py": "fa8905950841271014d6df6d76cd6bddd26477403bbe7371a15e1f1335fcdc5c",
+    "c5_analysis.py": "bb2c940af76ef91e1438f72a2c396bda5f9a7e60fed6ab144510fb77c51b6bff",
+    "server.py": "5169d07c8aa85d02c1c01e32a2a389e89b5efd5c0b6dcd4f3c6ec69afd2f93a5",
+    "c4_domain.py": "5d5e6d12b28d25084262a7790f1ce8b22e9dc970b9bc27146d9d8d5b455945c0",
+    "c3_changes.py": "f11762456e51daed8f74c324d5f3983373edbea72f74579d3ef930de4735f600",
+    "surface_layout.py": "c1409c39df8dfa1fbe6e022a3de295468cf6c31e234fa1788b6349dd41fdf190",
+    "d4_reclassification.py": "cc7e6a676acb7b864a61e4c3b7d67c1927c50a3cef1c43331e218c374d743e84",
+    "d1_lifecycle.py": "91d917ec4b1eb14bd820cc61c143b813b6603bbb34ddc9a45b53f9ef8ef3b2c8",
+    "guide_api.py": "b8611e58b33625b20968c599773745df99e468b82197f355ebbc77c15be4650e",
+    "guide_scopes.py": "193e75fdb381a68b3c3ae7c6da0706ee2be683e3e2538252360bdc1acb28b3de",
+    "library_api.py": "965c5e5d58b8e1cf72876b87bdbacf655adf6375e5e8166b6ed3c7bdd17f40a0",
+    "budget.py": "694f58329d4829e4766df1543c90991fa8ee9b9e1a9f55475d65489774d54828",
+    "verification.py": "9088a8b0aa7a09f7819c081562872b087414c2f20381a7b50ed84ce605788260",
+    "frontend/dist/index.html": "2b7a91ff469a890b6942ca9964d24de1d31a14e28c18102c4eab4fdbc1b61f72"
+  },
+  "retainedSyntheticRoot": "C:\\Users\\JACK\\AppData\\Local\\Temp\\g3-map-security-ymegv0g6",
+  "actualSyntheticProtocolCalls": [
+    "probe",
+    "expand",
+    "follow",
+    "expand",
+    "follow",
+    "expand",
+    "follow",
+    "expand",
+    "follow",
+    "expand",
+    "follow",
+    "expand",
+    "follow",
+    "expand",
+    "follow",
+    "probe",
+    "probe",
+    "expand",
+    "probe",
+    "probe",
+    "expand",
+    "expand"
+  ],
+  "actualSyntheticVerificationCalls": [
+    "ask",
+    "answer",
+    "ask",
+    "answer"
+  ],
+  "sameCandidateInputs": true,
+  "elapsedSeconds": 8.422
+}

@@ -1,0 +1,200 @@
+{
+  "status": "passed",
+  "indexSHA256": "430f2db22b8a00dc5a9561da9645491876c6a0632dd8b58b72e4890493fd875f",
+  "retainedSyntheticRoot": "C:\\Users\\JACK\\AppData\\Local\\Temp\\g3-rework-review-xurwa_dc",
+  "settings": [
+    {
+      "mode": "skip",
+      "configured": false,
+      "model": "",
+      "endpoint": "http://127.0.0.1:11434/v1",
+      "revision": 0,
+      "nativeTools": "untested"
+    },
+    {
+      "mode": "local",
+      "configured": true,
+      "model": "G3-rework-synthetic-local",
+      "endpoint": "http://127.0.0.1:63781/v1",
+      "revision": 1,
+      "nativeTools": "untested"
+    },
+    {
+      "mode": "local",
+      "configured": true,
+      "model": "G3-rework-synthetic-local",
+      "endpoint": "http://127.0.0.1:63781/v1",
+      "revision": 1,
+      "nativeTools": "supported"
+    },
+    {
+      "mode": "local",
+      "configured": true,
+      "model": "G3-rework-synthetic-local",
+      "endpoint": "http://127.0.0.1:63781/v1",
+      "revision": 1,
+      "nativeTools": "supported"
+    },
+    {
+      "mode": "local",
+      "configured": true,
+      "model": "G3-rework-synthetic-local",
+      "endpoint": "http://127.0.0.1:63781/v1",
+      "revision": 1,
+      "nativeTools": "supported"
+    },
+    {
+      "mode": "local",
+      "configured": true,
+      "model": "G3-rework-synthetic-local",
+      "endpoint": "http://127.0.0.1:63781/v1",
+      "revision": 1,
+      "nativeTools": "supported"
+    },
+    {
+      "mode": "local",
+      "configured": true,
+      "model": "G3-rework-synthetic-local",
+      "endpoint": "http://127.0.0.1:63781/v1",
+      "revision": 1,
+      "nativeTools": "supported"
+    }
+  ],
+  "profileAfterReload": {
+    "mode": "local",
+    "configured": true,
+    "model": "G3-rework-synthetic-local",
+    "endpoint": "http://127.0.0.1:63781/v1",
+    "revision": 1,
+    "nativeTools": "supported"
+  },
+  "reviewDiagnostics": {
+    "settings": [
+      {
+        "mode": "local",
+        "configured": true,
+        "model": "G3-rework-synthetic-local",
+        "endpoint": "http://127.0.0.1:63781/v1",
+        "revision": 1
+      },
+      {
+        "mode": "local",
+        "configured": true,
+        "model": "G3-rework-synthetic-local",
+        "endpoint": "http://127.0.0.1:63781/v1",
+        "revision": 1
+      },
+      {
+        "mode": "local",
+        "configured": true,
+        "model": "G3-rework-synthetic-local",
+        "endpoint": "http://127.0.0.1:63781/v1",
+        "revision": 1
+      },
+      {
+        "mode": "local",
+        "configured": true,
+        "model": "G3-rework-synthetic-local",
+        "endpoint": "http://127.0.0.1:63781/v1",
+        "revision": 1
+      }
+    ],
+    "apiProfile": {
+      "mode": "local",
+      "configured": true,
+      "model": "G3-rework-synthetic-local",
+      "endpoint": "http://127.0.0.1:63781/v1",
+      "revision": 1
+    },
+    "dom": {
+      "text": "D4合成学习 · 理解\n\n明确说明\n\n回忆卡 · 请用自己的话回答。解释合成实例并给出独立例证\n\n自评能独立完成自评需要帮助\n复习回答\n使用过提示\n确认复习评分\n预计到期日（按时独立通过）\n暂时跳过",
+      "textarea": "synthetic protocol review, independent QA answer",
+      "disabled": false,
+      "buttons": [
+        {
+          "text": "自评能独立完成",
+          "disabled": true
+        },
+        {
+          "text": "自评需要帮助",
+          "disabled": true
+        },
+        {
+          "text": "确认复习评分",
+          "disabled": false
+        },
+        {
+          "text": "暂时跳过",
+          "disabled": false
+        }
+      ],
+      "statuses": []
+    }
+  },
+  "actualReview": {
+    "event": {
+      "scope": "D4合成学习",
+      "dimension": "理解",
+      "standard": "明确说明",
+      "question": "回忆卡 · 请用自己的话回答。解释合成实例并给出独立例证",
+      "answer": "synthetic protocol review, independent QA answer",
+      "hinted": false,
+      "score": 4,
+      "reason": "合成仅用于验证协议与状态流转",
+      "confidence": "high",
+      "critical_error": false,
+      "sufficient": true,
+      "result": "独立正确",
+      "stage": 1,
+      "days": 3,
+      "local_day": "2026-12-26",
+      "at": "2026-12-26T07:49:30.518944+00:00",
+      "due": "2026-12-29T07:49:30.518944+00:00",
+      "next": "ae8bd971-2945-4f27-bd7a-af07be8cbd67"
+    },
+    "actualRequestScoped": true,
+    "providerCalls": 1,
+    "legacyStorageIgnored": true
+  },
+  "mobile": {
+    "viewport": {
+      "top": 0,
+      "left": 0,
+      "right": 390,
+      "bottom": 844,
+      "width": 390,
+      "height": 844,
+      "iw": 390,
+      "ih": 844
+    },
+    "overflow": 0
+  },
+  "sameProductionHashes": true,
+  "timeline": [
+    {
+      "step": "G2_begin_actual_g3-review-actual",
+      "elapsed_ms": 80821.97,
+      "segment": "g3-review-actual"
+    }
+  ],
+  "external_attempts": [],
+  "page_errors": [],
+  "loopback_responses": 102,
+  "recordings": [
+    {
+      "name": "g3-review-actual-01",
+      "frameCount": 38,
+      "durationMs": 8306.95,
+      "archive": "g3-review-actual-01-raw-screencast.zip",
+      "errors": []
+    }
+  ],
+  "segments": [
+    {
+      "name": "g3-review-actual",
+      "startMs": 80821.941
+    }
+  ],
+  "trustedUIEventCount": 124,
+  "allUIEventCount": 124
+}

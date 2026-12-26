@@ -43,7 +43,8 @@ test('workbench opens the common review and returns from a withdrawn source to t
  expect(within(shown).getByRole('button',{name:/打开原始/})).toBe(source)
  await waitFor(()=>expect(document.activeElement).toBe(source))
  expect(calls.find(r=>r.pathname.endsWith('/version/actual-history'))?.method).toBe('GET')
- expect(calls.some(r=>r.method!=='GET'&&r.pathname!=='/api/v2/changes/read')).toBe(false)
+ // Two authorized D2 read-only warning queries may use POST; no workflow or business mutation is permitted.
+ expect(calls.some(r=>r.method!=='GET'&&!['/api/v2/changes/read','/api/v2/maintenance/suggestions/query'].includes(r.pathname))).toBe(false)
 })
 
 test('modern note editor routes an explicit relation proposal to the common composer and preserves the unsaved note on return',async()=>{
@@ -68,6 +69,7 @@ test('modern note editor routes an explicit relation proposal to the common comp
  HTMLDialogElement.prototype.close=function(){this.open=false;this.dispatchEvent(new Event('close'))}
  try{
   render(<App session={appSession}/>)
+  fireEvent.click(screen.getByRole('tab',{name:'知识库'}))
   fireEvent.click(screen.getByRole('button',{name:'打开笔记档案'}))
   const archive=await screen.findByRole('heading',{name:'列表与笔记'}),drawer=archive.closest('aside')!
   fireEvent.click(await within(drawer).findByRole('button',{name:/缓存原笔记/}))

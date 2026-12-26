@@ -1,4 +1,4 @@
-import {useEffect,useMemo,useState} from 'react'
+import {useEffect,useMemo,useState,type ReactNode} from 'react'
 import {readNavigation,type NavigationSnapshot} from './V2RNavigationClient'
 import type {KnowledgePlot} from './V2RSurfaceClient'
 
@@ -111,7 +111,7 @@ type GrowthActions={
   onStart?:()=>void
   onCore?:()=>void
 }
-export function GrowthSummary({selected,select,navigation,scopeIds,scopeName,t,onDetails,onLocate,onRead,hasNotes,onStart,onCore}:GrowthActions&{navigation:ReadState<NavigationSnapshot>;scopeIds?:ReadonlySet<string>;scopeName?:string;t:Text;onDetails?:(origin:HTMLElement)=>void}){
+export function GrowthSummary({selected,select,navigation,scopeIds,scopeName,t,onDetails,onLocate,onRead,hasNotes,onStart,onCore,constructionAction}:GrowthActions&{navigation:ReadState<NavigationSnapshot>;scopeIds?:ReadonlySet<string>;scopeName?:string;t:Text;onDetails?:(origin:HTMLElement)=>void;constructionAction?:ReactNode}){
   const data=navigation.state==='ready'?navigation.data:undefined
   const model=useMemo(()=>data&&growthModel(data.plots,scopeIds),[data,scopeIds])
   const growth=model?.counts
@@ -139,7 +139,7 @@ export function GrowthSummary({selected,select,navigation,scopeIds,scopeName,t,o
     {growth&&<section className="v2rw-goal" data-growth-target={target?.id} aria-label={t('成长的下一步')}>
       <h3>{t(waiting?'下一步 · 解锁建设':target?'下一步 · 跟进在建地块':growth.uncertain?'先复核地块':'从知识地块开始')}</h3>
       {target?<><strong>{planet?planet+' · ':''}{label(target)}</strong>
-        <p>{waiting?t('还差 1 次独立核验。需通过本知识核验任务的全部标准，才解锁建设。'):t('已解锁建设。建成条件尚未确定。')}</p>
+        {!constructionAction&&<p>{waiting?t('需通过本知识核验任务的全部标准，才解锁建设。'):t('已解锁建设。建成条件尚未确定。')}</p>}
         {candidates&&candidates.length>1&&<select aria-label={t('选择目标地块')} value={target.id} onChange={event=>select(event.currentTarget.value)}>
           {candidates.map(p=><option key={p.id} value={p.id}>{label(p)}{planetNames.has(p.planetId)?' · '+planetNames.get(p.planetId):''}</option>)}
         </select>}
@@ -152,6 +152,7 @@ export function GrowthSummary({selected,select,navigation,scopeIds,scopeName,t,o
         {onStart&&<button type="button" onClick={onStart}>{t(hasNotes?'选择笔记':'新建笔记')}</button>}
       </>}
     </section>}
+    {constructionAction}
     <p className="v2rw-caption v2rw-town-threshold"><strong>{t('距城镇升级')}</strong> · {t('无已批准的量化条件，暂不能计算差额。')}</p>
     {onCore&&<button type="button" className="v2rw-text-button" onClick={onCore}>{t('核心与资源')}</button>}
     {onDetails&&<button type="button" className="v2rw-text-button" onClick={e=>onDetails(e.currentTarget)}>{t('查看知识地块')} <span aria-hidden="true">↗</span></button>}

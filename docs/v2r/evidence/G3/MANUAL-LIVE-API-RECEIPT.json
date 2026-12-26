@@ -1,0 +1,328 @@
+{
+  "syntheticOnly": true,
+  "paidExternalCalls": 0,
+  "backendOnly": true,
+  "notCreatorCandidate": true,
+  "checks": [
+    "actual synthetic seed terminated its provider and returned skip",
+    "actual learning overview, evidence/stage/unknown thresholds, per-knowledge review, zero business writes",
+    "online dummy save, no key echo/log/plaintext, paid no-consent 403, independent second profile, outside path 403, stale path 409",
+    "local native probe/chat exact 3 protocol calls, scoped legacy actual partial verification, wrong endpoint 403"
+  ],
+  "localNativeProtocolCalls": 3,
+  "actualPartialTask": {
+    "plotId": "plot:747faf50-5712-51ab-80a2-459fa2a20300",
+    "knowledgeId": "747faf50-5712-51ab-80a2-459fa2a20300",
+    "noteId": "70132be6-3cf7-4121-8c55-063d5f63597c",
+    "name": "虚拟内存",
+    "planetId": "1515aa50-e150-4c33-91a8-0b0de12845f8",
+    "state": "pending",
+    "requiredIndependentTaskCount": 1,
+    "qualifiedTaskCount": 0,
+    "remainingIndependentTasks": 1,
+    "verificationTaskCount": 1,
+    "verificationTasks": [
+      {
+        "id": "65aa7567-7528-4f92-9b1b-45abe7fba308",
+        "scope": "虚拟内存合成核验",
+        "criterionCount": 2,
+        "qualifiedCriteria": 1,
+        "remainingCriteria": 1,
+        "missingCriteria": [
+          {
+            "dimension": "应用",
+            "standard": "提出实际映射"
+          }
+        ],
+        "currentQuestionPending": false
+      }
+    ],
+    "review": {
+      "knownUnits": 1,
+      "due": 0,
+      "overdue": 0,
+      "latestReviewAt": null,
+      "nextDueAt": "2026-12-27T06:50:19.338758+00:00"
+    },
+    "nextAction": "open-verification"
+  },
+  "overview": {
+    "growth": {
+      "knowledge": 9,
+      "plots": 9,
+      "districts": 3,
+      "pending": 8,
+      "construction": 1,
+      "uncertain": 0,
+      "missingIndependentUnlocks": 8,
+      "completionThreshold": null,
+      "townThreshold": null,
+      "resourceBalance": null,
+      "recentVerifiedEvidence": [
+        {
+          "taskId": "5cb00b0f-683a-4e9d-b425-3367f050751d",
+          "knowledgeId": "ec0c6373-01ed-5896-a1a6-e09ff4edf572",
+          "plotId": "plot:ec0c6373-01ed-5896-a1a6-e09ff4edf572",
+          "name": "高速缓存",
+          "planetId": "7dabcb50-b709-4a9e-8b30-4b9a115ae743",
+          "confirmedAt": "2026-12-26T06:50:16.679426+00:00"
+        }
+      ],
+      "recordedStageEvents": null
+    },
+    "learning": {
+      "recentDays": 7,
+      "recentWindowStart": "2026-12-19T06:50:18.337498+00:00",
+      "verificationAnswers": 2,
+      "independentPassedAnswers": 2,
+      "activeTaskCount": 0,
+      "completedVerifiedTaskCount": 1,
+      "recentCompletedVerifiedTasks": 1,
+      "dailyPlan": {
+        "total": 0,
+        "done": 0,
+        "due": 0,
+        "overdue": 0,
+        "minutesDue": 0
+      },
+      "recentContributionEvents": 1,
+      "reviewEvents": 0,
+      "independentCorrectReviews": 0,
+      "reviewDueCount": 0,
+      "overdueReviewCount": 0,
+      "upcomingReviewCount": 2,
+      "dueReviews": [],
+      "overdueDefinition": "prior-local-day"
+    },
+    "prosperity": {
+      "verifiedKnowledge": 1,
+      "totalKnowledge": 9,
+      "verifiedShare": 0.1111111111111111,
+      "excludedUncertain": 0,
+      "officialScore": null,
+      "knowledgeRows": [
+        {
+          "knowledgeId": "8167ac1e-1c8e-5dd8-986e-5d2134021477",
+          "plotId": "plot:8167ac1e-1c8e-5dd8-986e-5d2134021477",
+          "noteId": "b48de207-23f3-42b8-a4e0-b15d8d54e447",
+          "name": "A 的明确转引",
+          "planetId": "1515aa50-e150-4c33-91a8-0b0de12845f8",
+          "state": "pending",
+          "qualifiedTaskCount": 0,
+          "remainingCriteria": null,
+          "taskId": null,
+          "nextDueAt": null,
+          "overdue": null,
+          "review": {
+            "knownUnits": 0,
+            "due": 0,
+            "overdue": 0,
+            "latestReviewAt": null,
+            "nextDueAt": null
+          },
+          "officialScore": null
+        },
+        {
+          "knowledgeId": "a2f1533d-a65a-5e4f-ada2-e90340012a07",
+          "plotId": "plot:a2f1533d-a65a-5e4f-ada2-e90340012a07",
+          "noteId": "605a6b69-9ca2-488e-99e0-808a756dd59b",
+          "name": "分块矩阵乘法",
+          "planetId": "6fdfbf0f-1400-45a7-8ebe-ef1861d8ab99",
+          "state": "pending",
+          "qualifiedTaskCount": 0,
+          "remainingCriteria": null,
+          "taskId": null,
+          "nextDueAt": null,
+          "overdue": null,
+          "review": {
+            "knownUnits": 0,
+            "due": 0,
+            "overdue": 0,
+            "latestReviewAt": null,
+            "nextDueAt": null
+          },
+          "officialScore": null
+        },
+        {
+          "knowledgeId": "b04f6f41-5761-551f-b901-945f0d7cff10",
+          "plotId": "plot:b04f6f41-5761-551f-b901-945f0d7cff10",
+          "noteId": "71c103b3-b10b-45cc-8d3f-a630e25a0b0c",
+          "name": "原始依据 A",
+          "planetId": "7dabcb50-b709-4a9e-8b30-4b9a115ae743",
+          "state": "pending",
+          "qualifiedTaskCount": 0,
+          "remainingCriteria": null,
+          "taskId": null,
+          "nextDueAt": null,
+          "overdue": null,
+          "review": {
+            "knownUnits": 0,
+            "due": 0,
+            "overdue": 0,
+            "latestReviewAt": null,
+            "nextDueAt": null
+          },
+          "officialScore": null
+        },
+        {
+          "knowledgeId": "88570fc9-eacd-597d-ac75-e599e2d096ab",
+          "plotId": "plot:88570fc9-eacd-597d-ac75-e599e2d096ab",
+          "noteId": "4b529f68-5788-4ba7-b189-41f1ad9e5dde",
+          "name": "原始依据 B",
+          "planetId": "6fdfbf0f-1400-45a7-8ebe-ef1861d8ab99",
+          "state": "pending",
+          "qualifiedTaskCount": 0,
+          "remainingCriteria": null,
+          "taskId": null,
+          "nextDueAt": null,
+          "overdue": null,
+          "review": {
+            "knownUnits": 0,
+            "due": 0,
+            "overdue": 0,
+            "latestReviewAt": null,
+            "nextDueAt": null
+          },
+          "officialScore": null
+        },
+        {
+          "knowledgeId": "776ebc5c-ec1f-54b8-9965-5d932018a194",
+          "plotId": "plot:776ebc5c-ec1f-54b8-9965-5d932018a194",
+          "noteId": "c42ff6ca-aad4-4451-b8bd-ef9b496c9878",
+          "name": "待撤回的原始依据",
+          "planetId": "1515aa50-e150-4c33-91a8-0b0de12845f8",
+          "state": "pending",
+          "qualifiedTaskCount": 0,
+          "remainingCriteria": null,
+          "taskId": null,
+          "nextDueAt": null,
+          "overdue": null,
+          "review": {
+            "knownUnits": 0,
+            "due": 0,
+            "overdue": 0,
+            "latestReviewAt": null,
+            "nextDueAt": null
+          },
+          "officialScore": null
+        },
+        {
+          "knowledgeId": "2fb37a1f-3565-5a43-8b3e-939ca4ba6bac",
+          "plotId": "plot:2fb37a1f-3565-5a43-8b3e-939ca4ba6bac",
+          "noteId": "210efd25-c130-4b5e-b2d4-62bfcfc55488",
+          "name": "条件概率",
+          "planetId": "6fdfbf0f-1400-45a7-8ebe-ef1861d8ab99",
+          "state": "pending",
+          "qualifiedTaskCount": 0,
+          "remainingCriteria": null,
+          "taskId": null,
+          "nextDueAt": null,
+          "overdue": null,
+          "review": {
+            "knownUnits": 0,
+            "due": 0,
+            "overdue": 0,
+            "latestReviewAt": null,
+            "nextDueAt": null
+          },
+          "officialScore": null
+        },
+        {
+          "knowledgeId": "3d5ad78a-859b-5c91-8513-6f5bacd9141b",
+          "plotId": "plot:3d5ad78a-859b-5c91-8513-6f5bacd9141b",
+          "noteId": "b6020280-5e6d-45eb-81b7-26437169432c",
+          "name": "流水线冒险",
+          "planetId": "1515aa50-e150-4c33-91a8-0b0de12845f8",
+          "state": "pending",
+          "qualifiedTaskCount": 0,
+          "remainingCriteria": null,
+          "taskId": null,
+          "nextDueAt": null,
+          "overdue": null,
+          "review": {
+            "knownUnits": 0,
+            "due": 0,
+            "overdue": 0,
+            "latestReviewAt": null,
+            "nextDueAt": null
+          },
+          "officialScore": null
+        },
+        {
+          "knowledgeId": "747faf50-5712-51ab-80a2-459fa2a20300",
+          "plotId": "plot:747faf50-5712-51ab-80a2-459fa2a20300",
+          "noteId": "70132be6-3cf7-4121-8c55-063d5f63597c",
+          "name": "虚拟内存",
+          "planetId": "1515aa50-e150-4c33-91a8-0b0de12845f8",
+          "state": "pending",
+          "qualifiedTaskCount": 0,
+          "remainingCriteria": null,
+          "taskId": null,
+          "nextDueAt": null,
+          "overdue": null,
+          "review": {
+            "knownUnits": 0,
+            "due": 0,
+            "overdue": 0,
+            "latestReviewAt": null,
+            "nextDueAt": null
+          },
+          "officialScore": null
+        }
+      ],
+      "knowledgeRowsTotal": 9
+    },
+    "verified": {
+      "plotId": "plot:ec0c6373-01ed-5896-a1a6-e09ff4edf572",
+      "knowledgeId": "ec0c6373-01ed-5896-a1a6-e09ff4edf572",
+      "noteId": "7e3e7d01-f188-489a-bd4c-d950efd076ff",
+      "name": "高速缓存",
+      "planetId": "7dabcb50-b709-4a9e-8b30-4b9a115ae743",
+      "state": "unlocked",
+      "requiredIndependentTaskCount": 1,
+      "qualifiedTaskCount": 1,
+      "remainingIndependentTasks": 0,
+      "verificationTaskCount": 1,
+      "verificationTasks": [
+        {
+          "id": "5cb00b0f-683a-4e9d-b425-3367f050751d",
+          "scope": "合成CSAPP学习",
+          "criterionCount": 2,
+          "qualifiedCriteria": 2,
+          "remainingCriteria": 0,
+          "missingCriteria": [],
+          "currentQuestionPending": false
+        }
+      ],
+      "review": {
+        "knownUnits": 2,
+        "due": 0,
+        "overdue": 0,
+        "latestReviewAt": null,
+        "nextDueAt": "2026-12-27T06:50:16.616163+00:00"
+      },
+      "nextAction": "follow-construction"
+    },
+    "pending": {
+      "plotId": "plot:747faf50-5712-51ab-80a2-459fa2a20300",
+      "knowledgeId": "747faf50-5712-51ab-80a2-459fa2a20300",
+      "noteId": "70132be6-3cf7-4121-8c55-063d5f63597c",
+      "name": "虚拟内存",
+      "planetId": "1515aa50-e150-4c33-91a8-0b0de12845f8",
+      "state": "pending",
+      "requiredIndependentTaskCount": 1,
+      "qualifiedTaskCount": 0,
+      "remainingIndependentTasks": 1,
+      "verificationTaskCount": 0,
+      "verificationTasks": [],
+      "review": {
+        "knownUnits": 0,
+        "due": 0,
+        "overdue": 0,
+        "latestReviewAt": null,
+        "nextDueAt": null
+      },
+      "nextAction": "create-verification"
+    }
+  }
+}

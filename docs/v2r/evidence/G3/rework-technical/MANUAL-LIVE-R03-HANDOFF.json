@@ -1,0 +1,108 @@
+{
+  "actualRootHttp": 200,
+  "indexSha256": "430f2db22b8a00dc5a9561da9645491876c6a0632dd8b58b72e4890493fd875f",
+  "assets": {
+    "index-CdrxWn43.css": "6e8abaf3d58a06fb6d84a9a239453115713b6b1b8fce3a78ef0e49b7273eea6d",
+    "index-KvViWa85.js": "111816588152a3610a0d94d7f17c17b2cb591c158124b1c3f2716c086bb1525f"
+  },
+  "candidateSha256": "518c8973437082532078a502bb2543bd1cc9fec69351755ebb9aa181fb85ee1d",
+  "manifestSha256": "12f45f02cf2006b69ba7af4526d153acac231289971d964078af68b707dc9ab7",
+  "verifiedFiles": 397,
+  "distFiles": 129,
+  "firstProfile": {
+    "mode": "skip",
+    "configured": false
+  },
+  "isolatedWorkspace": true,
+  "paidExternalCalls": 0,
+  "providerStopped": true,
+  "syntheticClockRestored": true,
+  "growth": {
+    "knowledge": 9,
+    "construction": 2,
+    "pending": 7,
+    "uncertain": 0
+  },
+  "recentLearning": {
+    "verificationAnswers": 3,
+    "independentPassedAnswers": 3,
+    "recentCompletedVerifiedTasks": 1,
+    "overdueReviewCount": 2
+  },
+  "partialTarget": {
+    "id": "plot:6fac6370-d6c8-50a6-a0c6-9aad8cf9d5f0",
+    "taskId": "2066ffa9-898a-4c3f-b34d-314b17fd39d5",
+    "remainingCriteria": 1
+  },
+  "confirmedFormalLinks": 1,
+  "pendingRelationLinks": 1,
+  "actualOldHistoryPort": true,
+  "savedLearningRoute": true,
+  "actualD2CrossDomainSuggestion": true,
+  "inspectionUsage": {
+    "modelCalls": 0,
+    "onlineCalls": 0,
+    "cost": 0
+  },
+  "seed": {
+    "syntheticOnly": true,
+    "bodies": 5,
+    "typedFamilies": [
+      "temperate-coast",
+      "rocky-highland",
+      "wetland-archipelago"
+    ],
+    "planetIds": [
+      "bb4a214b-030d-4915-ab30-657e036a78e9",
+      "ab252b77-8657-485e-b9d1-87ad0c48ca81",
+      "5879c04a-dcad-4397-b676-5d944a885e09"
+    ],
+    "verifiedPlot": "plot:479c0470-0351-5594-bd11-37b252005020",
+    "pendingPlot": "plot:6fac6370-d6c8-50a6-a0c6-9aad8cf9d5f0",
+    "unknownIntakeNote": "60ecb518-edf4-4360-b888-dd13a0d43ef3",
+    "sharedOriginalNote": "f0e77bda-b008-4f13-ae40-18f0f4853db7",
+    "formalRelation": "19f09c84-3561-5828-ad1c-cdf7563e22fa",
+    "twoSources": [
+      "9b9bb6e6-dc33-4c38-9149-b0cc4cb57b05",
+      "92dfd136-655e-4bfc-bb0b-5801b424287e"
+    ],
+    "withdrawnPendingRelation": "5a94f811-ceca-5adb-8059-6adc66f2d1d0",
+    "migrationChange": "61e23a04-db60-41e6-867f-f05c26b6dd5d",
+    "historyPort": "b750b06e-670d-533c-a511-8a5ef005a2c3",
+    "pausedDomain": "04a0f30b-b78a-407a-82cc-a5560580ce39",
+    "conversation": "ed98cd59-7679-4877-b636-cbf79a021533",
+    "inspectionJob": "139e1aa3-275b-4c8e-9a8f-682dcd5dad06",
+    "inspectionCounts": {
+      "total": 10,
+      "scanned": 10,
+      "failed": 0,
+      "skipped": 0
+    },
+    "crossDomainSuggestion": "1a5bfb1a-c2f4-5881-bb6e-6dcfe3919d72",
+    "defaultMode": "skip",
+    "provider": "stopped",
+    "syntheticVerificationProtocolCalls": [
+      "ask",
+      "answer",
+      "ask",
+      "answer"
+    ],
+    "syntheticDialogProtocolCalls": 8,
+    "paidCalls": 0,
+    "oldVerifiedPlot": "plot:db1db488-5681-58a1-8786-16582eb6eb03",
+    "oldTaskId": "394e0000-e677-4672-bdd3-2b4ed137f011",
+    "partialTaskId": "2066ffa9-898a-4c3f-b34d-314b17fd39d5",
+    "learningGoalId": "0b00d532-4f76-4fbf-83ba-3b30a273b6c9",
+    "historicalSyntheticClockDays": -21,
+    "realClockRestored": true,
+    "additionalSyntheticVerificationProtocolCalls": [
+      "ask",
+      "answer",
+      "ask",
+      "answer",
+      "ask",
+      "answer"
+    ],
+    "overdueReviewCount": 2
+  }
+}

@@ -140,3 +140,39 @@ test('the same on-disk location with a new workspace instance does not show the 
   expect(screen.queryByRole('region',{name:'工具与设置'})).toBeNull()
   expect(screen.getByRole<HTMLTextAreaElement>('textbox',{name:'消息'}).value).toBe('')
 })
+
+test('a guide hosts the actual analysis, planet/domain and approval entrances only behind its one tools disclosure',async()=>{
+  const fetch=mockWorkspace(),analysis=vi.fn(),domain=vi.fn(),approval=vi.fn()
+  render(<Chat path="C:/layout-test" token="fixture" workspaceIdentity="profile-1" scopedGuide locate={()=>{}}
+    onOpenAnalysisHub={analysis} onOpenDomain={domain} onOpenApprovalHub={approval}/>)
+  const input=screen.getByRole<HTMLTextAreaElement>('textbox',{name:'消息'})
+  await waitFor(()=>expect(input.disabled).toBe(false))
+  expect(screen.queryByRole('navigation',{name:'知识工作流'})).toBeNull()
+  expect(screen.getAllByRole('textbox')).toEqual([input])
+  fireEvent.click(screen.getByRole('button',{name:'工具与设置'}))
+  const hub=screen.getByRole('navigation',{name:'知识工作流'})
+  expect(screen.getByRole('button',{name:'配置 AI'})).toBeTruthy()
+  fireEvent.click(within(hub).getByTestId('v2r-guide-analysis-hub'))
+  fireEvent.click(within(hub).getByTestId('v2r-guide-domain-hub'))
+  fireEvent.click(within(hub).getByTestId('v2r-guide-approval-hub'))
+  expect(analysis).toHaveBeenCalledTimes(1)
+  expect(domain).toHaveBeenCalledWith({}) // the C4 hub offers both modes and existing checks; no draft creation
+  expect(approval).toHaveBeenCalledTimes(1)
+  expect(fetch.mock.calls.some(([url])=>/\/guide\/chat|\/domain\/preview|\/analysis\/start|\/changes\/preview/.test(url))).toBe(false)
+  expect(screen.getByRole<HTMLTextAreaElement>('textbox',{name:'消息'})).toBe(input)
+})
+
+test('explicit AI global graph prompt opens the real preview route with the unmodified draft, not an immediate model request',async()=>{
+ const fetch=mockWorkspace(),open=vi.fn()
+ render(<Chat path="C:/layout-test" token="fixture" workspaceIdentity="profile-1" scopedGuide locate={()=>{}} onOpenKnowledgeMap={open}/>)
+ const input=screen.getByRole<HTMLTextAreaElement>('textbox',{name:'消息'})
+ await waitFor(()=>expect(input.disabled).toBe(false))
+ const goal='帮我生成 CSAPP 全局知识图'
+ fireEvent.change(input,{target:{value:goal}})
+ fireEvent.click(screen.getByRole('button',{name:'发送'}))
+ expect(open).toHaveBeenCalledWith({goal})
+ expect(input.value).toBe(goal)
+ expect(fetch.mock.calls.some(([url])=>url.endsWith('/guide/chat')||url.endsWith('/analysis/start'))).toBe(false)
+ fireEvent.click(screen.getByRole('button',{name:'工具与设置'}));fireEvent.click(screen.getByTestId('v2r-guide-knowledge-map'))
+ expect(open).toHaveBeenCalledTimes(2)
+})

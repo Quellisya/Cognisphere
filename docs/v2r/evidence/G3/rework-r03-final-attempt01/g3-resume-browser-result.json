@@ -1,0 +1,141 @@
+{
+  "status": "failed",
+  "indexSHA256": "430f2db22b8a00dc5a9561da9645491876c6a0632dd8b58b72e4890493fd875f",
+  "retainedSyntheticRoot": "C:\\Users\\JACK\\AppData\\Local\\Temp\\g3-rework-global-dppi25oj",
+  "prior": "C:\\Users\\JACK\\AppData\\Local\\Temp\\cog-v2r-b1\\docs\\v2r\\evidence\\G3\\rework-r02-browser-attempt05",
+  "coldRestart": true,
+  "profile": {
+    "launcherFixed": true,
+    "window": {
+      "top": 0,
+      "left": 766,
+      "right": 1366,
+      "bottom": 768,
+      "width": 600,
+      "height": 768,
+      "iw": 1366,
+      "ih": 768
+    },
+    "realLocalCalls": 3,
+    "draftRestored": true,
+    "formalUnchanged": true
+  },
+  "exactActualGraphAfterColdRestart": true,
+  "visual3D": {
+    "stableBounds": [
+      {
+        "x": 795.796875,
+        "y": 216.3125,
+        "width": 541.40625,
+        "height": 335.90625,
+        "hostWidth": 543.40625,
+        "hostHeight": 337.90625,
+        "bufferWidth": 541,
+        "bufferHeight": 336,
+        "dpr": 1,
+        "viewportWidth": 1366,
+        "viewportHeight": 768
+      },
+      {
+        "x": 795.796875,
+        "y": 216.3125,
+        "width": 541.40625,
+        "height": 335.90625,
+        "hostWidth": 543.40625,
+        "hostHeight": 337.90625,
+        "bufferWidth": 541,
+        "bufferHeight": 336,
+        "dpr": 1,
+        "viewportWidth": 1366,
+        "viewportHeight": 768
+      },
+      {
+        "x": 795.796875,
+        "y": 216.3125,
+        "width": 541.40625,
+        "height": 335.90625,
+        "hostWidth": 543.40625,
+        "hostHeight": 337.90625,
+        "bufferWidth": 541,
+        "bufferHeight": 336,
+        "dpr": 1,
+        "viewportWidth": 1366,
+        "viewportHeight": 768
+      }
+    ],
+    "drawnNodes": [
+      "7c0e7375-2efc-5bdd-a052-c86d899f5d32",
+      "bd73c6d4-dc7b-50a5-b943-dec6d1bd9596",
+      "ce4f8ac4-80db-5b54-9b62-8033f37ec69c",
+      "d52e9b85-3e6b-5dce-b853-a1baff1d0f4d",
+      "580ed2a0-5e5d-5200-8e08-b544a12a8d3c",
+      "9803d590-b1f3-5fb4-b115-78ccdd1d6c2b",
+      "e7e3e23c-e814-53e8-a07e-4500ab1d6f0d"
+    ],
+    "drawnEdges": [
+      "c23f76ef-c8fc-52d0-b530-0a86119c9315",
+      "78dc944b-73e6-545d-92d2-4aff7c74344b",
+      "4f94fa49-128b-5638-ac68-18231cf0543b",
+      "39b11ba9-ab83-59d0-88ba-7785f579dba1",
+      "0f35d387-69d4-5979-9f3a-6182db08a9db",
+      "3dbcd8b4-86e9-5bd4-a139-7de391360520",
+      "616ce15f-1899-5238-a869-39f10c071925"
+    ],
+    "drawCalls": 14,
+    "closed": true,
+    "sameGraph": true
+  },
+  "reviewDiagnostics": {
+    "settings": [
+      {
+        "mode": "local",
+        "configured": true,
+        "model": "G3-rework-synthetic-local",
+        "endpoint": "http://127.0.0.1:61795/v1",
+        "revision": 6
+      },
+      {
+        "mode": "local",
+        "configured": true,
+        "model": "G3-rework-synthetic-local",
+        "endpoint": "http://127.0.0.1:61795/v1",
+        "revision": 6
+      }
+    ],
+    "apiProfile": {
+      "mode": "local",
+      "configured": true,
+      "model": "G3-rework-synthetic-local",
+      "endpoint": "http://127.0.0.1:61795/v1",
+      "revision": 6
+    }
+  },
+  "failure": "Locator.input_value: Timeout 9000ms exceeded.\nCall log:\n  - waiting for locator(\"article:has(textarea)\").filter(has_text=\"明确说明\").filter(has_text=\"D4合成学习 · 理解\").get_by_label(\"复习回答\", exact=True)\n",
+  "timeline": [
+    {
+      "step": "G2_begin_actual_g3-actual-resume-cold",
+      "elapsed_ms": 78266.47,
+      "segment": "g3-actual-resume-cold"
+    }
+  ],
+  "external_attempts": [],
+  "page_errors": [],
+  "loopback_responses": 83,
+  "recordings": [
+    {
+      "name": "g3-actual-resume-cold-01",
+      "frameCount": 49,
+      "durationMs": 18516.04,
+      "archive": "g3-actual-resume-cold-01-raw-screencast.zip",
+      "errors": []
+    }
+  ],
+  "segments": [
+    {
+      "name": "g3-actual-resume-cold",
+      "startMs": 78266.453
+    }
+  ],
+  "trustedUIEventCount": 127,
+  "allUIEventCount": 129
+}

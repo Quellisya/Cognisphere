@@ -55,7 +55,7 @@ test('workspace guide recovers draft, no model call before explicit paid send, t
  fireEvent.click(screen.getByRole('button',{name:'保存为 AI 笔记（待整理）'}));expect(calls.some(c=>c.url.endsWith('/guide/ai-note'))).toBe(false)
  fireEvent.change(screen.getByLabelText('候选主题（可选）'),{target:{value:'候选主题'}});fireEvent.click(screen.getByRole('button',{name:'确认保存 AI 笔记'}));await screen.findByText('已另存 AI 笔记，未自动归类或建立知识关系。')
  expect(calls.find(c=>c.url.endsWith('/guide/ai-note'))?.body).toEqual({path,body:'实际模型回复',replyId:'reply-1',receipt:'signed-origin',candidateTopic:'候选主题'})
- fireEvent.click(screen.getByRole('button',{name:'保存为建议'}));await screen.findByText('已记录到认知核心统一建议区。')
+ fireEvent.click(screen.getByRole('button',{name:'保存为建议'}));await screen.findByText('已记录到统一建议区，可在向导工具或设置中查看。')
  expect(calls.find(c=>c.url.endsWith('/suggestions'))?.body).toMatchObject({path,text:'实际模型回复',source:'向导回复'})
 })
 test('unified suggestions can snooze and restore one existing entry without writing knowledge',async()=>{
