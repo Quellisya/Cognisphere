@@ -1,0 +1,44 @@
+.e3-assessment{min-width:0;max-width:100%;color:inherit;line-height:1.55;overflow-wrap:anywhere}
+.e3-assessment *{box-sizing:border-box;min-width:0}
+.e3-papers-dialog{padding:0;width:min(1080px,96vw);max-height:90dvh;border:1px solid rgba(185,219,247,.25);color:var(--text,#e8f0fa);background:linear-gradient(145deg,rgba(37,54,78,.97),rgba(12,22,38,.98));border-radius:20px;box-shadow:0 24px 80px rgba(1,5,14,.7);backdrop-filter:blur(35px);overflow:auto}
+.e3-papers-dialog::backdrop{background:rgba(3,8,18,.66);backdrop-filter:blur(7px)}
+.e3-papers{padding:22px;max-width:100%}
+.e3-papers>header,.e3-exam>header{display:flex;align-items:start;justify-content:space-between;gap:12px;flex-wrap:wrap;border-bottom:1px solid rgba(155,188,227,.2);padding-bottom:12px;margin-bottom:16px}
+.e3-papers h2,.e3-exam h2{margin:0;font-size:clamp(1.3rem,2.5vw,1.75rem);line-height:1.2}
+.e3-assessment p{margin:.5em 0}
+.e3-assessment h3,.e3-assessment h4{margin:0 0 .6em}
+.e3-assessment fieldset,.e3-auth,.e3-question,.e3-exam-controls,.e3-summary,.e3-attempt,.e3-preview,.e3-conflict,.e3-diagnosis,.e3-grade-version{margin:12px 0;padding:14px;border-radius:14px;border:1px solid rgba(151,192,229,.22);background:rgba(8,20,34,.5)}
+.e3-assessment fieldset legend{padding:0 6px;color:#c6dced;font-weight:600}
+.e3-assessment label:not(.e3-check){display:grid;gap:5px;margin-top:10px}
+.e3-assessment input:not([type=checkbox]),.e3-assessment textarea,.e3-assessment select{display:block;width:100%;max-width:100%;border:1px solid #466581;border-radius:9px;background:#0b182a;color:#eef6ff;padding:10px;font:inherit}
+.e3-assessment input[type=file]{padding:7px;font-size:.84rem}
+.e3-assessment textarea{min-height:80px;resize:vertical}
+.e3-assessment input[type=checkbox]{width:18px;height:18px;flex-shrink:0;accent-color:#ecc879}
+.e3-check{display:flex;align-items:flex-start;gap:9px;margin:8px 0}
+.e3-assessment button{max-width:100%;min-height:38px;white-space:normal;overflow-wrap:anywhere}
+.e3-assessment button:focus-visible,.e3-assessment input:focus-visible,.e3-assessment select:focus-visible,.e3-assessment textarea:focus-visible,.e3-assessment summary:focus-visible{outline:2px solid #e8c37a;outline-offset:2px}
+.e3-assessment button:disabled{opacity:.52;cursor:not-allowed}
+.e3-primary{background:#edc77c!important;border-color:#edc77c!important;color:#13202b!important;font-weight:700}
+.e3-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 12px}
+.e3-papers-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px;align-items:start}
+.e3-actions,.e3-answer-nav{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+.e3-answer-nav button{flex:0 1 auto}
+.e3-auth summary,.e3-question summary,.e3-assessment details summary{cursor:pointer;color:#d3e5f6;font-weight:600;margin:4px 0}
+.e3-muted{color:#a8bfd5}
+.e3-question pre,.e3-assessment pre{overflow:auto;max-width:100%}
+.e3-code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace!important}
+.e3-grade-version{border-left:3px solid #7ebacb}
+.e3-grade-version small{color:#aed3de;word-break:break-all}
+.e3-preview{border-color:#d7b26e}
+.e3-conflict,.e3-error{padding:12px;border-radius:10px;color:#ffdfaa;background:#342a21;border:1px solid #8c6845}
+.e3-exam-controls{display:grid;gap:2px}
+.e3-pdf{margin-top:10px}
+.e3-pdf p{overflow-wrap:anywhere}
+@media(max-width:640px){
+ .e3-papers-dialog{width:calc(100vw - 16px);max-width:calc(100vw - 16px);max-height:calc(100dvh - 16px);border-radius:14px;margin:auto}
+ .e3-papers{padding:12px}
+ .e3-papers-grid{grid-template-columns:minmax(0,1fr);gap:16px}
+ .e3-assessment fieldset,.e3-auth,.e3-question,.e3-exam-controls,.e3-summary,.e3-attempt,.e3-preview,.e3-conflict,.e3-diagnosis,.e3-grade-version{padding:10px}
+ .e3-grid{gap:3px 8px}
+ .e3-assessment button{min-height:42px}
+}

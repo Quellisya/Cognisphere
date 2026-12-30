@@ -1,0 +1,9 @@
+.f2-compact .v2rw-shell{display:grid;gap:1rem;max-width:68rem;margin-inline:auto}
+.f2-compact .v2rw-card{padding:clamp(1rem,3vw,1.8rem);min-width:0}
+.f2-compact .v2rw-row{flex-wrap:wrap;gap:.7rem}
+.f2-compact a{color:var(--v2rw-accent,#eebf79);text-underline-offset:.2em}
+.f2-compact .f2-stages{display:grid;grid-template-columns:repeat(auto-fit,minmax(7rem,1fr));gap:.7rem;padding:0;list-style:none}
+.f2-compact .f2-stages li{display:grid;gap:.3rem}
+.f2-compact .f2-stages meter{width:100%;accent-color:#78c5b8}
+.f2-compact details ul,.f2-compact article ol{padding-inline-start:1.5rem;overflow-wrap:anywhere}
+.f2-compact details li,.f2-compact article li{margin-block:.45rem}

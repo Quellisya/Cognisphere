@@ -1,0 +1,32 @@
+/* G4 dashboard presentation; no shared playback/editor styling. */
+.e7-dash-hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:.75rem;align-items:start}
+.e7-dash-hero .e7-card{background:linear-gradient(152deg,#233f585e,#0b192bd9);border-color:#afc7e449;box-shadow:inset 0 1px 0 #ffffff15}
+.e7-dash-number{font-size:clamp(1.9rem,4vw,3rem);font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums;color:#f5d093}
+.e7-dash-number small{font-weight:500;font-size:.9rem;color:#c7d8e9}
+.e7-chart-row{display:grid;gap:.3rem;margin:.55rem 0;min-width:0}
+.e7-chart-label{display:flex;justify-content:space-between;gap:.5rem;align-items:baseline;flex-wrap:wrap;font-size:.88rem;color:#d7e5f4}
+.e7-chart-label strong{font-variant-numeric:tabular-nums;color:#f3d5a0}
+.e7-chart-row progress{appearance:none;width:100%;height:.54rem;border:0;border-radius:8px;background:#071324;overflow:hidden;accent-color:#8dcae6}
+.e7-chart-row progress::-webkit-progress-bar{background:#071324;border-radius:8px}
+.e7-chart-row progress::-webkit-progress-value{background:linear-gradient(90deg,#478cad,#95deea);border-radius:8px}
+.e7-chart-row progress::-moz-progress-bar{background:linear-gradient(90deg,#478cad,#95deea);border-radius:8px}
+.e7-chart-caption,.e7-chart-empty{font-size:.78rem;color:#bacfe2}
+.e7-contribution-chart .e7-chart-row:nth-child(3) progress{accent-color:#e4b863}
+.e7-contribution-chart .e7-chart-row:nth-child(3) progress::-webkit-progress-value{background:linear-gradient(90deg,#a77337,#e9c178)}
+.e7-dash-stack{display:grid;gap:.65rem;min-width:0}
+.e7-growth .e7-dash-hero details,.e7-reports .e7-audit{font-size:.82rem;color:#c0d2e6}
+.e7-audit p,.e7-audit li{overflow-wrap:anywhere}
+.e7-next{padding:.75rem;border-inline-start:3px solid #edbf6a;background:#ddae5410;border-radius:8px;margin-bottom:.65rem}
+.e7-report-toolbar{display:flex;align-items:end;justify-content:space-between;gap:.65rem;flex-wrap:wrap}
+.e7-report-toolbar label{display:grid;gap:.3rem;font-size:.8rem;color:#c3d5e5}
+.e7-report-toolbar input{width:100%;max-width:14rem}
+.e7-reports .e7-card{background:linear-gradient(135deg,#28435a55,#101d32c9)}
+@media(max-width:700px){.e7-dash-hero{grid-template-columns:minmax(0,1fr)}}
+/* Match available panel width, not the viewport alone (including embedded views). */
+.e7-growth{container-type:inline-size;container-name:e7-dashboard}
+.e7-growth .e7-dash-hero{align-items:stretch}
+.e7-growth .e7-knowledge-list{grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr));gap:.65rem}
+.e7-growth .e7-knowledge-list>li{min-width:0;padding:.75rem}
+.e7-growth .e7-knowledge-list>li .e7-chart-row{margin:.4rem 0}
+@container e7-dashboard (max-width:700px){.e7-growth .e7-dash-hero{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.e7-growth .e7-knowledge-list{grid-template-columns:minmax(0,1fr)}}

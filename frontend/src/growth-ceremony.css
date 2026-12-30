@@ -1,0 +1,26 @@
+.cer-dialog[open]{box-sizing:border-box;position:fixed;inset:0;width:100%;height:100%;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;color:#edfaf6;background:radial-gradient(ellipse at 50% 47%,#183c49 0%,#102532 38%,#08131f 78%);overflow:auto;z-index:9999}.cer-dialog::backdrop{background:#08131f}.cer-wrap{max-width:1100px;margin:auto;padding:clamp(14px,3vw,45px);box-sizing:border-box}.cer-wrap header,.cer-wrap footer,.cer-wrap nav,.cer-facts{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.cer-wrap header{justify-content:space-between;border-bottom:1px solid #385362;padding-bottom:12px}.cer-wrap small{color:#b7d6d6;letter-spacing:.1em}.cer-wrap main{text-align:center;margin:auto;max-width:850px}.cer-heading{margin:clamp(10px,3vh,28px) 0 6px}.cer-heading h2{font-size:clamp(28px,4vw,52px);line-height:1.1;color:#f3d49d;margin:8px}.cer-heading p{margin:4px}.cer-wrap nav,.cer-wrap footer,.cer-facts{justify-content:center}.cer-wrap button{background:#142b39;border:1px solid #4c6871;color:#eef7f6;border-radius:30px;padding:7px 16px;cursor:pointer}.cer-wrap button[aria-pressed=true]{background:#e4c893;color:#182a32}.cer-plate{position:relative;width:100%;height:clamp(150px,38vh,435px);margin:7px 0;background:radial-gradient(ellipse at center,#34707a44,transparent 65%)}.cer-art,.cer-model,.cer-model canvas{height:100%;width:100%;display:block}.cer-model span{position:absolute;top:45%;inset-inline:0}.cer-meter{max-width:400px;background:#324856;height:2px;margin:20px auto}.cer-meter i{display:block;height:100%;background:#f1c775}.cer-facts{border-block:1px solid #395360;padding:16px;font-variant-numeric:tabular-nums}.cer-facts strong{font-size:clamp(18px,2.1vw,27px)}.cer-facts span{color:#bfdbdb}.cer-facts strong span{color:#e7c78c}.cer-wrap footer{margin:15px}.cer-wrap details{max-width:100%;overflow-wrap:anywhere}.cer-wrap summary{cursor:pointer}.cer-wrap button:focus-visible{outline:2px solid #ffdf9e;outline-offset:3px}@media(max-width:450px){.cer-wrap{padding:14px}.cer-plate{height:30vh}.cer-wrap footer{gap:6px}.cer-facts{flex-direction:column}.cer-wrap small{letter-spacing:.03em}}
+/* Give the actual building the visual focus; keep playback controls in the
+   viewport rather than disguising overflow on small screens. */
+.cer-wrap{padding:clamp(12px,2.5vh,24px) clamp(14px,3vw,45px)}
+.cer-heading{margin:clamp(8px,1.5vh,14px) 0 5px}
+.cer-heading h2{margin:5px;font-size:clamp(28px,3.6vw,46px)}
+.cer-heading p,.cer-step{margin:5px 0}
+.cer-wrap header{padding-bottom:8px}
+.cer-wrap nav,.cer-wrap footer{gap:8px}
+.cer-plate{height:clamp(150px,36vh,390px);margin:3px 0}
+.cer-meter{margin:10px auto}
+.cer-facts{gap:7px 18px;padding:9px 12px}
+.cer-facts strong{order:-1;flex-basis:100%;line-height:1.25;color:#f5d5a0}
+.cer-facts strong small{font-size:.54em;white-space:nowrap}
+.cer-facts b{color:#ffe0a3;font-size:1.14em}
+.cer-wrap footer{margin:10px 0 0;padding-bottom:8px}
+.cer-wrap footer details[open]{flex-basis:100%;max-width:850px}
+@media(max-width:450px){
+ .cer-wrap{padding:12px 10px}
+ .cer-plate{height:clamp(170px,28vh,236px)}
+ .cer-facts{gap:5px;padding:8px 6px}
+ .cer-facts strong{flex-basis:auto}
+ .cer-facts span{font-size:.88em}
+ .cer-wrap footer{gap:6px}
+ .cer-wrap footer button,.cer-wrap nav button{padding:7px 12px}
+}

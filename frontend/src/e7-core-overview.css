@@ -1,0 +1,78 @@
+.e7-core-overview {
+  gap: clamp(.7rem, 1.5vw, 1.1rem);
+}
+
+.e7-core-metrics,
+.e7-core-actions {
+  display: grid;
+  gap: .75rem;
+  min-width: 0;
+}
+
+.e7-core-metrics {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.22fr) minmax(0, 1.1fr);
+}
+
+.e7-core-actions {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+}
+
+.e7-core-metrics > .e7-card {
+  padding: clamp(.8rem, 1.8vw, 1.3rem);
+  border-color: #e0bd7859;
+  background: linear-gradient(145deg, #54412650, #101d31e3 70%);
+}
+
+.e7-core-metrics h3 {
+  color: #f0dfbf;
+  font-size: .95rem;
+  font-weight: 600;
+}
+
+.e7-core-value {
+  display: block;
+  color: #f2cd89;
+  font-size: clamp(1.4rem, 2.3vw, 2.1rem);
+  line-height: 1.2;
+}
+
+.e7-core-metrics .e7-values {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.e7-core-metrics .e7-chart-row progress {
+  accent-color: #e4b863;
+}
+
+.e7-core-metrics .e7-chart-row progress::-webkit-progress-value {
+  background: linear-gradient(90deg, #b8833e, #f5ce84);
+}
+
+.e7-core-metrics .e7-chart-row progress::-moz-progress-bar {
+  background: linear-gradient(90deg, #b8833e, #f5ce84);
+}
+
+.e7-growth > details.e7-core-disclosure {
+  margin: 0;
+  padding: 0 .8rem;
+  border: 1px solid #92acc447;
+  border-radius: 10px;
+  background: #0d1b2c71;
+}
+
+.e7-growth > details.e7-core-disclosure[open] {
+  padding-bottom: .8rem;
+}
+
+.e7-core-disclosure > summary {
+  padding: .65rem 0;
+  color: #f0dfbf;
+}
+
+@container e7-dashboard (max-width: 760px) {
+  .e7-core-metrics,
+  .e7-core-actions {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

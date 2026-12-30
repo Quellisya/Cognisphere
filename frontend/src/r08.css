@@ -1,0 +1,55 @@
+.v2rw{--r08-accent:#79e4d4;overflow-wrap:anywhere}
+.v2rw[data-workbench-section=knowledge]{--r08-accent:#99ceff}
+.v2rw[data-workbench-section=core]{--r08-accent:#ffda93}
+.v2rw .v2rw-main-nav button[aria-selected=true]{color:var(--r08-accent)}
+.v2rw .r08-day,.v2rw .r08-views{display:flex;align-items:center;flex-wrap:wrap;gap:16px;margin:16px 0}
+.v2rw .r08-day{background:linear-gradient(105deg,#10464fdb,#101d35e0);border:1px solid #95e9ee40;border-radius:20px;padding:16px 24px}
+.v2rw .r08-day>div{margin-right:auto}
+.v2rw .r08-day h2{font-size:1.25rem;margin:0 0 4px}
+.v2rw .r08-day span{color:#c6e9ef;font-size:.875rem}
+.v2rw .r08-day progress{display:block;accent-color:var(--r08-accent);height:8px;width:100%;margin-top:8px}
+.v2rw .r08-day button:not(.v2rw-primary),.v2rw .r08-views button,.v2rw button.r08-route{background:transparent;border-color:transparent;color:var(--r08-accent)}
+.v2rw .r08-day button:hover,.v2rw .r08-views button:hover,.v2rw button.r08-route:hover{border-color:var(--r08-accent)}
+.v2rw .r08-day .v2rw-primary,.v2rw .r08-proof .v2rw-primary{background:#88ebd7;color:#082b32;border-color:transparent}
+.v2rw button.r08-route{max-width: min(100%,28rem);white-space:normal;overflow-wrap:anywhere}
+.v2rw .r08-fold{margin:16px 0;min-width:0}
+.v2rw .r08-fold>summary{cursor:pointer;padding:12px 0;color:#c5d8ed;font-size:.94rem;border-top:1px solid #aecafa33}
+.v2rw .r08-proof{grid-column:1/-1;display:grid;gap:16px;padding:24px;background:linear-gradient(110deg,#124346b8,#13253ded)}
+.v2rw .r08-proof :is(h2,p){margin:0}
+.v2rw .r08-proof select{display:block;max-width:100%;width:32rem;margin-top:8px;padding:8px;color:inherit;background:#11243a;border-radius:8px}
+.v2rw .r08-proof label,.v2rw .r08-proof>*{min-width:0}
+.v2rw .r08-views{border-bottom:1px solid #94c3f944;gap:8px}
+.v2rw .v2rw-page-heading h2{font-size:clamp(1.35rem,2vw,2rem)}
+.v2rw .v2rw-learning-view{align-items:start}
+.v2rw .v2rw-learning-path{display:grid;gap:8px}
+.v2rw #v2rw-main-panel{padding-bottom:112px}
+@media(max-width:700px){
+ .v2rw .r08-day{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;padding:16px}
+ .v2rw .r08-day .v2rw-primary{grid-row:1;grid-column:2}
+ .v2rw .r08-day button,.v2rw .r08-views button{padding:8px;font-size:.875rem}
+ .v2rw .r08-day span{font-size:.8125rem}
+ .v2rw .r08-views{justify-content:space-between;gap:0}
+ .v2rw .r08-proof{padding:16px;grid-template-columns:minmax(0,1fr)}
+ .v2rw .v2rw-top{gap:8px}
+ .v2rw .v2rw-page-heading{margin:16px 0}
+}
+.v2rw .v2rw-core-view>.r08-fold{grid-column:1/-1;margin:0}
+.r08-settings{display:grid;gap:16px;min-width:0}
+.r08-settings>details{min-width:0;background:#172941a8;border:1px solid #8eb4d430;border-radius:16px;padding:0 16px}
+.r08-settings>details[open]{padding-bottom:16px}
+.r08-settings>details>summary{padding:16px 0;color:#d7e9ff;cursor:pointer}
+.r08-settings>.v2r-panel-actions>button:first-child{background:#382c51;border-color:#bda0e5aa;color:#f2eaff}
+
+/* A single viewport-fixed launcher, independent of sticky headers and their height. */
+.v2r-guide-launcher .v2r-guide-launcher-trigger{inline-size:auto;block-size:44px;min-inline-size:76px;display:flex;align-items:center;gap:.3rem;padding:.35rem .65rem;border-radius:999px}
+.v2r-guide-launcher .v2r-guide-launcher-trigger .c6-guide-glyph{width:32px;height:32px}
+.v2r-guide-launcher .v2r-guide-launcher-trigger>i{display:none}
+.r08-picker{display:grid;gap:.6rem;min-width:0}
+.r08-picker input{display:block;width:min(32rem,100%);box-sizing:border-box;margin-top:.35rem}
+.r08-picker nav{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
+.r08-tab-icon{display:inline-grid;place-items:center;width:1.2em;margin-inline-end:.35em;font-weight:700}
+.r08-icon-workbench::before{content:'⌂';color:#94e1cb}
+.r08-icon-knowledge::before{content:'⌕';color:#a7d7ff}
+.r08-icon-learning::before{content:'✓';color:#aee5d4}
+.r08-icon-core::before{content:'✦';color:#f5ce83}
+@media(max-width:420px){.r08-tab-icon{width:.9em;margin-inline-end:.18em}.v2rw .r08-views{justify-content:flex-start;gap:.25rem}}

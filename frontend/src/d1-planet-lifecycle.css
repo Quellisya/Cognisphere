@@ -1,0 +1,13 @@
+.d1-lifecycle{padding:.75rem 1rem;border:1px solid #6597b450;border-radius:.8rem;background:#14263db0;overflow-wrap:anywhere}
+.d1-lifecycle summary{cursor:pointer;padding:.45rem 0;color:#e0f0ff;font-weight:600}
+.d1-lifecycle label{display:grid;gap:.4rem;margin:.7rem 0;min-width:0;text-align:left}
+.d1-lifecycle select{max-width:100%;min-width:0;min-height:44px;color:#e8f3ff;background:#182b45;border:1px solid #6b9cbc76}
+.d1-lifecycle-actions{display:flex;gap:.5rem;flex-wrap:wrap;margin:.6rem 0}
+.d1-lifecycle-actions button,.d1-lifecycle button{min-height:44px}
+.d1-lifecycle [data-d1-lifecycle-impact]{margin-top:.75rem;padding:.65rem;border:1px solid #79accc56;border-radius:.55rem}
+.d1-lifecycle .d1-lifecycle-check{display:flex;align-items:center;gap:.6rem;min-height:44px}
+.d1-lifecycle .d1-lifecycle-check input{width:1.25rem;height:1.25rem;flex:0 0 auto}
+.d1-lifecycle-details dd{margin-left:0}
+.d1-lifecycle-details dl>div{margin:.4rem 0}
+.d1-lifecycle :focus-visible{outline:2px solid #f3ce85;outline-offset:3px}
+

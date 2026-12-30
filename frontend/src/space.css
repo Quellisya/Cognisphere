@@ -1,0 +1,17 @@
+.universe:has(.space)::before { content: none }
+.space {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: -1;
+}
+.space canvas {
+  position: absolute;
+  inset: -24px;
+  width: calc(100% + 48px);
+  height: calc(100% + 48px);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .space canvas { transition: transform .45s ease-out }
+}

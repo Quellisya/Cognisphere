@@ -1,0 +1,39 @@
+.c4-domain-flow,.c4-compose,.c4-plan-review,.c4-planet-picker{display:grid;gap:.75rem;box-sizing:border-box;min-width:0;max-width:100%;color:var(--cg-ink,#eaf2fc);overflow-wrap:anywhere}
+.c4-domain-flow :is(article,section,fieldset,select,input,button,textarea,div),.c4-compose :is(fieldset,section,input,select,textarea),.c4-plan-review :is(article,fieldset,section,button,div),.c4-planet-picker :is(label,div,img){min-width:0;max-width:100%;box-sizing:border-box}
+.c4-domain-flow :is(h3,h4,p),.c4-compose :is(h3,h4,p),.c4-plan-review :is(h3,h4,p),.c4-planet-picker p{margin:.1rem 0 .45rem}
+.c4-domain-flow :is(small,p),.c4-compose :is(small,p),.c4-plan-review small,.c4-planet-picker small{color:#c1d1e4;line-height:1.45}
+.c4-domain-flow button,.c4-compose button,.c4-plan-review button{min-height:44px;white-space:normal;overflow-wrap:anywhere;margin:.1rem 0}
+.c4-actions{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center;min-width:0}
+.c4-action-shell,.c4-fields,.c4-plan-review,.c4-planet-picker,.c4-instruction,.c4-problem{background:linear-gradient(135deg,#263d56,#1a2d43 65%,#19283d);border:1px solid #66809b;border-radius:13px;padding:.75rem;box-shadow:inset 0 1px #ffffff13}
+.c4-fields{display:grid;gap:.6rem;margin:0;min-width:0}
+.c4-fields legend,.c4-planet-picker legend{color:#f1d9ad;padding:0 .35rem;font-weight:650}
+.c4-fields :is(label,details){display:grid;gap:.25rem;min-width:0;text-align:start}
+.c4-fields details>summary{cursor:pointer;min-height:35px;color:#e5edf7}
+.c4-fields :is(input:not([type=checkbox]):not([type=radio]),select,textarea){width:100%;min-width:0;max-width:100%;min-height:44px;padding:.58rem;font:inherit;border-radius:8px;border:1px solid #7890ad;background:#102035;color:#ecf5ff}
+.c4-fields input:is([type=checkbox],[type=radio]),.c4-plan-review input,.c4-planet-picker input{width:auto!important;min-width:1rem;accent-color:#f0c987;flex:none}
+.c4-draft-row{background:#1d334d}
+.c4-planet-picker>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,9.4rem),1fr));gap:.55rem}
+.c4-planet-picker label{position:relative;display:grid;gap:.3rem;background:#13263b;border:1px solid #69839f;border-radius:10px;padding:.36rem;cursor:pointer;overflow:hidden;text-align:start}
+.c4-planet-picker label[data-selected=true]{border:2px solid #ffd99c;box-shadow:inset 0 0 0 2px #142637;padding:calc(.36rem - 1px)}
+.c4-planet-picker input{position:absolute;top:.43rem;right:.43rem;z-index:1}
+.c4-planet-picker img{width:100%;height:auto;aspect-ratio:16/10;display:block;object-fit:cover;border-radius:6px;background:#13263b}
+.c4-planet-picker label strong,.c4-planet-picker label small{padding-inline:.25rem;color:#e9f1fc}
+.c4-planet-picker label small{font-size:.77rem;color:#c7d6e7}
+.c4-planet-picker-compact>div{grid-template-columns:repeat(3,minmax(0,1fr));gap:.4rem}
+.c4-plan-review>header{display:grid;gap:.3rem}
+.c4-status{font-weight:700;color:#f4d69f;text-align:start}
+.c4-type-preview{display:grid;grid-template-columns:minmax(55px,37%) minmax(0,1fr);gap:.6rem;align-items:center}
+.c4-type-preview img{width:100%;border-radius:8px;background:#15273d}
+.c4-review-group{display:grid;gap:.38rem}
+.c4-review-group article{padding:.5rem;border:1px solid #637e98;border-inline-start:3px solid #7891ac;border-radius:8px;background:#192e47;color:#eaf4ff}
+.c4-review-group article[data-selected=true]{border-inline-start:4px solid #efc98d;background:#263d55}
+.c4-review-group article label{display:flex;align-items:flex-start;gap:.5rem;cursor:pointer}
+.c4-review-group article small{display:block;margin-top:.18rem;line-height:1.5}
+.c4-item-problem{font-size:.85rem;color:#ffd0be!important;border-inline-start:2px solid #ffc4ad;padding-inline-start:.4rem;margin-top:.35rem!important}
+.c4-problem{background:#352d3b;border-color:#9a788b;border-inline-start:4px solid #ffba9e;color:#ffe9dc;line-height:1.6}
+.c4-instruction{padding:.58rem .7rem;border-inline-start:4px solid #a7c6e7;line-height:1.45;color:#e2edf9!important}
+.c4-plan-list{list-style:none;display:grid;gap:.55rem;padding:0;margin:.35rem 0}
+.c4-plan-list button{width:100%;min-width:0;display:grid;gap:.25rem;text-align:start;color:#eaf2fc;background:#1c3049;border-color:#728ba7;padding:.6rem}
+.c4-domain-flow :focus-visible,.c4-planet-picker :focus-visible,.c4-plan-review :focus-visible{outline:2px solid #ffe2af;outline-offset:2px}
+[data-cg-low-transparency=true] :is(.c4-fields,.c4-plan-review,.c4-planet-picker,.c4-instruction){background:#1a3047;box-shadow:none}
+@media(max-width:600px){.c4-planet-picker>div{grid-template-columns:repeat(2,minmax(0,1fr));gap:.4rem}.c4-fields,.c4-plan-review,.c4-planet-picker{padding:.55rem}.c4-actions button{flex:1 1 45%;font-size:.85rem}.c4-planet-picker label small{font-size:.73rem}}

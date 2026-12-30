@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 116">
+ <defs>
+  <linearGradient id="cream" x1="0" y1="0" x2=".7" y2="1"><stop stop-color="#f0edce"/><stop offset=".48" stop-color="#c5d5c4"/><stop offset="1" stop-color="#708a8b"/></linearGradient>
+  <linearGradient id="jade" x1=".12" y1=".08" x2=".9" y2="1"><stop stop-color="#b7f7ec"/><stop offset=".45" stop-color="#6badad"/><stop offset="1" stop-color="#285461"/></linearGradient>
+  <linearGradient id="steel" x2=".7" y2="1"><stop stop-color="#a6b6b2"/><stop offset=".35" stop-color="#344c57"/><stop offset="1" stop-color="#091c28"/></linearGradient>
+  <radialGradient id="glass" cx=".28" cy=".22"><stop stop-color="#f0ffed"/><stop offset=".28" stop-color="#bef6df"/><stop offset=".66" stop-color="#4eacba"/><stop offset="1" stop-color="#1e5b6a"/></radialGradient>
+  <radialGradient id="eye" cx=".28" cy=".22"><stop stop-color="#fff5ba"/><stop offset=".45" stop-color="#ffd77c"/><stop offset="1" stop-color="#e89b3e"/></radialGradient>
+ </defs>
+ <!-- Connected tail; the central optic can be read even at 24px. -->
+ <path d="M91 80 108 96 125 102 120 110 106 104 88 87" fill="url(#jade)" stroke="#233e4c" stroke-width="2.4" stroke-linejoin="round"/>
+ <path d="M96 85 109 94 122 102" fill="none" stroke="#72d9d0" stroke-width="2.3"/>
+ <g stroke-linejoin="round" stroke-width="1.7" stroke="#314951">
+  <path d="M79 53 59 50 11 20 29 54 56 71 79 73Z" fill="url(#steel)"/>
+  <path d="M77 48 53 42 12 16 35 48 57 57 77 62Z" fill="url(#cream)"/>
+  <path d="M76 55 53 55 24 28 37 60 61 68 77 70Z" fill="url(#jade)"/>
+  <path d="M107 51 126 44 170 13 157 48 136 67 107 70Z" fill="url(#steel)"/>
+  <path d="M107 44 130 37 174 8 156 43 134 53 107 61Z" fill="url(#cream)"/>
+  <path d="M109 54 131 53 165 26 148 63 129 70 108 71Z" fill="url(#jade)"/>
+ </g>
+ <path d="M21 22 49 44 69 51M168 15 142 39 121 46" fill="none" stroke="#ecfff3" stroke-width="2.1" stroke-linecap="round"/>
+ <path d="M35 49 48 58 67 64M149 47 136 59 118 65" fill="none" stroke="#9fe4dc" stroke-width="2.3" stroke-linecap="round"/>
+ <ellipse cx="73" cy="61" rx="8" ry="12" fill="#bc9050" stroke="#31434c" stroke-width="2"/>
+ <ellipse cx="110" cy="61" rx="8" ry="12" fill="#bc9050" stroke="#31434c" stroke-width="2"/>
+ <path d="M93 34 95 21 105 12" fill="none" stroke="#426b75" stroke-width="4" stroke-linecap="round"/>
+ <circle cx="105" cy="12" r="3.7" fill="#ebbd6e"/>
+ <ellipse cx="92" cy="63" rx="27" ry="30" fill="url(#steel)" stroke="#263f4b" stroke-width="2.5"/>
+ <path d="M72 45q20-24 42 0" fill="none" stroke="#d5e3d3" stroke-width="5" stroke-linecap="round"/>
+ <ellipse cx="92" cy="63" rx="23" ry="25" fill="#b48d57" stroke="#233d49" stroke-width="1.8"/>
+ <ellipse cx="92" cy="63" rx="19" ry="21" fill="#1e4c60" stroke="#e5c990" stroke-width="1.6"/>
+ <ellipse cx="92" cy="63" rx="15.3" ry="16.5" fill="url(#glass)" stroke="#305d69" stroke-width="1.7"/>
+ <ellipse cx="91.5" cy="64" rx="7.8" ry="8.8" fill="url(#eye)" stroke="#aa7638" stroke-width=".9"/>
+ <ellipse cx="88.6" cy="60.7" rx="2.7" ry="2.3" fill="#fff6c5"/>
+ <path d="M81 56q6-8 13-7" fill="none" stroke="#e3fff5" stroke-width="1.7" stroke-linecap="round"/>
+</svg>

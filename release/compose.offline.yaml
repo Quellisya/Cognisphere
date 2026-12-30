@@ -1,0 +1,12 @@
+services:
+  cognisphere:
+    image: ${F3_IMAGE:?Set the exact loaded image tag}
+    pull_policy: never
+    ports:
+      - "127.0.0.1:8765:8765"
+    volumes:
+      - universe:/data
+    security_opt:
+      - no-new-privileges:true
+volumes:
+  universe: {}

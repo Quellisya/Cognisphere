@@ -1,0 +1,63 @@
+.c3-approval-flow{display:grid;gap:1rem;min-inline-size:0;color:var(--cg-ink,#eaf2fc);overflow-wrap:anywhere}
+.c3-approval-flow :is(article,section,fieldset,nav,div,label,button,input,select,textarea,svg){min-inline-size:0;max-inline-size:100%;box-sizing:border-box}
+.c3-approval-flow :is(h3,h4,p){margin-block:.15rem .5rem}
+.c3-approval-flow :is(small,output,.c3-flow-caption){color:var(--cg-muted,#bdcde0);line-height:1.5}
+.c3-approval-flow button{min-height:44px;overflow-wrap:anywhere;white-space:normal}
+.c3-approval-flow :is(button,summary,select,input,textarea,svg,[tabindex]):focus-visible{outline:2px solid var(--cg-focus,#ffe1a3);outline-offset:2px}
+.c3-flow-switch,.c3-flow-actions,.c3-flow-map-actions{display:flex;gap:.4rem;flex-wrap:wrap;align-items:center}
+.c3-flow-nav{padding:.35rem;border:1px solid var(--cg-line,#536982);border-radius:13px;background:#17283e}
+.c3-flow-nav button{flex:1 1 auto;margin:0}
+.c3-flow-switch button[aria-pressed=true]{background:#f4cca0;color:#172537;border-color:#f4cca0;font-weight:700}
+.c3-flow-heading,.c3-change-map>header{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:.5rem;margin-block:.25rem .7rem}
+.c3-flow-heading>div,.c3-change-map>header>div:first-child{flex:1 1 12rem;min-inline-size:0}
+.c3-flow-heading p{color:var(--cg-muted,#bdcde0);font-size:.92rem}
+.c3-flow-heading button,.c3-flow-map-actions button{margin:0}
+.c3-flow-list,.c3-flow-evidence,.c3-flow-history,.c3-flow-queued{list-style:none;padding:0;display:grid;gap:.5rem;margin-block:.35rem .8rem}
+.c3-flow-list button,.c3-flow-history>li,.c3-flow-evidence>li,.c3-flow-queued>li{display:grid;gap:.3rem;text-align:start;background:#1a2c43;border:1px solid var(--cg-line,#536982);color:var(--cg-ink,#eaf2fc);padding:.65rem .75rem;border-radius:12px;min-width:0}
+.c3-flow-list button{width:100%;margin:0}
+.c3-flow-list button:hover{background:#263e58}
+.c3-flow-list span{color:var(--cg-muted,#bdcde0);font-size:.86rem}
+.c3-flow-history button,.c3-flow-queued button,.c3-flow-fieldset button{justify-self:start;margin:0}
+.c3-flow-evidence blockquote{margin:.2rem 0;padding:.45rem .62rem;border-left:2px solid #9fb8d1;background:#101f31;white-space:pre-wrap;color:#dceafa}
+.c3-flow-evidence [data-c3-evidence-valid=false]{border-style:dashed}
+.c3-evidence-status{font-size:.84rem;color:#f3d6a0;font-weight:650}
+.c3-approval-flow .c3-flow-message,.c3-approval-flow .c3-flow-problem,.c3-flow-confirm-note{background:#233851;border:1px solid #748eab;border-inline-start:4px solid #a6bfda;border-radius:10px;padding:.6rem .8rem;color:#f2f7fc;line-height:1.55}
+.c3-approval-flow .c3-flow-problem{background:#33293a;border-color:#a9889e;border-inline-start-color:#ffc0ad}
+.c3-flow-confirm-note{margin-block:.6rem;background:#202938;border-color:#8d785b;border-inline-start-color:#e8c186}
+.c3-flow-blockers{padding-inline-start:1.3rem;color:#ffd6bd;line-height:1.5}
+.c3-flow-disclosure,.c3-flow-fieldset,.c3-change-map{background:linear-gradient(140deg,#253b54,#182a41 65%,#16263c);border:1px solid #607a97;border-radius:13px;padding:.75rem;box-shadow:inset 0 1px #ffffff17;color:var(--cg-ink,#eaf2fc)}
+.c3-flow-disclosure>summary{padding:.6rem 0;cursor:pointer}
+.c3-compose{display:grid;gap:.65rem}
+.c3-compose label,.c3-flow-confirm-note label{display:grid;gap:.28rem;text-align:start;color:#eaf2fc}
+.c3-compose :is(input,textarea,select),.c3-flow-confirm-note input{width:100%;font:inherit;max-width:100%;padding:.5rem;border:1px solid #7890a8;border-radius:9px;min-height:44px;background:#112035;color:#edf5ff}
+.c3-compose textarea[readonly]{min-height:8rem;white-space:pre-wrap}
+.c3-flow-fieldset{display:grid;gap:.55rem;margin-inline:0}
+.c3-flow-fieldset legend{padding-inline:.3rem;color:#ecdbb7;font-weight:650}
+.c3-compose-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,9.5rem),1fr));align-items:end;gap:.5rem}
+.c3-flow-queued li{grid-template-columns:minmax(0,1fr) auto;align-items:center}
+.c3-flow-queued small{grid-column:1}
+.c3-flow-queued button{grid-column:2;grid-row:1/span 2}
+.c3-change-map{margin-block:.65rem}
+.c3-change-map svg{display:block;width:100%;height:auto;background:#0e1b2d;border:1px solid #556984;border-radius:10px;margin-block:.5rem;overflow:hidden;color:#a5c3e2}
+.c3-map-layer-line{stroke:#5f7896;stroke-dasharray:2 6}
+.c3-map-layer-label{fill:#bccee1;font-size:9px;paint-order:stroke;stroke:#0e1b2d;stroke-width:3px;stroke-linejoin:round}
+.c3-map-edge-line{fill:none;stroke:#a5c3e2;stroke-width:1.6;pointer-events:none}
+.c3-map-edge[data-absent=true] .c3-map-edge-line{stroke-dasharray:4 5;opacity:.7}
+.c3-map-edge:is([data-active=true],:focus-visible) .c3-map-edge-line{stroke:#ffd797;stroke-width:3}
+.c3-map-node-shape{fill:#435f83;stroke:#b9d2eb;stroke-width:1.45}
+.c3-map-node-label{fill:#edf5ff;font-size:10px;paint-order:stroke;stroke:#0e1b2d;stroke-width:4px;stroke-linejoin:round;pointer-events:none}
+.c3-map-node[data-absent=true] .c3-map-node-shape{fill:#0e1b2d;stroke-dasharray:2 2}
+.c3-map-node:is([data-active=true],:focus-visible) .c3-map-node-shape{stroke:#ffd797;stroke-width:3}
+.c3-map-node:is([data-active=true],:focus-visible) .c3-map-node-label{font-weight:750;fill:#ffe7b8}
+.c3-change-map [role=button]{cursor:pointer}
+[data-cg-low-transparency=true] .c3-approval-flow :is(.c3-change-map,.c3-flow-disclosure,.c3-flow-fieldset){background:#1d3149;box-shadow:none}
+@media(max-width:600px){.c3-approval-flow{gap:.7rem}.c3-flow-nav{gap:.3rem}.c3-flow-nav button{padding-inline:.5rem}.c3-flow-heading,.c3-change-map>header{gap:.38rem}.c3-change-map,.c3-flow-fieldset{padding:.6rem}.c3-flow-map-actions button{font-size:.84rem}.c3-flow-history>li,.c3-flow-evidence>li,.c3-flow-list button{padding:.58rem .65rem}}
+
+.c3-map-annotation-line{stroke:#8da9c5;stroke-width:.8;pointer-events:none}
+.c3-map-caption-box{fill:#15283e;stroke:#536d89;stroke-width:.7}
+.c3-map-node[data-absent=true] .c3-map-caption-box{stroke-dasharray:3 2}
+.c3-map-node:is([data-active=true],:focus-visible) .c3-map-caption-box{stroke:#ffd797;stroke-width:1.5}
+.c3-map-node:is([data-active=true],:focus-visible) .c3-map-annotation-line{stroke:#ffd797;stroke-width:1.5}
+.c3-map-crowded ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr));gap:.35rem;list-style:none;padding:0;margin:.3rem 0 .65rem}
+.c3-map-crowded li button{width:100%;text-align:start;margin:0;padding:.4rem .6rem}
+.c3-map-crowded li button[aria-pressed=true]{border:2px solid #ffd797;font-weight:700}
